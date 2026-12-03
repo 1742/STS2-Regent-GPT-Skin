@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银龙 · Spine 拆件检查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#181c26;color:#f1efe9;font:15px/1.55 system-ui}main{display:grid;grid-template-columns:minmax(340px,1fr) 360px;height:100vh}section,aside{overflow:auto;padding:18px}aside{background:#232937}h1{font-size:22px;margin:4px 0}small,p{color:#c4c9d7}button,select{font:inherit;background:#32394a;color:white;padding:5px 10px;border:1px solid #576073;border-radius:6px;cursor:pointer;margin:3px}button:hover,button[aria-pressed=true]{background:#f1d7a5;color:#121820}nav{position:sticky;top:0;background:#181c26;padding:6px 0;z-index:2}#art{position:relative;margin:16px auto;width:min(100%,52vh);aspect-ratio:2/3;background:#354251}img{position:absolute;pointer-events:none}.row{display:flex;align-items:center;gap:8px;border-top:1px solid #414759;padding:4px}.row label{flex:1;cursor:pointer}input{accent-color:#efc986}a{color:#ffd593}@media(max-width:760px){main{display:block;height:auto}section{overflow:visible}#art{max-width:100%}}
+</style>
+<main><section><nav><button id="idle">抱胸</button><button id="open">抬手</button><button id="all">显示全部</button><button id="arms">隐藏双臂</button>
+<select id="size"><option value="">适应窗口</option><option value="200">200 px</option><option value="300">300 px</option><option value="768">半尺寸</option><option value="1536">原尺寸</option></select>
+<select id="bg"><option value="#354251">蓝灰底</option><option value="#ebe4d2">浅底</option><option value="#131a14">暗底</option><option value="#ad4560">检查底色</option></select></nav>
+<div id="art"></div></section><aside><small>GPT REGENT　 /　 RIG 001</small><h1>拆件与遮挡检查</h1>
+<p>按前景到背景排列。勾选控制显示，点「单看」只看一件，再点「显示全部」恢复。隐藏双臂可检查衣料补画。这里展示原位图层，未模拟骨骼变形。</p>
+<p><a href="export/regent-study.json">Spine JSON</a> · <a href="preview/parts.png">拆件总览</a> · <a href="registration.json">坐标表</a></p><p id="count"></p><div id="rows"></div></aside></main>
+<script>
+const data=/*REGISTRATION*/null,$=id=>document.getElementById(id);
+let pose='idle',hidden=new Set();
+function show(){
+ const parts=data.parts.filter(p=>p.pose==='both'||p.pose===pose);
+ $('art').replaceChildren();$('rows').replaceChildren();
+ for(const p of parts){
+  const image=new Image();image.src='parts/'+p.name+'.png';image.alt=p.name;image.hidden=hidden.has(p.name);
+  Object.assign(image.style,{left:p.x/10.24+'%',top:p.y/15.36+'%',width:p.w/10.24+'%',height:p.h/15.36+'%'});$('art').append(image);
+  const row=document.createElement('div');row.className='row';
+  const label=document.createElement('label'),check=document.createElement('input'),solo=document.createElement('button');
+  check.type='checkbox';check.checked=!image.hidden;check.onchange=()=>{if(check.checked)hidden.delete(p.name);else hidden.add(p.name);image.hidden=!check.checked;count()};
+  label.append(check,' '+p.name);label.title='骨骼 '+p.bone+' · '+p.w+' × '+p.h+' · '+p.pose;
+  solo.textContent='单看';solo.onclick=()=>{hidden=new Set(parts.filter(x=>x!==p).map(x=>x.name));show()};
+  row.append(label,solo);$('rows').prepend(row);
+ }
+ for(const n of ['idle','open'])$(n).setAttribute('aria-pressed',pose===n);
+ function count(){$('count').textContent='显示 '+parts.filter(p=>!hidden.has(p.name)).length+' / '+parts.length+'　·　共 '+data.parts.length+' 个附件'}
+ count();
+}
+for(const n of ['idle','open'])$(n).onclick=()=>{pose=n;hidden.clear();show()};
+$('all').onclick=()=>{hidden.clear();show()};
+$('arms').onclick=()=>{hidden=new Set(data.parts.filter(p=>/cross|reach|down|palm/.test(p.name)).map(p=>p.name));show()};
+$('bg').onchange=()=>$('art').style.background=$('bg').value;
+$('size').onchange=()=>$('art').style.width=$('size').value?Number($('size').value)*2/3+'px':'';
+show();
+</script></html>

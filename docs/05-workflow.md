@@ -18,7 +18,7 @@
 
 ### 换机器或工作区
 
-[Git 忽略规则](../.gitignore)覆盖 `references/`、`design/*.png`、生成的 `design/rig-study.html` 和 `.godot/`。另行备份用户原稿，尤其是 `GPT-Redesign.png`。新对话在同一工作区通常可直接读取这些文件，单独克隆仓库则需要恢复。文档链接使用仓库相对路径。
+[Git 忽略规则](../.gitignore)覆盖 `assets/` 中除登记表和 .gdignore 外的文件、`references/`、`design/*.png`、生成的 `design/rig-study.html` 和 `.godot/`。另行备份用户原稿，尤其是 `GPT-Redesign.png`。新对话在同一工作区通常可直接读取这些文件，单独克隆仓库则需要恢复。文档链接使用仓库相对路径。
 
 [尺寸对照页](../design/GPT-scale-study.html)直接用浏览器打开，依赖同目录的两张 GPT PNG，以及 `references/claude-exhibition/局内-2分31秒.png`。1080p 约 300 CSS 像素，720p 约 200。若替换概念图构图，需同步更新页面裁切坐标。
 
@@ -39,7 +39,7 @@ node tools/inspect-rigs.mjs
 
 - 已读工坊说明、清单、反编译代码、关键场景和本地截图。已用 Spine 官方库解析数据。
 - 已在 Chrome 检查拆件册三套图集与四种视图，以及尺寸页 1080p 布局。
-- 尚未制作正式战斗原画、透明拆件、GPT 骨骼、逐卡动画、发布清单或 PCK。尚未在游戏内验证加载、动作、性能、联机或皮肤切换器。
+- 已选 v002 抱胸待机并完成[初版拆件](07-rig.md)。已检查 [战斗预览](../design/GPT-battle-preview.html) 在 720p、1080p 的静态合成。预览依赖本地 Claude 局内截图，含参考素材的截图已排除出 Git。已验证 [rig/v003 前推掌动作](08-motion.md) 的循环和复位。尚未打包或在游戏内验证。
 - 目标游戏版本、Godot 与 Spine 扩展的实际构建环境、动画制作工具、许可与发布范围仍需确认。
 
 ## 首轮里程碑

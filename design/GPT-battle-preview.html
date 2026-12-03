@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银龙 · 待机对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14181e;color:#f5f1e7;font:16px/1.6 system-ui}header{padding:14px 3vw}h1{font-size:22px;margin:0}p{margin:6px 0;color:#c1c9d5}a{color:#e8cf97}button,select{font:inherit;background:#252d36;color:white;border:1px solid #65717d;border-radius:6px;padding:4px 12px;margin:4px;cursor:pointer}button[aria-pressed=true]{background:#eadcba;color:#17202b}main{overflow:auto}#frame{overflow:hidden;margin:auto}#stage{width:1920px;height:1080px;position:relative;transform-origin:0 0;background:url('../references/claude-exhibition/局内-2分31秒.png') center/100% 100%}
+#patch{position:absolute;left:350px;top:370px;width:245px;height:374px;background:url('../references/claude-exhibition/局内-2分31秒.png') -555px -370px;mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent),linear-gradient(transparent,black 14%,black 96%,transparent);mask-composite:intersect}
+#sprite{position:absolute;left:500px;bottom:354px;transform:translateX(-55%);height:302.56px}
+#shadow{position:absolute;left:418px;top:711px;width:166px;height:24px;background:radial-gradient(ellipse,#05071280,transparent 70%)}
+.original #stage>*{display:none}.plain #patch{display:none}.plain #stage{background:#ece6d9}.dark #stage{background:#252338}.capture header{display:none}.capture main{overflow:hidden}
+</style>
+<header><h1>银龙待机　/　战斗立绘对照</h1>
+<p>静态合成。场景、敌人、卡面和界面来自 Claude 实机截图，原角色位置用邻近背景补齐。脚下阴影单独显示。</p>
+<button value="720">720p</button><button value="900">900p</button><button value="1080">1080p</button><button value="1440">1440p</button>
+<select id="pose" aria-label="待机姿势"><option value="v002">v002 · 环臂抱胸</option><option value="v001">v001 · 托手</option></select> <select id="mode"><option value="">战斗场景</option><option value="original">Claude 原截图</option><option value="plain">浅色背景</option><option value="plain dark">深色背景</option></select>
+<label><input id="fit" type="checkbox" checked>适应窗口</label>
+<p id="note"></p><a id="art" href="../assets/character/battle/v002/source/idle.png">透明立绘</a> · <a href="GPT-scale-study.html">原设定与早期概念</a></header>
+<main><div id="frame"><div id="stage"><div id="patch"></div><div id="shadow"></div><img id="sprite" src="../assets/character/battle/v002/source/idle.png" alt="GPT 龙娘"></div></div></main>
+<script>
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),capture=params.has('capture');
+let h=Number(params.get('h'))||1080;
+if(capture)$('fit').checked=false;
+$('pose').value=params.get('v')==='v001'?'v001':'v002';
+$('pose').onchange=()=>{
+ const path='../assets/character/battle/'+$('pose').value+'/source/idle.png';
+ $('sprite').src=$('art').href=path;
+};
+$('pose').onchange();
+function draw(){
+ const k=Math.min(h/1080,$('fit').checked?document.documentElement.clientWidth/1920:Infinity);
+ document.body.className=(capture?'capture ':'')+$('mode').value;
+ $('frame').style.width=1920*k+'px';$('frame').style.height=1080*k+'px';
+ $('stage').style.transform='scale('+k+')';
+ $('note').textContent='当前显示约 '+Math.round(1920*k)+' × '+Math.round(1080*k)+'，角色约 '+Math.round(300*k)+' CSS 像素高。取消适应窗口可按所选尺寸查看。';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.value)===h));
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{h=Number(b.value);$('fit').checked=false;draw()});
+$('mode').onchange=$('fit').onchange=window.onresize=draw;draw();
+</script></html>

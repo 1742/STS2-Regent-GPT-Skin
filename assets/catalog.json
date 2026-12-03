@@ -27,6 +27,720 @@
           "sha256": "48a5a34237297bf5cc996f866f08d01e20ad58eaecb3ae404946d48ca5079668"
         }
       ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v001",
+      "status": "study",
+      "source": "AI 生成的透明待机整图。依据用户设定，参考 Claude 平涂特写与实机比例。尚未定稿或拆件。",
+      "based_on": [
+        "character.design@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/battle/v001/source/idle.png",
+          "sha256": "b1c7f392b47e27d0187d372b73895ef9ad9cc5f04af36b21ede413e49b7dc8f3"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v002",
+      "status": "approved",
+      "source": "用户选定环臂抱胸为待机基准。保留透明母图，拆件另存为 character.rig@v001。",
+      "based_on": [
+        "character.battle@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/battle/v002/source/idle.png",
+          "sha256": "019ee9b808da31e6c9e67836a3c2ca54c9011fd09ae038435063cafb7904f75d"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v001",
+      "status": "study",
+      "source": "v002 抱胸与 v001 展臂拆件，另用 AI 补画遮挡。初始绑定和两个静态检查姿势，详见 docs/07-rig.md。",
+      "based_on": [
+        "character.battle@v002",
+        "character.battle@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v001/export/regent-study.atlas",
+          "sha256": "d631eb68c081d8b629c9c03bab3820310d758817707419b2d239bf3c87c3f3bb"
+        },
+        {
+          "path": "assets/character/rig/v001/export/regent-study.json",
+          "sha256": "dbb13210b62cf6a9a4435bf36fd8438cffadb20d91392dc19dca05c1f00d646e"
+        },
+        {
+          "path": "assets/character/rig/v001/export/regent-study.png",
+          "sha256": "dca275105a202de671425cdf6c8031f09940e0ffc04f4f1685e6d84f15fc5465"
+        },
+        {
+          "path": "assets/character/rig/v001/inspect.html",
+          "sha256": "58f849eb776dfe1d229e3ade1163f268a0c1b81ee6ff565eed2d39763b75efbd"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/belt.png",
+          "sha256": "3759d06947001dc30c312876231f54278c3138cbb7495a679d258f45bc388db1"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/bodice.png",
+          "sha256": "69d264d70ed90ab1e6c6579305ae2b08a00e528209e4bce96381ac3f6aad22cf"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/boot_far.png",
+          "sha256": "ac1aebffa936e04d02d7348d4520ea4e7b40366643c47f80260d70c94aec4814"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/boot_near.png",
+          "sha256": "d6a55cf87259c4fb4827ee5519fef08634292addbf5c6a0755b909f20480930a"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/cape_fold.png",
+          "sha256": "312eff00f49a6d2c0bf020136bcf6496f4bc9f2a5f60f96b3629b7552ad08028"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/cape_open.png",
+          "sha256": "6e989677d80c50a3d063b8f62d2656235efa6675b38bc5d138ab7f9e9780a1bf"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/chest_fold.png",
+          "sha256": "f6580dc1cff92b86709d1a87f639f6d3946ac83ab8cc47954a4a8ef5ee2f0d61"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/clip.png",
+          "sha256": "18350cb431ae01ba8bd48eca314e5f8904fd06df9b52c0d71784e68c3842e2e1"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/cowlick.png",
+          "sha256": "d99ab8c61753d881ed11d63ebbad531ca828bdf135f0f246134b1b3710665a41"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/cuff_cross_far.png",
+          "sha256": "42681179b8d40e7df1691060979aa26a17ecfb72d3a78a9720c4eb6988e18b33"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/cuff_cross_near.png",
+          "sha256": "654b85aae4abb4437372fc53520799e5fc78f53ed30537254b55ca67d81e6116"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/cuff_down.png",
+          "sha256": "91623c7fa17fbf8bc5659a7a7e952504dfd0eca3041b99b2b4a50d14d2c6d19d"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/cuff_reach.png",
+          "sha256": "43a2495255e2335374c9e9ef727c7d29976aa52620d525aefea9baf043cced9e"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/ear.png",
+          "sha256": "b3a89f8b20da62fccd40ea379fc4faf4fee14d138688d3b16c21595ae448fb88"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/eye_far.png",
+          "sha256": "755db6d4507edde3dc79fe48ff11706192d8d903e8d18bcef3ea7aaf9a777b31"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/eye_near.png",
+          "sha256": "d63fb1e01fbaca325bff38d2904edec19f42a57acc9f0f3a75532df2569621c1"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/face.png",
+          "sha256": "ca0d0d76d10c1f73f2e93ac75b03310b65b2ffbe2226ded2d756f4d19ff0990b"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/fore_cross_far.png",
+          "sha256": "9fdd31fb888d1d5944b5c6ce924e39735b64b5496b91550be0541c0a60c18c25"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/fore_cross_near.png",
+          "sha256": "32c9b71a51c879a82137f6147f271fc66bae4199bfe23234979bd9728d2b84b2"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/fore_down.png",
+          "sha256": "b92819310ee79d3ccfa5ca3f31ec0734bc98771dd254ca8471425068afc35a53"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/fore_reach.png",
+          "sha256": "926160fbc766d8fd9c62db85904b4fd6e8a66f5919d03bea3bb9df669822e30d"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/fringe.png",
+          "sha256": "f4efcd0b206adb969d730478c5a80d5fe16b88943d536ddb9d3adafbb64bdb68"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/hair_back.png",
+          "sha256": "2a947f1dd16f1eee7741642ea39d8b46e607dc50a25de5a2c13343b23a6081d8"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/hair_open.png",
+          "sha256": "a76eb756b2cacd8cd967be065af7a2f6fb2c40da2964af7e1407f26630041bbb"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/hand_cross_far.png",
+          "sha256": "0c676207eba5237e4239a11035028abffc6c84b19090404a7e0c9a3e39647038"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/hand_cross_near.png",
+          "sha256": "d0a585ea3fdfac4a735ac53ce068ccbe8deb8feb8a2be19da8fe9efb412cfc8e"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/hand_down.png",
+          "sha256": "2ce6e21afae27b2b7775c99746917c7fa232b5fd74acfc1d7ba52f6e3d09ac64"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/horn_far.png",
+          "sha256": "600da199d78d490d4562577ef3d82cc8a5a2fb1516b83ccd774d4f247376f0bf"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/horn_near.png",
+          "sha256": "d30a1a72ffb4a55fa0dc77c22b62c1669983a309217f6bb2a0849521ad7a4456"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/leg_far.png",
+          "sha256": "05c2cf63a727345eb27dc20377ba0ca17373ac0fcdd4df1890b194a984351174"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/leg_near.png",
+          "sha256": "b2df48ff636f62f292ee560f9edccaba8a1420ed18186288025752b3660e687a"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/lining.png",
+          "sha256": "c7ffacf5d9abff2dcf35ac6f1d61c63a62e68350eb37113540c1edda7acffb66"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/lock.png",
+          "sha256": "bab17553736ffc7b2b5d245dbbe24e5f142d61ff682cab8521471ef49fc67c8b"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/mouth.png",
+          "sha256": "2307981451e41b5c39bb4e12894764fef984810ff9342188979489589f9916d2"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/palm.png",
+          "sha256": "89fc57ac846b5a79bae09027cd973458cc4e247b076481a167f90330dcbc120e"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/skirt_far.png",
+          "sha256": "06f8e0cbc0834c504f72b9e2b969ef8a55392b2ff794c44c260d05d63b02fef3"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/skirt_front.png",
+          "sha256": "566df16b6611d64c572ea427920728f5a630f578a9ff987d59ad111df378fbb1"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/skirt_near.png",
+          "sha256": "df589fd762fa6bf01e4cea9d0c0ec39d922aa9c0e8ba7b04f683d59ca30b090d"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/tail.png",
+          "sha256": "7c491323c6b37c69aaae8da7fd0ff5523d7306659edf4c4d69e2dec52e30254f"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/upper_cross_far.png",
+          "sha256": "0b10b18c8e52fd1c143c22660c45ce9164f3d5994c88a159df2a61e9bc0af529"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/upper_cross_near.png",
+          "sha256": "b4ddd5fe8ecfe2029c5138aa26a2584b0674c6f1eb6caf84fcb0edfdba514796"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/upper_down.png",
+          "sha256": "aee3162f28e4c60584d127f426c585b05566377fcfca24316f047975e4e2c96e"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/upper_reach.png",
+          "sha256": "2e72e872299b711baed96a5f5289678bdd178c57ce232897bc2fb6157d59509f"
+        },
+        {
+          "path": "assets/character/rig/v001/parts/waist.png",
+          "sha256": "f9a6be64a488728c6e9faa89e4c297ad6750934d1939e605a5d27aec0a0a10f7"
+        },
+        {
+          "path": "assets/character/rig/v001/preview/check.json",
+          "sha256": "de3d5a8a6f3033d4ae11b9c4c7e77e2438bb2b26d4ba76d78d503cb96ef8e452"
+        },
+        {
+          "path": "assets/character/rig/v001/preview/idle.png",
+          "sha256": "29179b23859c09b2a37019e2ced553dc2bded6b33f9d3916b712770ba9e1319b"
+        },
+        {
+          "path": "assets/character/rig/v001/preview/open.png",
+          "sha256": "03ee6656b814b6f340427f4922f1e28c4f32a5e738b29f973ad5d169e7712c0e"
+        },
+        {
+          "path": "assets/character/rig/v001/preview/parts.png",
+          "sha256": "ed220ab8502571730c38d30acec0d045b8171f5108684972e3e9c7768227dd01"
+        },
+        {
+          "path": "assets/character/rig/v001/preview/poses.png",
+          "sha256": "b7b895544a6f06ba0ddb455975fe4bb6065a89e55a75a8d946f8ebeb0919571d"
+        },
+        {
+          "path": "assets/character/rig/v001/registration.json",
+          "sha256": "9e06cec9aa666d2ad332ec2740834a4e7d6c4cbf70a8b836d4c54d4cd8624d26"
+        },
+        {
+          "path": "assets/character/rig/v001/source/joints.png",
+          "sha256": "2fce4bdfc17370466e40c6a8f2e5bac1abe58eacd21db11e4ac9f22a8b36e830"
+        },
+        {
+          "path": "assets/character/rig/v001/source/underpaint.png",
+          "sha256": "1224b28c413f3824540ce42644b04d82d383229c4b64445df889f374eaf5742a"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v002",
+      "status": "study",
+      "source": "补齐胸前与肩部遮挡，加入松臂手型和 2.4 秒连续出牌动作。详见 docs/08-motion.md。",
+      "based_on": [
+        "character.rig@v001",
+        "character.battle@v002",
+        "character.battle@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v002/export/regent-study.atlas",
+          "sha256": "b4e92bab2f2c7c050827e34e68e832227448b78dff7f74ee48b5eae6c287b686"
+        },
+        {
+          "path": "assets/character/rig/v002/export/regent-study.json",
+          "sha256": "34c67b23510232659cbca877d695d561aff862c7291a287fff0e92f4e7dd0746"
+        },
+        {
+          "path": "assets/character/rig/v002/export/regent-study.png",
+          "sha256": "71caeb80885dc68f05d717d504047e37a16c2a4318cadcc517a0aa73c81682f3"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/belt.png",
+          "sha256": "3759d06947001dc30c312876231f54278c3138cbb7495a679d258f45bc388db1"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/boot_far.png",
+          "sha256": "ac1aebffa936e04d02d7348d4520ea4e7b40366643c47f80260d70c94aec4814"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/boot_near.png",
+          "sha256": "d6a55cf87259c4fb4827ee5519fef08634292addbf5c6a0755b909f20480930a"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/clip.png",
+          "sha256": "18350cb431ae01ba8bd48eca314e5f8904fd06df9b52c0d71784e68c3842e2e1"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/cowlick.png",
+          "sha256": "d99ab8c61753d881ed11d63ebbad531ca828bdf135f0f246134b1b3710665a41"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/ear.png",
+          "sha256": "b3a89f8b20da62fccd40ea379fc4faf4fee14d138688d3b16c21595ae448fb88"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/eye_far.png",
+          "sha256": "755db6d4507edde3dc79fe48ff11706192d8d903e8d18bcef3ea7aaf9a777b31"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/eye_near.png",
+          "sha256": "d63fb1e01fbaca325bff38d2904edec19f42a57acc9f0f3a75532df2569621c1"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/face.png",
+          "sha256": "ca0d0d76d10c1f73f2e93ac75b03310b65b2ffbe2226ded2d756f4d19ff0990b"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/far_elbow.png",
+          "sha256": "4f2f8ed36931d50d90ea38844b9ce0f6134ca497a46c7305e2c6de004de1ff38"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/far_fore.png",
+          "sha256": "8f85c495ad2bd6e2f2b669bf549e3c245ef8cd506518420f45ae6b016aa0a6c1"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/far_palm.png",
+          "sha256": "a49d294875ed0bcd7b7b0498bb184d9eb6472dbf015d9b85a47864a483bd81f1"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/far_rest.png",
+          "sha256": "d834e8dfc6382ec62068cc5584070ad24ff50294b91c5091e32e5b308fe9ea54"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/far_turn.png",
+          "sha256": "9b25ba45119e1b66858706f7ad27fbd7f7b50858dfdd4b4fdc4017ef5bb6ed08"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/far_upper.png",
+          "sha256": "24de4aece4170ac043eae7ab861ed8c72db40b5a58c460dd804a12d1d191f2f8"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/fringe.png",
+          "sha256": "f4efcd0b206adb969d730478c5a80d5fe16b88943d536ddb9d3adafbb64bdb68"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/hair_back.png",
+          "sha256": "83c7feccec2bb34da213ca13914d3dcb1b91d4b0106a4f036af8d6db7fd482b7"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/hair_overlap.png",
+          "sha256": "517409a7be865842a9491df0c7330aa17c6f4e951b3c559d272737af10198635"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/horn_far.png",
+          "sha256": "600da199d78d490d4562577ef3d82cc8a5a2fb1516b83ccd774d4f247376f0bf"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/horn_near.png",
+          "sha256": "d30a1a72ffb4a55fa0dc77c22b62c1669983a309217f6bb2a0849521ad7a4456"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/leg_far.png",
+          "sha256": "05c2cf63a727345eb27dc20377ba0ca17373ac0fcdd4df1890b194a984351174"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/leg_near.png",
+          "sha256": "b2df48ff636f62f292ee560f9edccaba8a1420ed18186288025752b3660e687a"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/lining.png",
+          "sha256": "c7ffacf5d9abff2dcf35ac6f1d61c63a62e68350eb37113540c1edda7acffb66"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/mantle.png",
+          "sha256": "3a1657cd133aa030b168a0e27200a864f4e2726402d939f8a00d0c5f2c8551cc"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/mouth.png",
+          "sha256": "2307981451e41b5c39bb4e12894764fef984810ff9342188979489589f9916d2"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/near_down.png",
+          "sha256": "c5d93cb7f0adcd255cc66d6560cfbed52f00e37958a69bd8a068d933115cffd3"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/near_elbow.png",
+          "sha256": "4f2f8ed36931d50d90ea38844b9ce0f6134ca497a46c7305e2c6de004de1ff38"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/near_fore.png",
+          "sha256": "8f85c495ad2bd6e2f2b669bf549e3c245ef8cd506518420f45ae6b016aa0a6c1"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/near_rest.png",
+          "sha256": "894e8ba664d299ea797518a86df28fccfe13687b9474697b4a42714736c97111"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/near_turn.png",
+          "sha256": "947554ad3c7d9f7d244c68af65774afd30363031c0f060ffbdace60d9cfd8de1"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/near_upper.png",
+          "sha256": "24de4aece4170ac043eae7ab861ed8c72db40b5a58c460dd804a12d1d191f2f8"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/side_hair.png",
+          "sha256": "20f8f84b0b0a80129fdfc9bbb53d09f9a85f1ed6561cf5d21b33963ea91ab01d"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/skirt_far.png",
+          "sha256": "06f8e0cbc0834c504f72b9e2b969ef8a55392b2ff794c44c260d05d63b02fef3"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/skirt_front.png",
+          "sha256": "566df16b6611d64c572ea427920728f5a630f578a9ff987d59ad111df378fbb1"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/skirt_near.png",
+          "sha256": "df589fd762fa6bf01e4cea9d0c0ec39d922aa9c0e8ba7b04f683d59ca30b090d"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/tail.png",
+          "sha256": "7c491323c6b37c69aaae8da7fd0ff5523d7306659edf4c4d69e2dec52e30254f"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/temple_lock.png",
+          "sha256": "4a807a608eae9297201f6ad312609b49dfdcfd17171c3c4c45c153563e5f153f"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/vest.png",
+          "sha256": "5b979d96c7135bf4a0099912795ad512c747a0d4071990ee6c5c9e52d71a2ee2"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/waist.png",
+          "sha256": "f9a6be64a488728c6e9faa89e4c297ad6750934d1939e605a5d27aec0a0a10f7"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/waist_back.png",
+          "sha256": "d0ff69391b410b47a8dd1c599e6ccd62b8122fe3fa081cc4e7d825dbd0490cc0"
+        },
+        {
+          "path": "assets/character/rig/v002/parts/waist_overlap.png",
+          "sha256": "4d2d9e7555093a770d5b47e7990c5c7c7eb3fccc6db36c72ede81ff812ee978a"
+        },
+        {
+          "path": "assets/character/rig/v002/preview/frames.webp",
+          "sha256": "803991a4fb490c479a9f0f48fe5314bd1db6664c35a6ea248e1fb06e6c9611a8"
+        },
+        {
+          "path": "assets/character/rig/v002/preview/idle.png",
+          "sha256": "c9ae2648986e6eeae7f3a4c937e8205e54884179010f440730a5e62cd9b3e852"
+        },
+        {
+          "path": "assets/character/rig/v002/preview/motion-check.png",
+          "sha256": "7a112a79e34c42322ae80cc1a9403847d5eb00165825fb69d4063ab0a562b258"
+        },
+        {
+          "path": "assets/character/rig/v002/preview/open.png",
+          "sha256": "18d82a9dcd39b677559a5a2bf1b0746717d2726bbccb9f758c5bc421f21fc9d6"
+        },
+        {
+          "path": "assets/character/rig/v002/preview/play.gif",
+          "sha256": "cacb7573911259fb78076bc1bfcbdd4d2fb7412822c9719cf0bf04a97fbf9010"
+        },
+        {
+          "path": "assets/character/rig/v002/preview/play.mp4",
+          "sha256": "a4c0be8fd8b04a0ca1f3e8f6a29be4224295b4379d99602d2ef4f06db2cae1c7"
+        },
+        {
+          "path": "assets/character/rig/v002/preview/underpaint.png",
+          "sha256": "303d205e33f55198fcfa8812b1859be8039dba4f96d5c921df52432880d3d771"
+        },
+        {
+          "path": "assets/character/rig/v002/source/base.png",
+          "sha256": "3947a1b050b385f6b038007bd4c9c698d66aa4784958375c2f63983cfcd4b513"
+        },
+        {
+          "path": "assets/character/rig/v002/source/turn.png",
+          "sha256": "0db8f43ccfe674853646601fc9f7013c89e79813f8524bec349e5f8deb43dd02"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v003",
+      "status": "study",
+      "source": "左手向前推掌，独立袖口和三种手型。详见 docs/08-motion.md。",
+      "based_on": [
+        "character.rig@v002"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v003/export/regent-study.atlas",
+          "sha256": "9c3b2e532a7cbebd8896e5911625a3c80d02a0a726d9de7bf872743825d7db06"
+        },
+        {
+          "path": "assets/character/rig/v003/export/regent-study.json",
+          "sha256": "bbc9618d7d4fa8504c9cab707a6b5fc8c04bdfe1d8018bcffab3c42e72332c06"
+        },
+        {
+          "path": "assets/character/rig/v003/export/regent-study.png",
+          "sha256": "d310d6e25250958d0793183062a2379ccc50d1230bf7adf6ea2dda7fb0d03217"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/belt.png",
+          "sha256": "3759d06947001dc30c312876231f54278c3138cbb7495a679d258f45bc388db1"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/boot_far.png",
+          "sha256": "ac1aebffa936e04d02d7348d4520ea4e7b40366643c47f80260d70c94aec4814"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/boot_near.png",
+          "sha256": "d6a55cf87259c4fb4827ee5519fef08634292addbf5c6a0755b909f20480930a"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/clip.png",
+          "sha256": "18350cb431ae01ba8bd48eca314e5f8904fd06df9b52c0d71784e68c3842e2e1"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/cowlick.png",
+          "sha256": "d99ab8c61753d881ed11d63ebbad531ca828bdf135f0f246134b1b3710665a41"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/cuff.png",
+          "sha256": "97c362425767501b875d7ccf198e4e487ee170ca68a81dccdfc63a9122f28984"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/ear.png",
+          "sha256": "b3a89f8b20da62fccd40ea379fc4faf4fee14d138688d3b16c21595ae448fb88"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/eye_far.png",
+          "sha256": "755db6d4507edde3dc79fe48ff11706192d8d903e8d18bcef3ea7aaf9a777b31"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/eye_near.png",
+          "sha256": "d63fb1e01fbaca325bff38d2904edec19f42a57acc9f0f3a75532df2569621c1"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/face.png",
+          "sha256": "ca0d0d76d10c1f73f2e93ac75b03310b65b2ffbe2226ded2d756f4d19ff0990b"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/far_elbow.png",
+          "sha256": "4f2f8ed36931d50d90ea38844b9ce0f6134ca497a46c7305e2c6de004de1ff38"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/far_fore.png",
+          "sha256": "8f85c495ad2bd6e2f2b669bf549e3c245ef8cd506518420f45ae6b016aa0a6c1"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/far_rest.png",
+          "sha256": "d834e8dfc6382ec62068cc5584070ad24ff50294b91c5091e32e5b308fe9ea54"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/far_upper.png",
+          "sha256": "24de4aece4170ac043eae7ab861ed8c72db40b5a58c460dd804a12d1d191f2f8"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/fringe.png",
+          "sha256": "f4efcd0b206adb969d730478c5a80d5fe16b88943d536ddb9d3adafbb64bdb68"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/hair_back.png",
+          "sha256": "83c7feccec2bb34da213ca13914d3dcb1b91d4b0106a4f036af8d6db7fd482b7"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/hair_overlap.png",
+          "sha256": "517409a7be865842a9491df0c7330aa17c6f4e951b3c559d272737af10198635"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/horn_far.png",
+          "sha256": "600da199d78d490d4562577ef3d82cc8a5a2fb1516b83ccd774d4f247376f0bf"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/horn_near.png",
+          "sha256": "d30a1a72ffb4a55fa0dc77c22b62c1669983a309217f6bb2a0849521ad7a4456"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/leg_far.png",
+          "sha256": "05c2cf63a727345eb27dc20377ba0ca17373ac0fcdd4df1890b194a984351174"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/leg_near.png",
+          "sha256": "b2df48ff636f62f292ee560f9edccaba8a1420ed18186288025752b3660e687a"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/lift.png",
+          "sha256": "fe01649229883eeae3b92ea09d89df2bb4fdd3e3a705875858da24f89bd27d3d"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/lining.png",
+          "sha256": "c7ffacf5d9abff2dcf35ac6f1d61c63a62e68350eb37113540c1edda7acffb66"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/mantle.png",
+          "sha256": "3a1657cd133aa030b168a0e27200a864f4e2726402d939f8a00d0c5f2c8551cc"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/mouth.png",
+          "sha256": "2307981451e41b5c39bb4e12894764fef984810ff9342188979489589f9916d2"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/near_down.png",
+          "sha256": "c5d93cb7f0adcd255cc66d6560cfbed52f00e37958a69bd8a068d933115cffd3"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/near_elbow.png",
+          "sha256": "4f2f8ed36931d50d90ea38844b9ce0f6134ca497a46c7305e2c6de004de1ff38"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/near_fore.png",
+          "sha256": "8f85c495ad2bd6e2f2b669bf549e3c245ef8cd506518420f45ae6b016aa0a6c1"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/near_rest.png",
+          "sha256": "894e8ba664d299ea797518a86df28fccfe13687b9474697b4a42714736c97111"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/near_turn.png",
+          "sha256": "947554ad3c7d9f7d244c68af65774afd30363031c0f060ffbdace60d9cfd8de1"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/near_upper.png",
+          "sha256": "24de4aece4170ac043eae7ab861ed8c72db40b5a58c460dd804a12d1d191f2f8"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/push.png",
+          "sha256": "d6ca680c744e05c1c07ad2b40b0f24e0149d798f7f6fe70eaa80d074e8ccc369"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/side_hair.png",
+          "sha256": "20f8f84b0b0a80129fdfc9bbb53d09f9a85f1ed6561cf5d21b33963ea91ab01d"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/skirt_far.png",
+          "sha256": "06f8e0cbc0834c504f72b9e2b969ef8a55392b2ff794c44c260d05d63b02fef3"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/skirt_front.png",
+          "sha256": "566df16b6611d64c572ea427920728f5a630f578a9ff987d59ad111df378fbb1"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/skirt_near.png",
+          "sha256": "df589fd762fa6bf01e4cea9d0c0ec39d922aa9c0e8ba7b04f683d59ca30b090d"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/tail.png",
+          "sha256": "7c491323c6b37c69aaae8da7fd0ff5523d7306659edf4c4d69e2dec52e30254f"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/temple_lock.png",
+          "sha256": "4a807a608eae9297201f6ad312609b49dfdcfd17171c3c4c45c153563e5f153f"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/vest.png",
+          "sha256": "5b979d96c7135bf4a0099912795ad512c747a0d4071990ee6c5c9e52d71a2ee2"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/waist.png",
+          "sha256": "f9a6be64a488728c6e9faa89e4c297ad6750934d1939e605a5d27aec0a0a10f7"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/waist_back.png",
+          "sha256": "d0ff69391b410b47a8dd1c599e6ccd62b8122fe3fa081cc4e7d825dbd0490cc0"
+        },
+        {
+          "path": "assets/character/rig/v003/parts/waist_overlap.png",
+          "sha256": "4d2d9e7555093a770d5b47e7990c5c7c7eb3fccc6db36c72ede81ff812ee978a"
+        },
+        {
+          "path": "assets/character/rig/v003/preview/frames.webp",
+          "sha256": "cee7bccd7b5fad09aca61573e35100f6934775fe0087b2e0bfb34de5d6d8e0ea"
+        },
+        {
+          "path": "assets/character/rig/v003/preview/idle.png",
+          "sha256": "e1abf77d123843cc9b33786c86403b792203b62033ec09bd6941cb2f073a9fff"
+        },
+        {
+          "path": "assets/character/rig/v003/preview/motion-check.png",
+          "sha256": "4ab5c063713b51f430c26ebf7aec2bb27d09e0b3b76fa4c030599140c7f43bf1"
+        },
+        {
+          "path": "assets/character/rig/v003/preview/open.png",
+          "sha256": "0afae5b48918bcef695f8da3cc7e967caf91b2919305f40d144cfeafcd87a79e"
+        },
+        {
+          "path": "assets/character/rig/v003/preview/play.gif",
+          "sha256": "f0450a9bf9fc4e7b29c0e2bda1bf742e0a41e294c45b8c91514da319ce84803b"
+        },
+        {
+          "path": "assets/character/rig/v003/preview/play.mp4",
+          "sha256": "b717117a9de10abce02ea45077eb999ce28e39b1d33d12668de33dfc97715893"
+        },
+        {
+          "path": "assets/character/rig/v003/preview/underpaint.png",
+          "sha256": "303d205e33f55198fcfa8812b1859be8039dba4f96d5c921df52432880d3d771"
+        },
+        {
+          "path": "assets/character/rig/v003/source/hands.png",
+          "sha256": "43980f33961dabca88bf48a550e1108fa7e0b62ffad1cefce2f044b3cc514b2d"
+        }
+      ]
     }
   ],
   "selections": []

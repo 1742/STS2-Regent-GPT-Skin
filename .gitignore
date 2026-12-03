@@ -9,3 +9,8 @@ design/*.png
 
 # Local research viewer embeds third-party reference textures.
 /design/rig-study.html
+
+# Keep production assets local. Track only the manifest and Godot exclusion.
+/assets/*
+!/assets/.gdignore
+!/assets/catalog.json
