@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 与储君 · Spine 拆件册</title>
+<style>
+body{margin:0 auto;max-width:1180px;padding:3vw;background:#f6f5ef;color:#192e37;font:16px/1.7 system-ui,sans-serif}small,b{color:#087666}h1{font-size:clamp(26px,4vw,44px);margin:5px 0}h2{margin:10px 0}header,details,article{background:white;border:1px solid #d9ded8;border-radius:12px;padding:16px;margin:12px 0}summary{cursor:pointer;font-weight:650}input,select{font:inherit;padding:7px;border:1px solid #98aba7;border-radius:6px;max-width:100%}nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:#f6f5ef;padding:12px 0;z-index:1}section.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}article{margin:0;overflow-wrap:anywhere;font-size:14px}canvas{width:100%;background:#303b48;border-radius:7px}pre{overflow:auto;font:14px/1.85 Consolas,monospace}p{max-width:82ch}code{color:#904321}label{white-space:nowrap}
+</style>
+<small>STS 2　 /　 SPINE 4.2　 /　战斗角色</small><h1>Claude 与储君的骨骼拆件册</h1>
+<header>先看 Claude 的 <b>hair_back_outer</b>，再看 <b>face</b>。两者都是加权网格，一张用 216 个顶点表现长发弯曲，另一张只用四角跟随头部。切到储君可查看王座、随从和手指拆件。</header>
+<details><summary>制作笔记 · GPT 立绘怎么拆</summary>
+<p>建议先画面向右侧的战斗姿势，确定悬浮高度、头部轮廓、施法手和星核的位置。按前后遮挡拆图，所有图层保留同一画布原点。补齐刘海后的额头、袖口下的手腕、肩后长发、披风后的躯干。用抬臂、低头、后仰三种极限姿态检查露缝。</p>
+<p>脸底一张，左右眼白、虹膜、眼睑分层，另画闭眼和嘴型。角与冠饰随头。后发分内外两束，侧发独立，长束配三至四节骨链。披风和裙摆按运动方向分区。躯干跨髋、脊、胸加权。手臂分上臂、前臂、袖口、手，补放松、托举、指向三种手型。透视变化大时换图。</p>
+<p>原版主场景保留 Visuals、Bounds、IntentPos、CenterPos 与 NRegentVfx 的节点路径。保留 shadow 插槽和四个粒子挂点。先测 idle_loop、attack、attack_sovereign、cast、hurt、die，再补低血、放松和其他状态。对照动作页检查事件，特别是普通攻击连打和死亡被打断。</p>
+<p>复现时在工程根目录执行 <code>npm install --prefix .godot/rig-analysis --ignore-scripts @esotericsoftware/spine-core@4.2.120</code>，再执行 <code>node tools/inspect-rigs.mjs</code>。本页内含参考贴图，仅供本地研究。动作页展示导出数据，未模拟游戏混合、物理和脚本特效。</p></details>
+<nav><select id="rig"><option value="claude">Claude · 主体</option><option value="regent">储君 · 主体</option><option value="regent_weapon">储君 · 普攻特效</option></select>
+<select id="mode"><option>拆件</option><option>骨骼树</option><option>动作与事件</option><option>插槽顺序</option></select>
+<input id="q" placeholder="搜索名称、骨骼或事件"><label><input type="checkbox" checked id="simple">简化 Claude 特效</label></nav>
+<div id="stats"></div><section id="out"></section>
+<script>
+const rigs=/*DATA*/null;
+const $=id=>document.getElementById(id),out=$('out'),images={};
+function add(parent,tag,t){let e=document.createElement(tag);e.textContent=t??'';parent.append(e);return e}
+async function show(){
+ const id=$('rig').value,r=rigs[id],m=$('mode').selectedIndex,s=$('q').value.trim().toLowerCase(),match=x=>x.toLowerCase().includes(s);
+ const simple=id==='claude'&&$('simple').checked&&!s,hide=n=>simple&&/^(px_|fx_)|[+]/.test(n);
+ out.replaceChildren();out.className=m?'':'grid';
+ $('stats').textContent='Spine '+r.version+'　'+r.bones.length+' 骨骼　'+r.slots.length+' 插槽　'+r.parts.length+' 附件　'+r.regions.length+' 图块　'+r.animations.length+' 动作（全量）';
+ if(!m){
+ const img=images[id]??=new Image();if(!img.src)img.src=r.image;if(!img.complete)await new Promise((ok,no)=>{img.addEventListener('load',ok);img.addEventListener('error',no)});if($('rig').value!==id||$('mode').selectedIndex!==m)return;
+ out.replaceChildren();
+ for(const p of r.regions){
+ const parts=r.parts.filter(a=>a.path===p.name),bones=[...new Set(parts.flatMap(a=>a.influences.length?a.influences:[r.slots.find(b=>b.name===a.slot).bone]))];
+ if(hide(p.name)||!match([p.name,...bones,...parts.map(a=>a.slot)].join(' ')))continue;
+ const a=add(out,'article'),c=add(a,'canvas');c.width=420;c.height=310;
+ const g=c.getContext('2d'),w=p.width,h=p.height,k=Math.min(390/w,280/h),rot=p.degrees===90;
+ g.translate(210,155);g.scale(k,k);if(rot)g.rotate(Math.PI/2);
+ const W=rot?h:w,H=rot?w:h;g.drawImage(img,p.x,p.y,W,H,-W/2,-H/2,W,H);
+ add(a,'b',p.name);add(a,'div',w+' × '+h+' px　'+(parts[0]?.vertices?parts[0].vertices+' 顶点':'矩形或未绑定'));
+ add(a,'div','关联骨骼　'+bones.join(' · '));add(a,'small','插槽　'+parts.map(v=>v.slot).join(' · '));
+ }}
+ if(m===1){
+ const pre=add(out,'pre','局部坐标 (x, y)　旋转角度　骨长\n');
+ function walk(parent,prefix){for(const b of r.bones.filter(b=>b.parent===parent)){
+ if(!hide(b.name)&&match(b.name+' '+b.parent))pre.textContent+=prefix+b.name+'  ('+b.x.toFixed(1)+', '+b.y.toFixed(1)+')  '+b.rotation.toFixed(1)+'°  '+b.length.toFixed(1)+'\n';walk(b.name,prefix+'   ')}}
+ walk(undefined,'');add(out,'p',['IK','变换','路径','物理'].map((k,i)=>k+'　'+(r.constraints[i].join(', ')||'无')).join('　/　'));
+ }
+ if(m===2)for(const a of r.animations){
+ const ev=a.timelines.flatMap(t=>t.events||[]).map(([time,n])=>time+'s '+n).join('　');
+ if(!match(a.name+' '+ev+' '+a.timelines.map(t=>t.bone||t.slot).join(' ')))continue;
+ const d=add(out,'details');add(d,'summary',a.name+'　'+a.duration+' s　'+a.timelines.length+' 条时间线　'+ev);
+ d.ontoggle=()=>{if(d.open&&!d.querySelector('pre'))add(d,'pre',a.timelines.map(t=>[t.bone||t.slot||'—',t.type,t.keys+'  个关键帧',t.attachments?.join(' → ')].join('　')).join('\n'))};
+ }
+ if(m===3)add(out,'pre',r.slots.map((v,i)=>[i,v.name,v.bone,v.initial||'空'].join('　')).filter((v,i)=>!hide(r.slots[i].name)&&match(v)).join('\n'));
+}
+for(const id of ['rig','mode','q','simple'])$(id).oninput=()=>show().catch(e=>out.textContent=e.message);
+if(rigs)show().catch(e=>out.textContent=e.message);else out.textContent='请运行 node tools/inspect-rigs.mjs 生成 design/rig-study.html';
+</script></html>
+
+

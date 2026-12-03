@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "character.design",
+      "version": "v001",
+      "status": "reference",
+      "source": "用户提供，改自 ZipZipPipe 的 GPT 娘设定。忽略武器。",
+      "files": [
+        {
+          "path": "design/GPT-Redesign.png",
+          "sha256": "3673f5b4b8f06e0015857a390b3f4451f89a6313916c721119d1aea8aaafe0f8"
+        }
+      ]
+    },
+    {
+      "id": "concept.star_chart",
+      "version": "v001",
+      "status": "study",
+      "source": "AI 生成的待机与天龙座演出探索，未经定稿。",
+      "based_on": [
+        "character.design@v001"
+      ],
+      "files": [
+        {
+          "path": "design/GPT-StarChart-concept.png",
+          "sha256": "48a5a34237297bf5cc996f866f08d01e20ad58eaecb3ae404946d48ca5079668"
+        }
+      ]
+    }
+  ],
+  "selections": []
+}

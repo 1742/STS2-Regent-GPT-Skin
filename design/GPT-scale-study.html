@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银龙与星图 · 战斗尺寸对照</title>
+<style>
+body{background:#14181e;color:#f5f1e7;font:16px/1.65 system-ui;margin:3vw auto;width:94vw}h1{font-size:26px}p,small{color:#c2c9d4}button{font:inherit;background:#262d39;color:white;border:1px solid #656c76;border-radius:6px;padding:5px 14px;margin:3px;cursor:pointer}button[aria-pressed=true]{background:#eadcba;color:#17202b}section{overflow:auto}figure{margin:16px 0}figcaption{margin:5px 0}div{background-repeat:no-repeat}#ref{background-image:url('../references/claude-exhibition/局内-2分31秒.png')}#idle,#cast{background-image:url('GPT-StarChart-concept.png')}aside{display:flex;gap:16px;align-items:start}img{display:block;background:white}b{color:#eadcba}
+</style>
+<h1>银龙与星图　·　战斗尺寸对照</h1>
+<p>左侧是原设定缩略图，保留整张原稿。右侧依次是 Claude 实机截图、GPT 待机与施法概念图。按角尖到鞋底约等于 Claude 头顶到鞋底的高度对齐。各画面独立裁取，场景和界面未合成。</p>
+<nav></nav><p id="note"></p>
+<section><aside><figure><figcaption>原设定</figcaption><img src="GPT-Redesign.png" alt="原设定"></figure><main><figure><figcaption>Claude　实机参照</figcaption><div id="ref"></div></figure><figure><figcaption>GPT　待机</figcaption><div id="idle"></div></figure><figure><figcaption>GPT　天龙座展开</figcaption><div id="cast"></div></figure></main></aside></section>
+<small>按浏览器 CSS 像素显示。建议浏览器缩放设为 100%，系统显示缩放也会影响物理尺寸。概念图未经过游戏渲染。</small>
+<script>
+function show(h){
+ const k=h/1080,s=300*k/480,px=x=>x+'px';
+ document.querySelector('img').style.height=px(300*k);
+ for(const [id,w,H,bw,x,y] of [['ref',1536*s,510*s,1920*k,-260*k,-417*k],['idle',1536*s,510*s,1536*s,0,0],['cast',1536*s,510*s,1536*s,0,-514*s]]){
+ Object.assign(document.getElementById(id).style,{width:px(w),height:px(H),backgroundSize:px(bw)+' auto',backgroundPosition:px(x)+' '+px(y)})}
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value==h));
+ document.getElementById('note').textContent='角色约 '+Math.round(300*k)+' CSS 像素高。留意眉眼、双角之间的空隙、尾巴与裙摆的分界，以及星图缩小后最先消失的线条。';
+}
+for(const h of [720,900,1080,1440]){let b=document.createElement('button');b.value=h;b.textContent=h+'p';b.onclick=()=>show(h);document.querySelector('nav').append(b)}show(1080)
+</script></html>

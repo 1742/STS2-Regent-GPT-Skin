@@ -6,3 +6,6 @@
 
 references
 design/*.png
+
+# Local research viewer embeds third-party reference textures.
+/design/rig-study.html
