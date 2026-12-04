@@ -56,13 +56,16 @@ internal static class CombatTest
             GD.Print("[test] combat modal ",NModalContainer.Instance?.OpenModal?.GetType().Name);
             var combat=CombatManager.Instance.DebugOnlyGetState()!;
             GD.Print("[test] hand ",string.Join(",",player.PlayerCombatState!.Hand.Cards.Select(c=>c.Id.Entry)));
-            var targets=new[]{typeof(StrikeRegent),typeof(DefendRegent)};
+            bool far=System.Environment.GetEnvironmentVariable("GPT_REGENT_FAR")=="1";
+            var targets=far?new[]{typeof(StrikeRegent),typeof(DefendRegent),typeof(DefendRegent)}
+                           :new[]{typeof(StrikeRegent),typeof(DefendRegent)};
             var layer=tree.Root.FindChild("GPTRegent",true,false) ?? throw new Exception("Skin missing");
             var state=layer.GetNode("Body").Call("get_animation_state").AsGodotObject();
             double previous=-1;
             int next=0,frame=0;
             var start=Time.GetTicksMsec();
             double due=0;
+            bool attackShot=false,guardShot=false;
             using var times=new StreamWriter(Path.Combine(path,"times.txt"));
             while(true)
             {
@@ -76,23 +79,34 @@ internal static class CombatTest
                     state.Call("get_num_tracks").AsInt32()!=1)
                     throw new Exception("Expected uninterrupted idle_loop on track 0 only");
                 previous=elapsed;
-                if(next<2 && t>=12+next*4)
+                if(next<targets.Length && t>=2+next*3)
                 {
                     var card=player.PlayerCombatState.Hand.Cards.First(c=>c.GetType()==targets[next]);
-                    var enemy=combat.HittableEnemies.First();
+                    var enemy=far?combat.HittableEnemies.Last():combat.HittableEnemies.First();
                     var target=next==0?enemy:null;
                     GD.Print("[test] request ",card.Id.Entry," at ",t," accepted ",card.TryManualPlay(target));
                     next++;
                 }
                 if(frame==0)Shot("idle");
-                if(t>=13 && !File.Exists(Path.Combine(path,"attack.png")))Shot("attack");
-                if(t>=17 && !File.Exists(Path.Combine(path,"defend.png")))Shot("defend");
+                foreach(var (name,stamp) in BattleEffects.Events)
+                {
+                    var since=Time.GetTicksMsec()-stamp;
+                    if(!attackShot && name.StartsWith("hit ") && since>=28){Shot("attack");attackShot=true;}
+                    if(!guardShot && name=="guard" && since>=140){Shot("defend");guardShot=true;}
+                }
                 using var im=tree.Root.GetTexture().GetImage();
                 if(im.SaveJpg(Path.Combine(path,$"f{frame:D5}.jpg"),.94f)!=Error.Ok)throw new IOException("frame");
                 times.WriteLine(t.ToString("F4",System.Globalization.CultureInfo.InvariantCulture));
-                frame++;due+=.04;
-                if(t>=20)break;
+                frame++;due+=1.0/60;
+                if(t>=13)break;
             }
+            var events=BattleEffects.Events;
+            if(!attackShot || !guardShot || events.Count(e=>e.Name=="launch")!=1 ||
+               events.Count(e=>e.Name.StartsWith("hit "))!=1 ||
+               events.Count(e=>e.Name=="guard")!=targets.Length-1 ||
+               events.Count(e=>e.Name=="matched block sprite")!=targets.Length-1 ||
+               layer.GetNode("SkyBack").GetChildCount()!=0 || layer.GetNode("SkyFront").GetChildCount()!=0)
+                throw new Exception("Missing, duplicate or lingering effects");
             if(previous<12 || !CombatManager.Instance.History.CardPlaysFinished.Select(e=>e.CardPlay.Card.GetType()).SequenceEqual(targets))
                 throw new Exception("Expected one full idle cycle and both completed cards");
             GD.Print("[test] uninterrupted idle_loop, track time ",previous);

@@ -1651,6 +1651,136 @@
           "sha256": "6e00e26e36941918e6e5475aada91e0cd1840dacf0d269a9cc48a39f198c673a"
         }
       ]
+    },
+    {
+      "id": "game.GPTRegent",
+      "version": "0.1.4",
+      "status": "study",
+      "source": "储君基础打击和防御实战接入。普通安装包和独立离线测试录像，见 docs/09-game.md。",
+      "based_on": [
+        "character.rig@v006",
+        "vfx.strike@v005",
+        "vfx.guard@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/game/0.1.4/GPTRegent-0.1.4.zip",
+          "sha256": "8ece6777213ffaf68c70adb7ee483bbe2507f5975bc7bfc3618868566cf83f1c"
+        },
+        {
+          "path": "assets/game/0.1.4/combat.mp4",
+          "sha256": "49d781b46b54ba8ff010ebe30fcbda08d3658d98cc1e9c512dea3873613e54f3"
+        },
+        {
+          "path": "assets/game/0.1.4/far/attack.png",
+          "sha256": "03b56c6f2a8b3ee5d2b53b49ddba663d600db0b778c6bf519f77c1b36466e8d1"
+        },
+        {
+          "path": "assets/game/0.1.4/far/combat.mp4",
+          "sha256": "344466523db71534d13c9fab3f9b4d3e0301917f7df45142b763596cf6d5cca7"
+        },
+        {
+          "path": "assets/game/0.1.4/far/defend.png",
+          "sha256": "d4e6b0839158309995b414821af841c11a79343158647b64d13a6611c8e1349f"
+        },
+        {
+          "path": "assets/game/0.1.4/far/idle.png",
+          "sha256": "dae0360a00806b1e4277ccf0232392debf3fbf5718822bfef79517faa4473f06"
+        },
+        {
+          "path": "assets/game/0.1.4/far/return.png",
+          "sha256": "6b3f7eff4961c4d5d57f5131c3e5eeb36015545ccd3f6c5a0a7fc740338fed0f"
+        },
+        {
+          "path": "assets/game/0.1.4/near/attack.png",
+          "sha256": "9a87bd975c10f530366086ef4fcd3960d1389ccee29028e5a7695b06856dc046"
+        },
+        {
+          "path": "assets/game/0.1.4/near/combat.mp4",
+          "sha256": "dbd6471f0745c37af432b259f8fb0f95a7b10e5f152d64f9120ec9fbbead62b7"
+        },
+        {
+          "path": "assets/game/0.1.4/near/defend.png",
+          "sha256": "0dce8b174bb89019ef1d4b08e37249472cdbb221b09c3245a8456f8310b33fed"
+        },
+        {
+          "path": "assets/game/0.1.4/near/idle.png",
+          "sha256": "5fb491fac883e22c27e18614f69c641be9c0961d66048452ce7bc5915743c714"
+        },
+        {
+          "path": "assets/game/0.1.4/near/return.png",
+          "sha256": "f2caa21de36aaca1c25d86c61a09f4d1a3c5daae15d773382b5883614c3a8237"
+        },
+        {
+          "path": "assets/game/0.1.4/slow.gif",
+          "sha256": "984be5242d9d24e90227738be8ec61a3379ebec2b77d4be1a056df565123d765"
+        }
+      ]
+    },
+    {
+      "id": "game.GPTRegent",
+      "version": "0.1.5",
+      "status": "study",
+      "source": "打击恢复预览轨迹，允许卡面遮挡。普通安装包和独立离线测试录像，见 docs/09-game.md。",
+      "based_on": [
+        "character.rig@v006",
+        "vfx.strike@v005",
+        "vfx.guard@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/game/0.1.5/GPTRegent-0.1.5.zip",
+          "sha256": "b70a713fb929c699b97ad8bdaf2158c185cf873c6b6dfe0ac2aa4c7daef957b9"
+        },
+        {
+          "path": "assets/game/0.1.5/combat.mp4",
+          "sha256": "ed34990e5c8e60e45b67676f797d847c6056faec1fd19363a57f79e8d3df5359"
+        },
+        {
+          "path": "assets/game/0.1.5/far/attack.png",
+          "sha256": "90d04fca94e2106bc35c6e3ce6f7018eed191cdd779aeace25c769a89e20b019"
+        },
+        {
+          "path": "assets/game/0.1.5/far/combat.mp4",
+          "sha256": "83f380c198ccac97c9d6d9b3724f5d69947af9b8eab08affbcea951a56adf412"
+        },
+        {
+          "path": "assets/game/0.1.5/far/defend.png",
+          "sha256": "64d474a9c16f2f4f1d962d196292cdd920fc363a0f6554fa1a87ab6dcfe798ba"
+        },
+        {
+          "path": "assets/game/0.1.5/far/idle.png",
+          "sha256": "e677013e1283c848a818a769785399d7ef4e3ca84d77645071c6c03014bc1d5f"
+        },
+        {
+          "path": "assets/game/0.1.5/far/return.png",
+          "sha256": "ee94291f9bf0950591a7f51ae5bc7a36edadb0dfbf663b08c926f3b3b8b324fe"
+        },
+        {
+          "path": "assets/game/0.1.5/near/attack.png",
+          "sha256": "8d6f9379d3d811feaf830709481a84c4f73f5a24e4ef434f942c666a4f1bb541"
+        },
+        {
+          "path": "assets/game/0.1.5/near/combat.mp4",
+          "sha256": "670b7b7c59060f7e941b075dc676259af4552c224119808cfcaf423e7937984a"
+        },
+        {
+          "path": "assets/game/0.1.5/near/defend.png",
+          "sha256": "b23179eb500d738022d75d759b4c6b5a7893c6c3191d9196f2cd8c0599c4308b"
+        },
+        {
+          "path": "assets/game/0.1.5/near/idle.png",
+          "sha256": "62d27d78fe9e01d7f0fbadeb0e954fcd09760a112574735638a2f332f6ad5ee4"
+        },
+        {
+          "path": "assets/game/0.1.5/near/return.png",
+          "sha256": "1f96c343c9833c55cc153d7868d4137941d40a8771e0ad149f965251409c340d"
+        },
+        {
+          "path": "assets/game/0.1.5/slow.gif",
+          "sha256": "9acfdb5e80b30838d1db2275d6f33ca8e8f6bde3b7c65ce25e21283a5539c010"
+        }
+      ]
     }
   ],
   "selections": []

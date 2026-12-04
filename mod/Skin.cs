@@ -19,7 +19,8 @@ public static class Skin
             if (node is NCreature creature && creature.Entity?.Player?.Character is Regent)
                 Callable.From(() => Attach(creature)).CallDeferred();
         };
-        GD.Print("[GPTRegent] v006 idle only");
+        BattleEffects.Init();
+        GD.Print("[GPTRegent] v006 idle + strike v005 / guard v004");
 #if COMBAT_TEST
         CombatTest.Start(tree);
 #endif
@@ -72,6 +73,7 @@ public static class Skin
             };
             original.Modulate = Colors.Transparent;
             GD.Print("[GPTRegent] attached ",body.GetPath());
+            BattleEffects.Attach(creature,layer,body);
         }
         catch (Exception e)
         {

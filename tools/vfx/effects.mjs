@@ -94,7 +94,13 @@ function ribbon(fn,a,b,width,color){
 }
 // v005 keeps the v001 compass construction. Only the launch, palette and
 // impact accents change. The flight is rendered behind the actor throughout.
-function strike(t,far,back=false,raised=false){
+function movingStar(x,y,launch){
+ halo(x,y,45,'#c49dc9',.68);halo(x,y,24,ice,.86);
+ circle(x,y,12,launch*7,launch*7+1.5,gold,1.2);
+ circle(x,y,12,launch*7+Math.PI,launch*7+Math.PI+1.5,gold,1.2);
+ star(x,y,16+3*Math.sin(launch*16),white);
+}
+function strike(t,far,back=false,raised=false,originOnly=false){
  if(t<(raised?-.4:0)||t>.72)return;
  const X=far?1030:819,Y=far?420:406,A=raised?242:370,B=raised?338:350;
  const age=t-hit,travel=cl((t-.045)/(hit-.045));
@@ -121,6 +127,7 @@ function strike(t,far,back=false,raised=false){
    }
    star(A,B,9+10*Math.exp(-((launch-.095)**2)/.001),gold);
   });
+  if(originOnly)return;
   if(f>0)alpha(1-ease(age/.215),()=>{
    const tail=Math.max(0,f-(far?.45:.55)*(1-ease(age/.215)));
    alpha(.61,()=>{g.setLineDash([19,6,2,5]);path(arc(flight,0,f),gold,.95);g.setLineDash([])});
@@ -128,10 +135,7 @@ function strike(t,far,back=false,raised=false){
    ribbon(flight,tail,f,q=>9*q,'#d9bddc');
    ribbon(flight,tail,f,q=>4*q,white);
    const [x,y]=flight(f);
-   halo(x,y,45,tint,.68);halo(x,y,24,ice,.86);
-   circle(x,y,12,launch*7,launch*7+1.5,gold,1.2);
-   circle(x,y,12,launch*7+Math.PI,launch*7+Math.PI+1.5,gold,1.2);
-   star(x,y,16+3*Math.sin(launch*16),white);
+   movingStar(x,y,launch);
    for(let i=1;i<=10;i++){
     const q=f-i*.032;if(q<tail)break;
     const [px,py]=flight(q);star(px,py+Math.sin(i*7)*i*1.55,i%3?1.5:3.6,i%2?gold:ice);
@@ -230,5 +234,6 @@ function strike(t,far,back=false,raised=false){
   }
  });
 }
-return {guard:effect,strike,raisedStrike:(t,far,back)=>strike(t,far,back,true),ease};
+return {guard:effect,strike,raisedStrike:(t,far,back)=>strike(t,far,back,true),ease,
+ launch:t=>strike(t-.4,false,true,true,true),movingStar};
 }

@@ -4,9 +4,11 @@
 
 ## 当前状态 · 2026-12-04
 
-**新版 0.1.3 使用 [v012 灰紫眼立绘](assets/character/battle/v012/source/idle.png) 和 rig/v006。** [播放待机](design/GPT-idle.html) · [12 秒视频](assets/character/rig/v006/preview/idle.mp4) · [Spine 拆件包](assets/character/rig/v006/Spine-v006.zip) · [游戏安装包](assets/character/rig/v006/combat/GPTRegent-v006.zip)。加大后发与裙摆摆幅，双眼同步眨动。已通过原生 Spine 播放检查，未覆盖本机安装或进行新版实战验证。
+**0.1.5 的打击星轨沿用预览曲线，允许卡面短暂遮挡。** [实战录像](assets/game/0.1.5/combat.mp4) · [半速动图](assets/game/0.1.5/slow.gif) · [安装包](assets/game/0.1.5/GPTRegent-0.1.5.zip) · [接入与实测](docs/09-game.md)
 
-[攻防动态预览](design/GPT-combat.html)默认使用 v012 立绘和 rig/v006 待机。打击 v005 回到第一版双弧风格，四芒星从背后升起，俯冲后在交点闪亮。沿用月白、灰紫和淡金的防御 v004。按 V 可切换旧版。仅供本地预览，未修改游戏包。[制作记录](docs/02-celestial-art.md) · [攻防交替视频](assets/vfx/compare/v005/compare.mp4)
+角色使用 [v012 灰紫眼立绘](assets/character/battle/v012/source/idle.png) 和 rig/v006。战斗中只播放 12 秒抱胸待机，沿用原版卡面。近、远目标打击和连续防御已在独立离线局验证。[播放待机](design/GPT-idle.html) · [Spine 拆件包](assets/character/rig/v006/Spine-v006.zip)
+
+[本地攻防预览](design/GPT-combat.html)保留打击 v005 与防御 v004 的设计时序，按 V 可切换历史版本。游戏版随实际结算压缩起手。[制作记录](docs/02-celestial-art.md)
 
 [攻防特效 v003 静态选型](design/GPT-vfx-v003.html)保留「平涂作图弧」与「夜空裁片」两套探索。
 
@@ -28,7 +30,7 @@
 
 ## 首轮范围
 
-先做一个角色主包，沿用原版卡面。建议先用打击和防御验证两种星图演出。
+先做一个角色主包，沿用原版卡面。已用打击和防御验证两种星图演出。
 
 ## 按任务阅读
 
@@ -55,6 +57,6 @@
 
 ## 给新对话的简短交接
 
-> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。当前制作包采用 battle/v012 和 rig/v006，只保留抱胸待机及原版卡面。新版已验证原生播放，实战记录仍为 v005。Claude 是同源角色设计的技术与完成度参考。新增资产按专题 06 管理版本。
+> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。当前制作包采用 battle/v012 和 rig/v006，只保留抱胸待机及原版卡面。0.1.5 已接入打击 v005 和防御 v004，详见专题 09。Claude 是同源角色设计的技术与完成度参考。新增资产按专题 06 管理版本。
 
 文档中的“已确认”指用户明确表达的方向，“已解析”指本地文件或代码证据，“建议”仍可讨论。每次有关键决定时，在对应专题更新依据和结果。

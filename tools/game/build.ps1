@@ -15,6 +15,8 @@ Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/m
 Copy-Item "$PSScriptRoot/pack.gd" $project
 node "$PSScriptRoot/atlas.mjs" "$root" "$project"
 if($LASTEXITCODE){throw 'Atlas failed'}
+node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
+if($LASTEXITCODE){throw 'Effect sheets failed'}
 $import="$project/gpt_regent/regent-study.png.import"
 if(!(Test-Path $import)){
     & $Godot --headless --path $project --import
