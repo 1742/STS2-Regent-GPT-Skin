@@ -1,0 +1,28 @@
+param([switch]$Smoke,
+    [string]$Game='F:\Steam\steamapps\common\Slay the Spire 2',
+    [string]$Godot='F:\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64_console.exe')
+$ErrorActionPreference='Stop'
+$root=(Resolve-Path "$PSScriptRoot/../..").Path
+$work="$root/.godot/game-build"
+$flavor=if($Smoke){'test'}else{'skin'}
+$out="$work/$flavor/GPTRegent"
+$project="$work/pack"
+New-Item -ItemType Directory -Force $out,"$project/gpt_regent" | Out-Null
+dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
+if($LASTEXITCODE){throw 'Build failed'}
+Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/mod/GPTRegent.json" $out
+'config_version=5' | Set-Content "$project/project.godot" -Encoding ascii
+Copy-Item "$PSScriptRoot/pack.gd" $project
+node "$PSScriptRoot/atlas.mjs" "$root" "$project"
+if($LASTEXITCODE){throw 'Atlas failed'}
+$import="$project/gpt_regent/regent-study.png.import"
+if(!(Test-Path $import)){
+    & $Godot --headless --path $project --import
+    if($LASTEXITCODE){throw 'Texture import failed'}
+}
+[io.file]::WriteAllText($import,[io.file]::ReadAllText($import).Replace('mipmaps/generate=false','mipmaps/generate=true'))
+& $Godot --headless --path $project --import
+if($LASTEXITCODE){throw 'Import failed'}
+$result=& $Godot --headless --path $project --quit-after 3 --script pack.gd -- "$out/GPTRegent.pck"
+if($LASTEXITCODE -or !($result -match 'GPTRegent packed')){throw 'Pack failed'}
+Get-ChildItem $out

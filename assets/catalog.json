@@ -980,6 +980,80 @@
           "sha256": "35d40a9de96020e30c4f43865eb5e45811d4f1c9a37d3cbae17492d72ab8293b"
         }
       ]
+    },
+    {
+      "id": "character.combat",
+      "version": "v004",
+      "status": "study",
+      "source": "游戏 v0.114.0 离线实测截图、录像和普通本地皮肤包。见 docs/09-game.md。",
+      "based_on": [
+        "character.rig@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v004/combat/GPTRegent-v004.zip",
+          "sha256": "5408ca4743db961ef25b40b13783d352d14a0a8bc1836fe1b5e185d6c5a09211"
+        },
+        {
+          "path": "assets/character/rig/v004/combat/attack.png",
+          "sha256": "83e751a83c4e62d7751e27dcb5c60a9a3e4a0c839053c76463376e2c018e6af4"
+        },
+        {
+          "path": "assets/character/rig/v004/combat/cards.gif",
+          "sha256": "3ab72c86fb669caaa0a586f141a7aaa2216cd566e161b1eb58c623d353b3f4ce"
+        },
+        {
+          "path": "assets/character/rig/v004/combat/combat.mp4",
+          "sha256": "0bfe9735701bed9743a0d6c03f22a5b7c261a113a45d81ec871b23b076b154be"
+        },
+        {
+          "path": "assets/character/rig/v004/combat/defend.png",
+          "sha256": "441f01741d61c091fd7602a380bade6dd7a8208cb3db6b9bd050d8212264b1af"
+        },
+        {
+          "path": "assets/character/rig/v004/combat/idle.png",
+          "sha256": "c8728ce7c7337e77f582fbfc703856b196095f1fb86dc5515311f8a3ba1d2339"
+        },
+        {
+          "path": "assets/character/rig/v004/combat/return.png",
+          "sha256": "ddb4e0fc5501b652e56ab2b200f5a88f4653ff0e0f7bcc80659316e302e0f485"
+        }
+      ]
+    },
+    {
+      "id": "character.idle-only",
+      "version": "v004",
+      "status": "study",
+      "source": "仅待机的游戏包 0.1.1 与离线回归录像。见 docs/09-game.md。",
+      "based_on": [
+        "character.rig@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v004/idle-only/GPTRegent-idle.zip",
+          "sha256": "7e1a012de9327805058028d8e599eb1880b0d2b3e6f0dcb39cce1f195d6ba118"
+        },
+        {
+          "path": "assets/character/rig/v004/idle-only/attack.png",
+          "sha256": "98f25ad47d9698d3108956165e291b093015724d6b565b21086b3106b0ebe43d"
+        },
+        {
+          "path": "assets/character/rig/v004/idle-only/combat.mp4",
+          "sha256": "b823dbba6d5517e8ea7d416da071d2c5eb6d9e703bf36fb0034859558ed15ffc"
+        },
+        {
+          "path": "assets/character/rig/v004/idle-only/defend.png",
+          "sha256": "119f5ab6ef48f9e8579ffd9922e40c7aed25e4151ba94ed90ad8ffc952406f0e"
+        },
+        {
+          "path": "assets/character/rig/v004/idle-only/idle.png",
+          "sha256": "56095473a12c314801754fea3654882722ff201878a9ce98db7205fba611dc88"
+        },
+        {
+          "path": "assets/character/rig/v004/idle-only/return.png",
+          "sha256": "5a4f3d723d4b48c4c67f2983405591be9affdce1ebb53c68058907faee9358c7"
+        }
+      ]
     }
   ],
   "selections": []

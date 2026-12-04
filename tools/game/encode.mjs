@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+const input=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);
+const ff=path.resolve('.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe');
+const times=fs.readFileSync(path.join(input,'times.txt'),'utf8').trim().split(/\s+/).map(Number);
+if(times.at(-1)<20 || times.some((t,i)=>!Number.isFinite(t)||(i&&t<=times[i-1])))throw Error('Incomplete capture');
+fs.mkdirSync(out,{recursive:true});
+const list=times.map((t,i)=>"file 'f"+String(i).padStart(5,'0')+".jpg'\nduration "+((times[i+1]??t+.04)-t)).join('\n');
+fs.writeFileSync(path.join(input,'frames.txt'),list+'\n');
+const run=args=>execFileSync(ff,['-loglevel','error','-y',...args],{cwd:input,stdio:'inherit'});
+run(['-f','concat','-i','frames.txt','-vf','fps=25','-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,'combat.mp4')]);
+for(const n of ['idle','attack','defend','return'])fs.copyFileSync(path.join(input,n+'.png'),path.join(out,n+'.png'));
+console.log(times.length,'frames',times.at(-1),'seconds');

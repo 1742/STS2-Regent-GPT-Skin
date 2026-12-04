@@ -1,0 +1,83 @@
+using Godot;
+using MegaCrit.Sts2.Core.Modding;
+using MegaCrit.Sts2.Core.Models.Characters;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+
+namespace GPTRegent;
+
+[ModInitializer(nameof(Init))]
+public static class Skin
+{
+    private const string Base = "res://gpt_regent/regent-study";
+    private static GodotObject? data;
+
+    public static void Init()
+    {
+        var tree = (SceneTree)Engine.GetMainLoop();
+        tree.NodeAdded += node =>
+        {
+            if (node is NCreature creature && creature.Entity?.Player?.Character is Regent)
+                Callable.From(() => Attach(creature)).CallDeferred();
+        };
+        GD.Print("[GPTRegent] v004 idle only");
+#if COMBAT_TEST
+        CombatTest.Start(tree);
+#endif
+    }
+
+    private static GodotObject Load()
+    {
+        var atlas = ClassDB.Instantiate("SpineAtlasResource").AsGodotObject();
+        atlas.Call("load_from_atlas_file", Base + ".atlas");
+        var file = ClassDB.Instantiate("SpineSkeletonFileResource").AsGodotObject();
+        file.Call("load_from_file", Base + ".spine-json");
+        var resource = ClassDB.Instantiate("SpineSkeletonDataResource").AsGodotObject();
+        resource.Call("set_atlas_res", atlas);
+        resource.Call("set_skeleton_file_res", file);
+        if (!resource.Call("is_skeleton_data_loaded").AsBool())
+            throw new InvalidOperationException("Cannot load v004");
+        return resource;
+    }
+
+    private static void Attach(NCreature creature)
+    {
+        if (!GodotObject.IsInstanceValid(creature) || !creature.IsInsideTree()) return;
+        var root = creature.Visuals;
+        if (root.HasNode("GPTRegent")) return;
+        var original = root.GetNodeOrNull<Node2D>("Visuals");
+        if (original == null || !original.IsClass("SpineSprite")) return;
+        var tint = original.Modulate;
+        Node2D? layer = null;
+        try
+        {
+            data ??= Load();
+            layer = new Node2D { Name = "GPTRegent", Position = new Vector2(-8,-6) };
+            root.AddChild(layer);
+            var shadow = new Polygon2D { Color = new Color(0,0,0,.29f),
+                Polygon = Enumerable.Range(0,48).Select(i =>
+                    new Vector2(79*MathF.Cos(i*MathF.Tau/48),10*MathF.Sin(i*MathF.Tau/48))).ToArray() };
+            layer.AddChild(shadow);
+            var body = (Node2D)ClassDB.Instantiate("SpineSprite").AsGodotObject();
+            body.Name = "Body";
+            body.TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps;
+            body.Scale = Vector2.One * .205f;
+            layer.AddChild(body);
+            body.Call("set_skeleton_data_res",data);
+            var state = body.Call("get_animation_state").AsGodotObject();
+            state.Call("set_animation","idle_loop",true,0);
+            // Leave the game's animator and event listeners running behind the idle layer.
+            layer.TreeExiting += () =>
+            {
+                if (GodotObject.IsInstanceValid(original)) original.Modulate = tint;
+            };
+            original.Modulate = Colors.Transparent;
+            GD.Print("[GPTRegent] attached ",body.GetPath());
+        }
+        catch (Exception e)
+        {
+            original.Modulate = tint;
+            layer?.QueueFree();
+            GD.PushError("[GPTRegent] ",e);
+        }
+    }
+}

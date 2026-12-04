@@ -28,15 +28,15 @@ export function mesh(p,B){
  }
  return {type:'mesh',uvs,triangles,vertices,hull,width:p.w,height:p.h};
 }
-export function pack(parts,canvas,save,dir){
- let x=2,y=2,row=0;const width=2048,items=[];
+export function pack(parts,canvas,save,dir,pad=2,folder="export"){
+ let x=pad,y=pad,row=0;const width=2048,items=[];
  for(const p of [...parts].sort((a,b)=>b.h-a.h)){
-  if(x+p.w+2>width){x=2;y+=row+4;row=0}
-  items.push({p,x,y});x+=p.w+4;row=Math.max(row,p.h);
+  if(x+p.w+pad>width){x=pad;y+=row+2*pad;row=0}
+  items.push({p,x,y});x+=p.w+2*pad;row=Math.max(row,p.h);
  }
- const h=y+row+2,c=canvas(width,h),g=c.getContext('2d');
+ const h=y+row+pad,c=canvas(width,h),g=c.getContext('2d');
  const lines=['regent-study.png','size:'+width+','+h,'filter:Linear,Linear','pma:false'];
  for(const {p,x,y} of items){g.drawImage(p.c,x,y);lines.push(p.name,'bounds:'+[x,y,p.w,p.h].join(','))}
- save('export/regent-study',c);
- fs.writeFileSync(dir+'/export/regent-study.atlas',lines.join('\n')+'\n');
+ save(folder+'/regent-study',c);
+ fs.writeFileSync(dir+'/'+folder+'/regent-study.atlas',lines.join('\n')+'\n');
 }

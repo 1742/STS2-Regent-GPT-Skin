@@ -14,3 +14,7 @@ design/*.png
 /assets/*
 !/assets/.gdignore
 !/assets/catalog.json
+
+# Local .NET build outputs
+/mod/bin/
+/mod/obj/

@@ -4,15 +4,15 @@
 
 ## 当前状态 · 2026-12-04
 
-当前试作为 **rig/v004**。新增 12 秒抱胸待机，沿用 v003 左手推掌，无特效。[打开交互预览](design/GPT-idle.html) 可看纯待机、手动出牌和战斗尺寸。也可直接看[待机视频](assets/character/rig/v004/preview/idle.mp4)与[出牌衔接](assets/character/rig/v004/preview/demo.mp4)。独立 Godot 工程已用游戏自带 Spine 扩展验证双轨复位，详见 [08 动作记录](docs/08-motion.md)。[旧版对照](design/GPT-motion.html) 保留 v002 和 v003。
+**游戏内暂时只播放 rig/v004 的 12 秒抱胸待机。** 下一步修改战斗立绘。出牌、受伤和死亡均未接入其他皮肤动作，没有新增特效。[安装与实测](docs/09-game.md) · [待机版安装包](assets/character/rig/v004/idle-only/GPTRegent-idle.zip) · [实战录像](assets/character/rig/v004/idle-only/combat.mp4)
 
-待机依据为 [battle/v002](assets/character/battle/v002/source/idle.png)，抬手参考 battle/v001。旧版 [拆件查看器](assets/character/rig/v001/inspect.html) 展示 rig/v001 两个静态姿势。当前尚未接入游戏，没有可安装的 GPT 皮肤。
+[本地动作预览](design/GPT-idle.html) 保留推掌试作，可切换到纯待机查看。完整制作稿与游戏包分开，见 [08 动作记录](docs/08-motion.md)。
+
+待机依据为 [battle/v002](assets/character/battle/v002/source/idle.png)，抬手参考 battle/v001。旧版 [拆件查看器](assets/character/rig/v001/inspect.html) 展示 rig/v001 两个静态姿势。
 
 ## 首轮范围
 
-**只设计一个通用出牌动作，各卡靠特效区分，全部沿用原版卡面。** 待机、受伤、死亡等基础状态按游戏需要做最小兼容。普通攻击、施法、君王之剑保留各自的调用入口，共用身体动作。
-
-暂按一个角色主包规划。下一步结合预览确认待机和出牌衔接，再用同一段抬手动作试两种星图特效，检查小尺寸下的辨识度、出牌节奏和遮挡。后续是否增加专属动作或独立扩展包另行决定。
+先做一个角色主包，沿用原版卡面。通用出牌动作和按牌区分的特效留待立绘调整后再评估。
 
 ## 按任务阅读
 
@@ -26,6 +26,7 @@
 | 存放新版素材、选择组合、回退和分包 | [06 项目结构与资产版本](docs/06-project-layout.md) · [资产登记表](assets/catalog.json) |
 | 检查 GPT 拆件、查看第一版静态绑定 | [07 第一版拆件与检查](docs/07-rig.md) |
 | 播放、调节与重建通用动作 | [08 连续动作](docs/08-motion.md) |
+| 构建皮肤、查看实测结果 | [09 实战接入](docs/09-game.md) |
 
 ## 早期设定与参考工具
 
