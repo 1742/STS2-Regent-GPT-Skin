@@ -8,6 +8,14 @@
 
 用户决定保持抱胸待机，暂停其他动作，先做基础特效。以下选牌、构图和参数均为建议，尚未实装。后文抬指分镜留作以后参考。
 
+### 打击动态试作 v001
+
+[交互预览](../design/GPT-strike.html) · [全场视频](../assets/vfx/strike/v001/strike.mp4) · [近处命中](../assets/vfx/strike/v001/peak.png)
+
+使用 rig/v005 平视版的实战截图和同版 idle_loop。12 秒内交替演示近、远目标。身前定星，目标处先显虚弧，银线扫到交点后展开弧面和四芒星。远处轨迹抬高，缩短亮尾。试作约 0.20 秒命中，0.72 秒内退场。敌人和界面静止，未叠加原版斩击或结算数字，实际时序待进游戏验证。
+
+运行 `node tools/vfx/strike.mjs` 重建，需要 v005 的 export、combat/idle.png 和本地 rig-analysis 依赖。加 `--still` 只生成近处命中图。
+
 ### 防御动态试作 v001
 
 [交互预览](../design/GPT-guard.html) · [全场视频](../assets/vfx/guard/v001/guard.mp4) · [闭合画面](../assets/vfx/guard/v001/peak.png)

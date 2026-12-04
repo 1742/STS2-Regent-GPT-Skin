@@ -6,7 +6,7 @@
 
 **当前游戏包 0.1.2 使用 [battle/v003 平视抱胸立绘](assets/character/battle/v003/source/idle.png) 和 rig/v005 的 12 秒待机。** 已在储君战斗中验证打击和防御期间持续待机。[实机新旧对照](assets/character/rig/v005/combat/compare.png) · [录像](assets/character/rig/v005/combat/combat.mp4) · [安装包](assets/character/rig/v005/combat/GPTRegent-v005.zip) · [接入记录](docs/09-game.md)
 
-[交互预览](design/GPT-idle.html) 默认播放平视版。[旧版推掌](design/GPT-idle.html?v=v004) 和[防御特效预览](design/GPT-guard.html) 保留供设计参考，未接入当前游戏包。见 [08 动作记录](docs/08-motion.md) 和 [基础特效](docs/02-celestial-art.md)。
+[待机预览](design/GPT-idle.html)和[打击预览](design/GPT-strike.html)使用 v005 平视版。打击可切换近、远目标。[防御预览](design/GPT-guard.html)和[旧版推掌](design/GPT-idle.html?v=v004)仍使用 v004。两种特效均未接入游戏。见 [08 动作记录](docs/08-motion.md) 和 [基础特效](docs/02-celestial-art.md)。
 
 ## 首轮范围
 

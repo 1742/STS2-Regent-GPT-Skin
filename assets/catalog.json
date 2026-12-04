@@ -1201,6 +1201,29 @@
           "sha256": "282c753322c92242430de68e11d62e4f34ef8086308b4adf60fc04cee176c39f"
         }
       ]
+    },
+    {
+      "id": "vfx.strike",
+      "version": "v001",
+      "status": "study",
+      "source": "双弧定星动态预览。使用平视版实战截图，未接入游戏。见 tools/vfx/strike.mjs。",
+      "based_on": [
+        "character.rig@v005"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/strike/v001/strike.mp4",
+          "sha256": "d8652e5e977fa7b26991973d0242825fbe5d9b193bfcd29434a973c8a8acced8"
+        },
+        {
+          "path": "assets/vfx/strike/v001/detail.gif",
+          "sha256": "f47a6d8781cc38912807b7c1049883e7e82f8a2e154b8ec481248532c631b6b4"
+        },
+        {
+          "path": "assets/vfx/strike/v001/peak.png",
+          "sha256": "a649a0604d6e2614f77b2558cb882eb60665f3cce2d2a2b37b1b30bfc63cfa5d"
+        }
+      ]
     }
   ],
   "selections": []
