@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="-150 -105 300 210">
+ <path id="far-ring" fill="#f5ce82" d="M-139 60Q-155 44 -72 8Q-140 44 -119 54L-91 58Z M63 -42Q184 -59 117 -13L113 -17Q153 -48 63 -42"/>
+ <circle fill="#322438" r="95"/>
+ <path id="crescent" fill="#fff3e6" d="M61 -73A95 95 0 1 0 -12 94C-114 50 -34 -115 61 -73"/>
+ <path fill="#c9b3ca" d="M-12 94Q-53 84 -71 49Q-59 51 -53 45Q-47 77 -12 94"/>
+ <path id="star" fill="#fff6df" d="M44 -61 49 -39 67 -34 49 -29 44 -7 39 -29 21 -34 39 -39Z"/>
+ <path id="near-ring" fill="#ffda92" d="M-139 60C-133 83 147 -4 140 -37L126 -35C117 -9 -120 75 -124 50Z"/>
+</svg>

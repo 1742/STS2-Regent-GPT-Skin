@@ -1447,6 +1447,210 @@
           "sha256": "49fba4dd8fa2ee753cb190af8e7bce9cc4143530f6e9ece6d10dbbd838f2121e"
         }
       ]
+    },
+    {
+      "id": "vfx.strike",
+      "version": "v002",
+      "status": "study",
+      "source": "星陨。内置 ImageGen 生成透明图集，提示词见 docs/02-celestial-art.md。保留旧版供同帧对比。",
+      "based_on": [
+        "character.rig@v005",
+        "vfx.strike@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/strike/v002/strike.mp4",
+          "sha256": "dd0d41e65c38629b10883c10daf4a48f08bd5ae1904fd0db4e29c43b683b785c"
+        },
+        {
+          "path": "assets/vfx/strike/v002/detail.gif",
+          "sha256": "943cd22a334affe860e8a497992ab37afb14fab04cd0aa466cb4b6044b0a1d1e"
+        },
+        {
+          "path": "assets/vfx/strike/v002/peak.png",
+          "sha256": "c3047e42f1f295a17525411be8afef6544e269fdf59aee427cf8044f67ff56b1"
+        },
+        {
+          "path": "assets/vfx/strike/v002/atlas.png",
+          "sha256": "1b86e4dd6f7b50c53a5d95c5b2024dee021e549943843795404cbde05a6f7f0c"
+        },
+        {
+          "path": "assets/vfx/strike/v002/versions.gif",
+          "sha256": "a2706b4403fece7f62eedc23a9598b472be7abfbb4169b4072304b9e75646bc6"
+        }
+      ]
+    },
+    {
+      "id": "vfx.compare",
+      "version": "v002",
+      "status": "study",
+      "source": "星陨与天球合拢交替演示，使用 v005 平视待机。",
+      "based_on": [
+        "character.rig@v005",
+        "vfx.guard@v002",
+        "vfx.strike@v002"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/compare/v002/compare.mp4",
+          "sha256": "46f4ac5a6de4999aec2dfdae1b23abc27a99a9746184ffd2ece152e6f93e3dac"
+        },
+        {
+          "path": "assets/vfx/compare/v002/detail.gif",
+          "sha256": "dabc386b0cd76448571caab19990de5cd757e14ef317e92f0055ebcb89450cda"
+        },
+        {
+          "path": "assets/vfx/compare/v002/peak.png",
+          "sha256": "bc5546eb0acd5f47a2e7ef7f14af7bff52abd2ca3432e725b5d9c2ff8da03e61"
+        }
+      ]
+    },
+    {
+      "id": "vfx.strike",
+      "version": "v004",
+      "status": "study",
+      "source": "裂隙星落。ImageGen 参考图分层重绘为 SVG，使用 v012 立绘和 v006 待机。",
+      "based_on": [
+        "character.rig@v006",
+        "character.battle@v012"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/strike/v004/strike.mp4",
+          "sha256": "cdaa415f3efbcd1fdf64a9ec2e71186a1ec6e7d3222cf40845a3ec5a3eca0aeb"
+        },
+        {
+          "path": "assets/vfx/strike/v004/detail.gif",
+          "sha256": "37cf3d7bc4e1bd1e29637498b567bc735a05b494d15d4e5d9f3e5bdc0d14af0a"
+        },
+        {
+          "path": "assets/vfx/strike/v004/peak.png",
+          "sha256": "260355e64a322a46168493c047f2da5ace16d1021cfc41a50aab4259bbe05941"
+        },
+        {
+          "path": "assets/vfx/strike/v004/reference.png",
+          "sha256": "62c5018dd48bea759d802b5ca0316fc2b3842cfa283f5a4059ffc0a39816a588"
+        },
+        {
+          "path": "tools/vfx/rift/tear.svg",
+          "sha256": "f6a947c1dfcc898d88fdd4f79ffb1d9d2e41b97fa88ef13106982ea2e38709ee"
+        },
+        {
+          "path": "tools/vfx/rift/planet.svg",
+          "sha256": "40d3c090b6ca0e932f602cc586fc1fdc022115dd5bb72228734162bb14a3b1dd"
+        },
+        {
+          "path": "tools/vfx/rift/shell.svg",
+          "sha256": "06a670b8935184f9c0623c912a047b648f33330a8de398d135cd193aead6e64c"
+        },
+        {
+          "path": "tools/vfx/rift/flash.svg",
+          "sha256": "8d02ef7e2e4f995d82edbaeb310fb5fde9a152de33fd82ec8b52f4ec2bb485d3"
+        }
+      ]
+    },
+    {
+      "id": "vfx.guard",
+      "version": "v004",
+      "status": "study",
+      "source": "沿用初版天球形状和节奏，改为月白、灰紫和淡金。",
+      "based_on": [
+        "character.rig@v006",
+        "vfx.guard@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/guard/v004/guard.mp4",
+          "sha256": "ecb158d930c3e0ee45ef23eefa4a28d41fd897db6077982ca279bb43df24f218"
+        },
+        {
+          "path": "assets/vfx/guard/v004/detail.gif",
+          "sha256": "53e4fce96ba860dd5575c423b7862f647af7d60b8dcd02367506f47e22530362"
+        },
+        {
+          "path": "assets/vfx/guard/v004/peak.png",
+          "sha256": "6e00e26e36941918e6e5475aada91e0cd1840dacf0d269a9cc48a39f198c673a"
+        }
+      ]
+    },
+    {
+      "id": "vfx.compare",
+      "version": "v004",
+      "status": "study",
+      "source": "裂隙星落和天球改色交替预览。未接入游戏。",
+      "based_on": [
+        "character.rig@v006",
+        "vfx.strike@v004",
+        "vfx.guard@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/compare/v004/compare.mp4",
+          "sha256": "3d969838468444c068c112817fa65cda779c3d95b548f16db38031e9587b6f00"
+        },
+        {
+          "path": "assets/vfx/compare/v004/detail.gif",
+          "sha256": "71c47bbcd4d63d453cc53b431d543afd32d1211219e9a43103ff022f07a14856"
+        },
+        {
+          "path": "assets/vfx/compare/v004/peak.png",
+          "sha256": "6e00e26e36941918e6e5475aada91e0cd1840dacf0d269a9cc48a39f198c673a"
+        }
+      ]
+    },
+    {
+      "id": "vfx.strike",
+      "version": "v005",
+      "status": "study",
+      "source": "背后定星。沿用第一版双弧风格，背后升星，增强交点与扩散冲击，配色参考防御 v004。",
+      "based_on": [
+        "character.rig@v006",
+        "vfx.guard@v004",
+        "vfx.strike@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/strike/v005/strike.mp4",
+          "sha256": "635142852165c5c49ed6bc8d573d5a677a24815ef61b29f398ce11040f58fdc1"
+        },
+        {
+          "path": "assets/vfx/strike/v005/detail.gif",
+          "sha256": "b880c9e332c29cb87b95e1ffc5df896ad68705359401de70d5fa52719b64fc03"
+        },
+        {
+          "path": "assets/vfx/strike/v005/peak.png",
+          "sha256": "e61072643f4ed2e2a48248cf53c1bfe9bc585a3cb9d618d43a261e9c1e147cae"
+        },
+        {
+          "path": "assets/vfx/strike/v005/versions.gif",
+          "sha256": "66483533e18aa0899d273938f7a16b400096cda2aac372d7e2e57b51643cb481"
+        }
+      ]
+    },
+    {
+      "id": "vfx.compare",
+      "version": "v005",
+      "status": "study",
+      "source": "背后定星与月白灰紫防御交替预览。未接入游戏。",
+      "based_on": [
+        "character.rig@v006",
+        "vfx.guard@v004",
+        "vfx.strike@v005"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/compare/v005/compare.mp4",
+          "sha256": "7336f2acac512570a3669f555c5b0189bd82ec3d9c8b019217d4dc1de507bc4b"
+        },
+        {
+          "path": "assets/vfx/compare/v005/detail.gif",
+          "sha256": "43debde7aa6653db9f14e6104a696801cd402bae49c3253074cf235db69080ce"
+        },
+        {
+          "path": "assets/vfx/compare/v005/peak.png",
+          "sha256": "6e00e26e36941918e6e5475aada91e0cd1840dacf0d269a9cc48a39f198c673a"
+        }
+      ]
     }
   ],
   "selections": []

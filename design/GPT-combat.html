@@ -6,8 +6,10 @@
 main{max-width:min(1320px,calc((100vh - 248px)*1.778 + 40px));min-width:min(100%,780px);margin:auto;padding:16px 20px}
 header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 header{margin-bottom:12px}h1{font:24px serif;margin:0}small{color:#d8bc86}header nav{margin-left:auto}
-section{overflow:hidden;aspect-ratio:16/9;background:#060909;border-radius:7px}
-video{width:100%;display:block}.close video{transform:scale(1.31);transform-origin:49% 55%}
+section{position:relative;overflow:hidden;aspect-ratio:16/9;background:#060909;border-radius:7px}
+video{width:100%;display:block}canvas{position:absolute;inset:0;width:100%}
+.close :is(video,canvas){transform:scale(1.31);transform-origin:49% 55%}
+#versions{margin:0 0 10px}#versions[hidden]{display:none}
 button,select{border:1px solid #45505e;background:#212b36;color:inherit;padding:7px 12px;border-radius:6px;font:inherit;cursor:pointer}
 button:hover,select:hover{border-color:#ebd4a7}button[aria-pressed=true]{background:#ebd4a7;color:#17232b}
 input{width:100%;margin:12px 0;accent-color:#e2c58a}
@@ -19,57 +21,95 @@ footer,a{color:#a7b7c5;font-size:13px}footer{margin-top:14px}a{color:#dec798}
 @media(max-width:700px){main{padding:10px}header nav{margin:0}button,select,#marks button{padding:6px;font-size:13px}output{margin:0}}
 </style>
 <main>
-<header><h1>打击与防御</h1><small>储君　·　平视待机 v005</small>
+<header><h1>打击与防御</h1><small id="rig"></small>
 <nav aria-label="播放内容"><button data-mode="compare">交替对比</button><button data-mode="guard">只看防御</button><button data-mode="strike">只看打击</button></nav></header>
-<section><video muted loop playsinline preload="auto"></video></section>
+<nav id="versions" aria-label="特效版本">
+<button data-version="v005"></button><button data-version="v001"></button><button data-version="v002"></button><button data-version="v004"></button>
+<small>按 V 切换版本，暂停后可对照同一时刻</small>
+</nav>
+<section><video muted loop playsinline preload="auto"></video><canvas width="1280" height="720" hidden></canvas></section>
 <input type="range" min="0" max="719" value="0" aria-label="待机时间轴">
 <div id="marks"></div>
 <nav aria-label="播放控制">
 <button id="pause">暂停</button><button id="again">重播本段</button>
-<button id="peak">看峰值</button><button id="prev">上一帧</button><button id="next">下一帧</button>
+<button id="rise">看升空</button><button id="peak">看峰值</button><button id="prev">上一帧</button><button id="next">下一帧</button>
 <select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
 <button id="zoom">放大战场</button><output></output>
 </nav>
 <footer>实战截图合成 · 12 秒连续待机 · 点击时间段跳转，暂停时切换模式可对照同一帧。敌人和界面静止，未模拟结算。
-<a id="download">打开视频</a><a href="../assets/vfx/guard/v001/guard.mp4">旧版防御 v004</a></footer>
+<a id="download">打开视频</a><a href="GPT-vfx-v003.html">v003 静态选型</a></footer>
 </main>
 <script>
 const q=s=>document.querySelector(s),video=q('video'),bar=q('input'),modes=[...document.querySelectorAll('[data-mode]')];
 const sequences={compare:['防御','近处打击','防御','远处打击'],guard:Array(4).fill('防御'),strike:['近处打击','远处打击','近处打击','远处打击']};
-let mode,failed=false;
+const params=new URLSearchParams(location.search),versions=[...document.querySelectorAll('[data-version]')],cover=q('canvas');
+const names={strike:{v005:'背后定星',v001:'双弧定星',v002:'星陨',v004:'裂隙星落'},guard:{v004:'月白灰紫',v002:'冰蓝 · 平视版',v001:'冰蓝 · 初版'}};
+let mode,failed=false,version=versions.find(b=>b.dataset.version===params.get('version'))?.dataset.version||'v005',pending=null;
+const modern=()=>version==='v004'||version==='v005';
+const shown=()=>mode==='guard'&&modern()?'v004':version;
 const frame=()=>Math.min(719,Math.floor(video.currentTime*60+.001)),slot=()=>Math.floor(frame()/180);
 function seek(n){video.currentTime=(((n%720)+720)%720+.01)/60}
 function play(){video.play().catch(()=>{})}
-function select(name){
- if(name===mode)return;
- const n=frame(),playing=!mode||!video.paused;
- mode=name;failed=false;
- const dir='../assets/vfx/'+mode+'/'+(mode==='guard'?'v002':'v001')+'/';
+function select(name,revision=version){
+ if(name===mode&&revision===version)return;
+ const state=pending||{n:frame(),playing:!mode||!video.paused};
+ if(video.readyState>=2&&!pending){
+  cover.getContext('2d').drawImage(video,0,0,1280,720);
+  cover.hidden=false;
+ }
+ pending=state;mode=name;version=revision;failed=false;
+ const dir='../assets/vfx/'+mode+'/'+shown()+'/';
+ q('#rig').textContent=modern()?'灰紫眼 v012 · 待机 v006':mode==='guard'&&version==='v001'?'待机 v004':'平视待机 v005';
+ for(const b of versions){
+  const label=names[mode==='guard'?'guard':'strike'][b.dataset.version];
+  b.hidden=!label;
+  b.textContent=label?label+' · '+b.dataset.version:'';
+  b.setAttribute('aria-pressed',b.dataset.version===shown());
+ }
  for(const b of modes)b.setAttribute('aria-pressed',b.dataset.mode===mode);
  q('#marks').replaceChildren(...sequences[mode].map((label,i)=>{
-  const b=document.createElement('button');b.textContent=(3*i+1)+' s　'+label;
-  b.onclick=()=>{seek(i*180+48);play()};return b;
+  const start=modern()&&label!=='防御'?36:60;
+  const b=document.createElement('button');b.textContent=(3*i+start/60)+' s　'+label;
+  b.onclick=()=>{seek(i*180+start-12);play()};return b;
  }));
- video.onloadedmetadata=()=>{seek(n);video.playbackRate=+q('#speed').value;if(playing)play()};
+ video.onloadedmetadata=()=>{
+  video.playbackRate=+q('#speed').value;
+  video.onseeked=()=>{
+   video.onseeked=null;cover.hidden=true;pending=null;
+   if(state.playing)play();
+  };
+  seek(state.n);
+ };
  video.poster=dir+'peak.png';video.src=q('#download').href=dir+mode+'.mp4';
 }
-video.onerror=()=>{failed=true};
+video.onerror=()=>{failed=true;pending=null;cover.hidden=true};
 for(const b of modes)b.onclick=()=>select(b.dataset.mode);
+for(const b of versions)b.onclick=()=>select(mode,b.dataset.version);
+document.addEventListener('keydown',e=>{
+ if(e.code==='KeyV'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+  const visible=versions.filter(b=>!b.hidden);
+  visible[(visible.findIndex(b=>b.dataset.version===shown())+1)%visible.length].click();
+ }
+});
 q('#pause').onclick=()=>video.paused?play():video.pause();
-q('#again').onclick=()=>{seek(slot()*180+48);play()};
-q('#peak').onclick=()=>{video.pause();seek(slot()*180+(sequences[mode][slot()]==='防御'?77:73))};
+q('#again').onclick=()=>q('#marks').children[slot()].click();
+q('#rise').onclick=()=>{video.pause();seek(slot()*180+59)};
+q('#peak').onclick=()=>{video.pause();seek(slot()*180+(sequences[mode][slot()]==='防御'?77:version==='v004'?74:73))};
 for(const [id,d] of [['prev',-1],['next',1]])q('#'+id).onclick=()=>{video.pause();seek(frame()+d)};
 q('#zoom').onclick=e=>e.target.textContent=q('section').classList.toggle('close')?'查看全场':'放大战场';
 q('#speed').onchange=e=>video.playbackRate=+e.target.value;
 bar.oninput=()=>{video.pause();seek(+bar.value)};
 function tick(){
- const i=slot(),label=sequences[mode][i],guard=label==='防御',u=frame()%180-60;
- const phase=u<0||u>=(guard?50:44)?'待机':u<4?'定星':guard?(u<17?'合围':u<22?'闭合':'消散'):(u<12?'划弧':u<18?'命中':'消散');
- bar.value=frame();q('#pause').textContent=video.paused?'播放':'暂停';
+ const n=pending?.n??frame(),i=Math.floor(n/180),label=sequences[mode][i],guard=label==='防御',u=n%180-60;
+ const ornate=!guard&&version==='v002';
+ const aerial=!guard&&modern();q('#rise').hidden=!aerial;
+ const phase=aerial?(u< -24||u>=(version==='v005'?43:50)?'待机':u< -16?(version==='v005'?'背后定星':'裂隙展开'):u<0?'升空':u<12?'俯冲':u<19?'星爆':'消散'):
+  u<0||u>=(guard?50:ornate?58:44)?'待机':u<(ornate?6:4)?'定星':guard?(u<17?'合围':u<22?'闭合':'消散'):(u<12?(ornate?'星陨':'划弧'):u<18?'命中':'消散');
+ bar.value=n;q('#pause').textContent=(pending?.playing??!video.paused)?'暂停':'播放';
  for(const [j,b] of [...q('#marks').children].entries())if(b.getAttribute('aria-current')!==String(j===i))b.setAttribute('aria-current',j===i);
- q('output').textContent=failed?'未找到预览视频，请检查本地素材':video.currentTime.toFixed(2)+' / 12 s　'+label+' · '+phase;
+ q('output').textContent=failed?'未找到预览视频，请检查本地素材':(n/60).toFixed(2)+' / 12 s　'+label+' · '+phase;
  requestAnimationFrame(tick);
 }
-const initial=new URLSearchParams(location.search).get('mode');
-select(modes.some(b=>b.dataset.mode===initial)?initial:'compare');tick();
+const initial=params.get('mode');
+select(modes.some(b=>b.dataset.mode===initial)?initial:'strike');tick();
 </script></html>

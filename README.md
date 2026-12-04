@@ -6,6 +6,10 @@
 
 **新版 0.1.3 使用 [v012 灰紫眼立绘](assets/character/battle/v012/source/idle.png) 和 rig/v006。** [播放待机](design/GPT-idle.html) · [12 秒视频](assets/character/rig/v006/preview/idle.mp4) · [Spine 拆件包](assets/character/rig/v006/Spine-v006.zip) · [游戏安装包](assets/character/rig/v006/combat/GPTRegent-v006.zip)。加大后发与裙摆摆幅，双眼同步眨动。已通过原生 Spine 播放检查，未覆盖本机安装或进行新版实战验证。
 
+[攻防动态预览](design/GPT-combat.html)默认使用 v012 立绘和 rig/v006 待机。打击 v005 回到第一版双弧风格，四芒星从背后升起，俯冲后在交点闪亮。沿用月白、灰紫和淡金的防御 v004。按 V 可切换旧版。仅供本地预览，未修改游戏包。[制作记录](docs/02-celestial-art.md) · [攻防交替视频](assets/vfx/compare/v005/compare.mp4)
+
+[攻防特效 v003 静态选型](design/GPT-vfx-v003.html)保留「平涂作图弧」与「夜空裁片」两套探索。
+
 ### 前期立绘与旧版实测
 
 前期试稿 [v011](assets/character/battle/v011/source/idle.png) 以 v007 为底，用 ImageGen 画三分之四朝右的脸和 v006 风格的整套头发，再局部合成。[全身对照](assets/character/battle/v011/preview/full.png) · [与 Claude 对照](assets/character/battle/v011/preview/compare-300.png) · [切换战斗预览](design/GPT-battle-preview.html?v=v011)。用户不采用 v010 的脸。v011 已选定，调色后用于 v012。
@@ -20,7 +24,7 @@
 
 旧版 0.1.2 使用 [battle/v003 平视抱胸立绘](assets/character/battle/v003/source/idle.png) 和 rig/v005 的 12 秒待机。已在储君战斗中验证打击和防御期间持续待机。[实机新旧对照](assets/character/rig/v005/combat/compare.png) · [录像](assets/character/rig/v005/combat/combat.mp4) · [安装包](assets/character/rig/v005/combat/GPTRegent-v005.zip) · [接入记录](docs/09-game.md)
 
-[打击与防御实战预览](design/GPT-combat.html)统一使用 v005 平视版。可交替对比，也可单独播放。两种特效均未接入游戏。[待机预览](design/GPT-idle.html) · [旧版推掌](design/GPT-idle.html?v=v004) · [08 动作记录](docs/08-motion.md) · [基础特效](docs/02-celestial-art.md)
+旧版「星陨」打击 v002 与「双弧定星」v001 使用 v005 平视待机。[待机预览](design/GPT-idle.html) · [旧版推掌](design/GPT-idle.html?v=v004) · [08 动作记录](docs/08-motion.md) · [基础特效](docs/02-celestial-art.md)
 
 ## 首轮范围
 

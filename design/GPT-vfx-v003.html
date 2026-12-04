@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星裂 · 储君攻防特效 v003</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171419;color:#f3edf5;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1328px;margin:auto;padding:32px 24px 60px}small{color:#c4afca;letter-spacing:.13em}h1{font-size:clamp(24px,4vw,38px);margin:5px 0 12px}p,figcaption{color:#cec2d0;margin:8px 0 16px}nav,header{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;margin:24px 0 12px}button,a{color:inherit}button{font:inherit;background:#29232c;border:1px solid #56485a;border-radius:6px;padding:6px 15px;cursor:pointer}button[aria-pressed=true]{background:#e9e0ec;color:#211823}figure{margin:0}img{display:block;width:100%}img.parts{background:repeating-conic-gradient(#625867 0 25%,#574e5c 0 50%) 0/32px 32px}a{text-underline-offset:4px}section{border-top:1px solid #493e4c;margin-top:28px;padding-top:16px}h2{font-size:20px;margin:0}#files{display:flex;flex-wrap:wrap;gap:12px}button:disabled{opacity:.45;cursor:default}
+</style>
+<main>
+<small>REGENT　 /　 VFX　 003　 ·　 静态选型</small>
+<h1>星裂 · 打击与防御</h1>
+<p>同一处星裂，两种用法。A 用银弧标出轨迹，B 让裙衬里的夜空延伸到战场。可分别选择打击和防御。</p>
+<header><nav id="modes" aria-label="查看内容"></nav><nav id="dirs" aria-label="设计方向"></nav></header>
+<figure><a id="full" href="vfx-v003/aStrike.png" target="_blank" title="打开原尺寸图片"><img id="pic" src="vfx-v003/aStrike.png" alt="平涂作图弧打击"></a><figcaption id="caption" aria-live="polite"></figcaption></figure>
+<small>按 V 切换 A / B　 ·　 点击图片查看原尺寸</small>
+<section><h2>共用起手</h2><p>头微抬，视线移向敌人，尾尖向外甩，双臂保持抱胸。防御保留原眼位。眼神只在样张里调整，未改动骨架文件。</p>
+<a href="vfx-v003/start.png" target="_blank"><img src="vfx-v003/start.png" alt="星裂打开，角色抬头甩尾"></a></section>
+<section><h2>图块来源</h2><p>全部特效直接用 SVG 绘制，没有 ImageGen 转矢量素材。分解图的方格只用于显示透明区域。点击文件名可单独查看图块。</p><div id="files"></div></section>
+<section><small>BATTLE V012　 /　 RIG V006　 /　 1280 × 720</small><p>沿用打击 v002 的战斗截图。仅供静态比较，未接入游戏。截图没有浮动伤害数字，实际出字时的遮挡还需验证。</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const modes={Strike:'打击',Guard:'防御',gray:'灰度对照',Parts:'透明分解'}
+const dirs={a:'A　平涂作图弧',b:'B　夜空裁片'}
+const notes={aStrike:'三枚刻度指向目标。银弧穿过虚线圆，在近侧交点亮起四芒星。',bStrike:'星点沿暗色弧带抵达新月刃。刃面保留星座连线，命中处散开七块银边碎片。',aGuard:'经线与斜纬线在身前闭合，背面留空。古金锁点标出受击方向。',bGuard:'双环在角色前后交叠。观察暗底上的银边，以及近侧环带对裙摆的遮挡。',gray:'左列 A，右列 B。上排打击，下排防御。点击查看 2560 × 1440 原图，每格为实战尺寸。',aParts:'A · 透明底。上排为星裂与命中图块，中排为轨迹和刻度，下排为防御。',bParts:'B · 透明底。上排为星裂与命中图块，中排为残影和斜环，下排为纵环与锁点。Back 表示角色后方的半环。'}
+let mode='Strike',dir='a'
+function buttons(id,items,select){
+ for(const [k,label] of Object.entries(items)){
+  const b=document.createElement('button');b.textContent=label;b.dataset.key=k
+  b.onclick=()=>{select(k);show()};$(id).append(b)
+ }
+}
+buttons('modes',modes,k=>mode=k);buttons('dirs',dirs,k=>dir=k)
+function show(){
+ const gray=mode==='gray',key=gray?mode:dir+mode
+ for(const b of document.querySelectorAll('button')){
+  b.disabled=gray&&b.parentNode.id==='dirs'
+  b.setAttribute('aria-pressed',!b.disabled&&[mode,dir].includes(b.dataset.key))
+ }
+ $('pic').src=$('full').href='vfx-v003/'+key+'.png'
+ $('pic').className=mode==='Parts'?'parts':''
+ $('pic').alt=$('caption').textContent=(gray?'':dirs[dir]+'　')+notes[key]
+ $('files').replaceChildren()
+ for(const name of ('rift hit '+(dir==='a'?'guide sweep marks sparks meridian latitude lock':'trail blade shards polarBack polar orbitBack orbit seal')).split(' ')){
+  const a=document.createElement('a');a.href='vfx-v003/svg/'+name+'.svg';a.textContent=name+'.svg';$('files').append(a)
+ }
+}
+document.addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='v'&&mode!=='gray'){dir=dir==='a'?'b':'a';show()}})
+show()
+</script>
+</html>

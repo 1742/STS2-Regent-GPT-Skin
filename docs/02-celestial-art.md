@@ -2,27 +2,81 @@
 
 # 星图与演出语言
 
+## 打击 v005 · 背后定星
+
+[实战预览](../design/GPT-combat.html) · [打击视频](../assets/vfx/strike/v005/strike.mp4) · [与第一版半速对照](../assets/vfx/strike/v005/versions.gif) · [攻防交替](../assets/vfx/compare/v005/compare.mp4)
+
+用户要求回到第一版打击风格，取消平涂，从背后发星，加强命中，参考当前防御配色。试作复用 v001 的双弧、断线和刻度。四芒星在后发旁亮起，沿月白与灰紫弧线上升再俯冲。命中时主弧变宽，交点闪光，淡金短射线和断环向外扩散。防御继续用 v004。
+
+使用 v012 立绘与 rig/v006 的连续待机。每段 0.60 秒起星，1.20 秒命中，与历史版命中时刻对齐。按 V 可从默认版切到 v001，旧版仍使用当时的立绘。预览使用静态战场，实机时序与伤害数字遮挡待验证。
+
+运行 `node tools/vfx/strike.mjs` 和 `node tools/vfx/compare.mjs` 重建。依赖 v006 的 export、v005 的 combat/idle.png 和本地 rig-analysis。另有 v001 视频时可用 `node tools/vfx/compare-strikes.mjs --v005` 生成上下对照。
+
+## v004 动态试作 · 裂隙星落与天球改色
+
+[实战预览](../design/GPT-combat.html?version=v004) · [打击](../assets/vfx/strike/v004/strike.mp4) · [防御](../assets/vfx/guard/v004/guard.mp4) · [交替](../assets/vfx/compare/v004/compare.mp4)
+
+用户指定背后裂隙、星体升空、拖尾俯冲和命中爆炸。防御沿用第一版并调整蓝色。当前试作选用带环星体、月白亮面、灰紫暗面和淡金轨道，配色与时长待确认。v003 已用于静态选型，因此动态版编号为 v004。
+
+用 v012 立绘给内置 ImageGen 参考配色和造型，得到[参考图](../assets/vfx/strike/v004/reference.png)。按大色块分别重绘为[裂隙](../tools/vfx/rift/tear.svg)、[星体](../tools/vfx/rift/planet.svg)、[星壳](../tools/vfx/rift/shell.svg)和[星芒](../tools/vfx/rift/flash.svg)。运行时只读 SVG。尾迹沿星体路径生成，星壳、轨道和星芒分开运动。防御复用第一版的前后层、形状和时序，同步改人物受光及地面投影。
+
+沿用 v005 实战截图作背景，角色逐帧播放 rig/v006 的 idle_loop。敌人和界面静止。每段长 3 秒，打击在段内 0.60 秒裂开，约 0.74 秒星体升空，1.20 秒命中。起手比旧版提前 0.40 秒，便于对齐命中帧。按 V 可比较同一时间的不同版本，旧版使用当时的立绘。尚未验证实机能否提供这段提前量，未修改游戏包。
+
+在根目录分别运行 `node tools/vfx/strike.mjs --v004`、`node tools/vfx/guard.mjs`、`node tools/vfx/compare.mjs --v004`。需要 v006 的 export、v005 的 combat/idle.png 和本地 rig-analysis 依赖。改用 `--v002` 重建上版，旧打击与交替可用 `--v001`，最早的防御用 `--legacy`。已生成的媒体按资产表留在本地。
+
+<details><summary>ImageGen 参考图提示词</summary>
+
+Use the supplied character solely as a palette and flat shape style reference. Draw a clean square 2D fantasy game VFX reference sheet with three isolated motifs on plain charcoal grey, no character, no text. Strict flat vector-like cut paper silhouettes, large clean shapes, NO outlines, NO painterly marks, no gradients, no glow or fine engraving. Match her warm grey lavender, aubergine black, ivory, pale champagne gold. LEFT HALF: one tall jagged vertical tear in the fabric of space opening to a deep plum starry sky. Asymmetric folded ivory and lilac edges like her angular skirt panels, a few large four-point stars inside, a simple curved golden orbit crossing the opening. UPPER RIGHT: a substantial spherical celestial body, a stylized eclipsed planet with broad ivory sunlit crescent, dark violet shadow, a thin oblique gold Saturn ring passing behind then in front, single bright four-point star. LOWER RIGHT: that planet exploding into a striking angular ivory four-point starburst with a few large broken crescent shell pieces, detached gold orbital arcs and purple diamonds. Make each motif iconic and readable at 60px. Plenty of space separating the three.
+
+</details>
+
+## 2026-12-04 · v003 静态选型
+
+[对比页](../design/GPT-vfx-v003.html)按 [Claude 简报](../agent-mails/2026-12-04-vfx-v003-brief.md)制作。A 用作图圆和银弧，B 用星图新月和浑天仪。两套共用星裂。打击、防御可分别选，尚未定稿。以下旧版演出保留供回看。
+
+在仓库根目录运行 `node tools/vfx/stills.mjs`，使用本机已有的 Spine 和 Canvas 依赖重建 [样张及 SVG](../design/vfx-v003/)。全部特效直接绘制。沿用 v002 截图的背景修补方法，替换为 v006 骨架。固定姿态调整头和尾，起手与打击在渲染后局部移动虹膜，防御保留原眼位。眼位修正依赖当前姿态，换立绘或姿态后需重定位。
+
+五张 720p 样张通过双方血条和敌方意图区域的逐像素检查。灰度拼图左 A 右 B，上打击下防御。伤害数字、其他敌人体型和动态遮挡未验证。未改游戏包。
+
 用户希望以早期天文学家的手绘研究手稿联系群星与 GPT 的数学属性，同时保持华丽。暂用「银龙与群星」指代这一方向，发布名未定。
 
 ## 当前方案 · 2026-12-04
 
 用户决定保持抱胸待机，暂停其他动作，先做基础特效。以下选牌、构图和参数均为建议，尚未实装。后文抬指分镜留作以后参考。
 
+### 打击 v002 · 星陨
+
+[实战预览](../design/GPT-combat.html?mode=strike&version=v002) · [全场视频](../assets/vfx/strike/v002/strike.mp4) · [命中画面](../assets/vfx/strike/v002/peak.png) · [透明图集](../assets/vfx/strike/v002/atlas.png)
+
+用户希望试一版更华丽的打击，保留 v001 供比较。当前试作用内置 ImageGen 生成原创透明图集，未使用 Claude 的贴图。黄铜星盘在身前展开，蓝白彗尾随弧线弯曲。约 0.20 秒命中，星爆、断环和碎片分别退场。星爆短暂遮住敌人，截图中的意图和血条单独叠回前景。尚未验证与原版斩击、伤害数字的叠放效果。
+
+在单独打击或攻防交替模式下按 V 切换版本，保留时间和速度。暂停并点「看峰值」可对照同一帧。防御仍为 v002。两版都只播放 v005 的 idle_loop。
+
+[半速同步对照](../assets/vfx/strike/v002/versions.gif)上方为 v002，下方为 v001。两版视频齐备后，运行 `node tools/vfx/compare-strikes.mjs` 重建。
+
+运行 `node tools/vfx/strike.mjs --v002` 和 `node tools/vfx/compare.mjs --v002` 重建星陨。需要本地原始 atlas.png、v005 资源及 rig-analysis 依赖。图集需单独备份，重新生图可能改变裁切位置。绘制和取样见 [starfall.mjs](../tools/vfx/starfall.mjs)。
+
+<details><summary>图集生成提示词</summary>
+
+Create a single square transparent RGBA 2x2 VFX sprite atlas for a lavish hand-painted fantasy card game. Exactly four isolated large sprites, each centered inside its own equal square quadrant with generous transparent gutters and all tips contained. No grid, text, labels, characters, border, landscape or background. Cohesive art direction: antique celestial copperplate engravings rendered with bold expressive ink brush shapes, luminous ivory, rich antique gold leaf, glacial cyan, deep indigo ink shadows, sharp graphic silhouettes with fine etched hatching. Strong value contrast. TOP LEFT: a perfectly front-facing circular ornate astronomical volvelle, concentric broken graduated brass rings, elaborate compass rose and tiny engraved stars, open transparent gaps between the filigree bands, centered. TOP RIGHT: a single horizontal blazing blue-white comet travelling RIGHT, brilliant diamond-shaped head at 80% width, spectacular long torn feathery ice blue and gold streaming brushstroke tail trailing to LEFT, horizontal axis through middle. BOTTOM LEFT: a huge violent asymmetric stellar impact explosion centered on a blinding four pointed ivory star, angular thick jagged ice-blue and navy ink splashes bursting outward like shattered porcelain, streaks of gold leaf and fine radial rays, tallest spike points diagonally up-right, dark negative gaps. BOTTOM RIGHT: a single broad dramatic curved crescent of shattered celestial clockwork sweeping from lower left through right to upper left, broken segments of a finely engraved gold and indigo astrolabe rim flying apart in a fan of sharp fragments and silver speed lines, hollow transparent center. All four separate sprites designed for animation and compositing. True transparent background.
+
+</details>
+
 ### v005 实战对比与防御 v002
 
-[统一预览](../design/GPT-combat.html) · [交替视频](../assets/vfx/compare/v001/compare.mp4) · [平视版防御](../assets/vfx/guard/v002/guard.mp4)
+[统一预览](../design/GPT-combat.html?mode=compare&version=v002) · [星陨交替视频](../assets/vfx/compare/v002/compare.mp4) · [旧版交替视频](../assets/vfx/compare/v001/compare.mp4) · [平视版防御](../assets/vfx/guard/v002/guard.mp4)
 
 防御 v002 沿用 v001 的经纬环、护面和时序，换用与打击相同的 v005 平视立绘、实战背景和显示比例。12 秒待机连续播放，第 1、4、7、10 秒依次触发防御、近处打击、防御、远处打击。暂停后切换单项模式可对照同一待机帧。旧入口仍可打开对应单项。预览未接入游戏结算。
 
-在仓库根目录运行 `node tools/vfx/guard.mjs` 生成防御 v002，运行 `node tools/vfx/compare.mjs` 生成交替视频。打击仍用下方命令。三种模式共用 battle.mjs 与 effects.mjs，依赖 v005 的 export、combat/idle.png 和本地 rig-analysis。生成媒体只保存在本地。
+在仓库根目录运行 `node tools/vfx/guard.mjs --v002` 生成防御 v002，运行 `node tools/vfx/compare.mjs --v002` 生成交替视频。三种模式共用 battle.mjs 与 effects.mjs，依赖 v005 的 export、combat/idle.png 和本地 rig-analysis。生成媒体只保存在本地。
 
 ### 打击动态试作 v001
 
-[交互预览](../design/GPT-strike.html) · [全场视频](../assets/vfx/strike/v001/strike.mp4) · [近处命中](../assets/vfx/strike/v001/peak.png)
+[交互预览](../design/GPT-combat.html?mode=strike&version=v001) · [全场视频](../assets/vfx/strike/v001/strike.mp4) · [近处命中](../assets/vfx/strike/v001/peak.png)
 
 使用 rig/v005 平视版的实战截图和同版 idle_loop。12 秒内交替演示近、远目标。身前定星，目标处先显虚弧，银线扫到交点后展开弧面和四芒星。远处轨迹抬高，缩短亮尾。试作约 0.20 秒命中，0.72 秒内退场。敌人和界面静止，未叠加原版斩击或结算数字，实际时序待进游戏验证。
 
-运行 `node tools/vfx/strike.mjs` 重建，需要 v005 的 export、combat/idle.png 和本地 rig-analysis 依赖。加 `--still` 只生成近处命中图。
+运行 `node tools/vfx/strike.mjs --v001` 重建，需要 v005 的 export、combat/idle.png 和本地 rig-analysis 依赖。加 `--still` 只生成近处命中图。旧版交替视频用 `node tools/vfx/compare.mjs --v001` 重建。
 
 ### 旧版防御动态试作 v001
 
