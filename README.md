@@ -4,6 +4,20 @@
 
 ## 当前状态 · 2026-12-04
 
+**0.1.6 · 储君打击播放 rig/v007 响指**。[安装包](assets/game/0.1.6/GPTRegent-0.1.6.zip) · [实战半速](assets/game/0.1.6/slow.gif) · [近处录像](assets/game/0.1.6/near/combat.mp4) · [远处录像](assets/game/0.1.6/far/combat.mp4) · [实测记录](docs/09-game.md)
+
+采用 battle/v012 与用户选定的 [v007](assets/character/rig/v007/Spine-v007.zip)。打击播放单次 snap，待机持续，防御只播放原有特效。沿用原版卡面。普通版已安装到本机。
+
+[版本组合与文件校验值](assets/catalog.json)随 Git 保存。安装包、原画、拆件和录像只保存在本地，换机器时需另行恢复。详见[项目结构](docs/06-project-layout.md)和[重建步骤](docs/09-game.md#重建当前版本)。
+
+### 旧版与选型记录
+
+[rig/v008 单次与连发](design/GPT-snap-motion.html) · [左右对照动图](assets/character/rig/v008/preview/compare.gif)。v008 仅供本地对照。
+
+[方案 B 肩侧响指四格](assets/character/motion/snap/v001/sequence.png) · [早期 A/B 姿势对照](design/GPT-snap.html)。
+
+**本地动作选型** · [方案 A 抬手敕令四格](assets/character/motion/command/v001/sequence.png) · [逐帧与慢放](design/GPT-command.html) · [制作记录](docs/08-motion.md)。以 v012 抱胸为起点，仅画上半身关键姿势，未拆件、未接入游戏。
+
 **0.1.5 的打击星轨沿用预览曲线，允许卡面短暂遮挡。** [实战录像](assets/game/0.1.5/combat.mp4) · [半速动图](assets/game/0.1.5/slow.gif) · [安装包](assets/game/0.1.5/GPTRegent-0.1.5.zip) · [接入与实测](docs/09-game.md)
 
 角色使用 [v012 灰紫眼立绘](assets/character/battle/v012/source/idle.png) 和 rig/v006。战斗中只播放 12 秒抱胸待机，沿用原版卡面。近、远目标打击和连续防御已在独立离线局验证。[播放待机](design/GPT-idle.html) · [Spine 拆件包](assets/character/rig/v006/Spine-v006.zip)
@@ -57,6 +71,6 @@
 
 ## 给新对话的简短交接
 
-> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。当前制作包采用 battle/v012 和 rig/v006，只保留抱胸待机及原版卡面。0.1.5 已接入打击 v005 和防御 v004，详见专题 09。Claude 是同源角色设计的技术与完成度参考。新增资产按专题 06 管理版本。
+> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。0.1.6 采用 battle/v012 和 rig/v007，只有打击播放响指，沿用打击 v005、防御 v004 特效和原版卡面。详见专题 09。新增资产按专题 06 管理版本。
 
 文档中的“已确认”指用户明确表达的方向，“已解析”指本地文件或代码证据，“建议”仍可讨论。每次有关键决定时，在对应专题更新依据和结果。

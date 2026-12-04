@@ -20,7 +20,7 @@ public static class Skin
                 Callable.From(() => Attach(creature)).CallDeferred();
         };
         BattleEffects.Init();
-        GD.Print("[GPTRegent] v006 idle + strike v005 / guard v004");
+        GD.Print("[GPTRegent] rig v007 Strike snap + strike v005 / guard v004");
 #if COMBAT_TEST
         CombatTest.Start(tree);
 #endif
@@ -36,7 +36,7 @@ public static class Skin
         resource.Call("set_atlas_res", atlas);
         resource.Call("set_skeleton_file_res", file);
         if (!resource.Call("is_skeleton_data_loaded").AsBool())
-            throw new InvalidOperationException("Cannot load v006");
+            throw new InvalidOperationException("Cannot load v007");
         return resource;
     }
 

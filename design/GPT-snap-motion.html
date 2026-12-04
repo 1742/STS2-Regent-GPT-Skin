@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银龙 · 响指动作 v008</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;padding:0 18px;max-width:1050px;background:#12141d;color:#f4f1f9;font:16px/1.7 system-ui}small,a{color:#e2c48c}h1{margin:0 0 16px}main{display:flex;gap:28px;flex-wrap:wrap}article{flex:1;min-width:260px}figure{position:relative;margin:0;width:420px;max-width:100%;align-self:start}video{display:block;width:100%;border-radius:9px}#star{position:absolute;pointer-events:none;width:10%;aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 0 5px #ffe4b1)}button,select{background:#252938;color:inherit;font:inherit;padding:6px 10px;border:1px solid #636777;border-radius:6px;cursor:pointer;margin:3px 0}button.active{border-color:#edc889;color:#edc889}input[type=range]{width:100%;accent-color:#e2c48c}p{color:#c6c5d3}output{font-variant-numeric:tabular-nums}label{display:inline-block;margin:5px 10px 5px 0}
+</style>
+<small>GPT REGENT　 /　 SPINE 4.2　 /　 RIG 008</small><h1>肩侧响指</h1>
+<main><figure><video muted playsinline loop autoplay></video><svg id="star" viewBox="-30 -30 60 60" style="opacity:0"><path fill="#fff4ce" d="M0-24 Q3-4 19 0 Q3 3 0 24 Q-3 4-19 0 Q-3-4 0-24"/><path fill="#fff4ce" d="M12-12L20-27L23-24ZM15-8L28-18L29-15Z"/></svg></figure>
+<article><p><label>视图 <select id="view"><option value="">v008 全身</option><option value="compare-">同步对照 · 左 v007 / 右 v008</option></select></label></p><button id="one">单次响指</button> <button id="two">连续两次</button>
+<p><output></output></p><input type="range" min="0" max="95" value="0" aria-label="帧">
+<button id="toggle">播放 / 暂停</button> <button id="prev">上一帧</button> <button id="next">下一帧</button>
+<p><button id="ready">蓄势</button> <button id="hit">扣响</button> <button id="back">收手</button></p>
+<label>速度 <select id="speed"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select></label>
+<label>尺寸 <select id="size"><option value="420">放大</option><option value="236">1080p</option><option value="157">720p</option></select></label>
+<label><input type="checkbox" checked>指尖星芒示意</label>
+<p>对照视图左侧为旧版，右侧为新版，均关闭星芒。视频前 250 毫秒为待机。单次动作在起手后 160 毫秒扣响，连发示例在 400 毫秒再次扣响。星芒仅在全身视图标记事件。视频无声，尺寸按角色约高 300 / 200 像素折算。</p>
+<a href="../assets/character/rig/v008/preview/check.png">查看关节细节</a> · <a href="GPT-snap.html">回看姿势草图</a>
+</article></main>
+<script src="../assets/character/rig/v008/preview/timing.js"></script><script>
+const $=s=>document.querySelector(s),v=$('video'),bar=$('[type=range]'),star=$('#star');let mode;
+function select(m){mode=m;$('#one').className=m==='snap'?'active':'';$('#two').className=m==='double'?'active':'';v.src='../assets/character/rig/v008/preview/'+$('#view').value+m+'.mp4';v.playbackRate=Number($('#speed').value);v.play().catch(()=>{})}
+function seek(i){v.pause();v.currentTime=Math.max(0,Math.min(95,i))/60+.001}
+$('#one').onclick=()=>select('snap');$('#two').onclick=()=>select('double');$('#toggle').onclick=()=>v.paused?v.play():v.pause();
+bar.oninput=()=>seek(+bar.value);$('#prev').onclick=()=>seek(+bar.value-1);$('#next').onclick=()=>seek(+bar.value+1);
+$('#ready').onclick=()=>seek(23);$('#hit').onclick=()=>seek(25);$('#back').onclick=()=>seek(mode==='snap'?48:62);
+$('#speed').onchange=e=>v.playbackRate=+e.target.value;v.onloadedmetadata=()=>v.playbackRate=+$('#speed').value;
+function resize(){const pair=!!$('#view').value;$('figure').style.width=pair?'832px':$('#size').value+'px';$('#size').disabled=pair;star.style.display=pair?'none':''}
+$('#size').onchange=resize;$('#view').onchange=()=>{resize();select(mode)};
+function update(){const i=Math.min(95,Math.floor(v.currentTime*60+.001)),t=i/60,k=snapTiming[mode],e=k.events.findLast(x=>x<=t),dt=t-e;
+ bar.value=i;$('output').textContent='第 '+(i+1)+' / 96 帧　'+(t<.25||t>.25+(mode==='snap'?.76:1)?'待机':'起手后 '+Math.round((t-.25)*1000)+' ms');
+ star.style.opacity=$('[type=checkbox]').checked&&dt>=0&&dt<.09?1-dt/.09:0;
+ const [x,y]=k.points[i];star.style.left=x/6+'%';star.style.top=y/8.3+'%';requestAnimationFrame(update)}
+const query=new URLSearchParams(location.search);if(query.has('compare'))$('#view').value='compare-';resize();select(query.has('double')?'double':'snap');if(query.has('frame'))v.addEventListener('loadedmetadata',()=>seek(+query.get('frame')),{once:true});update();
+</script></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>响指与敕令 · 关键姿势对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1380px;padding:24px;background:#12141d;color:#f3eff9;font:16px/1.55 system-ui,sans-serif}small,a{color:#dfc18e}h1{font-size:28px;margin:5px 0 16px}p{color:#c0bfcd}section{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}button,select{font:inherit;background:#202431;color:inherit;border:1px solid #59576a;padding:6px 12px;border-radius:8px;cursor:pointer}section button{padding:0 0 12px;overflow:hidden;border:2px solid transparent}button[aria-pressed=true]{color:#ffdfa4;border-color:#d9b379}canvas{display:block;max-width:100%;height:auto}section canvas{width:100%}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}main{display:flex;flex-wrap:wrap;gap:16px}figure{margin:0}figcaption{margin-bottom:7px;color:#dfc18e}.sheet{max-width:none}.sheet article{display:none}.sheet button{border-color:transparent;color:white}@media(max-width:720px){section{grid-template-columns:1fr 1fr}}
+</style>
+<small>GPT REGENT　 /　 MOTION STUDY　 B · 01</small><h1>抱胸 → 响指</h1>
+<section></section>
+<article>
+<nav><button id="play">同步播放</button><button id="prev">上一格</button><button id="next">下一格</button>
+<select id="speed" aria-label="播放速度"><option value=".125">八分之一速</option><option value=".25">四分之一速</option><option value="1">原速试排</option></select>
+<select id="size" aria-label="显示尺寸"><option value="420">局部放大</option><option value="149">1080p 尺寸</option><option value="99">720p 尺寸</option></select>
+<label><input id="spark" type="checkbox" checked>显示响指星芒</label></nav>
+<main><figure><figcaption>A　抬手敕令</figcaption><canvas id="a" width="640" height="636"></canvas></figure><figure><figcaption>B　肩侧响指</figcaption><canvas id="b" width="640" height="636"></canvas></figure></main>
+<p id="note"></p><p>点击上方姿势或按左右键逐格比较。两案共用 v012 抱胸起点。仅显示上半身，游戏尺寸按全身约 300 / 200 像素折算。播放为静态关键帧跳切，收手省略蓄势，避免倒放成第二次响指。星芒只标记扣响时刻。无音效、补间或游戏改动。</p>
+<a href="../assets/character/motion/snap/v001/source/poses.png">响指原图</a> · <a href="GPT-command.html">单看方案 A</a></article>
+<script>
+const $=s=>document.querySelector(s),names=['抱胸','松臂','蓄势','扣响'],ms=[0,50,100,160];
+if(location.search.includes('sheet'))document.body.className='sheet';
+const load=src=>new Promise((ok,no)=>{let i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
+function frame(img,i,hide=false){
+ const c=document.createElement('canvas');c.width=640;c.height=636;const g=c.getContext('2d');
+ g.fillStyle='#202431';g.fillRect(0,0,640,636);g.save();g.beginPath();g.rect(0,0,640,606);g.clip();
+ if(!i)g.drawImage(img,280-584*.84,19,1024*.84,1536*.84);
+ else{g.translate(280-[0,271,718,1198][i],22-167);
+ const left=[0,0,449,944][i],right=[0,448,944,1536][i];
+ g.beginPath();g.rect(left,0,right-left,1024);if(hide)g.rect(1380,324,100,79);g.clip('evenodd');g.drawImage(img,0,0)}
+ g.restore();let grad=g.createLinearGradient(0,572,0,606);grad.addColorStop(0,'#20243100');grad.addColorStop(1,'#202431');g.fillStyle=grad;g.fillRect(0,572,640,64);return c
+}
+async function init(){
+ const root='../assets/character/',[idle,A,B]=await Promise.all(['battle/v012/source/idle.png','motion/command/v001/source/poses.png','motion/snap/v001/source/poses.png'].map(p=>load(root+p)));
+ const sets=[A,B].map(img=>ms.map((_,i)=>frame(i?img:idle,i))),bare=frame(B,3,true);
+ let current=3,raf=0,flash=true;
+ function draw(i,light=true){current=i;flash=light;const cue=$('#spark').checked;
+ const last=cue?sets[1][3]:bare;
+ document.querySelectorAll('section button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('section button:last-child canvas').getContext('2d').drawImage(last,0,0);
+ $('#a').getContext('2d').drawImage(sets[0][i],0,0);
+ $('#b').getContext('2d').drawImage(i===3&&(!cue||!light)?bare:sets[1][i],0,0);
+ $('#note').textContent=['双臂交叠，平视目标。','披肩侧的手从胸前抽出。','拇指压住中指，食指留出清楚的轮廓。','中指落入掌心，拇指弹开。比较两案手腕移动的距离。'][i]}
+ function stop(){cancelAnimationFrame(raf);raf=0;$('#play').textContent='同步播放'}
+ function choose(i){stop();draw((i+4)%4)}
+ ms.forEach((t,i)=>{const el=document.createElement('button'),c=document.createElement('canvas');c.width=640;c.height=636;c.getContext('2d').drawImage(sets[1][i],0,0);el.append(c,'0'+(i+1)+'　'+names[i]+'　·　'+t+' ms');el.onclick=()=>choose(i);$('section').append(el)});
+ $('#spark').onchange=()=>draw(current,flash);
+ $('#size').onchange=()=>document.querySelectorAll('main canvas').forEach(c=>c.style.width=$('#size').value+'px');
+ $('#size').onchange();draw(3);
+ $('#prev').onclick=()=>choose(current-1);$('#next').onclick=()=>choose(current+1);
+ document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')choose(current-1);if(e.key==='ArrowRight')choose(current+1)};
+ $('#play').onclick=()=>{if(raf)return stop();$('#play').textContent='暂停';let last=performance.now(),t=0;function tick(now){t=(t+(now-last)*Number($('#speed').value))%1000;last=now;let i=t<50?0:t<100?1:t<160?2:t<390?3:t<540?1:0;if(current!==i||flash!==(t<225))draw(i,t<225);raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)};
+ if(location.search.includes('small')){$('#size').value='99';$('#size').onchange();$('#spark').click()}
+}
+init().catch(e=>document.body.append('无法加载姿势图 '+e.message));
+</script></html>

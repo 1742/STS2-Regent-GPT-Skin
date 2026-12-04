@@ -22,6 +22,7 @@ internal sealed class BattleEffects
     private readonly Node2D layer,body,back,front;
     private readonly List<Animation> playing = new();
     private readonly Creature owner;
+    private bool snapping;
     private static bool Live(Node? n) => GodotObject.IsInstanceValid(n) && n!.IsInsideTree() && !n.IsQueuedForDeletion();
     private static FastModeType Speed => SaveManager.Instance.PrefsSave.FastMode;
     private static float Rate => Speed switch { FastModeType.Fast=>1.55f,FastModeType.Instant=>2.4f,_=>1f };
@@ -126,6 +127,7 @@ internal sealed class BattleEffects
             });
             vfx=null;
             Trace("launch");
+            host.PlaySnap();
         }
         catch(Exception e){ GD.PushError("[GPTRegent] strike ",e); }
     }
@@ -143,9 +145,33 @@ internal sealed class BattleEffects
 #endif
     }
 
+    // The original attack still owns the hit. Only the skin's upper track
+    // restarts on a second Strike, so breathing and blinking keep their phase.
+    private void PlaySnap()
+    {
+        if(!Live(body))return;
+        var state=body.Call("get_animation_state").AsGodotObject();
+        state.Call("set_animation","snap",false,1);
+        var entry=state.Call("get_current",1).AsGodotObject();
+        if(entry==null)return;
+        entry.Call("set_time_scale",Rate);
+        snapping=true;
+        Trace("snap");
+    }
+
     private void Update()
     {
-        if(playing.Count==0 || CombatManager.Instance.IsPaused || layer.GetTree().Paused)return;
+        if(CombatManager.Instance.IsPaused || layer.GetTree().Paused)return;
+        if(snapping && Live(body)){
+            var state=body.Call("get_animation_state").AsGodotObject();
+            var entry=state.Call("get_current",1).AsGodotObject();
+            if(entry==null || entry.Call("is_complete").AsBool()){
+                if(entry!=null)state.Call("clear_track",1);
+                snapping=false;
+                Trace("snap end");
+            }
+        }
+        if(playing.Count==0)return;
         float light=0;
         for(int i=playing.Count-1;i>=0;i--)
         {

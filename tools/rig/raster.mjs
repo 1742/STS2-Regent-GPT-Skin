@@ -28,11 +28,13 @@ function raster(hide=false){
       alpha+=weight;r+=src[q]*weight;g+=src[q+1]*weight;blue+=src[q+2]*weight;
      }
      if(!alpha)continue;
+     const opacity=slot.color.a;
+     alpha*=opacity;r*=opacity;g*=opacity;blue*=opacity;
      const back=dst[b+3]*(1-alpha/255),total=alpha+back;
      dst[b]=(r+dst[b]*back)/total;dst[b+1]=(g+dst[b+1]*back)/total;dst[b+2]=(blue+dst[b+2]*back)/total;dst[b+3]=total;
      continue;
     }
-    const tx=Math.floor((uv[i]+u*(uv[j]-uv[i])+w*(uv[l]-uv[i]))*tex.width),ty=Math.floor((uv[i+1]+u*(uv[j+1]-uv[i+1])+w*(uv[l+1]-uv[i+1]))*tex.height),q=(ty*tex.width+tx)*4,b=p*4,alpha=src[q+3];if(!alpha)continue;
+    const tx=Math.floor((uv[i]+u*(uv[j]-uv[i])+w*(uv[l]-uv[i]))*tex.width),ty=Math.floor((uv[i+1]+u*(uv[j+1]-uv[i+1])+w*(uv[l+1]-uv[i+1]))*tex.height),q=(ty*tex.width+tx)*4,b=p*4,alpha=src[q+3]*slot.color.a;if(!alpha)continue;
     const back=dst[b+3]*(1-alpha/255),total=alpha+back;
     for(let z=0;z<3;z++)dst[b+z]=(src[q+z]*alpha+dst[b+z]*back)/total;
     dst[b+3]=total;

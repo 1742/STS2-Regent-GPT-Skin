@@ -3,17 +3,18 @@ import {createRequire} from 'node:module';
 import {pack} from '../rig/mesh.mjs';
 const [root,project]=process.argv.slice(2);
 const {createCanvas,loadImage}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const rig=root+'/assets/character/rig/v006/';
+const rig=root+'/assets/character/rig/v007/';
 const data=JSON.parse(fs.readFileSync(rig+'export/regent-study.spine-json','utf8'));
-const idle=data.animations.idle_loop;
-if(!idle)throw Error('Missing idle_loop');
-data.animations={idle_loop:idle};
+const {idle_loop,snap}=data.animations;
+if(!idle_loop||!snap)throw Error('Expected v007 idle_loop and snap');
+data.animations={idle_loop,snap};
 
-// Keep the setup pose and every attachment selected by the blink timelines.
+// Keep setup, blinks and all hand/arm swaps. Each Strike triggers one snap.
 // Preserve bone and slot indices for weighted meshes. Never edit the source rig.
 const textures=new Set();
 for(const {name,attachment} of data.slots){
-    const used=new Set([attachment,...(idle.slots?.[name]?.attachment??[]).map(k=>k.name)].filter(Boolean));
+    const keys=Object.values(data.animations).flatMap(a=>a.slots?.[name]?.attachment??[]);
+    const used=new Set([attachment,...keys.map(k=>k.name)].filter(Boolean));
     for(const skin of data.skins){
         const entries=skin.attachments[name];
         if(!entries)continue;

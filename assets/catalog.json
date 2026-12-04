@@ -2,6 +2,325 @@
   "schema": 1,
   "assets": [
     {
+      "id": "character.rig",
+      "version": "v008",
+      "status": "study",
+      "source": "响指起落过渡优化，加入搭臂手型、独立支撑臂和袖口遮挡，保留原扣响时点。仅本地。",
+      "based_on": [
+        "character.rig@v007",
+        "character.battle@v012"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v008/Spine-v008.zip",
+          "sha256": "6532f77dd8987089c3acc18cb9cf047be6569e481d8fc04efdcbc8d798fac329"
+        },
+        {
+          "path": "assets/character/rig/v008/export/regent-study.atlas",
+          "sha256": "77569690254b3e835ff1c71c6b0f135c9780a33005e0bd2119d37cf25f4ef261"
+        },
+        {
+          "path": "assets/character/rig/v008/export/regent-study.json",
+          "sha256": "7fa24fd8fc7c967c74e683e821856261617f3986b79fe80bfb59bd65a700e6a6"
+        },
+        {
+          "path": "assets/character/rig/v008/export/regent-study.png",
+          "sha256": "8c1f0c0f55ea9b01bfc23e4b43348f9573dfaf452a1ce678c5508e78dc74b530"
+        },
+        {
+          "path": "assets/character/rig/v008/export/regent-study.spine-json",
+          "sha256": "7fa24fd8fc7c967c74e683e821856261617f3986b79fe80bfb59bd65a700e6a6"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/arms.png",
+          "sha256": "d4e88b79a68cfe249cc0ac71c64add7b4682fa8eb9ea34baaffb0349b89285a6"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/bodice.png",
+          "sha256": "fc3134eaa187fe6bccc8af9a39757d4fea2ad284b5035f8635efb1eb296d4d30"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/bodice_open.png",
+          "sha256": "789f97d7b99d2fdc49aeaf5704f58901489a4a927cdc518754c7a2d5e1220700"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/cuff.png",
+          "sha256": "567f9ebda0019332ee66088826b5fc06d2782cb7062bba91f8bef5fe12ba0c01"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/fold_band.png",
+          "sha256": "594ef6ceac314a550dc8cfa24922ed24ac12422efacb4f2e4567b329edb3b4ba"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/folded.png",
+          "sha256": "f8f18210c3e14d200d5791fe9d6f602398fefb66d98c2ee8b66b5eba89dbb69c"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/hair_back.png",
+          "sha256": "f171839441e9cdb1d0943af3ad9e49acccf031aad10f80bca7865d0aa69e5114"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/half.png",
+          "sha256": "180286355919e1fa752274ca83071de266e5d7e0ecd7e4bef520dbb274328d54"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/head.png",
+          "sha256": "0bd6ccd56a79611e9665ce70acb8a12b6f4316ad73eb3cd5ae956de67250fb7a"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/leg_back.png",
+          "sha256": "2d777327b36a6987ee3616644ef36a94ccaca1ae7e07ff695aa807eafcbea320"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/leg_front.png",
+          "sha256": "b495f6ec45f37736da891ebc61f3ca9cd72074945dfc336dda553ae88d7e260c"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/lining.png",
+          "sha256": "3d6241de6eecf52a7387e9754e8f4369c243ee277d1ea30ea4cf0eeec3734754"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/loose.png",
+          "sha256": "78a42d222a8e3112fb38a4096ce8b999e457ca37b36b6b82d028080c29d54e54"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/near_fingers.png",
+          "sha256": "4e5a221fd2416d8fff7134a3014f1c315523451a26b82552ef96aee5ffd3205e"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/near_sleeve.png",
+          "sha256": "657649915210cf604f66b47b1d4df47f91f951458627efd9fc46f640af113db0"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/pinch.png",
+          "sha256": "7d440089860fa4a7e868d6ef86d2d26b568fc519a34e2dad2f3038b2a7b81dc2"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/release.png",
+          "sha256": "041d97d16687fc4c33bb6d80724cf5b53d4ae1d9fa19a0dbec8d831b9acaa5e1"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/resting.png",
+          "sha256": "bc46ccdf6edff8de85b72bb149f83292d17e9fa5be13a6f089ca1e372928e0c1"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/shut.png",
+          "sha256": "7e358ef54106c0d439b405cf4c349be1f1a2580ef48b3186349820f372e71192"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/skirt_left.png",
+          "sha256": "2d8192b908eae557cd9228deb8c6d0262c0da265a66d3d0af7e1fdde600c2b9d"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/skirt_right.png",
+          "sha256": "2ef25a03129520e0769e44f09663ccfce4120d0455d5639b88066ccbcdb14289"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/sleeve.png",
+          "sha256": "b0563c916fcd7d2a0add7f15623f7253a1e1e04ebcac1d9b97c5a9401b2af8ab"
+        },
+        {
+          "path": "assets/character/rig/v008/parts/tail.png",
+          "sha256": "43cec8f829daf86459ea3681e3e8a772be79fbda2d47bf8d8a746a3a50dbeef1"
+        },
+        {
+          "path": "assets/character/rig/v008/preview/check.png",
+          "sha256": "37b737bf8f0a1dc2aac690c4fb2e752e01b29116efc81409f99ab9f0825346ec"
+        },
+        {
+          "path": "assets/character/rig/v008/preview/compare-double.mp4",
+          "sha256": "977344e9ed3195450f2096f0439d8995901a7fe11b5b62dcde3ba70cf1dea58e"
+        },
+        {
+          "path": "assets/character/rig/v008/preview/compare-snap.mp4",
+          "sha256": "92c06b830558a8028796ec98d56098423e3f5314cc7df5474cf46dc8461a6863"
+        },
+        {
+          "path": "assets/character/rig/v008/preview/compare.gif",
+          "sha256": "114cd18357ef11fadd365992303364a413a5947884832531b42bfd07afbb5a11"
+        },
+        {
+          "path": "assets/character/rig/v008/preview/double.mp4",
+          "sha256": "5ba296bfcfaad74d0271f77ad75de0e19945cd0dbb65d7ec8c221007d0c7dedc"
+        },
+        {
+          "path": "assets/character/rig/v008/preview/slow.gif",
+          "sha256": "ecf750cb110a51ae1bb35a6f46560ce66afbd90dd83b2f03a0d54aee97fb139a"
+        },
+        {
+          "path": "assets/character/rig/v008/preview/snap.mp4",
+          "sha256": "5eec488c86a8565a694938329dbd233c903b882cfa6c019d9fa1c8c5f1ac3196"
+        },
+        {
+          "path": "assets/character/rig/v008/preview/timing.js",
+          "sha256": "dace6cd7bee6f661ca07417a5e8c60291af948f30000817635446d5ac89b8828"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v007",
+      "status": "study",
+      "source": "方案 B 本地响指试作。沿用 v006 待机，增加手臂、手型、单次和双次动作。尚未接入游戏。",
+      "based_on": [
+        "character.rig@v006",
+        "character.motion.snap@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v007/Spine-v007.zip",
+          "sha256": "5a515e4933e9248e0c9f6be8448215269f9d48b87ac6f1a5e0b4b50708482968"
+        },
+        {
+          "path": "assets/character/rig/v007/export/regent-study.atlas",
+          "sha256": "15c2c5f61df6477db515fad589c090f8be0f150e977497f29a408f84c48713db"
+        },
+        {
+          "path": "assets/character/rig/v007/export/regent-study.json",
+          "sha256": "ed6d6e6eb0e1e120241231be0a1c79d0a4923fb1266677cabb3baee0749a9329"
+        },
+        {
+          "path": "assets/character/rig/v007/export/regent-study.png",
+          "sha256": "69a6bd3bfc4ce95d2cf5e5cf15049a8efd9558d4a18123df97080b54ddf6e61a"
+        },
+        {
+          "path": "assets/character/rig/v007/export/regent-study.spine-json",
+          "sha256": "ed6d6e6eb0e1e120241231be0a1c79d0a4923fb1266677cabb3baee0749a9329"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/arms.png",
+          "sha256": "d4e88b79a68cfe249cc0ac71c64add7b4682fa8eb9ea34baaffb0349b89285a6"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/bodice.png",
+          "sha256": "fc3134eaa187fe6bccc8af9a39757d4fea2ad284b5035f8635efb1eb296d4d30"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/bodice_open.png",
+          "sha256": "789f97d7b99d2fdc49aeaf5704f58901489a4a927cdc518754c7a2d5e1220700"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/cuff.png",
+          "sha256": "567f9ebda0019332ee66088826b5fc06d2782cb7062bba91f8bef5fe12ba0c01"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/hair_back.png",
+          "sha256": "f171839441e9cdb1d0943af3ad9e49acccf031aad10f80bca7865d0aa69e5114"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/half.png",
+          "sha256": "180286355919e1fa752274ca83071de266e5d7e0ecd7e4bef520dbb274328d54"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/head.png",
+          "sha256": "0bd6ccd56a79611e9665ce70acb8a12b6f4316ad73eb3cd5ae956de67250fb7a"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/leg_back.png",
+          "sha256": "2d777327b36a6987ee3616644ef36a94ccaca1ae7e07ff695aa807eafcbea320"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/leg_front.png",
+          "sha256": "b495f6ec45f37736da891ebc61f3ca9cd72074945dfc336dda553ae88d7e260c"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/lining.png",
+          "sha256": "3d6241de6eecf52a7387e9754e8f4369c243ee277d1ea30ea4cf0eeec3734754"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/loose.png",
+          "sha256": "78a42d222a8e3112fb38a4096ce8b999e457ca37b36b6b82d028080c29d54e54"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/pinch.png",
+          "sha256": "7d440089860fa4a7e868d6ef86d2d26b568fc519a34e2dad2f3038b2a7b81dc2"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/release.png",
+          "sha256": "041d97d16687fc4c33bb6d80724cf5b53d4ae1d9fa19a0dbec8d831b9acaa5e1"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/resting.png",
+          "sha256": "c4b8979d410d4053278b5786d09ec6cd77afe308cca872e5893861e142f65922"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/shut.png",
+          "sha256": "7e358ef54106c0d439b405cf4c349be1f1a2580ef48b3186349820f372e71192"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/skirt_left.png",
+          "sha256": "2d8192b908eae557cd9228deb8c6d0262c0da265a66d3d0af7e1fdde600c2b9d"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/skirt_right.png",
+          "sha256": "2ef25a03129520e0769e44f09663ccfce4120d0455d5639b88066ccbcdb14289"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/sleeve.png",
+          "sha256": "b0563c916fcd7d2a0add7f15623f7253a1e1e04ebcac1d9b97c5a9401b2af8ab"
+        },
+        {
+          "path": "assets/character/rig/v007/parts/tail.png",
+          "sha256": "43cec8f829daf86459ea3681e3e8a772be79fbda2d47bf8d8a746a3a50dbeef1"
+        },
+        {
+          "path": "assets/character/rig/v007/preview/check.png",
+          "sha256": "7a17ab3b06394b9b0fffb81653687f885e2aad8ffe77cb26e061b2ff6d34f42c"
+        },
+        {
+          "path": "assets/character/rig/v007/preview/double.mp4",
+          "sha256": "21a1b1c68aa22b7e4373c9b8eefe185b068c9099d59bcb462a1955f3934b59d5"
+        },
+        {
+          "path": "assets/character/rig/v007/preview/slow.gif",
+          "sha256": "9c281f51ad3d20b49db904ce37982cf6dfaf779eb736ee4d76683675eebdf2b9"
+        },
+        {
+          "path": "assets/character/rig/v007/preview/snap.mp4",
+          "sha256": "7446fa7f926c789893177d1dc205b12c233a83fbfcdeede1f6e253dd89f5a117"
+        },
+        {
+          "path": "assets/character/rig/v007/preview/timing.js",
+          "sha256": "1e119da2468533beecb1f188b88ba605af35c4325cba6e993cdae90f2ef16d27"
+        },
+        {
+          "path": "assets/character/rig/v007/source/kit.png",
+          "sha256": "8453e67d1e72168b36863b21a89418d97c55af203590dd3c2ccf1c699d4c0c01"
+        }
+      ]
+    },
+    {
+      "id": "character.motion.snap",
+      "version": "v001",
+      "status": "study",
+      "source": "方案 B 肩侧响指。ImageGen 参考 v012 与方案 A 绘制。末帧星芒是节奏示意。",
+      "based_on": [
+        "character.battle@v012",
+        "character.motion.command@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/motion/snap/v001/source/poses.png",
+          "sha256": "7fb3f2ff3ba4a8bf17919ce14950680ffa6008f126ca1a80413f325f0f852b26"
+        }
+      ]
+    },
+    {
+      "id": "character.motion.command",
+      "version": "v001",
+      "status": "study",
+      "source": "方案 A 抬手敕令。基于 v012 用 ImageGen 绘制三个上半身关键姿势，仅供选型。",
+      "based_on": [
+        "character.battle@v012"
+      ],
+      "files": [
+        {
+          "path": "assets/character/motion/command/v001/source/poses.png",
+          "sha256": "855ed437791060177a7c463e6e6eacd0d43a88a6ab3360197e9a68ad95d76c69"
+        }
+      ]
+    },
+    {
       "id": "character.battle",
       "version": "v012",
       "status": "study",
@@ -77,7 +396,10 @@
       "version": "v011",
       "status": "study",
       "source": "ImageGen 重画三分之四朝右的脸与 v006 风格的头发，局部合回 v007。未接入游戏。",
-      "based_on": ["character.battle@v007", "character.battle@v006"],
+      "based_on": [
+        "character.battle@v007",
+        "character.battle@v006"
+      ],
       "files": [
         {
           "path": "assets/character/battle/v011/source/idle.png",
@@ -94,7 +416,10 @@
       "version": "v010",
       "status": "study",
       "source": "沿用 v008 分层 SVG，参考 v006 刘海，头部改为三分之四朝右。生成代码见 tools/vector/turn.mjs。未接入游戏。",
-      "based_on": ["character.battle@v008", "character.battle@v006"],
+      "based_on": [
+        "character.battle@v008",
+        "character.battle@v006"
+      ],
       "files": [
         {
           "path": "assets/character/battle/v010/source/idle.svg",
@@ -111,7 +436,9 @@
       "version": "v008",
       "status": "study",
       "source": "按 v007 编码重绘的分层 SVG。结徽取自原图轮廓，生成代码见 tools/vector/regent.mjs。未接入游戏。",
-      "based_on": ["character.battle@v007"],
+      "based_on": [
+        "character.battle@v007"
+      ],
       "files": [
         {
           "path": "assets/character/battle/v008/source/idle.svg",
@@ -128,7 +455,10 @@
       "version": "v007",
       "status": "study",
       "source": "ImageGen 以 v006 为底，参考 v003 和 Claude 拆件，细化发束、衣褶及尾部。未接入游戏。",
-      "based_on": ["character.battle@v006", "character.battle@v003"],
+      "based_on": [
+        "character.battle@v006",
+        "character.battle@v003"
+      ],
       "files": [
         {
           "path": "assets/character/battle/v007/source/idle.png",
@@ -141,7 +471,9 @@
       "version": "v006",
       "status": "study",
       "source": "沿用 v005，参考 ImageGen 局部试色，仅调整交叠袖面的明暗。未接入游戏。",
-      "based_on": ["character.battle@v005"],
+      "based_on": [
+        "character.battle@v005"
+      ],
       "files": [
         {
           "path": "assets/character/battle/v006/source/idle.png",
@@ -154,7 +486,10 @@
       "version": "v005",
       "status": "study",
       "source": "ImageGen 以 v004 无描边平涂为底，参考 v003 恢复角节、发束和四芒星饰件。未拆件，未接入游戏。",
-      "based_on": ["character.battle@v004", "character.battle@v003"],
+      "based_on": [
+        "character.battle@v004",
+        "character.battle@v003"
+      ],
       "files": [
         {
           "path": "assets/character/battle/v005/source/idle.png",
@@ -167,7 +502,9 @@
       "version": "v004",
       "status": "study",
       "source": "ImageGen 依据 v003 和 Claude 战斗拆件、实机截图重绘的平涂试稿。未拆件，未接入游戏。",
-      "based_on": ["character.battle@v003"],
+      "based_on": [
+        "character.battle@v003"
+      ],
       "files": [
         {
           "path": "assets/character/battle/v004/source/idle.png",
@@ -1781,7 +2118,87 @@
           "sha256": "9acfdb5e80b30838d1db2275d6f33ca8e8f6bde3b7c65ce25e21283a5539c010"
         }
       ]
+    },
+    {
+      "id": "game.GPTRegent",
+      "version": "0.1.6",
+      "status": "study",
+      "source": "储君打击播放 v007 单次响指，保留原有星轨和防御。普通安装包和离线测试录像见 docs/09-game.md。",
+      "based_on": [
+        "character.rig@v007",
+        "vfx.strike@v005",
+        "vfx.guard@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/game/0.1.6/GPTRegent-0.1.6.zip",
+          "sha256": "744b909a513ee06f85945c38e9b0cff1ca382a41462bf0a92f99f0e0d3c97ab6"
+        },
+        {
+          "path": "assets/game/0.1.6/far/attack.png",
+          "sha256": "ffb1ea7e5deb9b5b77f370a5ded4a08452ae7ed249acd42f852fc20b2d44c1d8"
+        },
+        {
+          "path": "assets/game/0.1.6/far/combat.mp4",
+          "sha256": "b533fb8ae99b961a848edb2149e524ab5c96b658aa5e24b792fb4aa5396afd6c"
+        },
+        {
+          "path": "assets/game/0.1.6/far/defend.png",
+          "sha256": "633123cfc520084af9a1538c1886b60482bbf8f2a5acf10446f30db3a1193c91"
+        },
+        {
+          "path": "assets/game/0.1.6/far/idle.png",
+          "sha256": "4fa195a570a87d362f741765509a551b52ff1c26c8bc8e9a1181d29a1a7cc1ed"
+        },
+        {
+          "path": "assets/game/0.1.6/far/return.png",
+          "sha256": "2e7cc2c84f075af30ae4237c9ef2fe1acaee3abbc925de0fcf803eb4d72c0582"
+        },
+        {
+          "path": "assets/game/0.1.6/far/snap.png",
+          "sha256": "ffb1ea7e5deb9b5b77f370a5ded4a08452ae7ed249acd42f852fc20b2d44c1d8"
+        },
+        {
+          "path": "assets/game/0.1.6/near/attack.png",
+          "sha256": "fab02349ee7a117b5d6d6cac6d943d00fa3c4323e0780804bf74f8309eaa430a"
+        },
+        {
+          "path": "assets/game/0.1.6/near/combat.mp4",
+          "sha256": "3d50a05dd26ec3d8c5369f0da26cddbf6624837bd96e9ce4b180903ea8bca9e4"
+        },
+        {
+          "path": "assets/game/0.1.6/near/defend.png",
+          "sha256": "81d539db4cfc68eb622fba2654172e020361a62bbcc1e7c78102cc50e7edaec7"
+        },
+        {
+          "path": "assets/game/0.1.6/near/idle.png",
+          "sha256": "f6caeb7f7bc8fc9e31db0b01f840c8d57da0990c05606c38d5beb81a9c3d19af"
+        },
+        {
+          "path": "assets/game/0.1.6/near/return.png",
+          "sha256": "84bbf79a93a540f73cd11a4929188c646e58a57f7bd65b95dd5e1c2fae67739c"
+        },
+        {
+          "path": "assets/game/0.1.6/near/snap.png",
+          "sha256": "fab02349ee7a117b5d6d6cac6d943d00fa3c4323e0780804bf74f8309eaa430a"
+        },
+        {
+          "path": "assets/game/0.1.6/slow.gif",
+          "sha256": "5a4179dc8d978c887be6c3f58f35dd37764f4b150da87072bb56676df533877c"
+        }
+      ]
     }
   ],
-  "selections": []
+  "selections": [
+    {
+      "id": "GPTRegent-0.1.6",
+      "use": {
+        "character.battle": "v012",
+        "character.rig": "v007",
+        "vfx.strike": "v005",
+        "vfx.guard": "v004"
+      },
+      "notes": "仅储君打击播放单次 snap。沿用原版卡面。"
+    }
+  ]
 }

@@ -61,6 +61,10 @@ internal static class CombatTest
                            :new[]{typeof(StrikeRegent),typeof(DefendRegent)};
             var layer=tree.Root.FindChild("GPTRegent",true,false) ?? throw new Exception("Skin missing");
             var state=layer.GetNode("Body").Call("get_animation_state").AsGodotObject();
+            var skeleton=layer.GetNode("Body").Call("get_skeleton").AsGodotObject();
+            var hand=skeleton.Call("find_slot","hand").AsGodotObject();
+            var arms=skeleton.Call("find_slot","arms").AsGodotObject();
+            int snapFrames=0,releaseFrames=0;
             double previous=-1;
             int next=0,frame=0;
             var start=Time.GetTicksMsec();
@@ -75,9 +79,22 @@ internal static class CombatTest
                 var track=state.Call("get_current",0).AsGodotObject();
                 using var current=new MegaCrit.Sts2.Core.Bindings.MegaSpine.MegaTrackEntry(track);
                 double elapsed=track.Call("get_track_time").AsDouble();
-                if(current.GetAnimationName()!="idle_loop" || elapsed<previous ||
-                    state.Call("get_num_tracks").AsInt32()!=1)
-                    throw new Exception("Expected uninterrupted idle_loop on track 0 only");
+                if(current.GetAnimationName()!="idle_loop" || elapsed<previous)
+                    throw new Exception("Expected uninterrupted idle_loop on track 0");
+                var action=state.Call("get_num_tracks").AsInt32()>1
+                    ?state.Call("get_current",1).AsGodotObject():null;
+                if(action!=null){
+                    using var overlay=new MegaCrit.Sts2.Core.Bindings.MegaSpine.MegaTrackEntry(action);
+                    if(overlay.GetAnimationName()!="snap" || next>1)throw new Exception("Unexpected action");
+                    snapFrames++;
+                    var part=hand.Call("get_attachment").AsGodotObject();
+                    if(part!=null && part.Call("get_attachment_name").AsString()=="release"){
+                        if(releaseFrames++==0)Shot("snap");
+                    }
+                }
+                else if(t>2.9 && (hand.Call("get_attachment").AsGodotObject()!=null ||
+                        arms.Call("get_attachment").AsGodotObject()==null))
+                    throw new Exception("Crossed arms not restored");
                 previous=elapsed;
                 if(next<targets.Length && t>=2+next*3)
                 {
@@ -101,7 +118,9 @@ internal static class CombatTest
                 if(t>=13)break;
             }
             var events=BattleEffects.Events;
-            if(!attackShot || !guardShot || events.Count(e=>e.Name=="launch")!=1 ||
+            GD.Print("[test] snap frames ",snapFrames," release frames ",releaseFrames);
+            if(releaseFrames==0 || events.Count(e=>e.Name=="snap")!=1 || events.Count(e=>e.Name=="snap end")!=1 ||
+               !attackShot || !guardShot || events.Count(e=>e.Name=="launch")!=1 ||
                events.Count(e=>e.Name.StartsWith("hit "))!=1 ||
                events.Count(e=>e.Name=="guard")!=targets.Length-1 ||
                events.Count(e=>e.Name=="matched block sprite")!=targets.Length-1 ||

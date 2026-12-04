@@ -1,6 +1,47 @@
 # 储君通用出牌动作
 
-当前游戏包只保留 idle_loop。以下双轨动作供本地制作参考，游戏状态见 [09 实战接入](09-game.md)。
+用户选定 rig/v007。游戏包 0.1.6 保留 idle_loop 和单次 snap，仅储君打击触发响指。v008 和双次预演留在本地。见 [09 实战接入](09-game.md)。
+
+## rig/v008 · 抱胸过渡优化，仅本地
+
+[交互预览](../design/GPT-snap-motion.html) · [单次对照](../assets/character/rig/v008/preview/compare-snap.mp4) · [连发对照](../assets/character/rig/v008/preview/compare-double.mp4) · [关节检查](../assets/character/rig/v008/preview/check.png) · [Spine 资源](../assets/character/rig/v008/Spine-v008.zip)。左右对照中左侧为 v007，右侧为 v008。
+
+起手从原立绘搭在上臂的手型开始，先滑离袖面再抬腕。肘和腕在胸部坐标中分别沿平滑曲线移动，袖长按投影调整。另一只前臂随之略微下沉，手指逐渐露出。收手时先放松手指，腕部从较低的弧线回胸，接近搭臂位置才恢复原来的袖口遮挡。手型仍有离散切换，尤其是扣响与松指处。
+
+保留 0.16 秒扣响及双次 0.40 秒第二响。单次延长至 0.76 秒，双次至 1.00 秒。待机轨道继续播放。双次仍为固定间隔演示，未实现游戏中的任意时刻重入。
+
+在相同待机相位、600×830 离屏画布上，比较切换整臂附件前后各 0.01 毫秒的画面。预乘颜色或透明度差值超过 24 的像素，起手由 2952 降至 618，收手由 2905 降至 531。该指标只反映两处切换，不能衡量整段动作的自然程度。另检查单次、双次事件和结束附件。未接入游戏。
+
+复现依赖 v007 素材、v012 原图及旧版预览。依次运行 `node tools/rig/smooth-snap.mjs`、`node tools/rig/render-snap.mjs --smooth`、`node tools/rig/compare-snap.mjs`。最后一步加 `--check` 可只检查双轨事件与切换差异。归档包含 export 和 parts。
+
+## rig/v007 · 游戏采用的肩侧响指
+
+[单次](../assets/character/rig/v007/preview/snap.mp4) · [连发](../assets/character/rig/v007/preview/double.mp4) · [检查图](../assets/character/rig/v007/preview/check.png) · [Spine 4.2 资源](../assets/character/rig/v007/Spine-v007.zip)
+
+用户选定 B。v007 保留 v006 的完整待机曲线。用 ImageGen 补画 [袖子、躯干与手型](../assets/character/rig/v007/source/kit.png)，结合 v012 原稿注册到胸部。增加肩、肘、腕骨骼。动作期间切换躯干和手臂附件，前臂经过胸前时缩短投影，扣响切换蓄势手和松指手，收手换放松手。抱胸与展开交界仍有附件跳换，建议慢放评审。
+
+- 轨道 0 循环 idle_loop，轨道 1 播放 snap（0.64 秒），0.16 秒发出 snap 事件。结束恢复抱胸。
+- snap_double（0.88 秒）演示抬手期间再次蓄势，在 0.16、0.40 秒各触发一次。固定间隔仅用于预览。游戏中再次打击会重新播放单次动作，快速连打的衔接尚未实测。
+- 预览视频各 96 帧、60 fps，含 0.25 秒前置待机。短片循环会重置待机相位。星芒只由网页按事件时间绘制，未加入骨架或游戏，无音效。
+- 已用 Spine Core 4.2 验证双轨事件次数、有限骨骼坐标和结束附件。渲染检查首尾与同相位待机像素一致。0.1.6 已在游戏中验证待机与单次响指。Spine 编辑器导入尚未验证。
+
+复现时从根目录运行 `node tools/rig/snap.mjs` 和 `node tools/rig/render-snap.mjs`。依赖 v006、v012、本版 kit.png 和现有本地 Node/FFmpeg 环境。重建后若需分发，将 export 与 parts 两目录一同打包并更新资产登记。
+
+## 方案 B · 肩侧响指 v001 · 早期选型记录
+
+[四格](../assets/character/motion/snap/v001/sequence.png) · [与方案 A 同步对照](../design/GPT-snap.html) · [三姿势母图](../assets/character/motion/snap/v001/source/poses.png)
+
+沿用 v012 抱胸起点和方案 A 的松臂方向。披肩侧手抬到脸旁，拇指与中指相抵，扣响后中指落入掌心。约 160 毫秒扣响，星芒示意持续约 65 毫秒，可关闭。收手略过蓄势格。预览仅跳切，无音效或补间。
+
+720p 下手指细节较弱，末帧单看像向右上方指。若采用，建议以肘腕骨骼带动整手，蓄势和扣响用两张手型切换，辅以腕部短促回弹。尚未拆件，未改变游戏包或选定方案。
+
+## 方案 A · 抬手敕令 v001 · 本地选型
+
+[四格对照](../assets/character/motion/command/v001/sequence.png) · [逐帧与慢放](../design/GPT-command.html) · [三姿势母图](../assets/character/motion/command/v001/source/poses.png)
+
+第一格直接取 battle/v012 的抱胸原画。其余三格由 ImageGen 参考原画绘制。披肩侧的手从对侧上臂滑至胸前，向外翻腕，再转掌向下，以两指示意目标。另一臂放低并留在腰前。只研究上半身。头发轮廓、眉眼和衣饰存在重绘差异，正式版本可继续使用原图对应区域。
+
+按打击约 0.16 秒命中试排，四格在 0、50、100、160 毫秒切换。预览是关键帧跳切，收手暂时倒序，支持方向键和慢放。防御时序尚未适配。评审重点是翻腕幅度、留在腰前的手是否自然，以及小尺寸下两指的方向。未补画遮挡区、未拆件、未改 rig/v006 或游戏包。
 
 ## rig/v006 · 三分之四朝右
 

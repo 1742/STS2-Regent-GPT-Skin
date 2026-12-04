@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抬手敕令 · 姿势研究 01</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:24px;background:#12141d;color:#f1eef9;font:16px/1.6 system-ui,sans-serif}small{color:#cbb38c;letter-spacing:.12em}h1{margin:3px 0;font-size:29px}p{color:#bcbccd}section{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}button,select{color:inherit;background:#202431;border:1px solid #494958;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}section button{padding:0 0 12px;overflow:hidden;text-align:left;border:2px solid transparent}section span{padding-left:15px}button[aria-pressed=true]{border-color:#dec087;color:#ffe4b4}canvas{display:block;width:100%;height:auto}main{display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-top:22px}#focus{width:min(490px,100%);background:#202431}article{flex:1;min-width:260px}nav{display:flex;flex-wrap:wrap;gap:8px}a{color:#ead3a5}body.sheet{max-width:none;padding:22px}body.sheet main,body.sheet p{display:none}body.sheet h1{margin-bottom:15px}body.sheet section button{border-color:transparent;color:#eee}body.sheet section{gap:12px}@media(max-width:720px){section{grid-template-columns:1fr 1fr}}
+</style>
+<small>GPT REGENT　 /　 MOTION STUDY　 A · 01</small><h1>抱胸 → 抬手敕令</h1>
+<p>第一格取自 v012 原立绘，其余三格是姿势草图。点击任一格检查手势，或播放关键帧。未补间，收手暂用倒序。</p>
+<section></section>
+<main><canvas id="focus" width="640" height="636"></canvas><article><small id="clock"></small><h2 id="label"></h2><p id="desc"></p>
+<nav><button id="play">播放</button><button id="prev">上一姿势</button><button id="next">下一姿势</button></nav>
+<p><label>播放速度 <select id="speed"><option value="0.125">八分之一速</option><option value="0.25">四分之一速</option><option value="1">原速试排</option></select></label></p>
+<label>显示尺寸 <select id="size"><option value="490">局部放大</option><option value="149">1080p · 全身约 300 px</option><option value="99">720p · 全身约 200 px</option></select></label>
+<p>只显示上半身，按角尖至腰扣的距离近似换算。0.16 秒到达指令姿势是打击用的试排，可调整。观察手掌翻转、肘部轮廓和指尖方向。</p>
+<a href="../assets/character/motion/command/v001/source/poses.png">三姿势原图</a> · <a href="GPT-idle.html">现有待机</a></article></main>
+<script>
+const $=s=>document.querySelector(s),sheet=location.search.includes('sheet');
+if(sheet)document.body.className='sheet';
+const names=['抱胸','松臂','翻腕','敕令'],notes=['平视敌人，双臂交叠。','披肩侧的手离开另一侧上臂，经过胸前。另一臂仍横在腰前。','肘部向外打开，掌心转上，手指收拢。','前臂向右送出，翻掌向下，两指给出方向。保持肩线稳定。'],times=[0,50,100,160],frames=[];
+let current=0,raf=0;
+function draw(i){current=i;const g=$('#focus').getContext('2d');g.drawImage(frames[i],0,0);$('#label').textContent=names[i];$('#desc').textContent=notes[i];$('#clock').textContent='起手试排　'+times[i]+' ms';document.querySelectorAll('section button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+function stop(){cancelAnimationFrame(raf);raf=0;$('#play').textContent='播放'}
+function choose(i){stop();draw((i+4)%4)}
+async function init(){
+const [a,b]=await Promise.all(['../assets/character/battle/v012/source/idle.png','../assets/character/motion/command/v001/source/poses.png'].map(async src=>{let img=new Image;await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=src});return img}));
+for(let i=0;i<4;i++){
+ const el=document.createElement('button'),c=document.createElement('canvas');c.width=640;c.height=636;
+ const g=c.getContext('2d');g.fillStyle='#202431';g.fillRect(0,0,640,636);g.imageSmoothingQuality='high';
+ g.save();g.beginPath();g.rect(0,0,640,606);g.clip();
+ if(!i){g.drawImage(a,280-584*.84,19,1024*.84,1536*.84)}
+ else{
+ const cx=[0,271,718,1198][i];g.translate(280-cx,22-167);
+ const left=[0,0,449,944][i],right=[0,448,944,1536][i];
+ g.beginPath();g.rect(left,0,right-left,1024);g.clip();g.drawImage(b,0,0)}
+ g.restore();const grad=g.createLinearGradient(0,572,0,606);grad.addColorStop(0,'#20243100');grad.addColorStop(1,'#202431');g.fillStyle=grad;g.fillRect(0,572,640,64);
+ frames.push(c);el.append(c);const t=document.createElement('span');t.textContent='0'+(i+1)+'　'+names[i]+'　·　'+times[i]+' ms';el.append(t);el.onclick=()=>choose(i);$('section').append(el)
+}
+draw(0);$('#prev').onclick=()=>choose(current-1);$('#next').onclick=()=>choose(current+1);
+$('#size').onchange=e=>$('#focus').style.width='min('+e.target.value+'px,100%)';
+$('#play').onclick=()=>{if(raf)return stop();$('#play').textContent='暂停';let last=performance.now(),t=0;function tick(now){t=(t+(now-last)*Number($('#speed').value))%950;last=now;let i=t<50?0:t<100?1:t<160?2:t<360?3:t<470?2:t<570?1:0;if(i!==current)draw(i);raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)};
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')choose(current-1);if(e.key==='ArrowRight')choose(current+1)};
+}
+init().catch(e=>document.body.append('图片加载失败 '+e.message));
+</script></html>
