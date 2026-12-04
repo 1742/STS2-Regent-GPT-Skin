@@ -1,3 +1,6 @@
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.ValueProps;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -71,6 +74,81 @@ internal static class CombatTest
             double due=0;
             bool attackShot=false,guardShot=false;
             using var times=new StreamWriter(Path.Combine(path,"times.txt"));
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_HURT")=="1"){
+                var hip=skeleton.Call("find_bone","hip").AsGodotObject();
+                var enemy=combat.HittableEnemies.First();
+                var hero=player.Creature;
+                var hits=new[]{1.0,3,3.267,3.534,7,8.6};
+                int[] amounts={4,2,2,2,3,5},loss={4,2,2,2,0,3};
+                var pending=new List<Task>();
+                async Task Damage(int i){
+                    int before=hero.CurrentHp;
+                    var results=await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(),hero,amounts[i],ValueProp.Move,enemy);
+                    var result=results.Single();
+                    GD.Print("[test] damage ",i," HP ",before," -> ",hero.CurrentHp," block ",result.BlockedDamage," lost ",result.UnblockedDamage);
+                    if(result.UnblockedDamage!=loss[i]||result.BlockedDamage!=amounts[i]-loss[i]||hero.CurrentHp!=before-loss[i])throw new Exception("damage mismatch "+i);
+                }
+                void Play(Type type,bool attack){
+                    var card=player.PlayerCombatState.Hand.Cards.First(c=>c.GetType()==type);
+                    if(!card.TryManualPlay(attack?enemy:null))throw new Exception("Rejected "+type.Name);
+                }
+                string Track(int n){
+                    if(state.Call("get_num_tracks").AsInt32()<=n)return "-";
+                    var obj=state.Call("get_current",n).AsGodotObject();
+                    if(obj==null)return "-";
+                    using var e=new MegaCrit.Sts2.Core.Bindings.MegaSpine.MegaTrackEntry(obj);
+                    return e.GetAnimationName();
+                }
+                bool defended=false,struck=false,ended=false;
+                var shots=new HashSet<string>();
+                void Once(string name){if(shots.Add(name))Shot(name);}
+                using var csv=new StreamWriter(Path.Combine(path,"poses.csv"));
+                csv.WriteLine("t,hp,block,idle,arm,body,eyes,hipX,hipY");
+                while(true){
+                    await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
+                    double t=(Time.GetTicksMsec()-start)/1000.0;
+                    if(t<due)continue;
+                    var track=state.Call("get_current",0).AsGodotObject();
+                    double elapsed=track.Call("get_track_time").AsDouble();
+                    if(Track(0)!="idle_loop"||elapsed<previous)throw new Exception("idle interrupted");
+                    previous=elapsed;
+                    if(next<hits.Length&&t>=hits[next])pending.Add(Damage(next++));
+                    if(!defended&&t>=5.4){Play(typeof(DefendRegent),false);defended=true;}
+                    if(!struck&&t>=10.1){Play(typeof(StrikeRegent),true);struck=true;}
+                    if(!ended&&t>=12){
+                        await Task.WhenAll(pending);
+                        var names=BattleEffects.Events.Select(e=>e.Name).Where(n=>n.StartsWith("hurt")).ToArray();
+                        if(!names.SequenceEqual(new[]{"hurt","hurt","hurt_follow","hurt_follow","hurt"})||
+                            !BattleEffects.Events.Any(e=>e.Name=="snap")||!BattleEffects.Events.Any(e=>e.Name=="guard"))
+                            throw new Exception("Unexpected events "+string.Join(",",names));
+                        GD.Print("[test] controlled checks passed, ending turn for natural enemy attacks");
+                        ended=true;PlayerCmd.EndTurn(player,false);
+                    }
+                    var x=hip.Call("get_x").AsDouble();var y=hip.Call("get_y").AsDouble();
+                    var bodyTrack=Track(2);var eyes=Track(3);
+                    csv.WriteLine(FormattableString.Invariant($"{t:F4},{hero.CurrentHp},{hero.Block},{elapsed:F4},{Track(1)},{bodyTrack},{eyes},{x:F3},{y:F3}"));
+                    if(t>=7&&t<8.59&&(bodyTrack!="-"||eyes!="-"||Math.Abs(y-914)>.1))throw new Exception("Fully blocked reaction or stale pose");
+                    if(t>=11.6&&t<12&&(bodyTrack!="-"||eyes!="-"||Math.Abs(y-914)>.1))throw new Exception("No recovery");
+                    if(t<.5)Once("idle");
+                    if(t>1.13&&t<2&&y<896)Once("single");
+                    if(t>3.68&&t<4&&y<883)Once("triple");
+                    if(t>7.13)Once("blocked");
+                    if(t>8.73&&t<9.3&&y<896)Once("partial");
+                    if(t>10.24)Once("attack");
+                    if(t>5.65)Once("defend");
+                    if(t>11.6)Once("return");
+                    if(ended&&bodyTrack!="-"&&y<899)Once("enemy");
+                    using var im=tree.Root.GetTexture().GetImage();
+                    if(im.SaveJpg(Path.Combine(path,$"f{frame:D5}.jpg"),.94f)!=Error.Ok)throw new IOException("frame");
+                    times.WriteLine(t.ToString("F4",System.Globalization.CultureInfo.InvariantCulture));
+                    frame++;due+=1.0/60;
+                    if(t>=20)break;
+                }
+                if(!new[]{"single","triple","blocked","partial","enemy"}.All(shots.Contains))throw new Exception("Missing pose "+string.Join(",",shots));
+                csv.Flush();times.Flush();
+                GD.Print("[test] hurt passed frames ",frame);
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             while(true)
             {
                 await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);

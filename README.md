@@ -4,9 +4,13 @@
 
 ## 当前状态 · 2026-12-04
 
+**0.1.7 已安装并离线实测。** 使用 battle/v012、rig/v010，保留 v007 响指和原有攻防特效。实际掉血时播放受击，完全格挡不触发。连续命中按结算逐次响应。[普通安装包](assets/game/0.1.7/GPTRegent-0.1.7.zip) · [完整实战](assets/game/0.1.7/combat.mp4) · [半速对照](assets/game/0.1.7/slow.gif) · [实测记录](docs/09-game.md) · [本地动作预览](design/GPT-hurt.html)
+
+### 历史版本
+
 **0.1.6 · 储君打击播放 rig/v007 响指**。[安装包](assets/game/0.1.6/GPTRegent-0.1.6.zip) · [实战半速](assets/game/0.1.6/slow.gif) · [近处录像](assets/game/0.1.6/near/combat.mp4) · [远处录像](assets/game/0.1.6/far/combat.mp4) · [实测记录](docs/09-game.md)
 
-采用 battle/v012 与用户选定的 [v007](assets/character/rig/v007/Spine-v007.zip)。打击播放单次 snap，待机持续，防御只播放原有特效。沿用原版卡面。普通版已安装到本机。
+采用 battle/v012 与用户选定的 [v007](assets/character/rig/v007/Spine-v007.zip)。打击播放单次 snap，待机持续，防御只播放原有特效。沿用原版卡面。该版本已由 0.1.7 替换。
 
 [版本组合与文件校验值](assets/catalog.json)随 Git 保存。安装包、原画、拆件和录像只保存在本地，换机器时需另行恢复。详见[项目结构](docs/06-project-layout.md)和[重建步骤](docs/09-game.md#重建当前版本)。
 

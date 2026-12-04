@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Settings;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace GPTRegent;
 
@@ -23,6 +24,8 @@ internal sealed class BattleEffects
     private readonly List<Animation> playing = new();
     private readonly Creature owner;
     private bool snapping;
+    private bool hurting,closingEyes;
+    private DamageReceivedEntry? lastDamage;
     private static bool Live(Node? n) => GodotObject.IsInstanceValid(n) && n!.IsInsideTree() && !n.IsQueuedForDeletion();
     private static FastModeType Speed => SaveManager.Instance.PrefsSave.FastMode;
     private static float Rate => Speed switch { FastModeType.Fast=>1.55f,FastModeType.Instant=>2.4f,_=>1f };
@@ -77,7 +80,16 @@ internal sealed class BattleEffects
         {
             try
             {
-                if(history.Entries.LastOrDefault() is BlockGainedEntry {CardPlay.Card:DefendRegent} block &&
+                var latest=history.Entries.LastOrDefault();
+                if(latest is DamageReceivedEntry damage && damage.Receiver==owner && damage!=lastDamage)
+                {
+                    lastDamage=damage;
+                    var result=damage.Result;
+                    Trace($"damage hp={result.UnblockedDamage} blocked={result.BlockedDamage}");
+                    if(result.UnblockedDamage>0 && !result.WasFullyBlocked && damage.Dealer!=owner &&
+                       !result.Props.HasFlag(ValueProp.SkipHurtAnim))PlayHurt();
+                }
+                if(latest is BlockGainedEntry {CardPlay.Card:DefendRegent} block &&
                    block.Receiver==owner && block.CardPlay.Player.Creature==owner)
                 {
                     playing.Add(new Guard(this));
@@ -92,7 +104,7 @@ internal sealed class BattleEffects
                     Trace("guard");
                 }
             }
-            catch(Exception e){GD.PushError("[GPTRegent] guard ",e);}
+            catch(Exception e){GD.PushError("[GPTRegent] combat feedback ",e);}
         }
         history.Changed+=Changed;
         tree.NodeAdded+=Added;
@@ -159,9 +171,45 @@ internal sealed class BattleEffects
         Trace("snap");
     }
 
+    private void PlayHurt()
+    {
+        if(!Live(body))return;
+        var state=body.Call("get_animation_state").AsGodotObject();
+        var previous=hurting?state.Call("get_current",2).AsGodotObject():null;
+        double time=previous?.Call("get_track_time").AsDouble()??1;
+        bool braced=time<.46;
+        string clip=braced?"hurt_follow":"hurt";
+        state.Call("set_animation",clip,false,2);
+        var entry=state.Call("get_current",2).AsGodotObject();
+        entry.Call("set_time_scale",Rate);
+        entry.Call("set_mix_duration",time < .75 ? .065f : 0f);
+        hurting=true;
+        state.Call("set_animation","hurt_eyes",false,3);
+        var eyes=state.Call("get_current",3).AsGodotObject();
+        eyes.Call("set_mix_duration",0f);
+        eyes.Call("set_time_scale",Rate);
+        closingEyes=true;
+        Trace(clip);
+    }
+
+    private static void Finish(GodotObject state,int track,ref bool active)
+    {
+        if(!active)return;
+        var entry=state.Call("get_current",track).AsGodotObject();
+        if(entry!=null && !entry.Call("is_complete").AsBool())return;
+        if(entry!=null)state.Call("clear_track",track);
+        active=false;
+        Trace("clear "+track);
+    }
+
     private void Update()
     {
         if(CombatManager.Instance.IsPaused || layer.GetTree().Paused)return;
+        if((hurting||closingEyes)&&Live(body)){
+            var state=body.Call("get_animation_state").AsGodotObject();
+            Finish(state,3,ref closingEyes);
+            Finish(state,2,ref hurting);
+        }
         if(snapping && Live(body)){
             var state=body.Call("get_animation_state").AsGodotObject();
             var entry=state.Call("get_current",1).AsGodotObject();

@@ -1,6 +1,29 @@
 # 储君实战接入
 
-## 0.1.6 · 打击触发 v007 响指
+## 0.1.7 · v010 受击
+
+[普通包](../assets/game/0.1.7/GPTRegent-0.1.7.zip) · [20 秒无声录像](../assets/game/0.1.7/combat.mp4) · [左单次右三连半速](../assets/game/0.1.7/slow.gif) · [事件](../assets/game/0.1.7/events.txt) · [逐帧轨道与髋部位置](../assets/game/0.1.7/poses.csv)
+
+采用用户选定的 rig/v010，保留 battle/v012、v007 响指、打击 v005、防御 v004 和原版卡面。轨道 0 待机、1 响指、2 身体受击、3 眼睑。按实际受伤者匹配 DamageReceivedEntry。完全格挡、未掉血、自伤或游戏标明 SkipHurtAnim 时不启动新动作，已有动作自然结束。只读取结算结果。
+
+[打包脚本](../tools/game/atlas.mjs)保留单次身体曲线，从固定三连最后一次冲击提取续击与恢复，另拆眼睑并在待机补零位。游戏不会预播额外命中。[运行代码](../mod/BattleEffects.cs)在上一击动画时间不足 0.46 秒时接续承力，否则重新起手。恢复中被打时混合 0.065 秒。最后一击后清空动作轨道。
+
+Windows 游戏 0.114.0，1280×720，普通速度，离线档 40004，BOWLBUGS_WEAK。前四项用测试构建在实际战斗中调用 CreatureCmd.Damage 控制来伤，出牌走原版队列。最后结束回合观察敌方自然行动。
+
+| 录像时间 | 检查 | 结果 |
+|---|---|---|
+| 1 秒 | [单次](../assets/game/0.1.7/single.png) | 75 → 71，播放一次 |
+| 3 秒 | [连续三次](../assets/game/0.1.7/triple.png) | 每次 2 点，71 → 65，一次起手、两次续击，间隔约 0.28、0.27 秒 |
+| 7 秒 | [完全格挡](../assets/game/0.1.7/blocked.png) | 防御得到 5 格挡，抵消 3，余 2。HP 65 不变，至下一次伤害前检查 73 帧，身体和眼睑受击轨均为空 |
+| 8.6 秒 | [部分格挡](../assets/game/0.1.7/partial.png) | 来伤 5，抵消 2，65 → 62，播放一次 |
+| 10.1 秒 | 储君打击 | 响指、星轨、命中正常 |
+| 13.8、16.1 秒 | [自然敌方回合](../assets/game/0.1.7/enemy.png) | 两次独立受击分别掉 15 和 7，最终 40 HP |
+
+采样 994 帧，待机时间持续推进，最终髋部回到 (52,914)，附加轨道清空。测试进程正常退出，仍有历史启动任务和退出资源释放警告。未覆盖高速、联机、致死或复活。安装的是无自动测试代码的普通版，已逐文件校验，PCK 与测试版一致。旧包备份位于本机 .godot/game-build/fx20261204-224701/original。
+
+复测沿用文末独立测试流程，另设 GPT_REGENT_HURT=1。测试入口只编入 Smoke 构建，录像与原始数据由 GPT_REGENT_CAPTURE 指定。原有近远出牌测试不设该变量。
+
+## 0.1.6（历史） · 打击触发 v007 响指
 
 [普通安装包](../assets/game/0.1.6/GPTRegent-0.1.6.zip) · [半速实战](../assets/game/0.1.6/slow.gif) · [近处](../assets/game/0.1.6/near/combat.mp4) · [远处](../assets/game/0.1.6/far/combat.mp4)
 
@@ -67,7 +90,7 @@ Windows 游戏 v0.114.0，1280 × 720。使用独立离线编号 40004 和不保
 
 ## 重建当前版本
 
-依赖 .NET SDK 和 net9.0 引用包、Godot 4.5.1 Mono、游戏安装目录、[08](08-motion.md) 所列本地 Node 依赖和 v007 的 parts 与 export。仓库根目录执行以下命令。
+依赖 .NET SDK 和 net9.0 引用包、Godot 4.5.1 Mono、游戏安装目录、[08](08-motion.md) 所列本地 Node 依赖和 v010 的 parts 与 export。仓库根目录执行以下命令。
 
 ```powershell
 ./tools/game/build.ps1

@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抱胸受击 · v010</title>
+<style>
+body{margin:22px auto;padding:0 14px;max-width:950px;background:#171922;color:#f2edf8;font:16px/1.55 system-ui}small,a{color:#c6bbeb}h1{font-size:24px;margin:4px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:2px;text-align:center;background:#303342}video{display:block;width:100%;max-height:58vh}button,select{font:inherit;color:inherit;background:#343748;padding:5px 12px;border:1px solid #777992;border-radius:6px;margin:4px 0}input{width:100%;accent-color:#dcc799}output{font-variant-numeric:tabular-nums}p{margin:10px 0}section b{display:block;padding-top:8px;color:#e4d2ae}.small video{height:225px}
+</style>
+<small>GPT REGENT　 /　 RIG v010　 /　 本地动作试作</small>
+<h1>抱胸受击</h1>
+<select id="version" aria-label="对照方式"><option value="new">v010 · 单次与三连</option><option value="triple">新旧三连对照</option><option value="single">新旧单次对照</option><option value="old">v009 · 单次与三连</option></select><section><div><b>单次</b><video muted playsinline preload="auto"></video></div><div><b>连续三次</b><video muted playsinline preload="auto"></video></div></section>
+<input type="range" min="0" max="119" value="0" aria-label="帧">
+<button id="play">暂停</button> <button id="prev">上一帧</button> <button id="next">下一帧</button>
+<select id="speed" aria-label="速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<button id="size">切换战斗尺寸</button>　<output></output>
+<p>跳到受击时刻　<button data-f="24">第一击</button> <button data-f="40">第二击</button> <button data-f="56">第三击</button></p>
+<p>左右使用相同待机相位。三连每隔 16 帧再次受击，观察头部回正、闭眼和尾巴余摆。两秒循环，循环点会重播同一段待机。</p>
+<a href="../assets/character/rig/v010/preview/poses.png">v010 单次关键姿势</a> · <a href="../assets/character/rig/v010/preview/compare.gif">v010 并排动图</a>
+<script>
+const $=s=>document.querySelector(s),v=[...document.querySelectorAll('video')],slider=$('input');
+let running=false;
+let generation=0;
+function load(){
+ const id=++generation,mode=$('#version').value;
+ play(false);
+ const ready=v.map((x,i)=>new Promise(ok=>{
+  const rev=mode==='old'||(mode!=='new'&&!i)?'v009':'v010';
+  const clip=['single','triple'].includes(mode)?mode:(i?'triple':'single');
+  x.previousElementSibling.textContent=rev+' · '+(clip==='single'?'单次':'连续三次');
+  x.oncanplay=ok;x.loop=true;x.defaultPlaybackRate=Number($('#speed').value);
+  x.src='../assets/character/rig/'+rev+'/preview/'+clip+'.mp4';
+ }));
+ Promise.all(ready).then(()=>{if(id===generation)play(true)});
+}
+$('#version').value=new URLSearchParams(location.search).get('compare')||'new';
+$('#version').onchange=load;
+function play(on){running=on;$('#play').textContent=on?'暂停':'播放';for(const x of v)on?x.play().catch(()=>{$('#play').textContent='播放';running=false}):x.pause()}
+function seek(f){play(false);f=Math.max(0,Math.min(119,f));for(const x of v)x.currentTime=(f+.1)/60;slider.value=f}
+$('#play').onclick=()=>play(!running);slider.oninput=()=>seek(+slider.value);
+$('#prev').onclick=()=>seek(+slider.value-1);$('#next').onclick=()=>seek(+slider.value+1);
+$('#speed').onchange=e=>v.forEach(x=>x.playbackRate=+e.target.value);
+$('#size').onclick=()=>$('section').classList.toggle('small');
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>seek(+b.dataset.f));
+function tick(){
+ if(running){slider.value=Math.floor(v[0].currentTime*60);if(!v[1].seeking&&Math.abs(v[1].currentTime-v[0].currentTime)>.045)v[1].currentTime=v[0].currentTime}
+ $('output').textContent=slider.value+' / 119　'+(slider.value/60).toFixed(3)+' s';
+ requestAnimationFrame(tick)
+}
+load();tick();
+</script></html>

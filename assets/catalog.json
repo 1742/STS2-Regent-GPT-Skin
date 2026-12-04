@@ -2187,6 +2187,333 @@
           "sha256": "5a4179dc8d978c887be6c3f58f35dd37764f4b150da87072bb56676df533877c"
         }
       ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v009",
+      "status": "study",
+      "source": "抱胸受击本地试作。单次 hurt 与固定间隔 hurt_triple，未接入游戏。",
+      "based_on": [
+        "character.rig@v007"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v009/Spine-v009.zip",
+          "sha256": "fa214bd767bfc98a404193de6861f55ca893a9d72f51982d2a0746c9ffeb00dd"
+        },
+        {
+          "path": "assets/character/rig/v009/export/regent-study.atlas",
+          "sha256": "15c2c5f61df6477db515fad589c090f8be0f150e977497f29a408f84c48713db"
+        },
+        {
+          "path": "assets/character/rig/v009/export/regent-study.json",
+          "sha256": "7cf351068ebcdb1017fd608509641090969a0d55c0c029a61590c3507c525544"
+        },
+        {
+          "path": "assets/character/rig/v009/export/regent-study.png",
+          "sha256": "69a6bd3bfc4ce95d2cf5e5cf15049a8efd9558d4a18123df97080b54ddf6e61a"
+        },
+        {
+          "path": "assets/character/rig/v009/export/regent-study.spine-json",
+          "sha256": "7cf351068ebcdb1017fd608509641090969a0d55c0c029a61590c3507c525544"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/arms.png",
+          "sha256": "d4e88b79a68cfe249cc0ac71c64add7b4682fa8eb9ea34baaffb0349b89285a6"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/bodice.png",
+          "sha256": "fc3134eaa187fe6bccc8af9a39757d4fea2ad284b5035f8635efb1eb296d4d30"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/bodice_open.png",
+          "sha256": "789f97d7b99d2fdc49aeaf5704f58901489a4a927cdc518754c7a2d5e1220700"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/cuff.png",
+          "sha256": "567f9ebda0019332ee66088826b5fc06d2782cb7062bba91f8bef5fe12ba0c01"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/hair_back.png",
+          "sha256": "f171839441e9cdb1d0943af3ad9e49acccf031aad10f80bca7865d0aa69e5114"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/half.png",
+          "sha256": "180286355919e1fa752274ca83071de266e5d7e0ecd7e4bef520dbb274328d54"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/head.png",
+          "sha256": "0bd6ccd56a79611e9665ce70acb8a12b6f4316ad73eb3cd5ae956de67250fb7a"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/leg_back.png",
+          "sha256": "2d777327b36a6987ee3616644ef36a94ccaca1ae7e07ff695aa807eafcbea320"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/leg_front.png",
+          "sha256": "b495f6ec45f37736da891ebc61f3ca9cd72074945dfc336dda553ae88d7e260c"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/lining.png",
+          "sha256": "3d6241de6eecf52a7387e9754e8f4369c243ee277d1ea30ea4cf0eeec3734754"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/loose.png",
+          "sha256": "78a42d222a8e3112fb38a4096ce8b999e457ca37b36b6b82d028080c29d54e54"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/pinch.png",
+          "sha256": "7d440089860fa4a7e868d6ef86d2d26b568fc519a34e2dad2f3038b2a7b81dc2"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/release.png",
+          "sha256": "041d97d16687fc4c33bb6d80724cf5b53d4ae1d9fa19a0dbec8d831b9acaa5e1"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/resting.png",
+          "sha256": "c4b8979d410d4053278b5786d09ec6cd77afe308cca872e5893861e142f65922"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/shut.png",
+          "sha256": "7e358ef54106c0d439b405cf4c349be1f1a2580ef48b3186349820f372e71192"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/skirt_left.png",
+          "sha256": "2d8192b908eae557cd9228deb8c6d0262c0da265a66d3d0af7e1fdde600c2b9d"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/skirt_right.png",
+          "sha256": "2ef25a03129520e0769e44f09663ccfce4120d0455d5639b88066ccbcdb14289"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/sleeve.png",
+          "sha256": "b0563c916fcd7d2a0add7f15623f7253a1e1e04ebcac1d9b97c5a9401b2af8ab"
+        },
+        {
+          "path": "assets/character/rig/v009/parts/tail.png",
+          "sha256": "43cec8f829daf86459ea3681e3e8a772be79fbda2d47bf8d8a746a3a50dbeef1"
+        },
+        {
+          "path": "assets/character/rig/v009/preview/checks.json",
+          "sha256": "68dffdb93f088056e79fdf73e30fca520498cab1988f3747fe08668daa9bbc95"
+        },
+        {
+          "path": "assets/character/rig/v009/preview/compare.gif",
+          "sha256": "bbf9e6ceabf576c8f41b15057fffb8717719509d70f35ba2b7d73e25349b1e72"
+        },
+        {
+          "path": "assets/character/rig/v009/preview/poses.png",
+          "sha256": "981eed50c138595b271fb20c427e30498572568f6d166b3e8b178e665d25c3e6"
+        },
+        {
+          "path": "assets/character/rig/v009/preview/single.mp4",
+          "sha256": "4943b80d77b6e58de407fb32c886da693ac3c64b5cf7741adf83ea27dda30abe"
+        },
+        {
+          "path": "assets/character/rig/v009/preview/triple.mp4",
+          "sha256": "dc01576669cd9b7f5e985b103f5c722e5669f4cfb609e3559a8e0c41c3c38622"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v010",
+      "status": "study",
+      "source": "抱胸屈膝受击。单次与固定三连，本地对照。",
+      "based_on": [
+        "character.rig@v007"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v010/Spine-v010.zip",
+          "sha256": "a484830cf6e6f649c74283fbecd9a02413dedc822f10afca5914256b9e47bcfa"
+        },
+        {
+          "path": "assets/character/rig/v010/export/regent-study.atlas",
+          "sha256": "15c2c5f61df6477db515fad589c090f8be0f150e977497f29a408f84c48713db"
+        },
+        {
+          "path": "assets/character/rig/v010/export/regent-study.json",
+          "sha256": "a99022a6fa78ae6e56234fca6b10a8d1599754e8dfea6c4d02a9961af0291733"
+        },
+        {
+          "path": "assets/character/rig/v010/export/regent-study.png",
+          "sha256": "69a6bd3bfc4ce95d2cf5e5cf15049a8efd9558d4a18123df97080b54ddf6e61a"
+        },
+        {
+          "path": "assets/character/rig/v010/export/regent-study.spine-json",
+          "sha256": "a99022a6fa78ae6e56234fca6b10a8d1599754e8dfea6c4d02a9961af0291733"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/arms.png",
+          "sha256": "d4e88b79a68cfe249cc0ac71c64add7b4682fa8eb9ea34baaffb0349b89285a6"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/bodice.png",
+          "sha256": "fc3134eaa187fe6bccc8af9a39757d4fea2ad284b5035f8635efb1eb296d4d30"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/bodice_open.png",
+          "sha256": "789f97d7b99d2fdc49aeaf5704f58901489a4a927cdc518754c7a2d5e1220700"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/cuff.png",
+          "sha256": "567f9ebda0019332ee66088826b5fc06d2782cb7062bba91f8bef5fe12ba0c01"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/hair_back.png",
+          "sha256": "f171839441e9cdb1d0943af3ad9e49acccf031aad10f80bca7865d0aa69e5114"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/half.png",
+          "sha256": "180286355919e1fa752274ca83071de266e5d7e0ecd7e4bef520dbb274328d54"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/head.png",
+          "sha256": "0bd6ccd56a79611e9665ce70acb8a12b6f4316ad73eb3cd5ae956de67250fb7a"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/leg_back.png",
+          "sha256": "2d777327b36a6987ee3616644ef36a94ccaca1ae7e07ff695aa807eafcbea320"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/leg_front.png",
+          "sha256": "b495f6ec45f37736da891ebc61f3ca9cd72074945dfc336dda553ae88d7e260c"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/lining.png",
+          "sha256": "3d6241de6eecf52a7387e9754e8f4369c243ee277d1ea30ea4cf0eeec3734754"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/loose.png",
+          "sha256": "78a42d222a8e3112fb38a4096ce8b999e457ca37b36b6b82d028080c29d54e54"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/pinch.png",
+          "sha256": "7d440089860fa4a7e868d6ef86d2d26b568fc519a34e2dad2f3038b2a7b81dc2"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/release.png",
+          "sha256": "041d97d16687fc4c33bb6d80724cf5b53d4ae1d9fa19a0dbec8d831b9acaa5e1"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/resting.png",
+          "sha256": "c4b8979d410d4053278b5786d09ec6cd77afe308cca872e5893861e142f65922"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/shut.png",
+          "sha256": "7e358ef54106c0d439b405cf4c349be1f1a2580ef48b3186349820f372e71192"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/skirt_left.png",
+          "sha256": "2d8192b908eae557cd9228deb8c6d0262c0da265a66d3d0af7e1fdde600c2b9d"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/skirt_right.png",
+          "sha256": "2ef25a03129520e0769e44f09663ccfce4120d0455d5639b88066ccbcdb14289"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/sleeve.png",
+          "sha256": "b0563c916fcd7d2a0add7f15623f7253a1e1e04ebcac1d9b97c5a9401b2af8ab"
+        },
+        {
+          "path": "assets/character/rig/v010/parts/tail.png",
+          "sha256": "43cec8f829daf86459ea3681e3e8a772be79fbda2d47bf8d8a746a3a50dbeef1"
+        },
+        {
+          "path": "assets/character/rig/v010/preview/checks.json",
+          "sha256": "b3440e9c6c39f5ad9699c7af8b3a4f40dba0a8f740c7b1b59dbb9ec5093ec4ec"
+        },
+        {
+          "path": "assets/character/rig/v010/preview/compare.gif",
+          "sha256": "e51a92971111ff5ae06a4d83b00ddc7698560ce85e84a7772f3f9d9e43dd0014"
+        },
+        {
+          "path": "assets/character/rig/v010/preview/poses.png",
+          "sha256": "4a8863ab96723d48be3a7ed74d48bba3b2a214887f0844e1b954422fea9d8760"
+        },
+        {
+          "path": "assets/character/rig/v010/preview/revisions.gif",
+          "sha256": "680ebaec9fbe2e2bd0e3d9cdb8e5c7a92763465e49ebf90715304aac91350512"
+        },
+        {
+          "path": "assets/character/rig/v010/preview/single.mp4",
+          "sha256": "62d97944f35b39a0b4ec3b211c789de4c2e16cabe52e1219ed4b602c8d947f43"
+        },
+        {
+          "path": "assets/character/rig/v010/preview/triple.mp4",
+          "sha256": "a5e8a0ba07f58ec71f87e01689c12916e053039ce715d03ad8af28565470820a"
+        }
+      ]
+    },
+    {
+      "id": "game.GPTRegent",
+      "version": "0.1.7",
+      "status": "study",
+      "source": "v010 受击离线实测，包含控制来伤与自然敌方回合。",
+      "based_on": [
+        "character.rig@v010",
+        "vfx.strike@v005",
+        "vfx.guard@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/game/0.1.7/GPTRegent-0.1.7.zip",
+          "sha256": "85c6d590af8d067a107f7d022b84a838b12a13ce21cabb23015287b8c986cc94"
+        },
+        {
+          "path": "assets/game/0.1.7/attack.png",
+          "sha256": "0c179c2345b8e8b21d5da13a4334aeb12737c996cb99b49da96c983944946c58"
+        },
+        {
+          "path": "assets/game/0.1.7/blocked.png",
+          "sha256": "6be7c25b03d8ab48199a19ce12ab13384864df0346656d05cd1400ccb3a7286c"
+        },
+        {
+          "path": "assets/game/0.1.7/combat.mp4",
+          "sha256": "a440b72fd413a05843f15c28e9c2b69542e59b07395356587df759bc14c47c3d"
+        },
+        {
+          "path": "assets/game/0.1.7/defend.png",
+          "sha256": "012391f626e3a5e33aede889e9e3193686bcb57292243795bcd2cc4890673b6e"
+        },
+        {
+          "path": "assets/game/0.1.7/enemy.png",
+          "sha256": "e86307d41955c93a281214a12ce2ddc40a3d892e75cdef23d008a5f997927bd2"
+        },
+        {
+          "path": "assets/game/0.1.7/events.txt",
+          "sha256": "04281fb602f47ac62cf85f0dfad5bbc1f18c3d22b6b3ca243a00d0dfbb00ef0c"
+        },
+        {
+          "path": "assets/game/0.1.7/idle.png",
+          "sha256": "89e1d364cfd2c338cc5d3fd6415365b1245e124ffd4032ca64a7aa6e4128bd94"
+        },
+        {
+          "path": "assets/game/0.1.7/partial.png",
+          "sha256": "a02128ad4e6432b1c28bac5c45f6fae7d2dcdda19e15a6ceae69ac182b64f1e6"
+        },
+        {
+          "path": "assets/game/0.1.7/poses.csv",
+          "sha256": "0f628061d9c8397f93e66d5475b0c9d940982f595749abfb413a403035acef1d"
+        },
+        {
+          "path": "assets/game/0.1.7/return.png",
+          "sha256": "270c2d42d81b23718719b0b73a3a1111183e57a4a8f2bf2a5c5731b87b46bde3"
+        },
+        {
+          "path": "assets/game/0.1.7/single.png",
+          "sha256": "2dc5d81ccf43e7c6f898d457844760d684c707417f6945f9e25c26b4c01e4d6e"
+        },
+        {
+          "path": "assets/game/0.1.7/slow.gif",
+          "sha256": "ad1941ca170ac2648e78df99934456140e3e928500b7008588f113842f88ab27"
+        },
+        {
+          "path": "assets/game/0.1.7/triple.png",
+          "sha256": "bb98033570e7603b4ac2b169d38eaa4a887d22af12adabdac2f871ccd45d6b77"
+        }
+      ]
     }
   ],
   "selections": [
@@ -2199,6 +2526,16 @@
         "vfx.guard": "v004"
       },
       "notes": "仅储君打击播放单次 snap。沿用原版卡面。"
+    },
+    {
+      "id": "GPTRegent-0.1.7",
+      "use": {
+        "character.battle": "v012",
+        "character.rig": "v010",
+        "vfx.strike": "v005",
+        "vfx.guard": "v004"
+      },
+      "notes": "保留 v007 响指。实际掉血触发受击，完全格挡不触发。"
     }
   ]
 }
