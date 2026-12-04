@@ -1,4 +1,10 @@
-# 储君实战接入 · v005 平视待机版
+# 储君实战接入
+
+## 0.1.3 · rig/v006
+
+[安装包](../assets/character/rig/v006/combat/GPTRegent-v006.zip)只含清单、DLL 与 PCK。仍只播放 idle_loop，沿用原版卡面。构建入口为 `./tools/game/build.ps1`，当前图集输入为 rig/v006。运行 `./tools/rig/native/idle.ps1` 可在独立 Godot 工程加载实际 PCK 和本机游戏 Spine 扩展。750 帧检查通过，包含睁眼 726 帧、半闭 16 帧、闭眼 8 帧。未替换游戏安装目录中的旧包，未进行新版实战测试。
+
+## 0.1.2 · rig/v005 历史实测
 
 [项目入口](../README.md) · [实战录像](../assets/character/rig/v005/combat/combat.mp4) · [安装包](../assets/character/rig/v005/combat/GPTRegent-v005.zip)
 
@@ -16,9 +22,9 @@ Windows 游戏 v0.114.0，1280 × 720。使用独立离线编号 40004 和不保
 
 本机普通包已放在 F:\Steam\steamapps\common\Slay the Spire 2\mods\GPTRegent。普通包不编译自动开局、出牌、录制代码。实测使用包含这些测试入口的同源构建，普通包与实测包 PCK 哈希一致。停用可在游戏模组列表关闭并重启，或退出后将该目录移出 mods。离线测试设置在游戏用户目录 default/40004，未修改 Steam 档案。
 
-## 重建
+## 重建当前版本
 
-依赖 .NET SDK 和 net9.0 引用包、Godot 4.5.1 Mono、游戏安装目录、[08](08-motion.md) 所列本地 Node 依赖和 v005 的 parts 与 export。仓库根目录执行以下命令。
+依赖 .NET SDK 和 net9.0 引用包、Godot 4.5.1 Mono、游戏安装目录、[08](08-motion.md) 所列本地 Node 依赖和 v006 的 parts 与 export。仓库根目录执行以下命令。
 
 ```powershell
 ./tools/game/build.ps1

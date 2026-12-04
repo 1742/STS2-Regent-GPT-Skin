@@ -3,7 +3,7 @@ import {createRequire} from 'node:module';
 import {pack} from '../rig/mesh.mjs';
 const [root,project]=process.argv.slice(2);
 const {createCanvas,loadImage}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const rig=root+'/assets/character/rig/v005/';
+const rig=root+'/assets/character/rig/v006/';
 const data=JSON.parse(fs.readFileSync(rig+'export/regent-study.spine-json','utf8'));
 const idle=data.animations.idle_loop;
 if(!idle)throw Error('Missing idle_loop');

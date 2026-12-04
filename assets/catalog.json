@@ -2,6 +2,180 @@
   "schema": 1,
   "assets": [
     {
+      "id": "character.battle",
+      "version": "v012",
+      "status": "study",
+      "source": "以用户选定的 v011 为底，仅调低双眼虹膜饱和度。用于 rig/v006。",
+      "based_on": [
+        "character.battle@v011"
+      ],
+      "files": [
+        {
+          "path": "assets/character/battle/v012/source/idle.png",
+          "sha256": "791db0bf10e112558e95ca6492563c5ca7bf0eb3264fbe44876195ace6017a7e"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v006",
+      "status": "study",
+      "source": "灰紫眼、双眼眨动与加大摆幅的 12 秒待机。游戏包 0.1.3 通过原生播放检查，尚未实战验证。",
+      "based_on": [
+        "character.battle@v012",
+        "character.rig@v005"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v006/source/blink.png",
+          "sha256": "2da479665ce8e3f82e7fc1ee395f37c2fc60291f5e3ec761bea2f457dbf70987"
+        },
+        {
+          "path": "assets/character/rig/v006/parts/registration.json",
+          "sha256": "19a7a1f011defbd23e9b10c9065546a091f1367fc27ecac82e3ce75a15cc70e0"
+        },
+        {
+          "path": "assets/character/rig/v006/export/regent-study.json",
+          "sha256": "1f88f17233e25774f15530495403dfe6cc586294cb9bdf8c8bf0663c711734af"
+        },
+        {
+          "path": "assets/character/rig/v006/export/regent-study.spine-json",
+          "sha256": "1f88f17233e25774f15530495403dfe6cc586294cb9bdf8c8bf0663c711734af"
+        },
+        {
+          "path": "assets/character/rig/v006/export/regent-study.atlas",
+          "sha256": "cc797f13a12914199bf476f5398807a6d05f68e451a5c2e0d2197623f365fe7f"
+        },
+        {
+          "path": "assets/character/rig/v006/export/regent-study.png",
+          "sha256": "3a0a1b04e4c09798c0445507a46de92720c677c9c340873bb7c71ec0afaf28e0"
+        },
+        {
+          "path": "assets/character/rig/v006/Spine-v006.zip",
+          "sha256": "dfef7df8da5485a0ef80dfc4924a90e8498b2a969b05fba6d482b8ba87094d36"
+        },
+        {
+          "path": "assets/character/rig/v006/combat/GPTRegent-v006.zip",
+          "sha256": "f538d61bd207f69f3b852cbd9554dbd3651c213aaa56a3fa78d2b4557c3884f2"
+        },
+        {
+          "path": "assets/character/rig/v006/preview/idle.mp4",
+          "sha256": "37be7d550524f9a63ce00e57ed096177caaa75002119de19718b269710484400"
+        },
+        {
+          "path": "assets/character/rig/v006/preview/idle.gif",
+          "sha256": "886b1a32c7139380ea04528d89f368c15c68a69c47b8e66e3f45f9738d594b31"
+        },
+        {
+          "path": "assets/character/rig/v006/preview/check.png",
+          "sha256": "ed9bd923a840c11ca74df3ed20908ee36112a602e99c7dd4da39a4c296e3607a"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v011",
+      "status": "study",
+      "source": "ImageGen 重画三分之四朝右的脸与 v006 风格的头发，局部合回 v007。未接入游戏。",
+      "based_on": ["character.battle@v007", "character.battle@v006"],
+      "files": [
+        {
+          "path": "assets/character/battle/v011/source/idle.png",
+          "sha256": "ec9f0c850eaf9fabbade53257f1fc88c8752bd7a4ed5a4aaa8586bbd5cb179bd"
+        },
+        {
+          "path": "assets/character/battle/v011/source/imagegen.png",
+          "sha256": "0054516b68f18c60dd66af1062c41363114c1bfd7eb452aa62839481b64de79e"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v010",
+      "status": "study",
+      "source": "沿用 v008 分层 SVG，参考 v006 刘海，头部改为三分之四朝右。生成代码见 tools/vector/turn.mjs。未接入游戏。",
+      "based_on": ["character.battle@v008", "character.battle@v006"],
+      "files": [
+        {
+          "path": "assets/character/battle/v010/source/idle.svg",
+          "sha256": "fafd1cd57135c5d3101f33abb1dc6e159d3016e586f490516eac2564c01ff179"
+        },
+        {
+          "path": "assets/character/battle/v010/source/idle.png",
+          "sha256": "6176dd7fc0e7e7863ab8f82ff45a10528bbd6854e05f67255a36028fc39713fd"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v008",
+      "status": "study",
+      "source": "按 v007 编码重绘的分层 SVG。结徽取自原图轮廓，生成代码见 tools/vector/regent.mjs。未接入游戏。",
+      "based_on": ["character.battle@v007"],
+      "files": [
+        {
+          "path": "assets/character/battle/v008/source/idle.svg",
+          "sha256": "748f2b9229dcf0d8a6c00764e26f5260df7f3e3cd5f500c40385eb002a6f533b"
+        },
+        {
+          "path": "assets/character/battle/v008/source/idle.png",
+          "sha256": "80b152bd424f250c634eeb3dd471e6b307ec52fa28470984fc833b7aaa937149"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v007",
+      "status": "study",
+      "source": "ImageGen 以 v006 为底，参考 v003 和 Claude 拆件，细化发束、衣褶及尾部。未接入游戏。",
+      "based_on": ["character.battle@v006", "character.battle@v003"],
+      "files": [
+        {
+          "path": "assets/character/battle/v007/source/idle.png",
+          "sha256": "0ab9f17b90edee5d8ecb5e7450c4746579cf76e01aab9bd822693f6aa548a93c"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v006",
+      "status": "study",
+      "source": "沿用 v005，参考 ImageGen 局部试色，仅调整交叠袖面的明暗。未接入游戏。",
+      "based_on": ["character.battle@v005"],
+      "files": [
+        {
+          "path": "assets/character/battle/v006/source/idle.png",
+          "sha256": "72d6d1f2e81fdfc2aa648d3ba28d463d13f76573c85988ecd6b9bf6ccbbde7a2"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v005",
+      "status": "study",
+      "source": "ImageGen 以 v004 无描边平涂为底，参考 v003 恢复角节、发束和四芒星饰件。未拆件，未接入游戏。",
+      "based_on": ["character.battle@v004", "character.battle@v003"],
+      "files": [
+        {
+          "path": "assets/character/battle/v005/source/idle.png",
+          "sha256": "f81b77414ffc330f8bce75bdd157ee9216a58815a88809d6bd41953aba077724"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v004",
+      "status": "study",
+      "source": "ImageGen 依据 v003 和 Claude 战斗拆件、实机截图重绘的平涂试稿。未拆件，未接入游戏。",
+      "based_on": ["character.battle@v003"],
+      "files": [
+        {
+          "path": "assets/character/battle/v004/source/idle.png",
+          "sha256": "376b1e8409e8d42c1fb847dac41739479517af4d39b98baf33ce53fb52ac04ec"
+        }
+      ]
+    },
+    {
       "id": "character.design",
       "version": "v001",
       "status": "reference",

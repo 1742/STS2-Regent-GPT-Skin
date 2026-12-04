@@ -10,7 +10,7 @@
 <header><h1>银龙待机　/　战斗立绘对照</h1>
 <p>静态合成。场景、敌人、卡面和界面来自 Claude 实机截图，原角色位置用邻近背景补齐。脚下阴影单独显示。</p>
 <button value="720">720p</button><button value="900">900p</button><button value="1080">1080p</button><button value="1440">1440p</button>
-<select id="pose" aria-label="待机姿势"><option value="v003">v003 · 抱胸平视</option><option value="v002">v002 · 环臂抱胸</option><option value="v001">v001 · 托手</option></select> <select id="mode"><option value="">战斗场景</option><option value="original">Claude 原截图</option><option value="plain">浅色背景</option><option value="plain dark">深色背景</option></select>
+<select id="pose" aria-label="待机姿势"><option value="v012">v012 · 灰紫眼</option><option value="v011">v011 · 三分之四朝右 · v006 发型</option><option value="v010">v010 · 三分之四朝右</option><option value="v008">v008 · 分层 SVG</option><option value="v007">v007 · 发束与衣褶细化</option><option value="v006">v006 · 双臂调色</option><option value="v005">v005 · 平涂细化</option><option value="v004">v004 · 无描边平涂</option><option value="v003">v003 · 抱胸平视</option><option value="v002">v002 · 环臂抱胸</option><option value="v001">v001 · 托手</option></select> <select id="mode"><option value="">战斗场景</option><option value="original">Claude 原截图</option><option value="plain">浅色背景</option><option value="plain dark">深色背景</option></select>
 <label><input id="fit" type="checkbox" checked>适应窗口</label>
 <p id="note"></p><a id="art" href="../assets/character/battle/v003/source/idle.png">透明立绘</a> · <a href="GPT-scale-study.html">原设定与早期概念</a></header>
 <main><div id="frame"><div id="stage"><div id="patch"></div><div id="shadow"></div><img id="sprite" src="../assets/character/battle/v003/source/idle.png" alt="GPT 龙娘"></div></div></main>
@@ -18,9 +18,9 @@
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),capture=params.has('capture');
 let h=Number(params.get('h'))||1080;
 if(capture)$('fit').checked=false;
-$('pose').value=['v001','v002','v003'].includes(params.get('v'))?params.get('v'):'v003';
+$('pose').value=Array.from(pose.options).some(o=>o.value===params.get('v'))?params.get('v'):'v003';
 $('pose').onchange=()=>{
- const path='../assets/character/battle/'+$('pose').value+'/source/idle.png';
+ const path='../assets/character/battle/'+$('pose').value+'/source/idle.'+(['v008','v010'].includes($('pose').value)?'svg':'png');
  $('sprite').src=$('art').href=path;
 };
 $('pose').onchange();

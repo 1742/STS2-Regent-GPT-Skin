@@ -4,7 +4,21 @@
 
 ## 当前状态 · 2026-12-04
 
-**当前游戏包 0.1.2 使用 [battle/v003 平视抱胸立绘](assets/character/battle/v003/source/idle.png) 和 rig/v005 的 12 秒待机。** 已在储君战斗中验证打击和防御期间持续待机。[实机新旧对照](assets/character/rig/v005/combat/compare.png) · [录像](assets/character/rig/v005/combat/combat.mp4) · [安装包](assets/character/rig/v005/combat/GPTRegent-v005.zip) · [接入记录](docs/09-game.md)
+**新版 0.1.3 使用 [v012 灰紫眼立绘](assets/character/battle/v012/source/idle.png) 和 rig/v006。** [播放待机](design/GPT-idle.html) · [12 秒视频](assets/character/rig/v006/preview/idle.mp4) · [Spine 拆件包](assets/character/rig/v006/Spine-v006.zip) · [游戏安装包](assets/character/rig/v006/combat/GPTRegent-v006.zip)。加大后发与裙摆摆幅，双眼同步眨动。已通过原生 Spine 播放检查，未覆盖本机安装或进行新版实战验证。
+
+### 前期立绘与旧版实测
+
+前期试稿 [v011](assets/character/battle/v011/source/idle.png) 以 v007 为底，用 ImageGen 画三分之四朝右的脸和 v006 风格的整套头发，再局部合成。[全身对照](assets/character/battle/v011/preview/full.png) · [与 Claude 对照](assets/character/battle/v011/preview/compare-300.png) · [切换战斗预览](design/GPT-battle-preview.html?v=v011)。用户不采用 v010 的脸。v011 已选定，调色后用于 v012。
+
+[v008 分层 SVG](assets/character/battle/v008/source/idle.svg)是按 v007 编码重绘的试稿。可看[原图与矢量对照](assets/character/battle/v008/preview/compare.png)、[战斗尺寸](assets/character/battle/v008/preview/battle.png)和[重建说明](docs/01-character.md)。未替换游戏立绘。
+
+[v007 细化试稿与 v006、Claude 的战斗对照](assets/character/battle/v007/preview/compare.png)已完成。可看[立绘大图对照](assets/character/battle/v007/preview/detail.png)或[切换战斗预览](design/GPT-battle-preview.html?v=v007)。尚未接入游戏。
+
+[v006 实战背景对照](assets/character/battle/v006/preview/compare.png)将 v003、双臂调色后的 v006 与 Claude 并排展示。可在[战斗预览](design/GPT-battle-preview.html?v=v006)切换版本。v006 仅为静态试稿。
+
+[三版立绘对照](assets/character/battle/v005/preview/compare.png)包含 v003 原图、v004 无描边平涂和 v005 平涂细化。后两版为试稿，尚未接入游戏。
+
+旧版 0.1.2 使用 [battle/v003 平视抱胸立绘](assets/character/battle/v003/source/idle.png) 和 rig/v005 的 12 秒待机。已在储君战斗中验证打击和防御期间持续待机。[实机新旧对照](assets/character/rig/v005/combat/compare.png) · [录像](assets/character/rig/v005/combat/combat.mp4) · [安装包](assets/character/rig/v005/combat/GPTRegent-v005.zip) · [接入记录](docs/09-game.md)
 
 [打击与防御实战预览](design/GPT-combat.html)统一使用 v005 平视版。可交替对比，也可单独播放。两种特效均未接入游戏。[待机预览](design/GPT-idle.html) · [旧版推掌](design/GPT-idle.html?v=v004) · [08 动作记录](docs/08-motion.md) · [基础特效](docs/02-celestial-art.md)
 
@@ -37,6 +51,6 @@
 
 ## 给新对话的简短交接
 
-> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。当前只保留抱胸待机，先做基础特效，保留原版卡面。Claude 是同源角色设计的技术与完成度参考。新增资产按专题 06 管理版本。
+> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。当前制作包采用 battle/v012 和 rig/v006，只保留抱胸待机及原版卡面。新版已验证原生播放，实战记录仍为 v005。Claude 是同源角色设计的技术与完成度参考。新增资产按专题 06 管理版本。
 
 文档中的“已确认”指用户明确表达的方向，“已解析”指本地文件或代码证据，“建议”仍可讨论。每次有关键决定时，在对应专题更新依据和结果。

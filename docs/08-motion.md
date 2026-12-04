@@ -2,9 +2,19 @@
 
 当前游戏包只保留 idle_loop。以下双轨动作供本地制作参考，游戏状态见 [09 实战接入](09-game.md)。
 
+## rig/v006 · 三分之四朝右
+
+[播放](../design/GPT-idle.html) · [视频](../assets/character/rig/v006/preview/idle.mp4) · [眨眼检查](../assets/character/rig/v006/preview/check.png) · [摆动相位](../assets/character/rig/v006/preview/phases.png) · [Spine 拆件包](../assets/character/rig/v006/Spine-v006.zip)
+
+用户要求加大头发与裙摆摆幅。保留 12 秒循环、呼吸、尾部骨骼曲线和两次眨眼时机。以 v005 为基准，后发旋转关键帧乘 2.45，裙摆乘 3，重新分配权重。按 30 fps 采样含首尾共 361 个姿势，发梢附近顶点横向行程约 100 原画像素，左右裙角约 75 和 51 像素。两个鞋底采样点静止，网格无翻面，首尾渲染逐像素一致。
+
+32 根骨骼、10 片加权网格，另有半闭和闭眼两个附件。眨眼参考 ImageGen 局部试稿，按新眼位绘制眼睑。网格在接缝处保留少量重叠，仅适用于当前待机。交叠手臂没有补齐展开所需的遮挡区。解压后可从 Spine 4.2 导入 export/regent-study.json，保留相邻 parts 目录。未在 Spine 编辑器中实测导入。
+
+从根目录依次运行 `node tools/rig/three-quarter.mjs`、`node tools/rig/check-profile.mjs v006`、`node tools/rig/render-three-quarter.mjs`。需要 v011 母图、v005 导出 JSON、ImageMagick 和本地 Node 依赖。最后一条加 `--check` 可跳过视频编码。
+
 ## rig/v005 · 平视待机
 
-用户选定 battle/v003 平视稿。[交互预览](../design/GPT-idle.html) · [眨眼检查](../assets/character/rig/v005/preview/check.png) · [游戏接入](09-game.md)
+用户选定 battle/v003 平视稿。[交互预览](../design/GPT-idle.html?v=v005) · [眨眼检查](../assets/character/rig/v005/preview/check.png) · [游戏接入](09-game.md)
 
 按新立绘轮廓拆出上身、后发、裙装与龙尾四片加权网格。沿用 v004 的呼吸、头部、后发、裙摆和龙尾曲线，重新分配颈部、腰部与尾根权重。睁眼沿用原稿，半闭与闭眼只覆盖可见的一侧。远眼随刘海保留。头部、角、鬓发和交叠双臂都在上身网格中，当前仅供待机，不能单独展开手臂。
 

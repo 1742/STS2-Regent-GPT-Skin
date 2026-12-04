@@ -61,6 +61,8 @@ Claude 以橘发、奶油白礼服、雏菊、放射星芒和书页贯穿各尺�
 
 ## 工具证据的边界
 
+**是否直接绘制 SVG。** 本地解包资产未找到 SVG 源稿。[战斗场景](../references/claude-assets/ClaudeFool/scenes/creature_visuals/fool.tscn)第 1194 行注释提到单独绘制的前臂、手和 art/body_v4，第 5154 行说明 build_act_atlas.py 将素材排入图集。排图不能证明单件的绘图方法。工坊致谢说明平涂参考来源及部分立绘使用 AI，未指明战斗主体的具体流程。SVG、代码绘制位图、手绘色块或多种方式结合均有可能。
+
 - **已见文件**。GDRE 导出日志识别主包 Godot 4.5.1。骨骼头为 Spine 4.2.43。可见场景、Shader、图集、脚本和 C# 程序集。GDRE 是本地解包工具。
 - **注释线索**。`build_hybrid_rig.py`、`holy_cards.py`、`card_warp.py`、`cutin_art.py`、`build_hover.py`、`fool_options.py` 等名称支持作者用 Python 辅助生产的判断。原始工具未随包提供。
 - **作者说明**。部分立绘经 AI 生成、筛选、修整与合成。工坊致谢提及 ZipZipPipe、Ninon、上善无形、魔芋板栗及《文明与地图》。
