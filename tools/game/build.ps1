@@ -17,6 +17,8 @@ node "$PSScriptRoot/atlas.mjs" "$root" "$project"
 if($LASTEXITCODE){throw 'Atlas failed'}
 node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Effect sheets failed'}
+node "$PSScriptRoot/death.mjs" "$project/gpt_regent"
+if($LASTEXITCODE){throw 'Death sheets failed'}
 $import="$project/gpt_regent/regent-study.png.import"
 if(!(Test-Path $import)){
     & $Godot --headless --path $project --import

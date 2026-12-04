@@ -24,5 +24,7 @@ const enc=spawn(ff,['-loglevel','error','-y','-f','image2pipe','-r',String(fps),
 const done=once(enc,'exit');
 await pipeline(frames(),enc.stdin);
 if((await done)[0]!==0)throw Error('Encoding failed');
-for(const n of ['idle','attack','defend','return'])fs.copyFileSync(path.join(input,n+'.png'),path.join(out,n+'.png'));
+if(fs.existsSync(path.join(input,'death.csv'))){
+ fs.copyFileSync(path.join(input,'death.csv'),path.join(out,'death.csv'));
+}else for(const n of ['idle','attack','defend','return'])fs.copyFileSync(path.join(input,n+'.png'),path.join(out,n+'.png'));
 console.log(times.length,'frames',times.at(-1),'seconds');

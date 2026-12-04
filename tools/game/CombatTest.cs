@@ -74,6 +74,39 @@ internal static class CombatTest
             double due=0;
             bool attackShot=false,guardShot=false;
             using var times=new StreamWriter(Path.Combine(path,"times.txt"));
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_DEATH")=="1"){
+                var hero=player.Creature;
+                var enemy=combat.HittableEnemies.First();
+                Task? setup=null;
+                bool ended=false;
+                using var csv=new StreamWriter(Path.Combine(path,"death.csv"));
+                csv.WriteLine("time,hp,frame,visible");
+                while(true){
+                    await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
+                    double t=(Time.GetTicksMsec()-start)/1000.0;
+                    if(t<due)continue;
+                    if(t>=1&&setup==null)
+                        setup=CreatureCmd.Damage(new ThrowingPlayerChoiceContext(),hero,hero.CurrentHp-1,ValueProp.Move,enemy);
+                    if(t>=3&&!ended&&setup!.IsCompleted){
+                        await setup;
+                        if(hero.CurrentHp!=1)throw new Exception("Expected 1 HP");
+                        ended=true;PlayerCmd.EndTurn(player,false);
+                    }
+                    var sprite=GodotObject.IsInstanceValid(layer)?layer.GetNodeOrNull<Sprite2D>("Death"):null;
+                    int index=sprite==null?-1:sprite.Frame+40*BattleEffects.Events.Count(e=>e.Name.StartsWith("death page "));
+                    csv.WriteLine(FormattableString.Invariant($"{t:F4},{hero.CurrentHp},{index},{sprite?.IsVisibleInTree()??false}"));
+                    using var im=tree.Root.GetTexture().GetImage();
+                    if(im.SaveJpg(Path.Combine(path,$"f{frame:D5}.jpg"),.96f)!=Error.Ok)throw new IOException("frame");
+                    times.WriteLine(t.ToString("F4",System.Globalization.CultureInfo.InvariantCulture));
+                    frame++;due+=1.0/60;
+                    if(t>=14)break;
+                }
+                csv.Flush();times.Flush();
+                if(hero.IsAlive||BattleEffects.Events.Count(e=>e.Name=="death begin")!=1||
+                   BattleEffects.Events.Count(e=>e.Name=="death end")!=1)throw new Exception("Incomplete death");
+                GD.Print("[test] death passed frames ",frame);
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_HURT")=="1"){
                 var hip=skeleton.Call("find_bone","hip").AsGodotObject();
                 var enemy=combat.HittableEnemies.First();

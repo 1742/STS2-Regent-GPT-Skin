@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
-export async function renderer(base,s,C,loadImage,scale=1,linear=false){
+export async function renderer(base,s,C,loadImage,scale=1,linear=false,view=[1200,1660,650,1584]){
 const tex=await loadImage(base+'.png'),tc=C(tex.width,tex.height),tg=tc.getContext('2d');tg.drawImage(tex,0,0);const src=tg.getImageData(0,0,tex.width,tex.height).data;
-const W=1200*scale,H=1660*scale,c=C(W,H),g=c.getContext('2d'),im=g.createImageData(W,H),dst=im.data,seen=new Uint16Array(W*H);
+const W=view[0]*scale,H=view[1]*scale,c=C(W,H),g=c.getContext('2d'),im=g.createImageData(W,H),dst=im.data,seen=new Uint16Array(W*H);
 function raster(hide=false){
 
  dst.fill(0);seen.fill(0);let id=0;
  for(const slot of s.drawOrder){
   const a=slot.getAttachment();if(!a||hide&&/^(near|far)_/.test(slot.data.name))continue;id++;
   const v=new Float32Array(a.worldVerticesLength||8);
-  if(a.bones)a.computeWorldVertices(slot,0,v.length,v,0,2);else a.computeWorldVertices(slot,v,0,2);
-  for(let k=0;k<v.length;k+=2){v[k]=(v[k]+650)*scale;v[k+1]=(1584-v[k+1])*scale;assert(Number.isFinite(v[k]+v[k+1]))}
+  if(a.worldVerticesLength)a.computeWorldVertices(slot,0,v.length,v,0,2);else a.computeWorldVertices(slot,v,0,2);
+  for(let k=0;k<v.length;k+=2){v[k]=(v[k]+view[2])*scale;v[k+1]=(view[3]-v[k+1])*scale;assert(Number.isFinite(v[k]+v[k+1]))}
   const tri=a.triangles||[0,1,2,2,3,0],uv=a.uvs;
   for(let k=0;k<tri.length;k+=3){
    const i=tri[k]*2,j=tri[k+1]*2,l=tri[k+2]*2,x=v[i],y=v[i+1],dx=v[j]-x,dy=v[j+1]-y,ex=v[l]-x,ey=v[l+1]-y,det=dx*ey-dy*ex;

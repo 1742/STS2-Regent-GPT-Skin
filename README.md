@@ -2,11 +2,15 @@
 
 《杀戮尖塔 2》角色外观 Mod，目标是让 GPT 龙娘以君王身份呈现储君的群星主题，保留原版玩法。参考米浴发布的 [Claude 大小姐愚者皮肤](https://steamcommunity.com/sharedfiles/filedetails/?id=3841341540)。项目名称和发布范围尚未定稿。
 
-## 当前状态 · 2026-12-04
+## 当前状态 · 2026-12-05
 
-**0.1.7 已安装并离线实测。** 使用 battle/v012、rig/v010，保留 v007 响指和原有攻防特效。实际掉血时播放受击，完全格挡不触发。连续命中按结算逐次响应。[普通安装包](assets/game/0.1.7/GPTRegent-0.1.7.zip) · [完整实战](assets/game/0.1.7/combat.mp4) · [半速对照](assets/game/0.1.7/slow.gif) · [实测记录](docs/09-game.md) · [本地动作预览](design/GPT-hurt.html)
+**0.1.9 已安装并离线实测。** 保留 v015 跪姿。人物化为大量白色星屑，向上飞散并逐渐熄灭。普通速度约 3.75 秒。日常动作和攻防特效不变。[实战动图](assets/game/0.1.9/death.gif) · [左旧右新对照](assets/game/0.1.9/compare.mp4) · [完整录像](assets/game/0.1.9/combat.mp4) · [普通安装包](assets/game/0.1.9/GPTRegent-0.1.9.zip) · [实测记录](docs/09-game.md)
 
 ### 历史版本
+
+**0.1.8 · 暖金粒子。** 储君死亡时松臂、单膝跪地、撑地，随后化为暖金粒子。沿用 v015 裙摆，移除死亡演出的外围星图和光环。日常动作仍用 v010，保留原打击、防御特效和卡面。[实战动图](assets/game/0.1.8/death.gif) · [完整录像](assets/game/0.1.8/combat.mp4) · [普通安装包](assets/game/0.1.8/GPTRegent-0.1.8.zip) · [实测记录](docs/09-game.md)
+
+**0.1.7 · 受击。** 使用 battle/v012、rig/v010，保留 v007 响指和原有攻防特效。实际掉血时播放受击，完全格挡不触发。连续命中按结算逐次响应。[普通安装包](assets/game/0.1.7/GPTRegent-0.1.7.zip) · [完整实战](assets/game/0.1.7/combat.mp4) · [半速对照](assets/game/0.1.7/slow.gif) · [实测记录](docs/09-game.md) · [本地动作预览](design/GPT-hurt.html)
 
 **0.1.6 · 储君打击播放 rig/v007 响指**。[安装包](assets/game/0.1.6/GPTRegent-0.1.6.zip) · [实战半速](assets/game/0.1.6/slow.gif) · [近处录像](assets/game/0.1.6/near/combat.mp4) · [远处录像](assets/game/0.1.6/far/combat.mp4) · [实测记录](docs/09-game.md)
 

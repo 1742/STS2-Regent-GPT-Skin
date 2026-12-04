@@ -25,6 +25,8 @@ internal sealed class BattleEffects
     private readonly Creature owner;
     private bool snapping;
     private bool hurting,closingEyes;
+    private Sprite2D? death;
+    private const float DeathDuration=120f/32f;
     private DamageReceivedEntry? lastDamage;
     private static bool Live(Node? n) => GodotObject.IsInstanceValid(n) && n!.IsInsideTree() && !n.IsQueuedForDeletion();
     private static FastModeType Speed => SaveManager.Instance.PrefsSave.FastMode;
@@ -32,6 +34,15 @@ internal sealed class BattleEffects
 
     public static void Init()
     {
+        try
+        {
+            var hooks=new Harmony("gpt.regent.cosmetic.death");
+            hooks.Patch(AccessTools.Method(typeof(NCreature),nameof(NCreature.StartDeathAnim)),
+                postfix:new HarmonyMethod(typeof(BattleEffects),nameof(OnDeath)));
+            hooks.Patch(AccessTools.Method(typeof(NCreature),nameof(NCreature.StartReviveAnim)),
+                postfix:new HarmonyMethod(typeof(BattleEffects),nameof(OnRevive)));
+        }
+        catch(Exception e){GD.PushError("[GPTRegent] death hooks ",e);}
         try
         {
             new Harmony("gpt.regent.cosmetic.strike").Patch(
@@ -45,7 +56,7 @@ internal sealed class BattleEffects
     {
         try
         {
-            foreach(var name in new[]{"guard_back","guard_front","launch","star","impact"})
+            foreach(var name in new[]{"guard_back","guard_front","launch","star","impact","death0","death1","death2"})
             {
                 if(Sheets.ContainsKey(name))continue;
                 using var image=new Image();
@@ -86,7 +97,7 @@ internal sealed class BattleEffects
                     lastDamage=damage;
                     var result=damage.Result;
                     Trace($"damage hp={result.UnblockedDamage} blocked={result.BlockedDamage}");
-                    if(result.UnblockedDamage>0 && !result.WasFullyBlocked && damage.Dealer!=owner &&
+                    if(death==null && owner.IsAlive && result.UnblockedDamage>0 && !result.WasFullyBlocked && damage.Dealer!=owner &&
                        !result.Props.HasFlag(ValueProp.SkipHurtAnim))PlayHurt();
                 }
                 if(latest is BlockGainedEntry {CardPlay.Card:DefendRegent} block &&
@@ -109,14 +120,17 @@ internal sealed class BattleEffects
         history.Changed+=Changed;
         tree.NodeAdded+=Added;
         tree.ProcessFrame+=Update;
-        layer.TreeExiting+=()=>{
+        // Defeat reparents the layer, so it can leave the tree twice.
+        layer.TreeExiting+=Detach;
+        void Detach(){
+            layer.TreeExiting-=Detach;
             history.Changed-=Changed;
             tree.NodeAdded-=Added;
             tree.ProcessFrame-=Update;
             if(Active.GetValueOrDefault(owner)==this)Active.Remove(owner);
             foreach(var fx in playing)fx.Free();
             playing.Clear();
-        };
+        }
     }
 
     // Only substitute the stock slash on the matching command. The engine calls
@@ -202,8 +216,59 @@ internal sealed class BattleEffects
         Trace("clear "+track);
     }
 
+    private static void OnDeath(NCreature __instance)
+    {
+        if(!Active.TryGetValue(__instance.Entity,out var host)||!Live(host.body)||host.death!=null)return;
+        try
+        {
+            host.death=new Sprite2D{Name="Death",Texture=Sheets["death0"],Hframes=8,Vframes=5,
+                Centered=false,Offset=new Vector2(-186.5f,-300.25f),Scale=Vector2.One*(.205f/.1875f),
+                TextureFilter=CanvasItem.TextureFilterEnum.Linear};
+            host.layer.AddChild(host.death);
+            host.layer.MoveChild(host.death,host.body.GetIndex());
+            host.body.Hide();
+            // The combat history is detached on defeat. Bind playback to the
+            // sprite that travels with the character into the results screen.
+            host.death.CreateTween().SetPauseMode(Tween.TweenPauseMode.Process)
+                .TweenMethod(Callable.From<float>(host.UpdateDeath),0f,DeathDuration,DeathDuration/Rate);
+            Trace("death begin");
+        }
+        catch(Exception e){host.Restore();GD.PushError("[GPTRegent] death ",e);}
+    }
+
+    private static void OnRevive(NCreature __instance)
+    {
+        if(Active.TryGetValue(__instance.Entity,out var host)&&Live(host.body)&&host.death!=null)host.Restore();
+    }
+
+    private void Restore()
+    {
+        death?.QueueFree();death=null;
+        layer.GetNode<Polygon2D>("Shadow").Modulate=Colors.White;
+        body.Show();
+        Trace("death reset");
+    }
+
+    private void UpdateDeath(float deathTime)
+    {
+        if(!Live(death)||!death!.Visible)return;
+        int frame=Math.Min(119,(int)(deathTime*32));
+        var sheet=Sheets[frame<40?"death0":frame<80?"death1":"death2"];
+        if(death.Texture!=sheet){
+            death.Texture=sheet;
+            // Wider particle sheets share the standing sprite's foot anchor.
+            death.Offset=new Vector2(-192,-340);
+            death.Scale=Vector2.One*(.205f/(.375f*.375f));
+            Trace("death page "+(frame/40+1));
+        }
+        death.Frame=frame%40;
+        layer.GetNode<Polygon2D>("Shadow").Modulate=new Color(1,1,1,1-Mathf.SmoothStep(1.32f,2.18f,deathTime));
+        if(deathTime>=DeathDuration){death.Hide();Trace("death end");}
+    }
+
     private void Update()
     {
+        if(death!=null && owner.IsAlive)Restore();
         if(CombatManager.Instance.IsPaused || layer.GetTree().Paused)return;
         if((hurting||closingEyes)&&Live(body)){
             var state=body.Call("get_animation_state").AsGodotObject();

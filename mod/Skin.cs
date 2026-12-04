@@ -20,7 +20,7 @@ public static class Skin
                 Callable.From(() => Attach(creature)).CallDeferred();
         };
         BattleEffects.Init();
-        GD.Print("[GPTRegent] rig v010 hurt + Strike snap + strike v005 / guard v004");
+        GD.Print("[GPTRegent] v015 death + v010 hurt + Strike snap + strike v005 / guard v004");
 #if COMBAT_TEST
         CombatTest.Start(tree);
 #endif
@@ -54,7 +54,7 @@ public static class Skin
             data ??= Load();
             layer = new Node2D { Name = "GPTRegent", Position = new Vector2(-8,-6) };
             root.AddChild(layer);
-            var shadow = new Polygon2D { Color = new Color(0,0,0,.29f),
+            var shadow = new Polygon2D { Name = "Shadow", Color = new Color(0,0,0,.29f),
                 Polygon = Enumerable.Range(0,48).Select(i =>
                     new Vector2(79*MathF.Cos(i*MathF.Tau/48),10*MathF.Sin(i*MathF.Tau/48))).ToArray() };
             layer.AddChild(shadow);
@@ -71,6 +71,8 @@ public static class Skin
             {
                 if (GodotObject.IsInstanceValid(original)) original.Modulate = tint;
             };
+            // The defeat screen reparents the entire visual subtree.
+            layer.TreeEntered += () => original.Modulate = Colors.Transparent;
             original.Modulate = Colors.Transparent;
             GD.Print("[GPTRegent] attached ",body.GetPath());
             BattleEffects.Attach(creature,layer,body);
