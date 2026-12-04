@@ -1224,6 +1224,55 @@
           "sha256": "a649a0604d6e2614f77b2558cb882eb60665f3cce2d2a2b37b1b30bfc63cfa5d"
         }
       ]
+    },
+    {
+      "id": "vfx.guard",
+      "version": "v002",
+      "status": "study",
+      "source": "平视版天球合拢。沿用防御 v001 演出，使用 v005 实战背景。",
+      "based_on": [
+        "character.rig@v005",
+        "vfx.guard@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/guard/v002/guard.mp4",
+          "sha256": "93596c98c46348a23f0a654bb1da68cb2710971ab4a292912f1c6f960e2bf07f"
+        },
+        {
+          "path": "assets/vfx/guard/v002/detail.gif",
+          "sha256": "ce0c7cc0684233987ba69f1ba58808eec4cb4526409ad73136bd12d2eec328f3"
+        },
+        {
+          "path": "assets/vfx/guard/v002/peak.png",
+          "sha256": "49fba4dd8fa2ee753cb190af8e7bce9cc4143530f6e9ece6d10dbbd838f2121e"
+        }
+      ]
+    },
+    {
+      "id": "vfx.compare",
+      "version": "v001",
+      "status": "study",
+      "source": "打击与防御交替预览。见 design/GPT-combat.html 和 tools/vfx/compare.mjs。",
+      "based_on": [
+        "character.rig@v005",
+        "vfx.guard@v002",
+        "vfx.strike@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/compare/v001/compare.mp4",
+          "sha256": "31cf6242fcc7cd7306fbe35e1a1b288c121769f19733d12ef442cd11677915b7"
+        },
+        {
+          "path": "assets/vfx/compare/v001/detail.gif",
+          "sha256": "387555b12b1648710422f770509b1fcadb47b7c29ade62ac4ad428fd1925a4b7"
+        },
+        {
+          "path": "assets/vfx/compare/v001/peak.png",
+          "sha256": "49fba4dd8fa2ee753cb190af8e7bce9cc4143530f6e9ece6d10dbbd838f2121e"
+        }
+      ]
     }
   ],
   "selections": []

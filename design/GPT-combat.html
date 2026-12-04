@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储君 · 打击与防御</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151a;color:#edf3fa;font:15px system-ui,sans-serif}
+main{max-width:min(1320px,calc((100vh - 248px)*1.778 + 40px));min-width:min(100%,780px);margin:auto;padding:16px 20px}
+header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{margin-bottom:12px}h1{font:24px serif;margin:0}small{color:#d8bc86}header nav{margin-left:auto}
+section{overflow:hidden;aspect-ratio:16/9;background:#060909;border-radius:7px}
+video{width:100%;display:block}.close video{transform:scale(1.31);transform-origin:49% 55%}
+button,select{border:1px solid #45505e;background:#212b36;color:inherit;padding:7px 12px;border-radius:6px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#ebd4a7}button[aria-pressed=true]{background:#ebd4a7;color:#17232b}
+input{width:100%;margin:12px 0;accent-color:#e2c58a}
+#marks{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:13px}
+#marks button{font-size:13px;background:#192229;color:#bdcbd4}
+#marks button[aria-current=true]{border-color:#91dbef;color:#c7f5ff;background:#203944}
+output{margin-left:auto;font-variant-numeric:tabular-nums;color:#b6e9ff}
+footer,a{color:#a7b7c5;font-size:13px}footer{margin-top:14px}a{color:#dec798}
+@media(max-width:700px){main{padding:10px}header nav{margin:0}button,select,#marks button{padding:6px;font-size:13px}output{margin:0}}
+</style>
+<main>
+<header><h1>打击与防御</h1><small>储君　·　平视待机 v005</small>
+<nav aria-label="播放内容"><button data-mode="compare">交替对比</button><button data-mode="guard">只看防御</button><button data-mode="strike">只看打击</button></nav></header>
+<section><video muted loop playsinline preload="auto"></video></section>
+<input type="range" min="0" max="719" value="0" aria-label="待机时间轴">
+<div id="marks"></div>
+<nav aria-label="播放控制">
+<button id="pause">暂停</button><button id="again">重播本段</button>
+<button id="peak">看峰值</button><button id="prev">上一帧</button><button id="next">下一帧</button>
+<select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<button id="zoom">放大战场</button><output></output>
+</nav>
+<footer>实战截图合成 · 12 秒连续待机 · 点击时间段跳转，暂停时切换模式可对照同一帧。敌人和界面静止，未模拟结算。
+<a id="download">打开视频</a><a href="../assets/vfx/guard/v001/guard.mp4">旧版防御 v004</a></footer>
+</main>
+<script>
+const q=s=>document.querySelector(s),video=q('video'),bar=q('input'),modes=[...document.querySelectorAll('[data-mode]')];
+const sequences={compare:['防御','近处打击','防御','远处打击'],guard:Array(4).fill('防御'),strike:['近处打击','远处打击','近处打击','远处打击']};
+let mode,failed=false;
+const frame=()=>Math.min(719,Math.floor(video.currentTime*60+.001)),slot=()=>Math.floor(frame()/180);
+function seek(n){video.currentTime=(((n%720)+720)%720+.01)/60}
+function play(){video.play().catch(()=>{})}
+function select(name){
+ if(name===mode)return;
+ const n=frame(),playing=!mode||!video.paused;
+ mode=name;failed=false;
+ const dir='../assets/vfx/'+mode+'/'+(mode==='guard'?'v002':'v001')+'/';
+ for(const b of modes)b.setAttribute('aria-pressed',b.dataset.mode===mode);
+ q('#marks').replaceChildren(...sequences[mode].map((label,i)=>{
+  const b=document.createElement('button');b.textContent=(3*i+1)+' s　'+label;
+  b.onclick=()=>{seek(i*180+48);play()};return b;
+ }));
+ video.onloadedmetadata=()=>{seek(n);video.playbackRate=+q('#speed').value;if(playing)play()};
+ video.poster=dir+'peak.png';video.src=q('#download').href=dir+mode+'.mp4';
+}
+video.onerror=()=>{failed=true};
+for(const b of modes)b.onclick=()=>select(b.dataset.mode);
+q('#pause').onclick=()=>video.paused?play():video.pause();
+q('#again').onclick=()=>{seek(slot()*180+48);play()};
+q('#peak').onclick=()=>{video.pause();seek(slot()*180+(sequences[mode][slot()]==='防御'?77:73))};
+for(const [id,d] of [['prev',-1],['next',1]])q('#'+id).onclick=()=>{video.pause();seek(frame()+d)};
+q('#zoom').onclick=e=>e.target.textContent=q('section').classList.toggle('close')?'查看全场':'放大战场';
+q('#speed').onchange=e=>video.playbackRate=+e.target.value;
+bar.oninput=()=>{video.pause();seek(+bar.value)};
+function tick(){
+ const i=slot(),label=sequences[mode][i],guard=label==='防御',u=frame()%180-60;
+ const phase=u<0||u>=(guard?50:44)?'待机':u<4?'定星':guard?(u<17?'合围':u<22?'闭合':'消散'):(u<12?'划弧':u<18?'命中':'消散');
+ bar.value=frame();q('#pause').textContent=video.paused?'播放':'暂停';
+ for(const [j,b] of [...q('#marks').children].entries())if(b.getAttribute('aria-current')!==String(j===i))b.setAttribute('aria-current',j===i);
+ q('output').textContent=failed?'未找到预览视频，请检查本地素材':video.currentTime.toFixed(2)+' / 12 s　'+label+' · '+phase;
+ requestAnimationFrame(tick);
+}
+const initial=new URLSearchParams(location.search).get('mode');
+select(modes.some(b=>b.dataset.mode===initial)?initial:'compare');tick();
+</script></html>

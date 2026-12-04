@@ -8,6 +8,14 @@
 
 用户决定保持抱胸待机，暂停其他动作，先做基础特效。以下选牌、构图和参数均为建议，尚未实装。后文抬指分镜留作以后参考。
 
+### v005 实战对比与防御 v002
+
+[统一预览](../design/GPT-combat.html) · [交替视频](../assets/vfx/compare/v001/compare.mp4) · [平视版防御](../assets/vfx/guard/v002/guard.mp4)
+
+防御 v002 沿用 v001 的经纬环、护面和时序，换用与打击相同的 v005 平视立绘、实战背景和显示比例。12 秒待机连续播放，第 1、4、7、10 秒依次触发防御、近处打击、防御、远处打击。暂停后切换单项模式可对照同一待机帧。旧入口仍可打开对应单项。预览未接入游戏结算。
+
+在仓库根目录运行 `node tools/vfx/guard.mjs` 生成防御 v002，运行 `node tools/vfx/compare.mjs` 生成交替视频。打击仍用下方命令。三种模式共用 battle.mjs 与 effects.mjs，依赖 v005 的 export、combat/idle.png 和本地 rig-analysis。生成媒体只保存在本地。
+
 ### 打击动态试作 v001
 
 [交互预览](../design/GPT-strike.html) · [全场视频](../assets/vfx/strike/v001/strike.mp4) · [近处命中](../assets/vfx/strike/v001/peak.png)
@@ -16,13 +24,13 @@
 
 运行 `node tools/vfx/strike.mjs` 重建，需要 v005 的 export、combat/idle.png 和本地 rig-analysis 依赖。加 `--still` 只生成近处命中图。
 
-### 防御动态试作 v001
+### 旧版防御动态试作 v001
 
-[交互预览](../design/GPT-guard.html) · [全场视频](../assets/vfx/guard/v001/guard.mp4) · [闭合画面](../assets/vfx/guard/v001/peak.png)
+[全场视频](../assets/vfx/guard/v001/guard.mp4) · [闭合画面](../assets/vfx/guard/v001/peak.png)
 
 本地预览以 v004 实战截图补去静态人物，逐帧绘制同版 idle_loop。12 秒内演示四次，角色待机连续，场景、敌人和界面静止。定星移向朝敌一侧，经纬环分前后层，护面闭合时亮起金星。约 0.29 秒达到峰值，0.83 秒内消散。人物受光用渐变模拟。造型与节奏待确认，未接入格挡事件，游戏包未变。
 
-在仓库根目录运行 `node tools/vfx/guard.mjs` 重建，需要 v004 的 export、idle-only/idle.png 和本地 rig-analysis 依赖。加 `--still` 只生成闭合图。
+在仓库根目录运行 `node tools/vfx/guard.mjs --legacy` 重建，需要 v004 的 export、idle-only/idle.png 和本地 rig-analysis 依赖。加 `--still` 只生成闭合图。
 
 ### 第一版画面
 
