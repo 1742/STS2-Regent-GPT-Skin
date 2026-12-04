@@ -3,8 +3,8 @@ import fs from 'node:fs';
 // Each vertex interpolates two adjacent chain joints in setup space.
 export function mesh(p,B){
  const chains={hair_back:['head','hair1','hair2','hair3','hair4'],tail:['tail1','tail2','tail3','tail4'],skirt_near:['skirtL','skirtL2','skirtL3'],skirt_front:['skirtM','skirtM2','skirtM3'],skirt_far:['skirtR','skirtR2','skirtR3'],bodice:['chest','spine','hip']};
- const chain=chains[p.name];if(!chain)return null;
- const cols=Math.max(3,Math.ceil(p.w/66)),rows=Math.max(4,Math.ceil(p.h/66));
+ const chain=chains[p.name];if(!chain&&!p.weights)return null;
+ const spacing=p.spacing??66,cols=Math.max(3,Math.ceil(p.w/spacing)),rows=Math.max(4,Math.ceil(p.h/spacing));
  const grid=[],ids=new Map(),push=(x,y)=>{ids.set(y*(cols+1)+x,grid.length);grid.push([x,y])};
  for(let x=0;x<cols;x++)push(x,0);
  for(let y=0;y<rows;y++)push(cols,y);
@@ -15,6 +15,13 @@ export function mesh(p,B){
  const uvs=[],vertices=[],triangles=[],names=Object.keys(B);
  for(const [i,j] of grid){
   const u=i/cols,v=j/rows,x=p.x+u*p.w,y=p.y+v*p.h;uvs.push(u,v);
+  if(p.weights){
+   const links=Object.entries(p.weights(x,y)).filter(([,w])=>w>0);
+   if(Math.abs(links.reduce((a,[,w])=>a+w,0)-1)>1e-6)throw Error('Invalid mesh weights');
+   vertices.push(links.length);
+   for(const [n,w] of links)vertices.push(names.indexOf(n),x-B[n][1],B[n][2]-y,w);
+   continue;
+  }
   // Keep hair near the scalp stable. Tail root is high and to the right.
   const axis=p.name==='hair_back'?y+Math.max(0,410-x)*.15:p.name==='tail'?y+(300-x)*.18:y;
   let k=0;while(k<chain.length-2&&axis>B[chain[k+1]][2])k++;

@@ -4,11 +4,9 @@
 
 ## 当前状态 · 2026-12-04
 
-**游戏内暂时只播放 rig/v004 的 12 秒抱胸待机。** [防御动态预览](design/GPT-guard.html)已用实战截图合成，尚未接入游戏。其他角色动作继续搁置。[基础特效](docs/02-celestial-art.md) · [安装与实测](docs/09-game.md) · [待机版安装包](assets/character/rig/v004/idle-only/GPTRegent-idle.zip) · [实战录像](assets/character/rig/v004/idle-only/combat.mp4)
+**当前游戏包 0.1.2 使用 [battle/v003 平视抱胸立绘](assets/character/battle/v003/source/idle.png) 和 rig/v005 的 12 秒待机。** 已在储君战斗中验证打击和防御期间持续待机。[实机新旧对照](assets/character/rig/v005/combat/compare.png) · [录像](assets/character/rig/v005/combat/combat.mp4) · [安装包](assets/character/rig/v005/combat/GPTRegent-v005.zip) · [接入记录](docs/09-game.md)
 
-[本地动作预览](design/GPT-idle.html) 保留推掌试作，可切换到纯待机查看。完整制作稿与游戏包分开，见 [08 动作记录](docs/08-motion.md)。
-
-待机依据为 [battle/v002](assets/character/battle/v002/source/idle.png)，抬手参考 battle/v001。旧版 [拆件查看器](assets/character/rig/v001/inspect.html) 展示 rig/v001 两个静态姿势。
+[交互预览](design/GPT-idle.html) 默认播放平视版。[旧版推掌](design/GPT-idle.html?v=v004) 和[防御特效预览](design/GPT-guard.html) 保留供设计参考，未接入当前游戏包。见 [08 动作记录](docs/08-motion.md) 和 [基础特效](docs/02-celestial-art.md)。
 
 ## 首轮范围
 

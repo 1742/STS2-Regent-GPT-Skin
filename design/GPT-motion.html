@@ -5,7 +5,7 @@
 <select id="view" aria-label="场景"><option value="large">立绘近看</option><option value="fit">战斗全屏适宽</option><option value="720">720p 原尺寸</option><option value="1080">1080p 原尺寸</option></select>
 <small id="time"></small></nav><input id="seek" type="range" min="0" max="71" value="0" aria-label="帧"></header>
 <main><div id="box"><div id="scene"><div id="patch"></div><div id="shadow"></div><canvas width="480" height="664"></canvas></div></div></main>
-<footer><a href="GPT-idle.html">查看 v004 待机与出牌衔接</a><br>Spine 4.2 动作预览 · 30 fps · 2.4 秒循环。战斗背景与界面来自 Claude 实机参考截图，仅用于比例对照。<br><a id="video" href="../assets/character/rig/v003/preview/play.mp4">视频</a>　<a href="../assets/character/rig/v002/preview/underpaint.png">查看双臂下方补画</a>　<a href="GPT-battle-preview.html">对比原始立绘</a></footer>
+<footer><a href="GPT-idle.html?v=v004">查看 v004 待机与出牌衔接</a><br>Spine 4.2 动作预览 · 30 fps · 2.4 秒循环。战斗背景与界面来自 Claude 实机参考截图，仅用于比例对照。<br><a id="video" href="../assets/character/rig/v003/preview/play.mp4">视频</a>　<a href="../assets/character/rig/v002/preview/underpaint.png">查看双臂下方补画</a>　<a href="GPT-battle-preview.html">对比原始立绘</a></footer>
 <script>
 const $=id=>document.getElementById(id),g=document.querySelector('canvas').getContext('2d');let img, t=0,run=true,last=0,frame=-1;
 function layout(){const v=$('view').value,game=v!=='large',w=game?1920:800,h=game?1080:1000,k=game?(v==='fit'?Math.min(1,document.documentElement.clientWidth/w):+v/1080):Math.min(1,document.documentElement.clientWidth/w,Math.max(.36,(innerHeight-228)/h));$('scene').className=game?'game':'';$('scene').style.transform='scale('+k+')';$('box').style.width=w*k+'px';$('box').style.height=h*k+'px'}

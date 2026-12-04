@@ -80,4 +80,18 @@ async function start(){
  }
  paint();requestAnimationFrame(tick);
 }
-start().catch(e=>$('time').textContent='加载失败　'+e.message);
+const legacy=new URLSearchParams(location.search).get('v')==='v004';
+if(!legacy){
+ document.title='银龙 · 平视待机';
+ document.querySelector('h1').textContent='银龙　/　平视待机　v005';
+ $('mode').value='idle';$('mode').hidden=$('play').hidden=true;
+ document.querySelector('footer').innerHTML='12 秒循环，约 3.2 秒和 9.7 秒眨眼。战斗尺寸使用静态背景合成。<br>'+
+ '<a href="../assets/character/rig/v005/combat/combat.mp4">游戏实录</a>　'+
+ '<a href="GPT-battle-preview.html">立绘对比</a>　<a href="?v=v004">旧版 v004 待机与推掌</a>';
+}
+const source=document.createElement('script');
+source.src='../assets/character/rig/'+(legacy?'v004':'v005')+'/preview/rig.js';
+source.onerror=()=>$('time').textContent='缺少本地生成的 rig.js';
+source.onload=()=>start().catch(e=>$('time').textContent='加载失败　'+e.message);
+
+document.head.append(source);

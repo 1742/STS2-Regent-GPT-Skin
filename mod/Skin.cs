@@ -19,7 +19,7 @@ public static class Skin
             if (node is NCreature creature && creature.Entity?.Player?.Character is Regent)
                 Callable.From(() => Attach(creature)).CallDeferred();
         };
-        GD.Print("[GPTRegent] v004 idle only");
+        GD.Print("[GPTRegent] v005 idle only");
 #if COMBAT_TEST
         CombatTest.Start(tree);
 #endif
@@ -35,7 +35,7 @@ public static class Skin
         resource.Call("set_atlas_res", atlas);
         resource.Call("set_skeleton_file_res", file);
         if (!resource.Call("is_skeleton_data_loaded").AsBool())
-            throw new InvalidOperationException("Cannot load v004");
+            throw new InvalidOperationException("Cannot load v005");
         return resource;
     }
 

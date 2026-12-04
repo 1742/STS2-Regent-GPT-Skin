@@ -1078,6 +1078,129 @@
           "sha256": "59b4096dd3ef54f995bc41c0916e89d87995f4456bb8e592f6a78ffd8b99db43"
         }
       ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v003",
+      "status": "approved",
+      "source": "用户选定平视抱胸造型。战斗合成图仅供本地参考。",
+      "based_on": [
+        "character.battle@v002"
+      ],
+      "files": [
+        {
+          "path": "assets/character/battle/v003/source/idle.png",
+          "sha256": "d9e9b31d984e1092c21ffc85e62d22a6d98e83cbf0143bdcca297f64e94f2e8b"
+        },
+        {
+          "path": "assets/character/battle/v003/preview/compare.png",
+          "sha256": "bd1b14a9c97ce5392d05648cc935544bafc3a82d5808043e2a307d51f1202554"
+        },
+        {
+          "path": "assets/character/battle/v003/preview/battle-720.png",
+          "sha256": "6eb1bee5f776cf9b84545a60325b49e503a9881a6ca3766b62d4d40e5e584ed2"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v005",
+      "status": "study",
+      "source": "平视待机骨架、眨眼附件、0.1.2 游戏包与离线实测。见 docs/09-game.md。",
+      "based_on": [
+        "character.battle@v003",
+        "character.rig@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v005/combat/GPTRegent-v005.zip",
+          "sha256": "c004ab839614b7926115c444b36926d277814ddc034d1d62b63472ff10ba44f8"
+        },
+        {
+          "path": "assets/character/rig/v005/combat/attack.png",
+          "sha256": "a44fde3f4a4eb94ecb93f60c0e3eb314155f3ef48e569e3dc5d6fedbb87f7e78"
+        },
+        {
+          "path": "assets/character/rig/v005/combat/combat.mp4",
+          "sha256": "b99f51b29f42bea307507c073bc22edf0f2b18d7d828c746dd6962a7277a563d"
+        },
+        {
+          "path": "assets/character/rig/v005/combat/compare.png",
+          "sha256": "200d6190f4d8b1bfab775f14cce27af8cd04474d1200c803a963234dc9172c0a"
+        },
+        {
+          "path": "assets/character/rig/v005/combat/defend.png",
+          "sha256": "a8c52fd25681bce03e88a1cf6267661abc2a02d7918d83ace706f86bb5295fb2"
+        },
+        {
+          "path": "assets/character/rig/v005/combat/idle.gif",
+          "sha256": "725aeae0bc057280620ecbcd86decc8aa4d7eaceb885f5242c0dafed8699301c"
+        },
+        {
+          "path": "assets/character/rig/v005/combat/idle.png",
+          "sha256": "b614bfc1e23660e07ea0ea681db93da9675c7679a8fd982e1f2340a5e298edf2"
+        },
+        {
+          "path": "assets/character/rig/v005/combat/return.png",
+          "sha256": "3ccb496d6f7c00b5cdcbe19fa75c634a5319960d744764d4829cee70fdc0b34a"
+        },
+        {
+          "path": "assets/character/rig/v005/export/regent-study.atlas",
+          "sha256": "34c61accd172d6c5e230b83ab464b2a9f746374575f47fa16ff3eb214b91f402"
+        },
+        {
+          "path": "assets/character/rig/v005/export/regent-study.json",
+          "sha256": "f11d31b9a97cdf593102c2bfd60cf32920969d0eb8eee6401bc5a98a0ce6d7a5"
+        },
+        {
+          "path": "assets/character/rig/v005/export/regent-study.png",
+          "sha256": "77984ba0704bfa94b16a1da756f434b03046f0ae24153a6be00d2671dac5b948"
+        },
+        {
+          "path": "assets/character/rig/v005/export/regent-study.spine-json",
+          "sha256": "f11d31b9a97cdf593102c2bfd60cf32920969d0eb8eee6401bc5a98a0ce6d7a5"
+        },
+        {
+          "path": "assets/character/rig/v005/parts/dress.png",
+          "sha256": "18c737ff22836792e97abfe87bbaef0e528bd7fd7d0ccc38b9309f7767d75592"
+        },
+        {
+          "path": "assets/character/rig/v005/parts/hair_back.png",
+          "sha256": "25d819674920267e4beb234ed33a895e127eee1400b681b5ce917573ebca8ef4"
+        },
+        {
+          "path": "assets/character/rig/v005/parts/half.png",
+          "sha256": "344011d5dc721b0a5da1134a9341ce162851721ef7ec990c085be8d392a05ec6"
+        },
+        {
+          "path": "assets/character/rig/v005/parts/profile.png",
+          "sha256": "08083afcb953b40a275316c6af119fa81ff8e75dc8c335fa4e9798c364c4cb24"
+        },
+        {
+          "path": "assets/character/rig/v005/parts/shut.png",
+          "sha256": "d0700151aa253e7b0540fd1e22f86fd2aa4f60b10bb7e279bbd7db3d47b2f7bb"
+        },
+        {
+          "path": "assets/character/rig/v005/parts/tail.png",
+          "sha256": "17d1b14cfebeb595442dfe5e3c7660030037a9a39108c7de32b3174e9dcefa2f"
+        },
+        {
+          "path": "assets/character/rig/v005/preview/check.png",
+          "sha256": "bcafd4a071f5ebd4c4b9a7c19590b6e0502ea5f05739cc906b92b99c59f74115"
+        },
+        {
+          "path": "assets/character/rig/v005/preview/idle.png",
+          "sha256": "8dbb18843336fa2972a9e2fa34a4c31c3320a1c6fd8ac7f152b534d712ec1c91"
+        },
+        {
+          "path": "assets/character/rig/v005/preview/rig.js",
+          "sha256": "3a6bf951f659be002640415c47ff82157d1a954baeb7504ab7f7b7b83cbc5277"
+        },
+        {
+          "path": "assets/character/rig/v005/source/blink.png",
+          "sha256": "282c753322c92242430de68e11d62e4f34ef8086308b4adf60fc04cee176c39f"
+        }
+      ]
     }
   ],
   "selections": []

@@ -2,6 +2,10 @@
 
 # 角色设定与战斗立绘
 
+## 待机整图 v003 · 平视前方
+
+用户希望消除后仰、仰视感。[平视定稿](../assets/character/battle/v003/source/idle.png) 保留抱胸姿势，收低下巴，头部稍向前，脸更偏侧面，视线朝画面右侧。远侧眼睛大部分被遮住。可看[头部与缩小对照](../assets/character/battle/v003/preview/compare.png)和[720p 静态合成](../assets/character/battle/v003/preview/battle-720.png)。用户已选定本版。已按新脸重做眨眼并以 rig/v005 接入游戏，见[实机对照](../assets/character/rig/v005/combat/compare.png)。
+
 ## 待机整图 v002 · 环臂抱胸
 
 用户选定环臂抱胸作为待机方向。[v002 透明整图](../assets/character/battle/v002/source/idle.png) 保留原站姿、朝向与肩徽，已据此完成[第一版拆件和初始绑定](07-rig.md)。[战斗预览](../design/GPT-battle-preview.html) 可切回 v001。后续拆件时注意前后臂交叠、袖口、手掌及胸前被遮住的衣料。v001 可作为展开手臂时的参考。

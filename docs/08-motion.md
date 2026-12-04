@@ -2,9 +2,17 @@
 
 当前游戏包只保留 idle_loop。以下双轨动作供本地制作参考，游戏状态见 [09 实战接入](09-game.md)。
 
+## rig/v005 · 平视待机
+
+用户选定 battle/v003 平视稿。[交互预览](../design/GPT-idle.html) · [眨眼检查](../assets/character/rig/v005/preview/check.png) · [游戏接入](09-game.md)
+
+按新立绘轮廓拆出上身、后发、裙装与龙尾四片加权网格。沿用 v004 的呼吸、头部、后发、裙摆和龙尾曲线，重新分配颈部、腰部与尾根权重。睁眼沿用原稿，半闭与闭眼只覆盖可见的一侧。远眼随刘海保留。头部、角、鬓发和交叠双臂都在上身网格中，当前仅供待机，不能单独展开手臂。
+
+恢复 battle/v003/source/idle.png、rig/v004/export/regent-study.json 和 rig/v005/source/blink.png，按下文安装 Node 依赖。依次执行 node tools/rig/profile.mjs 和 node tools/rig/check-profile.mjs 生成导出、预览数据和检查图。检查覆盖单一动作、首尾像素和眨眼切图。下文双轨流程仅适用于旧版。
+
 ## rig/v004 · 待机与出牌衔接
 
-[交互预览](../design/GPT-idle.html) · [纯待机](../assets/character/rig/v004/preview/idle.mp4) · [连续出牌](../assets/character/rig/v004/preview/demo.mp4) · [眨眼与姿势检查](../assets/character/rig/v004/preview/check.png) · [Spine 导出](../assets/character/rig/v004/export/)
+[交互预览](../design/GPT-idle.html?v=v004) · [纯待机](../assets/character/rig/v004/preview/idle.mp4) · [连续出牌](../assets/character/rig/v004/preview/demo.mp4) · [眨眼与姿势检查](../assets/character/rig/v004/preview/check.png) · [Spine 导出](../assets/character/rig/v004/export/)
 
 用户同意先试 12 秒循环，沿用 v003 左手前推，本轮不加特效。v004 待看效果。预览默认在第 4 和第 8 秒出牌。切换到纯待机可随时按「立即出牌」，包括在循环结束前触发。一次动作结束后才能再次手动触发。战斗尺寸使用本地截图合成。
 
