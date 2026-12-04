@@ -1054,6 +1054,30 @@
           "sha256": "5a4f3d723d4b48c4c67f2983405591be9affdce1ebb53c68058907faee9358c7"
         }
       ]
+    },
+    {
+      "id": "vfx.guard",
+      "version": "v001",
+      "status": "study",
+      "source": "天球合拢动态预览。实战截图合成，未接入游戏。见 tools/vfx/guard.mjs。",
+      "based_on": [
+        "character.rig@v004",
+        "character.idle-only@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/guard/v001/guard.mp4",
+          "sha256": "a89fa17a03206ec93d86b3f27e82952476644641d964527a58eda2714de2843d"
+        },
+        {
+          "path": "assets/vfx/guard/v001/detail.gif",
+          "sha256": "77a5242bcbc0beb78b45b2ec86acd59ba2fe7af546da5af60bc8527c4ce1193a"
+        },
+        {
+          "path": "assets/vfx/guard/v001/peak.png",
+          "sha256": "59b4096dd3ef54f995bc41c0916e89d87995f4456bb8e592f6a78ffd8b99db43"
+        }
+      ]
     }
   ],
   "selections": []

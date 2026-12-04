@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天球合拢 · 储君防御预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151a;color:#edf3fa;font:15px system-ui,sans-serif}
+main{max-width:1312px;padding:16px;margin:auto}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font:24px serif;margin:0 0 12px}small{color:#d8bc86;letter-spacing:.1em;margin:0 0 10px}
+section{overflow:hidden;aspect-ratio:16/9;background:#060909;border-radius:7px}
+video{width:100%;display:block}.close video{transform:scale(2.5);transform-origin:8% 56%}
+nav{margin-top:14px}button,select{border:1px solid #45505e;background:#212b36;color:inherit;padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+#again{background:#ebd4a7;color:#17232b}input{width:100%;accent-color:#e2c58a;margin:14px 0}
+output{margin-left:auto;font-variant-numeric:tabular-nums;color:#b6e9ff}p,a{color:#a7b7c5;line-height:1.7}
+</style>
+<main>
+<header><h1>天球合拢</h1><small>储君　/　防御　v001</small></header>
+<section><video muted loop autoplay playsinline preload="auto" poster="../assets/vfx/guard/v001/peak.png" src="../assets/vfx/guard/v001/guard.mp4"></video></section>
+<nav><button id="again">重播防御</button><button id="pause">暂停</button><button id="peak">看闭合帧</button>
+<button id="prev">上一帧</button><button id="next">下一帧</button>
+<select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<button id="zoom">放大角色</button><output></output></nav>
+<input type="range" min="0" max="719" value="0" aria-label="待机时间轴">
+<p>实战截图合成 · 抱胸待机连续播放 12 秒，每 3 秒演示一次防御。敌人和界面保持静止，格挡时机尚未与游戏同步。
+<a href="../assets/vfx/guard/v001/guard.mp4">打开视频</a></p>
+</main>
+<script>
+const q=s=>document.querySelector(s),v=q('video'),bar=q('input');
+function seek(i){v.pause();v.currentTime=((i+720)%720+.01)/60}
+q('#pause').onclick=()=>v.paused?v.play():v.pause();
+q('#again').onclick=()=>{v.currentTime=3*Math.floor(v.currentTime/3)+.84;v.play()};
+q('#peak').onclick=()=>seek(180*Math.floor(v.currentTime/3)+77);
+for(const [id,d] of [['prev',-1],['next',1]])q('#'+id).onclick=()=>seek(Math.floor(v.currentTime*60+.001)+d);
+q('#zoom').onclick=e=>e.target.textContent=q('section').classList.toggle('close')?'查看全场':'放大角色';
+q('#speed').onchange=e=>v.playbackRate=+e.target.value;
+bar.oninput=()=>seek(+bar.value);
+function tick(){
+ const t=v.currentTime,u=t%3-1;
+ bar.value=Math.floor(t*60+.001);q('#pause').textContent=v.paused?'播放':'暂停';
+ q('output').textContent=t.toFixed(2)+' / 12 s　'+(u<0||u>=.83?'待机':u<.12?'定星':u<.28?'展开':u<.36?'闭合':'消散');
+ requestAnimationFrame(tick);
+}
+tick();
+</script></html>
