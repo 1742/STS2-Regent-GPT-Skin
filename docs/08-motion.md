@@ -1,5 +1,40 @@
 # 储君通用出牌动作
 
+## rig/v004 · 待机与出牌衔接
+
+[交互预览](../design/GPT-idle.html) · [纯待机](../assets/character/rig/v004/preview/idle.mp4) · [连续出牌](../assets/character/rig/v004/preview/demo.mp4) · [眨眼与姿势检查](../assets/character/rig/v004/preview/check.png) · [Spine 导出](../assets/character/rig/v004/export/)
+
+用户同意先试 12 秒循环，沿用 v003 左手前推，本轮不加特效。v004 待看效果。预览默认在第 4 和第 8 秒出牌。切换到纯待机可随时按「立即出牌」，包括在循环结束前触发。一次动作结束后才能再次手动触发。战斗尺寸使用本地截图合成。
+
+### 动作设计
+
+- 胸腔每 4 秒呼吸一次，上下总行程约 5.7 个原画像素，吸气 1.65 秒、呼气 2.35 秒。双臂跟随，头部略滞后，双脚固定。
+- 后发沿已有四段链错相摆动，周期 6 秒。鬓发、侧发和呆毛各有独立转轴。后发仍共用一张加权网格。三片裙摆随呼吸错开。
+- 龙尾用四段链传递 12 秒的摆动，尾尖叠加小幅回摆。双眼在约 3.2 和 9.7 秒眨动，半闭和闭眼附件来自本版 source/blink.png。
+- idle_loop 常驻轨道 0。play 在轨道 1 非循环播放 2.4 秒，结束清除轨道 1。待机偏移放在单独的父骨上，保留出牌时的头发、裙摆和尾巴运动。demo 仅供单轨查看。不要在收手时从零重播待机。
+
+### 本地实测与边界
+
+- Spine 4.2 JS 检查循环端点、六个相位的出入姿势，以及 361 个采样点的单轨演示与双轨结果。Chrome 中已查看手动出牌和拖动后的推掌姿势。
+- Windows Godot 4.5.1 Mono 独立工程加载本机《杀戮尖塔 2》v0.114.0 的 Spine 扩展。750 帧中触发五次，包含跨循环出牌。收手后逐帧比对全部骨骼变换和七个可切换插槽，均与纯待机一致。隐藏袖口提前复位，避免浮点计时导致最后一帧残留偏移。
+- 原生扩展直接读文件时用 .spine-json，普通 .json 在此接口被当作二进制。两个导出文件内容一致。
+- 尚未替换游戏场景或进入实战。原版储君动作别名、事件、状态处理、快速连续出牌打断和游戏时序仍待接入。游戏目录与存档未修改。
+
+### 重建 v004
+
+安装下文列出的 Node 依赖，恢复 v003 的 parts、export 和 v004/source/blink.png。在仓库根目录运行。网页直接打开即可，依赖本地 spine-core 和生成的 preview/rig.js。
+
+```powershell
+node tools/rig/idle.mjs
+node tools/rig/render-idle.mjs --video
+./tools/rig/native/check.ps1
+```
+
+省略 --video 可只跑检查和生成对照图。原生检查脚本支持 -Godot 和 -Game 指定可执行文件及游戏目录，在 .godot/v004-native 中运行。资产和测试用扩展均留在本地。
+
+---
+
+
 ## rig/v003 · 左手向前推掌
 
 [逐帧对比 v003 和 v002](../design/GPT-motion.html) · [视频](../assets/character/rig/v003/preview/play.mp4) · [循环动图](../assets/character/rig/v003/preview/play.gif) · [关键帧](../assets/character/rig/v003/preview/motion-check.png) · [Spine 导出](../assets/character/rig/v003/export/)
