@@ -229,3 +229,39 @@ node tools/rig/render-motion.mjs --video
 ```
 
 [动作脚本](../tools/rig/motion.mjs)生成附件、骨骼和时间线。[渲染脚本](../tools/rig/render-motion.mjs)省略 --video 时仅生成检查图并验证复位。带参数时另生成 MP4、透明帧表和 GIF。网页需与仓库中的帧表保持相对路径。更新后重新登记校验值。
+
+## v016
+
+2026-12-06 用户选定第一版托掌比例和灰色竖瞳。battle/v013/source/idle.png 原样归档。已安装的 0.1.9 仍用抱胸立绘。本轮只做离线预览。
+
+[大图循环](../assets/character/rig/v016/preview/idle.gif) · [小图循环](../assets/character/rig/v016/preview/battle-size.gif) · [拆件坐标](../assets/character/rig/v016/parts/layout.json)
+
+运行 `python tools/rig/idle_v016.py`（NumPy、Pillow）可重建。工作副本清除低透明度杂边，按可见范围初分头、后发、双臂、躯干、尾、裙腿和双靴共九块，回拼与工作副本逐像素一致。共享网格驱动呼吸、托掌、头发、尾和裙摆，另绘临时眨眼。循环 4.8 秒，共 96 帧。尚未补齐遮挡、制作独立关节或导出 Spine。响指、受击和死亡留待适配。
+## v017
+
+2026-12-06。沿用用户选定的 battle/v013，保留 v016 对照。当前仅有 Spine 4.2 的 `idle_loop`。没有调用游戏或更换安装包。
+
+[骨骼回放](../assets/character/rig/v017/preview/idle.gif) · [小尺寸](../assets/character/rig/v017/preview/battle-size.gif) · [拆件表](../assets/character/rig/v017/preview/parts.png) · [关节对照](../assets/character/rig/v017/preview/joints.png) · [Spine 数据和贴图](../assets/character/rig/v017/Spine-v017.zip)
+
+- 30 根骨骼含根骨，22 个插槽，23 张附件贴图。双臂分肩、肘、腕，前发、披肩、后发、龙尾和裙片可独立运动。后发和尾巴各用四段骨链，衣身与裙片按位置混合权重。双脚固定在根骨坐标系。
+- 沿接缝向前景下延展颜色，并为颈后、后发根部、袖内、躯干、裙里和尾根补底。补画范围按本次待机幅度确定。拆件仍有局部借色和遮挡残片，不能直接假定适用于大幅抬臂、转身或跪姿。
+- 本轮试作采用 9.6 秒循环，两次呼吸、一次尾摆、三次错时眨眼。睁眼保留原图，半闭和闭眼由眼睑插槽切换。预览底色和脚下阴影不在骨骼包中。
+- 在项目根目录依次运行 `node tools/rig/build-v017.mjs`、`node tools/rig/render-v017.mjs`、`python tools/rig/package_v017.py`。前两步复用本地 rig-analysis 的 Spine Core 和 Canvas，最后一步需要 Pillow。归档包含 JSON、图集和散件，不含 Spine 编辑器工程。
+- 回放从导出的 JSON 和图集重新加载，按每秒 20 帧采样。检查骨骼首尾变换、双脚、眼睑切换并报告关节中心透明度。关节对照图从左至右取 1.20、1.95、3.60、8.40 秒。这里只验证离线待机，未验证游戏运行时或其他动作。
+
+## v018
+
+2026-12-06。按本轮“上一版”采用保留卷发和分层裙摆的第一版手绘稿 cel-study-01，原图归档为 battle/v014。大块长发和整片裙摆的 cel-study-02 留作对照。v013、rig/v017 和已安装的 0.1.9 均保留。
+
+[骨骼待机](../assets/character/rig/v018/preview/idle.gif) · [战斗尺寸](../assets/character/rig/v018/preview/battle-size.gif) · [本地 Claude 同场合成](../references/v018-claude.gif) · [拆件表](../assets/character/rig/v018/preview/parts.png) · [关节对照](../assets/character/rig/v018/preview/joints.png) · [Spine 包](../assets/character/rig/v018/Spine-v018.zip)
+
+沿用 v017 的待机节奏，按新稿重划前发、袖口、披肩、发尾、尾鳍和裙片，调整眼睑及遮挡补色。新加卷发和前裙末端两根骨骼，共 32 骨、22 插槽、23 张附件。左侧裙边和尾尖按连通区域分开。补画范围限于本轮待机。尚未适配响指、受击和死亡。
+
+在项目根目录按顺序运行以下命令。沿用 v017 的依赖。去掉两处 `--compare` 可跳过本地参考图合成。Claude 来自静态战斗截图，仅右侧角色播放骨骼动画，参考图不进归档。
+
+```
+node tools/rig/build-v017.mjs --v018
+node tools/rig/render-v017.mjs --v018 --compare
+python tools/rig/package_v017.py --v018 --compare
+```
+离线回放检查了 192 个采样时刻。首尾骨骼变换一致，脚部固定，三种眼睑状态均出现，七个关节中心未发现透明缺口。未启动游戏。

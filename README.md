@@ -2,7 +2,9 @@
 
 《杀戮尖塔 2》角色外观 Mod，目标是让 GPT 龙娘以君王身份呈现储君的群星主题，保留原版玩法。参考米浴发布的 [Claude 大小姐愚者皮肤](https://steamcommunity.com/sharedfiles/filedetails/?id=3841341540)。项目名称和发布范围尚未定稿。
 
-## 当前状态 · 2026-12-05
+## 当前状态 · 2026-12-06
+
+**新立绘正在离线试作。** 当前采用保留卷发和分层裙摆的第一版手绘稿 [battle/v014](assets/character/battle/v014/source/idle.png)。[rig/v018 骨骼待机](assets/character/rig/v018/preview/idle.gif) · [战斗尺寸](assets/character/rig/v018/preview/battle-size.gif) · [拆件与验证](docs/08-motion.md#v018)。保留 v013 和 rig/v017 对照。未接入游戏，以下仍为已安装版本。
 
 **0.1.9 已安装并离线实测。** 保留 v015 跪姿。人物化为大量白色星屑，向上飞散并逐渐熄灭。普通速度约 3.75 秒。日常动作和攻防特效不变。[实战动图](assets/game/0.1.9/death.gif) · [左旧右新对照](assets/game/0.1.9/compare.mp4) · [完整录像](assets/game/0.1.9/combat.mp4) · [普通安装包](assets/game/0.1.9/GPTRegent-0.1.9.zip) · [实测记录](docs/09-game.md)
 
