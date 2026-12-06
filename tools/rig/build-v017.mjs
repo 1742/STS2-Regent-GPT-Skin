@@ -2,15 +2,20 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {mesh,pack} from './mesh.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
+import * as portrait from './v019.mjs';
+const calm=process.argv.includes('--v021');
+const breeze=calm||process.argv.includes('--v020');
+const nextRig=breeze||process.argv.includes('--v019');
 const cel=process.argv.includes('--v018');
-const D='assets/character/rig/'+(cel?'v018':'v017'),W=1024,H=1536,N=W*H;
+const D='assets/character/rig/'+(calm?'v021':breeze?'v020':nextRig?'v019':cel?'v018':'v017'),W=1024,H=1536,N=W*H;
 for(const dir of ['parts','export','preview'])fs.mkdirSync(D+'/'+dir,{recursive:true});
 const save=(p,c)=>fs.writeFileSync(D+'/'+p+'.png',c.toBuffer('image/png'));
 const c=C(W,H),g=c.getContext('2d');
-g.drawImage(await loadImage('assets/character/battle/'+(cel?'v014':'v013')+'/source/idle.png'),0,0);
+g.drawImage(await loadImage('assets/character/battle/'+(nextRig?'v016':cel?'v014':'v013')+'/source/idle.png'),0,0);
 const src=g.getImageData(0,0,W,H).data,owner=new Int16Array(N).fill(-1);
 const B={},bones=[];
 function bone(n,p,x,y){
+ if(nextRig&&portrait.joints[n])[x,y]=portrait.joints[n];
  B[n]=[p,2*x,2*y];bones.push({name:n,parent:p,x:p?2*x-B[p][1]:0,y:p?B[p][2]-2*y:0});
 }
 bone('root',undefined,300,762);
@@ -69,6 +74,15 @@ if(cel){
  bone('curl','hair3',106,334);
  bone('fringe','left_panel',224,548);
 }
+if(nextRig){
+ for(const row of rows)row[2]=portrait.contours[row[0]];
+ bone('curl','hair3',128,365);bone('fringe','left_panel',205,552);
+}
+if(breeze){
+ bone('skirt','hip',278,348);
+ bone('hem','skirt',274,535);
+ if(calm)bone('upper_skirt','hip',278,322);
+}
 for(const [i,[,,path]] of rows.entries()){
  g.resetTransform();g.clearRect(0,0,W,H);g.scale(2,2);g.fill(new Path2D(path));
  const m=g.getImageData(0,0,W,H).data;
@@ -80,6 +94,7 @@ const id=n=>rows.findIndex(r=>r[0]===n);
 for(let k=0;k<N;k++){
  if(owner[k]<0)continue;
  const x=k%W/2,y=Math.floor(k/W)/2,red=src[4*k],blue=src[4*k+2];
+ if(nextRig){owner[k]=id(portrait.refine(x,y,red,blue,rows[owner[k]][0]));continue}
  if(cel&&x<207&&y>394&&y<455){
   // Tail fins are darker than the loose silver curl tips.
   if(y<416&&red>144)owner[k]=id('hair');
@@ -116,6 +131,7 @@ if(cel){
   if(y>410&&y<438&&x>188&&x<211)owner[k]=id('left_panel');
  }
 }
+if(nextRig)portrait.reconnect(owner,W);
 // Paint joint interiors and cloth behind the hanging arm. Only pixels hidden
 // by earlier slots are eligible, preserving the approved visible drawing.
 const fills={
@@ -142,17 +158,49 @@ function chain(names,axis,stops){
  return {[names[i]]:1-t,[names[i+1]]:t};
 }
 function weights(name,b,x,y){
+ if(breeze&&['left_panel','right_panel','lining'].includes(name)){
+  // Carry the lining with both hems, keeping the belt and wrist backing fixed.
+  // Keep the leg openings and boot silhouettes stationary. The loose
+  // outer fabric takes the wind while the centre stays tucked in.
+  const loose=Math.max(smooth((218-x)/83),smooth((x-345)/65));
+  const t=loose*smooth((y-395)/205),tip=smooth((y-523)/177);
+  const side=name==='lining'?null:b.replace('panel','tip');
+  const extra=side ? .14*t*tip : 0;
+  const w={hip:1-t,skirt:t*(1-tip),hem:t*tip-extra};
+  if(calm){
+   // The first folds follow the wind just before the hem. Pin the belt,
+   // fade back to the leg openings, and leave the wrist backing covered.
+   const rise=smooth((y-322)/65);
+   const lower=1-smooth((y-442)/156);
+   const wrist=1-smooth((240-x)/43)*smooth((y-351)/56);
+   const leg=1-smooth((y-351)/39)*smooth((x-257)/39)*(1-smooth((x-354)/25));
+   const upper=w.hip*rise*lower*wrist*leg;
+   w.hip-=upper;w.upper_skirt=upper;
+  }
+  if(side)w[side]=extra;
+  return w;
+ }
+ if(nextRig&&name==='hair'){
+  const free=breeze?smooth((235-63*smooth((y-300)/130)-x)/115):smooth((235-x)/115);
+  const mix=chain(['head','hair1','hair2','hair3','hair4'],y,[152,202,270,350,438]);
+  const curl=smooth((175-x)/75)*smooth((y-320)/95);
+  const w=Object.fromEntries(Object.entries(mix).map(([n,v])=>[n,v*free*(1-curl)]));
+  w.curl=free*curl;
+  for(const [n,v] of Object.entries(chain(['head','chest','hip'],y,[153,225,387])))w[n]=(w[n]||0)+v*(1-free);
+  return w;
+ }
  if(cel&&name==='hair'){
   const w=smooth((180-x)/100)*smooth((y-320)/79);
   const mix=chain(['head','hair1','hair2','hair3','hair4'],y+Math.max(0,250-x)*.16,[150,195,257,344,430]);
   return {...Object.fromEntries(Object.entries(mix).map(([n,v])=>[n,v*(1-w)])),curl:w};
  }
- if(cel&&name==='left_panel'){
+ if((cel||nextRig)&&name==='left_panel'){
   const w=smooth((x-125)/75)*smooth((y-535)/120);
   const mix=chain(['hip','left_panel','left_tip'],y,[355,490,690]);
   return {...Object.fromEntries(Object.entries(mix).map(([n,v])=>[n,v*(1-w)])),fringe:w};
  }
  if(name==='hair')return chain(['head','hair1','hair2','hair3','hair4'],y+Math.max(0,250-x)*.22,[155,201,263,338,425]);
+ if(nextRig&&name==='tail')return chain(['hip','tail1','tail2','tail3','tail4'],y,[434,472,535,605,700]);
  if(name==='tail')return chain(['hip','tail1','tail2','tail3','tail4'],y,[402,438,490,555,648]);
  if(name==='bodice')return chain(['neck','chest','spine','hip'],y,[168,223,283,333]);
  if(name.endsWith('_panel'))return chain(['hip',b,b.replace('panel','tip')],y,[355,490,690]);
@@ -161,7 +209,7 @@ function weights(name,b,x,y){
 }
 const pieces=[],skin={},slots=[];
 function add(name,b,canvas,x,y,slot=name){
- const p={name,c:canvas,x,y,w:canvas.width,h:canvas.height,spacing:38,weights:(u,v)=>weights(slot,b,u/2,v/2)};
+ const p={name,c:canvas,x,y,w:canvas.width,h:canvas.height,spacing:calm&&['left_panel','right_panel','lining'].includes(slot)?16:38,weights:(u,v)=>weights(slot,b,u/2,v/2)};
  pieces.push(p);save('parts/'+name,canvas);
  (skin[slot]??={})[name]=mesh(p,B);
 }
@@ -173,7 +221,7 @@ for(let i=rows.length-1;i>=0;i--){
   if([1,-1,W,-W].some(d=>owner[k+d]>=0&&owner[k+d]<i))edge.push(k);
  }
  // Extend seam colours beneath adjacent foreground pieces, including wrists.
- for(let step=0;step<22;step++){
+ for(let step=0;step<(nextRig?13:22);step++){
   const next=[];
   for(const k of edge)for(const d of [1,-1,W,-W]){
    const q=k+d;if(owner[q]>=0&&owner[q]<i&&!buf[q]){buf[q]=buf[k]|0xff000000;next.push(q)}
@@ -181,17 +229,18 @@ for(let i=rows.length-1;i>=0;i--){
   edge=next;
  }
  g.resetTransform();g.clearRect(0,0,W,H);g.scale(2,2);
- for(const [color,path] of fills[name]||[]){g.fillStyle=color;g.fill(new Path2D(path))}
+ for(const [color,path] of (nextRig?portrait.fills:fills)[name]||[]){g.fillStyle=color;g.fill(new Path2D(path))}
  const paint=new Uint32Array(g.getImageData(0,0,W,H).data.buffer);
  for(let k=0;k<N;k++){
   if(!buf[k]&&owner[k]>=0&&owner[k]<i&&paint[k]>>>24)buf[k]=paint[k];
+  if(nextRig&&owner[k]>=0&&owner[k]<i)buf[k]=portrait.underpaint(name,k%W/2,(k/W|0)/2,rows[owner[k]][0])??buf[k];
   if(buf[k]){const x=k%W,y=k/W|0;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);f=Math.max(f,y)}
  }
  if(r<l)throw Error(name);
  l-=2;t-=2;const tile=C(r-l+3,f-t+3);tile.getContext('2d').putImageData(im,-l,-t);
  add(name,b,tile,l,t);slots.push({name,bone:b,attachment:name});
  if(name==='head'){
-  for(const [state,k] of [['half',.55],['closed',1]]){
+  if(nextRig)portrait.lids(C,add,Path2D);else for(const [state,k] of [['half',.55],['closed',1]]){
    const lid=C(100,44),a=lid.getContext('2d');a.translate(-614,-252);
    for(const [x,y,w] of (cel?[[640,272,20],[685,279,11]]:[[640,272,19],[684,278,10]])){
     const v=y-9+17*k;
@@ -204,13 +253,14 @@ for(let i=rows.length-1;i>=0;i--){
  }
 }
 pack(pieces,C,save,D,5);
-const tracks={};
+const tracks={},steps=nextRig?80:96;
 function wave(n,type,amp,phase=0,cycles=2){
- (tracks[n]??={})[type]=Array.from({length:97},(_,i)=>{
-  const v=+(amp*Math.sin(2*Math.PI*cycles*i/96+phase)).toFixed(5);
+ (tracks[n]??={})[type]=Array.from({length:steps+1},(_,i)=>{
+  const v=+(amp*Math.sin(2*Math.PI*cycles*i/steps+phase)).toFixed(5);
   return {time:i/10,...(type==='rotate'?{value:v}:{x:0,y:v})};
  });
 }
+if(nextRig)portrait.motion(wave);else {
 wave('chest','translate',6);wave('chest','rotate',.36,.4);
 wave('neck','translate',1.3,-.3);wave('head','rotate',.65,-.65);
 wave('lock','rotate',1.1,-1);wave('cape','rotate',.7,-.35);
@@ -222,8 +272,46 @@ for(let i=1;i<=4;i++){
 }
 for(const [n,a,p] of [['left_panel',.55,-.7],['left_tip',.9,-1.1],['right_panel',-.45,-.8],['right_tip',-.75,-1.3]])wave(n,'rotate',a,p);
 if(cel){wave('curl','rotate',2.2,-2.5);wave('fringe','rotate',1.15,-1.6)}
+}
+if(breeze){
+ // The outer curls trail the roots. A slower secondary gust varies the two
+ // breath cycles without changing the pose, eyes, hand or tail tracks.
+ for(const [n,a,lag] of [
+  ['hair1',2.7,.38],['hair2',3.3,.73],['hair3',3.1,1.13],
+  ['hair4',2.6,1.57],['curl',5.3,1.92],['lock',1.15,.68],
+  ['skirt',2.65,.91],['hem',2.15,1.42]
+ ]){
+  wave(n,'rotate',a,-lag);
+  for(const key of tracks[n].rotate){
+   const t=Math.PI*key.time/4;
+   key.value=+(key.value+a*(.23*Math.sin(t-lag)+.12*Math.sin(4*t-lag*1.5))).toFixed(5);
+  }
+ }
+}
 const attachment=[{time:0}];
-for(const t of [1.85,5.65,8.55])for(const [dt,name] of [[0,'half'],[.05,'closed'],[.15,'half'],[.2,null]])attachment.push({time:+(t+dt).toFixed(2),name});
+for(const t of (nextRig?[1.85,5.35,5.75]:[1.85,5.65,8.55]))for(const [dt,name] of [[0,'half'],[.05,'closed'],[.15,'half'],[.2,null]])attachment.push({time:+(t+dt).toFixed(2),name});
+if(calm){
+ wave('upper_skirt','rotate',2.5,-.58);
+ tracks.upper_skirt.translate=tracks.upper_skirt.rotate.map(({time,value})=>({
+  time,x:+(2.4*value).toFixed(5),y:0
+ }));
+ // Five 4.8 s breaths meet three unchanged 8 s wind/blink cycles at 24 s.
+ for(const timelines of Object.values(tracks))for(const [type,keys] of Object.entries(timelines)){
+  const repeat=offset=>keys.slice(1).map(k=>({...k,time:+(k.time+offset).toFixed(2)}));
+  timelines[type]=[...keys,...repeat(8),...repeat(16)];
+ }
+ const blinks=attachment.slice(1);
+ for(const offset of [8,16])for(const key of blinks)attachment.push({...key,time:+(key.time+offset).toFixed(2)});
+ for(const [bone,type,amp,phase] of [
+  ['chest','translate',6,0],['neck','translate',1.2,-.38],
+  ['chest','rotate',.345,.35],['head','rotate',.6375,-.64]
+ ]){
+  tracks[bone][type]=Array.from({length:241},(_,i)=>{
+   const v=+(amp*Math.sin(2*Math.PI*i/48+phase)).toFixed(5);
+   return {time:i/10,...(type==='rotate'?{value:v}:{x:0,y:v})};
+  });
+ }
+}
 const data={skeleton:{spine:'4.2.43',images:'../parts/',x:-600,y:-12,width:W,height:H},bones,slots,skins:[{name:'default',attachments:skin}],animations:{idle_loop:{bones:tracks,slots:{lids:{attachment}}}}};
 for(const ext of ['json','spine-json'])fs.writeFileSync(D+'/export/regent-study.'+ext,JSON.stringify(data));
 console.log(bones.length,slots.length,pieces.length);

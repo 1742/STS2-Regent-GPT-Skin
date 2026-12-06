@@ -4,7 +4,7 @@
 
 ## battle/v016 · 调整头身比例
 
-用户认为 v015 放进战斗画面后显得偏幼，希望保留 v002 的五官，身形更接近 Claude 局内立绘。用 ImageGen 参考 v002、Claude 战斗截图与 v015 重绘，缩小头部，拉长颈部和四肢，收窄后发。五官为重绘，未逐像素复用。2026-12-06 用户确认选用 v016，作为后续拆件和动作制作的母稿。尚未绑定或接入游戏。
+用户认为 v015 放进战斗画面后显得偏幼，希望保留 v002 的五官，身形更接近 Claude 局内立绘。用 ImageGen 参考 v002、Claude 战斗截图与 v015 重绘，缩小头部，拉长颈部和四肢，收窄后发。五官为重绘，未逐像素复用。2026-12-06 用户确认选用 v016，作为后续拆件和动作制作的母稿。用户选定 [rig/v021 待机](08-motion.md#v021)，尚未接入游戏。
 
 [透明原稿](../assets/character/battle/v016/source/idle.png) · [局内对照](../assets/character/battle/v016/preview/compare.png) · [720p 尺寸](../assets/character/battle/v016/preview/compare-720.png) · [脸部](../assets/character/battle/v016/preview/faces.png) · [完整画面](../assets/character/battle/v016/preview/battle.png)。左为 Claude 实机截图，中为 v016，右为 v015。两版 GPT 均为静态合成，按发顶到鞋底约 300 像素对齐。含参考作品的图片仅供本地对照。
 

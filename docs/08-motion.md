@@ -265,3 +265,59 @@ node tools/rig/render-v017.mjs --v018 --compare
 python tools/rig/package_v017.py --v018 --compare
 ```
 离线回放检查了 192 个采样时刻。首尾骨骼变换一致，脚部固定，三种眼睑状态均出现，七个关节中心未发现透明缺口。未启动游戏。
+
+## v019
+
+2026-12-06。用户选定 [battle/v016](../assets/character/battle/v016/source/idle.png)。按这张立绘重新描边拆件、定位关节和绘制眼睑。保留旧稿与 rig/v018。以下仅验证待机，遮挡补画范围按这套动作确定。响指、受击和死亡仍属于之前的游戏包。
+
+[双角色待机](../references/v019-claude.gif) · [720p 尺寸](../references/v019-claude-720.gif) · [单人放大](../assets/character/rig/v019/preview/idle.gif) · [拆件表](../assets/character/rig/v019/preview/parts.png) · [关节对照](../assets/character/rig/v019/preview/joints.png) · [Spine 导出包](../assets/character/rig/v019/Spine-v019.zip)
+
+右侧 GPT 使用 32 根骨骼、22 个插槽和 23 张附件。胸肩每 4 秒起伏一次，手掌随前臂抬落，头发、前襟和裙角略有延迟。尾巴用四段骨骼，8 秒摆动一轮。眼睑在睁眼、半闭和闭眼之间切换，一次单眨后接一次双眨。双脚固定。
+
+左侧 Claude 从本机 ClaudeFool 提取战斗骨骼和图集，用 Spine 运行时按原速播放 idle_loop。先跑一轮让物理约束稳定，再采样下一轮。两人按发顶至脚底约 300 像素合成到战斗截图背景。对照属于离线回放，未验证游戏内材质、缩放或动作切换。Claude 素材仅用于本地对照，导出包只含 GPT 拆件、骨骼 JSON 和图集。
+
+在项目根目录运行，沿用 v017 的 Node 与 Pillow 依赖。没有本地 Claude 参考时去掉两处 --compare。
+
+```
+node tools/rig/build-v017.mjs --v019
+node tools/rig/render-v017.mjs --v019 --compare
+python tools/rig/package_v017.py --v019 --compare
+```
+
+离线验证共 160 帧，每秒 20 帧。GPT 首尾骨骼变换一致，双脚固定，三种眼睑状态均出现。七处关节中心和垂手后方检查区未发现透明缺口。两种尺寸的对照 GIF 均为 8 秒循环，左右均有动作，跨循环的帧差未超过片内最大帧差。归档通过完整性检查。
+
+## v020
+
+按用户反馈增加长发和裙摆的摆幅，保留 v019 待对照。两版均使用 battle/v016，尚未接入游戏。
+
+[Claude、v020、v019 同场](../references/v020-compare.gif) · [新版与 Claude](../references/v020-claude.gif) · [720p 尺寸](../references/v020-claude-720.gif) · [单人放大](../assets/character/rig/v020/preview/idle.gif) · [Spine 包](../assets/character/rig/v020/Spine-v020.zip)
+
+发根先动，外卷发尾延迟回摆。新增裙身和下摆两根骨骼，共 34 根。外裙和内衬一起摆动，腿与靴子附近降低权重，避免带出残影。呼吸、眨眼、托掌和尾巴的时间线保持原样。
+
+离线回放 8 秒共 160 帧。按对照图约 300 像素身高折算，左侧发束最外沿的水平移动范围从约 6 增至 20 像素，右裙边从约 4 增至 15 像素。测量取单人帧中纵坐标 290 至 450 的左轮廓和 530 至 724 的右轮廓。首尾骨骼、脚部固定、眨眼和关节遮挡检查通过。
+
+先生成 v019 对照帧，再运行以下命令。去掉 --reuse-claude 可重新回放 Claude 骨骼。三人对照仍需 v019 帧。仅制作 GPT 时省略全部对照参数。参考作品只在本地对照图中使用。
+
+```
+node tools/rig/build-v017.mjs --v020
+node tools/rig/render-v017.mjs --v020 --compare --reuse-claude
+python tools/rig/package_v017.py --v020 --compare
+```
+
+## v021
+
+用户希望减小呼吸起伏、放慢频率，并让裙子上部也有摆动。以 v020 为基础保留风吹长发、裙角、尾巴、托掌和眨眼的原有时间线。用户确认选用 v021 作为 battle/v016 的待机，保留 v019、v020 对照。已离线验证 480 帧，尚未接入游戏。
+
+[单人待机](../assets/character/rig/v021/preview/idle.gif) · [左 v021 右 v020](../assets/character/rig/v021/preview/compare.gif) · [腰裙局部对照](../assets/character/rig/v021/preview/skirt.gif) · [Claude 对照](../references/v021-claude.gif) · [Spine 导出包](../assets/character/rig/v021/Spine-v021.zip)
+
+- 胸部、颈部的升降和胸、头的轻微转动幅度减少四分之一。每次呼吸从 4 秒延长到 4.8 秒。五次呼吸与三轮 8 秒的其他动作在 24 秒处一起回到起点。
+- 新增 upper_skirt 骨骼，细化两片外裙和内衬的网格。腰带处固定，腰下第一层褶片先动，裙角略晚跟随。开衩、腿部和垂手后方逐渐减弱权重，以免露出遮挡边缘。
+- 以对照图中约 300 像素身高换算，胸骨上下位移范围约从 3.4 降至 2.6 像素。左裙片靠近原画坐标 (528, 840) 的网格点横向位移范围约从 0 增至 5.9 像素。按每秒 20 帧检查整段，两片外裙和内衬均未出现三角形翻转。
+
+先保留 v020 的单人帧与同场对照帧，供新旧比较。只制作单人版时去掉全部对照参数。Claude 只出现在本地参考目录。
+
+```
+node tools/rig/build-v017.mjs --v021
+node tools/rig/render-v017.mjs --v021 --compare --reuse-claude
+python tools/rig/package_v017.py --v021 --compare
+```
