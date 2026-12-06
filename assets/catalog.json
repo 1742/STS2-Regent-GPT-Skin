@@ -3552,6 +3552,90 @@
           "sha256": "4a8441c559d954481db2342c0f79762f42a42e006515048b5f63d6fdfe9ef953"
         }
       ]
+    },
+    {
+      "id": "character.design",
+      "version": "v002",
+      "status": "reference",
+      "source": "用户提供的新版龙娘设定，作为五官和服装参考。",
+      "files": [
+        {
+          "path": "design/character/v002.png",
+          "sha256": "ac99a99c797fde710bec60758f8eaf68b3003972f0a86b1b3ff49f50e36376d4"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v015",
+      "status": "study",
+      "source": "参考 v002 设定与 Claude 商店动作重绘。用户认为比例偏幼，保留作对照。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v014"
+      ],
+      "files": [
+        {
+          "path": "assets/character/battle/v015/source/idle.png",
+          "sha256": "4d00333ee4b7f14021d335924a9d69e2fcf97877dafd0fec33e02481ae349821"
+        },
+        {
+          "path": "assets/character/battle/v015/preview/battle-720.png",
+          "sha256": "e214bc7b6059df2242762b261f4ebfdd88f7c7b55d35383d339b6a4fe0a20956"
+        },
+        {
+          "path": "assets/character/battle/v015/preview/battle-close.png",
+          "sha256": "a55e9d54766801dcf5120ec047209ef2b2eb6a481ec92be22674728232c7f9aa"
+        },
+        {
+          "path": "assets/character/battle/v015/preview/battle-pair.png",
+          "sha256": "b4a045c6f1b3568685ab0fc64eced7211787ec8b4ece565b33e4bd4c3e2dc493"
+        },
+        {
+          "path": "assets/character/battle/v015/preview/compare.gif",
+          "sha256": "79e8812e26eb1d544e5879b572cb4a4f2bf55cdb3829553f4321a1a6d9403fea"
+        },
+        {
+          "path": "assets/character/battle/v015/preview/compare.png",
+          "sha256": "8d4a31821beb47abba83972cc605ed302cb0f43a8542769d2743a426bbc3ee55"
+        },
+        {
+          "path": "assets/character/battle/v015/preview/faces.png",
+          "sha256": "2855062a822d24d93061347728b2fdb17cf1a998cfd4ea5fd7b7c18687de90bd"
+        }
+      ]
+    },
+    {
+      "id": "character.battle",
+      "version": "v016",
+      "status": "approved",
+      "source": "用户选定的新版托掌立绘。参考 v002 五官与 Claude 局内比例重绘，尚未绑定或接入游戏。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v015"
+      ],
+      "files": [
+        {
+          "path": "assets/character/battle/v016/source/idle.png",
+          "sha256": "26fd1a54a9ee5e1d2d45a2e038a3253f6688a46666127ce8cde7bb996e97f388"
+        },
+        {
+          "path": "assets/character/battle/v016/preview/battle.png",
+          "sha256": "bcf910659dad9b67b04b6236dce63f8b59a020373d0ba8a3a11a4298452e8bf8"
+        },
+        {
+          "path": "assets/character/battle/v016/preview/compare-720.png",
+          "sha256": "a99e7c8751aa6e8124e9b0acae53e4c30d89a37c5ec3f1526f2b3adb8692eb79"
+        },
+        {
+          "path": "assets/character/battle/v016/preview/compare.png",
+          "sha256": "151dfa23f91d1c2a4cf225b111db2f4be43e44ed2cb3614acac41948a64a9e8e"
+        },
+        {
+          "path": "assets/character/battle/v016/preview/faces.png",
+          "sha256": "a6d2f533b417a9b2349e970e462fabceb66d71125d2d2cd8f0da3e2f110682d1"
+        }
+      ]
     }
   ],
   "selections": [

@@ -2,6 +2,18 @@
 
 # 角色设定与战斗立绘
 
+## battle/v016 · 调整头身比例
+
+用户认为 v015 放进战斗画面后显得偏幼，希望保留 v002 的五官，身形更接近 Claude 局内立绘。用 ImageGen 参考 v002、Claude 战斗截图与 v015 重绘，缩小头部，拉长颈部和四肢，收窄后发。五官为重绘，未逐像素复用。2026-12-06 用户确认选用 v016，作为后续拆件和动作制作的母稿。尚未绑定或接入游戏。
+
+[透明原稿](../assets/character/battle/v016/source/idle.png) · [局内对照](../assets/character/battle/v016/preview/compare.png) · [720p 尺寸](../assets/character/battle/v016/preview/compare-720.png) · [脸部](../assets/character/battle/v016/preview/faces.png) · [完整画面](../assets/character/battle/v016/preview/battle.png)。左为 Claude 实机截图，中为 v016，右为 v015。两版 GPT 均为静态合成，按发顶到鞋底约 300 像素对齐。含参考作品的图片仅供本地对照。
+
+## battle/v015 · v002 设定的少女比例试稿
+
+用户更喜欢 [v002](../design/character/v002.png) 的脸部大小和表现，希望参考 Claude 从魔芋板栗原型到模组商店立绘的年龄感变化。本次用 ImageGen 重画，沿用 v014 摊掌站姿，脸转向观者一些，保留半垂眼、尖耳和大块卷发。保留作比例对照，未拆件或接入游戏。与死亡动作 rig/v015 独立。
+
+[透明原稿](../assets/character/battle/v015/source/idle.png) · [全身](../assets/character/battle/v015/preview/compare.png) · [脸部](../assets/character/battle/v015/preview/faces.png) · [商店动图对照](../assets/character/battle/v015/preview/compare.gif)。从左到右为 Claude、v015、v014，按发顶至鞋底约 320 像素对齐，忽略龙角和呆毛。只有 Claude 播放用户提供的原动作。含参考作品的对照图仅供本地研究。
+
 ## v012 灰紫眼 · 已制作待机
 
 用户选定 v011 的脸和发型，要求眼睛再灰一点。保留原稿，局部降低双眼虹膜饱和度，保留灰紫底色与深色瞳孔。[调色前后](../assets/character/rig/v006/preview/eyes.png) · [透明母图](../assets/character/battle/v012/source/idle.png) · [rig/v006 待机](08-motion.md)。以下试稿说明按制作时的状态保留。

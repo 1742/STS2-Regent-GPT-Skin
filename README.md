@@ -4,7 +4,9 @@
 
 ## 当前状态 · 2026-12-06
 
-**新立绘正在离线试作。** 当前采用保留卷发和分层裙摆的第一版手绘稿 [battle/v014](assets/character/battle/v014/source/idle.png)。[rig/v018 骨骼待机](assets/character/rig/v018/preview/idle.gif) · [战斗尺寸](assets/character/rig/v018/preview/battle-size.gif) · [拆件与验证](docs/08-motion.md#v018)。保留 v013 和 rig/v017 对照。未接入游戏，以下仍为已安装版本。
+**已选定 [battle/v016](assets/character/battle/v016/source/idle.png) 作为新版战斗立绘。** 以 design/character/v002.png 为设定参考，后续拆件和待机以 v016 为准。尚未绑定或接入游戏。[局内比例对照](assets/character/battle/v016/preview/compare.png) · [选型记录](docs/01-character.md)。
+
+保留 v015 作比例对照。此前的 [rig/v018 待机](assets/character/rig/v018/preview/idle.gif) 对应 v014，详见[拆件与验证](docs/08-motion.md#v018)。
 
 **0.1.9 已安装并离线实测。** 保留 v015 跪姿。人物化为大量白色星屑，向上飞散并逐渐熄灭。普通速度约 3.75 秒。日常动作和攻防特效不变。[实战动图](assets/game/0.1.9/death.gif) · [左旧右新对照](assets/game/0.1.9/compare.mp4) · [完整录像](assets/game/0.1.9/combat.mp4) · [普通安装包](assets/game/0.1.9/GPTRegent-0.1.9.zip) · [实测记录](docs/09-game.md)
 
