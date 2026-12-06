@@ -1,6 +1,8 @@
 # 储君角色动作
 
-用户选定 v007 响指和 v010 受击。游戏包 0.1.9 日常采用 v010，保留 v007 的待机和响指。死亡采用 v015 动作和白色星屑消散。下方带星图的本地预览保留作历史对照。v008 仅作对照。见 [09 实战接入](09-game.md)。
+新版已选定 [v021 待机](#v021)和 [v023 受击](#v023)，破盾共用受击。死亡待设计。新版尚未接入游戏。
+
+旧立绘曾选用 v007 响指和 v010 受击。游戏包 0.1.9 日常采用 v010，保留 v007 的待机和响指。死亡采用 v015 动作和白色星屑消散。下方带星图的本地预览保留作历史对照。v008 仅作对照。见 [09 实战接入](09-game.md)。
 
 ## rig/v015 · 下蹲时的裙褶试作
 
@@ -321,3 +323,31 @@ node tools/rig/build-v017.mjs --v021
 node tools/rig/render-v017.mjs --v021 --compare --reuse-claude
 python tools/rig/package_v017.py --v021 --compare
 ```
+
+## v022
+
+2026-12-07，用户选受击方案 A。破盾共用受击，暂不另做动作。此版保留对照，最终选用 v023。游戏包未变。
+
+[原速](../assets/character/rig/v022/preview/hurt.gif) · [四分之一速](../assets/character/rig/v022/preview/slow.gif) · [战斗尺寸连续回放](../assets/character/rig/v022/preview/battle-size.gif) · [四帧对照](../assets/character/rig/v022/preview/sequence.png) · [Spine 包](../assets/character/rig/v022/Spine-v022.zip)
+
+- 沿用 battle/v016 的 rig/v021 全部骨骼、拆件和待机曲线。新增 `hurt`，以加法叠在持续播放的 `idle_loop` 上。双脚固定，胸肩短促后仰，头稍迟到达峰值。垂手保持放松，托掌随身后移，发束、尾巴和外裙延迟回摆。
+- 单次 0.44 秒。约 0.08～0.12 秒后仰最明显。沿用半闭、闭眼附件，0.04 秒闭眼，0.14 秒转半闭，0.22 秒交还待机眨眼。没有另画皱眉。预览按此时点恢复待机眼睑，后续接入也需释放眼睑覆盖，并在动作结束后移除叠加。
+- 星象仪复用 v004 的八环两主六辅，取叠加后托掌位置，延迟 0.09 秒。仅在预览中合成。Spine 包含人物、原待机和受击增量，单独播放 hurt 看不到完整合成效果。
+- 原速截取 3 秒，第 1 秒受击。慢放截取命中前后。短片循环时会跳回节选起点。战斗尺寸版覆盖完整 24 秒，约每 3 秒一次，共 8 次，用于检查不同待机相位。背景为纯色，无游戏命中或破盾特效。
+- 检查脚底位置和关节覆盖。初试发现额外裙摆偏转会使内衬局部翻转，已让内衬沿用待机。修正后每隔 0.1 秒选一个起始相位，每次按 50 fps 采样至动作结束，240 组均无网格翻转。尚未实测游戏内连续受击与打断。
+
+在仓库根目录重建，依赖与 v021 相同。保留 v021 原文件。
+
+```
+node tools/rig/hurt-v022.mjs
+node tools/rig/check-v022.mjs
+python tools/rig/package_v022.py
+```
+
+## v023
+
+2026-12-07，用户选定 v023 加大尾摆版作为新版受击，破盾共用，保留 v022 对照。只改 hurt 的四节尾骨旋转，尾根带动，尾尖稍晚甩出和回摆。待机、躯干、眼睑、星象仪和 0.44 秒总时长不变。240 个起始相位检查通过。已离线验证，尚未接入游戏。
+
+[原速](../assets/character/rig/v023/preview/hurt.gif) · [四分之一速对照，左 v022 右 v023](../assets/character/rig/v023/preview/compare.gif) · [单人慢放](../assets/character/rig/v023/preview/slow.gif) · [战斗尺寸](../assets/character/rig/v023/preview/battle-size.gif) · [Spine 包](../assets/character/rig/v023/Spine-v023.zip)
+
+先保留 v022 渲染帧供对照，再给上面三条命令分别追加 `--v023`。受击区间之外可复用 v022 帧。
