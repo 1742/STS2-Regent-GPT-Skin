@@ -2,6 +2,14 @@
 
 # 星图与演出语言
 
+## Orrery v004
+
+用户选定 [v003 对照](../assets/character/orrery/v003/battle.gif)右侧的八环两主六辅。v004 单独归档同一方案，造型和运动不变。[掌心待机](../assets/character/orrery/v004/preview/idle.gif) · [放大](../assets/character/orrery/v004/preview/detail.gif)。
+
+中央暖白四芒星始终清晰可见。两条亮主环各带一颗星点，六条辅环使用较暗的金色和灰紫色短弧。各环独立倾转，缺口沿环移动。按身高约 300 像素的预览尺度，外径约 50 像素。星核位于掌心上方约 34 像素，跟随延迟 0.09 秒，另有 4 秒一轮的轻微浮动。
+
+当前是 rig/v021 离线合成，未修改骨骼或游戏包。保留 v021 对照帧后，运行 `node tools/vfx/orrery.mjs --compare`，再运行 `python tools/vfx/orrery-selected.py` 导出选定稿。两张动图均为 24 秒循环。
+
 ## 打击 v005 · 背后定星
 
 [实战预览](../design/GPT-combat.html) · [打击视频](../assets/vfx/strike/v005/strike.mp4) · [与第一版半速对照](../assets/vfx/strike/v005/versions.gif) · [攻防交替](../assets/vfx/compare/v005/compare.mp4)

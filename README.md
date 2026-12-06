@@ -4,6 +4,8 @@
 
 ## 当前状态 · 2026-12-06
 
+**掌心物件已选定八环星象仪，两主六辅。** [托掌待机](assets/character/orrery/v004/preview/idle.gif) · [星象仪放大](assets/character/orrery/v004/preview/detail.gif) · [选型与参数](docs/02-celestial-art.md#orrery-v004)。目前为离线合成。
+
 **新版已选定 [battle/v016 立绘](assets/character/battle/v016/source/idle.png) 和 [rig/v021 待机](assets/character/rig/v021/preview/idle.gif)。** 后续动作以这套骨骼为基础。已离线验证，尚未接入游戏。[Spine 包](assets/character/rig/v021/Spine-v021.zip) · [Claude 对照](references/v021-claude.gif) · [与 v020 对照](assets/character/rig/v021/preview/compare.gif) · [制作与验证](docs/08-motion.md#v021)。
 
 保留 rig/v019、v020 作待机对照。rig/v018 对应旧稿 battle/v014。详见[立绘选型](docs/01-character.md)与[动作记录](docs/08-motion.md)。

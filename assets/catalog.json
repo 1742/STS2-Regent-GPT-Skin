@@ -4135,6 +4135,25 @@
           "sha256": "a987605d65d865aff2c0236956dae78a408304d0f8abd1d82662bd96a337feec"
         }
       ]
+    },
+    {
+      "id": "character.orrery",
+      "version": "v004",
+      "status": "approved",
+      "source": "用户选定 v003 对照右侧的八环星象仪。两主六辅，中央四芒星。仅离线合成。",
+      "based_on": [
+        "character.rig@v021"
+      ],
+      "files": [
+        {
+          "path": "assets/character/orrery/v004/preview/idle.gif",
+          "sha256": "7bf2e199de934760313f11b8859bdffb42e34152b18be17b15ec497640ba790c"
+        },
+        {
+          "path": "assets/character/orrery/v004/preview/detail.gif",
+          "sha256": "d20b34da40ec8de98d585b826984320f85b320827469d8121815b169c39e393a"
+        }
+      ]
     }
   ],
   "selections": [
