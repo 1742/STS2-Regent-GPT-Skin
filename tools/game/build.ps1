@@ -1,4 +1,4 @@
-param([switch]$Smoke,
+param([switch]$Smoke,[switch]$ReuseSheets,
     [string]$Game='F:\Steam\steamapps\common\Slay the Spire 2',
     [string]$Godot='F:\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64_console.exe')
 $ErrorActionPreference='Stop'
@@ -6,7 +6,7 @@ $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $work="$root/.godot/game-build"
 $flavor=if($Smoke){'test'}else{'skin'}
 $out="$work/$flavor/GPTRegent"
-$project="$work/pack"
+$project="$work/modern"
 New-Item -ItemType Directory -Force $out,"$project/gpt_regent" | Out-Null
 dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
 if($LASTEXITCODE){throw 'Build failed'}
@@ -17,8 +17,13 @@ node "$PSScriptRoot/atlas.mjs" "$root" "$project"
 if($LASTEXITCODE){throw 'Atlas failed'}
 node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Effect sheets failed'}
-node "$PSScriptRoot/death.mjs" "$project/gpt_regent"
-if($LASTEXITCODE){throw 'Death sheets failed'}
+if(!$ReuseSheets){
+    Push-Location $root
+    try {
+        node tools/game/motions.mjs "$project/gpt_regent"
+        if($LASTEXITCODE){throw 'Motion sheets failed'}
+    } finally { Pop-Location }
+}
 $import="$project/gpt_regent/regent-study.png.import"
 if(!(Test-Path $import)){
     & $Godot --headless --path $project --import

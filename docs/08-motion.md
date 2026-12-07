@@ -1,6 +1,6 @@
 # 储君角色动作
 
-新版已选定 [v021 待机](#v021)和 [v023 受击](#v023)，破盾共用受击。死亡选定 [v027 悬浮消散](#v027)，保留 [v025 跪地托星](#v025) 对照。新版尚未接入游戏。
+新版十种主动作已随 0.2.0 接入并完成单人离线实测，联机待验证，见 [09 实战接入](09-game.md)。以下分版本记录保留各次制作时的预览和接入状态。
 
 旧立绘曾选用 v007 响指和 v010 受击。游戏包 0.1.9 日常采用 v010，保留 v007 的待机和响指。死亡采用 v015 动作和白色星屑消散。下方带星图的本地预览保留作历史对照。v008 仅作对照。见 [09 实战接入](09-game.md)。
 
@@ -620,7 +620,7 @@ python tools/rig/package_v037.py --low
 
 ## v039
 
-用户选定收臂拂袖直掌版。沿用 v038 的低位甩臂、节奏和托掌动作。空闲手使用新绘的并指手型，收臂、外甩和回落时手掌始终顺着前臂伸直。仅在待机交接时放松手指。仅离线预览，尚未验证游戏内同步。
+用户选定收臂拂袖直掌版。沿用 v038 的低位甩臂、节奏和托掌动作。空闲手使用新绘的并指手型，收臂、外甩和回落时手掌始终顺着前臂伸直。仅在待机交接时放松手指。已在 0.2.0 单人战斗中验证，[查看实战动图](../assets/game/0.2.0/sweep.gif)。
 
 [原速](../assets/character/rig/v039/preview/sweep.gif) · [左 v038、右 v039](../assets/character/rig/v039/preview/hand.gif) · [慢放](../assets/character/rig/v039/preview/slow.gif) · [关键帧](../assets/character/rig/v039/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v039/preview/battle-size.gif) · [视频](../assets/character/rig/v039/preview/sweep.mp4)
 

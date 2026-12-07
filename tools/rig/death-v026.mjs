@@ -89,10 +89,10 @@ for(let i=0;i<120;i++){
 }
 for(let i=0;i<180;i++){
  const t=i/30-.6;
- g.globalAlpha=1;g.fillStyle='#343d42';g.fillRect(0,0,W,H);
+ g.globalAlpha=1;if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,W,H);}
  const rise=e(.26,2.02,t);
  g.globalAlpha=(1-.52*rise)*(1-e(2.98,3.92,t));g.fillStyle='#222b31';g.beginPath();
- g.ellipse(413-8*rise,ground,110-32*rise,10-3*rise,0,0,tau);g.fill();g.globalAlpha=1;
+ g.ellipse(413-8*rise,ground,110-32*rise,10-3*rise,0,0,tau);if(!process.env.GPT_FRAME_DIR)g.fill();g.globalAlpha=1;
  if(t<4.21){
   const body=figure(t);
   if(t>2.8){
@@ -117,6 +117,6 @@ for(let i=0;i<180;i++){
   spark(p.x+p.dx*u+11*u*Math.sin(7*u+p.phase),p.y-p.rise*u*(1.26-.26*u),
    p.r*(1-.65*u)*pulse,(1-e(.35,1,u))*pulse);
  }
- fs.writeFileSync(tmp+'f'+i+'.png',c.toBuffer('image/png'));
+ fs.writeFileSync((process.env.GPT_FRAME_DIR||tmp)+'f'+i+'.png',c.toBuffer('image/png'));
 }
 console.log('White particles',dust.length);

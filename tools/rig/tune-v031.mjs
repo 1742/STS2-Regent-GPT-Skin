@@ -125,12 +125,12 @@ for(const i of frames.length?frames:Array.from({length:150},(_,i)=>i)){
  pose(t,a);const {u,v,dir,spread,forearm}=reach(a,x,y);assert.deepEqual(feet(),fixed);
  const replace=a>.06&&a<1.07;
  sk.findSlot('near_hand').color.a=replace?0:1;
- g.fillStyle='#343d42';g.fillRect(0,0,c.width,c.height);
- g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,2*pi);g.fill();
+ if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,c.width,c.height);}
+ if(!process.env.GPT_FRAME_DIR){g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,2*pi);g.fill();}
  g.drawImage(raster(),20,0);
  const turn=curve(a,.4,0,.63,.37,.89,.79,1.27,1);
  const r=84;g.drawImage(orb(t,8,2,0,null,turn),x-r,y-r,2*r,2*r);
  if(replace)hand(u,v,dir,spread,forearm);
  gleam(x,y,curve(a,.34,0,.42,1,.62,.23,.85,0));
- fs.writeFileSync(tmp+i+'.png',c.toBuffer('image/png'));
+ fs.writeFileSync((process.env.GPT_FRAME_DIR||tmp)+i+'.png',c.toBuffer('image/png'));
 }

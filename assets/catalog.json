@@ -5314,6 +5314,99 @@
         "vfx.guard": "v004"
       },
       "notes": "死亡采用 rig/v015，白色星屑向上飞散。日常动作和攻防特效沿用 0.1.8。"
+    },
+    {
+      "id": "GPTRegent-0.2.0",
+      "use": {
+        "character.battle": "v016",
+        "character.rig": "v021",
+        "character.orrery": "v004",
+        "vfx.strike": "v005",
+        "vfx.guard": "v004"
+      },
+      "motions": {
+        "idle": "v021",
+        "hurt": "v023",
+        "death": "v027",
+        "attack": "v028",
+        "guard": "v029",
+        "skill": "v031",
+        "power": "v032",
+        "command": "v033",
+        "dispatch": "v036",
+        "sweep": "v039"
+      },
+      "notes": "用户已确认 0.2.0。十种主动作已在单人离线档实测，联机尚待验证。普通包与测试包资源一致。",
+      "files": [
+        {
+          "path": "assets/game/0.2.0/attack.png",
+          "sha256": "9054e8ffdbe54841d923440118dc6ccb740f79b3d6367517d77f131fcbf677f0"
+        },
+        {
+          "path": "assets/game/0.2.0/combat.mp4",
+          "sha256": "aded7f244b88a9539be09fdee36f06f9e5fbf887bb6d54ab3a35644dfae1e4c2"
+        },
+        {
+          "path": "assets/game/0.2.0/command.png",
+          "sha256": "ec34a27982cf922ad221b7e20e6ec6e8386f886a737952e0152fd91b11b058d5"
+        },
+        {
+          "path": "assets/game/0.2.0/death.gif",
+          "sha256": "911e5a8eb0183f83e69a7991e98de468508a14ccdd5e9efb9a79fed450dcd2d7"
+        },
+        {
+          "path": "assets/game/0.2.0/death.png",
+          "sha256": "ef1557a3206dfaece7fd8ca98d24388d210bd5b11609c657ff86b2160125e1c4"
+        },
+        {
+          "path": "assets/game/0.2.0/dispatch.png",
+          "sha256": "2313f333e09b8cf55c446d9264e90f795a6c6a0bfdb3ed404eb8722b3aa92115"
+        },
+        {
+          "path": "assets/game/0.2.0/events.txt",
+          "sha256": "3a39533bfe16ae7fc71edd24cb32961492ea328a445c2de8bf7bdbff07d1bbb6"
+        },
+        {
+          "path": "assets/game/0.2.0/GPTRegent-0.2.0.zip",
+          "sha256": "6bb9e9a48d421888dc671e444f86abb644bb807027f5d8ee2e127ae98c6f8280"
+        },
+        {
+          "path": "assets/game/0.2.0/guard.png",
+          "sha256": "a737aaa9fb8aa8ffafdc42d724cac204e12f3ec1bbd999e046b46fd0ea9b5abd"
+        },
+        {
+          "path": "assets/game/0.2.0/hurt.png",
+          "sha256": "43921a2486204fcc9f39c64a0857fe106484c3c2fcfd12d36ad2beab1cf56d1e"
+        },
+        {
+          "path": "assets/game/0.2.0/idle.png",
+          "sha256": "b16e4ba1fa8e5ae38ba707ed83c12d4db4455829d140f50793684043869a6beb"
+        },
+        {
+          "path": "assets/game/0.2.0/motions.csv",
+          "sha256": "619b2c632b91712b6f947288fefdaa2a3436bf9c80fa432afb644f59b2c0436a"
+        },
+        {
+          "path": "assets/game/0.2.0/motions.png",
+          "sha256": "27229e5a4a9e1b28f7fe89374c68a58687d6861a75544425fc04820599a1e39e"
+        },
+        {
+          "path": "assets/game/0.2.0/power.png",
+          "sha256": "521611675ca8f19e8cc8f2e517ea412ae09f068a0f30768ac57e08e02a71e546"
+        },
+        {
+          "path": "assets/game/0.2.0/skill.png",
+          "sha256": "b3d62f36c6755653d561ae481000b6ff7bd36a165b876ebc9ae522006d20f627"
+        },
+        {
+          "path": "assets/game/0.2.0/sweep.gif",
+          "sha256": "99dec8027b6ba44689986258ec896e83c8734c275b48b416f9332bafac378785"
+        },
+        {
+          "path": "assets/game/0.2.0/sweep.png",
+          "sha256": "fa11c24b925a90abcc598f45e053591aa33d7bf1b57e4c37fe3c70357571d140"
+        }
+      ]
     }
   ]
 }

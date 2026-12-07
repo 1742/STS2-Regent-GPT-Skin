@@ -8,9 +8,26 @@ func _initialize():
     assert(pack.pck_start(OS.get_cmdline_user_args()[0]) == OK)
     for path in [base+".atlas",base+".spine-json",base+".png.import",texture]:
         assert(pack.add_file(path, ProjectSettings.globalize_path(path)) == OK)
-    for name in ["guard_back","guard_front","launch","star","impact","death0","death1","death2"]:
+    for name in ["guard_back","guard_front","launch","star","impact"]:
         var sheet = "res://gpt_regent/" + name + ".sheet"
         assert(pack.add_file(sheet, ProjectSettings.globalize_path(sheet)) == OK)
+    var index = "res://gpt_regent/motion.tsv"
+    assert(pack.add_file(index, ProjectSettings.globalize_path(index)) == OK)
+    var pages = {}
+    for line in FileAccess.get_file_as_string(index).split("\n",false):
+        pages[line.split("\t")[2]] = true
+    for page in pages:
+        var sheet = "res://gpt_regent/motion" + page + ".sheet"
+        var image = Image.new()
+        assert(image.load_png_from_buffer(FileAccess.get_file_as_bytes(sheet)) == OK)
+        assert(image.get_size() == Vector2i(2048,2048))
+        assert(image.compress(Image.COMPRESS_BPTC) == OK)
+        assert(image.get_format() == Image.FORMAT_BPTC_RGBA)
+        var packed = sheet + ".bc7"
+        var stream = FileAccess.open_compressed(packed, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+        stream.store_buffer(image.get_data())
+        stream.close()
+        assert(pack.add_file(packed, ProjectSettings.globalize_path(packed)) == OK)
     assert(pack.flush() == OK)
     print("GPTRegent packed")
     quit()

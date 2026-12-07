@@ -47,8 +47,8 @@ for(const i of frames.length?frames:Array.from({length:200},(_,i)=>i)){
  const settle=curve(a,.28,0,.54,-.42,.76,.33,1.03,0,1.46,.45,1.64,0);
  const detach=curve(a,.08,0,.38,1,1.20,1,1.68,0);
  const [cx,cy]=xy('chest'),x=mix(lag.x,cx+121,detach)+24*Math.sin(Math.PI*detach),y=mix(lag.y,cy-117-78*open,detach);
- g.setTransform(1,0,0,1,0,0);g.fillStyle='#343d42';g.fillRect(0,0,W,H);g.translate(44,0);
- g.fillStyle='#252c31';g.beginPath();g.ellipse(612,878,107,10,0,0,tau);g.fill();
+ g.setTransform(1,0,0,1,0,0);if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,W,H);}g.translate(44,0);
+ if(!process.env.GPT_FRAME_DIR){g.fillStyle='#252c31';g.beginPath();g.ellipse(612,878,107,10,0,0,tau);g.fill();}
  if(alpha>0){
   wg.clearRect(0,0,W,H);
   const delay=curve(a,.22,0,.48,.09,.71,0,1.05,0,1.32,-.07,1.54,0);
@@ -65,5 +65,5 @@ for(const i of frames.length?frames:Array.from({length:200},(_,i)=>i)){
   g.drawImage(palm,-14,-63);g.restore();
  }
  const r=84*(1+.08*fan);g.drawImage(orb(t,8,2),x-r,y-r,2*r,2*r);
- fs.writeFileSync(tmp+i+'.png',c.toBuffer('image/png'));
+ fs.writeFileSync((process.env.GPT_FRAME_DIR||tmp)+i+'.png',c.toBuffer('image/png'));
 }

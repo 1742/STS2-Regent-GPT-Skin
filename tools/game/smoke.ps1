@@ -1,0 +1,30 @@
+param([string]$Game='F:\Steam\steamapps\common\Slay the Spire 2')
+$ErrorActionPreference='Stop'
+if(Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue){throw 'Exit the game before testing'}
+$work=(Resolve-Path "$PSScriptRoot/../../.godot/game-build").Path
+$cap=(New-Item -ItemType Directory "$work/run-$(Get-Date -Format yyyyMMdd-HHmmss)").FullName
+$dest=Join-Path (Resolve-Path "$Game/mods").Path 'GPTRegent'
+New-Item -ItemType Directory -Force $dest,"$cap/original","$cap/test" | Out-Null
+$files='GPTRegent.dll','GPTRegent.json','GPTRegent.pck'
+foreach($f in $files){
+ if(Test-Path -LiteralPath "$dest/$f"){Copy-Item -LiteralPath "$dest/$f" -Destination "$cap/original"}
+}
+$installed=@()
+$previous=$env:GPT_REGENT_CAPTURE
+Write-Output $cap
+try{
+ foreach($f in $files){
+  Copy-Item -LiteralPath "$work/test/GPTRegent/$f" -Destination $dest -Force
+  $installed+=$f
+ }
+ $env:GPT_REGENT_CAPTURE=$cap
+ $proc=Start-Process -FilePath "$Game/SlayTheSpire2.exe" -WorkingDirectory $Game -WindowStyle Hidden -ArgumentList @('--force-steam=off','--clientId=40004','--windowed','--resolution','1280x720','--audio-driver','Dummy','--log-file',('"'+$cap+'\game.log"')) -PassThru
+ if(!$proc.WaitForExit(140000)){Stop-Process -Id $proc.Id;$proc.WaitForExit();throw 'Offline test timed out'}
+ if($proc.ExitCode -ne 0 -or !(Select-String -LiteralPath "$cap/game.log" -SimpleMatch '[test] ten motions passed')){throw "Check $cap/game.log (exit $($proc.ExitCode))"}
+}finally{
+ $env:GPT_REGENT_CAPTURE=$previous
+ foreach($f in $installed){
+  Move-Item -LiteralPath "$dest/$f" -Destination "$cap/test"
+  if(Test-Path -LiteralPath "$cap/original/$f"){Copy-Item -LiteralPath "$cap/original/$f" -Destination $dest}
+ }
+}

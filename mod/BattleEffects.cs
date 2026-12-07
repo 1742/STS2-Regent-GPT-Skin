@@ -23,10 +23,11 @@ internal sealed class BattleEffects
     private readonly Node2D layer,body,back,front;
     private readonly List<Animation> playing = new();
     private readonly Creature owner;
-    private bool snapping;
+    private readonly Motions motions;
+    private CardPlayStartedEntry? lastPlay;
     private bool hurting,closingEyes;
     private Sprite2D? death;
-    private const float DeathDuration=120f/32f;
+    private static float DeathDuration=>Motions.Duration("death");
     private DamageReceivedEntry? lastDamage;
     private static bool Live(Node? n) => GodotObject.IsInstanceValid(n) && n!.IsInsideTree() && !n.IsQueuedForDeletion();
     private static FastModeType Speed => SaveManager.Instance.PrefsSave.FastMode;
@@ -56,7 +57,7 @@ internal sealed class BattleEffects
     {
         try
         {
-            foreach(var name in new[]{"guard_back","guard_front","launch","star","impact","death0","death1","death2"})
+            foreach(var name in new[]{"guard_back","guard_front","launch","star","impact"})
             {
                 if(Sheets.ContainsKey(name))continue;
                 using var image=new Image();
@@ -66,12 +67,13 @@ internal sealed class BattleEffects
             }
             Active[actor.Entity]=new BattleEffects(actor.Entity,layer,body);
         }
-        catch(Exception e){ GD.PushError("[GPTRegent] FX unavailable ",e); }
+        catch(Exception e){ GD.PushError("[GPTRegent] FX unavailable ",e); throw; }
     }
 
     private BattleEffects(Creature owner,Node2D layer,Node2D body)
     {
         this.owner=owner;this.layer=layer;this.body=body;
+        motions=new Motions(layer,body);
         back=new Node2D{Name="SkyBack",Scale=Vector2.One*Scale};
         front=new Node2D{Name="SkyFront",Scale=Vector2.One*Scale};
         layer.AddChild(back);layer.MoveChild(back,body.GetIndex());layer.AddChild(front);
@@ -92,6 +94,13 @@ internal sealed class BattleEffects
             try
             {
                 var latest=history.Entries.LastOrDefault();
+                if(latest is CardPlayStartedEntry play && play!=lastPlay && death==null && play.CardPlay.Player.Creature==owner){
+                    lastPlay=play;
+                    if(Motions.Select(play.CardPlay.Card) is string clip){
+                        motions.Play(clip,play.CardPlay.Card is StrikeRegent);
+                        Trace("play "+clip+" "+play.CardPlay.Card.GetType().Name);
+                    }
+                }
                 if(latest is DamageReceivedEntry damage && damage.Receiver==owner && damage!=lastDamage)
                 {
                     lastDamage=damage;
@@ -153,7 +162,7 @@ internal sealed class BattleEffects
             });
             vfx=null;
             Trace("launch");
-            host.PlaySnap();
+
         }
         catch(Exception e){ GD.PushError("[GPTRegent] strike ",e); }
     }
@@ -171,30 +180,17 @@ internal sealed class BattleEffects
 #endif
     }
 
-    // The original attack still owns the hit. Only the skin's upper track
-    // restarts on a second Strike, so breathing and blinking keep their phase.
-    private void PlaySnap()
-    {
-        if(!Live(body))return;
-        var state=body.Call("get_animation_state").AsGodotObject();
-        state.Call("set_animation","snap",false,1);
-        var entry=state.Call("get_current",1).AsGodotObject();
-        if(entry==null)return;
-        entry.Call("set_time_scale",Rate);
-        snapping=true;
-        Trace("snap");
-    }
-
     private void PlayHurt()
     {
         if(!Live(body))return;
         var state=body.Call("get_animation_state").AsGodotObject();
         var previous=hurting?state.Call("get_current",2).AsGodotObject():null;
         double time=previous?.Call("get_track_time").AsDouble()??1;
-        bool braced=time<.46;
-        string clip=braced?"hurt_follow":"hurt";
+        motions.Clear();
+        const string clip="hurt";
         state.Call("set_animation",clip,false,2);
         var entry=state.Call("get_current",2).AsGodotObject();
+        if(entry.HasMethod("set_mix_blend"))entry.Call("set_mix_blend",3);
         entry.Call("set_time_scale",Rate);
         entry.Call("set_mix_duration",time < .75 ? .065f : 0f);
         hurting=true;
@@ -221,12 +217,7 @@ internal sealed class BattleEffects
         if(!Active.TryGetValue(__instance.Entity,out var host)||!Live(host.body)||host.death!=null)return;
         try
         {
-            host.death=new Sprite2D{Name="Death",Texture=Sheets["death0"],Hframes=8,Vframes=5,
-                Centered=false,Offset=new Vector2(-186.5f,-300.25f),Scale=Vector2.One*(.205f/.1875f),
-                TextureFilter=CanvasItem.TextureFilterEnum.Linear};
-            host.layer.AddChild(host.death);
-            host.layer.MoveChild(host.death,host.body.GetIndex());
-            host.body.Hide();
+            host.death=host.motions.StartDeath(host.layer);
             // The combat history is detached on defeat. Bind playback to the
             // sprite that travels with the character into the results screen.
             host.death.CreateTween().SetPauseMode(Tween.TweenPauseMode.Process)
@@ -245,24 +236,15 @@ internal sealed class BattleEffects
     {
         death?.QueueFree();death=null;
         layer.GetNode<Polygon2D>("Shadow").Modulate=Colors.White;
-        body.Show();
+        motions.Clear();
         Trace("death reset");
     }
 
     private void UpdateDeath(float deathTime)
     {
         if(!Live(death)||!death!.Visible)return;
-        int frame=Math.Min(119,(int)(deathTime*32));
-        var sheet=Sheets[frame<40?"death0":frame<80?"death1":"death2"];
-        if(death.Texture!=sheet){
-            death.Texture=sheet;
-            // Wider particle sheets share the standing sprite's foot anchor.
-            death.Offset=new Vector2(-192,-340);
-            death.Scale=Vector2.One*(.205f/(.375f*.375f));
-            Trace("death page "+(frame/40+1));
-        }
-        death.Frame=frame%40;
-        layer.GetNode<Polygon2D>("Shadow").Modulate=new Color(1,1,1,1-Mathf.SmoothStep(1.32f,2.18f,deathTime));
+        Motions.DeathFrame(death,deathTime);
+        layer.GetNode<Polygon2D>("Shadow").Modulate=new Color(1,1,1,1-Mathf.SmoothStep(.26f,3.92f,deathTime));
         if(deathTime>=DeathDuration){death.Hide();Trace("death end");}
     }
 
@@ -275,15 +257,7 @@ internal sealed class BattleEffects
             Finish(state,3,ref closingEyes);
             Finish(state,2,ref hurting);
         }
-        if(snapping && Live(body)){
-            var state=body.Call("get_animation_state").AsGodotObject();
-            var entry=state.Call("get_current",1).AsGodotObject();
-            if(entry==null || entry.Call("is_complete").AsBool()){
-                if(entry!=null)state.Call("clear_track",1);
-                snapping=false;
-                Trace("snap end");
-            }
-        }
+        if(death==null)motions.Step((float)layer.GetProcessDeltaTime(),Rate);
         if(playing.Count==0)return;
         float light=0;
         for(int i=playing.Count-1;i>=0;i--)
@@ -355,7 +329,7 @@ internal sealed class BattleEffects
         private readonly float duration=Speed switch {FastModeType.Fast=>.075f,FastModeType.Instant=>0f,_=>.15f};
         private float age,phase,after=-1;
         private Vector2 end;
-        private static readonly Vector2 Start=new(-73,-151);
+        private static readonly Vector2 Start=new(40,-135);
         public Strike(BattleEffects host,NCreature victim)
         {
             this.host=host;this.victim=victim;

@@ -20,7 +20,7 @@ public static class Skin
                 Callable.From(() => Attach(creature)).CallDeferred();
         };
         BattleEffects.Init();
-        GD.Print("[GPTRegent] v015 death + v010 hurt + Strike snap + strike v005 / guard v004");
+        GD.Print("[GPTRegent] 0.2.0 palm rig, ten motions");
 #if COMBAT_TEST
         CombatTest.Start(tree);
 #endif
@@ -36,7 +36,7 @@ public static class Skin
         resource.Call("set_atlas_res", atlas);
         resource.Call("set_skeleton_file_res", file);
         if (!resource.Call("is_skeleton_data_loaded").AsBool())
-            throw new InvalidOperationException("Cannot load v010");
+            throw new InvalidOperationException("Cannot load v023");
         return resource;
     }
 
@@ -56,7 +56,8 @@ public static class Skin
             root.AddChild(layer);
             var shadow = new Polygon2D { Name = "Shadow", Color = new Color(0,0,0,.29f),
                 Polygon = Enumerable.Range(0,48).Select(i =>
-                    new Vector2(79*MathF.Cos(i*MathF.Tau/48),10*MathF.Sin(i*MathF.Tau/48))).ToArray() };
+                    new Vector2(48*MathF.Cos(i*MathF.Tau/48),6*MathF.Sin(i*MathF.Tau/48))).ToArray() };
+            shadow.Position=new Vector2(-11,0);
             layer.AddChild(shadow);
             var body = (Node2D)ClassDB.Instantiate("SpineSprite").AsGodotObject();
             body.Name = "Body";

@@ -114,8 +114,8 @@ for(const i of frames.length?frames:Array.from({length:150},(_,i)=>i)){
  if(i%150===62)assert(alignment.every(v=>v===1));
  const replace=turn>.015;
  sk.findSlot('far_hand').color.a=replace?0:1;
- g.fillStyle='#343d42';g.fillRect(0,0,c.width,c.height);
- g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,tau);g.fill();
+ if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,c.width,c.height);}
+ if(!process.env.GPT_FRAME_DIR){g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,tau);g.fill();}
  const xy=n=>[344+bone(n).worldX/2,786-bone(n).worldY/2];
  const [ex,ey]=xy('far_elbow'),[sx,sy]=xy('far_upper');
  g.strokeStyle='#42344b';g.lineWidth=34;g.lineCap='round';g.beginPath();
@@ -127,5 +127,5 @@ for(const i of frames.length?frames:Array.from({length:150},(_,i)=>i)){
  if(replace){g.save();g.transform(b.a/2,-b.c/2,-b.b/2,b.d/2,wx,wy);
   if(refined)paintGuardHand(g,Path2D,turn);else hand(turn);
   g.restore()}
- fs.writeFileSync(tmp+(detail?'detail':i)+'.png',c.toBuffer('image/png'));
+ fs.writeFileSync((process.env.GPT_FRAME_DIR||tmp)+(detail?'detail':i)+'.png',c.toBuffer('image/png'));
 }

@@ -4,33 +4,37 @@
 
 ## 当前状态 · 2026-12-07
 
-**君王之剑人物动作选定 [v039 收臂拂袖直掌版](assets/character/rig/v039/preview/sweep.gif)。** 空闲手收至胸前后向斜下方甩开，掌指全程伸直，另一手继续托住星象仪。仅离线预览。[手型对比](assets/character/rig/v039/preview/hand.gif) · [制作记录](docs/08-motion.md#v039)
+**已确认 0.2.0，普通包已安装。** 新版十种主动作均已在单人离线战斗中实测。**[联机仍待实测](docs/09-game.md#multiplayer)**。 [完整录像](assets/game/0.2.0/combat.mp4) · [君王之剑](assets/game/0.2.0/sweep.gif) · [十种动作截图](assets/game/0.2.0/motions.png) · [安装包](assets/game/0.2.0/GPTRegent-0.2.0.zip) · [测试范围和重建](docs/09-game.md)
+
+### 新版动作选型
+
+**君王之剑人物动作选定 [v039 收臂拂袖直掌版](assets/character/rig/v039/preview/sweep.gif)。** 空闲手收至胸前后向斜下方甩开，掌指全程伸直，另一手继续托住星象仪。[手型对比](assets/character/rig/v039/preview/hand.gif) · [制作记录](docs/08-motion.md#v039)
 
 **储君号令选定 [v033 响指召令](assets/character/rig/v033/preview/snap.gif)。** 三种仆从牌共用 [v036 前指遣使抬手版](assets/character/rig/v036/preview/high.gif)。保留 v034 轻挥和 v035 低位前指作对照。仆从表现另做。[高度对比](assets/character/rig/v036/preview/height.gif) · [制作记录](docs/08-motion.md#v036)
 
-**已选定 v032「展臂觉醒」作为能力施放。** [原速](assets/character/rig/v032/preview/awaken.gif) · [战斗尺寸](assets/character/rig/v032/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v032)。采用 A＋D，展臂时双翼显现，收翼后星象仪回掌。仅离线预览，尚未接入游戏。
+**已选定 v032「展臂觉醒」作为能力施放。** [原速](assets/character/rig/v032/preview/awaken.gif) · [战斗尺寸](assets/character/rig/v032/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v032)。采用 A＋D，展臂时双翼显现，收翼后星象仪回掌。
 
-**已选定 v031「双手调星」作为通用技能。** [原速](assets/character/rig/v031/preview/tune.gif) · [上身慢放](assets/character/rig/v031/preview/slow.gif) · [战斗尺寸](assets/character/rig/v031/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v031)。托掌维持星象仪，另一手并指点亮星核、向上拨环。仅离线预览，未加逐卡特效。
+**已选定 v031「双手调星」作为通用技能。** [原速](assets/character/rig/v031/preview/tune.gif) · [上身慢放](assets/character/rig/v031/preview/slow.gif) · [战斗尺寸](assets/character/rig/v031/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v031)。托掌维持星象仪，另一手并指点亮星核、向上拨环。未加逐卡特效。
 
-**已选定 v029「翻掌立盾」作为主动防御。** [原速](assets/character/rig/v029/preview/guard.gif) · [局部慢放](assets/character/rig/v029/preview/slow.gif) · [战斗尺寸](assets/character/rig/v029/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v029)。v030 手型仅保留[对照](assets/character/rig/v030/preview/compare.gif)。未加逐卡防御特效，未接入游戏。
+**已选定 v029「翻掌立盾」作为主动防御。** [原速](assets/character/rig/v029/preview/guard.gif) · [局部慢放](assets/character/rig/v029/preview/slow.gif) · [战斗尺寸](assets/character/rig/v029/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v029)。v030 手型仅保留[对照](assets/character/rig/v030/preview/compare.gif)。未加逐卡防御特效。
 
-**已选定 v028「握掌碎星」作为通用攻击动作。** [原速](assets/character/rig/v028/preview/crush.gif) · [局部慢放](assets/character/rig/v028/preview/slow.gif) · [战斗尺寸](assets/character/rig/v028/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v028)。单体、群体和多段共用一次握掌。本版仅预览人物和星象仪，未制作具体卡牌攻击特效，未接入游戏。
+**已选定 v028「握掌碎星」作为通用攻击动作。** [原速](assets/character/rig/v028/preview/crush.gif) · [局部慢放](assets/character/rig/v028/preview/slow.gif) · [战斗尺寸](assets/character/rig/v028/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v028)。单体、群体和多段共用一次握掌。保留原打击特效。
 
-**已选定 v027「悬浮消散」作为新版死亡动作。** [视频](assets/character/rig/v027/preview/death.mp4) · [动图](assets/character/rig/v027/preview/death.gif) · [战斗尺寸](assets/character/rig/v027/preview/battle-size.gif) · [人物 Spine 包](assets/character/rig/v027/Spine-v027.zip) · [制作记录](docs/08-motion.md#v027)。[修补对照](assets/character/rig/v027/preview/repairs.png)。星象仪和白色星屑在预览中合成。保留[方案 D 跪地托星](docs/08-motion.md#v025)对照，游戏包未变。
+**已选定 v027「悬浮消散」作为新版死亡动作。** [视频](assets/character/rig/v027/preview/death.mp4) · [动图](assets/character/rig/v027/preview/death.gif) · [战斗尺寸](assets/character/rig/v027/preview/battle-size.gif) · [人物 Spine 包](assets/character/rig/v027/Spine-v027.zip) · [制作记录](docs/08-motion.md#v027)。[修补对照](assets/character/rig/v027/preview/repairs.png)。星象仪和白色星屑在预览中合成。保留[方案 D 跪地托星](docs/08-motion.md#v025)对照，
 
-**已选定 v023 加大尾摆版作为新版受击，破盾共用。** [原速](assets/character/rig/v023/preview/hurt.gif) · [慢放对照，左 v022 右 v023](assets/character/rig/v023/preview/compare.gif) · [战斗尺寸循环](assets/character/rig/v023/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v023)。基于 v021 待机，预览合成 v004 星象仪。游戏包未变。
+**已选定 v023 加大尾摆版作为新版受击，破盾共用。** [原速](assets/character/rig/v023/preview/hurt.gif) · [慢放对照，左 v022 右 v023](assets/character/rig/v023/preview/compare.gif) · [战斗尺寸循环](assets/character/rig/v023/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v023)。基于 v021 待机，预览合成 v004 星象仪。
 
 基础动作包括待机、受击、死亡。破盾共用受击，胜利不做独立动作。[动作分类与映射表](docs/10-card-motion.md)覆盖 91 张储君牌、5 张固定衍生或状态牌，另列 66 张无色池回退。单体与群体攻击已合并。当前规划 10 种主动作，已全部选定。三张号令牌共用一个动作，三张仆从牌共用另一个动作。储君池中 15 张共用翻掌立盾。25 张共用双手调星，16 张共用展臂觉醒。其他特殊牌以后再考虑。长处决另计。
 
-**掌心物件已选定八环星象仪，两主六辅。** [托掌待机](assets/character/orrery/v004/preview/idle.gif) · [星象仪放大](assets/character/orrery/v004/preview/detail.gif) · [选型与参数](docs/02-celestial-art.md#orrery-v004)。目前为离线合成。
+**掌心物件已选定八环星象仪，两主六辅。** [托掌待机](assets/character/orrery/v004/preview/idle.gif) · [星象仪放大](assets/character/orrery/v004/preview/detail.gif) · [选型与参数](docs/02-celestial-art.md#orrery-v004)。
 
-**新版已选定 [battle/v016 立绘](assets/character/battle/v016/source/idle.png) 和 [rig/v021 待机](assets/character/rig/v021/preview/idle.gif)。** 后续动作以这套骨骼为基础。已离线验证，尚未接入游戏。[Spine 包](assets/character/rig/v021/Spine-v021.zip) · [Claude 对照](references/v021-claude.gif) · [与 v020 对照](assets/character/rig/v021/preview/compare.gif) · [制作与验证](docs/08-motion.md#v021)。
+**新版已选定 [battle/v016 立绘](assets/character/battle/v016/source/idle.png) 和 [rig/v021 待机](assets/character/rig/v021/preview/idle.gif)。** 后续动作以这套骨骼为基础。[Spine 包](assets/character/rig/v021/Spine-v021.zip) · [Claude 对照](references/v021-claude.gif) · [与 v020 对照](assets/character/rig/v021/preview/compare.gif) · [制作与验证](docs/08-motion.md#v021)。
 
 保留 rig/v019、v020 作待机对照。rig/v018 对应旧稿 battle/v014。详见[立绘选型](docs/01-character.md)与[动作记录](docs/08-motion.md)。
 
-**0.1.9 已安装并离线实测。** 保留 v015 跪姿。人物化为大量白色星屑，向上飞散并逐渐熄灭。普通速度约 3.75 秒。日常动作和攻防特效不变。[实战动图](assets/game/0.1.9/death.gif) · [左旧右新对照](assets/game/0.1.9/compare.mp4) · [完整录像](assets/game/0.1.9/combat.mp4) · [普通安装包](assets/game/0.1.9/GPTRegent-0.1.9.zip) · [实测记录](docs/09-game.md)
-
 ### 历史版本
+
+**0.1.9 · 白色星屑。** 保留 v015 跪姿。人物化为大量白色星屑，向上飞散并逐渐熄灭。普通速度约 3.75 秒。日常动作和攻防特效不变。[实战动图](assets/game/0.1.9/death.gif) · [左旧右新对照](assets/game/0.1.9/compare.mp4) · [完整录像](assets/game/0.1.9/combat.mp4) · [普通安装包](assets/game/0.1.9/GPTRegent-0.1.9.zip) · [实测记录](docs/09-game.md)
 
 **0.1.8 · 暖金粒子。** 储君死亡时松臂、单膝跪地、撑地，随后化为暖金粒子。沿用 v015 裙摆，移除死亡演出的外围星图和光环。日常动作仍用 v010，保留原打击、防御特效和卡面。[实战动图](assets/game/0.1.8/death.gif) · [完整录像](assets/game/0.1.8/combat.mp4) · [普通安装包](assets/game/0.1.8/GPTRegent-0.1.8.zip) · [实测记录](docs/09-game.md)
 
@@ -104,6 +108,6 @@
 
 ## 给新对话的简短交接
 
-> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。新版采用 battle/v016、rig/v021 待机、rig/v023 受击和 orrery/v004 星象仪，通用攻击选定 v028，主动防御选定 v029，通用技能选定 v031，能力施放选定 v032，储君号令选定 v033，仆从执行选定 v036，破盾共用受击，死亡选定方案 C（v027），保留方案 D 对照，逐牌规划见专题 10。已安装的 0.1.9 仍使用旧立绘，实测见专题 09。新增资产按专题 06 管理版本。
+> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。新版采用 battle/v016、rig/v021 待机、rig/v023 受击和 orrery/v004 星象仪，通用攻击选定 v028，主动防御选定 v029，通用技能选定 v031，能力施放选定 v032，储君号令选定 v033，仆从执行选定 v036，破盾共用受击，死亡选定方案 C（v027），保留方案 D 对照，逐牌规划见专题 10。君王之剑选定 v039。已安装 0.2.0 普通包，十种动作已在独立离线档验证，实测见专题 09。新增资产按专题 06 管理版本。
 
 文档中的“已确认”指用户明确表达的方向，“已解析”指本地文件或代码证据，“建议”仍可讨论。每次有关键决定时，在对应专题更新依据和结果。

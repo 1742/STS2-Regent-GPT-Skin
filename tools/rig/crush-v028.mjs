@@ -122,8 +122,8 @@ for(const i of frames.length?frames:Array.from({length:150},(_,i)=>i)){
  const size=curve(a,.08,1,.19,1.06,.30,.56,.34,.25,.36,0,.68,0,.80,.23,1.06,1.06,1.24,1);
  const slot=sk.findSlot('far_hand'),replace=Number(curl>.035);
  slot.color.a=1-replace;
- g.fillStyle='#343d42';g.fillRect(0,0,640,816);
- g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,tau);g.fill();
+ if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,640,816);}
+ if(!process.env.GPT_FRAME_DIR){g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,tau);g.fill();}
  // Fill newly exposed seams behind the original cut pieces.
  {
   const xy=n=>[344+bone(n).worldX/2,786-bone(n).worldY/2];
@@ -146,5 +146,5 @@ for(const i of frames.length?frames:Array.from({length:150},(_,i)=>i)){
  const origin=pose(t-a+.36,.36).point(57,-23);
  debris(...origin,a-.34,false);debris(x,y,a-.65,true);
  if(flash){glow(hx,hy,116,flash);g.save();g.globalAlpha=flash;spark(hx,hy,47*flash,'#ffdc85');spark(hx,hy,34*flash,'#fffde6');g.restore()}
- fs.writeFileSync(tmp+i+'.png',c.toBuffer('image/png'));
+ fs.writeFileSync((process.env.GPT_FRAME_DIR||tmp)+i+'.png',c.toBuffer('image/png'));
 }

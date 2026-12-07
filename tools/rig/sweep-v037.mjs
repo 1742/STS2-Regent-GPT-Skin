@@ -96,10 +96,10 @@ for(const i of frames){
  pose(t,a);assert.deepEqual(feet(),fixed);
  const open=straight?curve(a,-.06,0,0,1,.73,1,.84,0):0;
  sk.findSlot('near_hand').color.a=open?0:1;
- g.fillStyle='#343d42';g.fillRect(0,0,640,816);
- g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,2*Math.PI);g.fill();
+ if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,640,816);}
+ if(!process.env.GPT_FRAME_DIR){g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,2*Math.PI);g.fill();}
  g.drawImage(raster(false,project(a)),0,0);
  if(open)flatHand(a,open);
  g.drawImage(orb(t,8,2),x-84,y-84,168,168);
- fs.writeFileSync(tmp+i+'.png',c.toBuffer('image/png'));
+ fs.writeFileSync((process.env.GPT_FRAME_DIR||tmp)+i+'.png',c.toBuffer('image/png'));
 }
