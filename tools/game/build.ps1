@@ -23,6 +23,8 @@ Push-Location $root
 try {
     node "$PSScriptRoot/../vfx/meteor-shower-v001.mjs" --game "$project/gpt_regent"
     if($LASTEXITCODE){throw 'Meteor shower export failed'}
+    node "$PSScriptRoot/../vfx/landing-preview.mjs" --v011 --game "$project/gpt_regent"
+    if($LASTEXITCODE){throw 'Crash Landing export failed'}
 } finally { Pop-Location }
 if(!$ReuseSheets){
     Push-Location $root

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迫降 · 白龙落地 v010</title>
+<style>
+body{max-width:1100px;margin:4vh auto;padding:0 18px;background:#18151e;color:#f6eef8;font:16px/1.6 system-ui}
+video{width:100%;display:block;margin:15px 0}button{background:#342c42;color:inherit;border:1px solid #655478;border-radius:8px;padding:8px 14px;margin:3px;cursor:pointer}button:hover,button.active{background:#e4d5ff;color:#241831}p,output{color:#c8bed5}output{font-variant-numeric:tabular-nums}
+</style>
+<h2>迫降　白龙落地 <small>v010</small></h2>
+<video controls muted autoplay loop playsinline src="../assets/vfx/crash-landing/v010/preview.mp4"></video>
+<div id="compare"></div><div id="speed"></div><div id="keys"></div>
+<p><output></output>　左右方向键逐帧，空格播放或暂停。时间以龙娘开始动作算起。</p>
+<p>双敌战场合成 · 60 fps · 无声。前爪触地时模拟一次群体伤害，未模拟出牌遮挡和手牌变化。</p>
+<script>
+const v=document.querySelector('video'),o=document.querySelector('output');
+function button(row,name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=fn;document.getElementById(row).append(b);return b}
+for(const id of ['v009','v010'])button('compare',id==='v009'?'原结晶 v009':'错落结晶 v010',()=>{
+ const t=v.currentTime,play=!v.paused,rate=v.playbackRate;
+ v.onloadedmetadata=()=>{v.currentTime=t;v.playbackRate=rate;if(play)v.play();else v.pause()};
+ v.autoplay=false;v.src='../assets/vfx/crash-landing/'+id+'/preview.mp4';
+ document.querySelector('small').textContent=id
+});
+for(const n of [1,.5,.25]){
+ const b=button('speed',n+' ×',()=>{v.playbackRate=n;document.querySelector('.active')?.classList.remove('active');b.classList.add('active');v.play()});
+ if(n===1)b.classList.add('active')
+}
+function seek(i){v.pause();v.currentTime=Math.max(0,Math.min(155,i))/60}
+const frame=()=>Math.round(v.currentTime*60);
+button('speed','上一帧',()=>seek(frame()-1));button('speed','下一帧',()=>seek(frame()+1));
+for(const [name,i] of Object.entries({'消散':24,'俯冲':33,'触地':36,'结晶升起':42,'崩裂':47,'飞溅':54,'下沉':50,'振翼':72,'蹬地':77,'离场':85,'复归':104}))button('keys',name,()=>seek(i));
+document.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Space'].includes(e.code))return;e.preventDefault();if(e.code==='Space')v.paused?v.play():v.pause();else seek(frame()+(e.code==='ArrowLeft'?-1:1))};
+function tick(){o.value=Math.round((frame()-18)*1000/60)+' ms';requestAnimationFrame(tick)}tick()
+</script></html>

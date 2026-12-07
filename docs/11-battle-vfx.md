@@ -1,8 +1,131 @@
-[项目入口](../README.md) · [逐牌结算表](10-card-motion.md) · [十种动作](08-motion.md#v023) · [0.2.2 实测](09-game.md) · [历版特效](02-celestial-art.md)
+[项目入口](../README.md) · [逐牌结算表](10-card-motion.md) · [十种动作](08-motion.md#v023) · [0.2.5 实测](09-game.md) · [历版特效](02-celestial-art.md)
 
 # 新版战斗特效实施计划
 
-2026-12-07。**用户决定保留当前防御特效，其余战斗特效重做。** 以 0.2.0 已完成的十种人物动作为基础。0.2.2 已接入四张单颗陨石和流星雨。[实战录像](../assets/game/0.2.2/combat.mp4) · [游戏端差异和测试](09-game.md)。后续分批安排为建议。
+2026-12-08。**用户决定保留当前防御特效，其余战斗特效重做。** 以 0.2.0 已完成的十种人物动作为基础。0.2.5 已接入四张单颗陨石、流星雨、迫降和下砸。[白龙实战录像](../assets/game/0.2.5/combat.mp4) · [游戏端差异和测试](09-game.md)。后续分批安排为建议。
+
+<a id="dragon"></a>
+## 白龙形态 v012 · 迫降与下砸
+
+**用户选定白龙 v012。** 用户确认下砸和迫降共用 v011，均已接入。沿用巨龙近景。头部始终在画外，屈肘后才露出部分星纹翼根。参考图片和视频仅供研究，不进发布包。
+
+### 迫降与下砸 v011 · 陨石地裂
+
+[原速](../assets/vfx/crash-landing/v011/preview.mp4) · [上方 v010、下方 v011 半速](../assets/vfx/crash-landing/v011/compare.gif) · [逐帧切换](../design/GPT-crash-landing-v011.html) · [离地后地面](../assets/vfx/crash-landing/v011/1400.png)
+
+用户提出复用地裂。试稿保留 v010 动作和结晶，两爪下分别绘制单颗陨石 v021 使用的破碎地面，左右宽度和倾角不同。亮边约半秒内熄灭，暗色裂缝和翻起的石板在触地约一秒后开始淡出。迫降单独合成敌人，关闭旧截图的避让遮罩。陨石默认遮罩和时序保持原样。用户选定本版，已随 0.2.3 接入。按用户要求，0.2.4 移除迫降夜色，保留地面投影和结晶。离线预览用静态图模拟复归，游戏直接显现实时待机。见[实战记录](09-game.md)。
+
+运行 `node tools/vfx/landing-preview.mjs --v011` 重建，依赖 v008 原画、原渲染环境和 v010 对照视频。
+
+### 迫降 v010 · 左右错落的结晶
+
+[原速](../assets/vfx/crash-landing/v010/preview.mp4) · [上方 v009、下方 v010 半速](../assets/vfx/crash-landing/v010/compare.gif) · [逐帧切换](../design/GPT-crash-landing-v010.html) · [触地后 100 ms](../assets/vfx/crash-landing/v010/400.png)
+
+用户希望左右结晶的大小、角度和飞溅距离有差异。试稿分别设置两侧晶簇的起点、高宽、倾角、断裂时间和抛出距离。左侧主晶较高，右侧向外铺开，小碎片飞得更远，部分大块延迟断裂并落在近处。白龙动作和命中时机沿用 v009。仅离线预览，待确认。
+
+运行 `node tools/vfx/landing-preview.mjs --v010` 重建，使用 v008 原画和 v009 视频作对照。新增结晶参数仅由本版传入，单颗陨石沿用原参数。
+
+### 迫降 v009 · 前爪掀起结晶
+
+[原速](../assets/vfx/crash-landing/v009/preview.mp4) · [上方 v008、下方 v009 半速](../assets/vfx/crash-landing/v009/compare.gif) · [逐帧切换](../design/GPT-crash-landing-v009.html) · [触地后 100 ms](../assets/vfx/crash-landing/v009/400.png)
+
+用户提出尝试复用单颗陨石的结晶。离线试稿沿用 v008 原画、动作和单次结算时机。两只前爪分别调用 v021 的结晶层，复用晶簇升起、断裂、抛出和回弹。内侧压低收窄，外侧展开。替换原先的放射尖线和散石，减淡气环与烟尘。后足和起飞沿用原效果。尚未接入，待确认。
+
+运行 `node tools/vfx/landing-preview.mjs --v009` 重建。依赖 v008 原画、预览视频和原渲染环境。crush-v019.js 额外提供结晶层入口，陨石本身的绘制流程保持不变。
+
+### 迫降 v008 · v004 体态与分节鳞片
+
+[下沉原画](../assets/vfx/crash-landing/v008/source/04.png) · [上方 v004、下方 v008](../assets/vfx/crash-landing/v008/compare.jpg) · [v007 分节试稿](../assets/vfx/crash-landing/v007/source/04.png)
+
+用户偏好 v004 的形态，认可 v007 参考 battle/v016 尾巴的分节鳞片画法。v008 用 ImageGen 以 v004 实际使用的 v003/source/04.png 为姿势参考，保留细长趾爪、屈肘线条和胸腹离地空间，加入浅紫折线与深紫尾棘。用户确认 v008 下沉稿的画法。触地和起飞沿用 v004 对应姿势，补上分节鳞片与尾棘。动画沿用 v004 的关节、时序和战场特效。新增两帧和连续效果供预览，未接入游戏。
+
+[原速](../assets/vfx/crash-landing/v008/preview.mp4) · [半速](../assets/vfx/crash-landing/v008/preview.gif) · [四版逐帧对照](../design/GPT-crash-landing-v008.html) · [触地](../assets/vfx/crash-landing/v008/source/03.png) · [起飞](../assets/vfx/crash-landing/v008/source/06.png)
+
+在根目录运行 `node tools/vfx/landing-preview.mjs --v008` 重建。使用 v008/source 三张原画及 v004 所列战场、人物和渲染依赖。
+
+### 迫降 v006 · 菱形鳞纹
+
+[原速](../assets/vfx/crash-landing/v006/preview.mp4) · [半速](../assets/vfx/crash-landing/v006/preview.gif) · [上方叠鳞、下方菱纹](../assets/vfx/crash-landing/v006/compare.png) · [三版逐帧对照](../design/GPT-crash-landing-v006.html) · [下沉原画](../assets/vfx/crash-landing/v006/source/04.png)
+
+用户觉得 v005 鳞片细节太多，提出用菱形表示。试稿沿用低伏落地和原时序，用 ImageGen 重画三个关键姿势。局部浅紫菱纹顺着肢体排列，肩肘和腹部保留大块阴影。[浅阴影初稿](../assets/vfx/crash-landing/v006/source/04-light-study.png)留作对照。白龙 v012 设定和游戏包未改，待确认。
+
+运行 `node tools/vfx/landing-preview.mjs --v006` 重建。沿用 v005 的关节坐标，需 v006/source 三张原画、v005/low.png 和 v004 所列渲染依赖。
+
+### 迫降 v005 · 低伏落地与叠鳞
+
+[原速](../assets/vfx/crash-landing/v005/preview.mp4) · [半速](../assets/vfx/crash-landing/v005/preview.gif) · [最低点对照，上旧下新](../assets/vfx/crash-landing/v005/compare.png) · [同一时刻切换版本](../design/GPT-crash-landing-v005.html) · [下沉透明稿](../assets/vfx/crash-landing/v005/source/04.png)
+
+用户希望参考踩地截图左上帧进一步下压，改善原稿偏肌肉的表面。试稿保留 v004 时序，前爪撑地后屈肘，胸甲降至两爪之间，尾根仍高。用 ImageGen 重画触地、下沉、蹬伸三张，肩腿和尾部用成组叠鳞，胸腹用横向甲片。烟尘透明度提高，便于看清轮廓。
+
+运行 `node tools/vfx/landing-preview.mjs --v005` 重建视频、半速动图及最低点截图，依赖同 v004，另需 v005/source 三张原画。慢放仍可见前肘和翼根换帧。仅为离线试稿，尚待确认，未修改白龙 v012 设定或游戏包。
+
+### 迫降 v004 · 连续动作预览
+
+[原速视频](../assets/vfx/crash-landing/v004/preview.mp4) · [半速动图](../assets/vfx/crash-landing/v004/preview.gif) · [逐帧预览](../design/GPT-crash-landing-v004.html) · [离地姿势](../assets/vfx/crash-landing/v004/source/06.png)
+
+用户认可 v003 的改进，要求看动态效果。以下时序为试稿。视频长 2.6 秒，60 fps，开头留 300 ms，以下从人形开始动作计时。
+
+- 0–300 ms，握掌消散，白龙从左上方加速入场。前爪触地时模拟一次全体 21 点伤害，配震屏、碎石和气浪。
+- 300–535 ms，前爪撑地停约 54 ms，随后屈肘沉肩，后足落地扬尘。
+- 约 800–1300 ms，星纹翼下压，前爪收起，后腿蹬伸，尾部拖后。约 1250–1510 ms 人形在原位恢复。
+
+沿用 v003 两张原画，用 ImageGen 补离地姿势。三张原画按关节变形后切换，近翼另绘。慢放仍能看出尾部和肘部换姿势。双敌截图合成，无声，未模拟卡面遮挡、手牌变化或真实结算。当时尚未接入，后续两牌共用 v011。
+
+在根目录运行 `node tools/vfx/landing-preview.mjs` 重建视频和动图，依赖本地 v007 战场及人物图集、三张姿势和 .godot/rig-analysis 下的 Canvas 与 FFmpeg。加 `--stills` 仅输出检查拼图。
+
+### 迫降 v003 · 触地与下沉
+
+[战场双帧](../assets/vfx/crash-landing/v003/compare.jpg) · [新旧交互对照](../design/GPT-crash-landing-v003.html) · [03 触地透明稿](../assets/vfx/crash-landing/v003/source/03.png) · [04 下沉透明稿](../assets/vfx/crash-landing/v003/source/04.png)
+
+**视频观察。** [兰斯桑克斯踩地与起飞](../references/dragon/lansseax/兰斯桑克斯踩地-起飞动作.mp4)长约 6.99 秒，30 fps，以下按文件首帧为 0 计。约 1.30–1.40 秒俯冲至地面，1.43–1.77 秒身体继续前压，尾部抬高，翼面翻转，烟尘扩散。约 5.7–6.1 秒蹬地振翼，尾部拖后离场。镜头偏后，翼面和烟尘遮住部分足部，无法逐爪确认接触时刻。
+
+**双帧改编，后续沿用于 v004。** 转成朝右侧视。03 前爪张开撑地，后腿和尾尖向后拖。04 前爪基本留在原位，屈肘沉肩，后足收至腹下，尾部上甩。后足落地顺序是设计选择。先前向下卷尾的试稿保留在 source/03-curled-study.png。两帧均按单次群攻设计。制作过渡时还需统一指尖位置和尾部弧线。
+
+**预览范围。** 在根目录运行 `node tools/vfx/landing-close.mjs --v003` 重建。使用双敌战场截图合成，敌人和血条置于龙前。可切换模拟卡面和伤害数字，卡面会遮住部分后腿。交替展示仅看姿势，尚未制作连续动作、冲击特效或实机接入。参考视频时长不作为出牌等待时间。
+
+### 造型记录
+
+**[v012 无环星纹](../assets/character/dragon/design/v012/white-dragon.png)**。按用户要求去掉双翼椭圆环，侧面同步更新，保留四芒星和散星。已选定。
+
+**[v011 星空翼膜](../assets/character/dragon/design/v011/white-dragon.png)**。用户认可 v010 的银白平涂，要求在翼膜加入星空特征。本稿加深翼膜内侧，主翼采用 battle/v016 裙摆的椭圆轨迹和四芒星，沿翼面弧线散布大小星点。副翼星纹较疏。保留作有环对照，尚未接入游戏。
+
+**[v010 银白平涂](../assets/character/dragon/design/v010/white-dragon.png)**。用户希望整体更白、质感接近战斗立绘。以 v009 为底，参考 battle/v016 和人形设定的配色，头颈、胸腹和四肢改为暖白底与浅紫阴影。翼肋合并为较宽的色块，翼内侧和爪尖保留深紫。保留为素色对照。
+
+**[v009 正面与侧面](../assets/character/dragon/design/v009/white-dragon.png)**。用户要求暂不考虑人形龙角，重新按参考图生成。本稿仅使用用户提供的四张古龙截图，保留原图后掠骨角、低头姿势和层叠翼肋。银白与紫色沿用，暂去翼面星纹以观察轮廓。留作对照。
+
+**[v008 正面与侧面](../assets/character/dragon/design/v008/white-dragon.png) · [头部与龙角](../assets/character/dragon/design/v008/head.png)**。用户要求直接用参考图重画。全身按古龙正面、侧面和头部截图重新起稿，角形参考 battle/v016 和人形设定。近照强调外张角根、内收弧线和外挑尖端。近照的角根和颊鳞比全身稿更宽，尚待统一。
+
+**[v007 正面与侧面](../assets/character/dragon/design/v007/white-dragon.png) · [背侧展翼](../assets/character/dragon/design/v007/rear.png)**。按用户要求参考 battle/v016 的龙角。沿用 v006 头型，双角从眉骨上方长出，根部较宽，中段弯曲，尖端外挑，紫白斜纹交替。留作对照。
+
+**[v006 正面与侧面](../assets/character/dragon/design/v006/white-dragon.png) · [背侧展翼](../assets/character/dragon/design/v006/rear.png)**。用户指出 v005 头部太细长。按补充近照调整头脸比例，拓宽额头和颊部，缩短吻部比例，加厚下颌，保留低垂长颈和后掠双角。留作对照。
+
+**[v005 正面与侧面](../assets/character/dragon/design/v005/white-dragon.png)** 保留银白、淡紫平涂和主翼星纹。按参考重画低垂长颈、窄吻长角、外张前肘和长指爪。主翼向两侧展开，副翼向后压低。侧面朝左与参考一致。[背侧展翼](../assets/character/dragon/design/v005/rear.png)用于说明四翼分布，翼根位置是根据可见轮廓推定的。保留作头型对照。
+
+### 旧版造型与动作试作
+
+用户希望减少 v002 的细碎鳞甲，缩小前后肢长度差。[v003](../assets/character/dragon/design/v003/white-dragon.png) 试了极简色块，远侧副翼不清晰。[v004](../assets/character/dragon/design/v004/white-dragon.png) 保留较长后肢，肩背、腿和尾部改用大块甲片，保留骨冠、长爪和四翼。用户此前选定 v004，后续提出修订。 v002 分镜仅供动作参考。
+
+**用户选定的演出方向。** 储君在原位消失，白龙从天而降，落地后飞离，龙娘在原位重现。先确定完整龙形，延续战斗立绘的平涂质感。
+
+**[四翼白龙 v002](../assets/character/dragon/design/v002/white-dragon.png)**。用户偏好传统西幻古龙，同意参考兰斯桑克斯。依据[实机外形](https://game.3loumao.org/434193336)、[背侧造型](https://mail.creativeuncut.com/gallery-43/art/er-ancient-dragon-lansseax-backside.jpg)和[招式资料](https://eldenring.fandom.com/wiki/Ancient_Dragon_Lansseax)重新设计。长吻、骨冠、四翼和独立前爪配银白甲鳞，紫眼和翼膜星纹呼应人形。未提取原作模型或骨骼动画。参考图不进发布包。
+
+**[迫降六格分镜](../assets/character/dragon/design/v002/landing-board.png)** 按行从左向右读。人形散去、俯冲伸爪、双爪触地、屈肘沉肩、振翼离场、原位复归。第三格拟对应唯一一次伤害，第四格用身体下沉和翻石延续重量。制作时需缩短遮挡、确保血条和数字可读，并处理下一张牌提前打出时的人形复归。尚未制作动画或接入游戏。
+
+**迫降 v002 · 旧版巨龙近景。** 按用户意见减弱前大后小的透视。重绘[触地](../assets/vfx/crash-landing/v002/source/03.png)和[下沉](../assets/vfx/crash-landing/v002/source/04.png)。固定战场镜头和前爪落点，龙头始终出画。触地时后爪悬空，尾部下垂。随后屈肘、后爪落地、尾部上扬，翼根随肩背下沉才进入画面。
+
+[两帧合成](../assets/vfx/crash-landing/v002/compare.jpg) · [与旧版 B 交替对照](../design/GPT-crash-landing-v002.html)。沿用双敌截图和模拟出牌遮挡，尚未制作连续动画或接入游戏。后续需统一两帧爪趾、处理尾部翻转和近侧爪与敌人的遮挡。运行 node tools/vfx/landing-close.mjs 重建近景预览。
+
+**迫降 v001 · 旧版对照。** 按 v004 重绘透明关键帧 [03 触地](../assets/vfx/crash-landing/v001/source/03.png)和 [04 下沉](../assets/vfx/crash-landing/v001/source/04.png)。按两只前爪中心配准，屈肘时肩颈下沉、头部前探、尾尖上扬。爪趾轮廓和翼纹仍有帧间差异，制作中间帧时需统一。
+
+[交互对照](../design/GPT-crash-landing-v001.html) · [四格对照](../assets/vfx/crash-landing/v001/compare.jpg)。上排 A，下排 B，左触地、右下沉。B 比 A 大约 23%，翼面更多越出画面，低头时龙吻仍在右边界内。后续转向 v002 近景。使用 1280 × 720 双敌截图合成，暂将敌人和血条置于龙前，出牌卡面与数字仅模拟遮挡。两帧交替不代表正式速度。仓库根目录运行 node tools/vfx/landing-study.mjs 重建预览，依赖本地截图、原版卡图、Canvas、微软雅黑和 ImageMagick。
+
+**后续动作建议。** 体量确定后补俯冲、蹬地、振翼和尾部离场，做原速粗动画。落地时前爪固定，肩颈继续下沉，翼尖和尾部稍晚跟上。先看重量和轮廓，再加地裂、尘浪和震屏。下一次出牌或受击提前到来时优先恢复人形，余波可独立收尾。
+
+**源码与实测。** 0.114.0 储君 AttackAnimDelay 为 0.15 秒。迫降直接进入群攻，下砸在群攻前另有一次 Cast 和逐敌 NSpikeSplashVfx。0.2.5 下砸从施法开始入场，约 0.32 秒触地，迫降约 0.17 秒触地。两者均对齐原命中回调。
+
+**[早期对照 v001](../assets/character/dragon/design/v001/white-dragon.png)** 保留人形鬃毛、双色长角和结饰。
+
+两张牌均对全体造成一次伤害，原版共用脚底重击。已共用白龙坠击，落地力度一致。迫降生成碎屑，下砸临时降低力量，仍按各牌结算。
 
 <a id="shower"></a>
 ## 流星雨 v002 · 敌方区域连续落星
@@ -28,7 +151,7 @@
 <a id="meteor-cards"></a>
 ## 按画面表现划分攻击特效
 
-**用户决定**按牌在画面中的表现分组。打击、陨星、彗星、碰撞轨迹全部直接复用同一套 v021。0.2.2 已接入这四张和流星雨 v002，迫降另做。下表把已确定的选择和其余建议分开，覆盖[储君池 32 张攻击牌](10-card-motion.md#pool)。
+**用户决定**按牌在画面中的表现分组。打击、陨星、彗星、碰撞轨迹全部直接复用同一套 v021。0.2.2 已接入这四张和流星雨 v002，0.2.3 接入迫降 v011，0.2.5 下砸共用。下表把已确定的选择和其余建议分开，覆盖[储君池 32 张攻击牌](10-card-motion.md#pool)。
 
 分组先看玩家看到什么撞上目标，再看它如何移动、覆盖哪些敌人、命中几次。相同画面可以共用整套素材。主体相近、落点或节奏不同的牌可做变体。星辉、格挡、铸造、减益和生牌按实际结算另叠，不增加一次人物动作。升级默认随原牌，段数等变化读取实际结果。
 
@@ -47,11 +170,12 @@
 
 ### 其余 28 张 · 按主体和运动方式分组
 
-默认按组共用一套表现。表中逐牌列出的是结算差异和可选变化，不代表每张都要制作新动画。流星雨和迫降已确定分开，其余分组仍为建议。
+默认按组共用一套表现。表中逐牌列出的是结算差异和可选变化，不代表每张都要制作新动画。流星雨单独制作，迫降与下砸共用白龙，其余分组仍为建议。
 
 | 画面表现 | 卡牌 | 源码类 | 共用范围与区别 |
 |---|---|---|---|
-| 大范围坠地 | 迫降 | CrashLanding | 沿用陨石和碎岩，一次大范围落地覆盖敌阵。与碰撞轨迹都生成碎屑 |
+| 白龙坠击 | 迫降 | CrashLanding | 化龙落地覆盖敌阵，飞离后复归。生成碎屑 |
+| 白龙坠击 | 下砸 | CrushUnder | 共用迫降 v011，保留原版临时降力量 |
 | 流星雨 | 流星雨 | MeteorShower | 无轨道，敌方区域连续落星。多处爆炸共用一次发动，每敌一段，附虚弱、易伤 |
 | 星光命中 | 明耀打击 | ShiningStrike | 与太阳打击共用发光命中，得星和回抽牌堆顶另算 |
 | 星光命中 | 太阳打击 | SolarStrike | 与明耀打击共用，得星另算 |
@@ -64,7 +188,6 @@
 | 穿刺与钻入 | 新月长矛 | CrescentSpear | 单次贯穿。按持有星费牌增伤 |
 | 穿刺与钻入 | 天际钻头 | HeavenlyDrill | 可共用接触素材，钻入期间按实际段数命中 |
 | 重压与地裂 | 葬送 | Devastate | 单体重压，借用陨石地裂和余震 |
-| 重压与地裂 | 下砸 | CrushUnder | 全体下压，共用地裂，临时降力量另算 |
 | 王权重击 | 霸权 | Hegemony | 与决胜一击共用单次重击，下回合得能另算 |
 | 王权重击 | 决胜一击 | KnockoutBlow | 强化命中，符合击杀条件才得星 |
 | 拳踢 | 王者之拳 | KinglyPunch | 可与王者之踢共用接触反馈，拳形单独辨认 |

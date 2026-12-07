@@ -104,16 +104,18 @@ function paintedMeteor({g,at,fill,line,star,r,out,rand,slabs,mix},contact=null,o
   })
  }
  // Shallow, uneven lifted plates. Gaps are dark wedges with an intermittent lip.
- function ground(u,far){
+ function ground(u,far,layered=false,fadeTime=u){
   const p=out(u/145);
-  at(0,6,0,1-r(u,360,895),()=>{
-   // The offline arena is a single image. Reserve the feet of each test enemy
-   // and the neighbouring creature. In game this layer belongs behind actors.
-   g.beginPath();g.rect(-300,-55,600,120);
-   g.moveTo(-54,-53);g.lineTo(56,-53);g.lineTo(56,-3);
-   g.lineTo(-13,far?1:6);g.lineTo(-54,-2);g.closePath();
-   if(!far)g.rect(153,-50,110,66);
-   g.clip('evenodd');
+  at(0,6,0,1-r(fadeTime,360,895),()=>{
+   if(!layered){
+    // The offline arena is a single image. Reserve the feet of each test enemy
+    // and the neighbouring creature. In game this layer belongs behind actors.
+    g.beginPath();g.rect(-300,-55,600,120);
+    g.moveTo(-54,-53);g.lineTo(56,-53);g.lineTo(56,-3);
+    g.lineTo(-13,far?1:6);g.lineTo(-54,-2);g.closePath();
+    if(!far)g.rect(153,-50,110,66);
+    g.clip('evenodd');
+   }
    g.scale(.45+.55*p,.34+.66*p);
    shape('M-186 4L-122-7-82-6-63-15-13-10 20-15 68-10 88-14 115-5 171 0 131 7 91 8 56 19 8 16-23 24-58 16-113 15-98 10Z','#211b2bd9');
    shape('M-177 1L-110-9-72-6-88 0-128 0-99 3ZM-76-7L-57-21-22-12-37-5ZM43-9L81-21 110-8 81-4ZM90 3L131-6 159 1 117 4ZM-83 10L-49 4-33 15-90 13ZM34 12L72 5 99 7 58 15Z','#534957');

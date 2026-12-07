@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白龙迫降 · 落地姿势对照</title>
+<style>
+body{margin:0;background:#15141e;color:#f4edf8;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:22px 3vw}h1{font-size:24px;margin:0}small,p{color:#bcb4cc}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}button,label{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid #625b73;background:#262431;border-radius:7px;padding:7px 16px}
+button[aria-pressed=true]{background:#e3d5ff;color:#231e31}label{margin-left:8px}input{accent-color:#c9aaff}
+img{display:block;width:100%;height:auto;border-radius:6px}output{color:#dfc7ff}p{font-size:14px}
+</style>
+<main><small>储君　/　白龙 v012　/　迫降 v003</small><h1>双爪触地与屈肘下沉</h1>
+<nav><button id="m">旧版 v002</button><button id="l">新版 v003</button>
+<button id="first">03　触地</button><button id="last">04　下沉</button>
+<button id="loop">交替查看</button><label><input id="ui" type="checkbox">模拟出牌与伤害数字</label></nav>
+<img id="frame" width="1280" height="720" alt="白龙落地战场合成预览">
+<p><output id="status"></output>　左右键切帧。交替查看仅用于对照姿势。背景来自游戏截图，卡面和数字用于估计遮挡，血量保持截图原值。</p>
+<p>参考视频约 1.33 至 1.57 秒。观察后腿从向后悬伸到屈膝承重、尾部上扬，以及翼根进入画面的时机。两帧之间仍需补画过渡。</p></main>
+<script>
+const el=id=>document.getElementById(id),url=(size,pose,ui)=>'../assets/vfx/crash-landing/'+size+'/close'+'-0'+pose+(ui?'-ui':'')+'.png';
+let big=true,pose=3,timer=null;
+for(const s of ['v002','v003'])for(const p of [3,4])for(const u of [false,true])new Image().src=url(s,p,u);
+function show(){
+ el('frame').src=url(big?'v003':'v002',pose,el('ui').checked);
+ for(const [id,on] of Object.entries({l:big,m:!big,first:pose===3,last:pose===4,loop:!!timer}))el(id).setAttribute('aria-pressed',String(on));
+ el('status').value=(big?'v003 星空白龙':'v002 旧龙形')+' · '+(pose===3?'03 双爪触地':'04 屈肘下沉');
+ el('loop').textContent=timer?'停止交替':'交替查看';
+}
+function select(p){clearInterval(timer);timer=null;pose=p;show()}
+el('first').onclick=()=>select(3);el('last').onclick=()=>select(4);
+el('m').onclick=()=>{big=false;show()};el('l').onclick=()=>{big=true;show()};
+el('ui').onchange=show;
+el('loop').onclick=()=>{if(timer)return select(pose);timer=setInterval(()=>{pose=7-pose;show()},800);show()};
+onkeydown=e=>{if(e.key==='ArrowLeft')select(3);if(e.key==='ArrowRight')select(4)};
+show();
+</script></html>

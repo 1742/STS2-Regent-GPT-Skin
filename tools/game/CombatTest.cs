@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Nodes.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -72,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool landingTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANDING")=="1";
             bool rainTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RAIN")=="1";
             bool meteorTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_METEOR")=="1";
             async Task Play<T>(bool target=false,bool other=false) where T:CardModel {
@@ -96,6 +98,51 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(landingTest){
+                    // Keep incidental cursor tooltips out of the recording.
+                    NHoverTipSet.Clear();
+                    NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    var a=foes[0];var b=foes[1];
+                    foreach(var n in foes){await CreatureCmd.SetMaxHp(n,100);await CreatureCmd.SetCurrentHp(n,100);}
+                    foreach(bool upgraded in new[]{false,true}){
+                        await Add<CrushUnder>();
+                        if(upgraded)CardCmd.Upgrade(hand.Cards.OfType<CrushUnder>().Single());
+                        await Play<CrushUnder>();
+                        int expectedHp=upgraded?83:92,loss=upgraded?3:1;
+                        foreach(var enemy in foes){
+                            int strength=enemy.GetPowerAmount<StrengthPower>();
+                            GD.Print($"[test] crush upgraded={upgraded} hp={enemy.CurrentHp} strength={strength}");
+                            if(enemy.CurrentHp!=expectedHp||strength!=-loss||enemy.GetPowerAmount<CrushUnderPower>()!=loss)
+                                throw new Exception("Crush Under damage or temporary strength");
+                        }
+                    }
+                    if(BattleEffects.Events.Count(e=>e.Name=="crush spikes replaced")!=4||hand.Cards.OfType<Debris>().Any())
+                        throw new Exception("Crush Under effects");
+                    await Add<CrashLanding>();await Add<CrashLanding>();
+                    int before=hand.Cards.Count;
+                    await Play<CrashLanding>();
+                    int debris=hand.Cards.OfType<Debris>().Count();
+                    GD.Print($"[test] landing pair hp={a.CurrentHp},{b.CurrentHp} hand={hand.Cards.Count} debris={debris}");
+                    if(a.CurrentHp!=62||b.CurrentHp!=62||hand.Cards.Count!=CardPile.MaxCardsInHand||
+                       debris!=CardPile.MaxCardsInHand-before+1)throw new Exception("Pair damage or debris");
+                    await CreatureCmd.Kill(b);await Wait(.9);
+                    await Play<CrashLanding>();
+                    GD.Print($"[test] landing single hp={a.CurrentHp} debris={hand.Cards.OfType<Debris>().Count()}");
+                    if(a.CurrentHp!=41||hand.Cards.OfType<Debris>().Count()!=debris+1||
+                       BattleEffects.Events.Count(e=>e.Name.StartsWith("landing contact"))!=4||
+                       layer.FindChild("LandingField",true,false)!=null||layer.FindChild("LandingCaster",true,false)!=null||
+                       body.Modulate.A!=1||orb.Modulate.A!=1||layer.GetNode<Node2D>("Shadow").Modulate.A!=1)throw new Exception("Single or cleanup");
+                    await Play<DefendRegent>();
+                    if(hero.Block!=5)throw new Exception("Follow-up guard");
+                    PlayerCmd.EndTurn(player,false);
+                    for(int i=0;i<180&&a.GetPowerAmount<CrushUnderPower>()!=0;i++)await Wait(.1);
+                    await Wait(.6);
+                    if(a.GetPowerAmount<StrengthPower>()!=0||a.GetPowerAmount<CrushUnderPower>()!=0)
+                        throw new Exception("Temporary strength did not expire");
+                    GD.Print("[test] temporary strength restored");
+                    return;
+                }
                 if(rainTest){
                     var foes=combat.HittableEnemies.ToArray();
                     var a=foes[0];var b=foes[1];
@@ -175,6 +222,10 @@ internal static class CombatTest
                 var death=layer.GetNodeOrNull<Sprite2D>("Death");
                 string clip="idle";int index=-1;
                 if(death!=null){clip=death.Visible?"death":"gone";index=death.GetMeta("frame").AsInt32();}
+                else if(layer.FindChild("LandingField",true,false) is Sprite2D dragon){clip="landing";index=dragon.GetMeta("frame").AsInt32();
+                    if(layer.FindChild("LandingSky",true,false)!=null)throw new Exception("Unexpected landing night");
+                    if(index>=90&&(!body.Visible||!orb.Visible||body.Modulate.A!=1||orb.Modulate.A!=1))
+                        throw new Exception("Live idle missing on return");}
                 else if(action.Visible){clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();shown.Add(clip);}
                 else if(state.Call("get_num_tracks").AsInt32()>2 && state.Call("get_current",2).AsGodotObject()!=null)clip="hurt";
                 csv.WriteLine(FormattableString.Invariant($"{t:F4},{hero.CurrentHp},{hero.Block},{clip},{index},{orb.Position.X:F1},{orb.Position.Y:F1}"));
@@ -186,7 +237,8 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();
         }

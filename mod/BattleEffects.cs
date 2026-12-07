@@ -49,6 +49,7 @@ internal sealed partial class BattleEffects
             new Harmony("gpt.regent.cosmetic.strike").Patch(
                 AccessTools.Method(typeof(AttackCommand),nameof(AttackCommand.WithHitFx)),
                 prefix:new HarmonyMethod(typeof(BattleEffects),nameof(ReplaceImpact)));
+            try{PatchCrush();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Crush Under ",e);}
         }
         catch(Exception e){ GD.PushError("[GPTRegent] keeping original attack FX ",e); }
         try{PatchComet();}catch(Exception e){GD.PushError("[GPTRegent] keeping original comet ",e);}
@@ -68,6 +69,7 @@ internal sealed partial class BattleEffects
             }
             try{Strike.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock slash ",e);}
             try{Shower.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original shower ",e);}
+            try{Landing.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original landing ",e);}
             Active[actor.Entity]=new BattleEffects(actor.Entity,layer,body);
         }
         catch(Exception e){ GD.PushError("[GPTRegent] FX unavailable ",e); throw; }
@@ -100,10 +102,12 @@ internal sealed partial class BattleEffects
                 if(latest is CardPlayStartedEntry play && play!=lastPlay && death==null && play.CardPlay.Player.Creature==owner){
                     lastPlay=play;
                     if(Motions.Select(play.CardPlay.Card) is string clip){
+                        transformed?.Release();
                         var card=play.CardPlay.Card;
-                        if(card is not Comet || !cometPatched || !Strike.Ready)
+                        bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
+                        if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
                             motions.Play(clip,card is StrikeRegent or FallingStar or CollisionCourse or MeteorShower,card is MeteorShower);
-                        Trace("play "+clip+" "+play.CardPlay.Card.GetType().Name);
+                        Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                     }
                 }
                 if(latest is DamageReceivedEntry damage && damage.Receiver==owner && damage!=lastDamage)
@@ -155,6 +159,18 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(play.Card is CrashLanding or CrushUnder && vfx=="vfx/vfx_heavy_blunt"){
+                var landing=play.Card is CrashLanding ? host.StartLanding(play) : host.LandingFor(play);
+                if(landing!=null){
+                    __instance.WithHitVfxNode(_=>{
+                        try{if(host.playing.Contains(landing))landing.Contact();}
+                        catch(Exception e){GD.PushError("[GPTRegent] landing contact ",e);}
+                        return null;
+                    });
+                    vfx=null;
+                }
+                return;
+            }
             if(play.Card is MeteorShower && vfx=="vfx/vfx_attack_blunt" && Shower.Ready){
                 var enemies=NCombatRoom.Instance?.CreatureNodes.Where(n=>n.Entity.IsEnemy&&n.Entity.IsAlive).ToArray();
                 if(enemies is {Length:>0}){
@@ -209,6 +225,7 @@ internal sealed partial class BattleEffects
         var state=body.Call("get_animation_state").AsGodotObject();
         var previous=hurting?state.Call("get_current",2).AsGodotObject():null;
         double time=previous?.Call("get_track_time").AsDouble()??1;
+        transformed?.Release();
         motions.Clear();
         const string clip="hurt";
         state.Call("set_animation",clip,false,2);
@@ -240,6 +257,7 @@ internal sealed partial class BattleEffects
         if(!Active.TryGetValue(__instance.Entity,out var host)||!Live(host.body)||host.death!=null)return;
         try
         {
+            host.transformed?.Release();
             host.death=host.motions.StartDeath(host.layer);
             // The combat history is detached on defeat. Bind playback to the
             // sprite that travels with the character into the results screen.
@@ -259,6 +277,7 @@ internal sealed partial class BattleEffects
     {
         death?.QueueFree();death=null;
         layer.GetNode<Polygon2D>("Shadow").Modulate=Colors.White;
+        transformed?.Release();
         motions.Clear();
         Trace("death reset");
     }

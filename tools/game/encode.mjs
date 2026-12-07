@@ -8,7 +8,8 @@ const ff=path.resolve('.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-
 const times=fs.readFileSync(path.join(input,'times.txt'),'utf8').trim().split(/\s+/).map(Number);
 const meteor=fs.existsSync(path.join(input,'events.txt'))&&fs.readFileSync(path.join(input,'events.txt'),'utf8').includes('meteor contact')&&
  fs.readFileSync(path.join(input,'game.log'),'utf8').includes('[test] meteor passed');
-if(!times.length || times.at(-1)<(meteor?7:13) || times.some((t,i)=>!Number.isFinite(t)||(i&&t<=times[i-1])))throw Error('Incomplete capture');
+const landing=fs.existsSync(path.join(input,'events.txt'))&&fs.readFileSync(path.join(input,'events.txt'),'utf8').includes('landing contact');
+if(!times.length || times.at(-1)<(meteor||landing?7:13) || times.some((t,i)=>!Number.isFinite(t)||(i&&t<=times[i-1])))throw Error('Incomplete capture');
 const fps=times.length/times.at(-1)>40?60:25;
 fs.mkdirSync(out,{recursive:true});
 // Sample the nearest captured frame at each output timestamp. The bundled

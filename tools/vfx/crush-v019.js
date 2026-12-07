@@ -90,6 +90,8 @@ function crushMeteor(ctx,alternateSpray=null){
    })
   }
  }
+ // Allow other impacts to reuse the v021 contact layer without the meteor body.
+ if(alternateSpray)art.crystalBurst=spray;
  return art
 }
 if(typeof module!=='undefined')module.exports=crushMeteor;

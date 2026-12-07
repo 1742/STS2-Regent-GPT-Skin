@@ -11,7 +11,7 @@ func _initialize():
     for name in ["guard_back","guard_front"]:
         var sheet = "res://gpt_regent/" + name + ".sheet"
         assert(pack.add_file(sheet, ProjectSettings.globalize_path(sheet)) == OK)
-    for meteor in ["res://gpt_regent/meteor.tsv","res://gpt_regent/rain.tsv"]:
+    for meteor in ["res://gpt_regent/meteor.tsv","res://gpt_regent/rain.tsv","res://gpt_regent/landing.tsv"]:
         assert(pack.add_file(meteor, ProjectSettings.globalize_path(meteor)) == OK)
         for line in FileAccess.get_file_as_string(meteor).split("\n",false):
             var src = "res://gpt_regent/" + line.split("\t")[2]

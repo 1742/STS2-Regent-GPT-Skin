@@ -20,7 +20,7 @@ public static class Skin
                 Callable.From(() => Attach(creature)).CallDeferred();
         };
         BattleEffects.Init();
-        GD.Print("[GPTRegent] 0.2.2 palm rig, ten motions");
+        GD.Print("[GPTRegent] 0.2.5 palm rig, ten motions");
 #if COMBAT_TEST
         CombatTest.Start(tree);
 #endif

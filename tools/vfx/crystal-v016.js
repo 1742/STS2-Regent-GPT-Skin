@@ -18,9 +18,9 @@ function crystalMeteor(ctx,wide=false,crush=null){
    fill([[-119,5],[-33,-8],[-55,-24],[6,-13],[74,-24],[35,-7],[121,1],[9,10]],ink);
    fill([[-104,3],[-11,-6],[-33,-19],[6,-9],[59,-20],[26,-5],[102,0],[3,6]],white)
   });
-  plates.forEach(([root,h,dx,w,delay],i)=>{
+  (ctx.contactPlates || plates).forEach(([root,h,dx,w,delay,travel=1,fracture],i)=>{
    const age=u-delay;if(age<0)return;
-   const rise=out(r(age,-(delay?0:40),105+i%3*16)),breakAt=115+i%4*18;
+   const rise=out(r(age,-(delay?0:40),105+i%3*16)),breakAt=fracture ?? (115+i%4*18);
    const split=r(age,breakAt,breakAt+225),fade=flight?1-r(age-breakAt,269,482):1-r(split,.12,.89);
    const side=Math.sign(dx),tip=dx*rise,H=h*rise;
    // Two pieces share a diagonal fracture until the upper facet breaks free.
@@ -36,7 +36,7 @@ function crystalMeteor(ctx,wide=false,crush=null){
      // Preserve the v018 silhouette through lift. Only move the broken cap
      // onto a falling arc after it separates from the rooted facet.
      const t=age-breakAt,duration=230+rand(i+16)*74;
-     const rest=Math.min(15,H*.12),f=flight(t,duration,H*.5-rest,34+rand(i+54)*46,reach*.81);
+     const rest=Math.min(15,H*.12),f=flight(t,duration,H*.5-rest,34+rand(i+54)*46,reach*.81*travel);
      const size=1-.69*r(t,0,duration);
      g.translate(tip*.5+side*f.x,-rest-f.h);
      g.rotate(side*f.spin*(.85+i*.17));g.scale(size,size)
@@ -58,7 +58,7 @@ function crystalMeteor(ctx,wide=false,crush=null){
   for(let i=0;i<(wide?32:13);i++){
    const p=r(u,-15+i%5*9,265+rand(i)*223),side=i%2?1:-1;
    const d=side*(18+p*(79+rand(i+30)*123)*(wide?2.15:1)),h=(46+rand(i+57)*125)*(wide?1.38:1);
-   const age=u+(i<14?18:-i%5*13),f=flight?.(age,165+rand(i)*143,0,h*(i%6===0?.8:.27),145+rand(i+30)*214);
+   const age=u+(i<14?18:-i%5*13),f=flight?.(age,165+rand(i)*143,0,h*(i%6===0?.8:.27),(145+rand(i+30)*214)*(ctx.chipReach ?? 1));
    const spin=f?f.spin:p,alpha=f?r(age,0,12)*(1-r(age,170,381)):r(p,0,.06)*(1-r(p,.54,.94));
    at(f?side*(17+f.x):d,f?27-f.h:29-4*h*p*(1-p)+49*p*p,side*(.52+3*spin),alpha,()=>{
     const k=(.36+rand(i+8)*.69)*(wide?1.55:1);g.scale(k,k);

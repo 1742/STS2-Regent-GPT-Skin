@@ -5272,6 +5272,102 @@
           "sha256": "c387a7c939a04341a1aab7df11a0486f57233665113d2ecbac0f36586b31b4d1"
         }
       ]
+    },
+    {
+      "id": "vfx.strike",
+      "version": "v021",
+      "status": "approved",
+      "source": "单颗陨石。登记近远预览和共用战场、人物输入。",
+      "based_on": [
+        "character.rig@v028"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/strike/v021/near.mp4",
+          "sha256": "aac69bd577f71eef5a5b1319de3f7270eea27be722f3ac79b212439f2cd0a892"
+        },
+        {
+          "path": "assets/vfx/strike/v021/far.mp4",
+          "sha256": "c2483a26b43970c377ff3d881f9ec10e70859b37503115519456bcb2c037e7f4"
+        },
+        {
+          "path": "assets/vfx/strike/v007/arena.png",
+          "sha256": "9da9743a5401736deefc8b15aebfdbd2f00dd7d78f88cffb63986ad63c7e6f60"
+        },
+        {
+          "path": "assets/vfx/strike/v007/poses.png",
+          "sha256": "b05fadc57c8385af878fedb392269cab676cb90b8c40db3cd0fabee954468178"
+        }
+      ]
+    },
+    {
+      "id": "vfx.meteor-shower",
+      "version": "v002",
+      "status": "approved",
+      "source": "流星雨，敌阵区域连续落星。",
+      "based_on": [
+        "vfx.strike@v021"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/meteor-shower/v002/preview.mp4",
+          "sha256": "64106918aa0727834760be696b5640beaf71d5bcca906744319d28a94e622fea"
+        }
+      ]
+    },
+    {
+      "id": "character.dragon",
+      "version": "v012",
+      "status": "approved",
+      "source": "银白平涂白龙，星纹翼膜无环。",
+      "based_on": [
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/dragon/design/v012/white-dragon.png",
+          "sha256": "1e24b84ea5cb4eece4c9d1a8f2cda22a454ca474a2acdf050bec94da66f93d31"
+        }
+      ]
+    },
+    {
+      "id": "vfx.crash-landing",
+      "version": "v008",
+      "status": "approved",
+      "source": "白龙触地、下沉与起飞三张透明原画。",
+      "based_on": [
+        "character.dragon@v012"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/crash-landing/v008/source/03.png",
+          "sha256": "a06d7e3a0d299a22160f28b4b4267d9e07f2ade4811f7470f1751206c166c7e6"
+        },
+        {
+          "path": "assets/vfx/crash-landing/v008/source/04.png",
+          "sha256": "3f98ff13284e66d40faefdf324eb905f4f0a0c48f019d3c076996f57667d6a7c"
+        },
+        {
+          "path": "assets/vfx/crash-landing/v008/source/06.png",
+          "sha256": "b8a8a78ee0e217fee62141e2997d1a994952857c789b16c340306f3ccec6c410"
+        }
+      ]
+    },
+    {
+      "id": "vfx.crash-landing",
+      "version": "v011",
+      "status": "approved",
+      "source": "迫降与下砸共用，无夜色，结晶和地裂源自单颗陨石。实机直接淡入实时待机。",
+      "based_on": [
+        "vfx.crash-landing@v008",
+        "vfx.strike@v021"
+      ],
+      "files": [
+        {
+          "path": "assets/vfx/crash-landing/v011/preview.mp4",
+          "sha256": "f12f8f84a0054c356ea2cc98f427aa27619688239d80f422b330c7be8a614a70"
+        }
+      ]
     }
   ],
   "selections": [
@@ -5405,6 +5501,62 @@
         {
           "path": "assets/game/0.2.0/sweep.png",
           "sha256": "fa11c24b925a90abcc598f45e053591aa33d7bf1b57e4c37fe3c70357571d140"
+        }
+      ]
+    },
+    {
+      "id": "GPTRegent-0.2.5",
+      "use": {
+        "character.battle": "v016",
+        "character.rig": "v021",
+        "character.orrery": "v004",
+        "vfx.strike": "v021",
+        "vfx.guard": "v004",
+        "vfx.meteor-shower": "v002",
+        "character.dragon": "v012",
+        "vfx.crash-landing": "v011"
+      },
+      "motions": {
+        "idle": "v021",
+        "hurt": "v023",
+        "death": "v027",
+        "attack": "v028",
+        "guard": "v029",
+        "skill": "v031",
+        "power": "v032",
+        "command": "v033",
+        "dispatch": "v036",
+        "sweep": "v039"
+      },
+      "notes": "下砸和迫降共用白龙。独立离线档已验证临时力量、碎屑及复归。",
+      "files": [
+        {
+          "path": "assets/game/0.2.5/combat.jpg",
+          "sha256": "4cc8fa4e9f4b49de087aa1ebce1919e18fd86871e9c48a5daae355918b343b84"
+        },
+        {
+          "path": "assets/game/0.2.5/combat.mp4",
+          "sha256": "1d8adbf1df4e6259fc8341e7d3eacd92bbcb647f1089e3b52dd93b5cccb005e0"
+        },
+        {
+          "path": "assets/game/0.2.5/crush.gif",
+          "sha256": "9c1600fe77c24b6dc866ebb1427304b1f3dacc685f0c15c795719f88b18bf637"
+        },
+        {
+          "path": "assets/game/0.2.5/events.txt",
+          "sha256": "86cfe1e3d118837572604e2ffbfc0841b09891a863357f6a93272c1e67597b76"
+        },
+        {
+          "path": "assets/game/0.2.5/GPTRegent-0.2.5.zip",
+          "sha256": "ee75286814ebbe4db6b465cac6ee55b87a79a47e4676d3e868cf0d24009ac89f"
+        },
+        {
+          "path": "assets/game/0.2.5/motions.csv",
+          "sha256": "98fc5726b52816a7d7649021e195aa2afb0695304202f5feb513012e9fe16efa"
+        },
+        {
+          "path": "assets/game/0.2.5/regression.txt",
+          "sha256": "3185d73d68284680ec0e35ca90e6fda73b793eb3ff8cf47b6b3bee5659cd5adf"
         }
       ]
     }
