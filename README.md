@@ -4,6 +4,8 @@
 
 ## 当前状态 · 2026-12-07
 
+**君王之剑人物动作选定 [v039 收臂拂袖直掌版](assets/character/rig/v039/preview/sweep.gif)。** 空闲手收至胸前后向斜下方甩开，掌指全程伸直，另一手继续托住星象仪。仅离线预览。[手型对比](assets/character/rig/v039/preview/hand.gif) · [制作记录](docs/08-motion.md#v039)
+
 **储君号令选定 [v033 响指召令](assets/character/rig/v033/preview/snap.gif)。** 三种仆从牌共用 [v036 前指遣使抬手版](assets/character/rig/v036/preview/high.gif)。保留 v034 轻挥和 v035 低位前指作对照。仆从表现另做。[高度对比](assets/character/rig/v036/preview/height.gif) · [制作记录](docs/08-motion.md#v036)
 
 **已选定 v032「展臂觉醒」作为能力施放。** [原速](assets/character/rig/v032/preview/awaken.gif) · [战斗尺寸](assets/character/rig/v032/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v032)。采用 A＋D，展臂时双翼显现，收翼后星象仪回掌。仅离线预览，尚未接入游戏。
@@ -18,7 +20,7 @@
 
 **已选定 v023 加大尾摆版作为新版受击，破盾共用。** [原速](assets/character/rig/v023/preview/hurt.gif) · [慢放对照，左 v022 右 v023](assets/character/rig/v023/preview/compare.gif) · [战斗尺寸循环](assets/character/rig/v023/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v023)。基于 v021 待机，预览合成 v004 星象仪。游戏包未变。
 
-基础动作包括待机、受击、死亡。破盾共用受击，胜利不做独立动作。[动作分类与映射表](docs/10-card-motion.md)覆盖 91 张储君牌、5 张固定衍生或状态牌，另列 66 张无色池回退。单体与群体攻击已合并。当前规划 10 种主动作，已选定 9 种，仅剩君王之剑。三张号令牌共用一个动作，三张仆从牌共用另一个动作。储君池中 15 张共用翻掌立盾。25 张共用双手调星，16 张共用展臂觉醒。其他特殊牌以后再考虑。长处决另计。
+基础动作包括待机、受击、死亡。破盾共用受击，胜利不做独立动作。[动作分类与映射表](docs/10-card-motion.md)覆盖 91 张储君牌、5 张固定衍生或状态牌，另列 66 张无色池回退。单体与群体攻击已合并。当前规划 10 种主动作，已全部选定。三张号令牌共用一个动作，三张仆从牌共用另一个动作。储君池中 15 张共用翻掌立盾。25 张共用双手调星，16 张共用展臂觉醒。其他特殊牌以后再考虑。长处决另计。
 
 **掌心物件已选定八环星象仪，两主六辅。** [托掌待机](assets/character/orrery/v004/preview/idle.gif) · [星象仪放大](assets/character/orrery/v004/preview/detail.gif) · [选型与参数](docs/02-celestial-art.md#orrery-v004)。目前为离线合成。
 

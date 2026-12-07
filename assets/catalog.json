@@ -5160,6 +5160,118 @@
           "sha256": "356dd4f8107798a6de600a1e2549546629c4c1da41d658951d6f547b34533959"
         }
       ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v037",
+      "status": "study",
+      "source": "收臂拂袖原高度，保留作对照。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v037/preview/battle-size.gif",
+          "sha256": "9d92e2373a82568c66147dc8e5198bc31d5ef02d68f83df6d096c9020ed358d3"
+        },
+        {
+          "path": "assets/character/rig/v037/preview/sequence.png",
+          "sha256": "ba72a6af5a2fd32a8adc6448139c95440847fc6dffe39eb61252a3c1dee33323"
+        },
+        {
+          "path": "assets/character/rig/v037/preview/slow.gif",
+          "sha256": "f8f10df68de12079912ed37bd53c8fb544ad155d640cf963cf06413fa632995c"
+        },
+        {
+          "path": "assets/character/rig/v037/preview/sweep.gif",
+          "sha256": "624cdb9a1fbf3d959fd106b756ce94783978edd9005fbfef6d88dbd408d1f407"
+        },
+        {
+          "path": "assets/character/rig/v037/preview/sweep.mp4",
+          "sha256": "50dad43ba079c457e1f502456ffd7ef2d42559eaa8db3dcdcc4f0c3c6e6e0feb"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v038",
+      "status": "study",
+      "source": "收臂拂袖低位版，保留作手型对照。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027",
+        "character.rig@v037"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v038/preview/battle-size.gif",
+          "sha256": "06882413ab0070b7283dcf45211512599b97283abaa0494a0c68039e5f22ae12"
+        },
+        {
+          "path": "assets/character/rig/v038/preview/height.gif",
+          "sha256": "32f1674ba81b6fef32e255b5fff9eec855da7f7f6eda4f7286524ca50b37e140"
+        },
+        {
+          "path": "assets/character/rig/v038/preview/sequence.png",
+          "sha256": "e8768f5e58589383dc059bc0104ba4f9a02223e09b3d241fdbc48301edd6ac75"
+        },
+        {
+          "path": "assets/character/rig/v038/preview/slow.gif",
+          "sha256": "012f8540f1ac61cceb9170a6bed88a5df3deb75120f7e8c3c3df15db3353c95f"
+        },
+        {
+          "path": "assets/character/rig/v038/preview/sweep.gif",
+          "sha256": "b2bccbb66e6ab16ff76a54fe25755739742659d58867cbb7f539a7c2860c9569"
+        },
+        {
+          "path": "assets/character/rig/v038/preview/sweep.mp4",
+          "sha256": "92b895bb59592f56451ef39fc5a61186e8501840cf444386d7155156e242f0e2"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v039",
+      "status": "approved",
+      "source": "用户选定收臂拂袖直掌版。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027",
+        "character.rig@v038"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v039/preview/battle-size.gif",
+          "sha256": "1d4b37b3e0a37bbe4b97ea2e4f1d22ac702647e489fac06f87d2daca56541eb1"
+        },
+        {
+          "path": "assets/character/rig/v039/preview/hand.gif",
+          "sha256": "8afe30596eda88857b54688af11da1872ee487f9dcd9fedfb9fd5064f767f059"
+        },
+        {
+          "path": "assets/character/rig/v039/preview/sequence.png",
+          "sha256": "96b9b1d9c8353ca363d650f837b371e6825d7c20d448a8684e241dc10af84feb"
+        },
+        {
+          "path": "assets/character/rig/v039/preview/slow.gif",
+          "sha256": "903a46adbb9cb9e6f1b0e38846646169b0fd7ad3797b73c89db2cf1be95613ad"
+        },
+        {
+          "path": "assets/character/rig/v039/preview/sweep.gif",
+          "sha256": "5ae76447ef0a567bd9d1de60ec5e8ba6e98425ba59f64b7b0f7cea89e05126e4"
+        },
+        {
+          "path": "assets/character/rig/v039/preview/sweep.mp4",
+          "sha256": "c387a7c939a04341a1aab7df11a0486f57233665113d2ecbac0f36586b31b4d1"
+        }
+      ]
     }
   ],
   "selections": [

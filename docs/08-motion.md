@@ -583,3 +583,51 @@ node tools/rig/minions.mjs high
 node tools/rig/minions.mjs high --cycle
 python tools/rig/package_minions.py high
 ```
+
+## v037
+
+君王之剑人物动作「收臂拂袖」，按用户偏好的 B 方向试作，保留作高度对照。用户反馈游戏内已有独立漂浮模型，位置不固定、前摇短。本版只预览人物，未修改模型，尚未验证游戏内同步。
+
+[原速](../assets/character/rig/v037/preview/sweep.gif) · [三倍慢放](../assets/character/rig/v037/preview/slow.gif) · [关键帧](../assets/character/rig/v037/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v037/preview/battle-size.gif) · [50 fps 视频](../assets/character/rig/v037/preview/sweep.mp4)
+
+沿用 v021 待机、原手型、v027 遮挡修补和 v004 星象仪。脚底固定，托掌保持稳定。空闲手经过身前时缩短前臂的画面投影，袖口与手一起移动。短片先保留 0.6 秒待机，以下从起手计时。
+
+- 约 0.12 秒屈肘收手至胸前。
+- 约 0.15 至 0.31 秒向外甩开，手腕稍晚翻出。
+- 短暂停留后落臂，约 0.76 秒回位，发尾和衣摆约 0.96 秒接回待机。
+
+战斗尺寸预览沿 24 秒待机每两秒重复一次。重建依赖同 v032。
+
+```
+node tools/rig/sweep-v037.mjs
+node tools/rig/sweep-v037.mjs --cycle
+python tools/rig/package_v037.py
+```
+
+## v038
+
+收臂拂袖低位版，保留作手型对照。按用户要求压低甩开时的手臂，手向斜下方展开至腰侧，手腕上翻幅度减小。沿用 v037 的收臂起势、节奏和托掌动作。仅离线预览。
+
+[原速](../assets/character/rig/v038/preview/sweep.gif) · [左 v037、右 v038](../assets/character/rig/v038/preview/height.gif) · [慢放](../assets/character/rig/v038/preview/slow.gif) · [关键帧](../assets/character/rig/v038/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v038/preview/battle-size.gif) · [视频](../assets/character/rig/v038/preview/sweep.mp4)
+
+高度对比需要先生成 v037 短片帧。
+
+```
+node tools/rig/sweep-v037.mjs --low
+node tools/rig/sweep-v037.mjs --low --cycle
+python tools/rig/package_v037.py --low
+```
+
+## v039
+
+用户选定收臂拂袖直掌版。沿用 v038 的低位甩臂、节奏和托掌动作。空闲手使用新绘的并指手型，收臂、外甩和回落时手掌始终顺着前臂伸直。仅在待机交接时放松手指。仅离线预览，尚未验证游戏内同步。
+
+[原速](../assets/character/rig/v039/preview/sweep.gif) · [左 v038、右 v039](../assets/character/rig/v039/preview/hand.gif) · [慢放](../assets/character/rig/v039/preview/slow.gif) · [关键帧](../assets/character/rig/v039/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v039/preview/battle-size.gif) · [视频](../assets/character/rig/v039/preview/sweep.mp4)
+
+手型对比需要先生成 v038 短片帧。
+
+```
+node tools/rig/sweep-v037.mjs --straight
+node tools/rig/sweep-v037.mjs --straight --cycle
+python tools/rig/package_v037.py --straight
+```
