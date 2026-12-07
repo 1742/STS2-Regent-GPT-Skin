@@ -522,3 +522,64 @@ node tools/rig/awaken-v032.mjs
 node tools/rig/awaken-v032.mjs --cycle
 python tools/rig/package_v032.py
 ```
+
+## v033
+
+[并排比较响指和低位前指](../assets/character/rig/v035/preview/pair.gif)。抬手版见 [v036](#v036)。
+
+储君号令「响指召令」。用户选定此版。适用于下去！、冲锋！！、护驾！！！。
+
+[原速](../assets/character/rig/v033/preview/snap.gif) · [慢放](../assets/character/rig/v033/preview/slow.gif) · [关键帧](../assets/character/rig/v033/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v033/preview/battle-size.gif) · [视频](../assets/character/rig/v033/preview/snap.mp4)
+
+空闲手抬至肩侧并指，起手后约 0.48 秒弹开。指尖留一点短光，掌上星核随即亮起，约 1.04 秒落臂。借用 v007 捏指和弹开的两张手型，镜像后接到新版袖口。肩肘运动按新版托掌姿势重做。
+
+## v034
+
+仆从执行「轻挥遣使」。用户看过预览后改用前指方向，本版仅作对照。
+
+[原速](../assets/character/rig/v034/preview/wave.gif) · [慢放](../assets/character/rig/v034/preview/slow.gif) · [关键帧](../assets/character/rig/v034/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v034/preview/battle-size.gif) · [视频](../assets/character/rig/v034/preview/wave.mp4)
+
+沿用原手型。空闲手从身侧提起，手腕先落后于前臂，约 0.32 秒向外翻出，约 0.68 秒回落。星象仪继续悬浮。
+
+两版均以 battle/v016、rig/v021 和 orrery/v004 为底，沿用 v027 遮挡修补。短片前有 0.6 秒待机，慢放为三分之一速度。战斗尺寸沿连续 24 秒待机重复出牌。仅离线预览，未加仆从本体及逐牌特效，未导出独立 Spine 动作或接入游戏。
+
+重建依赖同 v032，响指另需本地 v007 的 pinch 和 release 手型。依次执行下列命令更新资产记录。
+
+```
+node tools/rig/minions.mjs snap
+node tools/rig/minions.mjs snap --cycle
+node tools/rig/minions.mjs wave
+node tools/rig/minions.mjs wave --cycle
+python tools/rig/package_minions.py snap
+python tools/rig/package_minions.py wave
+```
+
+## v035
+
+仆从执行「前指遣使」，保留作低位对照。按用户要求改为空闲手向前指。仆从打击、仆从俯冲、仆从捐躯共用，仅在实际打出时播放。储君号令沿用 v033。
+
+[原速](../assets/character/rig/v035/preview/point.gif) · [慢放](../assets/character/rig/v035/preview/slow.gif) · [关键帧](../assets/character/rig/v035/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v035/preview/battle-size.gif) · [视频](../assets/character/rig/v035/preview/point.mp4)
+
+空闲手屈肘经过腰前，食指伸直指向敌方，约 0.31 秒到位，短暂停留后收回，约 0.76 秒接回待机。托掌略抬，错开两侧袖口。前指手型按预览比例绘制，抬臂露出的腰侧沿用 v027 修补。星象仪继续运转。仅离线预览，未加仆从本体和逐牌特效，未接入游戏。
+
+并排预览需要先生成 v033 的短片帧和循环帧。其余依赖同 v034。
+
+```
+node tools/rig/minions.mjs point
+node tools/rig/minions.mjs point --cycle
+python tools/rig/package_minions.py point
+```
+
+## v036
+
+用户选定前指遣使抬手版作为仆从执行动作。按用户要求把前指手抬至胸前，沿用 v035 手型和出指、停顿、收手节奏。为分开两侧袖口，托掌随之上移，星象仪在抬落过程中更紧地跟随掌心。仅离线预览。
+
+[原速](../assets/character/rig/v036/preview/high.gif) · [左 v035、右 v036](../assets/character/rig/v036/preview/height.gif) · [慢放](../assets/character/rig/v036/preview/slow.gif) · [关键帧](../assets/character/rig/v036/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v036/preview/battle-size.gif) · [视频](../assets/character/rig/v036/preview/high.mp4)
+
+并排预览需先生成 v035 短片帧。
+
+```
+node tools/rig/minions.mjs high
+node tools/rig/minions.mjs high --cycle
+python tools/rig/package_minions.py high
+```

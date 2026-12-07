@@ -5010,6 +5010,156 @@
           "sha256": "93e9f5086fbb93f864d78b658e931f1cb9cd9f90929bc9c52e7b93451a914ebb"
         }
       ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v033",
+      "status": "approved",
+      "source": "用户选定储君号令「响指召令」。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027",
+        "character.rig@v007"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v033/preview/battle-size.gif",
+          "sha256": "e4a368b5b85a30c67e74d9d45cd939383117ee10032aa82c4553e0269ba839ab"
+        },
+        {
+          "path": "assets/character/rig/v033/preview/sequence.png",
+          "sha256": "26a7e27f2424e21751dc3965a19342b888b94d2bc7b247c56a403a5e97dcd400"
+        },
+        {
+          "path": "assets/character/rig/v033/preview/slow.gif",
+          "sha256": "cd692e85d0b3f861c54a465788445cb93f87a69eb77ae8284b42ef3fdb61c8f2"
+        },
+        {
+          "path": "assets/character/rig/v033/preview/snap.gif",
+          "sha256": "26b0855ff1f2bb564469737f7da7242a7605e331ad68fb5cff9fe9a60ce62210"
+        },
+        {
+          "path": "assets/character/rig/v033/preview/snap.mp4",
+          "sha256": "b02298325fc8493e38839b33d17a71a7dc403c2cced874439415c6c20d169299"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v034",
+      "status": "study",
+      "source": "仆从执行「轻挥遣使」，仅作对照。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v034/preview/battle-size.gif",
+          "sha256": "d8bfa5c217205e5a24e8ad2e0214bc8868c7064575250a32006c32c0fbc746fc"
+        },
+        {
+          "path": "assets/character/rig/v034/preview/pair.gif",
+          "sha256": "83f611a8e3b91927764c1890130b08bd23f316cbd18797ca72edd12ba88a30e5"
+        },
+        {
+          "path": "assets/character/rig/v034/preview/sequence.png",
+          "sha256": "d861edbb2a557241a14c304dcc2852fa6d8ae32f89b454b5cb5046addcb5cd3e"
+        },
+        {
+          "path": "assets/character/rig/v034/preview/slow.gif",
+          "sha256": "290f4aa8b63cb785f4027059779c03c36cfcf69d80ef0c3453eb65fdd7535284"
+        },
+        {
+          "path": "assets/character/rig/v034/preview/wave.gif",
+          "sha256": "84bb9afab7f9b9df79a3be8e2ef58643776e43554942316db408a6d6c3e2b0b6"
+        },
+        {
+          "path": "assets/character/rig/v034/preview/wave.mp4",
+          "sha256": "99cc5b2101d451abb80ca5ee289c86499075b050daf0251c22c32847cd06adc6"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v035",
+      "status": "study",
+      "source": "仆从执行「前指遣使」，保留作低位对照。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v035/preview/battle-size.gif",
+          "sha256": "5b3e80d765406936505c3d9d9aa1539c36c2533738526d3e1c4bd4637a86efd5"
+        },
+        {
+          "path": "assets/character/rig/v035/preview/pair.gif",
+          "sha256": "e3280cacc6370b3252f626b309a544b5d6495eb2d3f2aeaa47b17b6372f79b3e"
+        },
+        {
+          "path": "assets/character/rig/v035/preview/point.gif",
+          "sha256": "2275e6857cef3fae1c108653d3fbcbf29c2614e60df2f2b416d41dab737cfd07"
+        },
+        {
+          "path": "assets/character/rig/v035/preview/point.mp4",
+          "sha256": "4428022286e8cccb392e9cd6eee7037384c67c8bc4176915baa063d775b27a09"
+        },
+        {
+          "path": "assets/character/rig/v035/preview/sequence.png",
+          "sha256": "fec1e8fb036caf7f7eace1831d08e310d07e5b8acb836c9b8a17bc1f6ec5f42c"
+        },
+        {
+          "path": "assets/character/rig/v035/preview/slow.gif",
+          "sha256": "9c92631241fab6cff7d118eb3c7ebb38c50b8b31e5bfe19f8f99eec30b633b50"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v036",
+      "status": "approved",
+      "source": "用户选定仆从执行「前指遣使」抬手版。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027",
+        "character.rig@v035"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v036/preview/battle-size.gif",
+          "sha256": "56f0aaf1d09152ebf069def4792addf180498a6e28c5b4d535b1a2cf85e5f6b3"
+        },
+        {
+          "path": "assets/character/rig/v036/preview/height.gif",
+          "sha256": "68391f5f9a7df35fbc0b7918fdb07adf76f2d178a73dc834be6da5f6168397df"
+        },
+        {
+          "path": "assets/character/rig/v036/preview/high.gif",
+          "sha256": "73d8fcf60acfdc96a42f9dd8e04ee0c4f4536d9bdf16094571b62a40f4bcdbf3"
+        },
+        {
+          "path": "assets/character/rig/v036/preview/high.mp4",
+          "sha256": "84df0628968bd79eca462965ea684c45c77fd759cece3bfd2075f86cb7220fdf"
+        },
+        {
+          "path": "assets/character/rig/v036/preview/sequence.png",
+          "sha256": "7e4206534d1dc887a1297ed4ff9bbc4a22bb60d36175ba796ad92b5122e844e8"
+        },
+        {
+          "path": "assets/character/rig/v036/preview/slow.gif",
+          "sha256": "356dd4f8107798a6de600a1e2549546629c4c1da41d658951d6f547b34533959"
+        }
+      ]
     }
   ],
   "selections": [
