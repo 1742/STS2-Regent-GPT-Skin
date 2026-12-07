@@ -4863,6 +4863,81 @@
           "sha256": "7d46e0b4edbcb597df51985a3989ce61e98812386895dab517ef34690c60c967"
         }
       ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v029",
+      "status": "approved",
+      "source": "用户选定主动防御 v029 翻掌立盾。基于 v021 托掌待机，八环依次对齐后恢复。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v029/preview/battle-size.gif",
+          "sha256": "d81cf21b2c0e9f05db2192d6a77f38b2382dae3e20d83f64742c81984c9a7687"
+        },
+        {
+          "path": "assets/character/rig/v029/preview/guard.gif",
+          "sha256": "3c526119210d91b083bafee54a968b05d2fa51d17980c480b824903f2b68b0bd"
+        },
+        {
+          "path": "assets/character/rig/v029/preview/guard.mp4",
+          "sha256": "a7b8321f9b533c1641adf409909cd4c29b7e0ba10f719afce2247e28e6503a84"
+        },
+        {
+          "path": "assets/character/rig/v029/preview/sequence.png",
+          "sha256": "2cca45c9f415c47e74a568caabb07f93e4d959756b99e0a15b831099fa563398"
+        },
+        {
+          "path": "assets/character/rig/v029/preview/slow.gif",
+          "sha256": "5304a9862629693d2789af1fdce141f9542e02916663862b146507ae2cd1c776"
+        }
+      ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v030",
+      "status": "study",
+      "source": "翻掌立盾手型修订，仅保留对照。用户选定 v029。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v029"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v030/preview/battle-size.gif",
+          "sha256": "fa44722ee15bb746fae7ace5a576920f23b46cd2526fb9be1ec881bbe76e7216"
+        },
+        {
+          "path": "assets/character/rig/v030/preview/compare.gif",
+          "sha256": "46350b59b4d23f23bf2cf5c50e5ec0059cf3d4967c5797b20bb0b2f649680031"
+        },
+        {
+          "path": "assets/character/rig/v030/preview/compare.png",
+          "sha256": "b48691294264f2e2a339d4fe5a1dece285e57584e94c6b5e9e98f8431528301d"
+        },
+        {
+          "path": "assets/character/rig/v030/preview/guard.gif",
+          "sha256": "74419c1b90599246bffba0629d7fe1bf9bbedaf6f12de9168d51989a80aaadd2"
+        },
+        {
+          "path": "assets/character/rig/v030/preview/guard.mp4",
+          "sha256": "aa7637e6cf314966c518e1d4f64936aba90a33bb3222706e3c3f5e97df363e37"
+        },
+        {
+          "path": "assets/character/rig/v030/preview/sequence.png",
+          "sha256": "b5bd0b49a5953efb93b41036152215fad945c0d592754f4c71da81783d4427a5"
+        },
+        {
+          "path": "assets/character/rig/v030/preview/slow.gif",
+          "sha256": "dfd73e3457f3a66202e53a8b9aef79ab5105f33586699d08a7c702cd7e9e50c3"
+        }
+      ]
     }
   ],
   "selections": [

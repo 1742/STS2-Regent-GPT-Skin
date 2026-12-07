@@ -5,7 +5,7 @@ function star(g,x,y,r,color){
  g.beginPath();for(let i=0;i<8;i++){const a=i*tau/8,s=i%2?.29:1;g.lineTo(x+Math.cos(a)*s*r*.78,y+Math.sin(a)*s*r)}
  g.closePath();g.fillStyle=color;g.fill();
 }
-export function orb(t,count,primary=count,breakup=0){
+export function orb(t,count,primary=count,breakup=0,alignment=null){
  const quiet=primary<count;
  const c=C(288,288),g=c.getContext('2d');g.scale(4,4);g.translate(36,36);
  const u=t*tau/24,items=[];
@@ -23,7 +23,17 @@ export function orb(t,count,primary=count,breakup=0){
   rings.push([r,phase+.46*Math.sin(rate*u+phase),1.08+.56*Math.cos(rate*u-phase),
    (i%2?1:-1)*(2+i%4)*u+phase,i%3===1?'#e2ccff':'#ffdf9e',i%3===1?'#9479ae':'#ab815e']);
  }
- for(const [index,[r,a,b,spin,lit,dim]] of rings.slice(0,count).entries()){
+ for(const [index,ring] of rings.slice(0,count).entries()){
+  let [r,a,b,spin,lit,dim]=ring;
+  // Shield pose. Keep the same eight orbits, gaps and beads through the turn.
+  // Fixed angle branches avoid a half-turn jump as the idle phase advances.
+  const lock=alignment?.[index]??0;
+  if(lock){
+   const order=[0,3,6,2,5,7,1,4][index];
+   r+=(25-2.48*order-r)*lock;
+   a+=(([-.5,.5,.5,.5,1.5,2.5,3.5,3.5][index]*Math.PI)-a)*lock;
+   b+=(Math.acos(.52)-b)*lock;
+  }
   const fine=index>=primary;
   const loss=Math.min(1,Math.max(0,breakup*2.5-(count-1-index)*.21));
   if(loss>=1)continue;
@@ -32,16 +42,17 @@ export function orb(t,count,primary=count,breakup=0){
    return [x*Math.cos(a)-y*Math.cos(b)*Math.sin(a),x*Math.sin(a)+y*Math.cos(b)*Math.cos(a),y*Math.sin(b)];
   }
   for(let j=0;j<144;j++){
-   if(fine&&((j+index*11)%72)>39)continue;
-   if(j<5||j>138||Math.abs(j-72)<3)continue;
+   if(fine&&((j+index*11)%72)>39+32*lock)continue;
+   if(j<5*(1-lock)||j>143-5*(1-lock)||Math.abs(j-72)<3*(1-lock))continue;
    if(loss>0&&((j*37+index*17)%149)/149<loss)continue;
    const p=point(j*tau/144),q=point((j+1)*tau/144),z=(p[2]+q[2])/2;
-   items.push([z,()=>{g.lineCap='round';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.strokeStyle=fine?(z>0?'#c3a277':'#79677b'):(z>0?lit:dim);g.lineWidth=fine ? .84 : (z>0?1.48:1.12);g.stroke()}]);
+   items.push([z,()=>{g.lineCap='round';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.strokeStyle=fine?(z>0?'#c3a277':'#79677b'):(z>0?lit:dim);g.lineWidth=(fine ? .84 : (z>0?1.48:1.12))*(1-.23*lock);g.stroke()}]);
   }
   if(fine||loss>.65)continue;
   const [x,y,z]=point(0);items.push([z,()=>{g.beginPath();g.arc(x,y,2.55,0,tau);g.fillStyle='#5a4250';g.fill();g.beginPath();g.arc(x,y,1.95,0,tau);g.fillStyle=lit;g.fill()}]);
  }
- items.push([quiet?30:0,()=>{star(g,0,0,13,'#8c5939');star(g,0,0,12,'#ffd071');star(g,0,0,8.8,'#fffcec')}]);
+ const core=1-.44*(alignment?.[0]??0);
+ items.push([quiet?30:0,()=>{star(g,0,0,13*core,'#8c5939');star(g,0,0,12*core,'#ffd071');star(g,0,0,8.8*core,'#fffcec')}]);
  for(const [,paint] of items.sort((a,b)=>a[0]-b[0]))paint();
  return c;
 }

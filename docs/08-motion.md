@@ -444,3 +444,40 @@ node tools/rig/crush-v028.mjs
 node tools/rig/crush-v028.mjs --cycle
 python tools/rig/package_v028.py
 ```
+
+## v029
+
+2026-12-07，用户选定 v029「翻掌立盾」作为主动防御，采用 A 翻掌立盾与 D 拨环成盾的组合。保留 v030 对照。这里预览主动出牌，挡住敌人攻击和破盾另按[逐牌映射](10-card-motion.md)处理。
+
+[原速视频](../assets/character/rig/v029/preview/guard.mp4) · [原速动图](../assets/character/rig/v029/preview/guard.gif) · [上身三倍慢放](../assets/character/rig/v029/preview/slow.gif) · [战斗尺寸循环](../assets/character/rig/v029/preview/battle-size.gif) · [八帧对照](../assets/character/rig/v029/preview/sequence.png)
+
+- 在 battle/v016、rig/v021 待机上叠加抬臂、翻腕、展指和回收。手型按腕部坐标绘制，原始骨骼与图集不变。脚部保持原位。
+- orrery/v004 从掌心上方移到掌前。两主六辅由外向内依次转到同一平面，补齐弧段，保留主环星点和中央四芒星。盾面按侧视投影显示，宽约为高的 52%，外径约为待机的 1.72 倍。松手时各环错开，接回当前待机相位。
+- 从起手算，约 0.39 秒全部对齐，0.65 秒开始解除，1.16 秒星象仪回位，1.38 秒人物附加动作结束。原速短片前 0.8 秒为待机。战斗尺寸版走满 24 秒循环，每 3 秒演示一次。
+- 仅离线合成，无额外护盾贴图、逐卡特效或受击反馈。未导出 Spine 包，未验证游戏内出牌节奏。共享星象仪绘制函数新增可选排列参数，关闭时抽查 48 个相位、3 档解体程度，144 张均与修改前一致。
+
+重建使用与 v028 相同的依赖。
+
+```
+node tools/rig/guard-v029.mjs
+node tools/rig/guard-v029.mjs --cycle
+python tools/rig/package_v029.py
+```
+
+## v030
+
+2026-12-07，用户希望翻掌立盾伸出的手更接近立绘。v030 沿用 v029 的身体动作、八环排列和节奏，只重绘翻腕过程中的手。用户选回 v029，v030 仅供对照。仍为离线合成，未接入游戏。
+
+[手部放大，左 v029 右 v030](../assets/character/rig/v030/preview/compare.png) · [翻腕对照慢放](../assets/character/rig/v030/preview/compare.gif) · [原速视频](../assets/character/rig/v030/preview/guard.mp4) · [原速动图](../assets/character/rig/v030/preview/guard.gif) · [上身慢放](../assets/character/rig/v030/preview/slow.gif) · [战斗尺寸](../assets/character/rig/v030/preview/battle-size.gif)
+
+参照 v021 原手的肤色、指尖和暖色分面，用连续轮廓表现指间遮挡，补上拇指根部、掌侧和腕部的阴影。翻腕时插值手型并按袖口裁切。静态对照按四倍分辨率重新渲染第 62 帧，便于检查轮廓。实际战斗尺寸以小图为准。
+
+重建对照需要 v029 的前 150 帧，缺失时先运行上一节第一条命令。
+
+```
+node tools/rig/guard-v029.mjs --v030
+node tools/rig/guard-v029.mjs --v030 --cycle
+node tools/rig/guard-v029.mjs --detail
+node tools/rig/guard-v029.mjs --v030 --detail
+python tools/rig/package_v029.py --v030
+```
