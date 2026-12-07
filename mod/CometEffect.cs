@@ -12,8 +12,9 @@ namespace GPTRegent;
 
 internal sealed partial class BattleEffects
 {
-    // Only wrap missiles created inside Comet and Guiding Star. Keep the original node alive
+    // Only wrap missiles created inside the three matching cards. Keep the original node alive
     // for its wait and shake, leaving other users of the factory untouched.
+    private CardPlay? bombardment;
     private static bool cometPatched;
     private static void PatchComet(){
         PatchMissile(typeof(Comet));
@@ -27,15 +28,31 @@ internal sealed partial class BattleEffects
     }
     private static IEnumerable<CodeInstruction> WrapMissile(IEnumerable<CodeInstruction> instructions,MethodBase original){
         var play=AccessTools.GetDeclaredFields(original.DeclaringType!).Single(f=>f.FieldType==typeof(CardPlay));
-        var create=AccessTools.Method(typeof(NSmallMagicMissileVfx),"Create");
+        var large=original.DeclaringType!.DeclaringType==typeof(Bombardment);
+        var create=AccessTools.Method(large?typeof(NLargeMagicMissileVfx):typeof(NSmallMagicMissileVfx),"Create");
         var code=instructions.ToList();
         int index=code.FindIndex(i=>i.Calls(create));
         if(index<0||code.Count(i=>i.Calls(create))!=1)throw new MissingMethodException("Card missile");
         code.InsertRange(index+1,new[]{
             new CodeInstruction(OpCodes.Ldarg_0),new CodeInstruction(OpCodes.Ldfld,play),
-            new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(BattleEffects),nameof(ReplaceMissile)))
+            new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(BattleEffects),large?nameof(ReplaceLarge):nameof(ReplaceMissile)))
         });
         return code;
+    }
+    private static NLargeMagicMissileVfx? ReplaceLarge(NLargeMagicMissileVfx? missile,CardPlay play){
+        try{
+            if(missile!=null&&play.Card is Bombardment&&Strike.Ready&&play.Target is {} target&&
+                Active.TryGetValue(play.Player.Creature,out var host)&&Live(host.layer)&&host.death==null&&
+                NCombatRoom.Instance?.GetCreatureNode(target) is {} victim&&Live(victim)){
+                var fx=new Strike(host,victim);
+                host.playing.Add(fx);
+                fx.Hit(target);
+                host.bombardment=play;
+                missile.Hide();
+                Trace("bombardment missile hidden");
+            }
+        }catch(Exception e){GD.PushError("[GPTRegent] bombardment ",e);}
+        return missile;
     }
     private static NSmallMagicMissileVfx? ReplaceMissile(NSmallMagicMissileVfx? missile,CardPlay play){
         try{

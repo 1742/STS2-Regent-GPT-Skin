@@ -30,11 +30,14 @@ internal sealed partial class BattleEffects
         // only values we still own, including on combat exit or interruption.
         private static readonly Dictionary<Control,(int Original,int Count)> raised=new();
         private readonly List<Control> bars=new();
-        protected void ShowBars(){
+        protected void ShowBars(bool intents=false){
             if(NCombatRoom.Instance is not {} room)return;
             foreach(var actor in room.CreatureNodes){
-                var bar=actor.GetNodeOrNull<Control>("%HealthBar");
-                if(!Live(bar)||bar!.ZIndex>2)continue;
+                Raise(actor.GetNodeOrNull<Control>("%HealthBar"));
+                if(intents)Raise(actor.IntentContainer);
+            }
+            void Raise(Control? bar){
+                if(!Live(bar)||bar!.ZIndex>2)return;
                 var state=raised.GetValueOrDefault(bar,(bar.ZIndex,0));
                 raised[bar]=(state.Item1,state.Item2+1);
                 bars.Add(bar);bar.ZIndex=2;

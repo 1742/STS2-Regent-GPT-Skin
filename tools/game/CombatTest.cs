@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool riftTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RIFT")=="1";
             bool starTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STAR")=="1";
             bool landingTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANDING")=="1";
             bool rainTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RAIN")=="1";
@@ -84,6 +85,19 @@ internal static class CombatTest
                 int before=CombatManager.Instance.History.CardPlaysFinished.Count();
                 GD.Print("[test] request ",card.Id.Entry);
                 if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
+                if(riftTest&&card is PhotonCut){
+                    var ui=MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.Hand;
+                    for(int i=0;i<100&&!ui.IsInCardSelection;i++)await Wait(.05);
+                    if(!ui.IsInCardSelection)throw new Exception("No Photon Cut selection");
+                    await Wait(.55);
+                    var holder=ui.ActiveHolders.First();
+                    var selected=holder.CardNode?.Model??throw new Exception("Missing selected card");
+                    ui.Call("SelectCardInSimpleMode",holder);
+                    ui.Call("CheckIfSelectionComplete");
+                    await Wait(.6);
+                    if(player.PlayerCombatState!.DrawPile.Cards.First()!=selected)throw new Exception("Photon top card");
+                    GD.Print("[test] rift put back ",selected.Id.Entry);
+                }
                 for(int i=0;i<100 && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
                 await Wait(2.1);
@@ -105,6 +119,40 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(riftTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    foreach(var n in foes){await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);}
+                    await PlayerCmd.GainStars(10,player);
+                    int stars=player.PlayerCombatState!.Stars;
+                    int initial=hand.Cards.Count;
+                    await Add<PhotonCut>();await Play<PhotonCut>(true);
+                    if(foes[0].CurrentHp!=190||hand.Cards.Count!=initial)throw new Exception("Photon damage or draw");
+                    GD.Print("[test] rift photon hp=",foes[0].CurrentHp);
+                    await Add<GammaBlast>();await Play<GammaBlast>(true);
+                    if(foes[1].CurrentHp!=187||foes[1].GetPowerAmount<WeakPower>()!=2||
+                       foes[1].GetPowerAmount<VulnerablePower>()!=2||player.PlayerCombatState.Stars!=stars-3)
+                        throw new Exception("Gamma damage, debuffs or cost");
+                    GD.Print("[test] rift gamma hp=187 weak=2 vulnerable=2 cost=3");
+                    await Add<Bombardment>();
+                    var bomb=hand.Cards.OfType<Bombardment>().Single();
+                    await Play<Bombardment>(true);
+                    if(foes[0].CurrentHp!=172||bomb.Pile?.Type!=PileType.Exhaust)throw new Exception("Manual bombardment");
+                    GD.Print("[test] rift bombardment hp=172 exhausted");
+                    PlayerCmd.EndTurn(player,false);
+                    for(int i=0;i<240&&BattleEffects.Events.Count(e=>e.Name=="bombardment blunt replaced")<2;i++)await Wait(.1);
+                    await Wait(2);
+                    GD.Print("[test] rift after next turn hp=",foes[0].CurrentHp,",",foes[1].CurrentHp);
+                    if(BattleEffects.Events.Count(e=>e.Name=="bombardment missile hidden")!=2||
+                       BattleEffects.Events.Count(e=>e.Name=="bombardment blunt replaced")!=2||
+                       BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=2||
+                       BattleEffects.Events.Count(e=>e.Name.StartsWith("rift contact"))!=2||
+                       foes.Sum(n=>n.CurrentHp)>=359||bomb.Pile?.Type!=PileType.Exhaust||layer.FindChild("RiftSky",true,false)!=null||
+                       layer.FindChild("Meteor",true,false)!=null||!body.Visible||!orb.Visible||action.Visible)
+                        throw new Exception("Replay, count or cleanup");
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(starTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     foreach(var n in combat.HittableEnemies.ToArray()){await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);}
@@ -263,7 +311,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();
