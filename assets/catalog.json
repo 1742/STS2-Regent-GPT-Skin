@@ -4972,6 +4972,44 @@
           "sha256": "0845531a3efdcf38c24e4e2ec38ec84c50d99ed9094cd9edf75694da9080ff23"
         }
       ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v032",
+      "status": "approved",
+      "source": "用户选定能力施放 v032 展臂觉醒。双翼展开，星象仪离掌上浮后归位。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v032/preview/awaken.gif",
+          "sha256": "9ed4f8d98ec9abcfe33e85265056d4a0b71597852b098c03c144a2f34e5f6d3b"
+        },
+        {
+          "path": "assets/character/rig/v032/preview/awaken.mp4",
+          "sha256": "1de7648e63d8ad817587f91d291a14e8b1e31c1984496cbe5efa334bcc93ee1d"
+        },
+        {
+          "path": "assets/character/rig/v032/preview/battle-size.gif",
+          "sha256": "9066d6deac1e98f35e9b140423579534a819d1054b7575bd8413f693aac38a6d"
+        },
+        {
+          "path": "assets/character/rig/v032/preview/peak.png",
+          "sha256": "11e4ea50ce2566a2eac9c6fc6e8d13d5d5ca40ab0314e56779f9a5160d28677c"
+        },
+        {
+          "path": "assets/character/rig/v032/preview/sequence.png",
+          "sha256": "61109e4bca3a9aa5912b24d2c758ef414f8673bdbbdf417bdcc62746653eb977"
+        },
+        {
+          "path": "assets/character/rig/v032/preview/slow.gif",
+          "sha256": "93e9f5086fbb93f864d78b658e931f1cb9cd9f90929bc9c52e7b93451a914ebb"
+        }
+      ]
     }
   ],
   "selections": [

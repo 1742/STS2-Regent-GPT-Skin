@@ -499,3 +499,26 @@ node tools/rig/tune-v031.mjs
 node tools/rig/tune-v031.mjs --cycle
 python tools/rig/package_v031.py
 ```
+
+## v032
+
+用户选定 A＋D「展臂觉醒」作为能力施放。施放时展开隐藏的双翼，采用银紫翼骨、半透明翼膜和星图细线。已验证离线预览。
+
+[原速](../assets/character/rig/v032/preview/awaken.gif) · [50 fps 视频](../assets/character/rig/v032/preview/awaken.mp4) · [三倍慢放](../assets/character/rig/v032/preview/slow.gif) · [全展](../assets/character/rig/v032/preview/peak.png) · [关键帧](../assets/character/rig/v032/preview/sequence.png) · [24 秒战斗尺寸](../assets/character/rig/v032/preview/battle-size.gif)
+
+沿用 battle/v016、rig/v021 待机和 orrery/v004，借用 v027 遮挡修补。展臂时近侧手掌暂借另一侧掌型镜像。脚底固定，头发、裙摆和尾巴跟随展开稍晚摆动。
+
+以起手为零点，短片前有 0.8 秒待机。
+
+- 起手低头闭眼、收肩，星象仪离掌上浮。
+- 约 0.3 秒开始向两侧展臂、抬胸。翼根先显形，两翼略微错开，翼膜随后撑开。
+- 约 0.72 秒展至最宽，睁眼短停。星象仪悬在角与远翼之间。
+- 约 1 秒起收翼、落臂，约 1.68 秒星象仪回掌，衣发和尾摆接回待机。
+
+未做逐牌常驻特效，未导出独立 Spine 动作或接入游戏。重建依赖同 v031。
+
+```
+node tools/rig/awaken-v032.mjs
+node tools/rig/awaken-v032.mjs --cycle
+python tools/rig/package_v032.py
+```
