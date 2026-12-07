@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool starTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STAR")=="1";
             bool landingTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANDING")=="1";
             bool rainTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RAIN")=="1";
             bool meteorTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_METEOR")=="1";
@@ -86,6 +87,12 @@ internal static class CombatTest
                 for(int i=0;i<100 && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
                 await Wait(2.1);
+                if(starTest&&victim!=null){
+                    int hits=card is CelestialMight?card.DynamicVars.HitCount.IntValue:1;
+                    GD.Print($"[test] star {card.Id.Entry} hp={prior}->{victim.CurrentHp} hits={hits} stars={player.PlayerCombatState!.Stars}");
+                    if(prior-victim.CurrentHp!=hits*card.DynamicVars.Damage.IntValue||layer.FindChild("StarSky",true,false)!=null)
+                        throw new Exception("Star damage or cleanup "+card.Id.Entry);
+                }
                 if(meteorTest&&victim!=null){
                     GD.Print("[test] strike HP ",prior," -> ",victim.CurrentHp);
                     if(prior-victim.CurrentHp!=6||layer.FindChild("Meteor",true,false)!=null)throw new Exception("Strike damage or cleanup");
@@ -98,6 +105,25 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(starTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    foreach(var n in combat.HittableEnemies.ToArray()){await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);}
+                    await PlayerCmd.GainStars(10,player);
+                    int stars=player.PlayerCombatState!.Stars;
+                    await Add<ShiningStrike>();await Play<ShiningStrike>(true);
+                    await Add<SolarStrike>();await Play<SolarStrike>(true);
+                    if(player.PlayerCombatState.Stars<=stars)throw new Exception("Missing star gain");
+                    await Add<MakeItSo>();await Play<MakeItSo>(true);
+                    await Add<GuidingStar>();await Play<GuidingStar>(true);
+                    if(hero.GetPowerAmount<DrawCardsNextTurnPower>()!=2)throw new Exception("Guiding draw");
+                    await Add<CelestialMight>();await Play<CelestialMight>(true);
+                    await Add<CelestialMight>();CardCmd.Upgrade(hand.Cards.OfType<CelestialMight>().Single());
+                    await Play<CelestialMight>(true);
+                    if(BattleEffects.Events.Count(e=>e.Name.StartsWith("star contact "))!=11||
+                       BattleEffects.Events.Count(e=>e.Name=="guiding missile hidden")!=1)throw new Exception("Star count");
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(landingTest){
                     // Keep incidental cursor tooltips out of the recording.
                     NHoverTipSet.Clear();
@@ -237,7 +263,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();

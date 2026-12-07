@@ -52,6 +52,7 @@ internal sealed partial class BattleEffects
             try{PatchCrush();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Crush Under ",e);}
         }
         catch(Exception e){ GD.PushError("[GPTRegent] keeping original attack FX ",e); }
+        try{PatchMissile(typeof(GuidingStar));}catch(Exception e){GD.PushError("[GPTRegent] keeping original Guiding Star ",e);}
         try{PatchComet();}catch(Exception e){GD.PushError("[GPTRegent] keeping original comet ",e);}
     }
 
@@ -67,6 +68,7 @@ internal sealed partial class BattleEffects
                 if(image.LoadPngFromBuffer(bytes)!=Error.Ok)throw new IOException(name);
                 Sheets.Add(name,ImageTexture.CreateFromImage(image));
             }
+            try{Starlight.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original stars ",e);}
             try{Strike.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock slash ",e);}
             try{Shower.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original shower ",e);}
             try{Landing.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original landing ",e);}
@@ -105,8 +107,9 @@ internal sealed partial class BattleEffects
                         transformed?.Release();
                         var card=play.CardPlay.Card;
                         bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
+                        bool star=card is ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
                         if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
-                            motions.Play(clip,card is StrikeRegent or FallingStar or CollisionCourse or MeteorShower,card is MeteorShower);
+                            motions.Play(clip,star||card is StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
                         Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                     }
                 }
@@ -159,6 +162,25 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(Starlight.Ready && play.Card is ShiningStrike or SolarStrike or MakeItSo or CelestialMight &&
+               vfx==(play.Card is SolarStrike?"vfx/vfx_attack_slash":"vfx/vfx_starry_impact") &&
+               play.Target is {} enemy && NCombatRoom.Instance?.GetCreatureNode(enemy) is {} node && Live(node)){
+                Starlight? volley=null;
+                __instance.WithAttackerFx(()=>{
+                    try{
+                        if(!Live(host.layer)||!Live(node))return null;
+                        if(volley==null||!host.playing.Contains(volley)){
+                            volley=new Starlight(host);
+                            host.playing.Add(volley);
+                        }
+                        if(play.Card is CelestialMight)host.motions.SustainVolley();
+                        volley.Launch(node);
+                    }catch(Exception e){GD.PushError("[GPTRegent] star launch ",e);}
+                    return null;
+                });
+                vfx=null;
+                return;
+            }
             if(play.Card is CrashLanding or CrushUnder && vfx=="vfx/vfx_heavy_blunt"){
                 var landing=play.Card is CrashLanding ? host.StartLanding(play) : host.LandingFor(play);
                 if(landing!=null){
