@@ -4830,6 +4830,39 @@
           "sha256": "8d341ceff469ddd4baf5eeda37cae6d271841066b467b06064df0d0bfa6c7223"
         }
       ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v028",
+      "status": "approved",
+      "source": "用户选定通用攻击 v028 握掌碎星。叠加 v021 待机，手型和八环破碎、重构离线合成。未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v028/preview/battle-size.gif",
+          "sha256": "a64f493c59d1fdfc99303681796d6d59e7a4e3a45ec62e3c96df8006e1609b30"
+        },
+        {
+          "path": "assets/character/rig/v028/preview/crush.gif",
+          "sha256": "818b784b25b429f29a65f29cb14ec2be7279e36d8f30d3a796ced0e8ec9c87a5"
+        },
+        {
+          "path": "assets/character/rig/v028/preview/crush.mp4",
+          "sha256": "6e0c44dbf5712d84957dc6597e867cfd6bb37e9cc7fff7515b83a3a499cb8cf3"
+        },
+        {
+          "path": "assets/character/rig/v028/preview/sequence.png",
+          "sha256": "2745070e9e90319203360f1297fd4fa2e282f92e790d62248686f5f46bcbb951"
+        },
+        {
+          "path": "assets/character/rig/v028/preview/slow.gif",
+          "sha256": "7d46e0b4edbcb597df51985a3989ce61e98812386895dab517ef34690c60c967"
+        }
+      ]
     }
   ],
   "selections": [

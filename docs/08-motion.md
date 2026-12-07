@@ -426,3 +426,21 @@ python tools/rig/package_v026.py
 node tools/rig/death-v026.mjs --v027
 python tools/rig/package_v026.py --v027
 ```
+
+## v028
+
+2026-12-07，用户选定 v028 方案 E「握掌碎星」作为通用攻击动作。基于 battle/v016、rig/v021 待机和 orrery/v004。没有卡牌投射、目标命中或伤害特效。单次和多段共用一次握掌，详见[逐牌映射](10-card-motion.md)。
+
+[原速视频](../assets/character/rig/v028/preview/crush.mp4) · [原速动图](../assets/character/rig/v028/preview/crush.gif) · [上身三倍慢放](../assets/character/rig/v028/preview/slow.gif) · [战斗尺寸循环](../assets/character/rig/v028/preview/battle-size.gif) · [八帧对照](../assets/character/rig/v028/preview/sequence.png)
+
+以起手为零点，约 0.36 秒握紧并碎裂，短暂握拳，约 0.68 秒重新凝聚，约 1.33 秒结束附加动作。原速片长 3 秒，前 0.8 秒为待机。短片循环会重置待机相位，战斗尺寸版连续走完 24 秒待机，每 3 秒演示一次。
+
+预览直接采样 v021 的 idle_loop，在骨骼上加局部偏移，按手腕坐标绘制收指与握拳过渡。只在工作图集修补抬臂后露出的衣身和袖口，保留原始资产。星象仪沿用两主六辅，碎弧、星屑与重聚单独合成。手型和特效目前仅用于离线预览，未导出新的 Spine 包，未验证实战节奏、连续出牌中断或受击叠加。
+
+重建时使用本地 rig-analysis 依赖、Pillow 和项目已有的 FFmpeg。
+
+```
+node tools/rig/crush-v028.mjs
+node tools/rig/crush-v028.mjs --cycle
+python tools/rig/package_v028.py
+```
