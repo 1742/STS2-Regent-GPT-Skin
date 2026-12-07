@@ -481,3 +481,21 @@ node tools/rig/guard-v029.mjs --detail
 node tools/rig/guard-v029.mjs --v030 --detail
 python tools/rig/package_v029.py --v030
 ```
+
+## v031
+
+2026-12-07，用户选定 v031「双手调星」作为通用技能。此版结合 B 双指调星和 E 点亮星核。适用范围见[逐牌映射](10-card-motion.md)。
+
+[原速视频](../assets/character/rig/v031/preview/tune.mp4) · [原速动图](../assets/character/rig/v031/preview/tune.gif) · [上身三倍慢放](../assets/character/rig/v031/preview/slow.gif) · [战斗尺寸循环](../assets/character/rig/v031/preview/battle-size.gif) · [八帧对照](../assets/character/rig/v031/preview/sequence.png)
+
+- 以起手为零点，托掌稍向内收。另一手跨胸抬起，约 0.4 秒并指点亮星核，随后向左上拨动星环，屈肘撤回。八环交错加速、改变倾角，各自多转一周后接回待机。约 1.36 秒结束附加动作。
+- 使用 battle/v016、rig/v021 的 idle_loop 和 orrery/v004。根据星核位置解算手臂角度。借用 v027 已补齐的衣身、侧发、腰裙与尾根局部，修补抬臂后露出的区域。工作图集另绘袖子，手型和星象仪在预览中合成。
+- 原速短片 3 秒，前 0.8 秒为待机。战斗尺寸版覆盖 24 秒待机循环。未加入抽牌、铸造等逐卡特效，未导出新的 Spine 包，未接入游戏。
+
+重建需要本地 v021、v027 导出和与 v028 相同的依赖。
+
+```
+node tools/rig/tune-v031.mjs
+node tools/rig/tune-v031.mjs --cycle
+python tools/rig/package_v031.py
+```

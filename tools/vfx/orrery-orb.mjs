@@ -5,7 +5,7 @@ function star(g,x,y,r,color){
  g.beginPath();for(let i=0;i<8;i++){const a=i*tau/8,s=i%2?.29:1;g.lineTo(x+Math.cos(a)*s*r*.78,y+Math.sin(a)*s*r)}
  g.closePath();g.fillStyle=color;g.fill();
 }
-export function orb(t,count,primary=count,breakup=0,alignment=null){
+export function orb(t,count,primary=count,breakup=0,alignment=null,turn=0){
  const quiet=primary<count;
  const c=C(288,288),g=c.getContext('2d');g.scale(4,4);g.translate(36,36);
  const u=t*tau/24,items=[];
@@ -25,6 +25,14 @@ export function orb(t,count,primary=count,breakup=0,alignment=null){
  }
  for(const [index,ring] of rings.slice(0,count).entries()){
   let [r,a,b,spin,lit,dim]=ring;
+  // One complete turn per orbit rejoins the live idle phase on release.
+  if(turn>0&&turn<1){
+   const v=Math.max(0,Math.min(1,(turn-index*.015)/.895));
+   const swing=Math.sin(Math.PI*v),dir=index%2?-1:1;
+   spin+=dir*tau*v;
+   a+=dir*.72*swing;b+=.42*Math.sin(tau*v+index)*swing;
+   r*=1+.12*swing;
+  }
   // Shield pose. Keep the same eight orbits, gaps and beads through the turn.
   // Fixed angle branches avoid a half-turn jump as the idle phase advances.
   const lock=alignment?.[index]??0;

@@ -4938,6 +4938,40 @@
           "sha256": "dfd73e3457f3a66202e53a8b9aef79ab5105f33586699d08a7c702cd7e9e50c3"
         }
       ]
+    },
+    {
+      "id": "character.rig",
+      "version": "v031",
+      "status": "approved",
+      "source": "用户选定通用技能 v031 双手调星。沿用 v021 待机和 v004 星象仪，借用 v027 遮挡修补。仅离线预览，未接入游戏。",
+      "based_on": [
+        "character.battle@v016",
+        "character.rig@v021",
+        "character.orrery@v004",
+        "character.rig@v027"
+      ],
+      "files": [
+        {
+          "path": "assets/character/rig/v031/preview/battle-size.gif",
+          "sha256": "b8740d1410c9568b17ac7292f6b360a8cd622c72a94fb76bb985699f4788acb7"
+        },
+        {
+          "path": "assets/character/rig/v031/preview/sequence.png",
+          "sha256": "6bb43919286bc1e9fcf44aab63710d69148ce3b0f09918149024dd02541d2ac2"
+        },
+        {
+          "path": "assets/character/rig/v031/preview/slow.gif",
+          "sha256": "080538c892eb88d6537d6b0d25e48c922b1d8b400dc09ab4e7c8d1e8ffdb9a9f"
+        },
+        {
+          "path": "assets/character/rig/v031/preview/tune.gif",
+          "sha256": "0bffde76ff751178d98af2ecec2f2f8e9a18d5ef9372a146e17dd0954107c5f7"
+        },
+        {
+          "path": "assets/character/rig/v031/preview/tune.mp4",
+          "sha256": "0845531a3efdcf38c24e4e2ec38ec84c50d99ed9094cd9edf75694da9080ff23"
+        }
+      ]
     }
   ],
   "selections": [
