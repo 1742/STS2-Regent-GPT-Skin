@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储君 · 椭圆轨道与小行星撞击</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1220;color:#f3ebda;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1280px;margin:auto;padding:16px 3%}header,nav,section{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}h1{font:normal 26px serif;margin:0 auto 0 0}small,footer{color:#b4bcd1}button,select{color:inherit;background:#212632;border:1px solid #485063;border-radius:5px;padding:6px 12px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#ebc783}button[aria-pressed=true]{background:#edce92;color:#151925;border-color:transparent}input[type=range]{flex:1;min-width:145px;accent-color:#edce92}output{min-width:80px;font-variant-numeric:tabular-nums}label{margin-left:auto}canvas{display:block;width:100%;max-height:67vh;object-fit:contain}footer{font-size:13px}a{color:#ebce98}#phase{min-width:7em;color:#edce92}
+</style>
+<main>
+<header><h1>陨石 · ImageGen 贴图试作</h1><small>REGENT　/　打击 v012　·　离线预览</small></header>
+<nav><button data-mode="new">v012 ImageGen</button><button data-mode="old">v011 对照</button><button data-mode="both">上下同步</button></nav><nav><button data-full="0">战斗画面</button><button data-full="1">完整轨道</button>
+<button data-far="0">近敌</button><button data-far="1">远敌</button><label><input id="night" type="checkbox" checked>夜色</label><label><input id="damage" type="checkbox">模拟伤害数字</label></nav>
+<canvas width="1280" height="720" aria-label="小行星沿椭圆轨道撞击目标"></canvas>
+<section><button id="play">暂停</button><select aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option><option value=".1">十分之一速</option></select>
+<input type="range" min="-300" max="1490" step="1" value="-300" aria-label="相对出牌时间"><output></output><span id="phase"></span></section>
+<section><button data-t="120">入场</button><button data-t="180">结算</button><button data-t="240">俯冲</button><button data-t="270">撞击</button><button data-t="320">开裂</button><button data-t="380">崩裂</button><button data-t="520">气浪</button><button data-t="760">余波</button><button id="prev">−10 ms</button><button id="next">+10 ms</button></section>
+<footer>完整轨道中，矩形标出游戏画面，白星标出储君中心。同步模式上方为 v012，下方为 v011。切换时保留播放位置。空格暂停，左右键微调。<br>
+沿用 v007 A 的时序。出牌后约 180 ms 结算，270 ms 视觉撞击。场景、敌人和血量静止。　
+<a href="../assets/vfx/strike/v012/near.mp4">近敌录像</a>　<a href="../assets/vfx/strike/v012/atlas.png">ImageGen 原图集</a>　<a href="../assets/vfx/strike/v012/far.mp4">远敌录像</a>　<a href="../references/strike-v012/hit.mp4">与 Claude 按命中对齐</a>　<a href="../references/strike-v012/play.mp4">按出牌对齐</a></footer>
+</main>
+<script src="../tools/vfx/orbit-v008.js"></script>
+<script src="../tools/vfx/meteor-v010.js"></script>
+<script src="../tools/vfx/paint-v011.js"></script>
+<script src="../tools/vfx/illustrated-v012.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+let mode="new",old,full=false,far=false,t=-300,playing=true,last=0,draw;
+function paint(){
+ if(!draw)return;
+ const canvas=$('canvas'),g=canvas.getContext('2d'),both=mode==='both';
+ const h=both?(full?1440:1000):720;if(canvas.height!==h)canvas.height=h;
+ const args=[t,far,$('#damage').checked,full,$('#night').checked];
+ if(!both){(mode==='old'?old:draw)(...args);g.drawImage(scene,0,0)}
+ else [draw,old].forEach((fn,j)=>{fn(...args);g.drawImage(scene,0,full?0:50,1280,h/2,0,j*h/2,1280,h/2);
+  g.fillStyle='#101320';g.fillRect(10,j*h/2+10,76,32);g.fillStyle='#ffe3aa';g.font='bold 20px Arial';g.fillText(j?'v011':'v012',20,j*h/2+33)
+ });
+ for(const b of all('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
+ $('output').value=(t>=0?'+':'')+Math.round(t)+' ms';
+ $('input[type=range]').value=t;$('#play').textContent=playing?'暂停':'播放';
+ $('#phase').textContent=t<0?'出牌前':t<180?'沿轨道入场':t<270?'已结算 · 俯冲':t<325?'撞击':t<490?'崩裂':t<1230?'余波':'收势';
+ for(const b of all('[data-full]'))b.setAttribute('aria-pressed',Boolean(+b.dataset.full)===full);
+ for(const b of all('[data-far]'))b.setAttribute('aria-pressed',Boolean(+b.dataset.far)===far)
+}
+const scene=document.createElement('canvas');scene.width=1280;scene.height=720;
+for(const b of all('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;paint()};
+function seek(ms){playing=false;t=Math.max(-300,Math.min(1490,ms));paint()}
+function toggle(){playing=!playing;last=performance.now();paint()}
+$('#play').onclick=$('canvas').onclick=toggle;$('#damage').onchange=$('#night').onchange=paint;
+for(const b of all('[data-full]'))b.onclick=()=>{full=Boolean(+b.dataset.full);paint()};
+for(const b of all('[data-far]'))b.onclick=()=>{far=Boolean(+b.dataset.far);paint()};
+for(const b of all('[data-t]'))b.onclick=()=>seek(+b.dataset.t);
+$('input[type=range]').oninput=e=>seek(+e.target.value);
+$('#prev').onclick=()=>seek(Math.round(t)-10);$('#next').onclick=()=>seek(Math.round(t)+10);
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey)return;
+ if(e.code==='Space')toggle();else if(e.key==='ArrowLeft')$('#prev').click();else if(e.key==='ArrowRight')$('#next').click();else return;
+ e.preventDefault()
+});
+function loop(now){if(playing){t=-300+(t+300+Math.max(0,now-last)*Number($('select').value))%1800;paint()}last=now;requestAnimationFrame(loop)}
+Promise.all(['arena','poses','atlas'].map(async name=>{const i=new Image();i.src='../assets/vfx/strike/'+(name==='atlas'?'v012':'v007')+'/'+name+'.png';await i.decode();return i})).then(images=>{
+ const atlas=images.pop();
+ old=meteorStudy(scene.getContext('2d'),...images,orbitGeometry,paintedMeteor);
+ draw=meteorStudy(scene.getContext('2d'),...images,orbitGeometry,illustratedMeteor(atlas,paintedMeteor));
+ last=performance.now();paint();requestAnimationFrame(loop)
+}).catch(e=>{$('#phase').textContent='无法读取本地预览素材';console.error(e)});
+</script></html>

@@ -85,9 +85,12 @@ internal sealed class Motions
         clock=(clock+delta)%Duration("orb");
         if(current!=null){
             age+=delta*rate;
-            // Strike resolves in about 0.15 s at normal speed. Compress only
-            // the lead-in, keeping the original release and reconstruction.
-            float time=quickStrike?Math.Min(age*2.4f,age+.21f):age;
+            float time=age;
+            if(quickStrike){
+                float t=StrikeClock(age*1000);
+                float frame=10*Ramp(t,0,15)+8*Ramp(t,15,45)+7*Ramp(t,45,70)+7*Ramp(t,70,270)+Math.Max(0,t-270)/20;
+                time=(frame+.5f)/50;
+            }
             if(time>=Duration(current))Clear();
             else Show(action,current,time);
         }
@@ -97,6 +100,9 @@ internal sealed class Motions
         orb.Position=delta==0?target:orb.Position.Lerp(target,1-MathF.Exp(-delta/.075f));
         if(current==null)Show(orb,"orb",clock);
     }
+    internal static float Ramp(float t,float a,float b)=>Math.Clamp((t-a)/(b-a),0,1);
+    internal static float StrikeClock(float t)=>t-Math.Clamp(t-280,0,62)*(1-Ramp(t,342,720));
+    internal Sprite2D? StrikePose=>quickStrike&&current=="attack"?action:null;
     internal Sprite2D StartDeath(Node2D layer){
         current=null;action.Hide();body.Hide();orb.Hide();
         var sprite=Sprite("Death");layer.AddChild(sprite);Show(sprite,"death",0);return sprite;

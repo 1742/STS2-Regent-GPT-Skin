@@ -18,7 +18,3 @@ function sheet(name,size,count,x,y,paint){
  fs.writeFileSync(path.join(out,name+'.sheet'),atlas.toBuffer('image/png'));
 }
 for(const front of [false,true])sheet(front?'guard_front':'guard_back',264,51,0,0,(fx,t)=>fx.guard(t,front));
-sheet('launch',144,31,242,338,(fx,t)=>fx.launch(t));
-sheet('star',104,37,0,0,(fx,t)=>fx.movingStar(0,0,t));
-// Frame 15 is contact. Negative time contains only the target construction marks.
-sheet('impact',320,47,819,406,(fx,t)=>fx.raisedStrike(.20+t-.25,false,false));

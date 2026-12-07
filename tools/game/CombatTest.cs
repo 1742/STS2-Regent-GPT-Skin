@@ -71,15 +71,21 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
-            async Task Play<T>(bool target=false) where T:CardModel {
+            bool meteorTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_METEOR")=="1";
+            async Task Play<T>(bool target=false,bool other=false) where T:CardModel {
                 var card=hand.Cards.OfType<T>().First();
-                var victim=target?combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).First():null;
+                var victim=target?combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).Skip(other?1:0).First():null;
+                int prior=victim?.CurrentHp??0;
                 int before=CombatManager.Instance.History.CardPlaysFinished.Count();
                 GD.Print("[test] request ",card.Id.Entry);
                 if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
                 for(int i=0;i<100 && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
                 await Wait(2.1);
+                if(meteorTest&&victim!=null){
+                    GD.Print("[test] strike HP ",prior," -> ",victim.CurrentHp);
+                    if(prior-victim.CurrentHp!=6||layer.FindChild("Meteor",true,false)!=null)throw new Exception("Strike damage or cleanup");
+                }
                 if(!body.Visible||!orb.Visible||action.Visible)throw new Exception("No return to idle "+card.Id.Entry);
             }
             async Task Damage(int amount){
@@ -89,6 +95,14 @@ internal static class CombatTest
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
                 await Play<StrikeRegent>(true);
+                if(meteorTest){
+                    await Add<StrikeRegent>();
+                    await Play<StrikeRegent>(true,true);
+                    await Play<DefendRegent>();
+                    if(hero.Block!=5||BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=2||
+                       BattleEffects.Events.Count(e=>e.Name.StartsWith("hit "))!=2)throw new Exception("Strike or guard mismatch");
+                    return;
+                }
                 await Play<DefendRegent>();
                 int hp=hero.CurrentHp;
                 await Damage(2);await Wait(.6);
@@ -138,7 +152,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print("[test] ten motions passed frames ",frame);
+            GD.Print(meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();
         }

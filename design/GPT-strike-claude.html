@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>普通打击 · 储君与 Claude</title>
+<style>
+body{background:#101320;color:#eee9db;font:15px/1.6 system-ui,sans-serif;margin:14px auto;padding:0 12px;max-width:1000px}
+h1{font:24px serif;margin:10px 0}video{display:block;width:100%;max-height:70vh}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button,select{background:#252b39;color:inherit;border:1px solid #555c68;border-radius:5px;padding:6px 12px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#eed49a;color:#191925}small{color:#bdc3d5}a{color:#eed49a}
+</style>
+<h1>普通打击 · 上方储君 v009，下方 Claude</h1>
+<nav><button data-mode="hit">按视觉命中对齐</button><button data-mode="play">按出牌对齐</button>
+<select aria-label="速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option><option value=".1">十分之一速</option></select>
+<button id="toggle">播放 / 暂停</button></nav>
+<video controls loop autoplay muted playsinline aria-label="两段普通打击同步对照"></video>
+<nav><button data-ms="-100">−100 ms</button><button data-ms="0">对齐帧</button><button data-ms="150">+150 ms</button><button data-ms="400">+400 ms</button>
+<button id="prev">上一帧</button><button id="next">下一帧</button></nav>
+<small>右上角时间以当前对齐帧为零。上方为离线合成，数字模拟，敌人静止。下方为米浴 Claude 愚者皮肤演示约 03:02 的 30 fps 实录，按瞄准箭头消失估计出牌。两段均静音，按相同战场比例裁切。对照视频每秒 60 帧，Claude 每两帧更新一次。仅供本地研究。<a href="GPT-strike-v009.html">单看储君</a></small>
+<script>
+const v=document.querySelector('video'),speed=document.querySelector('select');
+function mode(k){
+ const paused=v.currentSrc&&v.paused,t=v.currentTime;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===k));
+ v.autoplay=!paused;
+ v.onloadedmetadata=()=>{v.currentTime=t;v.playbackRate=+speed.value;if(paused)v.pause();else v.play()};
+ v.src='../references/strike-v009/'+k+'.mp4'
+}
+function seek(t){v.pause();v.currentTime=Math.max(0,Math.min(123/60,t))}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>mode(b.dataset.mode));
+document.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>seek(.6+Number(b.dataset.ms)/1000));
+document.querySelector('#prev').onclick=()=>seek(v.currentTime-1/60);
+document.querySelector('#next').onclick=()=>seek(v.currentTime+1/60);
+document.querySelector('#toggle').onclick=()=>v.paused?v.play():v.pause();
+speed.onchange=()=>v.playbackRate=+speed.value;
+mode('hit')
+</script></html>

@@ -8,9 +8,21 @@ func _initialize():
     assert(pack.pck_start(OS.get_cmdline_user_args()[0]) == OK)
     for path in [base+".atlas",base+".spine-json",base+".png.import",texture]:
         assert(pack.add_file(path, ProjectSettings.globalize_path(path)) == OK)
-    for name in ["guard_back","guard_front","launch","star","impact"]:
+    for name in ["guard_back","guard_front"]:
         var sheet = "res://gpt_regent/" + name + ".sheet"
         assert(pack.add_file(sheet, ProjectSettings.globalize_path(sheet)) == OK)
+    var meteor = "res://gpt_regent/meteor.tsv"
+    assert(pack.add_file(meteor, ProjectSettings.globalize_path(meteor)) == OK)
+    for line in FileAccess.get_file_as_string(meteor).split("\n",false):
+        var src = "res://gpt_regent/" + line.split("\t")[2]
+        var frame = Image.new()
+        assert(frame.load_png_from_buffer(FileAccess.get_file_as_bytes(src)) == OK)
+        assert(frame.compress(Image.COMPRESS_BPTC) == OK)
+        var dest = src + ".bc7"
+        var data = FileAccess.open_compressed(dest, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+        data.store_buffer(frame.get_data())
+        data.close()
+        assert(pack.add_file(dest, ProjectSettings.globalize_path(dest)) == OK)
     var index = "res://gpt_regent/motion.tsv"
     assert(pack.add_file(index, ProjectSettings.globalize_path(index)) == OK)
     var pages = {}

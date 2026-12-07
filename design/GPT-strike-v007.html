@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巨型星环 · 命中时序对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121a;color:#eee9dc;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1200px;margin:auto;padding:16px 3%}header,nav,section{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}h1{font:normal 25px serif;margin:0 auto 0 0}small,footer{color:#b2b6c7}button,select{color:inherit;background:#212632;border:1px solid #414854;border-radius:5px;padding:6px 11px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#ebc783}button[aria-pressed=true]{background:#edce92;color:#151925;border-color:transparent}input[type=range]{flex:1;min-width:135px;accent-color:#edce92}output{min-width:76px;font-variant-numeric:tabular-nums}label{margin-left:auto}figure{position:relative;margin:3px auto;max-width:min(100%,76vh)}figure.single{max-width:100%}canvas{display:block;width:100%;background:#101510}figcaption{position:absolute;top:3%;left:2%;padding:3px 10px;background:#111522ed;color:#ffdf98;border-radius:4px;font-size:clamp(11px,1.3vw,16px)}footer{margin-top:10px;font-size:13px}a{color:#ebce98}#phase{color:#e8cf9b;min-width:8em}
+</style>
+<main>
+<header><h1>巨型星环 · 两种命中时序</h1><small>REGENT　/　打击 v007　·　离线合成</small></header>
+<nav><button data-view="both">同步对照</button><button data-view="A">只看 A</button><button data-view="B">只看 B</button>
+<button data-range="near">近敌</button><button data-range="far">远敌</button><label><input id="number" type="checkbox" checked>模拟伤害数字</label></nav>
+<section><button id="play">暂停</button><select aria-label="速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option><option value=".1">十分之一速</option></select>
+<input type="range" min="-300" max="1490" step="1" value="-300" aria-label="相对出牌时间"><output></output><span id="phase"></span></section>
+<section><button data-t="110">蓄势 110</button><button data-t="180">结算 180</button><button data-t="240">压入 240</button><button data-t="270">峰值 270</button><button data-t="330">停顿结束 330</button><button data-t="500">余波 500</button><button id="prev">−10 ms</button><button id="next">+10 ms</button></section>
+<figure><canvas></canvas><figcaption>A　延迟命中　·　270 ms 接触并爆发</figcaption></figure>
+<figure><canvas></canvas><figcaption>B　提前接触　·　180 ms 接触，270 ms 爆发</figcaption></figure>
+<footer>出牌为 0 ms。两版使用相同人物动作、冲击峰值和余波。数字 6 模拟结算，敌人、血量与手牌保持静止。单看可检查完整战场。空格播放或暂停，左右键微调。
+<a href="../assets/vfx/strike/v007/compare.mp4">原速视频</a>　<a href="../assets/vfx/strike/v006/guard.mp4">防御实战参照</a>　<a href="GPT-strike-v006.html">上一轮</a></footer>
+</main>
+<script src="../tools/vfx/ring-v007.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),fig=all('figure');
+const scene=document.createElement('canvas');scene.width=1280;scene.height=720;
+let view='both',range='near',playing=true,t=-300,draw,last=0;
+function paint(){
+ if(!draw)return;
+ const both=view==='both';
+ fig.forEach((f,j)=>{
+  f.hidden=!both&&view!=='AB'[j];if(f.hidden)return;
+  f.classList.toggle('single',!both);
+  const c=f.querySelector('canvas'),w=both?960:1280,h=both?440:720;
+  if(c.width!==w){c.width=w;c.height=h}
+  draw(t,j,range==='far',$('#number').checked);
+  c.getContext('2d').drawImage(scene,both?160:0,both?80:0,w,h,0,0,w,h)
+ });
+ $('output').value=(t>=0?'+':'')+Math.round(t)+' ms';
+ $('input[type=range]').value=t;$('#play').textContent=playing?'暂停':'播放';
+ $('#phase').textContent=t<0?'出牌前':t<180?'起势与挥落':t<270?'已结算 · B 接触':t<330?'共同峰值':t<880?'余波':'收势';
+ for(const b of all('[data-view],[data-range]'))b.setAttribute('aria-pressed',b.dataset.view===view||b.dataset.range===range)
+}
+function seek(ms){playing=false;t=Math.max(-300,Math.min(1490,ms));paint()}
+function toggle(){playing=!playing;last=performance.now();paint()}
+$('#play').onclick=toggle;$('#number').onchange=paint;
+for(const b of all('[data-view]'))b.onclick=()=>{view=b.dataset.view;paint()};
+for(const b of all('[data-range]'))b.onclick=()=>{range=b.dataset.range;paint()};
+for(const b of all('[data-t]'))b.onclick=()=>seek(+b.dataset.t);
+$('input[type=range]').oninput=e=>seek(+e.target.value);
+$('#prev').onclick=()=>seek(Math.round(t)-10);$('#next').onclick=()=>seek(Math.round(t)+10);
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey)return;
+ if(e.code==='Space')toggle();else if(e.key==='ArrowLeft')$('#prev').click();else if(e.key==='ArrowRight')$('#next').click();else return;
+ e.preventDefault()
+});
+function loop(now){if(playing){t=-300+(t+300+Math.max(0,now-last)*Number($('select').value))%1800;paint()}last=now;requestAnimationFrame(loop)}
+Promise.all(['arena','poses'].map(async name=>{const i=new Image();i.src='../assets/vfx/strike/v007/'+name+'.png';await i.decode();return i})).then(images=>{
+ draw=ringStudy(scene.getContext('2d'),...images);last=performance.now();paint();requestAnimationFrame(loop)
+}).catch(e=>{$('#phase').textContent='无法读取本地预览素材';console.error(e)});
+</script></html>

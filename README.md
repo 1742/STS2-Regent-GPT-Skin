@@ -4,7 +4,9 @@
 
 ## 当前状态 · 2026-12-07
 
-**已确认 0.2.0，普通包已安装。** 新版十种主动作均已在单人离线战斗中实测。**[联机仍待实测](docs/09-game.md#multiplayer)**。 [完整录像](assets/game/0.2.0/combat.mp4) · [君王之剑](assets/game/0.2.0/sweep.gif) · [十种动作截图](assets/game/0.2.0/motions.png) · [安装包](assets/game/0.2.0/GPTRegent-0.2.0.zip) · [测试范围和重建](docs/09-game.md)
+**打击 v021 已选定，0.2.1 普通包已安装试用。** 近远打击、防御和十种动作单人离线测试通过。防御保留 v004。联机、快速模式尚未实测。[实战录像](assets/game/0.2.1/combat.mp4) · [近远半速](assets/game/0.2.1/strike.gif) · [安装包](assets/game/0.2.1/GPTRegent-0.2.1.zip) · [接入与回退](docs/09-game.md) · [特效记录](docs/11-battle-vfx.md)
+
+**上一版 0.2.0 已确认。** 新版十种主动作均已在单人离线战斗中实测。**[联机仍待实测](docs/09-game.md#multiplayer)**。 [完整录像](assets/game/0.2.0/combat.mp4) · [君王之剑](assets/game/0.2.0/sweep.gif) · [十种动作截图](assets/game/0.2.0/motions.png) · [安装包](assets/game/0.2.0/GPTRegent-0.2.0.zip) · [测试范围和重建](docs/09-game.md)
 
 ### 新版动作选型
 
@@ -18,7 +20,7 @@
 
 **已选定 v029「翻掌立盾」作为主动防御。** [原速](assets/character/rig/v029/preview/guard.gif) · [局部慢放](assets/character/rig/v029/preview/slow.gif) · [战斗尺寸](assets/character/rig/v029/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v029)。v030 手型仅保留[对照](assets/character/rig/v030/preview/compare.gif)。未加逐卡防御特效。
 
-**已选定 v028「握掌碎星」作为通用攻击动作。** [原速](assets/character/rig/v028/preview/crush.gif) · [局部慢放](assets/character/rig/v028/preview/slow.gif) · [战斗尺寸](assets/character/rig/v028/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v028)。单体、群体和多段共用一次握掌。保留原打击特效。
+**已选定 v028「握掌碎星」作为通用攻击动作。** [原速](assets/character/rig/v028/preview/crush.gif) · [局部慢放](assets/character/rig/v028/preview/slow.gif) · [战斗尺寸](assets/character/rig/v028/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v028)。单体、群体和多段共用一次握掌，基础打击已接入 v021。
 
 **已选定 v027「悬浮消散」作为新版死亡动作。** [视频](assets/character/rig/v027/preview/death.mp4) · [动图](assets/character/rig/v027/preview/death.gif) · [战斗尺寸](assets/character/rig/v027/preview/battle-size.gif) · [人物 Spine 包](assets/character/rig/v027/Spine-v027.zip) · [制作记录](docs/08-motion.md#v027)。[修补对照](assets/character/rig/v027/preview/repairs.png)。星象仪和白色星屑在预览中合成。保留[方案 D 跪地托星](docs/08-motion.md#v025)对照，
 
@@ -58,7 +60,7 @@
 
 角色使用 [v012 灰紫眼立绘](assets/character/battle/v012/source/idle.png) 和 rig/v006。战斗中只播放 12 秒抱胸待机，沿用原版卡面。近、远目标打击和连续防御已在独立离线局验证。[播放待机](design/GPT-idle.html) · [Spine 拆件包](assets/character/rig/v006/Spine-v006.zip)
 
-[本地攻防预览](design/GPT-combat.html)保留打击 v005 与防御 v004 的设计时序，按 V 可切换历史版本。游戏版随实际结算压缩起手。[制作记录](docs/02-celestial-art.md)
+[本地攻防预览](design/GPT-combat.html)保留打击 v005 与防御 v004 的设计时序，按 V 可切换历史版本。旧版游戏随实际结算压缩起手。[制作记录](docs/02-celestial-art.md)
 
 [攻防特效 v003 静态选型](design/GPT-vfx-v003.html)保留「平涂作图弧」与「夜空裁片」两套探索。
 
@@ -96,6 +98,7 @@
 | 播放、调节与重建通用动作 | [08 连续动作](docs/08-motion.md) |
 | 构建皮肤、查看实测结果 | [09 实战接入](docs/09-game.md) |
 | 查询新版逐牌动作、生成牌、能力常驻与处决分类 | [10 储君动作映射](docs/10-card-motion.md) |
+| 规划战斗特效重做、事件归属和验证顺序 | [11 战斗特效实施计划](docs/11-battle-vfx.md) |
 
 ## 早期设定与参考工具
 
@@ -108,6 +111,6 @@
 
 ## 给新对话的简短交接
 
-> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。新版采用 battle/v016、rig/v021 待机、rig/v023 受击和 orrery/v004 星象仪，通用攻击选定 v028，主动防御选定 v029，通用技能选定 v031，能力施放选定 v032，储君号令选定 v033，仆从执行选定 v036，破盾共用受击，死亡选定方案 C（v027），保留方案 D 对照，逐牌规划见专题 10。君王之剑选定 v039。已安装 0.2.0 普通包，十种动作已在独立离线档验证，实测见专题 09。新增资产按专题 06 管理版本。
+> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。新版采用 battle/v016、rig/v021 待机、rig/v023 受击和 orrery/v004 星象仪，通用攻击选定 v028，主动防御选定 v029，通用技能选定 v031，能力施放选定 v032，储君号令选定 v033，仆从执行选定 v036，破盾共用受击，死亡选定方案 C（v027），保留方案 D 对照，逐牌规划见专题 10。君王之剑选定 v039。已选定打击 v021 并安装 0.2.1 普通包试用，十种动作已在独立离线档验证，实测见专题 09。新增资产按专题 06 管理版本。
 
 文档中的“已确认”指用户明确表达的方向，“已解析”指本地文件或代码证据，“建议”仍可讨论。每次有关键决定时，在对应专题更新依据和结果。

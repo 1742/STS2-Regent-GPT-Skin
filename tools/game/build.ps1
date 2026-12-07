@@ -17,6 +17,8 @@ node "$PSScriptRoot/atlas.mjs" "$root" "$project"
 if($LASTEXITCODE){throw 'Atlas failed'}
 node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Effect sheets failed'}
+node "$PSScriptRoot/meteor.mjs" "$project/gpt_regent"
+if($LASTEXITCODE){throw 'Meteor export failed'}
 if(!$ReuseSheets){
     Push-Location $root
     try {

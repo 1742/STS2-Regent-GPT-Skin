@@ -15,7 +15,7 @@ namespace GPTRegent;
 
 // Coordinates below use the preview's 720p units. Godot applies encounter zoom,
 // viewport scaling and camera motion to the entire creature subtree.
-internal sealed class BattleEffects
+internal sealed partial class BattleEffects
 {
     private const float Scale = 1.5f;
     private static readonly Dictionary<Creature,BattleEffects> Active = new();
@@ -57,7 +57,7 @@ internal sealed class BattleEffects
     {
         try
         {
-            foreach(var name in new[]{"guard_back","guard_front","launch","star","impact"})
+            foreach(var name in new[]{"guard_back","guard_front"})
             {
                 if(Sheets.ContainsKey(name))continue;
                 using var image=new Image();
@@ -65,6 +65,7 @@ internal sealed class BattleEffects
                 if(image.LoadPngFromBuffer(bytes)!=Error.Ok)throw new IOException(name);
                 Sheets.Add(name,ImageTexture.CreateFromImage(image));
             }
+            try{Strike.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock slash ",e);}
             Active[actor.Entity]=new BattleEffects(actor.Entity,layer,body);
         }
         catch(Exception e){ GD.PushError("[GPTRegent] FX unavailable ",e); throw; }
@@ -148,7 +149,7 @@ internal sealed class BattleEffects
     {
         try
         {
-            if(vfx!="vfx/vfx_attack_slash" || __instance.ModelSource is not StrikeRegent ||
+            if(!Strike.Ready || vfx!="vfx/vfx_attack_slash" || __instance.ModelSource is not StrikeRegent ||
                __instance.CardPlay is not {Target:{} target} play ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
             var victim=NCombatRoom.Instance?.GetCreatureNode(target);
@@ -280,7 +281,7 @@ internal sealed class BattleEffects
         protected readonly List<Node> nodes=new();
         public float Light {get;protected set;}
         public abstract bool Step(float delta);
-        public void Free(){foreach(var n in nodes)if(Live(n))n.QueueFree();}
+        public virtual void Free(){foreach(var n in nodes)if(Live(n))n.QueueFree();}
         protected Sprite2D Sprite(Node2D parent,string name,Vector2 position)
         {
             var s=new Sprite2D{Texture=Sheets[name],RegionEnabled=true,RegionFilterClipEnabled=true,
@@ -320,95 +321,4 @@ internal sealed class BattleEffects
         }
     }
 
-    private sealed class Strike:Animation
-    {
-        private readonly BattleEffects host;
-        private NCreature victim;
-        private readonly Sprite2D launch,star,impact;
-        private readonly Node2D trail;
-        private readonly float duration=Speed switch {FastModeType.Fast=>.075f,FastModeType.Instant=>0f,_=>.15f};
-        private float age,phase,after=-1;
-        private Vector2 end;
-        private static readonly Vector2 Start=new(40,-135);
-        public Strike(BattleEffects host,NCreature victim)
-        {
-            this.host=host;this.victim=victim;
-            trail=new Node2D();nodes.Add(trail);host.back.AddChild(trail);
-            trail.Draw+=DrawTrail;
-            launch=Sprite(host.back,"launch",Start);
-            star=Sprite(host.back,"star",Start);
-            impact=Sprite(host.front,"impact",Vector2.Zero);
-            // Above creature art, below the floating combat UI.
-            impact.ZIndex=1;
-            Step(0);
-        }
-        public void Hit(Creature target)
-        {
-            victim=NCombatRoom.Instance?.GetCreatureNodeIncludingDying(target)??victim;
-            after=0;Step(0);Trace("hit "+end+" lead="+age);
-        }
-        private Vector2 Point(float u)
-        {
-            // Match the near and far curves in the v005 preview, relative to
-            // the caster's feet. Only unusually high targets need extra lift.
-            float far=Mathf.SmoothStep(504,715,Math.Abs(end.X));
-            float sign=end.X<0?-1:1;
-            float lift=Math.Min(0,end.Y+185);
-            var a=new Vector2(Start.X-16*sign,-390+lift);
-            var b=new Vector2(end.X*Mathf.Lerp(183f/504,495f/715,far),Mathf.Lerp(-361,-378,far)+lift);
-            return Start.BezierInterpolate(a,b,end,u);
-        }
-        public override bool Step(float delta)
-        {
-            age+=delta;
-            if(Live(victim))end=host.front.ToLocal(victim.VfxSpawnPosition);
-            else if(after<0)return false;
-            if(after>=0)after+=delta*Rate;
-            if(after>.53f||after<0&&age>2)return false;
-            phase=after>=0?1:Math.Min(.97f,age/Math.Max(.01f,duration));
-            float t=.07f+.53f*phase;
-            Frame(launch,(.07f+.21f*phase+Math.Max(0,after)*1.5f)*60,31);
-            Frame(impact,15+60*(after>=0?after:t-.60f),47);
-            impact.Position=end;
-            star.Position=Point(phase);
-            Frame(star,t*60,37);
-            star.Visible=after<0;
-            Light=1-Mathf.SmoothStep(.12f,.55f,t);
-            trail.QueueRedraw();
-            return true;
-        }
-        private void DrawTrail()
-        {
-            if(phase<=0||after>=.22f)return;
-            float fade=1-Mathf.SmoothStep(0,.215f,Math.Max(0,after));
-            float start=Math.Max(0,phase-.51f*fade);
-            var gold=new Color("e8c58e",fade*.65f);
-            for(int i=0;i<36;i++){
-                float q=i/36f;
-                if(q>=phase)break;
-                trail.DrawLine(Point(q),Point(Math.Min(phase,q+.018f)),gold,1,true);
-            }
-            // Continuous tapered ribbons avoid bright seams between segments.
-            foreach(var (width,color) in new[]{(23f,new Color("bf94c1",fade*.24f)),(9f,new Color("d9bddc",fade)),(4f,new Color("fffef7",fade))}){
-                const int n=48;
-                var strip=new Vector2[2*n];
-                for(int i=0;i<n;i++){
-                    float f=(i+.001f)/n,q=Mathf.Lerp(start,phase,f);
-                    var p=Point(q);
-                    var normal=(Point(q+.001f)-p).Normalized().Orthogonal();
-                    var offset=normal*(width*.5f*f*(width>10?f:1));
-                    strip[i]=p+offset;strip[2*n-1-i]=p-offset;
-                }
-                if(phase-start>.003f)trail.DrawColoredPolygon(strip,color);
-            }
-            for(int i=1;i<=9;i++){
-                float q=phase-i*.035f;
-                if(q<start)break;
-                var p=Point(q)+new Vector2(0,MathF.Sin(i*7)*i*1.6f);
-                float r=i%3==0?3.4f:1.25f;
-                trail.DrawLine(p-Vector2.Up*r,p+Vector2.Up*r,gold,1.4f,true);
-                trail.DrawLine(p-Vector2.Right*r*.7f,p+Vector2.Right*r*.7f,gold,1.2f,true);
-            }
-        }
-    }
 }

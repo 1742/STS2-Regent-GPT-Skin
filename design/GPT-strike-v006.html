@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储君 · 打击选型 006</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131c;color:#eee9da;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1190px;margin:auto;padding:22px 4%}small,footer{color:#aab3c5}small{letter-spacing:.16em;color:#e0be78}h1{font:normal 30px serif;margin:4px 0 14px}nav,section{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}button,select{font:inherit;color:inherit;background:#202532;border:1px solid #434959;border-radius:6px;padding:6px 13px;cursor:pointer}button:hover,button:focus-visible,select:focus-visible{border-color:#eac785}button[aria-pressed=true]{background:#ebce91;color:#181927;border-color:transparent}video{width:100%;max-height:64vh;display:block;background:#080a10;border-radius:8px}input{flex:1;min-width:140px;accent-color:#e9c583}output{font-variant-numeric:tabular-nums;min-width:95px}footer{font-size:14px}#range{margin-left:auto;display:flex;gap:6px}button:disabled{opacity:.45;cursor:default}
+</style>
+<main>
+<small>REGENT　 /　 VFX 006　 ·　 离线选型</small>
+<h1>握掌碎星 · 打击</h1>
+<nav aria-label="特效方案">
+<button data-k="A">A　贯星</button><button data-k="B">B　坠彗</button><button data-k="C">C　星盘合相</button><button data-k="guard">防御对照</button>
+<span id="range"><button data-r="near">近敌</button><button data-r="far">远敌</button></span>
+</nav>
+<video muted playsinline loop autoplay aria-label="战斗预览"></video>
+<section><button id="toggle">暂停</button><select aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<input type="range" min="0" max="1800" step="1" value="0" aria-label="时间"><output></output>
+<button id="prev">上一帧</button><button id="next">下一帧</button><button id="hit">看命中</button></section>
+<p id="note"></p><footer>攻击为静态战场合成，敌人、血量和手牌保持不动。时间以出牌为零，约 +150 ms 碎星、+180 ms 命中。暂停后切换方案或距离可对照同一时刻。防御取自 0.2.0 实战，按录像时间显示。</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),v=$('video'),bar=$('input'),speed=$('select');
+const notes={A:'手边定线，星芒沿金色刻度直达目标。',B:'彗星从目标斜上方落下，握掌时加速。',C:'星盘直接在目标处合拢，省去横跨战场的飞行。',guard:'防御 v004 · 原实战片段，保留现有效果。'};
+let k='A',r='near',running=true;
+function sync(){
+ const ms=Math.round(v.currentTime*1000),t=ms-(k==='guard'?0:300);
+ bar.value=ms;$('output').value=(t>0?'+':'')+t+' ms';$('#toggle').textContent=running?'暂停':'播放';
+}
+function play(on){running=on;if(on)v.play().catch(()=>{if(v.error)$('#note').textContent='无法读取本地视频，请检查 assets/vfx/strike/v006。'});else v.pause();sync()}
+function show(key,range){
+ const t=key==='guard'||k==='guard'?0:v.currentTime;k=key;r=range;
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ document.querySelectorAll('[data-r]').forEach(b=>{b.disabled=k==='guard';b.setAttribute('aria-pressed',b.dataset.r===r&&k!=='guard')});
+ $('#hit').disabled=k==='guard';$('#note').textContent=notes[k];
+ v.autoplay=running;v.onloadedmetadata=()=>{bar.max=Math.floor(v.duration*1000);v.currentTime=t;v.playbackRate=+speed.value;play(running)};
+ v.src='../assets/vfx/strike/v006/'+(k==='guard'?k:k+'-'+r)+'.mp4';
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k,r));
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>show(k,b.dataset.r));
+function seek(t){play(false);v.currentTime=Math.max(0,Math.min(v.duration-.001,t));sync()}
+bar.oninput=()=>seek(+bar.value/1000);speed.onchange=()=>v.playbackRate=+speed.value;
+$('#toggle').onclick=v.onclick=()=>play(!running);$('#hit').onclick=()=>seek(29/60);
+$('#prev').onclick=()=>seek(v.currentTime-1/60);$('#next').onclick=()=>seek(v.currentTime+1/60);
+show(k,r);requestAnimationFrame(function tick(){sync();requestAnimationFrame(tick)});
+</script></html>
