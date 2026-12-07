@@ -48,9 +48,10 @@ internal sealed partial class BattleEffects
         {
             new Harmony("gpt.regent.cosmetic.strike").Patch(
                 AccessTools.Method(typeof(AttackCommand),nameof(AttackCommand.WithHitFx)),
-                prefix:new HarmonyMethod(typeof(BattleEffects),nameof(ReplaceSlash)));
+                prefix:new HarmonyMethod(typeof(BattleEffects),nameof(ReplaceImpact)));
         }
         catch(Exception e){ GD.PushError("[GPTRegent] keeping original attack FX ",e); }
+        try{PatchComet();}catch(Exception e){GD.PushError("[GPTRegent] keeping original comet ",e);}
     }
 
     public static void Attach(NCreature actor,Node2D layer,Node2D body)
@@ -66,6 +67,7 @@ internal sealed partial class BattleEffects
                 Sheets.Add(name,ImageTexture.CreateFromImage(image));
             }
             try{Strike.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock slash ",e);}
+            try{Shower.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original shower ",e);}
             Active[actor.Entity]=new BattleEffects(actor.Entity,layer,body);
         }
         catch(Exception e){ GD.PushError("[GPTRegent] FX unavailable ",e); throw; }
@@ -98,7 +100,9 @@ internal sealed partial class BattleEffects
                 if(latest is CardPlayStartedEntry play && play!=lastPlay && death==null && play.CardPlay.Player.Creature==owner){
                     lastPlay=play;
                     if(Motions.Select(play.CardPlay.Card) is string clip){
-                        motions.Play(clip,play.CardPlay.Card is StrikeRegent);
+                        var card=play.CardPlay.Card;
+                        if(card is not Comet || !cometPatched || !Strike.Ready)
+                            motions.Play(clip,card is StrikeRegent or FallingStar or CollisionCourse or MeteorShower,card is MeteorShower);
                         Trace("play "+clip+" "+play.CardPlay.Card.GetType().Name);
                     }
                 }
@@ -143,15 +147,29 @@ internal sealed partial class BattleEffects
         }
     }
 
-    // Only substitute the stock slash on the matching command. The engine calls
+    // Only substitute the stock visual on the matching command. The engine calls
     // its custom hit factory after target resolution, immediately before damage.
-    private static void ReplaceSlash(AttackCommand __instance,ref string? vfx)
+    private static void ReplaceImpact(AttackCommand __instance,ref string? vfx,ref string? sfx,ref string? tmpSfx)
     {
         try
         {
-            if(!Strike.Ready || vfx!="vfx/vfx_attack_slash" || __instance.ModelSource is not StrikeRegent ||
-               __instance.CardPlay is not {Target:{} target} play ||
+            if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(play.Card is MeteorShower && vfx=="vfx/vfx_attack_blunt" && Shower.Ready){
+                var enemies=NCombatRoom.Instance?.CreatureNodes.Where(n=>n.Entity.IsEnemy&&n.Entity.IsAlive).ToArray();
+                if(enemies is {Length:>0}){
+                    host.playing.Add(new Shower(host,enemies));
+                    vfx=null;
+                }
+                return;
+            }
+            string? stock=play.Card switch {
+                StrikeRegent=>"vfx/vfx_attack_slash",
+                FallingStar=>"vfx/vfx_starry_impact",
+                CollisionCourse=>"vfx/vfx_attack_blunt",
+                _=>null
+            };
+            if(!Strike.Ready || stock==null || vfx!=stock || play.Target is not {} target)return;
             var victim=NCombatRoom.Instance?.GetCreatureNode(target);
             if(!Live(victim))return;
             var fx=new Strike(host,victim!);
@@ -162,6 +180,10 @@ internal sealed partial class BattleEffects
                 return null;
             });
             vfx=null;
+            // 0.114 passes this loose MP3 as an FMOD event on Falling Star.
+            if(play.Card is FallingStar && sfx=="blunt_attack.mp3" && tmpSfx==null){
+                tmpSfx=sfx;sfx=null;
+            }
             Trace("launch");
 
         }

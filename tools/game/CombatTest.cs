@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -71,6 +72,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool rainTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RAIN")=="1";
             bool meteorTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_METEOR")=="1";
             async Task Play<T>(bool target=false,bool other=false) where T:CardModel {
                 var card=hand.Cards.OfType<T>().First();
@@ -94,6 +96,38 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(rainTest){
+                    var foes=combat.HittableEnemies.ToArray();
+                    var a=foes[0];var b=foes[1];
+                    await CreatureCmd.SetMaxHp(a,250);await CreatureCmd.SetCurrentHp(a,250);
+                    await CreatureCmd.SetMaxHp(b,140);await CreatureCmd.SetCurrentHp(b,140);
+                    await PlayerCmd.GainStars(20,player);
+                    int stars=player.PlayerCombatState!.Stars;
+                    void Check(bool ok,string stage){
+                        GD.Print("[test] ",stage," hp=",a.CurrentHp,",",b.CurrentHp," stars=",player.PlayerCombatState.Stars);
+                        if(!ok)throw new Exception(stage);
+                    }
+                    await Add<MeteorShower>();await Play<MeteorShower>();
+                    Check(a.CurrentHp==236&&b.CurrentHp==126&&player.PlayerCombatState.Stars==stars-2&&
+                        foes.All(n=>n.GetPowerAmount<WeakPower>()==2&&n.GetPowerAmount<VulnerablePower>()==2),"area");
+                    await Add<CollisionCourse>();await Play<CollisionCourse>(true);
+                    Check(a.CurrentHp==221&&hand.Cards.OfType<Debris>().Count()==1,"debris");
+                    await Add<FallingStar>();await Play<FallingStar>(true,true);
+                    Check(b.CurrentHp==114&&b.GetPowerAmount<WeakPower>()==3&&b.GetPowerAmount<VulnerablePower>()==3,"falling");
+                    await Add<Comet>();await Play<Comet>(true);
+                    Check(a.CurrentHp==172&&a.GetPowerAmount<WeakPower>()==5&&a.GetPowerAmount<VulnerablePower>()==5,"comet");
+                    await Play<StrikeRegent>(true);
+                    await Play<DefendRegent>();
+                    Check(a.CurrentHp==163&&hero.Block==5,"strike and guard");
+                    await CreatureCmd.Kill(b);await Wait(.8);
+                    await Add<MeteorShower>();await Play<MeteorShower>();
+                    var events=BattleEffects.Events;
+                    Check(a.CurrentHp==142&&events.Count(e=>e.Name.StartsWith("meteor contact"))==4&&
+                        events.Count(e=>e.Name=="comet missile hidden")==1&&
+                        events.Count(e=>e.Name.StartsWith("shower enemies="))==2&&
+                        layer.FindChild("RainSky",true,false)==null&&layer.FindChild("Meteor",true,false)==null,"single and cleanup");
+                    return;
+                }
                 await Play<StrikeRegent>(true);
                 if(meteorTest){
                     await Add<StrikeRegent>();
@@ -152,7 +186,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();
         }

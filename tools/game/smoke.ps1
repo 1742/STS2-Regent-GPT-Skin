@@ -20,7 +20,7 @@ try{
  $env:GPT_REGENT_CAPTURE=$cap
  $proc=Start-Process -FilePath "$Game/SlayTheSpire2.exe" -WorkingDirectory $Game -WindowStyle Hidden -ArgumentList @('--force-steam=off','--clientId=40004','--windowed','--resolution','1280x720','--audio-driver','Dummy','--log-file',('"'+$cap+'\game.log"')) -PassThru
  if(!$proc.WaitForExit(140000)){Stop-Process -Id $proc.Id;$proc.WaitForExit();throw 'Offline test timed out'}
- $passed=if($env:GPT_REGENT_METEOR -eq '1'){'[test] meteor passed'}else{'[test] ten motions passed'}
+ $passed=if($env:GPT_REGENT_RAIN -eq '1'){'[test] rain passed'}elseif($env:GPT_REGENT_METEOR -eq '1'){'[test] meteor passed'}else{'[test] ten motions passed'}
  if($proc.ExitCode -ne 0 -or !(Select-String -LiteralPath "$cap/game.log" -SimpleMatch $passed)){throw "Check $cap/game.log (exit $($proc.ExitCode))"}
 }finally{
  $env:GPT_REGENT_CAPTURE=$previous

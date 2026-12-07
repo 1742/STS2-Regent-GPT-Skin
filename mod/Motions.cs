@@ -53,7 +53,7 @@ internal sealed class Motions
     private readonly GodotObject palm;
     private readonly Sprite2D orb,action;
     private float clock,age;
-    private bool quickStrike;
+    private bool quickStrike,continuous;
     private string? current;
     internal static float Duration(string name)=>Clips[name].Count/(float)Clips[name][0].Fps;
     private static Sprite2D Sprite(string name)=>new(){Name=name,Centered=false,RegionEnabled=true,
@@ -76,7 +76,8 @@ internal sealed class Motions
     internal void Clear(){
         current=null;action.Hide();body.Show();orb.Show();
     }
-    internal void Play(string name,bool strike){
+    internal void Play(string name,bool strike,bool shower=false){
+        continuous=shower;
         current=name;age=0;quickStrike=strike;
         action.SetMeta("clip",name);Show(action,name,0);
         body.Hide();orb.Hide();action.Show();
@@ -87,7 +88,7 @@ internal sealed class Motions
             age+=delta*rate;
             float time=age;
             if(quickStrike){
-                float t=StrikeClock(age*1000);
+                float t=continuous?age*1000:StrikeClock(age*1000);
                 float frame=10*Ramp(t,0,15)+8*Ramp(t,15,45)+7*Ramp(t,45,70)+7*Ramp(t,70,270)+Math.Max(0,t-270)/20;
                 time=(frame+.5f)/50;
             }

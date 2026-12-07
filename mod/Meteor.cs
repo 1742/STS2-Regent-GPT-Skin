@@ -9,38 +9,28 @@ namespace GPTRegent;
 
 internal sealed partial class BattleEffects
 {
-    private sealed class Strike:Animation
-    {
-        private record FrameData(ImageTexture Texture,Vector2 Offset,float Scale,float Angle);
-        private static Dictionary<(bool,int),FrameData> frames=new();
-        internal static bool Ready=>frames.Count!=0;
-        internal static void Load(){
-            if(Ready)return;
-            const string root="res://gpt_regent/";
-            var loaded=new Dictionary<(bool,int),FrameData>();
-            foreach(var line in Godot.FileAccess.GetFileAsString(root+"meteor.tsv").Split('\n',StringSplitOptions.RemoveEmptyEntries)){
-                var a=line.Split('\t');
-                float F(int i)=>float.Parse(a[i],CultureInfo.InvariantCulture);
-                int w=int.Parse(a[7]),h=int.Parse(a[8]);
-                using var stream=Godot.FileAccess.OpenCompressed(root+a[2]+".bc7",Godot.FileAccess.ModeFlags.Read,Godot.FileAccess.CompressionMode.Zstd);
-                if(stream==null||stream.GetLength()!=(ulong)(w*h))throw new IOException(a[2]);
-                using var image=Image.CreateFromData(w,h,false,Image.Format.BptcRgba,stream.GetBuffer(w*h));
-                loaded.Add((a[0]=="1",int.Parse(a[1])),new(ImageTexture.CreateFromImage(image),new(F(3),F(4)),F(5),F(6)));
-            }
-            for(int i=-15;i<=57;i++)
-                if(!loaded.ContainsKey((false,i))||i<=18&&!loaded.ContainsKey((true,i)))throw new IOException("Missing meteor frame "+i);
-            frames=loaded;
+    private record FrameData(ImageTexture Texture,Vector2 Offset,float Scale,float Angle);
+    private static Dictionary<(bool,int),FrameData> ReadFrames(string name){
+        const string root="res://gpt_regent/";
+        var loaded=new Dictionary<(bool,int),FrameData>();
+        foreach(var line in Godot.FileAccess.GetFileAsString(root+name+".tsv").Split('\n',StringSplitOptions.RemoveEmptyEntries)){
+            var a=line.Split('\t');
+            float F(int i)=>float.Parse(a[i],CultureInfo.InvariantCulture);
+            int w=int.Parse(a[7]),h=int.Parse(a[8]);
+            using var stream=Godot.FileAccess.OpenCompressed(root+a[2]+".bc7",Godot.FileAccess.ModeFlags.Read,Godot.FileAccess.CompressionMode.Zstd);
+            if(stream==null||stream.GetLength()!=(ulong)(w*h))throw new IOException(a[2]);
+            using var image=Image.CreateFromData(w,h,false,Image.Format.BptcRgba,stream.GetBuffer(w*h));
+            loaded.Add((a[0]=="1",int.Parse(a[1])),new(ImageTexture.CreateFromImage(image),new(F(3),F(4)),F(5),F(6)));
         }
-
-        private readonly BattleEffects host;
-        private NCreature victim;
-        private readonly Node2D sky;
-        private readonly Sprite2D meteor,shadow,rim;
-        // Overlapping strikes share the same temporary draw order. Restore
+        return loaded;
+    }
+    private abstract class LayeredEffect:Animation
+    {
+        // Overlapping effects share the same temporary draw order. Restore
         // only values we still own, including on combat exit or interruption.
         private static readonly Dictionary<Control,(int Original,int Count)> raised=new();
         private readonly List<Control> bars=new();
-        private void ShowBars(){
+        protected void ShowBars(){
             if(NCombatRoom.Instance is not {} room)return;
             foreach(var actor in room.CreatureNodes){
                 var bar=actor.GetNodeOrNull<Control>("%HealthBar");
@@ -61,14 +51,31 @@ internal sealed partial class BattleEffects
             }
             bars.Clear();base.Free();
         }
+        protected T Add<T>(Node parent,T node) where T:Node{
+            nodes.Add(node);parent.AddChild(node);return node;
+        }
+    }
+    private sealed class Strike:LayeredEffect
+    {
+        private static Dictionary<(bool,int),FrameData> frames=new();
+        internal static bool Ready=>frames.Count!=0;
+        internal static void Load(){
+            if(Ready)return;
+            var loaded=ReadFrames("meteor");
+            for(int i=-15;i<=57;i++)
+                if(!loaded.ContainsKey((false,i))||i<=18&&!loaded.ContainsKey((true,i)))throw new IOException("Missing meteor frame "+i);
+            frames=loaded;
+        }
+
+        private readonly BattleEffects host;
+        private NCreature victim;
+        private readonly Node2D sky;
+        private readonly Sprite2D meteor,shadow,rim;
         private float age,t,axis,start,hit,sign;
         private bool resolved,landed,far;
         private Vector2 end;
         private static readonly Vector2 Center=new(0,-103);
         private const float Tilt=.4886922f,Ratio=.45f;
-        private T Add<T>(Node parent,T node) where T:Node{
-            nodes.Add(node);parent.AddChild(node);return node;
-        }
         public Strike(BattleEffects host,NCreature victim){
             this.host=host;this.victim=victim;
             sky=Add(host.back,new Node2D{Name="MeteorSky"});
