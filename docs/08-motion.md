@@ -1,6 +1,6 @@
 # 储君角色动作
 
-新版已选定 [v021 待机](#v021)和 [v023 受击](#v023)，破盾共用受击。死亡待设计。新版尚未接入游戏。
+新版已选定 [v021 待机](#v021)和 [v023 受击](#v023)，破盾共用受击。死亡选定 [v027 悬浮消散](#v027)，保留 [v025 跪地托星](#v025) 对照。新版尚未接入游戏。
 
 旧立绘曾选用 v007 响指和 v010 受击。游戏包 0.1.9 日常采用 v010，保留 v007 的待机和响指。死亡采用 v015 动作和白色星屑消散。下方带星图的本地预览保留作历史对照。v008 仅作对照。见 [09 实战接入](09-game.md)。
 
@@ -351,3 +351,78 @@ python tools/rig/package_v022.py
 [原速](../assets/character/rig/v023/preview/hurt.gif) · [四分之一速对照，左 v022 右 v023](../assets/character/rig/v023/preview/compare.gif) · [单人慢放](../assets/character/rig/v023/preview/slow.gif) · [战斗尺寸](../assets/character/rig/v023/preview/battle-size.gif) · [Spine 包](../assets/character/rig/v023/Spine-v023.zip)
 
 先保留 v022 渲染帧供对照，再给上面三条命令分别追加 `--v023`。受击区间之外可复用 v022 帧。
+
+## v024
+
+2026-12-07，用户要求先试死亡方案 D。此版仅保留离线预览供对照。未修改 v023 或游戏包。
+
+[原速视频](../assets/character/rig/v024/preview/death.mp4) · [动图](../assets/character/rig/v024/preview/death.gif) · [战斗尺寸](../assets/character/rig/v024/preview/battle-size.gif) · [八帧对照](../assets/character/rig/v024/preview/sequence.png)
+
+视频共 6 秒，30 fps。开头保留 0.6 秒待机。以下从致命命中开始计时。
+
+| 时间 | 动作 |
+|---|---|
+| 0～1.5 秒 | 从 v023 受击后仰转入单膝跪地，一手撑地，另一手继续托星。尾巴落下 |
+| 1.5～2.61 秒 | 抬头看向掌心。v004 八环逐层断开，最后星核缩小熄灭 |
+| 2.61～3.12 秒 | 闭眼低头，托掌手垂在抬起的膝盖旁 |
+| 3.12～约 5.1 秒 | 从人物轮廓内部按同一消散进度释放白色星屑，整体由下向上消失，地影随之淡出 |
+
+**制作范围。** 读取 battle/v016 对应的 rig/v023 Spine 数据，采样原待机和受击。跪姿在蒙皮后调整头、发、手臂和尾巴，并在离线渲染中补绘躯干、腿、裙褶、袖子及撑地手。站姿与补绘短暂混合，慢放时可见衣褶变化。眼神用现有眼睑和头部角度表现。星象仪与星屑单独合成。此版没有可直接导入的死亡动画轨道，也未验证任意出牌姿势切入、复活或游戏结算遮挡。
+
+在仓库根目录运行以下命令。第一步依赖与 v023 相同的本地 Spine 和 Canvas，第二步使用 Pillow 与 rig-analysis 下的 FFmpeg。单独查看姿态可运行 `node tools/rig/kneel-v024.mjs --poses`，其中星象仪保持完整供检查挂点。
+
+```
+node tools/rig/death-v024.mjs
+python tools/rig/package_v024.py
+```
+
+## v025
+
+用户指出 v024 从第三张关键帧起人物变形，站立转跪姿生硬，落地后双腿分得太开。v025 为第二版跪姿，保留作对照。
+
+[原速视频](../assets/character/rig/v025/preview/death.mp4) · [动图](../assets/character/rig/v025/preview/death.gif) · [半速对照，左 v024 右 v025](../assets/character/rig/v025/preview/compare.gif) · [八帧对照](../assets/character/rig/v025/preview/sequence.png) · [战斗尺寸](../assets/character/rig/v025/preview/battle-size.gif)
+
+- 从站立到落地持续使用 v023 的头、眼睑、前发、胸衣、腰带和披肩。取消整身切换。手臂、撑地手型、腿和裙褶仍有离线补绘，站姿衣褶也与待机原图略有差别。
+- 髋部先下沉，再屈膝落地。托星手按原骨骼上下臂长度转动，撑地手随肩下降，手指逐渐展开。落地后两靴踝部横向间距从约 226 缩至 138 个预览像素，后腿收进裙下。
+- 保留八环解体、星核熄灭、低头和白色星屑消散。仍为预览，未导出独立死亡轨道或接入游戏。
+
+重建前保留 v024 视频供对照。新版姿态在 `tools/rig/kneel-v025.mjs`，沿用 v024 合成和打包入口。
+
+```
+node tools/rig/death-v024.mjs --v025
+python tools/rig/package_v024.py --v025
+```
+
+## v026
+
+2026-12-07，用户认为方案 D 的跪姿制作难度较高，先试方案 C。保留 v024、v025 对照。v026 保留作修补前对照，未接入游戏。
+
+[原速视频](../assets/character/rig/v026/preview/death.mp4) · [动图](../assets/character/rig/v026/preview/death.gif) · [战斗尺寸](../assets/character/rig/v026/preview/battle-size.gif) · [八帧对照](../assets/character/rig/v026/preview/sequence.png) · [人物 Spine 包](../assets/character/rig/v026/Spine-v026.zip)
+
+视频共 6 秒，含 0.6 秒待机。命中后从 v023 受击过渡到悬浮，星象仪脱离掌心。人物闭眼仰头、双脚离地、手腕垂下。约第 2～3 秒八环解体，随后人物自下而上化为白色星屑，星核随之熄灭。
+
+- 独立复制 v023 骨骼数据，调整长发权重，补齐双臂展开后露出的头发、衣料和靴尖。未改动已选定的 v021 和 v023。
+- Spine 包含人物 `death` 轨道，起点取待机第 8 秒。星象仪、地影和消散遮罩、粒子只在预览合成。单独播放骨骼会停在悬浮姿势。任意时刻切入和游戏结算仍待验证。
+- 以 30 fps 回读核对 154 个姿势的骨骼位置和眼睑，采样网格未翻转。视频可解码，两档动图时长均为 6 秒，末帧只剩背景。
+
+重建依赖与 v023 相同，另用 rig-analysis 下的 FFmpeg。先渲染，再打包并更新登记。
+
+```
+node tools/rig/death-v026.mjs
+python tools/rig/package_v026.py
+```
+
+## v027
+
+2026-12-07，修补用户在 v026 指出的两处遮挡问题。用户选定 v027「悬浮消散」作为新版死亡动作。保留 v026 和方案 D 对照，暂不接入游戏。当前游戏包 0.1.9 仍使用 v015。
+
+[同帧局部对照](../assets/character/rig/v027/preview/repairs.png)（左 v026，右 v027） · [视频](../assets/character/rig/v027/preview/death.mp4) · [动图](../assets/character/rig/v027/preview/death.gif) · [八帧对照](../assets/character/rig/v027/preview/sequence.png) · [人物 Spine 包](../assets/character/rig/v027/Spine-v027.zip)
+
+- 补全右小腿到靴口的轮廓，清除裙片上遮住小腿的深色残片，补齐斜裙边和内衬。
+- 清除衣身上残留的袖子轮廓，单独补一束侧发，覆盖右臂展开后露出的区域。
+- 人物动画轨道与 v026 一致。星象仪和白色星屑仍仅在离线预览合成。打包时对比动画数据，局部对照需要保留 v026 的渲染帧，缺失时先运行上一节的渲染命令。
+
+```
+node tools/rig/death-v026.mjs --v027
+python tools/rig/package_v026.py --v027
+```

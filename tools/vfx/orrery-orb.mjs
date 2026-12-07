@@ -5,7 +5,7 @@ function star(g,x,y,r,color){
  g.beginPath();for(let i=0;i<8;i++){const a=i*tau/8,s=i%2?.29:1;g.lineTo(x+Math.cos(a)*s*r*.78,y+Math.sin(a)*s*r)}
  g.closePath();g.fillStyle=color;g.fill();
 }
-export function orb(t,count,primary=count){
+export function orb(t,count,primary=count,breakup=0){
  const quiet=primary<count;
  const c=C(288,288),g=c.getContext('2d');g.scale(4,4);g.translate(36,36);
  const u=t*tau/24,items=[];
@@ -25,6 +25,8 @@ export function orb(t,count,primary=count){
  }
  for(const [index,[r,a,b,spin,lit,dim]] of rings.slice(0,count).entries()){
   const fine=index>=primary;
+  const loss=Math.min(1,Math.max(0,breakup*2.5-(count-1-index)*.21));
+  if(loss>=1)continue;
   function point(q){
    const x=r*Math.cos(q+spin),y=r*Math.sin(q+spin);
    return [x*Math.cos(a)-y*Math.cos(b)*Math.sin(a),x*Math.sin(a)+y*Math.cos(b)*Math.cos(a),y*Math.sin(b)];
@@ -32,10 +34,11 @@ export function orb(t,count,primary=count){
   for(let j=0;j<144;j++){
    if(fine&&((j+index*11)%72)>39)continue;
    if(j<5||j>138||Math.abs(j-72)<3)continue;
+   if(loss>0&&((j*37+index*17)%149)/149<loss)continue;
    const p=point(j*tau/144),q=point((j+1)*tau/144),z=(p[2]+q[2])/2;
    items.push([z,()=>{g.lineCap='round';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.strokeStyle=fine?(z>0?'#c3a277':'#79677b'):(z>0?lit:dim);g.lineWidth=fine ? .84 : (z>0?1.48:1.12);g.stroke()}]);
   }
-  if(fine)continue;
+  if(fine||loss>.65)continue;
   const [x,y,z]=point(0);items.push([z,()=>{g.beginPath();g.arc(x,y,2.55,0,tau);g.fillStyle='#5a4250';g.fill();g.beginPath();g.arc(x,y,1.95,0,tau);g.fillStyle=lit;g.fill()}]);
  }
  items.push([quiet?30:0,()=>{star(g,0,0,13,'#8c5939');star(g,0,0,12,'#ffd071');star(g,0,0,8.8,'#fffcec')}]);

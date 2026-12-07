@@ -4,6 +4,8 @@
 
 ## 当前状态 · 2026-12-07
 
+**已选定 v027「悬浮消散」作为新版死亡动作。** [视频](assets/character/rig/v027/preview/death.mp4) · [动图](assets/character/rig/v027/preview/death.gif) · [战斗尺寸](assets/character/rig/v027/preview/battle-size.gif) · [人物 Spine 包](assets/character/rig/v027/Spine-v027.zip) · [制作记录](docs/08-motion.md#v027)。[修补对照](assets/character/rig/v027/preview/repairs.png)。星象仪和白色星屑在预览中合成。保留[方案 D 跪地托星](docs/08-motion.md#v025)对照，游戏包未变。
+
 **已选定 v023 加大尾摆版作为新版受击，破盾共用。** [原速](assets/character/rig/v023/preview/hurt.gif) · [慢放对照，左 v022 右 v023](assets/character/rig/v023/preview/compare.gif) · [战斗尺寸循环](assets/character/rig/v023/preview/battle-size.gif) · [制作记录](docs/08-motion.md#v023)。基于 v021 待机，预览合成 v004 星象仪。游戏包未变。
 
 基础动作包括待机、受击、死亡。破盾共用受击，胜利不做独立动作。[动作分类与映射表](docs/10-card-motion.md)覆盖 91 张储君牌、5 张固定衍生或状态牌，另列 66 张无色池回退。合计暂拟 15 种人物动作、3 种仆从动作和 3 类长处决。
@@ -90,6 +92,6 @@
 
 ## 给新对话的简短交接
 
-> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。新版采用 battle/v016、rig/v021 待机、rig/v023 受击和 orrery/v004 星象仪，破盾共用受击，死亡待设计，逐牌规划见专题 10。已安装的 0.1.9 仍使用旧立绘，实测见专题 09。新增资产按专题 06 管理版本。
+> 请先读根目录 README 和当前任务相关的专题。我们在做储君的 GPT 龙娘皮肤，银黑礼服、长角、藏翼、君王气质，以古典天文手稿和数学作图表现群星。忽略原设定武器。新版采用 battle/v016、rig/v021 待机、rig/v023 受击和 orrery/v004 星象仪，破盾共用受击，死亡选定方案 C（v027），保留方案 D 对照，逐牌规划见专题 10。已安装的 0.1.9 仍使用旧立绘，实测见专题 09。新增资产按专题 06 管理版本。
 
 文档中的“已确认”指用户明确表达的方向，“已解析”指本地文件或代码证据，“建议”仍可讨论。每次有关键决定时，在对应专题更新依据和结果。

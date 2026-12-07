@@ -1,5 +1,7 @@
 # 储君实战接入
 
+新版已选定待机 v021、受击 v023 和[死亡 v027](08-motion.md#v027)，暂未接入游戏。当前 0.1.9 仍使用旧立绘和 v015 死亡动作。
+
 ## 0.1.9 · 白色星屑
 
 [安装包](../assets/game/0.1.9/GPTRegent-0.1.9.zip) · [实战](../assets/game/0.1.9/combat.mp4) · [左 0.1.8、右 0.1.9](../assets/game/0.1.9/compare.mp4) · [逐帧记录](../assets/game/0.1.9/death.csv)
