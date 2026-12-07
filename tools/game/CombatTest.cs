@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool pulseTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_PULSE")=="1";
             bool riftTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RIFT")=="1";
             bool starTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STAR")=="1";
             bool landingTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANDING")=="1";
@@ -119,6 +120,45 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(pulseTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    foreach(var n in foes){await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);}
+                    await PlayerCmd.GainStars(20,player);
+                    int stars=player.PlayerCombatState!.Stars;
+                    int expectedHpPulse=200,loss=0;
+                    void Verify(int cost){
+                        GD.Print($"[test] pulse hp={string.Join(",",foes.Select(n=>n.CurrentHp))} strength={string.Join(",",foes.Select(n=>n.GetPowerAmount<StrengthPower>()))} stars spent={stars-player.PlayerCombatState.Stars}");
+                        if(foes.Any(n=>n.CurrentHp!=expectedHpPulse||n.GetPowerAmount<StrengthPower>()!=-loss||n.GetPowerAmount<DyingStarPower>()!=loss)||
+                            player.PlayerCombatState.Stars!=stars-cost||layer.FindChild("PulseSky",true,false)!=null||
+                            layer.FindChild("PulseTrail",true,false)!=null)throw new Exception("Pulse result or cleanup");
+                    }
+                    foreach(bool upgraded in new[]{false,true}){
+                        await Add<AstralPulse>();
+                        if(upgraded)CardCmd.Upgrade(hand.Cards.OfType<AstralPulse>().Single());
+                        await Play<AstralPulse>();expectedHpPulse-=upgraded?16:12;Verify(upgraded?9:3);
+                        await Add<DyingStar>();
+                        if(upgraded)CardCmd.Upgrade(hand.Cards.OfType<DyingStar>().Single());
+                        await Play<DyingStar>();expectedHpPulse-=upgraded?11:9;loss+=upgraded?11:9;Verify(upgraded?12:6);
+                    }
+                    int Count(string prefix)=>BattleEffects.Events.Count(e=>e.Name.StartsWith(prefix));
+                    if(Count("pulse start")!=4||Count("pulse impact")!=6||Count("pulse target")!=12||
+                       Count("pulse caster trail")!=6||Count("pulse slash replaced")!=4)throw new Exception("Pulse count");
+                    int round=combat.RoundNumber;
+                    PlayerCmd.EndTurn(player,false);
+                    for(int i=0;i<220&&combat.RoundNumber==round;i++)await Wait(.1);
+                    if(combat.RoundNumber==round||foes.Any(n=>n.GetPowerAmount<DyingStarPower>()!=0||n.GetPowerAmount<StrengthPower>()!=0))
+                        throw new Exception("Temporary strength restoration");
+                    GD.Print("[test] pulse strength restored");
+                    await Wait(1);
+                    await CreatureCmd.Kill(foes[1]);await Wait(.9);
+                    await PlayerCmd.GainEnergy(5,player);await PlayerCmd.GainStars(6,player);
+                    await Add<AstralPulse>();await Play<AstralPulse>();
+                    if(Count("pulse impact")!=8||Count("pulse target")!=14||Count("pulse caster trail")!=8||
+                       layer.FindChild("PulseSky",true,false)!=null)throw new Exception("Single enemy pulse");
+                    GD.Print("[test] pulse single enemy passed");
+                    NHoverTipSet.shouldBlockHoverTips=false;await Wait(.7);return;
+                }
                 if(riftTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
@@ -311,7 +351,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();

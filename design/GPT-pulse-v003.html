@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储君 · 恒星脉冲 v003</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10111b;color:#efe8dc;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1320px,96%);margin:auto;padding:18px 0}header,nav,section{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}h1{font:normal 27px serif;margin:0 auto 0 0}small,footer{color:#b7b6c9}button,select{color:inherit;background:#232434;border:1px solid #515267;border-radius:5px;padding:6px 13px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#ebc783}button[aria-pressed=true]{background:#efd297;color:#151925;border-color:transparent}input{accent-color:#edce92}input[type=range]{flex:1;min-width:135px}output{min-width:81px;font-variant-numeric:tabular-nums}label{margin-left:auto}canvas{display:block;width:100%;max-height:68vh;object-fit:contain;cursor:pointer}footer{font-size:13px}a,#phase{color:#ebce98}#phase{min-width:8em}
+</style>
+<main>
+<header><h1>恒星脉冲 · 星界脉冲 / 星灭</h1><small>REGENT　/　v003　·　银白与淡金</small></header>
+<nav><button data-count="2">星界脉冲 · 两波</button><button data-count="1">星灭 · 一波</button><label><input id="bend" type="checkbox" checked>空间折射</label><label style="margin-left:0"><input id="echo" type="checkbox" checked>敌人残影</label><label style="margin-left:0"><input id="caster" type="checkbox" checked>龙娘残影</label><label style="margin-left:0"><input id="shake" type="checkbox" checked>命中震屏</label></nav>
+<canvas width="1280" height="720" aria-label="掌心星光升至敌阵上空，星核收缩后释放球形冲击波"></canvas>
+<section><button id="play">暂停</button><button id="restart">重播</button><select aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option><option value=".1">十分之一速</option></select>
+<input type="range" min="-300" max="1780" step="1" value="-300" aria-label="相对出牌时间"><output></output><span id="phase"></span></section>
+<section><button data-t="-23">坍缩</button><button data-t="32">爆发</button><button data-t="62">波面折射</button><button data-t="152">敌人残影</button><button data-t="393">龙娘残影</button><button id="second">第二波</button><button id="fade">熄灭</button><button id="prev">−10 ms</button><button id="next">+10 ms</button></section>
+<footer>点「龙娘残影」暂停，再切换同名开关对照。空格暂停，左右键微调。两张牌共用一颗恒星，星界脉冲在第二次爆发前重新收缩。<br>离线试作，时序为估计值，血量和手牌静止。　<a href="../assets/vfx/pulse/v003/double.mp4">两波原速</a>　<a href="../assets/vfx/pulse/v003/single.mp4">一波原速</a>　<a href="../assets/vfx/pulse/v003/caster.mp4">龙娘残影对照（上开下关）</a>　<a href="../assets/vfx/pulse/v003/compare.mp4">半速对照（上方全开，下方关闭折射与残影）</a></footer>
+</main>
+<script src="../assets/vfx/pulse/v003/arena.js"></script>
+<script src="../tools/vfx/impact-v013.js"></script><script src="../tools/vfx/pulse-v001.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),slider=$('input[type=range]');
+let t=-300,count=2,playing=true,last=0,draw;
+
+function paint(){
+ if(!draw)return;
+ draw(t,count,$('#bend').checked,$('#echo').checked,$('#shake').checked,$('#caster').checked);
+ slider.max=1780;slider.value=t;
+ $('output').value=(t>=0?'+':'')+Math.round(t)+' ms';
+ $('#play').textContent=playing?'暂停':'播放';
+ const lead=count===2?122:267,lastHit=lead+(count-1)*370,u=t-(t>=lastHit?lastHit:lead);
+ const swept=[lead,...(count===2?[lastHit]:[])].some(start=>t-start>=310&&t-start<495);
+ $('#phase').textContent=swept?'波面扫过龙娘':t<0?'出牌前':u< -65?'引星':u<0?'坍缩':u<62?'爆发':u<100?'波面命中':u<265?'冲击余波':t<lastHit?'再次收缩':u<600?'熄灭':'收势';
+ $('#second').disabled=count===1;
+ for(const b of all('[data-count]'))b.setAttribute('aria-pressed',+b.dataset.count===count)
+}
+function seek(x){playing=false;t=Math.max(-300,Math.min(1780,x));paint()}
+function toggle(){playing=!playing;last=performance.now();paint()}
+$('#play').onclick=$('canvas').onclick=toggle;
+$('#restart').onclick=()=>{t=-300;playing=true;last=performance.now();paint()};
+
+for(const b of all('[data-count]'))b.onclick=()=>{count=+b.dataset.count;$('#restart').click()};
+for(const b of all('[data-t]'))b.onclick=()=>seek((count===2?122:267)+Number(b.dataset.t));
+$('#shake').onchange=paint;slider.oninput=()=>seek(+slider.value);
+$('#caster').onchange=$('#bend').onchange=$('#echo').onchange=paint;$('#second').onclick=()=>seek(554);$('#fade').onclick=()=>seek((count===2?492:267)+402);
+$('#prev').onclick=()=>seek(Math.round(t)-10);$('#next').onclick=()=>seek(Math.round(t)+10);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey)return;
+ if(e.code==='Space')toggle();else if(e.key==='ArrowLeft')$('#prev').click();else if(e.key==='ArrowRight')$('#next').click();else return;e.preventDefault()});
+function loop(now){if(playing){t=-300+(t+300+Math.max(0,now-last)*Number($('select').value))%(2080);paint()}last=now;requestAnimationFrame(loop)}
+Promise.all(['arena','poses'].map(async name=>{const i=new Image();i.src=name==='arena'&&window.pulseArena?window.pulseArena:'../assets/vfx/strike/v007/'+name+'.png';await i.decode();return i})).then(images=>{
+ draw=pulse($('canvas').getContext('2d'),...images,(width,height)=>Object.assign(document.createElement('canvas'),{width,height}),true);
+ last=performance.now();paint();requestAnimationFrame(loop)
+}).catch(e=>{$('#phase').textContent='预览加载失败，请先运行 node tools/vfx/pulse-v001.mjs --v003';console.error(e)});
+</script></html>
