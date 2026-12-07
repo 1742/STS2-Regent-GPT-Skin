@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool hammerTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_HAMMER")=="1";
             bool pulseTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_PULSE")=="1";
             bool riftTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RIFT")=="1";
             bool starTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STAR")=="1";
@@ -86,6 +87,16 @@ internal static class CombatTest
                 int before=CombatManager.Instance.History.CardPlaysFinished.Count();
                 GD.Print("[test] request ",card.Id.Entry);
                 if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
+                if(hammerTest&&card is HeirloomHammer){
+                    var ui=MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.Hand;
+                    for(int i=0;i<100&&!ui.IsInCardSelection&&CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
+                    if(ui.IsInCardSelection){
+                        await Wait(.35);
+                        var holder=ui.ActiveHolders.First(h=>h.CardNode?.Model is Finesse);
+                        ui.Call("SelectCardInSimpleMode",holder);
+                        ui.Call("CheckIfSelectionComplete");
+                    }
+                }
                 if(riftTest&&card is PhotonCut){
                     var ui=MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.Hand;
                     for(int i=0;i<100&&!ui.IsInCardSelection;i++)await Wait(.05);
@@ -102,6 +113,11 @@ internal static class CombatTest
                 for(int i=0;i<100 && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
                 await Wait(2.1);
+                if(hammerTest&&victim!=null){
+                    GD.Print($"[test] hammer {card.Id.Entry} hp={prior}->{victim.CurrentHp}");
+                    if(prior-victim.CurrentHp!=card.DynamicVars.Damage.IntValue||layer.FindChild("HammerSky",true,false)!=null)
+                        throw new Exception("Hammer damage or cleanup "+card.Id.Entry);
+                }
                 if(starTest&&victim!=null){
                     int hits=card is CelestialMight?card.DynamicVars.HitCount.IntValue:1;
                     GD.Print($"[test] star {card.Id.Entry} hp={prior}->{victim.CurrentHp} hits={hits} stars={player.PlayerCombatState!.Stars}");
@@ -120,6 +136,33 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(hammerTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    foreach(var n in combat.HittableEnemies.ToArray()){await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);}
+                    foreach(bool upgraded in new[]{false,true}){
+                        await Add<WroughtInWar>();
+                        if(upgraded)CardCmd.Upgrade(hand.Cards.OfType<WroughtInWar>().Single());
+                        await Play<WroughtInWar>(true);
+                        int blade=hand.Cards.OfType<SovereignBlade>().Single().DynamicVars.Damage.IntValue;
+                        await Add<BeatIntoShape>();
+                        if(upgraded)CardCmd.Upgrade(hand.Cards.OfType<BeatIntoShape>().Single());
+                        await Play<BeatIntoShape>(true,!upgraded);
+                        int after=hand.Cards.OfType<SovereignBlade>().Single().DynamicVars.Damage.IntValue;
+                        GD.Print($"[test] hammer blade {blade}->{after}");
+                        if(after<=blade)throw new Exception("Missing forge");
+                    }
+                    await Add<Finesse>();
+                    foreach(bool upgraded in new[]{false,true}){
+                        await Add<HeirloomHammer>();
+                        if(upgraded)CardCmd.Upgrade(hand.Cards.OfType<HeirloomHammer>().Single());
+                        int count=hand.Cards.OfType<Finesse>().Count();
+                        await Play<HeirloomHammer>(true,upgraded);
+                        if(hand.Cards.OfType<Finesse>().Count()!=count+1)throw new Exception("Missing copy");
+                        GD.Print("[test] hammer copies ",count);
+                    }
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(pulseTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
@@ -351,7 +394,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();
