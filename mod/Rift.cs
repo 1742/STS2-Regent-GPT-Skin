@@ -41,10 +41,9 @@ internal sealed partial class BattleEffects
         }
         private readonly BattleEffects host;
         private readonly NCreature target;
-        private readonly Sprite2D hand,cut,rim;
-        private readonly Polygon2D sky,split;
-        private readonly BackBufferCopy copy;
-        private readonly ShaderMaterial material;
+        private readonly Sprite2D hand,rim;
+        private readonly Polygon2D sky;
+        private readonly Slice slice;
         private float age,contact=-1;
         private Vector2 end;
         private static readonly Vector2 Palm=new(40,-158);
@@ -57,11 +56,37 @@ internal sealed partial class BattleEffects
             sky=Add(host.front,new Polygon2D{Name="RiftSky",Polygon=Box(5000,3000),Color=Colors.Transparent,ZIndex=1});
             rim=Add(host.front,new Sprite2D{Centered=false,RegionEnabled=true,RegionFilterClipEnabled=true,ZIndex=1,
                 Visible=false,Material=new CanvasItemMaterial{BlendMode=CanvasItemMaterial.BlendModeEnum.Add}});
-            copy=Add(host.front,new BackBufferCopy{ZIndex=1,Visible=false,CopyMode=BackBufferCopy.CopyModeEnum.Viewport});
-            material=new ShaderMaterial{Shader=shader};
-            split=Add(host.front,new Polygon2D{Name="RiftShift",Polygon=Box(180,180),Material=material,ZIndex=1,Visible=false});
-            hand=Art("RiftPalm");cut=Art("RiftCut");
+            slice=new Slice(Add(host.front,new Node2D{Name="RiftSlice",ZIndex=1}));
+            hand=Art("RiftPalm");
             Trace("rift launch "+end);
+        }
+        // Both effects share the cut atlas and screen displacement. The caller
+        // owns the root and supplies its own axis and clock.
+        internal sealed class Slice
+        {
+            private readonly Node2D root;
+            private readonly BackBufferCopy copy=new(){Visible=false,CopyMode=BackBufferCopy.CopyModeEnum.Viewport};
+            private readonly ShaderMaterial material=new(){Shader=shader};
+            private readonly Polygon2D split=new(){Name="RiftShift",Polygon=Box(180,180),Visible=false};
+            private readonly Sprite2D cut=new(){Name="RiftCut",Centered=false,Visible=false};
+            internal Slice(Node2D root){
+                this.root=root;split.Material=material;
+                root.AddChild(copy);root.AddChild(split);root.AddChild(cut);
+            }
+            internal void Draw(Vector2 end,Vector2 axis,float sign,float u){
+                var transform=new Transform2D(axis,new Vector2(-sign*axis.Y,sign*axis.X),end);
+                cut.Visible=u>=-75&&u<=625;
+                if(cut.Visible){
+                    Show(cut,false,Math.Clamp(Mathf.RoundToInt(u/12.5f),-6,50));
+                    cut.Transform=transform;
+                }
+                float shear=27*(1-MathF.Pow(1-Ramp(u,-8,45),3))*(1-Mathf.SmoothStep(139,302,u));
+                split.Visible=copy.Visible=shear>.1f;
+                if(split.Visible){
+                    split.Transform=transform;
+                    material.SetShaderParameter("slide",root.GetGlobalTransformWithCanvas().BasisXform(axis*shear));
+                }
+            }
         }
         public void Contact(){
             if(contact>=0)return;
@@ -90,17 +115,7 @@ internal sealed partial class BattleEffects
                 hand.Position=palm;hand.Rotation=ray.Angle();hand.Scale=new Vector2(ray.Length()/500,1);
             }else hand.Hide();
             var axis=new Vector2(sign*MathF.Cos(.48f),MathF.Sin(.48f));
-            var transform=new Transform2D(axis,new Vector2(-sign*axis.Y,sign*axis.X),end);
-            if(u>=-75){
-                Show(cut,false,Math.Clamp(Mathf.RoundToInt(u/12.5f),-6,50));
-                cut.Transform=transform;
-            }
-            float shear=27*(1-MathF.Pow(1-Ramp(u,-8,45),3))*(1-Mathf.SmoothStep(139,302,u));
-            split.Visible=copy.Visible=shear>.1f;
-            if(split.Visible){
-                split.Transform=transform;
-                material.SetShaderParameter("slide",host.front.GetGlobalTransformWithCanvas().BasisXform(axis*shear));
-            }
+            slice.Draw(end,axis,sign,u);
             float flash=u<0?0:MathF.Pow(1-Ramp(u,48,340),2);
             Light=.23f*Ramp(t,10,70)*(1-Ramp(u,30,435))+.54f*flash;
             var pose=host.motions.StrikePose;

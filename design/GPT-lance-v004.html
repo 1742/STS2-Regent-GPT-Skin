@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储君 · 螺旋星矛 v004</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10111b;color:#efe8dc;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1320px,96%);margin:auto;padding:18px 0}header,nav,section{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}h1{font:normal 27px serif;margin:0 auto 0 0}small,footer{color:#b7b6c9}button,select{color:inherit;background:#232434;border:1px solid #515267;border-radius:5px;padding:6px 13px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#ebc783}button[aria-pressed=true]{background:#efd297;color:#151925;border-color:transparent}input{accent-color:#edce92}input[type=range]{flex:1;min-width:135px}output{min-width:81px;font-variant-numeric:tabular-nums}label{margin-left:auto}canvas{display:block;width:100%;max-height:68vh;object-fit:contain;cursor:pointer}footer{font-size:13px}a,#phase{color:#ebce98}#phase{min-width:8em}
+</style>
+<main>
+<header><h1>螺旋星矛 · 三维自转</h1><small>REGENT　/　v004　·　离线试作</small></header>
+<nav><button data-count="1">新月长矛 · 单次</button><button data-count="3">天际钻头 · 三段</button><button data-count="8">天际钻头 · 八段</button><button data-far="0">近敌</button><button data-far="1">远敌</button><select id="model" aria-label="矛头造型"><option value="spin">三维自转 v004</option><option value="old">原画光影 v003</option></select><label><input id="shake" type="checkbox" checked>命中震屏</label></nav>
+<canvas width="1280" height="720" aria-label="月牙星矛沿螺旋光带突进，末段贯穿"></canvas>
+<section><button id="play">暂停</button><button id="restart">重播</button><select aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option><option value=".1">十分之一速</option></select>
+<input type="range" min="-300" max="1500" step="1" value="-300" aria-label="相对出牌时间"><output></output><span id="phase"></span></section>
+<section><button data-t="65">握掌</button><button data-t="150">凝矛</button><button data-t="200">蓄势</button><button data-t="285">突进</button><button data-t="305">命中</button><button data-t="395">冲击环</button><button id="pierce">末段贯穿</button><button id="last">末次命中</button><button id="fade">消散</button><button id="prev">−10 ms</button><button id="next">+10 ms</button></section>
+<footer>单次直接贯穿。三维矛头按每圈 48 帧采样。切换造型可在同一时刻对照上一版。矛尖持续接触，每段加速钻入，末段贯穿。八段模拟天际钻头 X 为 4 时的翻倍。首击和间隔为预览值，敌人、手牌及血量静止。<br>点击画面或按空格暂停，左右键逐帧查看。　<a href="../assets/vfx/lance/v004/compare.mp4">单次与三段对照</a>　<a href="../assets/vfx/lance/v004/eight.mp4">远敌八段</a>　<a href="../assets/vfx/lance/v004/previous.mp4">与上一版三段对照</a></footer>
+</main>
+<script src="../tools/vfx/impact-v013.js"></script><script src="../tools/vfx/starlight-v001.js"></script><script src="../tools/vfx/lance-v001.js"></script><script src="../tools/vfx/lance-wake.js"></script><script src="../tools/vfx/lance-v003.js"></script><script src="../tools/vfx/lance-v004.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),slider=$('input[type=range]');
+let t=-300,count=3,far=false,playing=true,last=0,draw;
+const extra=()=>365*(count-1);
+function paint(){
+ if(!draw)return;
+ draw(t,far,count,$('#shake').checked);
+ slider.max=1500+extra();slider.value=t;
+ $('output').value=(t>=0?'+':'')+Math.round(t)+' ms';
+ $('#play').textContent=playing?'暂停':'播放';
+ const n=Math.min(count,Math.max(1,1+Math.floor((t-305)/365))),u=t-365*(n-1);
+ $('#phase').textContent=t<0?'出牌前':t<70?'握掌碎星':t<197?'凝矛':t<305?'突进':u<355?'第 '+n+' 段 · 命中':n<count?'持续钻入':u<520?'贯穿':u<940?'余光消散':'收势';
+ for(const b of all('[data-count]'))b.setAttribute('aria-pressed',+b.dataset.count===count);
+ for(const b of all('[data-far]'))b.setAttribute('aria-pressed',!!+b.dataset.far===far)
+}
+function seek(x){playing=false;t=Math.max(-300,Math.min(1500+extra(),x));paint()}
+function toggle(){playing=!playing;last=performance.now();paint()}
+$('#play').onclick=$('canvas').onclick=toggle;
+$('#restart').onclick=()=>{t=-300;playing=true;last=performance.now();paint()};
+for(const b of all('[data-count]'))b.onclick=()=>{count=+b.dataset.count;$('#restart').click()};
+for(const b of all('[data-far]'))b.onclick=()=>{far=!!+b.dataset.far;paint()};
+for(const b of all('[data-t]'))b.onclick=()=>seek(+b.dataset.t);
+$('#shake').onchange=paint;slider.oninput=()=>seek(+slider.value);
+$('#pierce').onclick=()=>seek(425+extra());
+$('#last').onclick=()=>seek(305+extra());$('#fade').onclick=()=>seek(565+extra());
+$('#prev').onclick=()=>seek(Math.round(t)-10);$('#next').onclick=()=>seek(Math.round(t)+10);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey)return;
+ if(e.code==='Space')toggle();else if(e.key==='ArrowLeft')$('#prev').click();else if(e.key==='ArrowRight')$('#next').click();else return;e.preventDefault()});
+function loop(now){if(playing){t=-300+(t+300+Math.max(0,now-last)*Number($('select[aria-label=播放速度]').value))%(1800+extra());paint()}last=now;requestAnimationFrame(loop)}
+Promise.all(['strike/v007/arena','strike/v007/poses','lance/design/v003/body','lance/spin/v001/spin'].map(async name=>{const i=new Image();i.src='../assets/vfx/'+name+'.png';await i.decode();return i})).then(images=>{
+ const build=variant=>starlight($('canvas').getContext('2d'),images[0],images[1],(width,height)=>Object.assign(document.createElement('canvas'),{width,height}),variant);
+ const modes={spin:build(tools=>spinningLance(tools,images[3])),old:build(tools=>originalSpiral(tools,images[2]))};
+ $('#model').onchange=()=>{draw=modes[$('#model').value];paint()};draw=modes[$('#model').value];
+ last=performance.now();paint();requestAnimationFrame(loop)
+}).catch(e=>{$('#phase').textContent='预览加载失败';console.error(e)});
+</script></html>

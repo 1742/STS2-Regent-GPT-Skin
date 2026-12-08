@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>螺旋星矛 · 自转对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12121b;color:#f5eee5;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1560px;margin:auto;padding:4vw 3vw}h1{font:normal 28px serif}section{display:grid;grid-template-columns:1fr 1fr;background:#201e2b;border-radius:12px;overflow:hidden}figure{margin:0;padding:20px;min-width:0}figure+figure{border-left:1px solid #494150}figcaption,output{color:#ffda99}img,canvas{display:block;width:100%;margin:30px auto}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}button,select{font:inherit;color:inherit;background:#2a2636;border:1px solid #655873;padding:6px 14px;border-radius:6px;cursor:pointer}button:hover{border-color:#ffda99}input{flex:1;min-width:160px;accent-color:#ffda99}output{min-width:65px;font-variant-numeric:tabular-nums}p{color:#beb4c9}@media(max-width:800px){section{grid-template-columns:1fr}figure+figure{border:0;border-top:1px solid #494150}}
+</style>
+<main><h1>螺旋星矛 · 自转对照</h1>
+<section><figure><figcaption>v003 原画</figcaption><img src="../assets/vfx/lance/design/v003/body.png" alt="原画"></figure>
+<figure><figcaption>三维模型 · 正交投影</figcaption><canvas width="740" height="184" aria-label="旋转预览"></canvas></figure></section>
+<nav><button id="play">暂停</button><button id="prev">上一帧</button><button id="next">下一帧</button><select aria-label="转速"><option value="0.25">四分之一速</option><option value="0.5">半速</option><option value="1" selected>原速</option><option value="2">两倍速</option></select><input type="range" min="0" max="47" value="0" aria-label="旋转角度"><output>0°</output></nav>
+<nav><button data-i="0">0°</button><button data-i="12">90°</button><button data-i="24">180°</button><button data-i="36">270°</button><button id="bg">切换底色</button></nav>
+<p>每圈 48 帧，原速每圈 2 秒。金带、月牙和内芯一起转，四芒星始终朝向画面。空格暂停，左右键逐帧查看。</p></main>
+<script>
+const $=s=>document.querySelector(s),g=$('canvas').getContext('2d'),atlas=new Image();
+let t=0,last=0,playing=true,light=false,ready=false;
+function paint(){
+ const i=Math.floor(t)%48;
+ if(ready){g.clearRect(0,0,740,184);g.drawImage(atlas,i%4*740,Math.floor(i/4)*184,740,184,0,0,740,184)}
+ $('input').value=i;$('output').value=i*7.5+'°';$('#play').textContent=playing?'暂停':'播放'
+}
+function seek(i){playing=false;t=(i+48)%48;paint()}
+$('#play').onclick=()=>{playing=!playing;paint()};
+$('#prev').onclick=()=>seek(Math.floor(t)-1);$('#next').onclick=()=>seek(Math.floor(t)+1);
+$('input').oninput=e=>seek(+e.target.value);
+for(const b of document.querySelectorAll('[data-i]'))b.onclick=()=>seek(+b.dataset.i);
+$('#bg').onclick=()=>{light=!light;for(const el of document.querySelectorAll('img,canvas'))el.style.background=light?'#c9c1bc':''};
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.code==='Space')$('#play').click();else if(e.key==='ArrowRight')$('#next').click();else if(e.key==='ArrowLeft')$('#prev').click();else return;e.preventDefault()};
+function loop(now){if(playing&&last){t=(t+(now-last)*.024*Number($('select').value))%48;paint()}last=now;requestAnimationFrame(loop)}
+atlas.onload=()=>{ready=true;paint();requestAnimationFrame(loop)};
+atlas.onerror=()=>$('p').textContent='找不到旋转序列，请先运行 tools/vfx/lance-spin-preview.cjs。';
+atlas.src='../assets/vfx/lance/spin/v001/spin.png';
+</script></html>

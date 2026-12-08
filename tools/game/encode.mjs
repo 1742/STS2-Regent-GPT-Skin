@@ -10,7 +10,7 @@ const meteor=fs.existsSync(path.join(input,'events.txt'))&&fs.readFileSync(path.
  fs.readFileSync(path.join(input,'game.log'),'utf8').includes('[test] meteor passed');
 const landing=fs.existsSync(path.join(input,'events.txt'))&&fs.readFileSync(path.join(input,'events.txt'),'utf8').includes('landing contact');
 if(!times.length || times.at(-1)<(meteor||landing?7:13) || times.some((t,i)=>!Number.isFinite(t)||(i&&t<=times[i-1])))throw Error('Incomplete capture');
-const fps=times.length/times.at(-1)>40?60:25;
+const fps=process.argv[4]==="--40fps"?40:times.length/times.at(-1)>40?60:25;
 fs.mkdirSync(out,{recursive:true});
 // Sample the nearest captured frame at each output timestamp. The bundled
 // FFmpeg concat demuxer otherwise rounds individual JPEG timestamps to 25 Hz.

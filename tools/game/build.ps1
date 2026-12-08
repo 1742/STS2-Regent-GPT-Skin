@@ -21,6 +21,8 @@ node "$PSScriptRoot/meteor.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Meteor export failed'}
 Push-Location $root
 try {
+    node "$PSScriptRoot/lance.mjs" "$project/gpt_regent"
+    if($LASTEXITCODE){throw 'Lance export failed'}
     node "$PSScriptRoot/hammer.mjs" "$project/gpt_regent"
     if($LASTEXITCODE){throw 'Hammer export failed'}
     node "$PSScriptRoot/pulse.mjs" "$project/gpt_regent"

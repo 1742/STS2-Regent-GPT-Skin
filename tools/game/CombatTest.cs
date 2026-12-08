@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool lanceTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANCE")=="1";
             bool hammerTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_HAMMER")=="1";
             bool pulseTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_PULSE")=="1";
             bool riftTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RIFT")=="1";
@@ -110,7 +111,7 @@ internal static class CombatTest
                     if(player.PlayerCombatState!.DrawPile.Cards.First()!=selected)throw new Exception("Photon top card");
                     GD.Print("[test] rift put back ",selected.Id.Entry);
                 }
-                for(int i=0;i<100 && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
+                for(int i=0;i<(lanceTest?600:100) && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
                 await Wait(2.1);
                 if(hammerTest&&victim!=null){
@@ -136,6 +137,39 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(lanceTest){
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_HIDE_PLAYED")=="1")
+                        MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.PlayContainer.Modulate=Colors.Transparent;
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    foreach(var n in combat.HittableEnemies.ToArray()){
+                        await CreatureCmd.SetMaxHp(n,500);await CreatureCmd.SetCurrentHp(n,500);
+                    }
+                    await PlayerCmd.GainStars(20,player);
+                    async Task Check<T>(int x,bool upgrade,bool other,int hits,int damage) where T:CardModel {
+                        await PlayerCmd.SetEnergy(x,player);
+                        await Add<T>();
+                        if(upgrade)CardCmd.Upgrade(hand.Cards.OfType<T>().Single());
+                        var foe=combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).Skip(other?1:0).First();
+                        int hp=foe.CurrentHp,start=BattleEffects.Events.Count;
+                        await Play<T>(true,other);
+                        var events=BattleEffects.Events.Skip(start).Select(e=>e.Name).ToArray();
+                        GD.Print($"[test] lance x={x} upgraded={upgrade} hp={hp}->{foe.CurrentHp}");
+                        if(hp-foe.CurrentHp!=damage ||
+                           events.Count(e=>e.StartsWith("lance hit "))!=hits ||
+                           events.Count(e=>e.StartsWith("lance finish "))!=1 ||
+                           layer.FindChild("LanceSky",true,false)!=null)
+                            throw new Exception("Lance damage, count or cleanup "+typeof(T).Name);
+                    }
+                    await Check<CrescentSpear>(2,false,false,1,12);
+                    await Check<CrescentSpear>(2,true,true,1,17);
+                    await Check<HeavenlyDrill>(3,false,false,3,24);
+                    await Check<HeavenlyDrill>(4,false,true,8,64);
+                    await Check<HeavenlyDrill>(12,true,false,24,240);
+                    await CreatureCmd.SetCurrentHp(combat.HittableEnemies.OrderBy(c=>c.CurrentHp).First(),15);
+                    await Check<HeavenlyDrill>(12,false,true,2,15);
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(hammerTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     foreach(var n in combat.HittableEnemies.ToArray()){await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);}
@@ -394,7 +428,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();

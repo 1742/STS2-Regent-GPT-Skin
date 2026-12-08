@@ -52,7 +52,7 @@ internal sealed class Motions
     private readonly Node2D body;
     private readonly GodotObject palm;
     private readonly Sprite2D orb,action;
-    private float clock,age,volleyHold;
+    private float clock,age,volleyHold,drillHold;
     private bool quickStrike,continuous;
     private string? current;
     internal static float Duration(string name)=>Clips[name].Count/(float)Clips[name][0].Fps;
@@ -77,18 +77,20 @@ internal sealed class Motions
         current=null;action.Hide();body.Show();orb.Show();
     }
     internal void Play(string name,bool strike,bool shower=false){
-        volleyHold=0;continuous=shower;
+        drillHold=volleyHold=0;continuous=shower;
         current=name;age=0;quickStrike=strike;
         action.SetMeta("clip",name);Show(action,name,0);
         body.Hide();orb.Hide();action.Show();
     }
     // Renew on actual shots. Interrupted volleys naturally release the pose.
+    internal void HoldDrill(bool active=true){if(current=="attack")drillHold=active?.85f:0;}
     internal void SustainVolley(){if(current=="attack")volleyHold=.48f;}
     internal void Step(float delta,float rate){
         clock=(clock+delta)%Duration("orb");
         if(current!=null){
             float dt=delta*rate;
             age+=age>=.26f&&volleyHold>0 ? dt*.12f : dt;
+            if(drillHold>0){age=Math.Min(age,.30f);drillHold-=dt;}
             volleyHold=Math.Max(0,volleyHold-dt);
             float time=age;
             if(quickStrike){

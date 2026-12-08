@@ -70,6 +70,7 @@ internal sealed partial class BattleEffects
                 if(image.LoadPngFromBuffer(bytes)!=Error.Ok)throw new IOException(name);
                 Sheets.Add(name,ImageTexture.CreateFromImage(image));
             }
+            try{Lance.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original lance ",e);}
             try{Hammer.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original hammer ",e);}
             try{Pulse.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original pulse ",e);}
             try{Rift.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original cuts ",e);}
@@ -113,7 +114,7 @@ internal sealed partial class BattleEffects
                         var card=play.CardPlay.Card;
                         bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                         if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
-                        bool star=card is WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
+                        bool star=card is CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
                         if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
                             motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
                         Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
@@ -168,6 +169,13 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(Lance.Ready && play.Card is CrescentSpear or HeavenlyDrill &&
+               vfx==(play.Card is CrescentSpear?"vfx/vfx_starry_impact":"vfx/vfx_giant_horizontal_slash") &&
+               play.Target is {} lanceTarget && NCombatRoom.Instance?.GetCreatureNode(lanceTarget) is {} lanceNode && Live(lanceNode)){
+                Lance.Bind(__instance,host,lanceNode,lanceTarget);
+                vfx=null;
+                return;
+            }
             if(Hammer.Ready && play.Card is WroughtInWar or BeatIntoShape or HeirloomHammer &&
                vfx=="vfx/vfx_attack_blunt" && play.Target is {} hammerTarget &&
                NCombatRoom.Instance?.GetCreatureNode(hammerTarget) is {} victimNode && Live(victimNode)){

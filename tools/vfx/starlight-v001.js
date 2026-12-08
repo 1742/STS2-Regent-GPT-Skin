@@ -141,7 +141,7 @@ function starlight(g,bg,poses,make,variant=null){
    bloom(0,0,93,84,cream,.64)
   })
  }
- if(variant)return variant({g,bg,poses,light,pi,T,C,S,r,out,rand,at,stroke,poly,line,arc,dot,bloom,star,hit,ink,deep,vio,lilac,gold,cream,white});
+ if(variant)return variant({make,g,bg,poses,light,pi,T,C,S,r,out,rand,at,stroke,poly,line,arc,dot,bloom,star,hit,ink,deep,vio,lilac,gold,cream,white});
  return function draw(t,far=false,count=1,shake=true){
   const X=476,Y=303,tx=far?1023:814,ty=far?426:407,A=Math.atan2(ty-Y,tx-X),D=Math.hypot(tx-X,ty-Y);
   const last=(count-1)*235,since=start=>t-Math.max(0,Math.min(last,235*Math.floor((t-start)/235)));
