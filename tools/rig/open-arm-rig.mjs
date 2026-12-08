@@ -44,3 +44,4 @@ async function texture(path){
  return c;
 }
 export {S,C,loadImage,Path2D,renderer,root,base,sk,idle,bone,texture};
+export {json,rep};

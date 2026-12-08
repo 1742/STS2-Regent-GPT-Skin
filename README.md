@@ -4,7 +4,19 @@
 
 ## 当前状态 · 2026-12-08
 
-**0.2.24 普通包已安装。** 虚空形态接入[星翼 v001](docs/11-battle-vfx.md#void-wings)，保留两侧星尘。形态中施放能力牌时展开同一对翼。每对亮星表示一次免费出牌，最多显示四对。第一版确定的战斗特效均已接入。
+**0.2.27 普通包已安装。** 多人手势选定 v003，离线猜拳和抓取检查通过，真实联机待测。
+
+[手势](assets/game/0.2.27/hands.png) · [抓取](assets/game/0.2.27/grab.png) · [普通包](assets/game/0.2.27/GPTRegent-0.2.27.zip)
+
+0.2.26 已接入商店 v002 托肘思考、篝火 v001 坐姿取暖和四种多人手势。已在离线档检查场景和原生手势节点，真实联机待测。
+
+[实机片段](assets/game/0.2.26/rooms.mp4) · [三幕光照](assets/game/0.2.26/light.png) · [手势](assets/game/0.2.26/hands.png) · [实现与验证](docs/12-room-poses.md) · [普通包](assets/game/0.2.26/GPTRegent-0.2.26.zip)
+
+0.2.25 用户选定待机清晰度 C。七类出牌和虚空形态无翼施法在自然收尾时对齐实时待机与星象仪。全动作、虚空形态、迫降与下砸、星尘四轮单人检查通过。放大后实时细线仍稍软。
+
+[半速对照](docs/idle-actions.mp4) · [逐项截图](docs/idle-actions.png) · [特殊动作](docs/idle-special.png) · [实测记录](docs/09-game.md#returns-live) · [普通包](assets/game/0.2.25/GPTRegent-0.2.25.zip)
+
+0.2.24 虚空形态接入[星翼 v001](docs/11-battle-vfx.md#void-wings)，保留两侧星尘。形态中施放能力牌时展开同一对翼。每对亮星表示一次免费出牌，最多显示四对。第一版确定的战斗特效均已接入。
 
 [实战动图](assets/game/0.2.24/wings.gif) · [完整录像](assets/game/0.2.24/combat.mp4) · [实测记录](docs/09-game.md#void-live) · [普通包](assets/game/0.2.24/GPTRegent-0.2.24.zip)
 
@@ -167,6 +179,7 @@
 | 构建皮肤、查看实测结果 | [09 实战接入](docs/09-game.md) |
 | 查询新版逐牌动作、生成牌、能力常驻与处决分类 | [10 储君动作映射](docs/10-card-motion.md) |
 | 规划战斗特效重做、事件归属和验证顺序 | [11 战斗特效实施计划](docs/11-battle-vfx.md) |
+| 商店、篝火、多人选遗物和猜拳 | [12 非战斗动作与手势](docs/12-room-poses.md) |
 
 ## 早期设定与参考工具
 

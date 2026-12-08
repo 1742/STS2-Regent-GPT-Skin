@@ -60,12 +60,7 @@ if(!$ReuseSheets -or !(Select-String -Path "$project/gpt_regent/motion.tsv" -Pat
         if($LASTEXITCODE){throw 'Motion sheets failed'}
     } finally { Pop-Location }
 }
-$import="$project/gpt_regent/regent-study.png.import"
-if(!(Test-Path $import)){
-    & $Godot --headless --path $project --import
-    if($LASTEXITCODE){throw 'Texture import failed'}
-}
-[io.file]::WriteAllText($import,[io.file]::ReadAllText($import).Replace('mipmaps/generate=false','mipmaps/generate=true'))
+& "$PSScriptRoot/rooms.ps1" -Project $project -Godot $Godot
 & $Godot --headless --path $project --import
 if($LASTEXITCODE){throw 'Import failed'}
 $result=& $Godot --headless --path $project --quit-after 3 --script pack.gd -- "$out/GPTRegent.pck"

@@ -10,10 +10,20 @@ public static class Skin
 {
     private const string Base = "res://gpt_regent/regent-study";
     private static GodotObject? data;
+    // Keep mip filtering on the moving mesh, but sample closer to the
+    // detail level of the baked action frames. Preserve lighting and fades.
+    private static ShaderMaterial? detail;
+    internal static ShaderMaterial Detail=>detail??=new ShaderMaterial{Shader=new Shader{Code="""
+        shader_type canvas_item;
+        varying vec4 tint;
+        void vertex(){ tint=COLOR; }
+        void fragment(){ COLOR=tint*texture(TEXTURE,UV,-0.8); }
+        """}};
 
     public static void Init()
     {
         var tree = (SceneTree)Engine.GetMainLoop();
+        RoomSkin.Init(tree);
         tree.NodeAdded += node =>
         {
             if (node is NCreature creature && creature.Entity?.Player?.Character is Regent)
@@ -26,17 +36,17 @@ public static class Skin
 #endif
     }
 
-    private static GodotObject Load()
+    internal static GodotObject Load(string path)
     {
         var atlas = ClassDB.Instantiate("SpineAtlasResource").AsGodotObject();
-        atlas.Call("load_from_atlas_file", Base + ".atlas");
+        atlas.Call("load_from_atlas_file", path + ".atlas");
         var file = ClassDB.Instantiate("SpineSkeletonFileResource").AsGodotObject();
-        file.Call("load_from_file", Base + ".spine-json");
+        file.Call("load_from_file", path + ".spine-json");
         var resource = ClassDB.Instantiate("SpineSkeletonDataResource").AsGodotObject();
         resource.Call("set_atlas_res", atlas);
         resource.Call("set_skeleton_file_res", file);
         if (!resource.Call("is_skeleton_data_loaded").AsBool())
-            throw new InvalidOperationException("Cannot load v023");
+            throw new InvalidOperationException("Cannot load "+path);
         return resource;
     }
 
@@ -51,7 +61,7 @@ public static class Skin
         Node2D? layer = null;
         try
         {
-            data ??= Load();
+            data ??= Load(Base);
             layer = new Node2D { Name = "GPTRegent", Position = new Vector2(-8,-6) };
             root.AddChild(layer);
             var shadow = new Polygon2D { Name = "Shadow", Color = new Color(0,0,0,.29f),
@@ -65,6 +75,11 @@ public static class Skin
             body.Scale = Vector2.One * .205f;
             layer.AddChild(body);
             body.Call("set_skeleton_data_res",data);
+#if COMBAT_TEST
+            // The comparison starts with the stock Spine material for A/B.
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_FILTER")!="1")
+#endif
+                body.Call("set_normal_material",Detail);
             var state = body.Call("get_animation_state").AsGodotObject();
             state.Call("set_animation","idle_loop",true,0);
             // Leave the game's animator and event listeners running behind the idle layer.

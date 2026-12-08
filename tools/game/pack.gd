@@ -6,6 +6,15 @@ func _initialize():
     assert(config.load(base + ".png.import") == OK)
     var texture = config.get_value("remap","path")
     assert(pack.pck_start(OS.get_cmdline_user_args()[0]) == OK)
+    for room in ["shop","rest"]:
+        var rig = "res://gpt_regent/"+room+"/"+room
+        var imported = ConfigFile.new()
+        assert(imported.load(rig+".png.import")==OK)
+        for path in [rig+".atlas",rig+".spine-json",rig+".png.import",imported.get_value("remap","path")]:
+            assert(pack.add_file(path,ProjectSettings.globalize_path(path))==OK)
+    for hand in ["point","rock","paper","scissors"]:
+        var path = "res://gpt_regent/hands/"+hand+".sheet"
+        assert(pack.add_file(path,ProjectSettings.globalize_path(path))==OK)
     for path in [base+".atlas",base+".spine-json",base+".png.import",texture]:
         assert(pack.add_file(path, ProjectSettings.globalize_path(path)) == OK)
     for name in ["guard_back","guard_front"]:

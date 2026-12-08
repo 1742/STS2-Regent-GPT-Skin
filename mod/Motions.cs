@@ -61,12 +61,18 @@ internal sealed class Motions
     internal static float Duration(string name)=>Clips[name].Count/(float)Clips[name][0].Fps;
     private static Sprite2D Sprite(string name)=>new(){Name=name,Centered=false,RegionEnabled=true,
         RegionFilterClipEnabled=true,TextureFilter=CanvasItem.TextureFilterEnum.Linear};
+#if COMBAT_TEST
+    internal static void Sample(Sprite2D sprite,string name,float t)=>Show(sprite,name,t);
+#endif
     private static void Show(Sprite2D sprite,string name,float t){
         var frames=Clips[name];
         var i=Math.Clamp((int)(t*frames[0].Fps),0,frames.Count-1);
         var f=frames[i];
         sprite.Texture=Pages[f.Page];sprite.RegionRect=f.Region;sprite.Offset=f.Offset;
         sprite.Scale=Vector2.One*(.41f/f.Scale);
+        // All card renders place the Spine origin two preview pixels below
+        // the ground anchor stored in motion.tsv (also true for both powers).
+        if(name is not ("orb" or "death"))sprite.Offset-=new Vector2(0,2*f.Scale);
         sprite.SetMeta("frame",i);
     }
     internal Motions(Node2D layer,Node2D body){
@@ -145,6 +151,7 @@ internal sealed class Motions
     internal void HoldDrill(bool active=true){if(current=="attack")drillHold=active?.85f:0;}
     internal void SustainVolley(){if(current=="attack")volleyHold=.48f;}
     internal void Step(float delta,float rate){
+        bool resumed=false;
         clock=(clock+delta)%Duration("orb");
         if(liveGrip)StepGrip(delta*rate);
         else if(current!=null){
@@ -163,13 +170,22 @@ internal sealed class Motions
                 float frame=10*Ramp(t,0,15)+8*Ramp(t,15,45)+7*Ramp(t,45,70)+7*Ramp(t,70,270)+Math.Max(0,t-270)/20;
                 time=(frame+.5f)/50;
             }
-            if(time>=Duration(current))Clear();
+            if(time>=Duration(current)){
+                // First source frame in tools/game/motions.mjs. The renders
+                // and the orb loop both sample idle starting at eight seconds.
+                int first=current switch {"sweep"=>28,"command" or "dispatch"=>30,_=>40};
+                clock=first/50f+Duration(current);
+                Clear();
+                State.Call("get_current",0).AsGodotObject().Call("set_track_time",8f+clock);
+                body.Call("update_skeleton",0f);
+                resumed=true;
+            }
             else Show(action,current,time);
         }
         // The native Spine runtime uses screen-space Y for the world transform.
         float x=palm.Call("get_world_x").AsSingle(),y=palm.Call("get_world_y").AsSingle();
         var target=new Vector2(x,-Math.Abs(y))*.205f+new Vector2(0,-32.53f+1.29f*MathF.Sin(clock*MathF.PI/2));
-        orb.Position=delta==0?target:orb.Position.Lerp(target,1-MathF.Exp(-delta/.075f));
+        orb.Position=delta==0||resumed?target:orb.Position.Lerp(target,1-MathF.Exp(-delta/.075f));
         if(current==null)Show(orb,"orb",clock);
     }
     internal static float Ramp(float t,float a,float b)=>Math.Clamp((t-a)/(b-a),0,1);
@@ -177,6 +193,10 @@ internal sealed class Motions
     internal Sprite2D? StrikePose=>!liveGrip&&quickStrike&&current=="attack"?action:null;
     internal Sprite2D StartDeath(Node2D layer){
         ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
+        return CreateDeath(layer);
+    }
+    internal static Sprite2D CreateDeath(Node2D layer){
+        Load();
         var sprite=Sprite("Death");layer.AddChild(sprite);Show(sprite,"death",0);return sprite;
     }
     internal static void DeathFrame(Sprite2D sprite,float t)=>Show(sprite,"death",t);

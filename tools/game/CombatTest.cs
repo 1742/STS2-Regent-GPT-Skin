@@ -5,6 +5,10 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.ValueProps;
 using Godot;
+using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
+using MegaCrit.Sts2.Core.Nodes.Screens.TreasureRoomRelic;
+using MegaCrit.Sts2.Core.Entities.TreasureRelicPicking;
+using MegaCrit.Sts2.Core.Nodes.RestSite;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
@@ -53,6 +57,75 @@ internal static class CombatTest
             await NGame.Instance.StartNewSingleplayerRun(player,false,ActModel.GetDefaultList(),
                 Array.Empty<ModifierModel>(),"GPTIDLE",GameMode.Standard,false);
             await Wait(1);
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_ROOMS")=="1"){
+                async Task Record(string key,int count){
+                    using var stamps=new StreamWriter(Path.Combine(path,key+".times"));
+                    for(int i=0;i<count;i++){
+                        await Wait(.04);
+                        stamps.WriteLine(Time.GetTicksMsec());
+                        using var im=tree.Root.GetTexture().GetImage();
+                        im.SaveJpg(Path.Combine(path,$"{key}{i:D3}.jpg"),.96f);
+                    }
+                }
+                Node2D Rig(string key){
+                    var node=tree.Root.FindChildren("*","SpineSprite",true,false).OfType<Node2D>()
+                        .FirstOrDefault(x=>x.HasMeta("gpt_room")&&x.GetMeta("gpt_room").AsString()==key);
+                    return node??throw new Exception("No replacement "+key);
+                }
+                await RunManager.Instance.EnterRoomDebug(RoomType.Shop);
+                await Wait(2);NModalContainer.Instance?.Clear();await Wait(.6);
+                Shot("shop");var merchant=Rig("shop");
+                await Record("shop",65);
+                var shopper=(NMerchantCharacter)merchant.GetParent();
+                var previousParent=shopper.GetParent();
+                var container=new Node2D();previousParent.AddChild(container);
+                shopper.PlayAnimation("die");shopper.Reparent(container);
+                await Wait(1.6);Shot("shop-end");
+                shopper.Reparent(previousParent);container.QueueFree();
+                await RunManager.Instance.EnterRoomDebug(RoomType.RestSite);
+                await Wait(2);NModalContainer.Instance?.Clear();await Wait(.6);
+                Shot("rest");var seat=Rig("rest");
+                var room=(NRestSiteCharacter)seat.GetParent();
+                var anim=seat.Call("get_animation_state").AsGodotObject();
+                await Record("rest",110);
+                foreach(var key in new[]{"overgrowth_loop","hive_loop","glory_loop"}){
+                    anim.Call("set_animation",key,true,0);await Wait(.5);Shot(key);
+                }
+                room.FlipX();await Wait(.25);Shot("mirror");room.FlipX();
+                room.HideFlameGlow();await Wait(.5);Shot("off");
+                var panel=new CanvasLayer{Layer=120};tree.Root.AddChild(panel);
+                var size=tree.Root.GetVisibleRect().Size;
+                panel.AddChild(new ColorRect{Size=size,Color=new Color(.14f,.12f,.18f)});
+                var views=new List<NHandImage>();
+                for(int i=0;i<4;i++){
+                    var handView=NHandImage.Create(player,i);
+                    panel.AddChild(handView);handView.SetProcess(false);
+                    handView.Rotation=0;handView.Scale=Vector2.One*(size.Y/1140);
+                    handView.Position=new Vector2(size.X*(i+.5f)/4,30);
+                    views.Add(handView);
+                    if(i>0){handView.SetIsInFight(true);handView.DoFightMove((RelicPickingFightMove)(i-1),.8f);}
+                }
+                await Wait(1.2);Shot("hands");
+                var textures=views.Select(v=>v.GetNode<TextureRect>("TextureRect").Texture).ToArray();
+                if(textures.Distinct().Count()!=4||textures.Any(t=>t is not ImageTexture||t.GetWidth()!=424))
+                    throw new Exception("Hand texture mismatch");
+                views[0].SetSkipped();
+                if(views[0].GetNode<TextureRect>("TextureRect").Texture!=textures[1])throw new Exception("Skip hand");
+                foreach(var other in views.Skip(1))other.Hide();
+                var grab=views[0];grab.Scale=Vector2.One;grab.Position=new Vector2(size.X/2,100);
+                grab.SetPointingPosition(grab.Position);
+                var holder=GD.Load<PackedScene>("res://scenes/ui/treasure_relic_holder.tscn").Instantiate<NTreasureRoomRelicHolder>();
+                panel.AddChild(holder);
+                holder.Initialize(ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.Anchor>().ToMutable(),player.RunState);
+                holder.Position=size/2-holder.Size/2;await Wait(.6);
+                var grabbing=grab.GrabRelic(holder);
+                if(grab.GetNode<TextureRect>("TextureRect").Texture!=textures[2])throw new Exception("Open hand");
+                await grabbing;await Wait(.15);Shot("grab");
+                if(holder.GetParent()!=grab||grab.GetNode<TextureRect>("TextureRect").Texture!=textures[1])
+                    throw new Exception("Grab hand");
+                panel.QueueFree();GD.Print("[test] rooms passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             GD.Print("[test] entering monster room");
             var encounter=ModelDb.Encounter<BowlbugsWeak>().ToMutable();
             encounter.DebugSetRng(42);
@@ -68,6 +141,47 @@ internal static class CombatTest
             var action=layer.GetNode<Sprite2D>("Action");
             var orb=layer.GetNode<Sprite2D>("Orrery");
             var state=body.Call("get_animation_state").AsGodotObject();
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_FILTER")=="1"){
+                var track=state.Call("get_current",0).AsGodotObject();
+                track.Call("set_time_scale",0f);
+                var palm=body.Call("get_skeleton").AsGodotObject().Call("find_bone","orb_anchor").AsGodotObject();
+                async Task Capture(string file){
+                    await tree.ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+                    using var screen=tree.Root.GetTexture().GetImage();
+                    using var crop=screen.GetRegion(new Rect2I(220,260,200,232));
+                    if(crop.SavePng(Path.Combine(path,file+".png"))!=Error.Ok)throw new IOException(file);
+                }
+                // Same atlas, camera and animation samples for each filter.
+                var original=body.Call("get_normal_material");
+                foreach(var mode in new[]{"A","B","C"}){
+                    body.TextureFilter=mode=="B"?CanvasItem.TextureFilterEnum.Linear:CanvasItem.TextureFilterEnum.LinearWithMipmaps;
+                    if(mode=="C")body.Call("set_normal_material",Skin.Detail);
+                    foreach(var clip in new[]{"attack","guard"}){
+                        body.Hide();orb.Hide();action.Show();
+                        for(int i=10;i>0;i--){
+                            await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
+                            Motions.Sample(action,clip,Motions.Duration(clip)-i*.04f);
+                            await Capture($"{mode}-{clip}-lead-{10-i:D3}");
+                        }
+                        action.Hide();body.Show();orb.Show();
+                        for(int i=0;i<(clip=="attack"?100:40);i++){
+                            await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
+                            float t=.8f+Motions.Duration(clip)+i*.04f;
+                            track.Call("set_track_time",8+t);
+                            body.Call("update_skeleton",0f);
+                            Motions.Sample(orb,"orb",t);
+                            orb.Position=new Vector2(palm.Call("get_world_x").AsSingle(),-Math.Abs(palm.Call("get_world_y").AsSingle()))*.205f+
+                                new Vector2(0,-32.53f+1.29f*MathF.Sin(t*MathF.PI/2));
+                            await Capture($"{mode}-{clip}-{i:D3}");
+                        }
+                    }
+                }
+                body.Call("set_normal_material",original);
+                GD.Print("[test] filter passed");
+                await NGame.Instance.ReturnToMainMenu();
+                NGame.Instance.Quit();
+                return;
+            }
             var expected=new[]{"attack","guard","skill","power","sweep","command","dispatch"};
             var shown=new HashSet<string>();
             var hand=player.PlayerCombatState!.Hand;
@@ -830,6 +944,7 @@ internal static class CombatTest
             var skeleton=body.Call("get_skeleton").AsGodotObject();
             float Axis(string bone,string axis)=>skeleton.Call("find_bone",bone).AsGodotObject().Call("get_world_"+axis).AsSingle();
             var run=Exercise();
+            string previousClip="";
             int frame=0;
             while(!run.IsCompleted){
                 await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
@@ -852,6 +967,19 @@ internal static class CombatTest
                     bones!.WriteLine(FormattableString.Invariant($"{t:F4},{Axis("chest","y")},{Axis("hair4","x")},{Axis("hem","x")},{Axis("tail4","x")},{Axis("far_hand","y")}"));
                 }
                 else if(state.Call("get_num_tracks").AsInt32()>2 && state.Call("get_current",2).AsGodotObject()!=null)clip="hurt";
+                float expectedTime=previousClip switch {
+                    "attack" or "skill"=>10.18f,"guard"=>10.08f,"power" or "powerBody"=>10.78f,
+                    "command"=>9.74f,"dispatch"=>9.40f,"sweep"=>9.46f,_=>0
+                };
+                if(clip=="idle" && expectedTime>0 && action.GetMeta("frame").AsInt32()>=Motions.Duration(previousClip)*50-6){
+                    float actual=state.Call("get_current",0).AsGodotObject().Call("get_track_time").AsSingle();
+                    var anchor=new Vector2(Axis("orb_anchor","x"),-Math.Abs(Axis("orb_anchor","y")))*.205f;
+                    if(Math.Abs(actual-expectedTime)>.15f || !orb.Visible ||
+                       orb.Position.DistanceTo(anchor+new Vector2(0,-32.53f))>4)
+                        throw new Exception($"Idle mismatch after {previousClip} at {actual}, orb {orb.Position}, palm {anchor}");
+                    GD.Print($"[test] idle after {previousClip} at {actual}, orb {orb.Position}");
+                }
+                previousClip=clip;
                 csv.WriteLine(FormattableString.Invariant($"{t:F4},{hero.CurrentHp},{hero.Block},{clip},{index},{orb.Position.X:F1},{orb.Position.Y:F1}"));
                 using var im=tree.Root.GetTexture().GetImage();
                 if(im.SaveJpg(Path.Combine(path,$"f{frame:D5}.jpg"),.96f)!=Error.Ok)throw new IOException("frame");
