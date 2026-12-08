@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储君 · 星尘 v001</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10111b;color:#efe8dc;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1320px,96%);margin:auto;padding:18px 0}header,nav,section{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}h1{font:normal 27px serif;margin:0 auto 0 0}small,footer{color:#b7b6c9}button,select{color:inherit;background:#232434;border:1px solid #515267;border-radius:5px;padding:6px 13px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#ebc783}button[aria-pressed=true]{background:#e1c9f2;color:#151925;border-color:transparent}input{accent-color:#e1c9f2}input[type=range]{flex:1;min-width:135px}output{min-width:81px;font-variant-numeric:tabular-nums}label{margin-left:auto}canvas{display:block;width:100%;max-height:68vh;object-fit:contain;cursor:pointer}footer{font-size:13px}a,#phase{color:#e1c9f2}#phase{min-width:8em}
+</style>
+<main>
+<header><h1>星尘 · 背后逐星飞射</h1><small>REGENT　/　STARDUST　·　v001 离线预览</small></header>
+<nav>段数 <button data-n="0">0</button><button data-n="1">1</button><button data-n="4">4</button><button data-n="6">6</button><button data-n="8">8</button><button data-n="16">16</button>
+<label>目标 <select id="target"><option value="random">随机换敌</option><option value="near">集中近敌</option><option value="far">集中远敌</option></select></label>
+<button id="shuffle">换一组轨迹</button><button id="reset">原始轨迹</button></nav>
+<nav>发射间隔 <select id="gap"><option value="85">85 ms · 密集</option><option selected value="145">145 ms · 连射</option><option value="300">300 ms · 分段</option></select>
+<span id="order"></span><label><input type="checkbox" id="light" checked>局部光照</label></nav>
+<canvas width="1280" height="720" aria-label="龙娘握掌后，四芒星逐颗从背后飞向敌人"></canvas>
+<section><button id="play">暂停</button><button id="restart">重播</button>
+<select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option><option value=".1">十分之一速</option></select>
+<input type="range" min="-300" max="2800" value="-300" aria-label="出牌时间"><output></output><span id="phase"></span></section>
+<section><button data-t="105">握掌碎星</button><button data-t="148">首星出现</button><button data-t="240">首星飞行</button><button data-t="335">首次命中</button><button id="nextShot">下一发</button><button id="final">末击</button><button id="prev">−10 ms</button><button id="next">+10 ms</button></section>
+<footer>每段只在发射时出现一颗星。随机目标可重复，重播保留本组轨迹。零段只播放人物动作。敌人、血量和卡牌使用静态底图，发射间隔为预览参数。空格暂停，左右键微调。<br>
+<a href="../assets/vfx/stardust/v001/six.mp4">六段换敌</a>　<a href="../assets/vfx/stardust/v001/one.mp4">远敌单发</a>　<a href="../assets/vfx/stardust/v001/focus.mp4">近敌四连</a>　<a href="../assets/vfx/stardust/v001/rapid.mp4">十六段快射</a></footer>
+</main>
+<script src="../tools/vfx/stardust-v001.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),slider=$('input[type=range]');
+let draw,count=6,seed=4,t=-300,last=0,playing=true;
+const gap=()=>+$('#gap').value,target=()=>$('#target').value,end=()=>1480+Math.max(0,count-1)*gap();
+function paint(){
+ if(!draw)return;
+ draw(t,count,gap(),target(),seed,$('#light').checked);
+ const n=Math.min(count,Math.max(0,1+Math.floor((t-125)/gap()))),hits=Math.min(count,Math.max(0,1+Math.floor((t-330)/gap())));
+ slider.max=end();slider.value=t;$('output').value=Math.round(t)+' ms';
+ $('#phase').textContent=t<0?'出牌前':!count?'零段':!n?'握掌碎星':'发射 '+n+' / '+count+'　命中 '+hits;
+ $('#play').textContent=playing?'暂停':'播放';
+ for(const b of all('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===count);
+ $('#final').disabled=!count;$('#nextShot').disabled=n>=count;
+}
+function order(){ $('#order').textContent=Array.from({length:count},(_,i)=>draw.shot(i,seed,target()).far?'远':'近').join(' · ') }
+function seek(x){playing=false;t=Math.max(-300,Math.min(end(),x));paint()}
+function restart(){if(!draw)return;playing=true;t=-300;last=performance.now();order();paint()}
+function toggle(){playing=!playing;last=performance.now();paint()}
+$('#play').onclick=$('canvas').onclick=toggle;$('#restart').onclick=restart;
+for(const b of all('[data-n]'))b.onclick=()=>{count=+b.dataset.n;restart()};
+for(const b of all('[data-t]'))b.onclick=()=>seek(+b.dataset.t);
+$('#gap').onchange=restart;$('#target').onchange=()=>{order();paint()};$('#light').onchange=paint;
+$('#shuffle').onclick=()=>{seed++;restart()};$('#reset').onclick=()=>{seed=4;restart()};
+$('#nextShot').onclick=()=>seek(149+Math.max(0,1+Math.floor((t-125)/gap()))*gap());
+$('#final').onclick=()=>seek(335+(count-1)*gap());
+slider.oninput=()=>seek(+slider.value);$('#prev').onclick=()=>seek(t-10);$('#next').onclick=()=>seek(t+10);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
+ if(e.code==='Space')toggle();else if(e.key==='ArrowLeft')seek(t-10);else if(e.key==='ArrowRight')seek(t+10);else return;e.preventDefault()});
+function loop(now){if(playing){t=-300+(t+300+Math.max(0,now-last)*Number($('#speed').value))%(end()+300);paint()}last=now;requestAnimationFrame(loop)}
+Promise.all(['arena','poses'].map(async name=>{const i=new Image();i.src='../assets/vfx/strike/v007/'+name+'.png';await i.decode();return i})).then(images=>{
+ draw=stardust($('canvas').getContext('2d'),...images,(width,height)=>Object.assign(document.createElement('canvas'),{width,height}));
+ restart();requestAnimationFrame(loop)
+}).catch(e=>{$('#phase').textContent='预览素材加载失败';console.error(e)});
+</script></html>

@@ -129,12 +129,14 @@ internal sealed partial class BattleEffects
                         var card=play.CardPlay.Card;
                         bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                         if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
-                        bool star=card is LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
+                        bool star=card is Stardust or LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
                         if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
                             motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
                         Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                     }
                 }
+                if(latest is CardPlayFinishedEntry dustEnd && dustEnd.CardPlay.Card is Stardust && dustEnd.CardPlay==lastPlay?.CardPlay)
+                    motions.ReleaseDust();
                 if(latest is CardPlayFinishedEntry lunarEnd && lunarEnd.CardPlay.Card is LunarBlast)
                     foreach(var fx in playing.OfType<Lunar>())if(fx.Play==lunarEnd.CardPlay)fx.Finish();
                 if(latest is CardPlayFinishedEntry ended && ended.CardPlay.Card is SevenStars)
@@ -199,6 +201,11 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(play.Card is Stardust && vfx=="vfx/vfx_starry_impact" && host.death==null){
+                Dust.Bind(__instance,host);
+                vfx=null;
+                return;
+            }
             if(play.Card is LunarBlast && vfx=="vfx/vfx_attack_blunt" && Lunar.Bind(__instance,host,play)){
                 vfx=null;
                 return;

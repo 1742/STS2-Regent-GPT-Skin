@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool dustTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STARDUST")=="1";
             bool lunarTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LUNAR")=="1";
             bool sevenTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_SEVEN")=="1";
             bool dotTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_DOT")=="1";
@@ -89,6 +90,7 @@ internal static class CombatTest
             bool landingTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANDING")=="1";
             bool rainTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RAIN")=="1";
             bool meteorTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_METEOR")=="1";
+            var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
             async Task Play<T>(bool target=false,bool other=false) where T:CardModel {
                 var card=hand.Cards.OfType<T>().First();
                 var victim=target?combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).Skip(other?1:0).First():null;
@@ -119,7 +121,7 @@ internal static class CombatTest
                     if(player.PlayerCombatState!.DrawPile.Cards.First()!=selected)throw new Exception("Photon top card");
                     GD.Print("[test] rift put back ",selected.Id.Entry);
                 }
-                for(int i=0;i<(lanceTest?600:100) && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
+                for(int i=0;i<(dustTest?1600:lanceTest?600:100) && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
                 await Wait(2.1);
                 if(hammerTest&&victim!=null){
@@ -145,6 +147,43 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(dustTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    foreach(var foe in foes){await CreatureCmd.SetMaxHp(foe,400);await CreatureCmd.SetCurrentHp(foe,400);}
+                    int Seen(string key)=>BattleEffects.Events.Count(e=>e.Name.StartsWith("dust "+key));
+                    async Task Cast(int stars,bool upgrade=false,bool final=false){
+                        await PlayerCmd.SetStars(stars,player);
+                        await Add<Stardust>();
+                        var card=hand.Cards.OfType<Stardust>().Single();
+                        if(upgrade)CardCmd.Upgrade(card);
+                        var state=player.PlayerCombatState!;
+                        int energy=state.Energy,hp=foes.Sum(f=>f.CurrentHp);
+                        gripSamples.Clear();
+                        int launches=Seen("launch"),hits=Seen("contact"),clean=Seen("cleanup");
+                        if(final){
+                            if(!card.TryManualPlay(null))throw new Exception("Rejected final Stardust");
+                            await Wait(3);
+                        }else await Play<Stardust>();
+                        int expected=final?foes.Length:stars,damage=hp-foes.Sum(f=>f.CurrentHp);
+                        GD.Print($"[test] dust X={stars} upgraded={upgrade} hits={Seen("contact")-hits} damage={damage} hp={foes[0].CurrentHp},{foes[1].CurrentHp} stars={state.Stars}");
+                        if(Seen("launch")-launches!=expected||Seen("contact")-hits!=expected||Seen("cleanup")-clean!=expected||
+                           layer.FindChild("DustTrail",true,false)!=null||layer.FindChild("DustImpact",true,false)!=null||
+                           damage!=(final?hp:stars*(upgrade?7:5))||(!final&&(state.Stars!=0||state.Energy!=energy)))
+                            throw new Exception("Stardust count, cost, damage or cleanup");
+                        if(stars==50){
+                            var ranges=new Func<(float Chest,float Hair,float Hem,float Tail),float>[]{
+                                s=>s.Chest,s=>s.Hair,s=>s.Hem,s=>s.Tail};
+                            if(gripSamples.Count<2||ranges.Any(axis=>gripSamples.Max(axis)-gripSamples.Min(axis)<1))
+                                throw new Exception("Frozen Stardust grip");
+                        }
+                    }
+                    await Cast(0);await Cast(1);await Cast(4,true);await Cast(50);
+                    foreach(var foe in foes)await CreatureCmd.SetCurrentHp(foe,1);
+                    await Cast(8,final:true);
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(lunarTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
@@ -707,6 +746,10 @@ internal static class CombatTest
             using var csv=new StreamWriter(Path.Combine(path,"motions.csv"));
             csv.WriteLine("time,hp,block,clip,frame,orbX,orbY");
             var start=Time.GetTicksMsec();
+            using var bones=dustTest?new StreamWriter(Path.Combine(path,"grip.csv")):null;
+            bones?.WriteLine("time,chestY,hairX,hemX,tailX,handY");
+            var skeleton=body.Call("get_skeleton").AsGodotObject();
+            float Axis(string bone,string axis)=>skeleton.Call("find_bone",bone).AsGodotObject().Call("get_world_"+axis).AsSingle();
             var run=Exercise();
             int frame=0;
             while(!run.IsCompleted){
@@ -723,6 +766,12 @@ internal static class CombatTest
                     if(index>=90&&(!body.Visible||!orb.Visible||body.Modulate.A!=1||orb.Modulate.A!=1))
                         throw new Exception("Live idle missing on return");}
                 else if(action.Visible){clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();shown.Add(clip);}
+                else if(dustTest&&state.Call("get_num_tracks").AsInt32()>1&&state.Call("get_current",1).AsGodotObject()!=null){
+                    clip="dust_grip";
+                    if(!body.Visible)throw new Exception("Hidden live grip");
+                    gripSamples.Add((Axis("chest","y"),Axis("hair4","x"),Axis("hem","x"),Axis("tail4","x")));
+                    bones!.WriteLine(FormattableString.Invariant($"{t:F4},{Axis("chest","y")},{Axis("hair4","x")},{Axis("hem","x")},{Axis("tail4","x")},{Axis("far_hand","y")}"));
+                }
                 else if(state.Call("get_num_tracks").AsInt32()>2 && state.Call("get_current",2).AsGodotObject()!=null)clip="hurt";
                 csv.WriteLine(FormattableString.Invariant($"{t:F4},{hero.CurrentHp},{hero.Block},{clip},{index},{orb.Position.X:F1},{orb.Position.Y:F1}"));
                 using var im=tree.Root.GetTexture().GetImage();
@@ -733,7 +782,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(lunarTest?"[test] lunar passed frames ":sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(dustTest?"[test] stardust passed frames ":lunarTest?"[test] lunar passed frames ":sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             if(bladeTest&&BattleEffects.Events.LastOrDefault(e=>e.Name.StartsWith("blade ")).Name!="blade cleanup")

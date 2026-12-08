@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
+import {drawHand} from '../rig/crush-hand.mjs';
 import {pack} from '../rig/mesh.mjs';
 const [root,project]=process.argv.slice(2);
-const {createCanvas,loadImage}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
+const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const rig=root+'/assets/character/rig/v023/';
 const data=JSON.parse(fs.readFileSync(rig+'export/regent-study.spine-json','utf8'));
 const {idle_loop,hurt}=data.animations;
@@ -16,6 +17,18 @@ for(const [name,channels] of Object.entries(hurt.bones)){
 const eyes={slots:hurt.slots};
 delete hurt.slots;
 data.animations={idle_loop,hurt,hurt_eyes:eyes};
+
+// Track 1 follows the idle arm curves with the settled v028 grip offsets.
+// The rest of the rig, including the eyes, remains on the live idle track.
+const fist=createCanvas(128,112),ctx=fist.getContext('2d');
+ctx.translate(24,72);drawHand(ctx,Path2D,1);
+data.skins[0].attachments.far_hand.dust_fist={x:40,y:16,width:128,height:112};
+idle_loop.slots.far_hand={attachment:[{time:0,name:'far_hand'}]};
+const grip={bones:{},slots:{far_hand:{attachment:[{time:0,name:'dust_fist'}]}}};
+for(const [name,offset] of Object.entries({far_upper:20,far_elbow:12,far_hand:10})){
+    grip.bones[name]={rotate:idle_loop.bones[name].rotate.map(k=>({...k,value:(k.value??0)+offset}))};
+}
+data.animations.dust_grip=grip;
 
 // Preserve bone and slot indices for weighted meshes. Never edit the source rig.
 const textures=new Set();
@@ -35,7 +48,7 @@ for(const {name,attachment} of data.slots){
 fs.writeFileSync(project+'/gpt_regent/regent-study.spine-json',JSON.stringify(data));
 const parts=[];
 for(const name of [...textures].sort()){
-    const c=await loadImage(rig+'parts/'+name+'.png');
+    const c=name==="dust_fist"?fist:await loadImage(rig+'parts/'+name+'.png');
     parts.push({name,c,w:c.width,h:c.height});
 }
 // At battle scale one screen pixel covers about seven source pixels.

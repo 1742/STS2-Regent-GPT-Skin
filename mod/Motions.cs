@@ -74,11 +74,67 @@ internal sealed class Motions
         layer.AddChild(orb);layer.AddChild(action);action.Hide();
         Step(0,0);
     }
+    // Track 0 keeps its phase throughout the volley. Track 1 changes only
+    // the casting arm and hand. Hurt and blink overrides own tracks 2 and 3.
+    private GodotObject? grip;
+    private float gripLife,release;
+    private Color gripTint;
+    private GodotObject State=>body.Call("get_animation_state").AsGodotObject();
+    internal void HoldDust(bool repeat){
+        if(current!="attack")return;
+        if(!repeat){
+            HoldDrill();
+            // Hidden Spine sprites skip skeleton updates. Keep it processing
+            // transparently until the first live frame is ready.
+            gripTint=body.Modulate;
+            body.Modulate=new Color(gripTint,0);body.Show();
+            // Prime behind the opaque attack pose. v028 frame 33 samples
+            // idle at 9.46 s. Align once, then let the rig run continuously.
+            var state=State;
+            state.Call("get_current",0).AsGodotObject().Call("set_track_time",9.10f);
+            state.Call("set_animation","dust_grip",true,1);
+            grip=state.Call("get_current",1).AsGodotObject();
+            grip.Call("set_mix_duration",0f);
+            grip.Call("set_track_time",9.10f);
+            return;
+        }
+        if(grip==null)return;
+        gripLife=.85f;release=0;
+        liveGrip=true;
+        action.Hide();body.Modulate=gripTint;
+    }
+    private bool liveGrip;
+    internal void ReleaseDust(){
+        gripLife=0;HoldDrill(false);
+        if(!liveGrip)ResetGrip();
+    }
+    private void ResetGrip(){
+        if(grip!=null){
+            State.Call("clear_track",1);
+            if(!liveGrip){body.Hide();body.Modulate=gripTint;}
+        }
+        grip=null;liveGrip=false;orb.Modulate=Colors.White;
+    }
+    private void StepGrip(float dt){
+        gripLife=Math.Max(0,gripLife-dt);
+        if(gripLife>0)return;
+        release+=dt;
+        if(grip!=null){
+            grip.Call("set_alpha",1-Mathf.SmoothStep(0,.34f,release));
+            if(release>=.29f){State.Call("clear_track",1);grip=null;}
+        }
+        if(release>.32f){
+            orb.Show();Show(orb,"orb",clock);
+            orb.Modulate=new Color(1,1,1,Ramp(release,.32f,.54f));
+        }
+        if(release>=.54f)Clear();
+    }
     internal void Clear(){
+        ResetGrip();
         current=null;action.Hide();body.Show();orb.Show();
     }
     internal void Play(string name,bool strike,bool shower=false){
-        drillHold=volleyHold=0;continuous=shower;
+        ResetGrip();drillHold=volleyHold=0;continuous=shower;
         current=name;age=0;quickStrike=strike;
         action.SetMeta("clip",name);Show(action,name,0);
         body.Hide();orb.Hide();action.Show();
@@ -88,7 +144,8 @@ internal sealed class Motions
     internal void SustainVolley(){if(current=="attack")volleyHold=.48f;}
     internal void Step(float delta,float rate){
         clock=(clock+delta)%Duration("orb");
-        if(current!=null){
+        if(liveGrip)StepGrip(delta*rate);
+        else if(current!=null){
             float dt=delta*rate;
             age+=age>=.26f&&volleyHold>0 ? dt*.12f : dt;
             if(drillHold>0){age=Math.Min(age,.30f);drillHold-=dt;}
@@ -111,9 +168,9 @@ internal sealed class Motions
     }
     internal static float Ramp(float t,float a,float b)=>Math.Clamp((t-a)/(b-a),0,1);
     internal static float StrikeClock(float t)=>t-Math.Clamp(t-280,0,62)*(1-Ramp(t,342,720));
-    internal Sprite2D? StrikePose=>quickStrike&&current=="attack"?action:null;
+    internal Sprite2D? StrikePose=>!liveGrip&&quickStrike&&current=="attack"?action:null;
     internal Sprite2D StartDeath(Node2D layer){
-        current=null;action.Hide();body.Hide();orb.Hide();
+        ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
         var sprite=Sprite("Death");layer.AddChild(sprite);Show(sprite,"death",0);return sprite;
     }
     internal static void DeathFrame(Sprite2D sprite,float t)=>Show(sprite,"death",t);

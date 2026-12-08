@@ -429,6 +429,8 @@ python tools/rig/package_v026.py --v027
 
 ## v028
 
+星尘多段在 0.2.22 增加[实时握拳](09-game.md#stardust-live)。起手和单发仍用本节序列，持续施法由 Spine 单独控制手臂和手型。其他牌沿用各自动作。
+
 2026-12-07，用户选定 v028 方案 E「握掌碎星」作为通用攻击动作。基于 battle/v016、rig/v021 待机和 orrery/v004。没有卡牌投射、目标命中或伤害特效。单次和多段共用一次握掌，详见[逐牌映射](10-card-motion.md)。
 
 [原速视频](../assets/character/rig/v028/preview/crush.mp4) · [原速动图](../assets/character/rig/v028/preview/crush.gif) · [上身三倍慢放](../assets/character/rig/v028/preview/slow.gif) · [战斗尺寸循环](../assets/character/rig/v028/preview/battle-size.gif) · [八帧对照](../assets/character/rig/v028/preview/sequence.png)
