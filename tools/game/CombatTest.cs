@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool guardTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_GUARD")=="1";
             bool royalTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_ROYAL")=="1";
             bool breathTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BREATH")=="1";
             bool lanceTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANCE")=="1";
@@ -139,6 +140,46 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(guardTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    int Count(string name)=>BattleEffects.Events.Count(e=>e.Name==name);
+                    void Check(string stage,int count,int amount){
+                        GD.Print($"[test] guard {stage} events={Count("guard")} matched={Count("matched block sprite")} block={hero.Block}");
+                        if(Count("guard")!=count||Count("matched block sprite")!=count||hero.Block!=amount||
+                           layer.FindChild("GuardFront",true,false)!=null||layer.FindChild("GuardBack",true,false)!=null)
+                            throw new Exception("Guard mismatch "+stage);
+                    }
+                    await PlayerCmd.GainStars(10,player);
+                    await Play<DefendRegent>();Check("basic",1,5);
+                    int guardHp=hero.CurrentHp;
+                    await Damage(2);await Wait(.7);
+                    if(hero.CurrentHp!=guardHp||Count("hurt")!=0)throw new Exception("Full block");
+                    await CreatureCmd.GainBlock(hero,0,ValueProp.Unpowered,null);
+                    await CreatureCmd.GainBlock(combat.HittableEnemies.First(),3,ValueProp.Unpowered,null);
+                    Check("absorbed, zero, enemy",1,3);
+                    int stars=player.PlayerCombatState!.Stars;
+                    await Add<GatherLight>();await Play<GatherLight>();Check("gather",2,11);
+                    if(player.PlayerCombatState.Stars!=stars+1)throw new Exception("Gather stars");
+                    await Add<ChildOfTheStars>();await Play<ChildOfTheStars>();Check("power only",2,11);
+                    await Add<GuidingStar>();await Play<GuidingStar>(true);Check("passive during attack",3,13);
+                    await Add<CloakOfStars>();await Play<CloakOfStars>();Check("passive plus direct",5,22);
+                    if(Count("guard refresh")==0)throw new Exception("No shield refresh");
+                    await Add<MinionSacrifice>();await Play<MinionSacrifice>();Check("minion",6,29);
+                    await Add<Glitterstream>();await Play<Glitterstream>();Check("immediate",7,40);
+                    int round=combat.RoundNumber;
+                    PlayerCmd.EndTurn(player,false);
+                    for(int i=0;i<240&&(combat.RoundNumber==round||Count("guard")<8);i++)await Wait(.1);
+                    await Wait(1.3);Check("next turn",8,5);
+                    await Add<DefendRegent>();
+                    await CardCmd.AutoPlay(new ThrowingPlayerChoiceContext(),hand.Cards.OfType<DefendRegent>().First(),null);
+                    await Wait(1.4);Check("automatic defend",9,10);
+                    var poses=BattleEffects.Events.Select(e=>e.Name).Where(n=>n.StartsWith("play ")).ToArray();
+                    if(!poses.SequenceEqual(new[]{"play guard DefendRegent","play guard GatherLight","play power ChildOfTheStars",
+                        "play attack GuidingStar","play guard CloakOfStars","play dispatch MinionSacrifice","play guard Glitterstream"}))
+                        throw new Exception("Unexpected guard actions "+string.Join(", ",poses));
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(royalTest){
                     foreach(var n in combat.HittableEnemies.ToArray()){
                         await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);
@@ -497,7 +538,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();

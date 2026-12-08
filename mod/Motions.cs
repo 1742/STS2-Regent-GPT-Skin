@@ -15,9 +15,8 @@ internal sealed class Motions
         "MinionStrike" or "MinionDiveBomb" or "MinionSacrifice"=>"dispatch",
         "Bulwark" or "CloakOfStars" or "CosmicIndifference" or "DefendRegent" or
         "GatherLight" or "Glitterstream" or "IAmInvincible" or "ManifestAuthority" or
-        "ParticleWall" or "Patter" or "Reflect" or "Constellation" or "ChildOfTheStars" or
-        "NeutronAegis" or "PillarOfCreation" or "Equilibrium" or "EternalArmor" or
-        "Finesse" or "Intercept" or "Lift" or "Mimic" or "PanicButton" or "Prolong" or
+        "ParticleWall" or "Patter" or "Reflect" or "Equilibrium" or
+        "Finesse" or "Intercept" or "Mimic" or "PanicButton" or
         "Rally" or "TheGambit" or "UltimateDefend"=>"guard",
         "TheBomb"=>"attack",
         "Debris"=>null,
@@ -55,6 +54,8 @@ internal sealed class Motions
     private float clock,age,volleyHold,drillHold;
     private bool quickStrike,continuous;
     private string? current;
+    // v029 aligns the palm rings at frame 20. Match that pose to the sphere peak.
+    internal const float GuardPeak=.16f;
     internal static float Duration(string name)=>Clips[name].Count/(float)Clips[name][0].Fps;
     private static Sprite2D Sprite(string name)=>new(){Name=name,Centered=false,RegionEnabled=true,
         RegionFilterClipEnabled=true,TextureFilter=CanvasItem.TextureFilterEnum.Linear};
@@ -93,6 +94,7 @@ internal sealed class Motions
             if(drillHold>0){age=Math.Min(age,.30f);drillHold-=dt;}
             volleyHold=Math.Max(0,volleyHold-dt);
             float time=age;
+            if(current=="guard")time=.40f*Ramp(age,0,GuardPeak)+Math.Max(0,age-GuardPeak);
             if(quickStrike){
                 float t=continuous?age*1000:StrikeClock(age*1000);
                 float frame=10*Ramp(t,0,15)+8*Ramp(t,15,45)+7*Ramp(t,45,70)+7*Ramp(t,70,270)+Math.Max(0,t-270)/20;

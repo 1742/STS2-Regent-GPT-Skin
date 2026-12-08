@@ -95,6 +95,8 @@ internal sealed partial class BattleEffects
         var history=CombatManager.Instance.History;
         // The game adds this sprite immediately before recording positive block.
         // Match that exact frame, combat container and owner before hiding it.
+        CardPlayStartedEntry? pendingGuard=null;
+        BlockGainedEntry? lastBlock=null;
         Sprite2D? shield=null;
         ulong shieldFrame=0;
         void Added(Node node)
@@ -110,7 +112,10 @@ internal sealed partial class BattleEffects
                 var latest=history.Entries.LastOrDefault();
                 if(latest is CardPlayStartedEntry play && play!=lastPlay && death==null && play.CardPlay.Player.Creature==owner){
                     lastPlay=play;
-                    if(Motions.Select(play.CardPlay.Card) is string clip){
+                    var clip=Motions.Select(play.CardPlay.Card);
+                    // Wait for this exact manual play to grant positive block to its owner.
+                    pendingGuard=clip=="guard"&&!play.CardPlay.IsAutoPlay&&play.CardPlay.IsFirstInSeries ? play : null;
+                    if(clip!=null&&clip!="guard"){
                         transformed?.Release();
                         var card=play.CardPlay.Card;
                         bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
@@ -121,6 +126,7 @@ internal sealed partial class BattleEffects
                         Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                     }
                 }
+                if(latest is CardPlayFinishedEntry done && done.CardPlay==pendingGuard?.CardPlay)pendingGuard=null;
                 if(latest is DamageReceivedEntry damage && damage.Receiver==owner && damage!=lastDamage)
                 {
                     lastDamage=damage;
@@ -129,10 +135,19 @@ internal sealed partial class BattleEffects
                     if(death==null && owner.IsAlive && result.UnblockedDamage>0 && !result.WasFullyBlocked && damage.Dealer!=owner &&
                        !result.Props.HasFlag(ValueProp.SkipHurtAnim))PlayHurt();
                 }
-                if(latest is BlockGainedEntry {CardPlay.Card:DefendRegent} block &&
-                   block.Receiver==owner && block.CardPlay.Player.Creature==owner)
+                // Delayed, passive and allied block may have no local card play.
+                if(latest is BlockGainedEntry block && block!=lastBlock && block.Receiver==owner && block.Amount>0 && death==null)
                 {
-                    playing.Add(new Guard(this));
+                    lastBlock=block;
+                    bool manual=pendingGuard!=null&&block.CardPlay==pendingGuard.CardPlay;
+                    if(manual){
+                        pendingGuard=null;
+                        transformed?.Release();
+                        motions.Play("guard",false);
+                        Trace("play guard "+block.CardPlay!.Card.GetType().Name);
+                    }
+                    if(playing.OfType<Guard>().FirstOrDefault() is {} active)active.Refresh(manual);
+                    else playing.Add(new Guard(this,manual));
                     var actor=NCombatRoom.Instance?.GetCreatureNode(owner);
                     if(shieldFrame==Engine.GetProcessFrames() && Live(shield) && Live(actor) &&
                        shield!.GetParent()==owner.GetVfxContainer() &&
@@ -442,18 +457,32 @@ internal sealed partial class BattleEffects
     {
         private readonly Sprite2D rear,face;
         private float age;
-        public Guard(BattleEffects host)
+        private float hold;
+        private bool manual;
+        public Guard(BattleEffects host,bool manual)
         {
+            this.manual=manual;
             rear=Sprite(host.back,"guard_back",new(0,-106));
             face=Sprite(host.front,"guard_front",new(0,-106));
+            rear.Name="GuardBack";face.Name="GuardFront";
             Step(0);
+        }
+        // Rapid gains renew the same sphere without stacking translucent layers.
+        public void Refresh(bool direct){
+            // A passive shield may already be visible when a star-cost card resolves.
+            // Hold it at full brightness through the palm turn without rewinding it.
+            if(direct){manual=true;age=Motions.GuardPeak;hold=Motions.GuardPeak;}
+            else age=Math.Min(age,manual?Motions.GuardPeak:.12f);
+            Step(0);Trace("guard refresh");
         }
         public override bool Step(float delta)
         {
             // Block is granted immediately. Start on the first visible star and
             // compress the closing motion; never wait on the gameplay thread.
-            age+=delta*Rate;
-            float t=age<.12f?.04f+age*(.25f/.12f):.29f+age-.12f;
+            float dt=delta*Rate,paused=Math.Min(hold,dt);
+            hold-=paused;age+=dt-paused;
+            float t=manual ? .04f+.22f*Motions.Ramp(age,0,Motions.GuardPeak)+Math.Max(0,age-Motions.GuardPeak)
+                           : age<.12f?.04f+age*(.25f/.12f):.29f+age-.12f;
             Frame(rear,t*60,51);Frame(face,t*60,51);
             Light=Mathf.Clamp(1-Math.Abs(t-.26f)*3,0,1);
             return t<.84f;
