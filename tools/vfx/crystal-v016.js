@@ -20,9 +20,11 @@ function crystalMeteor(ctx,wide=false,crush=null){
   });
   (ctx.contactPlates || plates).forEach(([root,h,dx,w,delay,travel=1,fracture],i)=>{
    const age=u-delay;if(age<0)return;
-   const rise=out(r(age,-(delay?0:40),105+i%3*16)),breakAt=fracture ?? (115+i%4*18);
+   // An external impact can release the actual standing facets on contact.
+   const impulse=ctx.plateImpulse?.(root,dx,i);
+   const rise=out(r(age,-(delay?0:40),105+i%3*16)),breakAt=impulse?impulse.time-delay:(fracture ?? (115+i%4*18));
    const split=r(age,breakAt,breakAt+225),fade=flight?1-r(age-breakAt,269,482):1-r(split,.12,.89);
-   const side=Math.sign(dx),tip=dx*rise,H=h*rise,facet=ctx.facetIndex??i;
+   const side=Math.sign(dx),push=impulse?.direction??side,tip=dx*rise,H=h*rise,facet=ctx.facetIndex??i;
    // Two pieces share a diagonal fracture until the upper facet breaks free.
    const A=[-w*.45,0],B=[w*.48,0],C=[tip+w*.32,-H*.77],D=[tip,-H],E=[tip-w*.48,-H*.66];
    const F=[tip*.27,-H*.36],L=[E[0]*.61+A[0]*.39,-H*.40],R=[C[0]*.41+B[0]*.59,-H*.31];
@@ -38,8 +40,8 @@ function crystalMeteor(ctx,wide=false,crush=null){
      const t=age-breakAt,duration=230+rand(i+16)*74;
      const rest=Math.min(15,H*.12),f=flight(t,duration,H*.5-rest,34+rand(i+54)*46,reach*.81*travel);
      const size=1-.69*r(t,0,duration);
-     g.translate(tip*.5+side*f.x,-rest-f.h);
-     g.rotate(side*f.spin*(.85+i*.17));g.scale(size,size)
+     g.translate(tip*.5+push*f.x,-rest-f.h);
+     g.rotate(push*f.spin*(.85+i*.17));g.scale(size,size)
     }else{
      g.translate(tip*.5+side*split*reach,-H*.5-(wide?173:94)*split+(wide?255:174)*split*split);
      g.rotate(side*split*(.7+i*.18));g.scale(1-(wide?.55:.73)*split,1-(wide?.42:.57)*split)
@@ -51,7 +53,8 @@ function crystalMeteor(ctx,wide=false,crush=null){
     fill([T,[C[0]-2,C[1]],M],facet%3?cream:pink);
     fill([M,[C[0]-2,C[1]],[R[0]-2,R[1]-3],P],side>0?pink:white);
     fill([T,M,P,[M[0]-3,M[1]]],white);
-    g.restore()
+    g.restore();
+    if(impulse&&age>=breakAt)impulse.splinters(age-breakAt,tip*.42,-H*.36);
    })
   });
   if(ctx.platesOnly)return;

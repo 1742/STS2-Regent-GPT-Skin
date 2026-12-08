@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool sevenTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_SEVEN")=="1";
             bool dotTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_DOT")=="1";
             bool bladeTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BLADE")=="1";
             bool guardTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_GUARD")=="1";
@@ -143,6 +144,42 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(sevenTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    foreach(var foe in foes){await CreatureCmd.SetMaxHp(foe,200);await CreatureCmd.SetCurrentHp(foe,200);}
+                    int Seen(string key)=>BattleEffects.Events.Count(e=>e.Name.StartsWith(key));
+                    var resources=player.PlayerCombatState!;
+                    async Task Cast(bool upgrade,bool final=false){
+                        await PlayerCmd.GainStars(7,player);
+                        await Add<SevenStars>();
+                        var card=hand.Cards.OfType<SevenStars>().Single();
+                        if(upgrade)CardCmd.Upgrade(card);
+                        int hits=Seen("seven contact"),breaks=Seen("seven break"),launch=Seen("seven launch");
+                        int stars=resources.Stars,energy=resources.Energy;
+                        if(final){
+                            if(!card.TryManualPlay(null))throw new Exception("Rejected final Seven Stars");
+                            await Wait(3);
+                        }else await Play<SevenStars>();
+                        int expected=final?2:7;
+                        GD.Print($"[test] seven upgraded={upgrade} hits={Seen("seven contact")-hits} breaks={Seen("seven break")-breaks} hp={foes[0].CurrentHp},{foes[1].CurrentHp} stars={stars-resources.Stars} energy={energy-resources.Energy}");
+                        if(Seen("seven launch")-launch!=expected||Seen("seven contact")-hits!=expected||
+                           Seen("seven break")-breaks!=expected-1||layer.FindChild("SevenSky",true,false)!=null)
+                            throw new Exception("Seven Stars count or cleanup");
+                        if(!final&&(stars-resources.Stars!=7||energy-resources.Energy!=(upgrade?1:2)))
+                            throw new Exception("Seven Stars cost");
+                    }
+                    await Cast(false);
+                    if(foes.Any(n=>n.CurrentHp!=151))throw new Exception("Seven Stars area damage");
+                    await CreatureCmd.SetCurrentHp(foes[1],10);
+                    await Cast(true);
+                    if(foes[1].IsAlive||foes[0].CurrentHp!=102)throw new Exception("Seven Stars early kill");
+                    await CreatureCmd.SetCurrentHp(foes[0],10);
+                    await Cast(false,true);
+                    if(foes[0].IsAlive)throw new Exception("Seven Stars last kill");
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(dotTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     foreach(var foe in combat.HittableEnemies){await CreatureCmd.SetMaxHp(foe,100);await CreatureCmd.SetCurrentHp(foe,100);}
@@ -665,7 +702,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             if(bladeTest&&BattleEffects.Events.LastOrDefault(e=>e.Name.StartsWith("blade ")).Name!="blade cleanup")
