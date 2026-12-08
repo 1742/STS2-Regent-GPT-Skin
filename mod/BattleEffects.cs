@@ -24,6 +24,7 @@ internal sealed partial class BattleEffects
     private readonly List<Animation> playing = new();
     private readonly Creature owner;
     private readonly Motions motions;
+    private VoidWings? wings;
     private CardPlayStartedEntry? lastPlay;
     private bool hurting,closingEyes;
     private Sprite2D? death;
@@ -94,6 +95,8 @@ internal sealed partial class BattleEffects
     {
         this.owner=owner;this.layer=layer;this.body=body;
         motions=new Motions(layer,body);
+        try{wings=new VoidWings(owner,layer,body);}
+        catch(Exception e){GD.PushError("[GPTRegent] keeping original Void Form ",e);}
         back=new Node2D{Name="SkyBack",Scale=Vector2.One*Scale};
         front=new Node2D{Name="SkyFront",Scale=Vector2.One*Scale};
         layer.AddChild(back);layer.MoveChild(back,body.GetIndex());layer.AddChild(front);
@@ -128,6 +131,7 @@ internal sealed partial class BattleEffects
                     if(clip!=null&&clip!="guard"){
                         transformed?.Release();
                         var card=play.CardPlay.Card;
+                        if(clip=="power"&&wings?.Cast(card is VoidForm)==true)clip="powerBody";
                         bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                         if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
                         bool star=card is Stardust or LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
@@ -192,6 +196,7 @@ internal sealed partial class BattleEffects
             history.Changed-=Changed;
             tree.NodeAdded-=Added;
             tree.ProcessFrame-=Update;
+            wings?.Hide();
             if(Active.GetValueOrDefault(owner)==this)Active.Remove(owner);
             foreach(var fx in playing)fx.Free();
             playing.Clear();
@@ -425,6 +430,7 @@ internal sealed partial class BattleEffects
         try
         {
             host.transformed?.Release();
+            host.wings?.Hide();
             host.death=host.motions.StartDeath(host.layer);
             // The combat history is detached on defeat. Bind playback to the
             // sprite that travels with the character into the results screen.
@@ -467,7 +473,7 @@ internal sealed partial class BattleEffects
             Finish(state,2,ref hurting);
         }
         if(death==null)motions.Step((float)layer.GetProcessDeltaTime(),Rate);
-        if(playing.Count==0)return;
+        bool hadEffects=playing.Count!=0;
         float light=0;
         for(int i=playing.Count-1;i>=0;i--)
         {
@@ -481,7 +487,11 @@ internal sealed partial class BattleEffects
             catch(Exception e){GD.PushError("[GPTRegent] animation ",e);}
             fx.Free();playing.RemoveAt(i);
         }
-        body.SelfModulate=new Color(1+light*.16f,1+light*.10f,1+light*.17f,1);
+        if(hadEffects)body.SelfModulate=new Color(1+light*.16f,1+light*.10f,1+light*.17f,1);
+        if(death==null&&wings!=null){
+            try{wings.Step((float)layer.GetProcessDeltaTime(),Rate);}
+            catch(Exception e){wings.Hide(fallback:true);wings=null;GD.PushError("[GPTRegent] Void Form ",e);}
+        }
     }
 
     private abstract class Animation

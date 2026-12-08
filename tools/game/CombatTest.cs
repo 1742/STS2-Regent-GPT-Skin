@@ -74,6 +74,7 @@ internal static class CombatTest
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
             bool massTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_MASS")=="1";
+            bool voidTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_VOID")=="1";
             bool dustTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STARDUST")=="1";
             bool lunarTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LUNAR")=="1";
             bool sevenTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_SEVEN")=="1";
@@ -148,6 +149,43 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(voidTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var wings=layer.GetNode<Node2D>("VoidWings");
+                    void Check(int n){
+                        int actual=wings.Visible?wings.GetMeta("remaining").AsInt32():-1;
+                        GD.Print($"[test] wings expected={n} actual={actual} amount={hero.GetPowerAmount<VoidFormPower>()}");
+                        if(actual!=n||layer.GetChildren().Count(c=>c.Name=="VoidWings")!=1)
+                            throw new Exception("Wrong wing state");
+                    }
+                    async Task Refresh(int round,int n){
+                        for(int i=0;i<200&&(combat.RoundNumber==round||!wings.Visible||wings.GetMeta("remaining").AsInt32()!=n);i++)await Wait(.1);
+                        await Wait(1.6);Check(n);
+                    }
+                    await Add<ChildOfTheStars>();await Play<ChildOfTheStars>();Check(-1);
+                    int round=combat.RoundNumber;
+                    await Add<VoidForm>();await Play<VoidForm>();await Refresh(round,2);
+                    await Add<DefendRegent>();
+                    await CardCmd.AutoPlay(new ThrowingPlayerChoiceContext(),hand.Cards.OfType<DefendRegent>().First(),null);
+                    await Wait(1.6);Check(2);
+                    await Add<ChildOfTheStars>();await Play<ChildOfTheStars>();Check(1);
+                    await Add<DefendRegent>();await Play<DefendRegent>();Check(0);
+                    await PlayerCmd.GainEnergy(5,player);
+                    await Add<ChildOfTheStars>();await Play<ChildOfTheStars>();Check(0);
+                    round=combat.RoundNumber;PlayerCmd.EndTurn(player,false);await Refresh(round,2);
+                    round=combat.RoundNumber;await Add<VoidForm>();await Play<VoidForm>();await Refresh(round,4);
+                    if(!shown.Contains("power")||!shown.Contains("powerBody"))throw new Exception("Missing power variant");
+                    foreach(var foe in combat.HittableEnemies.ToArray()){
+                        await CreatureCmd.SetMaxHp(foe,400);await CreatureCmd.SetCurrentHp(foe,400);
+                    }
+                    await Add<CrashLanding>();await Play<CrashLanding>();Check(3);
+                    var stock=(CanvasItem)HarmonyLib.AccessTools.Field(typeof(VoidFormPower),"_vfx").GetValue(hero.GetPower<VoidFormPower>())!;
+                    if(stock.Visible||wings.Modulate.A<.99f)throw new Exception("Wrong visuals after landing");
+                    await PowerCmd.Remove<VoidFormPower>(hero);await Wait(1.2);Check(-1);
+                    if(GodotObject.IsInstanceValid(stock)&&stock.Visible)throw new Exception("Stock rays returned after removal");
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(massTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
@@ -823,7 +861,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(massTest?"[test] mass passed frames ":dustTest?"[test] stardust passed frames ":lunarTest?"[test] lunar passed frames ":sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(voidTest?"[test] void passed frames ":massTest?"[test] mass passed frames ":dustTest?"[test] stardust passed frames ":lunarTest?"[test] lunar passed frames ":sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             if(bladeTest&&BattleEffects.Events.LastOrDefault(e=>e.Name.StartsWith("blade ")).Name!="blade cleanup")

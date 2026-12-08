@@ -11,6 +11,14 @@ func _initialize():
     for name in ["guard_back","guard_front"]:
         var sheet = "res://gpt_regent/" + name + ".sheet"
         assert(pack.add_file(sheet, ProjectSettings.globalize_path(sheet)) == OK)
+    var wings = "res://gpt_regent/wing.tsv"
+    var wing_files = [wings,"res://gpt_regent/wing-star.sheet"]
+    for row in FileAccess.get_file_as_string(wings).split("\n",false):
+        var path = "res://gpt_regent/wing" + row.split("\t")[1] + ".sheet"
+        if not wing_files.has(path):
+            wing_files.append(path)
+    for path in wing_files:
+        assert(pack.add_file(path,ProjectSettings.globalize_path(path)) == OK)
     var stars = "res://gpt_regent/star-path.tsv"
     assert(pack.add_file(stars, ProjectSettings.globalize_path(stars)) == OK)
     var blades = "res://gpt_regent/blade-path.tsv"

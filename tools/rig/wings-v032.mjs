@@ -12,25 +12,31 @@ function star(g,x,y,r){
  }
  g.closePath();g.fill();
 }
-export function wing(g,x,y,side,arm,fan,settle,alpha,light){
+// The membrane and falling dust sample the same four quadratic curves.
+function rim(near,fan,settle){
+ const base=[12,90];
+ const ends=[[564,5],[454,106],[321,172],[174,205]].map(([a,b],i)=>
+  add(lerp([125-i*18,128+i*14],[a,b],fan),0,settle*(27+i*4)+(near?0:13)*fan));
+ const edge=i=>add(lerp(ends[i],ends[i+1]??base,.49),-10*fan,-(115-i*9)*fan-12);
+ return {base,ends,edge,point(i,u){
+  const m=edge(i);
+  return lerp(lerp(ends[i],m,u),lerp(m,ends[i+1]??base,u),u)
+ }};
+}
+wing.rim=rim;
+export function wing(g,x,y,side,arm,fan,settle,alpha,light,sky=null){
  if(alpha<=0)return;
  const near=side<0;
  g.save();g.translate(x,y);g.scale(near?-1:.91,near?1:.94);
  g.globalAlpha=alpha*(near?1:.85);
- const root=[0,12],base=[12,90];
+ const root=[0,12],{base,ends,edge}=rim(near,fan,settle);
  const elbow=lerp([49,38],[138,-74],arm);
  const wrist=add(lerp([76,-69],[281,-246],arm),0,settle*13+(near?0:-9)*arm);
  const tip=add(wrist,20+15*fan,-47-12*fan);
- const ends=[[564,5],[454,106],[321,172],[174,205]].map(([a,b],i)=>
-  add(lerp([125-i*18,128+i*14],[a,b],fan),0,settle*(27+i*4)+(near?0:13)*fan));
  const bend=[[466,-170],[410,-85],[322,-42],[220,-8]].map(([a,b],i)=>
   lerp(add(wrist,33-i*13,65+i*9),[a,b+settle*16],fan));
  const ridge=add(wrist,42*fan,-6*fan);
  const fill=(color,draw)=>{g.beginPath();draw();g.closePath();g.fillStyle=color;g.fill()};
- const edge=(i)=>{
-  const a=ends[i],b=ends[i+1]??base;
-  return add(lerp(a,b,.49),-10*fan,-(115-i*9)*fan-12);
- };
  function web(){
   g.beginPath();g.moveTo(...root);g.lineTo(...elbow);g.quadraticCurveTo(...add(wrist,-36,7),...wrist);
   g.quadraticCurveTo(...ridge,...bend[0]);g.quadraticCurveTo(...add(bend[0],49*fan,56),...ends[0]);
@@ -48,6 +54,9 @@ export function wing(g,x,y,side,arm,fan,settle,alpha,light){
    g.lineTo(...lerp(end,next,.5));g.quadraticCurveTo(...lerp(bend[i],next,.31),...wrist)});
   fill('#dfc4f528',()=>{g.moveTo(...wrist);g.lineTo(...lerp(end,next,.67));g.lineTo(...lerp(end,next,.81))});
  }
+ const joints={wrist,ends,base,bend,tip,near,lerp,star};
+ if(sky)sky.web(g,joints);
+ else {
  // Sparse fixed stars and one small constellation per wing.
  g.save();g.globalAlpha*=ease(fan*1.3);
  for(let i=0;i<115;i++){
@@ -60,7 +69,9 @@ export function wing(g,x,y,side,arm,fan,settle,alpha,light){
  const points=chart.map(([u,v])=>lerp(wrist,lerp(base,ends[0],u),v));
  g.strokeStyle='#eed2a680';g.lineWidth=1.1;g.beginPath();for(const p of points)g.lineTo(...p);g.stroke();
  g.fillStyle='#ffe7ad';points.forEach((p,i)=>star(g,...p,i===2?8:3.4));
- g.restore();g.restore();
+ g.restore();
+ }
+ g.restore();
  web();g.strokeStyle='#be9fcf';g.lineWidth=1.6;g.stroke();
  // Tapered spars with cel-shaded bevels, swept claws and a hooked carpal spur.
  function spar(a,b,c,w,bright){
@@ -80,5 +91,6 @@ export function wing(g,x,y,side,arm,fan,settle,alpha,light){
  const gem=add(wrist,1,3);
  g.fillStyle='#473449';star(g,...gem,13);
  g.fillStyle=light>.4?'#fff6cd':'#f1c983';star(g,...gem,8);
+ if(sky)sky.lights(g,joints);
  g.restore();
 }

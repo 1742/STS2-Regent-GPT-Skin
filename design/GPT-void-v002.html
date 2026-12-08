@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虚空形态 · 星翼 v002</title>
+<style>
+body{margin:24px auto;padding:0 16px;max-width:1100px;background:#11121b;color:#ede9ff;font:15px/1.6 system-ui}
+header,section{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+h1{font-size:22px;margin:0}small,footer{color:#b9bbd2}output{margin-left:auto;color:#ffe4a6}
+canvas{display:block;width:100%;background:#080910;border-radius:10px}
+button,select{color:inherit;background:#292939;border:1px solid #535369;border-radius:6px;padding:7px 12px;font:inherit}
+input{accent-color:#c4acff}#time{flex:1;min-width:100px}button,select,label{cursor:pointer}
+</style>
+<header><h1>虚空形态 · 星翼</h1><small>v002　翼下落星</small><output id="status">加载中…</output></header>
+<canvas width="1280" height="720"></canvas>
+<section><button id="play">暂停</button><button id="reset">重播施放</button><input aria-label="时间" type="range" id="time" min="0" max="12.99" step=".01" value="0"><span id="clock"></span></section>
+<section>
+<label>剩余免费次数 <select id="count"><option value="auto">完整循环</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>常驻动作 <select id="motion"><option value="idle">待机</option><option value="attack">握掌</option><option value="guard">翻掌</option><option value="skill">调星</option><option value="sweep">拂袖</option></select></label>
+<label><input id="five" type="checkbox">五剑环绕</label><label><input id="zoom" type="checkbox" checked>放大角色</label>
+<label>速度 <select id="speed"><option value="1">正常</option><option value=".5">半速</option><option value=".25">四分之一</option></select></label>
+</section>
+<footer>左右各一颗亮星代表一次免费出牌。完整循环演示施放、回合刷新、两次消耗和再次刷新。选择动作可单独查看常驻效果。牌效与回合时点均为预览模拟。</footer>
+<script src="../tools/vfx/blade-orbit.js"></script><script src="../tools/vfx/blade-float.js"></script><script src="../tools/vfx/blade-growth.js"></script>
+<script src="../assets/vfx/void/v002/wing.js"></script><script src="../tools/vfx/void-v001.js"></script>
+<script>
+const $=id=>document.getElementById(id),dir='../assets/vfx/',base=dir+'sovereign/orbit/v001/';
+let t=0,run=true,last=0;
+function play(v){run=v;$('play').textContent=v?'暂停':'播放'}
+$('play').onclick=()=>play(!run);
+$('reset').onclick=()=>{$('count').value='auto';t=0;play(true)};
+$('time').oninput=()=>{play(false);t=+$('time').value};
+$('motion').onchange=()=>{if($('count').value==='auto')$('count').value='2';t=0;play(true)};
+$('count').onchange=()=>{t=0};
+async function load(src){const i=new Image();i.src=src;await i.decode();return i}
+async function init(){
+ const images={arena:await load(dir+'strike/v007/arena.png'),blade:await load(base+'sprite-large.png'),idle:await Promise.all(Array.from({length:6},(_,i)=>load(base+'idle'+i+'.png')))};
+ for(const key of ['power','attack','guard','skill','sweep'])images[key]=await load(dir+'void/v002/'+key+'.png');
+ const draw=voidScene(document.querySelector('canvas').getContext('2d'),(width,height)=>Object.assign(document.createElement('canvas'),{width,height}),drawWing,bladeFloat,bladeGrowth,images,true);
+ function frame(now){
+  const auto=$('count').value==='auto';
+  if(run&&last)t=(t+Math.min(.1,(now-last)/1000)*+$('speed').value)%(auto?13:24);
+  last=now;$('time').max=auto?12.99:23.99;$('time').value=t;$('clock').textContent=t.toFixed(2)+' 秒';
+  const n=draw(t,{count:auto?null:+$('count').value,motion:$('motion').value,five:$('five').checked,zoom:$('zoom').checked});
+  $('status').textContent=auto&&t<2?'展臂觉醒':Math.round(n)?'剩余 '+Math.round(n)+' 次免费出牌':'星翼收拢 · 等待刷新';
+  requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+init().catch(e=>$('status').textContent='加载失败 '+e)
+</script></html>

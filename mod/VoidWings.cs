@@ -1,0 +1,152 @@
+using Godot;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+
+namespace GPTRegent;
+
+internal sealed partial class BattleEffects
+{
+    // Read the game's own counter. This includes auto-play, repeated plays,
+    // stacking and the sentinel used on the turn Void Form ends.
+    private sealed class VoidWings
+    {
+        private static readonly System.Reflection.FieldInfo? Data=AccessTools.Field(typeof(PowerModel),"_internalData"),
+            Played=typeof(VoidFormPower).GetNestedType("Data",System.Reflection.BindingFlags.NonPublic)?.GetField("cardsPlayedThisTurn"),
+            Stock=AccessTools.Field(typeof(VoidFormPower),"_vfx");
+        private record Frame(ImageTexture Sheet,Rect2 Region,float Fan,Vector2[] Points);
+        private static readonly Dictionary<string,List<Frame>> Clips=new();
+        private static ImageTexture star=null!;
+        private static ImageTexture Load(string name){
+            using var im=new Image();
+            if(im.LoadPngFromBuffer(Godot.FileAccess.GetFileAsBytes("res://gpt_regent/"+name+".sheet"))!=Error.Ok)
+                throw new IOException(name);
+            return ImageTexture.CreateFromImage(im);
+        }
+        private static void Prepare(){
+            if(Clips.Count!=0)return;
+            if(Data==null||Played==null||Stock==null)throw new IOException("Void Form fields changed");
+            var pages=new Dictionary<string,ImageTexture>();
+            var clips=new Dictionary<string,List<Frame>>();
+            foreach(var line in Godot.FileAccess.GetFileAsString("res://gpt_regent/wing.tsv").Split('\n',StringSplitOptions.RemoveEmptyEntries)){
+                var a=line.Split('\t');
+                float F(int i)=>float.Parse(a[i],System.Globalization.CultureInfo.InvariantCulture);
+                if(!pages.TryGetValue(a[1],out var sheet))pages[a[1]]=sheet=Load("wing"+a[1]);
+                if(!clips.TryGetValue(a[0],out var frames))clips[a[0]]=frames=new();
+                var points=Enumerable.Range(0,16).Select(i=>new Vector2(F(5+i*2),F(6+i*2))).ToArray();
+                frames.Add(new(sheet,new(F(2),F(3),400,216),F(4),points));
+            }
+            foreach(var key in new[]{"enter","refresh","open0","open1","idle0","idle1"})
+                if(!clips.ContainsKey(key))throw new IOException("Missing wing clip "+key);
+            star=Load("wing-star");
+            foreach(var pair in clips)Clips.Add(pair.Key,pair.Value);
+        }
+
+        private readonly Creature owner;
+        private readonly Node2D node,shadow;
+        private CanvasItem? hidden;
+        private Frame? frame;
+        private float clock,cast=10,charge,from,transition=1;
+        private int remaining=-1;
+        private bool first,pending;
+        internal VoidWings(Creature owner,Node2D layer,Node2D body){
+            Prepare();
+            this.owner=owner;
+            shadow=layer.GetNode<Node2D>("Shadow");
+            node=new Node2D{Name="VoidWings",Visible=false,Scale=Vector2.One*.41f,
+                TextureFilter=CanvasItem.TextureFilterEnum.Linear};
+            layer.AddChild(node);layer.MoveChild(node,body.GetIndex());
+            node.Draw+=Draw;
+        }
+        internal bool Cast(bool form){
+            bool active=owner.GetPower<VoidFormPower>()!=null;
+            if(!form&&!active)return false;
+            first=!active&&!pending;
+            pending=form&&!active;
+            cast=0;
+            Trace(first?"wings enter":"wings spread");
+            return true;
+        }
+        internal void Hide(bool fallback=false){
+            pending=false;remaining=-1;charge=from=0;transition=1;cast=10;first=false;
+            node.Hide();
+            // Stock AfterRemoved only dims its node. Showing it on normal
+            // removal leaves four blue rays behind the untransformed hero.
+            if(fallback&&Live(hidden))hidden!.Show();
+            hidden=null;
+        }
+        private static float Smooth(float a,float b,float t)=>Mathf.SmoothStep(a,b,t);
+        internal void Step(float dt,float rate){
+            var power=owner.GetPower<VoidFormPower>();
+            clock+=dt;cast+=dt*rate;
+            if(power!=null)pending=false;
+            if(power==null&&(!pending||cast>2)){
+                if(remaining>=0||pending||hidden!=null)Hide();
+                return;
+            }
+            int n=0;
+            if(power!=null){
+                if(Data!.GetValue(power) is object data && Played!.GetValue(data) is int used)
+                    n=Math.Max(0,power.Amount-used);
+                if(Stock!.GetValue(power) is CanvasItem original && Live(original)){
+                    hidden=original;
+                    if(original.Visible)original.Hide();
+                }
+            }
+            if(n!=remaining){
+                from=charge;remaining=n;transition=0;
+                node.SetMeta("remaining",n);Trace("wings remaining "+n);
+            }
+            transition=Math.Min(1,transition+dt*rate/(remaining>from?.54f:.34f));
+            charge=Mathf.Lerp(from,Math.Min(4,n),Smooth(0,1,transition));
+            if(first&&cast<.22f){node.Hide();return;}
+            float lit=Math.Min(1,charge);
+            float spread=Smooth(.23f,.72f,cast)*(1-Smooth(1.01f,1.69f,cast));
+            string key;float u;
+            if(first&&cast<1.70f){key="enter";u=(cast-.22f)/1.48f;}
+            else if(spread>0&&lit>=1){key="open1";u=spread;}
+            else if(spread>0){
+                // Spend the last charge during a cast without snapping the
+                // silhouette from the wide to the folded resting position.
+                key="open0";u=spread+(1-spread)*lit*.46f;
+            }else if(lit>0&&lit<1){key="refresh";u=lit;}
+            else{key=lit>0?"idle1":"idle0";u=1-Math.Abs(clock%4.6f/2.3f-1);}
+            var frames=Clips[key];
+            frame=frames[Math.Clamp((int)MathF.Round(u*(frames.Count-1)),0,frames.Count-1)];
+            node.Position=new Vector2(0,(-535-10*MathF.Sin(clock*1.55f))*.41f);
+            // Both dragon transformations already fade the ground shadow.
+            node.Modulate=new Color(1,1,1,shadow.Modulate.A);
+            node.Show();node.QueueRedraw();
+        }
+        private void Draw(){
+            if(frame==null)return;
+            node.DrawTextureRectRegion(frame.Sheet,new Rect2(-625,-368.75f,1250,675),frame.Region);
+            float night=first?Smooth(.59f,1.06f,cast):1,lit=Math.Min(1,charge);
+            if(night<=0)return;
+            for(int side=0;side<2;side++){
+                int start=8*side;
+                var line=new Color(.85f,.84f,1,night*(.32f+.53f*lit));
+                for(int j=1;j<(charge>2?8:5);j++)
+                    node.DrawLine(frame.Points[start+j-1],frame.Points[start+j],line,2,true);
+                for(int i=0;i<4;i++){
+                    float a=Math.Clamp(charge-i,0,1)*night;
+                    if(a<=0)break;
+                    var p=frame.Points[start+2*i+1];
+                    float r=64+4*MathF.Sin(clock*1.4f);
+                    node.DrawTextureRect(star,new Rect2(p-Vector2.One*r,Vector2.One*(2*r)),false,new Color(1,1,1,a));
+                }
+                float edge=125+439*frame.Fan;
+                for(int i=0;i<26;i++){
+                    float f=(i*.618034f+clock*.24f+side*.17f)%1;
+                    float h=i*37%29/29f,v=i*19%31/31f,z=i*13%23/23f;
+                    float x=(side==0?3:-30)+(side==0?.91f:-1)*(edge-36+f*87+v*23);
+                    float y=127-109*frame.Fan-z*74-f*84;
+                    var color=h>.7f?new Color("fff1c5"):new Color("b8a3fe");
+                    color.A=night*MathF.Sin(MathF.PI*f)*(.35f+.53f*lit);
+                    node.DrawRect(new Rect2(x,y,h*5+1,h*5+1),color);
+                }
+            }
+        }
+    }
+}

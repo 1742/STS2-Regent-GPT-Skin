@@ -31,7 +31,8 @@ function bladeFloat(g,bg,sword,idle){
   g.fillStyle='rgba(12,8,25,.34)';g.beginPath();g.ellipse(309,488,54,6,0,0,Math.PI*2);g.fill();
   pass(true);
   const i=Math.floor(t*20)%480,j=i%80;
-  g.drawImage(idle[Math.floor(i/80)],j%10*192,Math.floor(j/10)*225,192,225,215,275,192,225);
+  if(style?.actor)style.actor();
+  else g.drawImage(idle[Math.floor(i/80)],j%10*192,Math.floor(j/10)*225,192,225,215,275,192,225);
   pass(false)
  }
  draw.point=point;draw.period=length/60;return draw

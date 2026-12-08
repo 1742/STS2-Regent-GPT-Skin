@@ -13,7 +13,8 @@ const clips=[
  ['attack','crush-v028',40,69,50],['guard','guard-v029',40,64,50],
  ['skill','tune-v031',40,69,50],['command','minions snap',30,57,50],
  ['dispatch','minions high',30,40,50],['sweep','sweep-v037 --straight',28,45,50],
- ['orb',null,0,480,20,84,84]
+ ['orb',null,0,480,20,84,84],
+ ['powerBody','awaken-v032 --body-only',40,99,50,684,878]
 ];
 const file=(name,i)=>root+name+'/'+(name==='death'?'f':'')+i+'.png';
 async function render([name,command,start,count]){

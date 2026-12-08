@@ -36,7 +36,7 @@ function pose(t,a){
  const b=bone('far_hand'),[x,y]=xy('far_hand');
  return {open,x:x+30*b.a+19*b.b,y:y-30*b.c-19*b.d+1120/480*(-34+1.35*Math.sin(t*tau/4))};
 }
-const frames=process.argv.includes('--cycle')?Array.from({length:500},(_,i)=>200+2*i):process.argv.slice(2).map(Number);
+const frames=process.argv.includes('--cycle')?Array.from({length:500},(_,i)=>200+2*i):process.argv.slice(2).filter(x=>x!=='--body-only').map(Number);
 pose(8,-1);const feet=()=>[...xy('near_foot'),...xy('far_foot')],fixed=feet();
 for(const i of frames.length?frames:Array.from({length:200},(_,i)=>i)){
  const t=8+i/50,a=(i%200-40)/50,lag=pose(t-.09,a-.09),{open}=pose(t,a);
@@ -49,7 +49,7 @@ for(const i of frames.length?frames:Array.from({length:200},(_,i)=>i)){
  const [cx,cy]=xy('chest'),x=mix(lag.x,cx+121,detach)+24*Math.sin(Math.PI*detach),y=mix(lag.y,cy-117-78*open,detach);
  g.setTransform(1,0,0,1,0,0);if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,W,H);}g.translate(44,0);
  if(!process.env.GPT_FRAME_DIR){g.fillStyle='#252c31';g.beginPath();g.ellipse(612,878,107,10,0,0,tau);g.fill();}
- if(alpha>0){
+ if(alpha>0&&!process.argv.includes('--body-only')){
   wg.clearRect(0,0,W,H);
   const delay=curve(a,.22,0,.48,.09,.71,0,1.05,0,1.32,-.07,1.54,0);
   wing(wg,cx+3,cy+14,1,clamp(arm-delay),clamp(fan-delay),settle,1,fan);

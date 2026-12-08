@@ -21,6 +21,8 @@ node "$PSScriptRoot/meteor.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Meteor export failed'}
 Push-Location $root
 try {
+    node tools/game/void.mjs "$project/gpt_regent"
+    if($LASTEXITCODE){throw "Void Form export failed"}
     node tools/game/mass.mjs "$project/gpt_regent"
     if($LASTEXITCODE){throw "Supermassive export failed"}
     node tools/game/lunar.mjs "$project/gpt_regent"
@@ -50,10 +52,11 @@ try {
     node "$PSScriptRoot/../vfx/landing-preview.mjs" --v011 --game "$project/gpt_regent"
     if($LASTEXITCODE){throw 'Crash Landing export failed'}
 } finally { Pop-Location }
-if(!$ReuseSheets){
+if(!$ReuseSheets -or !(Select-String -Path "$project/gpt_regent/motion.tsv" -Pattern '^powerBody\s' -Quiet -ErrorAction SilentlyContinue)){
     Push-Location $root
     try {
-        node tools/game/motions.mjs "$project/gpt_regent"
+        $reuse=if($ReuseSheets){@('--reuse')}else{@()}
+        node tools/game/motions.mjs "$project/gpt_regent" @reuse
         if($LASTEXITCODE){throw 'Motion sheets failed'}
     } finally { Pop-Location }
 }
