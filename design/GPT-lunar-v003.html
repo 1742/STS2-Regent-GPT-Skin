@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储君 · 月面射击 v003</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10111b;color:#efe8dc;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1320px,96%);margin:auto;padding:18px 0}header,nav,section{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}h1{font:normal 27px serif;margin:0 auto 0 0}small,footer{color:#b7b6c9}button,select{color:inherit;background:#232434;border:1px solid #515267;border-radius:5px;padding:6px 13px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#ebc783}button[aria-pressed=true]{background:#e1c9f2;color:#151925;border-color:transparent}input{accent-color:#e1c9f2}input[type=range]{flex:1;min-width:135px}output{min-width:81px;font-variant-numeric:tabular-nums}label{margin-left:auto}canvas{display:block;width:100%;max-height:68vh;object-fit:contain;cursor:pointer}footer{font-size:13px}a,#phase{color:#e1c9f2}#phase{min-width:8em}
+</style>
+<main>
+<header><h1>月面射击 · 命中与光影</h1><small>REGENT　/　LUNAR BLAST　·　v003 离线预览</small></header>
+<nav><button data-color="ring">A 贯穿月环</button><button data-color="burst">B 月岩崩裂</button><button data-color="star">原版星芒</button><label><input id="light" type="checkbox" checked>动态光影</label></nav><nav>命中段数 <button data-n="0">0</button><button data-n="1">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button><button data-n="16">16</button>
+<button data-f="0">近敌</button><button data-f="1">远敌</button>
+<label>段间隔 <select id="gap"><option value="180">180 ms</option><option selected value="300">300 ms</option><option value="420">420 ms</option></select></label>
+<label><input id="beam" type="checkbox" checked>持续细束</label><label><input id="shake" type="checkbox" checked>震屏</label></nav>
+<canvas width="1280" height="720" aria-label="月面螺旋聚光，银白光束随每段攻击增粗并击碎岩块"></canvas>
+<section><button id="play">暂停</button><button id="restart">重播</button>
+<select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option><option value=".1">十分之一速</option></select>
+<input type="range" min="-300" max="1950" value="-300" aria-label="出牌时间"><output></output><span id="phase"></span></section>
+<section><button data-t="134">月面聚光</button><button data-t="211">发射</button><button data-t="258">首次命中</button><button id="between">两击之间</button><button id="final">末击</button><button id="tail">余辉</button><button id="prev">−10 ms</button><button id="next">+10 ms</button></section>
+<footer>只召唤一次月球。每段亮波从月面冲向同一目标。关闭持续细束可对比间歇炮击。零段只示意人物动作。首击与间隔为预览参数，敌人血量保持不变。空格暂停，左右键微调。<br>
+<a href="../assets/vfx/lunar/v003/ring.mp4">A 原速</a>　<a href="../assets/vfx/lunar/v003/burst.mp4">B 原速</a>　关闭动态光影并选星芒可还原 v002。</footer>
+</main>
+<script src="../assets/vfx/lunar/v002/arena.js"></script>
+<script src="../tools/vfx/lunar-v001.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),slider=$('input[type=range]');
+let draw,palette='ring',t=-300,count=4,far=false,playing=true,last=0;
+const gap=()=>+$('#gap').value,finish=()=>240+(count-1)*gap(),end=()=>Math.max(1520,finish()+810);
+function paint(){
+ if(!draw)return;
+ for(const b of all('[data-color]'))b.setAttribute('aria-pressed',b.dataset.color===palette);
+ const render=draw;
+ render(t,count,far,gap(),$('#shake').checked,$('#beam').checked,palette,$('#light').checked);
+ slider.max=end();slider.value=t;$('output').value=Math.round(t)+' ms';
+ $('#play').textContent=playing?'暂停':'播放';
+ const n=Math.min(count,1+Math.floor((t-240)/gap()));
+ $('#phase').textContent=t<0?'出牌前':!count?'零段':t<178?'聚光':t<240?'发射':t>finish()+155?'余辉与收势':'第 '+n+' / '+count+' 击';
+ for(const b of all('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===count);
+ for(const b of all('[data-f]'))b.setAttribute('aria-pressed',!!+b.dataset.f===far);
+ $('#between').disabled=count<2;
+ for(const b of all('[data-t],#final,#tail'))b.disabled=!count
+}
+function seek(x){playing=false;t=Math.max(-300,Math.min(end(),x));paint()}
+function restart(){playing=true;t=-300;last=performance.now();paint()}
+function toggle(){playing=!playing;last=performance.now();paint()}
+$('#play').onclick=$('canvas').onclick=toggle;$('#restart').onclick=restart;
+for(const b of all('[data-color]'))b.onclick=()=>{palette=b.dataset.color;paint()};
+for(const b of all('[data-n]'))b.onclick=()=>{count=+b.dataset.n;restart()};
+for(const b of all('[data-f]'))b.onclick=()=>{far=!!+b.dataset.f;paint()};
+for(const b of all('[data-t]'))b.onclick=()=>seek(+b.dataset.t);
+$('#gap').onchange=restart;$('#beam').onchange=$('#shake').onchange=$('#light').onchange=paint;
+$('#between').onclick=()=>seek(240+gap()*.61);$('#final').onclick=()=>seek(finish()+18);$('#tail').onclick=()=>seek(finish()+193);
+slider.oninput=()=>seek(+slider.value);$('#prev').onclick=()=>seek(t-10);$('#next').onclick=()=>seek(t+10);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
+ if(e.code==='Space')toggle();else if(e.key==='ArrowLeft')seek(t-10);else if(e.key==='ArrowRight')seek(t+10);else return;e.preventDefault()});
+function loop(now){if(playing){t=-300+(t+300+Math.max(0,now-last)*Number($('#speed').value))%(end()+300);paint()}last=now;requestAnimationFrame(loop)}
+Promise.all([window.lunarArena,'../assets/vfx/strike/v007/poses.png'].map(async src=>{const i=new Image();i.src=src;await i.decode();return i})).then(images=>{
+ const args=[$('canvas').getContext('2d'),...images,(width,height)=>Object.assign(document.createElement('canvas'),{width,height})];
+ draw=lunar(...args,true);
+ restart();requestAnimationFrame(loop)
+}).catch(e=>{$('#phase').textContent='请先运行 node tools/vfx/lunar-v001.mjs --v002 重建素材';console.error(e)});
+</script></html>

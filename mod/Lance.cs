@@ -12,28 +12,35 @@ namespace GPTRegent;
 
 internal sealed partial class BattleEffects
 {
-    private sealed class Lance:LayeredEffect
+    private static class HitPlans
     {
-        private static Dictionary<(bool,int),FrameData> frames=new();
-        internal static bool Ready=>frames.Count>0;
-        private sealed class Plan { internal int Count=1; }
+        internal sealed class Plan { internal int Count=1; }
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<AttackCommand,Plan> plans=new();
         // Observe the engine's resolved count without running modifiers twice.
         private static void CountHits(AttackCommand __1,decimal __result){
             if(plans.TryGetValue(__1,out var p))p.Count=(int)Math.Clamp(decimal.Ceiling(__result),1,int.MaxValue);
         }
+        internal static Plan Observe(AttackCommand cmd)=>plans.GetValue(cmd,_=>new Plan());
+        static HitPlans(){
+            new Harmony("gpt.regent.cosmetic.hitcount").Patch(AccessTools.Method(typeof(Hook),nameof(Hook.ModifyAttackHitCount)),
+                postfix:new HarmonyMethod(typeof(HitPlans),nameof(CountHits)));
+        }
+    }
+
+    private sealed class Lance:LayeredEffect
+    {
+        private static Dictionary<(bool,int),FrameData> frames=new();
+        internal static bool Ready=>frames.Count>0;
         internal static void Load(){
             if(Ready)return;
             var data=ReadFrames("lance");
             foreach(int start in new[]{0,100,200,300})
                 for(int i=0;i<(start<200?48:25);i++)
                     if(!data.ContainsKey((false,start+i)))throw new IOException("Missing lance frame "+(start+i));
-            new Harmony("gpt.regent.cosmetic.lance").Patch(AccessTools.Method(typeof(Hook),nameof(Hook.ModifyAttackHitCount)),
-                postfix:new HarmonyMethod(typeof(Lance),nameof(CountHits)));
             frames=data;
         }
         internal static void Bind(AttackCommand cmd,BattleEffects host,NCreature node,Creature target){
-            var plan=new Plan();plans.Add(cmd,plan);
+            var plan=HitPlans.Observe(cmd);
             Lance? fx=null;
             cmd.WithAttackerFx(()=>{
                 try{

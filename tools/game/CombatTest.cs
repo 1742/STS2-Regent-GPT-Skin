@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool lunarTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LUNAR")=="1";
             bool sevenTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_SEVEN")=="1";
             bool dotTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_DOT")=="1";
             bool bladeTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BLADE")=="1";
@@ -144,6 +145,36 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(lunarTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    foreach(var foe in foes){await CreatureCmd.SetMaxHp(foe,200);await CreatureCmd.SetCurrentHp(foe,200);}
+                    int Seen(string key)=>BattleEffects.Events.Count(e=>e.Name.StartsWith("lunar "+key));
+                    async Task ShotTest(int expectedHits,bool upgrade,bool other=false){
+                        await Add<LunarBlast>();
+                        var card=hand.Cards.OfType<LunarBlast>().Single();
+                        if(upgrade)CardCmd.Upgrade(card);
+                        var enemy=combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).Skip(other?1:0).First();
+                        int hp=enemy.CurrentHp,energy=player.PlayerCombatState!.Energy;
+                        int starts=Seen("start"),hits=Seen("contact"),launch=Seen("launch"),clean=Seen("cleanup");
+                        await Play<LunarBlast>(true,other);
+                        GD.Print($"[test] lunar upgraded={upgrade} hits={Seen("contact")-hits} hp={hp}->{enemy.CurrentHp} energy={energy}->{player.PlayerCombatState!.Energy}");
+                        if(Seen("start")-starts!=Math.Sign(expectedHits)||Seen("cleanup")-clean!=Math.Sign(expectedHits)||
+                           Seen("contact")-hits!=expectedHits||Seen("launch")-launch!=expectedHits||
+                           layer.FindChild("LunarSky",true,false)!=null||layer.FindChild("LunarBeam",true,false)!=null||
+                           enemy.CurrentHp!=Math.Max(0,hp-expectedHits*(upgrade?5:4))||energy!=player.PlayerCombatState!.Energy)
+                            throw new Exception("Lunar count, cost, damage or cleanup");
+                    }
+                    async Task Skill(){await Add<DefendRegent>();await Play<DefendRegent>();}
+                    await ShotTest(0,false);
+                    await Skill();await ShotTest(1,false);
+                    await Skill();await Skill();await Skill();
+                    await ShotTest(4,true);
+                    await CreatureCmd.SetCurrentHp(foes[0],7);
+                    await ShotTest(2,false,true);
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(sevenTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
@@ -702,7 +733,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(lunarTest?"[test] lunar passed frames ":sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             if(bladeTest&&BattleEffects.Events.LastOrDefault(e=>e.Name.StartsWith("blade ")).Name!="blade cleanup")

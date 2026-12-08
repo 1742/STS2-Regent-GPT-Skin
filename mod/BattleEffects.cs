@@ -75,6 +75,7 @@ internal sealed partial class BattleEffects
             try{Breath.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original breath cards ",e);}
             try{Lance.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original lance ",e);}
             try{Hammer.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original hammer ",e);}
+            try{Lunar.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Lunar Blast ",e);}
             try{Seven.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Seven Stars ",e);}
             try{Pulse.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original pulse ",e);}
             try{Rift.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original cuts ",e);}
@@ -128,12 +129,14 @@ internal sealed partial class BattleEffects
                         var card=play.CardPlay.Card;
                         bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                         if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
-                        bool star=card is SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
+                        bool star=card is LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
                         if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
                             motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
                         Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                     }
                 }
+                if(latest is CardPlayFinishedEntry lunarEnd && lunarEnd.CardPlay.Card is LunarBlast)
+                    foreach(var fx in playing.OfType<Lunar>())if(fx.Play==lunarEnd.CardPlay)fx.Finish();
                 if(latest is CardPlayFinishedEntry ended && ended.CardPlay.Card is SevenStars)
                     foreach(var fx in playing.OfType<Seven>())if(fx.Play==ended.CardPlay)fx.Finish();
                 if(latest is CardPlayFinishedEntry done && done.CardPlay==pendingGuard?.CardPlay)pendingGuard=null;
@@ -196,6 +199,10 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(play.Card is LunarBlast && vfx=="vfx/vfx_attack_blunt" && Lunar.Bind(__instance,host,play)){
+                vfx=null;
+                return;
+            }
             if(play.Card is SevenStars && vfx=="vfx/vfx_starry_impact" && Seven.Bind(__instance,host,play)){
                 vfx=null;
                 return;
