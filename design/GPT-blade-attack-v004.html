@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碎星 · 出剑 v004</title>
+<style>
+body{background:#12121b;color:#efeaf6;font:16px/1.6 system-ui;margin:2vh auto;width:min(1180px,96vw)}
+header,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+h1{font:26px serif;margin:0 auto 0 0}small,footer{color:#bdb7cc}output,a{color:#f6d597}
+button,select{font:inherit;color:inherit;background:#24232f;border:1px solid #565264;border-radius:6px;padding:5px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#f4d699;color:#211930}
+main{overflow:hidden;aspect-ratio:16/9;background:black;cursor:pointer;max-width:110vh;margin:auto}
+video{width:100%;display:block;transform-origin:top left}main.close{aspect-ratio:1112/504;max-width:154vh}main.close video{width:115.108%;transform:translateY(-5%)}
+input{flex:1;accent-color:#f4d699}
+main.pair{aspect-ratio:1280/1328;max-width:64vh}</style>
+<header><h1>君王之剑 · 出剑</h1><small>碎星　/　v004　/　离线演示</small></header>
+<nav id="clips"></nav>
+<main><video muted playsinline autoplay src="../assets/vfx/sovereign/attack/v004/rift.mp4"></video></main>
+<nav><button id="play">暂停</button><button id="again">重播</button><input aria-label="进度" type="range" min="0" max="6" step="0.001" value="0"><select aria-label="速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select></nav>
+<output></output>
+<footer>选择片段可循环观看。空格暂停，左右方向键逐帧查看。使用 v039 拂袖。离线演示，仅模拟空间错位，伤害未结算。　<a href="../assets/vfx/sovereign/attack/v004/rift.mp4">银白光原视频</a>　<a href="GPT-blade-attack-v003.html">上一版对照</a></footer>
+<script>
+const q=s=>document.querySelector(s),v=q('video'),bar=q('input');
+const clips=[['完整演示',0,6],['单剑',0,3],['五剑',3,6],['五剑命中',3.94,4.56],['五剑归位',4.46,5.25]];let active=0;
+function replay(){v.currentTime=clips[active][1];v.play()}
+clips.forEach(([name,start,end],i)=>{
+ const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',i===0);
+ b.onclick=()=>{active=i;bar.min=start;bar.max=end;for(const x of q('#clips').children)x.setAttribute('aria-pressed',x===b);replay()};
+ q('#clips').append(b)
+});
+function toggle(){if(v.paused)v.play();else v.pause()}
+q('main').onclick=q('#play').onclick=toggle;q('#again').onclick=replay;
+q('select').onchange=e=>v.playbackRate=+e.target.value;
+bar.oninput=()=>{v.pause();v.currentTime=+bar.value};
+document.onkeydown=e=>{
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();v.pause();v.currentTime=Math.max(+bar.min,Math.min(+bar.max-.001,v.currentTime+(e.key==='ArrowLeft'?-1:1)/60))}
+};
+v.onended=replay;
+function loop(){
+ const t=v.currentTime;
+ if(!v.paused&&!v.seeking&&t>=clips[active][2]-.005)replay();
+ bar.value=t;q('#play').textContent=v.paused?'播放':'暂停';
+ const p=t%3;q('output').value=(t<3?'单剑':'五剑')+'　'+t.toFixed(2)+' 秒　'+(p<.8?'环绕':p<1?'转向蓄势':p<1.11?'出剑':p<1.47?'汇聚命中':p<2.01?'星光归位':'环绕'); requestAnimationFrame(loop)
+}
+loop()
+</script></html>

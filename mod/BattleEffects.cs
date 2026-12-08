@@ -35,6 +35,7 @@ internal sealed partial class BattleEffects
 
     public static void Init()
     {
+        try{Blades.Install();}catch(Exception e){GD.PushError("[GPTRegent] blade hooks ",e);}
         try
         {
             var hooks=new Harmony("gpt.regent.cosmetic.death");
@@ -80,6 +81,7 @@ internal sealed partial class BattleEffects
             try{Shower.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original shower ",e);}
             try{Landing.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original landing ",e);}
             Active[actor.Entity]=new BattleEffects(actor.Entity,layer,body);
+            try{Blades.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock blades ",e);}
         }
         catch(Exception e){ GD.PushError("[GPTRegent] FX unavailable ",e); throw; }
     }
@@ -112,6 +114,10 @@ internal sealed partial class BattleEffects
                 var latest=history.Entries.LastOrDefault();
                 if(latest is CardPlayStartedEntry play && play!=lastPlay && death==null && play.CardPlay.Player.Creature==owner){
                     lastPlay=play;
+                    if(play.CardPlay.Card is SovereignBlade && blades!=null){
+                        if(!play.CardPlay.IsFirstInSeries){Trace("blade replay");return;}
+                        blades.Launch(play.CardPlay.Target);
+                    }
                     var clip=Motions.Select(play.CardPlay.Card);
                     // Wait for this exact manual play to grant positive block to its owner.
                     pendingGuard=clip=="guard"&&!play.CardPlay.IsAutoPlay&&play.CardPlay.IsFirstInSeries ? play : null;
@@ -174,6 +180,7 @@ internal sealed partial class BattleEffects
             if(Active.GetValueOrDefault(owner)==this)Active.Remove(owner);
             foreach(var fx in playing)fx.Free();
             playing.Clear();
+            blades=null;
         }
     }
 
@@ -185,6 +192,11 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(host.blades!=null && play.Card is SovereignBlade && vfx=="vfx/vfx_giant_horizontal_slash"){
+                Trace("blade replace horizontal");
+                vfx=null;
+                return;
+            }
             if(Breath.Ready && host.death==null && play.Card is Hegemony or Devastate &&
                vfx==(play.Card is Hegemony?"vfx/vfx_attack_slash":"vfx/vfx_attack_blunt") &&
                play.Target is {} breathTarget && NCombatRoom.Instance?.GetCreatureNode(breathTarget) is {} breathNode && Live(breathNode)){

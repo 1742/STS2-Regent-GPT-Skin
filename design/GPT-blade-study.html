@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>君王之剑 · 环绕轮廓</title>
+<style>body{background:#11141f;color:#eee5d7;font:16px system-ui;margin:16px auto;width:min(1160px,98%)}nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}button,select{background:#26293b;border:1px solid #857999;color:inherit;padding:6px;font:inherit}canvas{width:100%}small{color:#b7afc7}</style>
+<nav><button id="play">暂停</button><label>数量 <select id="count"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>7</option></select></label><label>尺寸 <input id="size" type="range" min="70" max="135" value="100"></label><label>轨道 <input id="phase" type="range" min="0" max="1000" value="120"></label><select id="speed"><option value="1">原轨道速度</option><option selected value="2">两倍速</option><option value="4">四倍速</option></select></nav>
+<small>仅比较轮廓。采用原版路径数据，位置、尺寸和前后层为示意。人物固定在新版动作首帧。数量仅供预览。</small>
+<canvas width="1320" height="1110"></canvas><script src="../tools/vfx/blade-orbit.js"></script><script src="../tools/vfx/blade-study.js"></script><script>
+const el=id=>document.getElementById(id),img=new Image();let run=true,t=.12,last=0;
+el('play').onclick=()=>{run=!run;el('play').textContent=run?'暂停':'播放'};
+el('phase').oninput=()=>{t=el('phase').value/1000;if(run)el('play').click()};
+img.onload=()=>{const b=bladeStudy(document.querySelector('canvas').getContext('2d'),img);
+function loop(now){if(run&&last){t=(t+(now-last)*.001*el('speed').value/b.period)%1;el('phase').value=t*1000}last=now;b.board(+el('count').value,t,el('size').value/100);requestAnimationFrame(loop)}requestAnimationFrame(loop)};
+img.src='../assets/vfx/strike/v007/poses.png';
+</script></html>

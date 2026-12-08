@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碎星 · 水平环绕与增剑</title>
+<style>
+body{background:#10131b;color:#eee8de;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:24px auto;width:min(1280px,96%)}header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}h1{font:normal 26px serif;margin:0 auto 0 0}small,footer{color:#bcb6c9}button,select{background:#222330;color:inherit;border:1px solid #575367;border-radius:5px;padding:5px 14px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#efd394;color:#181529}input{vertical-align:middle;accent-color:#eaca8a}canvas{width:100%;max-height:72vh;object-fit:contain;cursor:pointer}#phase{flex:1}a,output{color:#edce95}
+</style>
+<header><h1>君王之剑 · 碎星</h1><small>环绕 v002　/　离线预览</small></header>
+
+<nav><button data-n="0">逐步增剑</button><button data-n="1">一剑</button><button data-n="2">二剑</button><button data-n="3">三剑</button><button data-n="4">四剑</button><button data-n="5">五剑</button><label><input id="zoom" type="checkbox">近看</label></nav>
+<nav><label>总长 <input id="size" type="range" min="125" max="190" value="150"><output id="len"></output></label><label>剑面宽度 <input id="wide" type="range" min="110" max="215" value="160"><output id="pct"></output></label><label>轨道速度 <select id="speed"><option value=".5">半速</option><option value="1" selected>原速</option><option value="2">两倍</option><option value="4">四倍</option></select></label></nav>
+<canvas width="1280" height="720" aria-label="碎星水平环绕"></canvas>
+<section><button id="play">暂停</button><button id="reset">重播</button>时间<input type="range" id="phase" min="0" max="14000" value="0"><output id="status">加载中</output></section>
+<footer>点击画面或按空格暂停。增剑演示每 2.5 秒加入一把，五把后停留片刻再循环。该间隔仅供看效果。宽度百分比以旧版剑面为基准，总长也会影响最终宽度。<br>
+<a href="../assets/vfx/sovereign/orbit/v002/growth.mp4">完整战斗尺寸</a>　<a href="../assets/vfx/sovereign/orbit/v002/compare.mp4">左旧右新</a>　<a href="../assets/vfx/sovereign/orbit/v002/five.mp4">五剑一整圈</a></footer>
+<script src="../tools/vfx/blade-orbit.js"></script><script src="../tools/vfx/blade-float.js"></script><script src="../tools/vfx/blade-growth.js"></script><script>
+const el=id=>document.getElementById(id),c=document.querySelector('canvas'),g=c.getContext('2d'),buttons=document.querySelectorAll('[data-n]');
+let n=0,t=0,run=true,last=0;
+function count(k){n=k;t=0;for(const b of buttons)b.setAttribute('aria-pressed',+b.dataset.n===k)}
+for(const b of buttons)b.onclick=()=>count(+b.dataset.n);count(0);
+function toggle(){run=!run;el('play').textContent=run?'暂停':'播放'}
+el('play').onclick=c.onclick=toggle;
+document.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}};
+el('phase').oninput=()=>{t=el('phase').value/1000;if(run)toggle()};
+el('reset').onclick=()=>{t=0;if(!run)toggle()};
+const dir='../assets/vfx/sovereign/orbit/v001/';
+Promise.all(['../assets/vfx/strike/v007/arena.png',dir+'sprite.png',dir+'sprite-large.png',...Array.from({length:6},(_,i)=>dir+'idle'+i+'.png')].map(async src=>{const im=new Image();im.src=src;await im.decode();return im})).then(([bg,small,large,...idle])=>{
+ const draw=bladeGrowth((width,height)=>Object.assign(document.createElement('canvas'),{width,height}),bg,small,large,idle)(g);
+ function loop(now){
+  const speed=+el('speed').value,duration=n?draw.period/speed:14;
+  if(run&&last)t=(t+Math.min(.1,(now-last)/1000))%duration;last=now;
+  el('phase').max=Math.ceil(duration*1000)-1;el('phase').value=Math.round(t*1000);
+  el('pct').value=el('wide').value+'%';el('len').value=el('size').value+' px';
+  g.save();if(el('zoom').checked){g.scale(1.42,1.42);g.translate(84,-42)}
+  const level=draw(t,(.14+t*speed/draw.period)%1,n,+el('wide').value/100,+el('size').value);
+  g.restore();el('status').value=level+' / 5　'+t.toFixed(1)+' 秒';requestAnimationFrame(loop)
+ }
+ requestAnimationFrame(loop)
+}).catch(e=>{el('status').value='加载失败';console.error(e)})
+</script></html>

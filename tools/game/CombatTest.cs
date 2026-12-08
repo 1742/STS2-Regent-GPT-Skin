@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool bladeTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BLADE")=="1";
             bool guardTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_GUARD")=="1";
             bool royalTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_ROYAL")=="1";
             bool breathTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BREATH")=="1";
@@ -140,6 +141,67 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(bladeTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    foreach(var foe in foes){await CreatureCmd.SetMaxHp(foe,900);await CreatureCmd.SetCurrentHp(foe,900);}
+                    void Check(int n){
+                        int actual=layer.FindChildren("OrbitBlade*","Sprite2D",true,false).Count(x=>((Sprite2D)x).Visible);
+                        GD.Print($"[test] blades expected={n} actual={actual}");
+                        if(actual!=n)throw new Exception("Orbit count mismatch");
+                    }
+                    await Add<WroughtInWar>();await Play<WroughtInWar>(true);Check(1);
+                    var blade=hand.Cards.OfType<SovereignBlade>().Single();
+                    async Task Strike(bool area,int hits){
+                        if(blade.Pile!=hand)await CardPileCmd.Add(blade,PileType.Hand);
+                        await Wait(.4);
+                        var hp=foes.Select(f=>f.CurrentHp).ToArray();
+                        int prior=BattleEffects.Events.Count(e=>e.Name=="blade contact");
+                        await Play<SovereignBlade>(!area);
+                        int damage=blade.DynamicVars.Damage.IntValue*hits;
+                        var loss=foes.Select((f,i)=>hp[i]-f.CurrentHp).ToArray();
+                        GD.Print($"[test] blade area={area} hits={hits} expected={damage} loss={string.Join(',',loss)}");
+                        if(loss.Sum()!=damage*(area?foes.Length:1)||area&&loss.Any(x=>x!=damage)||
+                           BattleEffects.Events.Count(e=>e.Name=="blade contact")!=prior+1)
+                            throw new Exception("Blade damage or animation count");
+                    }
+                    await Strike(false,1);
+                    await Add<WroughtInWar>();await Play<WroughtInWar>(true);Check(1);
+                    await Add<Bulwark>();await Play<Bulwark>();Check(2);
+                    foreach(var (amount,count) in new[]{(6,3),(20,4),(20,5)}){
+                        await ForgeCmd.Forge(amount,player,null);await Wait(1.35);Check(count);
+                    }
+                    await Add<SwordSage>();await Play<SwordSage>();
+                    await Strike(false,2);Check(5);
+                    await Add<SeekingEdge>();await Play<SeekingEdge>();Check(5);
+                    await Strike(true,2);Check(5);
+                    await Add<SovereignBlade>();await Wait(1);Check(5);
+                    var extra=hand.Cards.OfType<SovereignBlade>().Single();
+                    await CardPileCmd.Add(blade,PileType.Exhaust);await Wait(1);Check(1);
+                    await CardPileCmd.Add(extra,PileType.Exhaust);await Wait(1);Check(0);
+                    await CardPileCmd.Add(blade,PileType.Hand);await Wait(1.8);Check(5);
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    var hover=(Control)layer.FindChild("BladeHover",true,false)!;
+                    hover.EmitSignal(Control.SignalName.MouseEntered);await Wait(.55);
+                    hover.EmitSignal(Control.SignalName.MouseExited);
+                    if(!BattleEffects.Events.Any(e=>e.Name=="blade hover"))throw new Exception("Missing blade hover");
+                    await CreatureCmd.SetCurrentHp(foes[0],10);
+                    int priorHp=foes[1].CurrentHp;
+                    await Play<SovereignBlade>();
+                    if(foes[0].IsAlive||priorHp-foes[1].CurrentHp!=174)throw new Exception("Early kill replay");
+                    Check(5);
+                    await CardPileCmd.Add(blade,PileType.Hand);await Wait(.4);
+                    await CreatureCmd.SetCurrentHp(foes[1],10);
+                    if(!blade.TryManualPlay(null))throw new Exception("Rejected final blade");
+                    await Wait(2.5);
+                    if(foes[1].IsAlive)throw new Exception("Final enemy survived");
+                    if(BattleEffects.Events.Count(e=>e.Name=="blade spark replaced")!=11 ||
+                       BattleEffects.Events.Count(e=>e.Name=="play sweep SovereignBlade")!=5 ||
+                       BattleEffects.Events.Count(e=>e.Name=="blade return")!=5)
+                        throw new Exception("Unexpected blade sparks, sweeps or returns");
+                    GD.Print("[test] blade early kill and last enemy passed");
+                    return;
+                }
                 if(guardTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     int Count(string name)=>BattleEffects.Events.Count(e=>e.Name==name);
@@ -538,9 +600,11 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
+            if(bladeTest&&BattleEffects.Events.LastOrDefault(e=>e.Name.StartsWith("blade ")).Name!="blade cleanup")
+                throw new Exception("Blade field survived room exit");
             NGame.Instance.Quit();
         }
         catch(Exception e){GD.PrintErr("[test] ",e);Shot("failure");tree.Quit(1);}

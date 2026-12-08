@@ -1,4 +1,4 @@
-[项目入口](../README.md) · [逐牌结算表](10-card-motion.md) · [十种动作](08-motion.md#v023) · [0.2.14 实测](09-game.md) · [历版特效](02-celestial-art.md)
+[项目入口](../README.md) · [逐牌结算表](10-card-motion.md) · [十种动作](08-motion.md#v023) · [0.2.15 实测](09-game.md) · [历版特效](02-celestial-art.md)
 
 # 新版战斗特效实施计划
 
@@ -12,7 +12,116 @@
 
 0.2.14 起仅手动打出防御类牌且本次直接给自己格挡时翻掌。起手加快，掌前环和天球约在 0.16 秒同步成形。能力、跨回合和自动出牌得盾时只播放天球。
 
-0.2.13 已接通[通用格挡 v004](09-game.md)。格挡跟随受益的换肤储君。用户决定铸造与君王之剑合并制作，由剑的独立模型表现生成和强化。铸墙等同时得盾和铸造的牌分别触发两项反馈，人物只做一次出牌动作。本版沿用原版剑与铸造。
+0.2.13 已接通[通用格挡 v004](09-game.md)。格挡跟随受益的换肤储君。用户决定铸造与君王之剑合并制作，由剑的独立模型表现生成和强化。铸墙等同时得盾和铸造的牌分别触发两项反馈，人物只做一次出牌动作。0.2.15 接入碎星与铸造。
+
+<a id="blade-study"></a>
+## 君王之剑 · 碎星 v002（已接入 0.2.15）
+
+[实机精选](../assets/game/0.2.15/highlights.mp4) · [测试与限制](09-game.md) · [运行时代码](../mod/Blades.cs)
+
+以下保留各次离线设计记录。游戏采用环绕 v002、铸造 v002、单体 v004、群攻 v003。每名储君共享一组悬浮剑，按未消耗、非临时副本的有效剑牌中最高基础伤害分档。10、25、40、60、80 对应一至五把。攻击按追踪之刃状态选择，即使只剩一个敌人也保留群攻。剑圣重放跳过重复演出。保留卡面强化、音效、伤害数字和受击动作，按伤害来源去掉君王之剑的通用橙色火花。
+
+### 环绕 v002 · 水平悬浮与增剑（已接入）
+
+[交互调节](../design/GPT-blade-orbit-v002.html) · [一至五剑](../assets/vfx/sovereign/orbit/v002/growth.mp4) · [五剑原速](../assets/vfx/sovereign/orbit/v002/five.mp4) · [左旧右新](../assets/vfx/sovereign/orbit/v002/compare.mp4)
+
+用户偏好多剑，要求剑身保持水平，认为旧版在战斗尺寸下偏细长。用户选定 720p 总长 150 像素、剑面宽度滑杆 160%，保留分节和星形镂空。取消摆角，沿用环绕、前后遮挡与轻微升降。新增剑在空隙中淡入，其余剑平滑移到等距位置。
+
+用户提出随铸造增至五把。本页离线演示每 2.5 秒加一把，游戏改按实际铸造量增剑。先运行 node tools/vfx/blade-float.mjs 生成共用待机和贴图，已有 v001 待机可加 --texture 仅补高分辨率贴图，再运行 node tools/vfx/blade-growth.mjs。
+
+### 追踪之刃群攻 v003 · 仅保留区域切割（已接入）
+
+[分段回放](../design/GPT-blade-aoe-v003.html) · [原速](../assets/vfx/sovereign/aoe/v003/dimension.mp4) · [三倍慢放](../assets/vfx/sovereign/aoe/v003/slow.mp4) · [动图](../assets/vfx/sovereign/aoe/v003/dimension.gif)
+
+按用户要求取消逐敌命中闪光、星芒和碎片。沿用 v002 的十道切痕和画面错位。每道切痕两侧沿切线反向滑动，位移叠加到同一张场景图上，影响敌人和背景。720p 预览的位移区域为 x 576–1279、y 64–543，边缘渐弱，区域外仅显示线条。血条、意图和手牌不参与错位。运行 node tools/vfx/blade-attack.mjs --aoe 重建原速视频。
+
+### 追踪之刃群攻 v002 · 暗幕渐隐与全区域切割（离线试作）
+
+[分段回放](../design/GPT-blade-aoe-v002.html) · [原速](../assets/vfx/sovereign/aoe/v002/dimension.mp4) · [三倍慢放](../assets/vfx/sovereign/aoe/v002/slow.mp4) · [全屏动图](../assets/vfx/sovereign/aoe/v002/dimension.gif)
+
+用户指出 v001 暗幕在地面与手牌区出现硬边，敌人高度也会变化。v002 使用连续渐变，暗幕从战场中部向下减弱，到手牌区消失。九道斜切和终结横切按敌方整片空间布置，只有局部命中闪光和碎片跟随目标。保留 v001 节奏。当前仍为双敌场景，未实测其他阵容。运行 node tools/vfx/blade-attack.mjs --aoe --aoe-v002 重建原速视频。
+
+### 追踪之刃群攻 v001 · 次元斩（离线试作）
+
+[分段回放](../design/GPT-blade-aoe-v001.html) · [原速](../assets/vfx/sovereign/aoe/v001/dimension.mp4) · [三倍慢放](../assets/vfx/sovereign/aoe/v001/slow.mp4) · [动图](../assets/vfx/sovereign/aoe/v001/dimension.gif)
+
+用户希望五剑消失、压暗画面，在敌方连续叠加空间切割。剑圣增加段数时，同一次出牌只播放一次完整演出。源码中君王之剑以 SeekingEdgePower 判定群攻，HitCount 控制段数。后续接入应按群攻状态选演出，即使只剩一个目标也沿用群攻。实际伤害与附加格挡沿用游戏结算。
+
+本次试作沿用 v039。收臂时五剑收成白线消失，起手后 0.205 秒开始九道交错斜切，约 0.545 秒横切两敌并短暂顿挫。画面按多条裂痕累计错位，随后复合、恢复亮度，剑在轨道上凝实。切痕数量与伤害段数独立。当前为固定双敌、五剑、无声预览，未验证实机时序、不同敌阵与剑圣。运行 node tools/vfx/blade-attack.mjs --aoe --aoe-v001 重建原速视频。
+
+### 出剑 v004 · 银白光（用户选定，已接入）
+
+[分段回放](../design/GPT-blade-attack-v004.html) · [原速](../assets/vfx/sovereign/attack/v004/rift.mp4) · [五剑半速](../assets/vfx/sovereign/attack/v004/five.gif)
+
+飞行拖尾、贯穿闪光、晶片和余辉改为银白色，降低外层光晕的不透明度。保留淡紫剑身、蓄势与归位配色、细裂痕和错位时序。运行 node tools/vfx/blade-attack.mjs 默认生成本版视频。
+
+### 出剑 v003 · 细裂痕（离线试作）
+
+[分段回放](../design/GPT-blade-attack-v003.html) · [原速](../assets/vfx/sovereign/attack/v003/rift.mp4) · [五剑半速](../assets/vfx/sovereign/attack/v003/five.gif)
+
+按用户反馈，空间切割只保留错位、复合和一条两端渐细的白痕，720p 中央约 1 像素宽。删除切割附带的金蓝裂口、光晕、闪光与粒子。剑自身的白紫光轨、命中晶片、贯穿和归位沿用 v002。仅调整君王之剑。运行 node tools/vfx/blade-attack.mjs --v003 生成本版视频。
+
+### 出剑 v002 · 贯穿出屏与空间切割（离线对照，待确认）
+
+[分段切换](../design/GPT-blade-attack-v002.html) · [A 直接贯穿](../assets/vfx/sovereign/attack/v002/plain.mp4) · [B 空间切割](../assets/vfx/sovereign/attack/v002/rift.mp4) · [同步对照，上 A 下 B](../assets/vfx/sovereign/attack/v002/compare.mp4)
+
+两版均沿用 v039、原轨道凝实和单次命中。剑贯穿后沿各自方向飞出画面，光痕随后消退。B 复用空间切割 v001 的裂隙、错位与闭合，沿其中一条实际剑路展开，五剑共用一道裂隙。演示中剑路可穿过其他敌人和底部界面，只有首个目标模拟命中。未接游戏。
+
+运行 node tools/vfx/blade-attack.mjs --v002 生成 B，加 --plain 生成 A，加 --v001 重建上一版。
+
+### 出剑 v001 · 拂袖齐发（离线试作，待确认）
+
+[分段回放](../design/GPT-blade-attack-v001.html) · [原速](../assets/vfx/sovereign/attack/v001/attack.mp4) · [三倍慢放](../assets/vfx/sovereign/attack/v001/slow.mp4)
+
+前 3 秒单剑，后 3 秒五剑。沿用 v039 拂袖与水平环绕，起手时各剑就地转向、后撤、晶体吸合。约 0.20 秒发射，五剑最多错开 22 毫秒，约 0.31 秒汇聚。命中共用一次闪光、短暂停顿、震屏、晶片和光环。穿过目标后化为星光，在轨道上重新凝实。仅模拟单目标一次命中，敌人静止，无音效。未验证实际结算同步、群攻和重放。
+
+运行 node tools/vfx/blade-attack.mjs --v001 可重建原速视频和关键帧。依赖环绕 v001 素材与 tools/game/motions.mjs 生成的 .godot/game-build/motion-frames/sweep 透明帧。
+
+### 铸造 v002 · 暖白光（用户选定，已接入）
+
+[分段回放](../design/GPT-blade-forge-v002.html) · [完整战场](../assets/vfx/sovereign/forge/v002/forge.mp4) · [局部动图](../assets/vfx/sovereign/forge/v002/forge.gif)
+
+首次凝剑、普通重铸和增剑均以本版为准，v001 留作对照。本版将凝剑星光、断缝、扫光和火花调为暖白，保留金色剑柄和淡紫晶体。时序、尺寸和增剑规则沿用 v001。运行 node tools/vfx/blade-forge.mjs 默认生成本版视频。
+
+### 铸造 v001 · 金光对照
+
+[分段回放](../design/GPT-blade-forge-v001.html) · [完整战场](../assets/vfx/sovereign/forge/v001/forge.mp4) · [局部动图](../assets/vfx/sovereign/forge/v001/forge.gif)
+
+运行 node tools/vfx/blade-forge.mjs --v001 重建 720p、60 fps 无声视频。沿用环绕 v002 尺寸，按原图断缝拆为三段。首次从四芒星凝成，普通重铸在约 0.13 秒吸合，再扫光、回弹。新增剑在最大空隙凝聚，连续两把相隔 0.12 秒。演示依次铸造 +7、+7、+8、+10、+40、+7，覆盖首次、普通、逐次增剑、三到五剑和满档重铸。未接游戏事件、音效或真实多牌判定。
+
+试用规则：有剑时按基础伤害 10、25、40、60、80 显示一至五把，对应从初始 10 点起累计铸造 0、15、30、50、70。多张剑牌共用一组，取仍有效的最高基础伤害。普通铸造让晶体短暂合拢、亮起再分开，跨档时在轨道空位凝成新剑。沿用现有角色动作和出牌时序。
+
+### 环绕 v001 · 对照
+
+[环绕 v001 交互预览](../design/GPT-blade-orbit-v001.html) · [单剑](../assets/vfx/sovereign/orbit/v001/1.mp4) · [三剑](../assets/vfx/sovereign/orbit/v001/3.mp4) · [五剑](../assets/vfx/sovereign/orbit/v001/5.mp4) · [左单右三，轨道两倍速](../assets/vfx/sovereign/orbit/v001/compare.mp4)
+
+用户选定碎星 v002，保留原版环绕方向。预览使用 rig/v021 动态待机、掌心星象仪 v004 和选定原画。按原版路径及每秒 60 路径单位采样，约 21.86 秒一圈，近似初始位置偏移与前后换层。剑长暂取 720p 下 178 像素，轻微升降和摆角为预览参数。多剑等间距，共用尺寸。场景和界面静止。运行 node tools/vfx/blade-float.mjs 重建视频和预览素材。
+
+单剑或多剑尚未决定。用户提出已有剑时可避免重复生成，具体牌与显示数量的关联待讨论。未修改游戏、铸造、成长或攻击。
+
+
+用户偏好 v001 第 5 款，要求移除两侧悬浮碎片。[碎星 v002](../assets/vfx/sovereign/design/v002/shattered-star.png) 保留三段浅紫晶体与四芒星镂空。仅为静态造型稿。
+
+## 君王之剑 · 造型 v001（对照）
+
+用户偏好原版环绕，先试轮廓草图 B 与 C 之间的修长大剑，保持剑身与剑尖笔直。ImageGen 两张概念板均从上到下编号。[第一组](../assets/vfx/sovereign/design/v001/court.png)为 1 王庭百合、2 星象仪、3 白龙双翼。[第二组](../assets/vfx/sovereign/design/v001/relics.png)为 4 日蚀、5 碎星、6 龙角。仅比较静态外观，未决定最终造型，暂不设计成长与攻击。下方交互页仍为早期轮廓。
+
+## 君王之剑 · 轮廓讨论
+
+用户偏好保留原版环绕方式，先比较形态。[动态对照](../design/GPT-blade-study.html) · [单剑](../assets/vfx/sovereign/study/1.png) · [三剑](../assets/vfx/sovereign/study/3.png)。六种轮廓采用统一配色，均为草图。路径取自原版场景，大小、锚点、姿态和层次为示意。数量切换仅供观察构图，未决定单张剑牌是否显示多把剑。运行 node tools/vfx/blade-study.cjs 重建静态图。未改游戏。
+
+## 君王之剑与铸造 · 原版核对
+
+2026-12-08。用户决定将铸造与独立剑模型一起设计。以下为本地源码、场景和既有录像核对。0.2.14 未替换剑，外观方案待讨论。
+
+[首次与再次铸造，左初铸右强化](../references/sovereign-study/forge.gif) · [初铸](../references/sovereign-study/summon.mp4) · [强化](../references/sovereign-study/refine.mp4) · [出剑与回收](../references/sovereign-study/attack.mp4) · [原版贴图分层](../references/sovereign-study/layers.png)。均为本地研究参考，不进发布包。三倍慢放取自 0.2.0 和 0.2.9 的换肤实录，剑仍是原版。贴图分格单独缩放。
+
+- [场景](../references/game-assets/scenes/vfx/sovereign_blade.tscn)挂在对应角色节点下。SpineSword 播 idle_loop 和 attack，SwordBone 跟随 blade 骨骼。实际剑身由 ScaleContainer 下的二维贴图、流动着色器、轮廓和粒子组成，另有拖尾、悬停区域和选中框。
+- [铸造命令](../references/game-source/MegaCrit.Sts2.Core.Commands/ForgeCmd.cs)找不到未消耗的实体剑牌时生成一张，基础伤害 10，再加铸造量。判定是否生成和增加伤害使用不同的牌堆筛选，后者包含消耗堆。卡牌 UI 另走 NCardSmithVfx。新建场上节点用 forge 音效和前后两层火焰，已有节点用 refine 音效。
+- [剑节点](../references/game-source/MegaCrit.Sts2.Core.Nodes.Vfx/NSovereignBladeVfx.cs)按铸造后剑牌 Damage.IntValue 更新。成长比例为伤害除以 200 后限制在 0 至 1，稳定缩放从 0.9 到 2。60 点切换 Hilt2 和配套星芒，充能粒子数量随比例增至 30。Detail 实际判断原始伤害是否达到 0.66，不能推断 132 点有第三形态。两种铸造都会在 0.05 秒内亮橙光并放大到新尺寸的 120%，迸火花，0.30 秒回落，橙光约 0.50 秒淡出。
+- 待机沿 Path2D 以每秒 60 路径单位推进，多剑错开。悬停显示牌并暂停轨道推进。小剑按轨道前后换层，成长比例达到 0.6 后停止换层。越大越靠角色右侧并抬高。
+- [剑牌](../references/game-source/MegaCrit.Sts2.Core.Models.Cards/SovereignBlade.cs)给储君人物动作约 0.25 秒，随后在伤害前回调发起攻击。剑约 0.08 秒后撤转向，0.05 秒冲向目标，拖尾约 0.20 秒消散，之后恢复待机并插值归轨。单体另挂大斩击和冲击，追踪之刃群攻仍只飞向首个可命中目标，配横向斩击。招架另结算格挡，剑圣加重放。弃牌仍留剑，消耗、变牌或主人死亡时缩小移除，从消耗堆取回可重建。
+- 高伤害外观阈值、多剑和群攻按源码记录，本次未重新实测。后续替换建议保留卡牌关联、悬停、音效与结算，分别处理场上剑、命中与卡面反馈。人物沿用 v039。
 
 <a id="breath"></a>
 ## 白龙吐息 · 动画 v007（已选定并接入）

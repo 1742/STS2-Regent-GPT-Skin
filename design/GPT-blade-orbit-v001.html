@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碎星 · 环绕预览</title>
+<style>
+body{background:#10131b;color:#eee8de;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:24px auto;width:min(1280px,96%)}header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}h1{font:normal 26px serif;margin:0 auto 0 0}small,footer{color:#bcb6c9}button,select{background:#222330;color:inherit;border:1px solid #575367;border-radius:5px;padding:5px 14px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#efd394;color:#181529}input{vertical-align:middle;accent-color:#eaca8a}canvas{width:100%;max-height:72vh;object-fit:contain;cursor:pointer}#phase{flex:1}a,output{color:#edce95}
+</style>
+<header><h1>君王之剑 · 碎星</h1><small>环绕 v001　/　离线预览</small></header>
+<nav><button data-n="1">单剑</button><button data-n="2">双剑</button><button data-n="3">三剑</button><button data-n="5">五剑</button><button data-n="7">七剑</button><label>尺寸 <input id="size" type="range" min="65" max="145" value="100"><output id="pct"></output></label><label>轨道速度 <select id="speed"><option value=".5">半速</option><option value="1" selected>原速</option><option value="2">两倍</option><option value="4">四倍</option></select></label><label><input type="checkbox" id="zoom">近看</label></nav>
+<canvas width="1280" height="720" aria-label="储君待机和碎星环绕"></canvas>
+<section><button id="play">暂停</button><button id="reset">复位</button>轨道位置<input type="range" id="phase" min="0" max="1000" value="140"><output id="status">加载中</output></section>
+<footer>点击画面或按空格暂停。拖动轨道可查看前后遮挡。多剑按等间距排布，数量仅用于构图比较。<br>
+<a href="../assets/vfx/sovereign/orbit/v001/1.mp4">单剑</a>　<a href="../assets/vfx/sovereign/orbit/v001/3.mp4">三剑</a>　<a href="../assets/vfx/sovereign/orbit/v001/5.mp4">五剑</a>　<a href="../assets/vfx/sovereign/orbit/v001/compare.mp4">并排对照</a></footer>
+<script src="../tools/vfx/blade-orbit.js"></script><script src="../tools/vfx/blade-float.js"></script><script>
+const el=id=>document.getElementById(id),c=document.querySelector('canvas'),g=c.getContext('2d'),buttons=document.querySelectorAll('[data-n]');
+let n=3,phase=.14,t=0,run=true,last=0;
+function count(k){n=k;for(const b of buttons)b.setAttribute('aria-pressed',+b.dataset.n===k)}
+for(const b of buttons)b.onclick=()=>count(+b.dataset.n);count(3);
+function toggle(){run=!run;el('play').textContent=run?'暂停':'播放'}
+el('play').onclick=c.onclick=toggle;
+document.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}};
+el('phase').oninput=()=>{phase=el('phase').value/1000;if(run)toggle()};
+el('reset').onclick=()=>{phase=.14;t=0;el('size').value=100;el('speed').value=1;el('phase').value=140};
+const dir='../assets/vfx/sovereign/orbit/v001/';
+Promise.all(['../assets/vfx/strike/v007/arena.png',dir+'sprite.png',...Array.from({length:6},(_,i)=>dir+'idle'+i+'.png')].map(async src=>{const im=new Image();im.src=src;await im.decode();return im})).then(([bg,sword,...idle])=>{
+ const draw=bladeFloat(g,bg,sword,idle);
+ function loop(now){
+  const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
+  if(run){t+=dt;phase=(phase+dt*el('speed').value/draw.period)%1;el('phase').value=Math.round(phase*1000)}
+  el('pct').value=el('size').value+'%';el('status').value=(draw.period/el('speed').value).toFixed(1)+' 秒 / 圈';
+  g.save();if(el('zoom').checked){g.scale(1.42,1.42);g.translate(84,-42)}
+  draw(t,n,phase,1.78*el('size').value);g.restore();requestAnimationFrame(loop)
+ }
+ requestAnimationFrame(loop)
+}).catch(e=>{el('status').value='加载失败';console.error(e)})
+</script></html>

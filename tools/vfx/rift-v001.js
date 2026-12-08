@@ -1,5 +1,5 @@
 // Photon Cut / Gamma Blast. All times are relative to the start of v028.
-function rift(g,bg,poses,make){
+function rift(g,bg,poses,make,layersOnly=false){
  const light=(typeof module==='undefined'?impactStudy:require('./impact-v013.js'))(make,{},true,()=>{});
  const plate=make(1280,720),p=plate.getContext('2d'),labels=make(1280,720),hctx=labels.getContext('2d');
  const hud=[[742,456,150,49],[950,476,150,47],[790,302,50,48],[982,323,83,44],[240,492,160,25]];
@@ -22,7 +22,7 @@ function rift(g,bg,poses,make){
  }
  const original=new Uint32Array(p.getImageData(0,0,1280,720).data.buffer);
  const tile=make(360,360),tc=tile.getContext('2d'),pixels=tc.createImageData(360,360),dst=new Uint32Array(pixels.data.buffer);
- const pi=Math.PI,a=.48,C=Math.cos(a),S=Math.sin(a),white='#fffef0',gold='#ffc65b',ice='#8deaff',ink='#231931';
+ const pi=Math.PI,a=.48,white='#fffef0',gold='#ffc65b',ice='#8deaff',ink='#231931';
  const r=(t,l,h)=>Math.max(0,Math.min(1,(t-l)/(h-l))),out=x=>1-(1-x)**3,smooth=x=>x*x*(3-2*x);
  const rand=i=>{const v=Math.sin(i*74.31+2)*45332.23;return v-Math.floor(v)};
  function at(x,y,angle,opacity,fn){
@@ -41,8 +41,9 @@ function rift(g,bg,poses,make){
    d.addColorStop(0,c);d.addColorStop(.28,c+'66');d.addColorStop(1,c+'00');
    g.fillStyle=d;g.fillRect(-1,-1,2,2)})
  }
- function displace(x,y,d){
+ function displace(x,y,d,angle=a){
   if(d<.1)return;
+  const C=Math.cos(angle),S=Math.sin(angle);
   // Sample a smoothly varying translation, avoiding a double image at the boundary.
   for(let j=-180,k=0;j<180;j++)for(let i=-180;i<180;i++,k++){
    const weight=1-smooth(r(Math.sqrt(i*i+j*j),81,177));
@@ -114,7 +115,7 @@ function rift(g,bg,poses,make){
   }
  }
  // Export only the transparent artwork. Game displacement samples the live scene.
- if(!bg)return {palm,cut:u=>cut(175+u,u,out(r(u,-13,13))*(1-smooth(r(u,26,148))))};
+ if(!bg||layersOnly)return {plate,labels,displace,palm,cut:u=>cut(175+u,u,out(r(u,-13,13))*(1-smooth(r(u,26,148))))};
  return function draw(t,far=false,shift=true,shake=true){
   const X=far?1024:814,Y=far?422:405;
   const u=t-175-Math.min(43,Math.max(0,t-188)),open=out(r(u,-13,13))*(1-smooth(r(u,26,148)));

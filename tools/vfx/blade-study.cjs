@@ -1,0 +1,2 @@
+const fs=require('fs'),{createCanvas,loadImage}=require('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
+(async()=>{const c=createCanvas(1320,1110),b=require('./blade-study.js')(c.getContext('2d'),await loadImage('assets/vfx/strike/v007/poses.png'));const out='assets/vfx/sovereign/study';fs.mkdirSync(out,{recursive:true});for(const n of [1,3]){b.board(n,.12);fs.writeFileSync(out+'/'+n+'.png',c.toBuffer('image/png'))}})()
