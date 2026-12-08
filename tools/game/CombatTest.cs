@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool breathTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BREATH")=="1";
             bool lanceTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANCE")=="1";
             bool hammerTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_HAMMER")=="1";
             bool pulseTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_PULSE")=="1";
@@ -137,6 +138,36 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(breathTest){
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_HIDE_PLAYED")=="1")
+                        MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.PlayContainer.Modulate=Colors.Transparent;
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    foreach(var n in combat.HittableEnemies.ToArray()){
+                        await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);
+                    }
+                    await PlayerCmd.GainStars(12,player);
+                    async Task CheckBreath<T>(bool upgrade,int damage,int energy) where T:CardModel{
+                        await Add<T>();
+                        if(upgrade)CardCmd.Upgrade(hand.Cards.OfType<T>().Single());
+                        var foes=combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).ToArray();
+                        int hp=foes[0].CurrentHp,other=foes[1].CurrentHp,start=BattleEffects.Events.Count;
+                        await Play<T>(true);
+                        var events=BattleEffects.Events.Skip(start).Select(e=>e.Name).ToArray();
+                        int power=hero.GetPowerAmount<EnergyNextTurnPower>();
+                        GD.Print($"[test] breath {typeof(T).Name} upgrade={upgrade} hp={hp}->{foes[0].CurrentHp} energyNext={power}");
+                        if(hp-foes[0].CurrentHp!=damage||foes[1].CurrentHp!=other||power!=energy||
+                           events.Count(e=>e.StartsWith("breath burst "))!=1||events.Count(e=>e.StartsWith("breath damage "))!=1||
+                           layer.FindChild("BreathField",true,false)!=null||body.Modulate.A!=1||orb.Modulate.A!=1)
+                            throw new Exception("Breath damage, energy, count or cleanup");
+                    }
+                    await CheckBreath<Hegemony>(false,15,2);
+                    await CheckBreath<Devastate>(false,35,2);
+                    await CheckBreath<Devastate>(true,45,2);
+                    await CheckBreath<Hegemony>(true,18,5);
+                    await Add<DefendRegent>();await Play<DefendRegent>();
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(lanceTest){
                     if(System.Environment.GetEnvironmentVariable("GPT_REGENT_HIDE_PLAYED")=="1")
                         MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.PlayContainer.Modulate=Colors.Transparent;
@@ -413,6 +444,7 @@ internal static class CombatTest
                 var death=layer.GetNodeOrNull<Sprite2D>("Death");
                 string clip="idle";int index=-1;
                 if(death!=null){clip=death.Visible?"death":"gone";index=death.GetMeta("frame").AsInt32();}
+                else if(layer.FindChild("BreathField",true,false) is Sprite2D beam){clip="breath";index=beam.GetMeta("frame").AsInt32();}
                 else if(layer.FindChild("LandingField",true,false) is Sprite2D dragon){clip="landing";index=dragon.GetMeta("frame").AsInt32();
                     if(layer.FindChild("LandingSky",true,false)!=null)throw new Exception("Unexpected landing night");
                     if(index>=90&&(!body.Visible||!orb.Visible||body.Modulate.A!=1||orb.Modulate.A!=1))
@@ -428,7 +460,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();

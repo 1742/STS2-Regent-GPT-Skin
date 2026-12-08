@@ -70,6 +70,7 @@ internal sealed partial class BattleEffects
                 if(image.LoadPngFromBuffer(bytes)!=Error.Ok)throw new IOException(name);
                 Sheets.Add(name,ImageTexture.CreateFromImage(image));
             }
+            try{Breath.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original breath cards ",e);}
             try{Lance.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original lance ",e);}
             try{Hammer.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original hammer ",e);}
             try{Pulse.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original pulse ",e);}
@@ -169,6 +170,15 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(Breath.Ready && host.death==null && play.Card is Hegemony or Devastate &&
+               vfx==(play.Card is Hegemony?"vfx/vfx_attack_slash":"vfx/vfx_attack_blunt") &&
+               play.Target is {} breathTarget && NCombatRoom.Instance?.GetCreatureNode(breathTarget) is {} breathNode && Live(breathNode)){
+                var breath=new Breath(host,breathNode);
+                host.playing.Add(breath);
+                __instance.WithHitVfxNode(_=>{breath.Damage();return null;});
+                vfx=null;
+                return;
+            }
             if(Lance.Ready && play.Card is CrescentSpear or HeavenlyDrill &&
                vfx==(play.Card is CrescentSpear?"vfx/vfx_starry_impact":"vfx/vfx_giant_horizontal_slash") &&
                play.Target is {} lanceTarget && NCombatRoom.Instance?.GetCreatureNode(lanceTarget) is {} lanceNode && Live(lanceNode)){

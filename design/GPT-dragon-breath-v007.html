@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白龙吐息 v007</title>
+<style>body{max-width:1280px;margin:2em auto;padding:0 2%;background:#14141f;color:#f5eedc;font:16px system-ui}canvas{width:100%;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}button,select{background:#29263a;color:inherit;border:1px solid #79718f;padding:7px 14px;border-radius:6px;font:inherit;cursor:pointer}input{flex:1;accent-color:#f5ca78}small{color:#b5adc6}output{min-width:85px}</style>
+<h2>白龙吐息　<small>v007 · 加密结晶 · 霸权 / 葬送</small></h2>
+<canvas width="1280" height="720"></canvas>
+<nav><button id="play">暂停</button><button id="restart">重播</button><select id="enemy"><option>近敌</option><option>远敌</option></select><select id="speed"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select><input type="range" min="-350" max="1950" value="-350"><output></output></nav>
+<nav id="keys"></nav><small>点击画面或空格暂停，方向键逐帧查看。离线构图预览，伤害时序待实战核对。</small>
+<script src="../tools/vfx/dragon-breath-v001.js"></script><script src="../tools/vfx/dragon-breath-v002.js"></script><script src="../tools/vfx/crystal-v016.js"></script><script src="../tools/vfx/dragon-breath-v006.js"></script><script>
+const $=s=>document.querySelector(s),dir='../assets/vfx/dragon-breath/v001/',base='../assets/vfx/strike/v007/';
+let t=-350,last=0,run=true,draw;
+function seek(v){run=false;t=Math.max(-350,Math.min(1950,v))}
+for(const [name,v] of Object.entries({探首:155,蓄力:200,起喷:240,抬颈:340,扫射:400,追爆:490,命中:560,终爆:680,退场:840,复归:1050})){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>seek(v);$('#keys').append(b)
+}
+$('#play').onclick=$('canvas').onclick=()=>run=!run;
+$('#restart').onclick=()=>{t=-350;run=true};
+$('input').oninput=e=>seek(+e.target.value);
+document.onkeydown=e=>{if(e.code==='Space')run=!run;else if(e.key==='ArrowLeft')seek(t-1000/60);else if(e.key==='ArrowRight')seek(t+1000/60);else return;e.preventDefault()};
+function loop(now){
+ if(run&&last)t=-350+(t+350+(now-last)*Number($('#speed').value))%2300;
+ last=now;draw(t,!!$('#enemy').selectedIndex);$('input').value=t;$('output').textContent=Math.round(t)+' ms';$('#play').textContent=run?'暂停':'播放';requestAnimationFrame(loop)
+}
+Promise.all([base+'arena.png',base+'poses.png',dir+'dragon.png',dir+'fire.png'].map(async src=>{const i=new Image();i.src=src;await i.decode();return i})).then(images=>{
+ draw=dragonBreath($('canvas').getContext('2d'),...images,(width,height)=>Object.assign(document.createElement('canvas'),{width,height}),(g,img)=>breathRig(g,img,true),1.95,ctx=>breathCrystals(ctx,true));requestAnimationFrame(loop)
+}).catch(e=>$('output').textContent=e.message)
+</script></html>

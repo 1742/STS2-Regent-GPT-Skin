@@ -1,6 +1,6 @@
 // v016 replaces only the central contact star. Times use the held VFX clock.
 function crystalMeteor(ctx,wide=false,crush=null){
- const base=typeof module==='undefined'?paintedMeteor:require('./paint-v011.js');
+ const base=ctx.platesOnly?null:typeof module==='undefined'?paintedMeteor:require('./paint-v011.js');
  const {g,at,fill,r,out,rand}=ctx;
  const ink='#322539',dark='#63516c',violet='#a38caf',pink='#e4bfc5',cream='#ffe6bd',white='#fffaf0';
  // Root, height, lateral throw, width, delay. Leave a gap over the target.
@@ -14,7 +14,7 @@ function crystalMeteor(ctx,wide=false,crush=null){
  function burst(u,flight=null){
   if(u>(flight?830:530))return;
   // Short, flat lip at first contact. The shards rise out of this seam.
-  at(0,30,0,1-r(u,42,186),()=>{
+  if(!ctx.platesOnly)at(0,30,0,1-r(u,42,186),()=>{
    fill([[-119,5],[-33,-8],[-55,-24],[6,-13],[74,-24],[35,-7],[121,1],[9,10]],ink);
    fill([[-104,3],[-11,-6],[-33,-19],[6,-9],[59,-20],[26,-5],[102,0],[3,6]],white)
   });
@@ -22,13 +22,13 @@ function crystalMeteor(ctx,wide=false,crush=null){
    const age=u-delay;if(age<0)return;
    const rise=out(r(age,-(delay?0:40),105+i%3*16)),breakAt=fracture ?? (115+i%4*18);
    const split=r(age,breakAt,breakAt+225),fade=flight?1-r(age-breakAt,269,482):1-r(split,.12,.89);
-   const side=Math.sign(dx),tip=dx*rise,H=h*rise;
+   const side=Math.sign(dx),tip=dx*rise,H=h*rise,facet=ctx.facetIndex??i;
    // Two pieces share a diagonal fracture until the upper facet breaks free.
    const A=[-w*.45,0],B=[w*.48,0],C=[tip+w*.32,-H*.77],D=[tip,-H],E=[tip-w*.48,-H*.66];
    const F=[tip*.27,-H*.36],L=[E[0]*.61+A[0]*.39,-H*.40],R=[C[0]*.41+B[0]*.59,-H*.31];
    at(root,32+i%3*2,0,fade*r(age,delay?0:-22,12),()=>{
     g.save();g.globalAlpha*=1-r(split,.06,.51);g.translate(0,split*12);g.scale(1,1-split);
-    fill([A,L,F,R,B],ink);fill([[A[0]+3,-2],L,F,[2,-4]],i%2?pink:violet);
+    fill([A,L,F,R,B],ink);fill([[A[0]+3,-2],L,F,[2,-4]],facet%2?pink:violet);
     fill([F,R,[B[0]-3,-3]],cream);g.restore();
     const reach=wide?166+17*(i%7):58+7*i;
     g.save();
@@ -48,12 +48,13 @@ function crystalMeteor(ctx,wide=false,crush=null){
     fill([L,E,D,C,R,F],ink);
     const T=[D[0],D[1]+4],M=[tip*.86,-H*.69],P=[F[0],F[1]-3];
     fill([[L[0]+2,L[1]-2],[E[0]+2,E[1]],T,M,P],side>0?white:violet);
-    fill([T,[C[0]-2,C[1]],M],i%3?cream:pink);
+    fill([T,[C[0]-2,C[1]],M],facet%3?cream:pink);
     fill([M,[C[0]-2,C[1]],[R[0]-2,R[1]-3],P],side>0?pink:white);
     fill([T,M,P,[M[0]-3,M[1]]],white);
     g.restore()
    })
   });
+  if(ctx.platesOnly)return;
   // Small chips lead the larger pieces and fall away on separate arcs.
   for(let i=0;i<(wide?32:13);i++){
    const p=r(u,-15+i%5*9,265+rand(i)*223),side=i%2?1:-1;

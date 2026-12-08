@@ -1,5 +1,15 @@
 # 储君实战接入
 
+## 0.2.11 · 白龙吐息
+
+[原界面实录](../assets/game/0.2.11/combat.mp4) · [近敌半速](../assets/game/0.2.11/breath.gif) · [第二轮](../assets/game/0.2.11/alternate.mp4) · [时序](../assets/game/0.2.11/events.txt) · [测试记录](../assets/game/0.2.11/regression.txt) · [普通包](../assets/game/0.2.11/GPTRegent-0.2.11.zip)
+
+用户选定 v007。游戏版保留原场景，不加夜空。化龙时人物、星象仪和投影淡出，退场恢复实时待机。扫射前段按离线稿的 1.5 倍速播放，随后恢复原速。首轮伤害约在 0.17 秒结算，目标爆闪约在 0.36 秒。未延迟原版结算。展示牌偶尔遮住光束。
+
+2026-12-08 在独立离线档 40004 用测试包跑了两轮双敌战斗。霸权普通打近敌 15，升级打远敌 18，下回合能量效果分别增加 2 和 3。葬送普通打远敌 35，升级打近敌 45。均只扣目标生命。复归和后续防御正常。联机、快速模式和中途打断未专项验证。
+
+构建入口为 `tools/game/build.ps1`，吐息导出见 `tools/game/breath.mjs`。专项测试设置 `GPT_REGENT_BREATH=1`。普通包单独编译 DLL，共用实测 PCK，已安装并逐文件校验。回退时关闭游戏，用本机 `.godot/game-build/before-0211-20261208-115240` 中的三个文件覆盖游戏的 `mods/GPTRegent`，或解压上一版普通包。
+
 ## 0.2.10 · 螺旋星矛
 
 [原界面实录](../assets/game/0.2.10/combat.mp4) · [隐藏展示牌](../assets/game/0.2.10/clean.mp4) · [24 段](../assets/game/0.2.10/drill24.mp4) · [贯穿三倍慢放](../assets/game/0.2.10/exit-slow.mp4) · [时序](../assets/game/0.2.10/events.txt) · [普通包](../assets/game/0.2.10/GPTRegent-0.2.10.zip)

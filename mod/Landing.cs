@@ -12,8 +12,9 @@ internal sealed partial class BattleEffects
 {
     // Only the current transformation owns the caster. A follow-up action
     // can reclaim the body while the previous ground effect finishes.
-    private Landing? transformed;
-    private sealed class Landing:LayeredEffect
+    private interface ITransformation { void Release(); }
+    private ITransformation? transformed;
+    private sealed class Landing:LayeredEffect,ITransformation
     {
         private static Dictionary<(bool,int),FrameData> frames=new();
         internal static bool Ready=>frames.Count>0;
@@ -58,7 +59,7 @@ internal sealed partial class BattleEffects
             Trace($"landing enemies={xs.Length} center={center} scale={size}");
             Step(0);
         }
-        internal void Release(){
+        public void Release(){
             if(host.transformed!=this)return;
             host.transformed=null;
             if(Live(caster))caster.Hide();
