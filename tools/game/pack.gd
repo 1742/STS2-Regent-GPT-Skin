@@ -15,7 +15,7 @@ func _initialize():
     assert(pack.add_file(stars, ProjectSettings.globalize_path(stars)) == OK)
     var blades = "res://gpt_regent/blade-path.tsv"
     assert(pack.add_file(blades, ProjectSettings.globalize_path(blades)) == OK)
-    for meteor in ["res://gpt_regent/lunar.tsv","res://gpt_regent/seven.tsv","res://gpt_regent/dot.tsv","res://gpt_regent/blade.tsv","res://gpt_regent/breath.tsv","res://gpt_regent/lance.tsv","res://gpt_regent/hammer.tsv","res://gpt_regent/pulse.tsv","res://gpt_regent/rift.tsv","res://gpt_regent/star.tsv","res://gpt_regent/meteor.tsv","res://gpt_regent/rain.tsv","res://gpt_regent/landing.tsv"]:
+    for meteor in ["res://gpt_regent/mass.tsv","res://gpt_regent/lunar.tsv","res://gpt_regent/seven.tsv","res://gpt_regent/dot.tsv","res://gpt_regent/blade.tsv","res://gpt_regent/breath.tsv","res://gpt_regent/lance.tsv","res://gpt_regent/hammer.tsv","res://gpt_regent/pulse.tsv","res://gpt_regent/rift.tsv","res://gpt_regent/star.tsv","res://gpt_regent/meteor.tsv","res://gpt_regent/rain.tsv","res://gpt_regent/landing.tsv"]:
         assert(pack.add_file(meteor, ProjectSettings.globalize_path(meteor)) == OK)
         for line in FileAccess.get_file_as_string(meteor).split("\n",false):
             var src = "res://gpt_regent/" + line.split("\t")[2]

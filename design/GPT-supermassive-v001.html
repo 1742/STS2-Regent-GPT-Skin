@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>超质量体 · 引力坍缩 v001</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10101b;color:#f4edf9;font:15px/1.6 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:18px 3%}header,nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0}h1{font:normal 26px serif;margin:0 auto 0 0}small,footer{color:#bdb6d2}button,select{background:#222235;color:inherit;border:1px solid #565269;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#e4cdf8;color:#171324}button:hover{border-color:#ffd38f}canvas{width:100%;max-height:64vh;object-fit:contain;cursor:pointer}input{accent-color:#dbb4ff}#time{flex:1;min-width:145px}output{font-variant-numeric:tabular-nums;min-width:70px}a,#phase{color:#ffd699}#phase{min-width:6em}
+</style>
+<main>
+<header><h1>超质量体 · 引力坍缩</h1><small>REGENT　/　SUPERMASSIVE　·　v001 离线预览</small></header>
+<nav>本场生牌 <button data-n="0">0 张</button><button data-n="10">10 张</button><button data-n="24">24 张</button><input id="count" type="range" min="0" max="50" value="10" aria-label="生牌数量"><output id="damage"></output></nav>
+<nav><button data-f="0">近敌</button><button data-f="1">远敌</button><label><input id="lens" type="checkbox" checked>背景扭曲</label><label><input id="shake" type="checkbox" checked>震屏</label></nav>
+<canvas width="1280" height="720" aria-label="储君握掌，目标身后的黑洞吸入碎岩并坍缩"></canvas>
+<section><button id="play">暂停</button><button id="restart">重播</button><select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option><option value=".1">十分之一速</option></select><input id="time" type="range" min="-300" max="1670" value="-300" aria-label="相对出牌时间"><output id="ms"></output><span id="phase"></span></section>
+<nav><button data-t="100">展开</button><button data-t="250">吸积盘</button><button data-t="335">向内坍缩</button><button data-t="370">命中</button><button data-t="540">残环</button><button id="prev">−10 ms</button><button id="next">+10 ms</button></nav>
+<footer>切换生牌数量或目标会保留播放位置。空格暂停，左右键微调。24 张时视觉规模封顶，伤害仍按实际张数增长。上方数值为忽略修正的基础伤害。命中时间为试用值，敌人和血量静止。<br>
+<a href="../assets/vfx/supermassive/v001/10.mp4">原速录像</a>　<a href="../assets/vfx/supermassive/v001/growth.gif">三档对照</a></footer></main>
+<script src="../assets/vfx/supermassive/v001/arena.js"></script><script src="../tools/vfx/supermassive-v001.js"></script>
+<script>
+const $=q=>document.querySelector(q),all=q=>document.querySelectorAll(q);
+let t=-300,far=false,playing=true,last=0,draw;
+function paint(){
+ const n=+$('#count').value;
+ if(draw)draw(t,n,far,$('#lens').checked,$('#shake').checked);
+ $('#damage').value=n+' 张　普通 '+(5+3*n)+' / 升级 '+(5+4*n);
+ $('#time').value=t;$('#ms').value=Math.round(t)+' ms';$('#play').textContent=playing?'暂停':'播放';
+ $('#phase').textContent=t<0?'待机':t<165?'展开':t<295?'吸积':t<370?'坍缩':t<430?'命中':t<850?'残环':'收势';
+ for(const b of all('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===n);
+ for(const b of all('[data-f]'))b.setAttribute('aria-pressed',!!+b.dataset.f===far)
+}
+function seek(v){playing=false;t=Math.max(-300,Math.min(1670,v));paint()}
+for(const b of all('[data-n]'))b.onclick=()=>{$('#count').value=b.dataset.n;paint()};
+for(const b of all('[data-f]'))b.onclick=()=>{far=!!+b.dataset.f;paint()};
+for(const b of all('[data-t]'))b.onclick=()=>seek(+b.dataset.t);
+$('#count').oninput=$('#lens').onchange=$('#shake').onchange=paint;
+$('#time').oninput=e=>seek(+e.target.value);
+$('#prev').onclick=()=>seek(t-10);$('#next').onclick=()=>seek(t+10);
+$('#play').onclick=$('canvas').onclick=()=>{playing=!playing;paint()};
+$('#restart').onclick=()=>{t=-300;playing=true;paint()};
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.code==='Space')$('#play').click();else if(e.key==='ArrowLeft')seek(t-10);else if(e.key==='ArrowRight')seek(t+10);else return;e.preventDefault()};
+function loop(now){if(playing){t=-300+(t+300+(now-last)*Number($('#speed').value))%1970;paint()}last=now;requestAnimationFrame(loop)}
+Promise.all(arena.map(async src=>{const i=new Image();i.src=src;await i.decode();return i})).then(images=>{
+ draw=supermassive($('canvas').getContext('2d'),...images,(width,height)=>Object.assign(document.createElement('canvas'),{width,height}));
+ last=performance.now();paint();requestAnimationFrame(loop)
+}).catch(e=>{$('#phase').textContent='素材加载失败';console.error(e)})
+</script></html>

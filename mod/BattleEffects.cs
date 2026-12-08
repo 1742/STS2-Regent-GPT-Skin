@@ -75,6 +75,7 @@ internal sealed partial class BattleEffects
             try{Breath.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original breath cards ",e);}
             try{Lance.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original lance ",e);}
             try{Hammer.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original hammer ",e);}
+            try{Mass.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Supermassive ",e);}
             try{Lunar.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Lunar Blast ",e);}
             try{Seven.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Seven Stars ",e);}
             try{Pulse.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original pulse ",e);}
@@ -132,6 +133,7 @@ internal sealed partial class BattleEffects
                         bool star=card is Stardust or LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
                         if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
                             motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
+                        if(card is Supermassive && Mass.Start(this,play.CardPlay))motions.MassWindup(Mass.Windup);
                         Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                     }
                 }
@@ -142,6 +144,10 @@ internal sealed partial class BattleEffects
                 if(latest is CardPlayFinishedEntry ended && ended.CardPlay.Card is SevenStars)
                     foreach(var fx in playing.OfType<Seven>())if(fx.Play==ended.CardPlay)fx.Finish();
                 if(latest is CardPlayFinishedEntry done && done.CardPlay==pendingGuard?.CardPlay)pendingGuard=null;
+#if COMBAT_TEST
+                if(latest is DamageReceivedEntry hit && hit.Dealer==owner && playing.OfType<Mass>().Any(f=>f.Play.Target==hit.Receiver))
+                    Trace("mass damage "+hit.Result.UnblockedDamage);
+#endif
                 if(latest is DamageReceivedEntry damage && damage.Receiver==owner && damage!=lastDamage)
                 {
                     lastDamage=damage;
@@ -201,6 +207,9 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(play.Card is Supermassive && vfx=="vfx/vfx_attack_slash" && host.playing.OfType<Mass>().Any(f=>f.Play==play)){
+                vfx=null;Trace("mass replace slash");return;
+            }
             if(play.Card is Stardust && vfx=="vfx/vfx_starry_impact" && host.death==null){
                 Dust.Bind(__instance,host);
                 vfx=null;

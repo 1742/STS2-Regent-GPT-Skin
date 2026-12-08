@@ -53,6 +53,8 @@ internal sealed class Motions
     private readonly Sprite2D orb,action;
     private float clock,age,volleyHold,drillHold;
     private bool quickStrike,continuous;
+    private float massWindup;
+    internal void MassWindup(float duration)=>massWindup=duration;
     private string? current;
     // v029 aligns the palm rings at frame 20. Match that pose to the sphere peak.
     internal const float GuardPeak=.16f;
@@ -135,7 +137,7 @@ internal sealed class Motions
     }
     internal void Play(string name,bool strike,bool shower=false){
         ResetGrip();drillHold=volleyHold=0;continuous=shower;
-        current=name;age=0;quickStrike=strike;
+        massWindup=0;current=name;age=0;quickStrike=strike;
         action.SetMeta("clip",name);Show(action,name,0);
         body.Hide();orb.Hide();action.Show();
     }
@@ -152,7 +154,11 @@ internal sealed class Motions
             volleyHold=Math.Max(0,volleyHold-dt);
             float time=age;
             if(current=="guard")time=.40f*Ramp(age,0,GuardPeak)+Math.Max(0,age-GuardPeak);
-            if(quickStrike){
+            if(massWindup>0){
+                float q=age/massWindup;
+                float frame=11*Ramp(q,0,.256f)+6*Ramp(q,.256f,.756f)+9*Ramp(q,.756f,1)+Math.Max(0,age-massWindup-.055f)*62;
+                time=(frame+.5f)/50;
+            }else if(quickStrike){
                 float t=continuous?age*1000:StrikeClock(age*1000);
                 float frame=10*Ramp(t,0,15)+8*Ramp(t,15,45)+7*Ramp(t,45,70)+7*Ramp(t,70,270)+Math.Max(0,t-270)/20;
                 time=(frame+.5f)/50;

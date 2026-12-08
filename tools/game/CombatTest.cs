@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool massTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_MASS")=="1";
             bool dustTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STARDUST")=="1";
             bool lunarTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LUNAR")=="1";
             bool sevenTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_SEVEN")=="1";
@@ -147,6 +148,46 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(massTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    foreach(var foe in foes){await CreatureCmd.SetMaxHp(foe,400);await CreatureCmd.SetCurrentHp(foe,400);}
+                    int generated=0;
+                    async Task Cast(int n,bool upgrade,bool other,bool kill=false){
+                        while(generated<n){
+                            await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<Finesse>(player),PileType.Discard,player);
+                            generated++;
+                        }
+                        var card=combat.CreateCard<Supermassive>(player);
+                        await CardPileCmd.Add(card,PileType.Hand);
+                        if(upgrade)CardCmd.Upgrade(card);
+                        if(kill)await CreatureCmd.SetCurrentHp(foes[0],1);
+                        var enemy=combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).Skip(other?1:0).First();
+                        var spare=foes.Single(c=>c!=enemy);
+                        int hp=enemy.CurrentHp,untouched=spare.CurrentHp,energy=player.PlayerCombatState!.Energy;
+                        int start=BattleEffects.Events.Count;
+                        int Hits()=>CombatManager.Instance.History.Entries.OfType<MegaCrit.Sts2.Core.Combat.History.Entries.DamageReceivedEntry>().Count(e=>e.Receiver==enemy);
+                        int priorHits=Hits();
+                        await Play<Supermassive>(true,other);
+                        int Seen(string key)=>BattleEffects.Events.Skip(start).Count(e=>e.Name.StartsWith(key));
+                        GD.Print($"[test] mass generated={n} upgraded={upgrade} hp={hp}->{enemy.CurrentHp} spare={spare.CurrentHp} energy={energy}->{player.PlayerCombatState.Energy}");
+                        if(enemy.CurrentHp!=Math.Max(0,hp-5-n*(upgrade?4:3))||spare.CurrentHp!=untouched||
+                           player.PlayerCombatState.Energy!=energy-1||Seen($"mass start count={n} ")!=1||Seen("mass burst")!=1||
+                           Seen("mass replace slash")!=1||Seen("mass cleanup")!=1||Hits()-priorHits!=1||
+                           layer.FindChild("MassCore",true,false)!=null||layer.FindChild("MassSky",true,false)!=null)
+                            throw new Exception("Supermassive count, damage, cost or cleanup");
+                    }
+                    await Cast(0,false,false);
+                    await Cast(10,false,false);
+                    await Cast(24,true,true);
+                    await Cast(27,false,true,true);
+                    await CardPileCmd.Add(combat.CreateCard<StrikeRegent>(player),PileType.Hand);
+                    int beforeStrike=foes[1].CurrentHp;
+                    await Play<StrikeRegent>(true);
+                    if(foes[1].CurrentHp!=beforeStrike-6||layer.FindChild("Meteor",true,false)!=null)
+                        throw new Exception("Strike after Supermassive");
+                    NHoverTipSet.shouldBlockHoverTips=false;return;
+                }
                 if(dustTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
@@ -782,7 +823,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(dustTest?"[test] stardust passed frames ":lunarTest?"[test] lunar passed frames ":sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(massTest?"[test] mass passed frames ":dustTest?"[test] stardust passed frames ":lunarTest?"[test] lunar passed frames ":sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             if(bladeTest&&BattleEffects.Events.LastOrDefault(e=>e.Name.StartsWith("blade ")).Name!="blade cleanup")
