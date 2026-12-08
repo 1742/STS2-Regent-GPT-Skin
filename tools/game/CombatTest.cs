@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool dotTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_DOT")=="1";
             bool bladeTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BLADE")=="1";
             bool guardTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_GUARD")=="1";
             bool royalTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_ROYAL")=="1";
@@ -141,6 +142,33 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(dotTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    foreach(var foe in combat.HittableEnemies){await CreatureCmd.SetMaxHp(foe,100);await CreatureCmd.SetCurrentHp(foe,100);}
+                    async Task Attack<T>(bool upgrade,bool other) where T:CardModel{
+                        await Add<T>();
+                        var card=hand.Cards.OfType<T>().Single();
+                        if(upgrade)CardCmd.Upgrade(card);
+                        var enemies=combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).ToArray();
+                        var victim=enemies[other?1:0];
+                        int hp=victim.CurrentHp,total=enemies.Sum(c=>c.CurrentHp),cards=hand.Cards.Count,damage=card.DynamicVars.Damage.IntValue;
+                        await Play<T>(true,other);
+                        GD.Print($"[test] dot {card.Id.Entry} upgraded={upgrade} hp={hp}->{victim.CurrentHp} hand={cards}->{hand.Cards.Count}");
+                        if(hp-victim.CurrentHp!=damage||total-enemies.Sum(c=>c.CurrentHp)!=damage||
+                           hand.Cards.Count!=cards-(card is MinionStrike?0:1)||layer.FindChild("WhiteDot",true,false)!=null)
+                            throw new Exception("Dot damage, draw or cleanup");
+                    }
+                    await Attack<MinionStrike>(false,false);
+                    await Attack<MinionDiveBomb>(false,false);
+                    await Add<MinionSacrifice>();await Play<MinionSacrifice>();
+                    if(hero.Block!=7||BattleEffects.Events.Count(e=>e.Name=="guard")!=1)throw new Exception("Sacrifice guard");
+                    await Attack<MinionStrike>(true,true);
+                    await Attack<MinionDiveBomb>(true,false);
+                    if(BattleEffects.Events.Count(e=>e.Name.StartsWith("dot contact"))!=4||
+                       BattleEffects.Events.Count(e=>e.Name.StartsWith("play dispatch"))!=5)throw new Exception("Dot count");
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    return;
+                }
                 if(bladeTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
@@ -600,7 +628,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             if(bladeTest&&BattleEffects.Events.LastOrDefault(e=>e.Name.StartsWith("blade ")).Name!="blade cleanup")

@@ -35,6 +35,7 @@ internal sealed partial class BattleEffects
 
     public static void Init()
     {
+        try{Dot.Install();}catch(Exception e){GD.PushError("[GPTRegent] keeping original minions ",e);}
         try{Blades.Install();}catch(Exception e){GD.PushError("[GPTRegent] blade hooks ",e);}
         try
         {
@@ -192,6 +193,12 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+            if(play.Card is MinionStrike && vfx=="vfx/vfx_attack_slash" && play.Target is {} dotTarget &&
+               Dot.Launch(host,dotTarget,.20f) is {} dot){
+                __instance.WithHitVfxNode(_=>{dot.Contact();return null;});
+                vfx=null;
+                return;
+            }
             if(host.blades!=null && play.Card is SovereignBlade && vfx=="vfx/vfx_giant_horizontal_slash"){
                 Trace("blade replace horizontal");
                 vfx=null;

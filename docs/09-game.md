@@ -1,5 +1,15 @@
 # 储君实战接入
 
+## 0.2.16 · 白星 Dot
+
+[原速实录](../assets/game/0.2.16/combat.mp4) · [两次攻击半速](../assets/game/0.2.16/attacks.gif) · [事件](../assets/game/0.2.16/events.txt) · [结果](../assets/game/0.2.16/regression.txt) · [普通包](../assets/game/0.2.16/GPTRegent-0.2.16.zip)
+
+2026-12-08，游戏 0.114.0，离线单人 40004，1280×720 普通速度。测试包设置 GPT_REGENT_DOT=1 运行 tools/game/smoke.ps1。生成手牌、补能、两敌各设 100 生命。记录在 .godot/game-build/run-20261208-143535，612 帧采样，15.28 秒无声。结束后已安装并核对普通包。可用下方 0.2.15 普通包回退。
+
+- 仆从打击普通与升级分别打 6、9，各抽一张。仆从俯冲分别打 11、13。四次均只命中所选敌人，白星各出现一次并清理。五张牌都播放 v036，结束回到待机。普通仆从捐躯得 7 格挡，天球一次。
+- 两张攻击共用眨眼、翻滚、淡色尾迹和星花。打击替换斩痕，加速到约 0.2 秒并随命中回调落地。俯冲替换木球，约 1 秒。未改伤害、抽牌、卡面，未新增震屏或顿挫。中央展示牌可能遮挡起跳。
+- 启动日志有两条 Godot Invalid Task ID，退出有资源清理警告。未查明原因，未阻断本轮断言。未测联机和快速模式。
+
 ## 0.2.15 · 君王之剑与追踪之刃
 
 [实机精选](../assets/game/0.2.15/highlights.mp4) · [完整实录](../assets/game/0.2.15/combat.mp4) · [单体和群攻半速](../assets/game/0.2.15/attacks.gif) · [事件](../assets/game/0.2.15/events.txt) · [结果](../assets/game/0.2.15/regression.txt) · [普通包](../assets/game/0.2.15/GPTRegent-0.2.15.zip)
