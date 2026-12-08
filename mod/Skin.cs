@@ -24,8 +24,13 @@ public static class Skin
     {
         var tree = (SceneTree)Engine.GetMainLoop();
         RoomSkin.Init(tree);
+        InlineIcons.Init();
+        CardFrames.Init();
+        CombatHud.Init();
         tree.NodeAdded += node =>
         {
+            if(node is NEnergyCounter counter && counter.SceneFilePath.EndsWith("/regent_energy_counter.tscn",StringComparison.Ordinal))
+                Callable.From(()=>Counters.Attach(counter)).CallDeferred();
             if (node is NCreature creature && creature.Entity?.Player?.Character is Regent)
                 Callable.From(() => Attach(creature)).CallDeferred();
         };

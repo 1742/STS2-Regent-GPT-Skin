@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>掌心星象仪 · 金蓝试色</title>
+<style>
+@font-face{font-family:KreonUI;src:url('../../../../references/game-assets/fonts/kreon_bold.ttf');font-weight:bold}
+body{max-width:1050px;margin:36px auto;padding:0 16px;background:#11101b;color:#f5f1ff;font:16px system-ui}
+h1{font-size:25px}p{color:#c2bbd2}main,section{display:flex;flex-wrap:wrap;gap:16px}article{flex:1;min-width:280px;background:#191725;border-radius:12px;text-align:center;overflow:hidden}canvas{width:100%;display:block}section{align-items:center;margin:20px 0}button,select{padding:7px 13px;border:1px solid #71658b;background:#322c47;color:white;border-radius:8px}input{accent-color:#ffc738;vertical-align:middle}input[type=color]{width:38px;height:28px;padding:0;border:0}output{display:inline-block;width:28px}article label{display:inline-block;margin:7px;font-size:14px}footer{padding:10px}
+</style>
+<h1>掌心星象仪 · 金蓝试色</h1><p>三列同步转动。上方放大，下方模拟 720p 战斗尺寸。点击色块可单独调整每一列。</p>
+<section><button id="pause">暂停</button><label>能量 <input id="energy" type="range" min="0" max="12" value="3"><output id="e"></output></label><label>星星 <input id="stars" type="range" min="0" max="120" value="3"><output id="s"></output></label><button onclick="location.reload()">恢复配色</button></section>
+<main></main><script src="../v002/draw.js"></script><script src="palette.js"></script><script>
+const $=id=>document.getElementById(id),bg=new Image();bg.src='../v002/field.png';
+const views=palettes.map((p,i)=>{
+ const box=document.createElement('article');box.innerHTML='<h3>'+['0.2.31　','A　','B　'][i]+p.name+'</h3><canvas width="960" height="1422"></canvas><footer></footer>';document.querySelector('main').append(box);
+ p.energyText??=p.gold;
+ for(const [key,title] of Object.entries({gold:'金环',ice:'蓝环',goldFace:'能量底',blueFace:'星星底',energyText:'能量字',starText:'星星字',star:'四芒星',lav:'副环'})){
+  const l=document.createElement('label'),a=document.createElement('input');a.type='color';a.value=p[key]??'#c4b6eb';a.oninput=()=>p[key]=a.value;l.append(title+' ',a);box.lastChild.append(l)
+ }
+ return box.querySelector('canvas').getContext('2d')
+});
+let running=true,t=0,last=performance.now();$('pause').onclick=()=>{$('pause').textContent=(running=!running)?'暂停':'继续'};
+function frame(now){if(running)t+=Math.min(100,now-last)/1000;last=now;let en=+$('energy').value,stars=+$('stars').value;$('e').value=en;$('s').value=stars;
+if(bg.naturalWidth)views.forEach((c,i)=>{c.setTransform(3,0,0,3,0,0);drawPanel(c,bg,palettes[i],t,en,stars)});requestAnimationFrame(frame)}requestAnimationFrame(frame)
+</script></html>

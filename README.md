@@ -2,9 +2,35 @@
 
 《杀戮尖塔 2》角色外观 Mod，目标是让 GPT 龙娘以君王身份呈现储君的群星主题，保留原版玩法。参考米浴发布的 [Claude 大小姐愚者皮肤](https://steamcommunity.com/sharedfiles/filedetails/?id=3841341540)。项目名称和发布范围尚未定稿。
 
-## 当前状态 · 2026-12-08
+## 当前状态 · 2026-12-09
 
-**0.2.27 普通包已安装。** 多人手势选定 v003，离线猜拳和抓取检查通过，真实联机待测。
+**0.2.36 普通包已安装。** 战斗界面 v005 已接入日落月升结束键、太阳抽牌堆、月牙弃牌堆和旋转消耗堆。[实机](assets/game/0.2.36/two.png) · [动图](assets/game/0.2.36/spin.gif) · [普通包](assets/game/0.2.36/GPTRegent-0.2.36.zip) · [实测](docs/09-game.md#piles-036)
+
+0.2.35 将 Sol 和 Luna 费用角标简化为无天体的六瓣环，战斗计数器不变。[手牌对照](assets/game/0.2.35/compare.png) · [实测](docs/09-game.md#costs-035)
+
+0.2.34 储君卡框选 B 香槟金，费用角标用 Sol 和 Luna 六瓣星环。单人实测覆盖双费用、零费和星辉 X 费。[六张卡](assets/game/0.2.34/cards.png) · [手牌](assets/game/0.2.34/hand.png) · [普通包](assets/game/0.2.34/GPTRegent-0.2.34.zip) · [接入记录](docs/09-game.md#frames-034)
+
+0.2.33 统一了卡牌正文的能量和星星图标。[三张实机截图](assets/game/0.2.33/cards.png) · [接入记录](docs/09-game.md#inline-033)
+
+[三版对照](assets/game/0.2.32/compare.png) · [实机动图](assets/game/0.2.32/counters.gif) · [录像](assets/game/0.2.32/combat.mp4) · [普通包](assets/game/0.2.32/GPTRegent-0.2.32.zip) · [实现与验证](docs/09-game.md#counters-032)
+
+0.2.31 计数器试用 v002 B 掌心星象仪去底部计数点版（v007），留作对照。
+
+[三版对照](assets/game/0.2.31/compare.png) · [实机动图](assets/game/0.2.31/counters.gif) · [录像](assets/game/0.2.31/combat.mp4) · [普通包](assets/game/0.2.31/GPTRegent-0.2.31.zip) · [实现与验证](docs/09-game.md#counters-031)
+
+0.2.30 日地双盘 v006 试调亮度、大小和位置，保留 v004 A 两个纵环。720p 下放大 22%，太阳中心右移 20 px。单人实测通过，留作对照。
+
+[原版与两版实机对照](assets/game/0.2.30/compare.png) · [录像](assets/game/0.2.30/combat.mp4) · [普通包](assets/game/0.2.30/GPTRegent-0.2.30.zip) · [测量记录](docs/09-game.md#counters-030)
+
+0.2.29 能量和星星计数器采用 v004 A 日地双盘，保留两个纵环。独立离线档已验证出牌、得星、归零和多位数显示。卡牌费用图标未改。
+
+[实机动图](assets/game/0.2.29/counters.gif) · [完整录像](assets/game/0.2.29/combat.mp4) · [四种读数](assets/game/0.2.29/states.png) · [普通包](assets/game/0.2.29/GPTRegent-0.2.29.zip) · [实现与验证](docs/09-game.md#counters-029)
+
+0.2.28 [v001 C 冷脸头像和 B 龙角星徽](design/ui/v001/selected/preview.png)已接入，单人离线实测通过。[两版侧颜](design/ui/v003/compare.png)留作对照。
+
+[战斗顶栏](assets/game/0.2.28/battle.png) · [地图](assets/game/0.2.28/map.png) · [普通包](assets/game/0.2.28/GPTRegent-0.2.28.zip) · [接入与验证](docs/09-game.md#ui-028)
+
+0.2.27 多人手势选定 v003，离线猜拳和抓取检查通过，真实联机待测。
 
 [手势](assets/game/0.2.27/hands.png) · [抓取](assets/game/0.2.27/grab.png) · [普通包](assets/game/0.2.27/GPTRegent-0.2.27.zip)
 

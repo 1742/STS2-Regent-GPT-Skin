@@ -129,9 +129,26 @@ internal static class CombatTest
             GD.Print("[test] entering monster room");
             var encounter=ModelDb.Encounter<BowlbugsWeak>().ToMutable();
             encounter.DebugSetRng(42);
-            await RunManager.Instance.EnterRoomDebug(RoomType.Monster,model:encounter);
+            bool checkUi=System.Environment.GetEnvironmentVariable("GPT_REGENT_UI")=="1";
+            if(checkUi){
+                var mapStart=RunManager.Instance.DebugOnlyGetState()!.Map.StartingMapPoint;
+                await RunManager.Instance.EnterMapCoordDebug(mapStart.Children.First().coord,RoomType.Monster,model:encounter);
+            }else await RunManager.Instance.EnterRoomDebug(RoomType.Monster,model:encounter);
             await Wait(4);
             Shot("battle");
+            if(checkUi){
+                var map=MegaCrit.Sts2.Core.Nodes.Screens.Map.NMapScreen.Instance!;
+                map.Open(true);
+                // Let the first-act title fade before checking the marker on parchment.
+                await Wait(7);
+                Shot("map");
+                var marker=map.GetNode<TextureRect>("TheMap/MapMarker");
+                if(!map.IsOpen || !marker.IsVisibleInTree() || marker.Texture==null)
+                    throw new Exception("Missing map marker");
+                GD.Print("[test] UI passed ",marker.Texture.ResourcePath," ",marker.GlobalPosition);
+                map.Close(false);
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             GD.Print("[test] combat modal ",NModalContainer.Instance?.OpenModal?.GetType().Name);
             var combat=CombatManager.Instance.DebugOnlyGetState()!;
             GD.Print("[test] hand ",string.Join(",",player.PlayerCombatState!.Hand.Cards.Select(c=>c.Id.Entry)));
@@ -256,6 +273,124 @@ internal static class CombatTest
                     if(prior-victim.CurrentHp!=6||layer.FindChild("Meteor",true,false)!=null)throw new Exception("Strike damage or cleanup");
                 }
                 if(!body.Visible||!orb.Visible||action.Visible)throw new Exception("No return to idle "+card.Id.Entry);
+            }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_PILES")=="1"){
+                var ui=MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui;
+                var pile=ui.ExhaustPile;
+                var ring=pile.GetNode<Sprite2D>("Icon/GPTRing");
+                var slips=pile.GetNode<Sprite2D>("Icon/GPTCards");
+                var count=pile.GetNode<Label>("CountContainer/Count");
+                var button=ui.EndTurnButton;
+                var imageNode=button.GetNode<TextureRect>("Visuals/Image");
+                var original=imageNode.Texture;
+                if(pile.Visible)throw new Exception("Empty exhaust shown");
+                await Play<DefendRegent>();await Play<DefendRegent>();await Play<DefendRegent>();
+                await Wait(.9);Shot("glow");
+                button.Call("OnFocus");await Wait(.35);Shot("hover");button.Call("OnUnfocus");
+                await Add<BigBang>();await Play<BigBang>();await Wait(.8);Shot("exhaust");
+                if(!pile.Visible||count.Text!="1")throw new Exception("First exhaust "+count.Text);
+                var spinStart=Time.GetTicksMsec();var angle=ring.Rotation;ulong spinFrame=0;float delta=0;
+                while(delta<Mathf.Tau && Time.GetTicksMsec()-spinStart<23000){
+                    await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
+                    if(Time.GetTicksMsec()-spinStart<spinFrame*1000/12)continue;
+                    delta+=Mathf.Wrap(ring.Rotation-angle,-Mathf.Pi,Mathf.Pi);
+                    angle=ring.Rotation;
+                    using var screen=tree.Root.GetTexture().GetImage();
+                    using var crop=screen.GetRegion(new Rect2I(1040,510,240,210));
+                    crop.SavePng(Path.Combine(path,$"spin{spinFrame++:D3}.png"));
+                }
+                GD.Print($"[test] ring delta {delta} rad, {spinFrame} samples");
+                if(delta<Mathf.Tau||spinFrame<180||slips.Rotation!=0||count.Rotation!=0)throw new Exception("Spin");
+                await Add<BigBang>();await Play<BigBang>();await Wait(.6);Shot("two");
+                if(count.Text!="2")throw new Exception("Second exhaust "+count.Text);
+                int round=combat.RoundNumber;
+                button.CallReleaseLogic();await Wait(.6);Shot("ending");
+                for(int i=0;i<120&&combat.RoundNumber==round;i++)await Wait(.1);
+                bool ReadyOnScreen()=>button.Get("CanTurnBeEnded").AsBool()&&imageNode.IsVisibleInTree()&&
+                    button.GetViewportRect().Encloses(button.GetGlobalRect())&&
+                    button.GetNode<Label>("Visuals/Label").Text.Contains("2");
+                for(int i=0;i<180&&!ReadyOnScreen();i++)await Wait(.1);
+                await Wait(1);Shot("next");
+                if(combat.RoundNumber==round||!ReadyOnScreen()||
+                    imageNode.Texture!=original||count.Text!="2")
+                    throw new Exception("Turn or texture reset");
+                GD.Print("[test] piles passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_FRAMES")=="1"){
+                var cards=new List<CardModel>{combat.CreateCard<CrescentSpear>(player),combat.CreateCard<SevenStars>(player),
+                    combat.CreateCard<Stardust>(player),combat.CreateCard<Convergence>(player),
+                    combat.CreateCard<NeutronAegis>(player),combat.CreateCard<AstralPulse>(player)};
+                foreach(var card in cards.Take(3))await CardPileCmd.Add(card,PileType.Hand);
+                await Wait(1.2);Shot("hand");
+                var inspect=NGame.Instance.GetInspectCardScreen();
+                for(int i=0;i<cards.Count;i++){
+                    inspect.Open(cards,i);await Wait(.8);Shot("card"+i);inspect.Close();await Wait(.4);
+                }
+                GD.Print("[test] frames captured");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_INLINE")=="1"){
+                var cards=new List<CardModel>{combat.CreateCard<BigBang>(player),combat.CreateCard<Convergence>(player),
+                    hand.Cards.OfType<Venerate>().First()};
+                var inspect=NGame.Instance.GetInspectCardScreen();
+                for(int i=0;i<cards.Count;i++){
+                    var card=cards[i];
+                    foreach(var text in new[]{card.GetDescriptionForPile(PileType.None),card.GetDescriptionForUpgradePreview()}){
+                        if(!text.Contains(InlineIcons.Folder+"star.png") || (i<2&&!text.Contains(InlineIcons.Folder+"energy.png")))
+                            throw new Exception("Missing inline icon "+text);
+                    }
+                    inspect.Open(cards,i);
+                    await Wait(.8);
+                    Shot("card"+i);
+                    inspect.Close();
+                    await Wait(.4);
+                }
+                if(ModelDb.Card<ChargeBattery>().GetDescriptionForPile(PileType.None).Contains(InlineIcons.Folder))
+                    throw new Exception("Other character changed");
+                if(!ModelDb.Card<BigBang>().GetDescriptionForPile(PileType.None).Contains(InlineIcons.Folder+"energy.png"))
+                    throw new Exception("Library description missing icon");
+                GD.Print("[test] inline passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_COUNTERS")=="1"){
+                var panel=tree.Root.FindChild("GPTCounters",true,false)??throw new Exception("Counters missing");
+                var counter=panel.GetParent();
+                var label=counter.GetNode<Label>("Label");
+                var stars=counter.GetNode<RichTextLabel>("StarCounter/MarginContainer/CountLabel");
+                void Check(string key){
+                    if(counter.GetNode<Control>("Layers").IsVisibleInTree())
+                        throw new Exception("Stock energy art visible");
+                    var stateNow=player.PlayerCombatState!;
+                    string value=label.Text,count=stars.GetParsedText().Trim();
+                    if(value!=$"{stateNow.Energy}/{stateNow.MaxEnergy}"||count!=stateNow.Stars.ToString())
+                        throw new Exception($"Counter mismatch {value} {count}");
+                    GD.Print("[test] counters ",key," ",value," stars ",count);
+                    Shot(key);
+                }
+                using var counterTimes=new StreamWriter(Path.Combine(path,"counter.times"));
+                int counterFrame=0;
+                async Task Record(double seconds){
+                    ulong until=Time.GetTicksMsec()+(ulong)(seconds*1000);
+                    while(Time.GetTicksMsec()<until){
+                        await Wait(.03);
+                        counterTimes.WriteLine(Time.GetTicksMsec());
+                        using var im=tree.Root.GetTexture().GetImage();
+                        im.SaveJpg(Path.Combine(path,$"counter{counterFrame++:D4}.jpg"),.97f);
+                    }
+                }
+                Check("full");await Record(2);
+                var play=Play<DefendRegent>();
+                await Record(3);await play;
+                await PlayerCmd.GainStars(9,player);await Record(2);Check("spent");
+                await PlayerCmd.LoseEnergy(player.PlayerCombatState!.Energy,player);
+                await PlayerCmd.LoseStars(player.PlayerCombatState.Stars,player);
+                await Record(2);Check("empty");
+                await PlayerCmd.GainEnergy(12,player);await PlayerCmd.GainStars(123,player);
+                await Record(3);Check("extra");
+                counterTimes.Flush();
+                GD.Print("[test] counters passed ",counterFrame);
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
             }
             async Task Damage(int amount){
                 await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(),hero,amount,ValueProp.Move,combat.HittableEnemies.First());

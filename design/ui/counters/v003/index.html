@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sol 与 Luna · v003</title>
+<style>
+@font-face{font-family:KreonUI;src:url('../../../../references/game-assets/fonts/kreon_bold.ttf');font-weight:bold}
+*{box-sizing:border-box}body{margin:36px auto;padding:0 16px;max-width:1050px;background:#14121e;color:#f6f1ff;font:16px system-ui}h1{font-size:25px}p{color:#c0b9ce;line-height:1.65}main{display:flex;gap:12px;flex-wrap:wrap}article{flex:1;min-width:268px;background:#201c2d;border-radius:12px;overflow:hidden;text-align:center}canvas{width:100%;display:block}section{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:18px 0}button,select{background:#39314f;color:white;padding:7px 10px;border:1px solid #69607e;border-radius:8px}input{vertical-align:middle;accent-color:#dac0ff;width:100px}input[type=checkbox]{width:auto}output{display:inline-block;min-width:30px}article select{margin:0 4px}
+</style>
+<h1>Sol 与 Luna · v003</h1><p>太阳显示能量，月亮显示星星。两者反向自转，数字始终朝上。每列可独立搭配外形，下方模拟战斗尺寸。</p>
+<section><button id="pause">暂停</button><label>转速 <select id="speed"><option value=".5">半速</option><option selected value="1">正常</option><option value="2">两倍</option></select></label><label>能量 <input id="energy" type="range" min="0" max="12" value="2"><output id="e"></output></label><label>星星 <input id="stars" type="range" min="0" max="120" value="12"><output id="s"></output></label><label><input id="travel" type="checkbox"> 月亮沿轨道小幅往返</label><button id="reset">恢复初始组合</button></section>
+<main></main><p>预览中的能量上限为 3，可拖动滑杆查看临时能量、资源耗尽及多位数。底图来自 0.2.28，尚未接入游戏。</p>
+<script src="draw.js"></script><script>
+const $=id=>document.getElementById(id),bg=new Image();bg.src='field.png';
+const views=[0,1,2].map(i=>{let box=document.createElement('article');box.innerHTML='<h3>方案 '+['A','B','C'][i]+'</h3>';let menus=[['流焰','日食','白龙衔日'],['弯月','月华','白龙衔月']].map((names,j)=>{let s=document.createElement('select');s.setAttribute('aria-label',j?'Luna':'Sol');names.forEach((n,k)=>s.add(new Option(n,k)));s.selectedIndex=i;box.append(s);return s});let canvas=document.createElement('canvas');canvas.width=960;canvas.height=1428;box.append(canvas);document.querySelector('main').append(box);return {c:canvas.getContext('2d'),menus}});
+let running=true,t=0,last=performance.now();$('pause').onclick=()=>{$('pause').textContent=(running=!running)?'暂停':'继续'};
+$('reset').onclick=()=>{views.forEach(({menus},i)=>menus.forEach(m=>m.selectedIndex=i));$('energy').value=2;$('stars').value=12;$('speed').value=1;$('travel').checked=false;t=0};
+function frame(now){if(running)t+=Math.min(100,now-last)*.001*Number($('speed').value);last=now;let en=+$('energy').value,stars=+$('stars').value;$('e').value=en;$('s').value=stars;
+views.forEach(({c,menus})=>{c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,320,476);if(bg.naturalWidth)c.drawImage(bg,0,280);for(let big of [true,false]){c.save();c.translate(big?191:110,big?119:335);if(big)c.scale(2,2);paint(c,menus[0].selectedIndex,t,en,3,stars,+$('travel').checked,menus[1].selectedIndex);c.restore()}});requestAnimationFrame(frame)}requestAnimationFrame(frame)
+</script></html>

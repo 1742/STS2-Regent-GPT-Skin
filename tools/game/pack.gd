@@ -6,6 +6,12 @@ func _initialize():
     assert(config.load(base + ".png.import") == OK)
     var texture = config.get_value("remap","path")
     assert(pack.pck_start(OS.get_cmdline_user_args()[0]) == OK)
+    for icon in ["ui/top_panel/character_icon_regent","ui/top_panel/character_icon_regent_outline","packed/map/icons/map_marker_regent"]:
+        var remap = "res://images/" + icon + ".png.import"
+        var settings = ConfigFile.new()
+        assert(settings.load(remap) == OK)
+        for file in [remap,settings.get_value("remap","path")]:
+            assert(pack.add_file(file,ProjectSettings.globalize_path(file)) == OK)
     for room in ["shop","rest"]:
         var rig = "res://gpt_regent/"+room+"/"+room
         var imported = ConfigFile.new()

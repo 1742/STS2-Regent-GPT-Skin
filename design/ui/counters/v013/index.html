@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>浓金电蓝 · 盘缘宽度</title>
+<style>
+@font-face{font-family:KreonUI;src:url('../../../../references/game-assets/fonts/kreon_bold.ttf');font-weight:bold}
+body{max-width:1040px;margin:34px auto;padding:0 14px;background:#11101b;color:#faf5ff;font:16px system-ui}h1{font-size:24px}p{color:#c6bfd2}main,section{display:flex;gap:16px;flex-wrap:wrap}article{flex:1;min-width:275px;text-align:center;background:#191725;border-radius:12px;overflow:hidden}canvas{width:100%;display:block}input{vertical-align:middle;accent-color:#ffbf00}section{margin:22px 0;align-items:center}button{padding:7px 13px;background:#342d49;color:white;border:1px solid #776890;border-radius:8px}
+</style>
+<h1>六瓣星环 · 原版配色</h1><p>左侧为储君原版实机截图。中、右两列同步播放，下面一排模拟 720p 战斗尺寸。</p>
+<section><button id="pause">暂停</button><label>能量 <input id="energy" type="range" min="0" max="12" value="3"></label><label>星星 <input id="stars" type="range" min="0" max="120" value="3"></label><button onclick="location.reload()">重置</button></section>
+<main></main><script src="../v002/draw.js"></script><script src="colors.js"></script><script>
+const $=id=>document.getElementById(id),bg=new Image(),stock=new Image();bg.src='../v002/field.png';stock.src='../../../../assets/game/0.2.28/battle.png';
+const views=['原版储君','六瓣星环 · 现配色','六瓣星环 · 原版配色'].map(name=>{const box=document.createElement('article');box.innerHTML='<h3>'+name+'</h3><canvas width="960" height="1422"></canvas>';document.querySelector('main').append(box);return box.lastChild.getContext('2d')});
+let running=true,t=0,last=performance.now();$('pause').onclick=()=>{$('pause').textContent=(running=!running)?'暂停':'继续'};
+function frame(now){if(running)t+=Math.min(100,now-last)/1000;last=now;if(bg.naturalWidth&&stock.naturalWidth)views.forEach((c,i)=>{c.setTransform(3,0,0,3,0,0);panel(c,bg,stock,i,t,+$('energy').value,+$('stars').value)});requestAnimationFrame(frame)}requestAnimationFrame(frame)
+</script></html>
