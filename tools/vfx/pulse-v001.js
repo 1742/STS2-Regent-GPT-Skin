@@ -1,5 +1,5 @@
 // Astral Pulse / Dying Star. Both cards use the same star and expanding shell.
-function pulse(g,bg,poses,make,silver=false){
+function pulse(g,bg,poses,make,silver=false,core=null){
  const light=(typeof module==='undefined'?impactStudy:require('./impact-v013.js'))(make,{},true,()=>{});
  const X=918,Y=252,T=2*Math.PI,C=Math.cos,S=Math.sin;
  const {white,gold,blue,lilac,vio,ink}=silver
@@ -21,7 +21,8 @@ function pulse(g,bg,poses,make,silver=false){
  }
  function swoop(c,a,len,R,w){band(c,a,a+len,z=>R+w*S(Math.PI*z)*.12,z=>R-w*S(Math.PI*z)*(1.45-z))}
  // The game supplies its own live scene, character poses and screen distortion.
- if(!bg)return {sun,shell,collapse,ground,seed,glow,ray};
+ const center=core?core({g,at,poly,dot,ray,glow,band,swoop}):sun;
+ if(!bg)return {sun:center,shell,collapse,ground,seed,glow,ray};
  // Keep the mock battle HUD outside both the optical distortion and the camera kick.
  const plate=make(1280,720),p=plate.getContext('2d'),labels=make(1280,720),h=labels.getContext('2d');
  p.drawImage(bg,0,0);
@@ -190,13 +191,19 @@ function pulse(g,bg,poses,make,silver=false){
    at(226+nx*distance,273+ny*distance,0,alpha*(n===1 ? .48 : .24),()=>g.drawImage(ghost,0,0))
   }
  }
- return function draw(t,count=2,bend=true,echo=true,shake=true,caster=false){
-  const lead=count===2?122:267,gap=370,last=lead+(count-1)*gap;
+ return function draw(t,count=2,bend=true,echo=true,shake=true,caster=false,customLead){
+  const lead=customLead??(count===2?122:267),gap=370,last=lead+(count-1)*gap;
+  if(!count){
+   const i=frameAt(t,0);
+   g.drawImage(bg,0,0);g.drawImage(poses,i%10*352,Math.floor(i/10)*450,352,450,226,273,176,225);
+   return
+  }
   const times=Array.from({length:count},(_,i)=>t-lead-i*gap);
   const waves=times.filter(u=>u>=0&&u<525).map(u=>{
    const v=waveTime(u);return {v,R:radius(v),f:(1-sm(r(v,100,485)))}
   });
-  const u=t-(t>=last?last:lead),hit=u-62,flash=r(u,0,28)*(1-r(u,90,235));
+  const current=Math.min(count-1,Math.max(0,Math.floor((t-lead)/gap)));
+  const u=t-(lead+current*gap),hit=u-62,flash=r(u,0,28)*(1-r(u,90,235));
   const j=shake&&hit>=0?9*Math.exp(-hit/52)*C(hit*.09):0;
   const night=r(t,18,lead)*(1-r(t-last,180,670));
   g.drawImage(bg,0,0);g.save();g.beginPath();g.rect(0,55,1280,489);g.clip();g.translate(Math.round(j*.34),Math.round(j));
@@ -222,9 +229,10 @@ function pulse(g,bg,poses,make,silver=false){
    for(const w of waves)shell(w);
    at(0,0,0,r(t,lead-100,lead-60),()=>{for(const v of times)collapse(v)});
    const born=out(r(t,lead-78,lead-36)),end=1-sm(r(t-last,185,426));
-   const squeeze=1-.65*sm(r(u,-43,-3)),again=count===2&&t<last?1-.65*sm(r(t,last-65,last-4)):1;
+   const next=lead+(current+1)*gap;
+   const squeeze=1-.65*sm(r(u,-43,-3)),again=current<count-1?1-.65*sm(r(t,next-65,next-4)):1;
    const size=(u<0?48*born*squeeze:(19+77*out(r(u,0,49))-50*sm(r(u,84,241)))*again)*end;
-   if(size>.1)sun(t,size,end,flash);
+   if(size>.1)center(t,size,end,flash);
    const tail=r(t-last,308,404)*(1-r(t-last,404,603));
    at(0,0,-.36,tail,()=>{glow(0,0,89,19,gold,.5);ray(white,0,0,72,2);ray(white,0,0,2,13)})
   });

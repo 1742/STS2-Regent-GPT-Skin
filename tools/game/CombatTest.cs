@@ -80,6 +80,7 @@ internal static class CombatTest
             bool breathTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BREATH")=="1";
             bool lanceTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANCE")=="1";
             bool hammerTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_HAMMER")=="1";
+            bool radiateTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RADIATE")=="1";
             bool pulseTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_PULSE")=="1";
             bool riftTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RIFT")=="1";
             bool starTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STAR")=="1";
@@ -396,6 +397,42 @@ internal static class CombatTest
                     NHoverTipSet.shouldBlockHoverTips=false;
                     return;
                 }
+                if(radiateTest){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    var foes=combat.HittableEnemies.ToArray();
+                    foreach(var n in foes){await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);}
+                    int Seen(string key)=>BattleEffects.Events.Count(e=>e.Name.StartsWith(key));
+                    async Task Burst(int hits,bool upgraded,int targets){
+                        await Add<Radiate>();
+                        var card=hand.Cards.OfType<Radiate>().First();
+                        if(upgraded)CardCmd.Upgrade(card);
+                        var count=(MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar)card.DynamicVars["CalculatedHits"];
+                        int gain=hits-(int)count.Calculate(null);
+                        if(gain>0)await PlayerCmd.GainStars(gain,player);
+                        if(count.Calculate(null)!=hits)throw new Exception("Unexpected Radiate setup");
+                        int stars=player.PlayerCombatState!.Stars,starts=Seen("pulse start"),waves=Seen("pulse impact"),
+                            winds=Seen("pulse windup"),contacts=Seen("pulse target"),hp=foes[0].CurrentHp;
+                        await Play<Radiate>();
+                        GD.Print($"[test] radiate hits={Seen("pulse impact")-waves} targets={Seen("pulse target")-contacts} hp={foes[0].CurrentHp} stars={player.PlayerCombatState.Stars}");
+                        if(Seen("pulse start")-starts!=(hits>0?1:0)||Seen("pulse windup")-winds!=hits||
+                           Seen("pulse impact")-waves!=hits||Seen("pulse target")-contacts!=targets||
+                           player.PlayerCombatState.Stars!=stars||hp-foes[0].CurrentHp!=hits*(upgraded?4:3)||
+                           layer.FindChild("PulseSky",true,false)!=null||layer.FindChild("PulseTrail",true,false)!=null)
+                            throw new Exception("Radiate count, damage, cost or cleanup");
+                    }
+                    await Burst(4,false,8);
+                    await Burst(8,true,16);
+                    if(foes[1].CurrentHp!=156)throw new Exception("Second Radiate target");
+                    await CreatureCmd.SetCurrentHp(foes[1],5);
+                    await Burst(8,false,10);
+                    if(foes[1].IsAlive)throw new Exception("Expected defeat on wave two");
+                    int round=combat.RoundNumber;
+                    PlayerCmd.EndTurn(player,false);
+                    for(int i=0;i<220&&combat.RoundNumber==round;i++)await Wait(.1);
+                    await Wait(1);
+                    await Burst(0,false,0);
+                    NHoverTipSet.shouldBlockHoverTips=false;return;
+                }
                 if(pulseTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
@@ -628,7 +665,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             if(bladeTest&&BattleEffects.Events.LastOrDefault(e=>e.Name.StartsWith("blade ")).Name!="blade cleanup")

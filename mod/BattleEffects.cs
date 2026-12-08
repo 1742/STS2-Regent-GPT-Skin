@@ -127,7 +127,7 @@ internal sealed partial class BattleEffects
                         var card=play.CardPlay.Card;
                         bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                         if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
-                        bool star=card is CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
+                        bool star=card is CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
                         if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
                             motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
                         Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
@@ -232,15 +232,20 @@ internal sealed partial class BattleEffects
                 vfx=null;
                 return;
             }
-            if(play.Card is AstralPulse or DyingStar && vfx=="vfx/vfx_starry_impact" &&
-               host.playing.OfType<Pulse>().LastOrDefault(p=>p.Play==play) is {} pulse){
+            if(play.Card is AstralPulse or DyingStar or Radiate && vfx=="vfx/vfx_starry_impact" && Pulse.Ready){
+                // Radiate can resolve with zero attacks. Create its star only on a real windup.
+                var pulse=host.playing.OfType<Pulse>().LastOrDefault(p=>p.Play==play);
+                if(pulse==null && (play.Card is not Radiate || host.death!=null))return;
                 __instance.WithAttackerFx(()=>{
-                    try{if(host.playing.Contains(pulse))pulse.Begin();}
+                    try{
+                        if(play.Card is Radiate && (pulse==null||!host.playing.Contains(pulse)))pulse=host.StartPulse(play);
+                        if(pulse!=null&&host.playing.Contains(pulse))pulse.Begin();
+                    }
                     catch(Exception e){GD.PushError("[GPTRegent] pulse launch ",e);}
                     return null;
                 });
                 __instance.WithHitVfxNode(actual=>{
-                    try{if(host.playing.Contains(pulse))pulse.Hit(actual);}
+                    try{if(pulse!=null&&host.playing.Contains(pulse))pulse.Hit(actual);}
                     catch(Exception e){GD.PushError("[GPTRegent] pulse impact ",e);}
                     return null;
                 });

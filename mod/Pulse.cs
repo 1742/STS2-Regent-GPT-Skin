@@ -80,7 +80,7 @@ internal sealed partial class BattleEffects
         internal static void Load(){
             if(Ready)return;
             var data=ReadFrames("pulse");
-            foreach(var (start,count) in new[]{(0,48),(100,17),(200,16),(300,38),(400,25),(500,25),(600,3)})
+            foreach(var (start,count) in new[]{(0,48),(100,17),(200,16),(300,38),(400,25),(500,25),(600,3),(700,120)})
                 for(int i=start;i<start+count;i++)if(!data.ContainsKey((false,i)))throw new IOException("Missing pulse frame "+i);
             lensShader=new Shader{Code=LensCode};echoShader=new Shader{Code=EchoCode};trailShader=new Shader{Code=TrailCode};
             frames=data;
@@ -105,6 +105,7 @@ internal sealed partial class BattleEffects
         private readonly Polygon2D sky;
         private readonly BackBufferCopy copy;
         private readonly List<Wave> waves=new();
+        private int launched;
         private float age;
         private sealed record Pose(float Time,Texture2D Texture,Rect2 Region,Vector2 Offset,Vector2 Scale);
         private readonly Queue<Pose> poses=new();
@@ -149,8 +150,9 @@ internal sealed partial class BattleEffects
             foreach(var sprite in new[]{dust,sun,flare,tail})host.front.MoveChild(sprite,-1);
             wave.Lens.Position=center;
             waves.Add(wave);
-            if(Play.Card is AstralPulse)host.motions.SustainVolley();
-            Trace("pulse windup "+waves.Count);
+            if(Play.Card is AstralPulse or Radiate)host.motions.SustainVolley();
+            launched++;
+            Trace("pulse windup "+launched);
         }
         public void Hit(Creature target){
             if(waves.Count==0)Begin();
@@ -159,7 +161,7 @@ internal sealed partial class BattleEffects
                 w.Contact=age;
                 if(Play.Card is DyingStar)ReplacedDyingStars.GetValue(Play,_=>new object());
                 NGame.Instance?.ScreenShake(ShakeStrength.Weak,ShakeDuration.Short);
-                Trace($"pulse impact {waves.Count} age={age}");
+                Trace($"pulse impact {launched} age={age}");
             }
             var node=NCombatRoom.Instance?.GetCreatureNodeIncludingDying(target);
             if(!Live(node))return;
@@ -228,6 +230,17 @@ internal sealed partial class BattleEffects
             Trail(w,u<0?0:radius);
             return w.Lens.Visible||t>=0&&t<267;
         }
+        // Long volleys only need the overlapping tails and the latest wave.
+        private void Retire(Wave w){
+            void Drop(Node n){nodes.Remove(n);n.QueueFree();}
+            Drop(w.Lens);Drop(w.Shell);Drop(w.Ground);
+            foreach(var ghost in w.Ghost)Drop(ghost);
+            foreach(var victim in w.Targets){
+                Drop(victim.Sparks);
+                foreach(var echo in victim.Echo)Drop(echo);
+            }
+            waves.RemoveAt(0);
+        }
         public override bool Step(float delta){
             age+=delta*1000*Rate;
             if(age>(waves.LastOrDefault()?.Start??lead)+1100)return false;
@@ -235,13 +248,14 @@ internal sealed partial class BattleEffects
                 poses.Enqueue(new(age,pose.Texture,pose.RegionRect,pose.Offset,pose.Scale/Scale));
             while(poses.Count>1&&poses.Peek().Time<age-80)poses.Dequeue();
             bool capture=false;
+            while(waves.Count>1&&waves[0].Time(age)>682)Retire(waves[0]);
             foreach(var w in waves)capture|=DrawWave(w);
             copy.Visible=capture;
             var current=waves.LastOrDefault(w=>w.Start<=age||w.Contact>=0);
             float u=current?.Time(age)??age-lead;
             float next=waves.LastOrDefault() is {} pending&&pending!=current?age-pending.Start:float.PositiveInfinity;
             float flash=Ramp(u,0,28)*(1-Ramp(u,90,235));
-            float linger=Play.Card is AstralPulse&&waves.Count==1?115:0;
+            float linger=Play.Card is Radiate||Play.Card is AstralPulse&&waves.Count==1?115:0;
             float end=next<0?1:1-Mathf.SmoothStep(185,426,u-linger);
             float size=u<0?48*Out(Ramp(u,-78,-36))*(1-.65f*Mathf.SmoothStep(-43,-3,u)):
                 (19+77*Out(Ramp(u,0,49))-50*Mathf.SmoothStep(84,241,u))*(1-.65f*Mathf.SmoothStep(-65,-4,next));
@@ -263,8 +277,14 @@ internal sealed partial class BattleEffects
             float infall=next<0?next:u;
             Art(dust,200+Math.Clamp(Mathf.RoundToInt((infall+225)/16),0,15),center,Vector2.One,
                 infall>=-225&&infall<15?Ramp(age,lead-100,lead-60):0);
-            Art(sun,(int)(age/25)%48,center,Vector2.One*(size*end/96),end);
-            Art(flare,600,center,Vector2.One*(size/70),flash);
+            if(Play.Card is Radiate){
+                int phase=(int)(age*.0067f*40/Mathf.Tau)%40;
+                int level=Mathf.RoundToInt(flash*2);
+                Art(sun,700+40*level+phase,center,Vector2.One*MathF.Pow(size*end/96,.77f),end);
+            }else{
+                Art(sun,(int)(age/25)%48,center,Vector2.One*(size*end/96),end);
+                Art(flare,600,center,Vector2.One*(size/70),flash);
+            }
             Art(tail,602,center,Vector2.One,next<0?0:Ramp(u-linger,308,404)*(1-Ramp(u-linger,404,603)));
             return true;
         }
