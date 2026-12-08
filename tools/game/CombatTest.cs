@@ -73,6 +73,7 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            bool royalTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_ROYAL")=="1";
             bool breathTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_BREATH")=="1";
             bool lanceTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANCE")=="1";
             bool hammerTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_HAMMER")=="1";
@@ -138,6 +139,42 @@ internal static class CombatTest
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(royalTest){
+                    foreach(var n in combat.HittableEnemies.ToArray()){
+                        await CreatureCmd.SetMaxHp(n,200);await CreatureCmd.SetCurrentHp(n,200);
+                    }
+                    var resources=player.PlayerCombatState!;
+                    async Task Check<T>(bool upgrade,int damage,bool lethal=false) where T:CardModel{
+                        await Add<T>();
+                        var card=hand.Cards.OfType<T>().Single();
+                        if(upgrade)CardCmd.Upgrade(card);
+                        if(card is KinglyPunch or KinglyKick){
+                            await CardPileCmd.Add(card,PileType.Draw,CardPilePosition.Top);
+                            await CardPileCmd.Draw(new ThrowingPlayerChoiceContext(),player);
+                        }
+                        var foes=combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).ToArray();
+                        if(lethal)await CreatureCmd.SetCurrentHp(foes[1],damage);
+                        var target=foes[lethal?1:0];var other=foes[lethal?0:1];
+                        int hp=target.CurrentHp,untouched=other.CurrentHp,start=BattleEffects.Events.Count;
+                        var stars=resources.Stars;var energy=resources.Energy;
+                        await Play<T>(true,lethal);
+                        var events=BattleEffects.Events.Skip(start).Select(e=>e.Name).ToArray();
+                        GD.Print($"[test] royal {typeof(T).Name} upgrade={upgrade} hp={hp}->{target.CurrentHp} stars={resources.Stars-stars} cost={energy-resources.Energy}");
+                        if(hp-target.CurrentHp!=damage||other.CurrentHp!=untouched||resources.Stars-stars!=(lethal?5:0)||
+                           (card is KinglyKick&&energy-resources.Energy!=3)||
+                           events.Count(e=>e.StartsWith("landing enemies=1 "))!=1||events.Count(e=>e.StartsWith("landing contact "))!=1||
+                           layer.FindChild("LandingField",true,false)!=null||body.Modulate.A!=1||orb.Modulate.A!=1)
+                            throw new Exception("Single-target landing "+typeof(T).Name);
+                    }
+                    await Check<KnockoutBlow>(false,30);
+                    await Check<KinglyPunch>(false,12);
+                    await Check<KinglyKick>(false,27);
+                    await Check<KinglyPunch>(true,16);
+                    await Check<KinglyKick>(true,35);
+                    await Check<KnockoutBlow>(true,38,true);
+                    await Add<DefendRegent>();await Play<DefendRegent>();
+                    return;
+                }
                 if(breathTest){
                     if(System.Environment.GetEnvironmentVariable("GPT_REGENT_HIDE_PLAYED")=="1")
                         MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.PlayContainer.Modulate=Colors.Transparent;
@@ -460,7 +497,7 @@ internal static class CombatTest
             await run;
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
-            GD.Print(breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
+            GD.Print(royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;
             await NGame.Instance.ReturnToMainMenu();
             NGame.Instance.Quit();

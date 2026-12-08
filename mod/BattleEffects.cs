@@ -251,8 +251,14 @@ internal sealed partial class BattleEffects
                 vfx=null;
                 return;
             }
-            if(play.Card is CrashLanding or CrushUnder && vfx=="vfx/vfx_heavy_blunt"){
-                var landing=play.Card is CrashLanding ? host.StartLanding(play) : host.LandingFor(play);
+            bool landingHit=play.Card switch {
+                CrashLanding or CrushUnder => vfx=="vfx/vfx_heavy_blunt",
+                KnockoutBlow => vfx=="vfx/vfx_attack_blunt",
+                KinglyPunch or KinglyKick => vfx=="vfx/vfx_attack_slash",
+                _ => false
+            };
+            if(landingHit){
+                var landing=play.Card is CrushUnder ? host.LandingFor(play) : host.StartLanding(play);
                 if(landing!=null){
                     __instance.WithHitVfxNode(_=>{
                         try{if(host.playing.Contains(landing))landing.Contact();}

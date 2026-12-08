@@ -18,7 +18,9 @@ internal sealed partial class BattleEffects
     private Landing? StartLanding(CardPlay play)
     {
         if(!Landing.Ready||death!=null)return null;
-        var enemies=NCombatRoom.Instance?.CreatureNodes.Where(n=>n.Entity.IsEnemy&&n.Entity.IsAlive).ToArray();
+        bool area=play.Card is CrashLanding or CrushUnder;
+        var enemies=NCombatRoom.Instance?.CreatureNodes
+            .Where(n=>n.Entity.IsEnemy&&n.Entity.IsAlive&&(area||n.Entity==play.Target)).ToArray();
         if(enemies is not {Length:>0})return null;
         var landing=new Landing(this,enemies,play);
         playing.Add(landing);
