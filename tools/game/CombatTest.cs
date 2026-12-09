@@ -21,6 +21,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Unlocks;
+using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 
 namespace GPTRegent;
 
@@ -52,6 +53,64 @@ internal static class CombatTest
             Shot("menu");
             GD.Print("[test] menu modal ",NModalContainer.Instance?.OpenModal?.GetType().Name);
             NModalContainer.Instance?.Clear();
+            if (System.Environment.GetEnvironmentVariable("GPT_REGENT_SELECT")=="1")
+            {
+                var menu=NGame.Instance.MainMenu!;
+                menu.OpenSingleplayerSubmenu();
+                await Wait(.6);
+                var stack=menu.SubmenuStack;
+                var screen=stack.GetSubmenuType<NCharacterSelectScreen>();
+                screen.InitializeSingleplayer();
+                stack.Push(screen);
+                await Wait(1.3);
+                NModalContainer.Instance?.Clear();
+                var buttons=screen.GetNode<Control>("CharSelectButtons/ButtonContainer").GetChildren().OfType<NCharacterSelectButton>().ToArray();
+                var regent=buttons.First(b=>!b.IsRandom && b.Character is Regent);
+                buttons[0].Select();
+                await Wait(.8);
+                Shot("unselected");
+                GD.Print("[test] Regent initially locked ",regent.IsLocked);
+                if(regent.IsLocked)regent.DebugUnlock();
+                regent.Select();
+                await Wait(1.3);
+                NModalContainer.Instance?.Clear();
+                await Wait(.5);
+                Shot("select");
+                var bg=screen.GetNode<Control>("AnimatedBg");
+                if(bg.FindChild("GPTSanctuary",true,false)==null)throw new Exception("Animated sanctuary missing");
+                GD.Print("[test] icon ",regent.GetNode<TextureRect>("%Icon").Texture.ResourcePath);
+                foreach(var size in new[]{new Vector2I(1024,768),new Vector2I(1600,720),new Vector2I(1280,720)}){
+                    tree.Root.Size=size;
+                    await Wait(.7);
+                    Shot($"select-{size.X}");
+                }
+                buttons[0].Select();
+                await Wait(.6);
+                if(bg.FindChild("GPTSanctuary",true,false)!=null)throw new Exception("Stale background");
+                regent.Select();
+                await Wait(1);
+                Shot("reselect");
+                if(bg.FindChild("GPTSanctuary",true,false)==null)throw new Exception("Reselect failed");
+                // Preview the complete row without granting any profile unlocks.
+                foreach(var button in buttons){button.DebugUnlock();button.Visible=true;}
+                await Wait(.8);
+                Shot("full-row");
+                if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SELECT_VIDEO")=="1"){
+                    var clock=System.Diagnostics.Stopwatch.StartNew();
+                    var captureTimes=new List<string>();
+                    while(clock.Elapsed.TotalSeconds<12.2){
+                        await tree.ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+                        double now=clock.Elapsed.TotalSeconds;
+                        if(now<captureTimes.Count/30.0)continue;
+                        using var capturedImage=tree.Root.GetTexture().GetImage();
+                        if(capturedImage.SaveJpg(Path.Combine(path,$"frame{captureTimes.Count:D4}.jpg"),.96f)!=Error.Ok)throw new IOException("select capture");
+                        captureTimes.Add(now.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                    }
+                    File.WriteAllLines(Path.Combine(path,"times.txt"),captureTimes);
+                }
+                GD.Print("[test] select passed");
+                NGame.Instance.Quit();return;
+            }
             SaveManager.Instance.SetFtuesEnabled(false);
             var player = Player.CreateForNewRun<Regent>(new UnlockState(SaveManager.Instance.Progress),1UL);
             await NGame.Instance.StartNewSingleplayerRun(player,false,ActModel.GetDefaultList(),

@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://gpt_regent/select.png" id="1_art"]
+
+[sub_resource type="Shader" id="ScreenFit"]
+code = "shader_type canvas_item;
+uniform sampler2D art : source_color, filter_linear, repeat_disable;
+void fragment() {
+    // AnimatedBg already scales and offsets the canvas. Match the approved
+    // screen composition directly, keeping the figure at 75% on narrow screens.
+    float ratio = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x * (9.0 / 16.0);
+    vec2 uv = SCREEN_UV;
+    if (ratio <= 1.0) {
+        uv.x = 0.75 + (uv.x - 0.75) * ratio;
+    } else {
+        // Extend scenery at the edges without stretching the character.
+        float x = (uv.x - 0.5) * ratio + 0.5;
+        float extra = (ratio - 1.0) * 0.5;
+        uv.x = x;
+        if (x < 0.22) uv.x = (x + extra) * 0.22 / (0.22 + extra);
+        if (x > 0.97) uv.x = 1.0 - (1.0 + extra - x) * 0.03 / (0.03 + extra);
+    }
+    COLOR = texture(art, uv);
+}"
+
+[sub_resource type="ShaderMaterial" id="Sanctuary"]
+shader = SubResource("ScreenFit")
+shader_parameter/art = ExtResource("1_art")
+
+[node name="RegentBg" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="GPTStaticSanctuary" type="ColorRect" parent="."]
+material = SubResource("Sanctuary")
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -512.0
+offset_top = -256.0
+offset_right = 512.0
+offset_bottom = 256.0
+mouse_filter = 2

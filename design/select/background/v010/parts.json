@@ -1,0 +1,115 @@
+{
+  "width": 1090,
+  "height": 1443,
+  "placement": {
+    "scale": 0.5758584442887176,
+    "x": 935.822704975473,
+    "y": 29.730203223545914
+  },
+  "layers": [
+    {
+      "id": "tail",
+      "file": "parts/tail.png",
+      "x": 69,
+      "y": 993,
+      "width": 867,
+      "height": 443,
+      "pivot": [
+        706,
+        1004
+      ],
+      "hiddenPixels": 6629
+    },
+    {
+      "id": "hair-left",
+      "file": "parts/hair-left.png",
+      "x": 34,
+      "y": 254,
+      "width": 483,
+      "height": 432,
+      "pivot": [
+        486,
+        300
+      ],
+      "hiddenPixels": 11460
+    },
+    {
+      "id": "hair-right",
+      "file": "parts/hair-right.png",
+      "x": 505,
+      "y": 183,
+      "width": 575,
+      "height": 671,
+      "pivot": [
+        578,
+        244
+      ],
+      "hiddenPixels": 15949
+    },
+    {
+      "id": "lining",
+      "file": "parts/lining.png",
+      "x": 142,
+      "y": 610,
+      "width": 607,
+      "height": 721,
+      "pivot": [
+        448,
+        649
+      ],
+      "hiddenPixels": 137468
+    },
+    {
+      "id": "skirt-left",
+      "file": "parts/skirt-left.png",
+      "x": 99,
+      "y": 720,
+      "width": 203,
+      "height": 397,
+      "pivot": [
+        359,
+        659
+      ],
+      "hiddenPixels": 1736
+    },
+    {
+      "id": "body",
+      "file": "parts/body.png",
+      "x": 356,
+      "y": 8,
+      "width": 480,
+      "height": 655,
+      "pivot": [
+        463,
+        611
+      ],
+      "hiddenPixels": 2820
+    },
+    {
+      "id": "legs",
+      "file": "parts/legs.png",
+      "x": 230,
+      "y": 624,
+      "width": 278,
+      "height": 613,
+      "pivot": [
+        457,
+        710
+      ],
+      "hiddenPixels": 2510
+    },
+    {
+      "id": "skirt-right",
+      "file": "parts/skirt-right.png",
+      "x": 418,
+      "y": 605,
+      "width": 419,
+      "height": 438,
+      "pivot": [
+        494,
+        625
+      ],
+      "hiddenPixels": 0
+    }
+  ]
+}

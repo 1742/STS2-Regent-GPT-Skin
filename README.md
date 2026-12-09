@@ -4,7 +4,17 @@
 
 ## 当前状态 · 2026-12-09
 
-**0.2.36 普通包已安装。** 战斗界面 v005 已接入日落月升结束键、太阳抽牌堆、月牙弃牌堆和旋转消耗堆。[实机](assets/game/0.2.36/two.png) · [动图](assets/game/0.2.36/spin.gif) · [普通包](assets/game/0.2.36/GPTRegent-0.2.36.zip) · [实测](docs/09-game.md#piles-036)
+**0.2.39 普通包已安装。** 储君选人采用铜橙头像和 v014 动态日蚀圣所，保留 v012 环境，人物缩至 95%，小幅悬浮。不做星座彩蛋。已离线验证切人和重选。[实机录像](assets/game/0.2.39/select.mp4) · [接入记录](docs/13-character-select.md)。
+
+[v005 原稿](design/select/background/v005/source.png) · [平涂对照](design/select/background/v009/compare.png) · [透明人物](design/select/background/v009/A-character.png) · [拆件建议](design/select/layer-plan.png)
+
+[v006 收翼](design/select/background/v006/compare.png)、[v007 龙翼上提](design/select/background/v007/compare.png)和 [v008 分层重绘](design/select/background/v008/compare.png) 留作对照。v008 另有独立[日蚀圣所空景](design/select/background/v008/background.png)。
+
+[v003 龙翼探索](design/select/background/v003/compare.png) · [无界面对照](design/select/background/v003/art.png)。拉远镜头，提高悬浮位置，用龙翼包裹身体。A 收翼沉眠，B 半展翼与碎星剑，C 收翼与水中龙影。留作对照，未接入。运行 `node design/select/preview.cjs --wings` 重建预览。
+
+选人背景 [领主 v002 四稿](design/select/background/v002/compare.png) 参考角色设定 v001，改用碎星剑，探索加冕台、王城、阵前和日蚀圣所。[无界面对照](design/select/background/v002/art.png) · [深夜观星室 v001](design/select/background/v001/preview.png) 留作对照。均为静态构图候选，界面为近似叠图，尚未选定或接入。运行 `node design/select/preview.cjs` 重建本地对照图。
+
+0.2.36 战斗界面 v005 已接入日落月升结束键、太阳抽牌堆、月牙弃牌堆和旋转消耗堆。[实机](assets/game/0.2.36/two.png) · [动图](assets/game/0.2.36/spin.gif) · [普通包](assets/game/0.2.36/GPTRegent-0.2.36.zip) · [实测](docs/09-game.md#piles-036)
 
 0.2.35 将 Sol 和 Luna 费用角标简化为无天体的六瓣环，战斗计数器不变。[手牌对照](assets/game/0.2.35/compare.png) · [实测](docs/09-game.md#costs-035)
 
