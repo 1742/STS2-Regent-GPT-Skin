@@ -5,11 +5,156 @@
 <a id="first-release"></a>
 ## 第一版范围
 
-2026-12-08 用户决定保留已接入表现。0.2.24 补齐[虚空形态](#void-wings)，第一版确定的战斗特效均已接入。
+2026-12-08 用户决定保留已接入表现。0.2.24 补齐[虚空形态](#void-wings)，原定逐牌特效均已接入。12 月 9 日追加一套处决。
 
 下去！、冲锋！！、护驾！！！沿用响指召令 v033，不添加号令特效。其他能力不补常驻、施放或触发特效。其余技能与被动整类暂缓，包括黑洞群伤、倒映反伤、临时状态、大爆炸、增减益、友方反馈和生牌变牌。星辉仍留待 UI 阶段讨论。
 
 下文的逐牌分组、常驻候选和结算清单保留供后续更新参考。与本节冲突时以本节为准。
+
+<a id="execution"></a>
+### 处决 · 挥剑与命中开天
+
+**交臂 sanctuary/v005，待确认** · [侧向近景](../assets/vfx/execution/sanctuary/v005/pose.png) · [偏正面对照](../assets/vfx/execution/sanctuary/v005/front.png)。用户指出 v004 人物变形、场景太紫。试用深蓝水面和中性肤色，减弱近肩透视。侧向稿左肘仍偏低。未改全景和试剪。
+
+**交臂 sanctuary/v004，留作对照** · [右肩近景](../assets/vfx/execution/sanctuary/v004/pose.png)。用户明确机位在人物右肩上方，身体整体朝画面右侧。镜头拉近，双臂上下分开，左臂略向下。此稿裁到角尖，尚未接入试剪。
+
+**交臂 sanctuary/v003，留作对照** · [抬臂俯视稿](../assets/vfx/execution/sanctuary/v003/pose.png)。右臂抬到肩高，左臂随之抬高，左掌朝下。轻微俯视，脸偏画面右侧。剑保持水平，向后纵深不明显。全景仍用 v002。
+
+**圣所与交臂 sanctuary/v002，待确认** · [全景](../assets/vfx/execution/sanctuary/v002/wide.png) · [推镜预览](../assets/vfx/execution/sanctuary/v002/push.mp4) · [蓄势](../assets/vfx/execution/sanctuary/v002/pose.png)。用户认可参考选人 v009 B 的圣所背景。人物从战斗偏左站位推近。按人物视角，左手星象仪中心变剑锷，右手握柄，剑身向左展开，交臂后正面向右上挥。新版收窄肩线和交臂幅度，剑水平，左掌朝下。推镜仅用静态全景测试构图，运行 node tools/vfx/execution-sanctuary-push.mjs 重建。尚未替换下方试剪。
+
+**新分镜 cut/v001，待确认** · [完整试剪](../assets/vfx/execution/cut/v001/full.mp4) · [分镜](../assets/vfx/execution/cut/v001/story.jpg) · [挥剑至收尾慢放](../assets/vfx/execution/cut/v001/hit-slow.mp4)。用户要求简化为转场、特写、挥剑、命中、收尾。挥剑留下裂痕，立即切反色敌人场景，开天放到命中。旧版完整开天再俯冲的路线留作对照。
+
+本次试用掌星接剑锷、握柄拉远、眼神近景、背身挥剑。沿同一斜线切入墨紫、纸白、金色的网点画面，敌人轮廓分开，裂隙露出日蚀，接 ending/v003。取剑和侧颜沿用现有画稿，握指与转身未做连续补画。固定示例敌人，含闪帧。全片 287 帧，30 fps，静音，未接入游戏。运行 node tools/vfx/execution-cut-v001.mjs 重建。
+
+#### 旧路线 · 远景开天后俯冲
+
+用户决定直接斩开天穹，先用人物剪影看远景。认可 v002 构图。早期暂不做下坠，现改为完整开天后俯冲。按两张参考截图细化场景，裂隙张开接近椭圆。动作参考本地 `references/end-animation/heolstor.mp4`。10 中三类处决仍为旧候选。
+
+**已选定收尾与画风 · ending/v003** · 后续以[侧颜定格](../assets/vfx/execution/ending/v003/hold.jpg)为准，沿用原版人物的五官、卷角、衣发色块和暖色轮廓光，配碎星与日蚀圣所。原版见[补画前试剪](../assets/vfx/execution/ending/v003/full.mp4)。详见下方 v003 的素材和重建说明。
+
+**发束与剑光遮挡转背 motion/v003，待确认** · [正常速度](../assets/vfx/execution/motion/v003/turn.mp4) · [四分之一速](../assets/vfx/execution/motion/v003/slow.mp4) · [上 v002 下 v003](../assets/vfx/execution/motion/v003/compare.mp4) · [抽帧](../assets/vfx/execution/motion/v003/beats.jpg) · [完整试剪](../assets/vfx/execution/motion/v003/full.mp4)。
+
+用户希望先试头发和剑光遮挡，暂时不用视频模型。以 motion/v002 为底，重制零基第 162–211 帧。剑身亮点先滑过，沿用转头前半段，程序绘制的前景发束从右下向左上掠过。第 186 与 187 帧之间直接切至 closeup/v002 背身图，发束退出后接原拉远。其余镜头与总时长不变。运行 node tools/vfx/execution-motion-v003.mjs 重建。仅为静音预演，尚未接入游戏。
+
+**转身试片 motion/h3-v001，留作对照** · [海螺原片](../assets/vfx/execution/motion/h3-v001/source.mp4) · [接镜](../assets/vfx/execution/motion/h3-v001/turn.mp4) · [上 v002 下 H3](../assets/vfx/execution/motion/h3-v001/compare.mp4) · [完整试剪](../assets/vfx/execution/motion/h3-v001/full.mp4)。
+
+用户同意试一次 MiniMax H3。首尾帧为 v002 第 176 和 209 帧（从零计），同目录保存两图和 prompt.txt。网页选 768p、4 秒、1 条，消耗 28 积分。下载文件为 1344×768、24 fps、约 4.46 秒，含平台标识。运行 node tools/vfx/execution-motion-h3-v001.mjs 读取本地 source.mp4，等间隔取 32 帧替换第 177–208 帧，试剪静音，保留前后镜头和全片 515 帧。仅供评估，尚未接入游戏。
+
+**转身补画 motion/v002，留作对比** · [正常速度](../assets/vfx/execution/motion/v002/turn.mp4) · [慢放](../assets/vfx/execution/motion/v002/slow.mp4) · [上旧下新](../assets/vfx/execution/motion/v002/compare.mp4) · [完整试剪](../assets/vfx/execution/motion/v002/full.mp4)。
+
+用户认为 v001 仍有切图感。用内置 imagegen 参考 closeup/v001 A 和 closeup/v002 转身稿，补画[正面至背面十二角度](../assets/vfx/execution/motion/v002/angles.png)。运行 node tools/vfx/execution-motion-v002.mjs，以眼睛、卷角、耳饰等位置插值，星空独立合成，替换 v001 第 177–208 帧。保留原拉远和全片时长。发丝和肩线在慢放下仍有跳动，尚未接入游戏。
+
+**连续动画 motion/v001，留作对照** · [横剑转背](../assets/vfx/execution/motion/v001/turn.mp4) · [四分之一速](../assets/vfx/execution/motion/v001/slow.mp4) · [抽帧](../assets/vfx/execution/motion/v001/beats.jpg) · [完整试剪](../assets/vfx/execution/motion/v001/full.mp4)。
+
+运行 node tools/vfx/execution-motion-v001.mjs。基于 dive/v003，仅替换第 149–235 帧（从零计）。横剑、头部和发梢分别做局部位移，侧面抽出一束前景头发掠过镜头，背身沿头部位置拉远接 pose/v004。转面仍借用原分镜角度和短暂模糊过渡，慢放可见叠影，尚未逐张补画。其余段落保留原节奏，尚未接入游戏。
+
+**俯冲补画 dive/v003，已认可** · 按 ending/v003 补画收剑转势、上提屈膝、垂直俯冲和触地前四姿。替换完整试剪第 354–403 帧（从零计）。保持 B 的上提和垂直轨迹，首姿分开转动手臂与手部，远景加长剑身并压暗受光，地面镜头接双手握柄侧姿。仍为关键姿势试剪，屈膝和衣发等尚未补齐中间动作。运行 node tools/vfx/execution-landing-v001.mjs --painted-dive 重建。
+
+[姿势原稿对照](../assets/vfx/execution/dive/v003/poses.jpg) · [俯冲](../assets/vfx/execution/dive/v003/dive.mp4) · [四分之一速](../assets/vfx/execution/dive/v003/slow.mp4) · [新版完整试剪](../assets/vfx/execution/dive/v003/full.mp4)。
+
+**补画前逐镜检查** · [全片抽帧](../assets/vfx/execution/review/v001/story.jpg) · [转势至触地](../assets/vfx/execution/review/v001/dive.jpg) · [四分之一速](../assets/vfx/execution/review/v001/dive-slow.mp4)。按 ending/v003/full.mp4 的 30 fps 零基帧号，354 起从挥剑人物过渡到简化剪影，400–403 为地面视角入画，404 起使用已选跪姿反色剪影。建议集中补画 354–403，保留前后镜头。近景 A 和转背的主要工作是连续表演与局部对齐。此判断不改变选定分镜。
+
+**收尾 ending/v005，低头侧颜对照** · 用户要求姿势与 v003 一致。恢复身体前倾、低头睁眼、双手握柄的单膝跪姿，保留选人立绘的长角、星纹披肩和发束细节。落地剪影同步更新。运行 `node tools/vfx/execution-landing-v001.mjs --bowed` 重建。
+
+[定格](../assets/vfx/execution/ending/v005/hold.jpg) · [全身原稿](../assets/vfx/execution/ending/v005/kneel.png) · [地裂至收尾](../assets/vfx/execution/ending/v005/reveal.mp4) · [含起手完整试剪](../assets/vfx/execution/ending/v005/full.mp4)。
+
+**收尾 ending/v004，闭眼微仰对照** · 用户希望人物气质和精细度也参考选人界面。参照 background/v009/A-character.png 重画单膝跪姿，试用闭眼微仰、后弯长角、星纹披肩与分层长发。碎星随人物重绘。落地反色剪影和收尾共用新图，背景仍为日蚀圣所静态底图。先前镜头未改。运行 `node tools/vfx/execution-landing-v001.mjs --regal` 重建。
+
+[定格](../assets/vfx/execution/ending/v004/hold.jpg) · [全身原稿](../assets/vfx/execution/ending/v004/kneel.png) · [地裂至收尾](../assets/vfx/execution/ending/v004/reveal.mp4) · [含起手完整试剪](../assets/vfx/execution/ending/v004/full.mp4)。
+
+**收尾 ending/v003，已选定** · 用户喜欢原版收尾人物，提出沿用模组的君王之剑和选人背景。保留 v002 侧颜、手和裁切。落地反色剪影与定格共用新版合成，碎星取自 sovereign/orbit/v001 的 sprite-large.png，手后握柄略延长以露出晶石。背景采用选人 v014 使用的 v008 无人物底图，调整取景和色调，未加入选人环境动画。其他镜头暂未换剑。
+
+[定格](../assets/vfx/execution/ending/v003/hold.jpg) · [地裂至收尾](../assets/vfx/execution/ending/v003/reveal.mp4) · [含起手完整试剪](../assets/vfx/execution/ending/v003/full.mp4)。运行 `node tools/vfx/execution-landing-v001.mjs --sanctuary` 重建，合成见 `tools/vfx/execution-sanctuary.mjs`。
+
+**画风候选 style/v001，留作对照** · 用户认可起手，五段分镜确定。以 ending/v002 的侧颜定格和角色 v002 设定为参考，试画三种风格。保留右侧留白。各版发束、手指和服装细节略有差异。当前仅比较静帧，未替换试剪。
+
+[全图和局部对照](../assets/vfx/execution/style/v001/compare.jpg) · [A 柔和色块](../assets/vfx/execution/style/v001/A.png) · [B 高对比硬边、网点](../assets/vfx/execution/style/v001/B.png) · [C 分层阴影、暖色轮廓光](../assets/vfx/execution/style/v001/C.png)。
+
+**起手 opening/v001，已认可** · 用户认可 ending/v002，提出 Claude 转场前后的站姿似乎一致。本地演示约 3:24 可见战场碎开，人物保持相似站姿。普通处决场景脚本说明碎屏下方播放预制动画，尚不能据此认定沿用同一待机轨道。
+
+试剪从本地模拟战场起步。用 rig/v021 的 idle_loop 持续采样，八环两主星象仪随手移动。以掌心为中心让战场画面碎开，人物移到夜空中央，推进到待机眨眼闭合的一帧，切到 A 正面闭眼特写。开头增加 2 秒，后接 ending/v002 全片。转面仍是切镜。预演的待机相位固定，战场截图含两只敌人，命中仍用单敌示意。实机触发、画面捕获、任意待机相位衔接和敌人匹配未实现。
+
+[单看起手](../assets/vfx/execution/opening/v001/opening.mp4) · [关键帧](../assets/vfx/execution/opening/v001/beats.jpg) · [五段连看 17.17 秒](../assets/vfx/execution/opening/v001/scene.mp4)。全片含落地反色闪帧。运行 `node tools/vfx/execution-opening-v001.mjs` 重建。
+
+**收尾 ending/v002，地裂爆发转场已认可** · 用户希望试去掉冲击波和推镜，参考布德奇冥爆发。保留 B 垂直落地和最初三帧反色。地裂先扩展，再从缝中透光，随后向上喷发。反色画面分块从下往上掀开，露出固定的侧颜、双手和剑柄特写，右侧留空。沿用 ending/v001 的跪姿图。爆发时间、碎块和背景为试作。运行 `node tools/vfx/execution-landing-v001.mjs --eruption` 重建，转场绘制见 `tools/vfx/execution-eruption.mjs`。
+
+[定格图](../assets/vfx/execution/ending/v002/hold.jpg) · [地裂至收尾](../assets/vfx/execution/ending/v002/reveal.mp4) · [俯冲至收尾](../assets/vfx/execution/ending/v002/landing.mp4) · [慢放](../assets/vfx/execution/ending/v002/slow.mp4) · [连看 15.17 秒](../assets/vfx/execution/ending/v002/scene.mp4)。有强光和反色闪帧。
+
+**收尾 ending/v001，推镜对照** · 用户希望落地后人物保持单膝跪姿，镜头推近展示侧颜。试稿按双手握柄绘制。落地起用同一张侧颜图生成反色剪影，恢复原色后推近 1.7 秒，定格约 0.73 秒。未做战场起手，尚未统一画风或接入游戏。
+
+[定格图](../assets/vfx/execution/ending/v001/hold.jpg) · [只看推近](../assets/vfx/execution/ending/v001/push.mp4) · [落地与收尾](../assets/vfx/execution/ending/v001/landing.mp4) · [连看 15.17 秒](../assets/vfx/execution/ending/v001/scene.mp4)。含落地的版本有反色闪帧。运行 `node tools/vfx/execution-landing-v001.mjs --ending` 从本地 kneel.png 和俯冲视频重建。
+
+**垂直下落 dive/v002、landing/v003，已用于收尾试剪** · 用户要求垂直下落。保留 B 的上提和屈膝，取消横移，远景拖尾和落地入画光柱均竖直。沿用 v002 反色地裂、冲击波和落地时序。运行 `node tools/vfx/execution-landing-v001.mjs --vertical` 重建，缺少远景时自动生成。
+
+[连看 13.37 秒](../assets/vfx/execution/landing/v003/scene.mp4) · [转势至落地](../assets/vfx/execution/landing/v003/landing.mp4) · [三分之一速](../assets/vfx/execution/landing/v003/slow.mp4) · [下落关键帧](../assets/vfx/execution/landing/v003/drop.jpg)。含高对比闪帧。
+
+**落地 landing/v002，斜落对照** · 用户要求地裂和冲击波也在反色场景里展开。保留 B 俯冲和最初三帧闪色。试用冲击波边缘作为反色分界，扫过时地裂、人物和碎片交换黑金两色。敌人消散后从落点向外恢复原色。总时长和落地时刻不变。
+
+[连看 13.37 秒](../assets/vfx/execution/landing/v002/scene.mp4) · [转势至落地](../assets/vfx/execution/landing/v002/landing.mp4) · [三分之一速](../assets/vfx/execution/landing/v002/slow.mp4) · [关键帧](../assets/vfx/execution/landing/v002/beats.jpg)。含高对比闪帧。运行 `node tools/vfx/execution-landing-v001.mjs --invert-wave` 重建。
+
+**落地 landing/v001，保留对照** · 用户选定俯冲 B。试在 B 出画时切至地面，落地连续三帧白底、反色、黑金。地裂和冲击波扩散到右侧单敌，敌人轮廓消散，暂留人物落地姿势。场景、落点、单敌比例与时序均为预演，尚无战场起手、正式收尾或游戏接入。
+
+[连看 13.37 秒](../assets/vfx/execution/landing/v001/scene.mp4) · [转势至落地](../assets/vfx/execution/landing/v001/landing.mp4) · [三分之一速](../assets/vfx/execution/landing/v001/slow.mp4) · [关键帧](../assets/vfx/execution/landing/v001/beats.jpg)。含高对比闪帧。运行 `node tools/vfx/execution-landing-v001.mjs` 重建。
+
+**远景转势 dive/v001，选 B 上提斜落** · 用户决定保留完整开天，远景转势后俯冲，落地触发反色。旧命中三版只留对照。以下是姿势试作，沿用近景 A、背身过渡、挥剑 v004 和裂隙 v007。三版均在裂隙张开后转为动作剪影，固定镜头，星轨继续匀速运动。暂以金色拖尾接出画，尚无落地、地裂、冲击波、收尾和战场起手，未接游戏。
+
+[三组姿势](../assets/vfx/execution/dive/v001/poses.jpg) · [原速远景对照，上中下 A/B/C](../assets/vfx/execution/dive/v001/compare.mp4) · [放大慢放，左中右 A/B/C](../assets/vfx/execution/dive/v001/slow.mp4)。含前段的单版试剪各 11.63 秒，可看 [A 直落](../assets/vfx/execution/dive/v001/A.mp4)、[B 上提斜落](../assets/vfx/execution/dive/v001/B.mp4)、[C 俯身前冲](../assets/vfx/execution/dive/v001/C.mp4)。运行 `node tools/vfx/execution-dive-v001.mjs` 重建。背景缓存缺失时自动调用 `execution-rift-v005.mjs --dive-tail` 补渲远景第 134–188 帧（从零计），不覆盖原版。
+
+**命中 hit/v003，切痕转场对照** · 用户希望挥剑时进入敌人场景，最后只留下切痕，沿切痕扩大回到开天。试剪在远景第 26 帧后切至暗场，金线沿原方向继续推进。敌人错开、消散，单独保留金线 6 帧（0.2 秒）。随后从线向两侧露出仍在运动的开天远景，接原裂隙张开和渐白。单敌示意，含一帧金色反色。未接游戏。
+
+[连看 11.27 秒](../assets/vfx/execution/hit/v003/scene.mp4) · [挥剑至开天 5.93 秒](../assets/vfx/execution/hit/v003/hit.mp4) · [转场慢放](../assets/vfx/execution/hit/v003/slow.mp4) · [关键帧](../assets/vfx/execution/hit/v003/beats.jpg)。运行 `node tools/vfx/execution-hit-v003.mjs` 重建。
+
+**命中 hit/v002，同镜对照** · 用户觉得开天后切到敌人视角太突然，改回开天同时切开敌人。试将单只敌人放在左下前景，随拉远进入画面。沿天裂的同一条斜线切开轮廓，两帧反色保持构图，裂口张开时两侧化为金色碎屑。末尾渐白，留给收尾。敌人位置和大小仅用于预演，尚未接游戏。
+
+[连看 10.53 秒](../assets/vfx/execution/hit/v002/scene.mp4) · [远景 5.2 秒](../assets/vfx/execution/hit/v002/hit.mp4) · [命中慢放](../assets/vfx/execution/hit/v002/slow.mp4) · [关键帧](../assets/vfx/execution/hit/v002/beats.jpg)。含反色闪帧。运行 `node tools/vfx/execution-hit-v002.mjs` 重建。
+
+**命中 hit/v001，保留对照** · 原方案为裂隙释放能量吞没敌人。沿用近景 A、背身过渡和开天远景。用开天末尾 12 帧加强星轨扭曲和金光，再切到暗场。右上光流压向左下，经过黑白和黑金闪帧，短暂保留敌人剪影，随后轮廓破碎，光流扩张至白场。单只敌人取自本地战场预览，仅示意比例。未接游戏，战场起手、白场后收尾、连续近景动画和画风统一待做。
+
+[连看 11.83 秒](../assets/vfx/execution/hit/v001/scene.mp4) · [命中 1.7 秒](../assets/vfx/execution/hit/v001/hit.mp4) · [四分之一速](../assets/vfx/execution/hit/v001/slow.mp4) · [关键帧](../assets/vfx/execution/hit/v001/beats.jpg)。含高对比闪帧。运行 `node tools/vfx/execution-hit-v001.mjs` 从本地素材重建。
+
+**背身过渡 closeup/v002，已用于命中试剪** · 用户偏好 A，要求补背身过渡。保留 A 前 4.1 秒，暂用侧脸、掠过长发、背部近景和全身背影四张分镜表现镜头绕到人物背后，共 37 帧。接 pose/v004 时继续拉远。当前用切镜和推拉试节奏，人物尚未做连续转面，画风后调。
+
+[完整试剪 10.53 秒](../assets/vfx/execution/closeup/v002/A.mp4) · [过渡片段](../assets/vfx/execution/closeup/v002/transition.mp4) · [分镜](../assets/vfx/execution/closeup/v002/bridge.jpg)。运行 `node tools/vfx/execution-closeup-v002.mjs` 可从本地素材生成完整试剪和分镜。
+
+**近景分镜 closeup/v001，选 A** · 用户决定先做演出，后续再协调 Claude、游戏与当前场景的画风。远景采用 pose/v004 加长剑身和 rift/v007 外泄金光。近景试作[三组四镜](../assets/vfx/execution/closeup/v001/compare.jpg)，每组从左到右，按行 A、B、C。视频均接同一段 5.2 秒远景。
+
+- [A 正面睁眼](../assets/vfx/execution/closeup/v001/A.mp4)、[B 侧脸转背](../assets/vfx/execution/closeup/v001/B.mp4)、[C 星象入瞳](../assets/vfx/execution/closeup/v001/C.mp4) 各 9.3 秒。
+- [D 混剪](../assets/vfx/execution/closeup/v001/D.mp4) 采用 B1、C2、A2、B3、B4，合计 9.7 秒。
+- 近景为静帧推拉和切镜，未做连续表演。发饰侧别、剑长、星轨背景和人物比例待统一。尚无战场转入、命中或回眸收尾。运行 `node tools/vfx/execution-closeup-v001.mjs` 从本地三张分镜图和远景视频重建。
+
+**远景挥剑 v004，已选定** · [场景](../assets/vfx/execution/pose/v004/scene.mp4) · [慢放](../assets/vfx/execution/pose/v004/slow.mp4) · [长度对照](../assets/vfx/execution/pose/v004/compare.jpg)。用户希望剑更长。试将护手以外的剑身加长 35%，宽度、握柄、动作和场景不变，俯视示意同步。仅用于处决预演。运行 `node tools/vfx/execution-pose-a-v003.mjs --long` 重建。
+
+**远景挥剑 v003，身前横剑** · [场景预演](../assets/vfx/execution/pose/v003/scene.mp4) · [三分之一速与俯视示意](../assets/vfx/execution/pose/v003/slow.mp4) · [六帧](../assets/vfx/execution/pose/v003/motion.jpg)。用户指定右手持剑，横在身前或略斜，再向右上甩出，保持 A 收势。试用腰前略朝左下的起手，右肘先展开，剑尖从身前扫过后上挑。按肩、肘、腕和剑的空间方向投影，背面视角由身体遮挡，慢放右下角金线表示俯视剑向。沿用裂隙 v007。仍是动作预演，衣发、尾部、正式握姿和受光待细化。运行 `node tools/vfx/execution-pose-a-v003.mjs` 重建。
+
+**远景挥剑 v002 垂剑对照** · [v002 场景预演](../assets/vfx/execution/pose/v002/scene.mp4) · [三分之一速](../assets/vfx/execution/pose/v002/slow.mp4) · [六帧](../assets/vfx/execution/pose/v002/motion.jpg)。用户喜欢 A，原起手如何接到收势不清楚。试改为右侧垂剑，肩先动，肘腕跟上，剑尖稍过冲再落回 A。起手已由 v003 取代。keys.png 是路径草图，预演直接从 v001 A 收势拆出手臂和剑，保持剑长。暂未做衣发、尾部独立运动和正式受光。运行 `node tools/vfx/execution-pose-a.mjs` 重建。
+
+**远景挥剑 pose/v001，选 A 收势** · [三组关键姿势](../assets/vfx/execution/pose/v001/keys.jpg) · [收势与远景对照](../assets/vfx/execution/pose/v001/compare.jpg)。沿用裂隙 v007 试摆。A 直身平举，B 侧身上挑，C 高举悬停。每组按蓄势、挥出、收势排列。以角色 v002、战斗 v016 和碎星 v002 为参考生成姿势草图，首稿 study.png 持剑手不统一，仅留对照，修正版 poses.png 用右手。尚需统一剑身比例、背部服饰与动作衔接。远景暂按 1080p 人物约 168 px、整体压暗试摆，未做正式受光或连续动画。运行 `node tools/vfx/execution-poses-v001.mjs` 从本地 poses.png 重建对照图。
+
+**裂隙 v007，远景采用** · [动画](../assets/vfx/execution/rift/v007/rift.mp4) · [张开大图](../assets/vfx/execution/rift/v007/open.jpg) · [左 v006、右 v007](../assets/vfx/execution/rift/v007/compare.jpg)。用户认可 v006 的匀速效果，希望试加裂隙外泄金光，减轻偏紫。沿用几何形状、转速和 5.2 秒时序。按内椭圆亮度向外扩散暖光，靠近右侧开口的雾和星轨受光更强，保留远处冷色和左端黑尖。试加横向光晕和少量金色浮尘。仍无人物，未接入游戏。运行 `node tools/vfx/execution-rift-v005.mjs --gold` 重建。
+
+**裂隙 v006 匀速对照** · [全程匀速动画](../assets/vfx/execution/rift/v006/rift.mp4) · [张开大图](../assets/vfx/execution/rift/v006/open.jpg)。用户要求加快星轨，斩开前后转速一致。沿用 night/v003 的星轨和光雾，试用主层每秒 3°、副层每秒 6°，从首帧持续到结束。v005 的开口、尖端对齐、星轨偏折和 5.2 秒时序不变。运行 `node tools/vfx/execution-rift-v005.mjs --steady` 直接按时间取夜空帧，旧版极慢速文件保留对照。
+
+**裂隙 v005 对照** · [动画](../assets/vfx/execution/rift/v005/rift.mp4) · [张开大图](../assets/vfx/execution/rift/v005/open.jpg) · [左 v004、右 v005 尖端对照](../assets/vfx/execution/rift/v005/tip-compare.jpg)。按用户要求将左上星轨沿边缘延伸至黑色空洞左下尖端，收窄尖端处的过渡，避免亮纹透入黑色区域。双层轮廓、金光、下缘和时序沿用 v004。运行 `node tools/vfx/execution-rift-v005.mjs` 重建。尚未接入游戏。
+
+**裂隙 v004 对照** · [动画](../assets/vfx/execution/rift/v004/rift.mp4) · [张开大图](../assets/vfx/execution/rift/v004/open.jpg) · [与 v003 对照](../assets/vfx/execution/rift/v004/compare.jpg)。用户认可双层形状接近参考，要求左侧星轨沿外缘向左偏折，金色椭圆略窄、略长。本版按外轮廓弧线重排近边缘的夜空采样，左上方加强向左的弯折，远处保持原星轨。内椭圆长半轴 1136 → 1196，短半轴 186 → 172，外层轮廓和张开节奏不变。沿用定稿夜空，仍无人物。运行 `node tools/vfx/execution-rift-v004.mjs` 重建。
+
+**裂隙 v003 对照** · [动画](../assets/vfx/execution/rift/v003/rift.mp4) · [张开大图](../assets/vfx/execution/rift/v003/open.jpg) · [与 v002 对照](../assets/vfx/execution/rift/v003/compare.jpg)。按用户对参考的观察试作双层结构。外层黑色空洞先张开，星轨沿外缘偏折，模拟引力透镜的视觉效果。内层金色椭圆向右偏，稍后张开，左端自然露出黑色尖角。此为复刻方法，未确认参考原作的实现。沿用极慢速夜空、5.2 秒时序，不加人物。运行 `node tools/vfx/execution-rift-v003.mjs` 重建。
+
+**裂隙 v002 对照** · [动画](../assets/vfx/execution/rift/v002/rift.mp4) · [张开大图](../assets/vfx/execution/rift/v002/open.jpg) · [与 v001 对照](../assets/vfx/execution/rift/v002/compare.jpg)。用户认为 v001 形状接近，优先加强裂隙附近的星轨扭曲，暂不加人物。沿用定稿夜空和 5.2 秒时序。上缘星轨向开口收拢，下缘单独拉成回弯，左端暗尖与开口连成一体。已有的金光略降高亮，沿裂隙柔化云纹。运行 `node tools/vfx/execution-rift-v002.mjs` 重建。未接入游戏。
+
+**裂隙 v001 对照** · [视频](../assets/vfx/execution/rift/v001/rift.mp4) · [四帧预览](../assets/vfx/execution/rift/v001/preview.jpg) · [张开大图](../assets/vfx/execution/rift/v001/open.jpg)。用户确认极慢速夜空，要求先单做斩开和椭圆扩张。直接逐帧读取 night/v003/drift.mp4。试用左下至右上的切口，约 0.76 秒起斩，1.02 秒贯通，4.47 秒完全张开。左右端不对称，左端留暗尖，右端延伸出画。星轨沿开口弯曲，内部显露两层金云。1080p，30 fps，5.2 秒无声，无人物、地面或后续命中。运行 `node tools/vfx/execution-rift-v001.mjs` 重建，`--still` 用夜空首帧快速看构图。未接入游戏。
+
+**纯夜空 v003 画面已选定，转速更新见裂隙 v006** · [极慢速预览](../assets/vfx/execution/night/v003/drift.mp4) · [原尺寸静帧](../assets/vfx/execution/night/v003/sky.png) · [旧速度对照](../assets/vfx/execution/night/v003/sky.mp4)。用户选定 v001 星轨配 v002 光雾，确认只有仔细看才能察觉转动的版本。画面不变，速度为旧 v003 的 1/100，主层 160 分钟、副层 80 分钟一圈。预览为前 12 秒，不能直接首尾循环。运行 `node tools/vfx/execution-night-v003.mjs` 重建。裂隙 v001 至 v005 曾采用此速度。
+
+**纯夜空 v002 对照** · [动画](../assets/vfx/execution/night/v002/sky.mp4) · [原尺寸静帧](../assets/vfx/execution/night/v002/sky.png)。用户认为 v001 已接近参考，希望丰富星轨粗细和明暗，加强左侧蓝紫光雾并减速。v002 让同一条星轨沿弧线收细、局部增亮，调整疏密，左侧增加分层雾光。两层转速试降至原来的三分之一，分别为 24 秒和 12 秒一圈。全片 1080p、30 fps、24 秒循环，尚未替换场景。运行 `node tools/vfx/execution-night-v002.mjs` 重建，追加 `--still` 仅出图。
+
+**纯夜空 v001 对照** · [动画](../assets/vfx/execution/night/v001/sky.mp4) · [原尺寸静帧](../assets/vfx/execution/night/v001/sky.png)。用户要求先单看参考夜空。试用 2D 偏心椭圆轨道和两层不同转速的拖尾，中心靠下，左侧亮，右侧渐暗。无人物、裂隙、地面或界面。1080p，30 fps，8 秒循环。运行 `node tools/vfx/execution-night-v001.mjs` 重建，追加 `--still` 仅出图。
+
+[v003 视频](../assets/vfx/execution/scene/v003/scene.mp4) · [蓄势大图](../assets/vfx/execution/scene/v003/wind.jpg) · [开天大图](../assets/vfx/execution/scene/v003/open.jpg)。1920×1080，30 fps，5.7 秒无声。沿用剪影和挥剑时序。试将旋涡中心压到地平线附近，左侧星轨更亮。裂隙左端在画内收拢，右端延伸到画外，开口拉弯周围星轨，露出金色云层。地面试用有积水的岩面。场景待选，未接入。运行 `node tools/vfx/execution-sky-v003.mjs` 重建，追加 `--stills` 可只出静帧。
+
+[v002 视频](../assets/vfx/execution/scene/v002/scene.mp4) · [四帧预览](../assets/vfx/execution/scene/v002/preview.jpg)。本版试用群山、水面和上挑动作，星轨加速后出现细金线，停顿后上下两片天空分离。5.7 秒无声，止于裂隙张开。保留本地 scene/v001 对照。未接入游戏，触发条件未定。
+
+在项目根目录运行 `node tools/vfx/execution-sky.mjs` 可重建样片，依赖本机 rig-analysis 下的 Canvas 和 FFmpeg。
 
 <a id="void-wings"></a>
 ## 虚空形态 · 星翼

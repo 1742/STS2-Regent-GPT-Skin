@@ -4,6 +4,8 @@
 
 ## 当前状态 · 2026-12-09
 
+第一版追加一套[处决](docs/11-battle-vfx.md#execution)。最新[五段试剪](assets/vfx/execution/cut/v001/full.mp4)将开天合并到敌人命中，按战场转场、取剑特写、挥剑、反色开天、侧颜收尾串联。当前细化取剑至挥剑，见[圣所推镜](assets/vfx/execution/sanctuary/v002/push.mp4)和[交臂蓄势](assets/vfx/execution/sanctuary/v005/pose.png)，待确认，尚未替换试剪。[旧版俯冲试剪](assets/vfx/execution/motion/v003/full.mp4)保留对照。尚未接入游戏。
+
 **[0.2.42 普通包](assets/game/0.2.42/GPTRegent-0.2.42.zip)已安装。** 储君能量提示与牌面共用金色图标，星位序列和霸权已离线实测。 储君缩小时，化龙和复归的人形跟随缩小，白龙坠击与吐息保持正常比例。[十二组实机对照](assets/game/0.2.41/shrink.jpg)。
 
 [商店和篝火](docs/12-room-poses.md)人物各缩小 10%，[帝皇蟹战斗](docs/09-game.md)跟随原版转身。单人离线验证通过，真实联机待测。
