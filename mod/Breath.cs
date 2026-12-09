@@ -7,7 +7,7 @@ namespace GPTRegent;
 
 internal sealed partial class BattleEffects
 {
-    private sealed class Breath:LayeredEffect,ITransformation
+    private sealed class Breath:DragonEffect,ITransformation
     {
         private static Dictionary<(bool,int),FrameData> frames=new();
         internal static bool Ready=>frames.Count!=0;
@@ -19,7 +19,6 @@ internal sealed partial class BattleEffects
                     if(!data.ContainsKey((far,i)))throw new IOException("Incomplete breath "+i);
             frames=data;
         }
-        private readonly BattleEffects host;
         private readonly Node2D orb,shadow;
         private readonly Color bodyTint,orbTint,shadowTint;
         private readonly Sprite2D neck,head,sweep,flash,caster;
@@ -30,23 +29,23 @@ internal sealed partial class BattleEffects
         private Sprite2D Art(Node parent,string name,int z=0)=>Add(parent,new Sprite2D{
             Name=name,Centered=false,Visible=false,ZIndex=z,RegionEnabled=true,
             TextureFilter=CanvasItem.TextureFilterEnum.Linear});
-        internal Breath(BattleEffects host,NCreature target){
-            this.host=host;
-            var pos=host.back.ToLocal(target.VfxSpawnPosition);
+        internal Breath(BattleEffects host,NCreature target):base(host){
+            var pos=dragonBack.ToLocal(target.VfxSpawnPosition);
             sign=pos.X<0?-1:1;
             float distance=Math.Abs(pos.X);
             far=distance>606;
-            ground=host.back.ToLocal(target.GlobalPosition).Y-18;
+            ground=dragonBack.ToLocal(target.GlobalPosition).Y-18;
             baseY=far?456:440;
             start=Math.Min(158,distance*.45f);
             stretch=(distance-start)/(far?556:347);
             // Extend only the offscreen end of the neck on wide or zoomed-out boards.
-            var inv=host.back.GetGlobalTransformWithCanvas().AffineInverse();
-            left=Math.Min(start-470,sign*(inv*new Vector2(sign>0?0:host.back.GetViewportRect().Size.X,0)).X-40);
+            var inv=dragonBack.GetGlobalTransformWithCanvas().AffineInverse();
+            float edge=sign*inv.X.X>0?0:dragonBack.GetViewportRect().Size.X;
+            left=Math.Min(start-470,sign*(inv*new Vector2(edge,0)).X-40);
             orb=host.layer.GetNode<Node2D>("Orrery");
             shadow=host.layer.GetNode<Node2D>("Shadow");
-            neck=Art(host.back,"BreathNeck");head=Art(host.back,"BreathHead");
-            sweep=Art(host.back,"BreathField");flash=Art(host.front,"BreathFlash",1);
+            neck=Art(dragonBack,"BreathNeck");head=Art(dragonBack,"BreathHead");
+            sweep=Art(dragonBack,"BreathField");flash=Art(dragonFront,"BreathFlash",1);
             caster=Art(host.front,"BreathCaster");
             ShowBars(true);
             host.transformed?.Release();
@@ -79,6 +78,7 @@ internal sealed partial class BattleEffects
             sprite.Show();
         }
         public override bool Step(float delta){
+            SyncDragon();
             age+=delta*Rate;
             float t=Math.Min(age*1.5f,.53f)+Math.Max(0,age-.53f/1.5f);
             if(t>=1.46f)return false;

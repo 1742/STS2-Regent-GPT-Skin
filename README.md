@@ -4,9 +4,11 @@
 
 ## 当前状态 · 2026-12-09
 
-**[0.2.40 普通包](assets/game/0.2.40/GPTRegent-0.2.40.zip)已安装。** [商店和篝火](docs/12-room-poses.md)人物各缩小 10%，[帝皇蟹战斗](docs/09-game.md)跟随原版转身。单人离线验证通过，真实联机待测。略过旧构建目录中的选人资源，沿用已安装的 0.2.39 资源包。
+**[0.2.41 普通包](assets/game/0.2.41/GPTRegent-0.2.41.zip)已安装。** 储君缩小时，化龙和复归的人形跟随缩小，白龙坠击与吐息保持正常比例。[十二组实机对照](assets/game/0.2.41/shrink.jpg)。
 
- 储君选人采用铜橙头像和 v014 动态日蚀圣所，保留 v012 环境，人物缩至 95%，小幅悬浮。不做星座彩蛋。已离线验证切人和重选。[实机录像](assets/game/0.2.39/select.mp4) · [接入记录](docs/13-character-select.md)。
+[商店和篝火](docs/12-room-poses.md)人物各缩小 10%，[帝皇蟹战斗](docs/09-game.md)跟随原版转身。单人离线验证通过，真实联机待测。
+
+储君选人采用铜橙头像和 v014 动态日蚀圣所，保留 v012 环境，人物缩至 95%，小幅悬浮。不做星座彩蛋。已离线验证切人和重选。[实机录像](assets/game/0.2.39/select.mp4) · [接入记录](docs/13-character-select.md)。
 
 [v005 原稿](design/select/background/v005/source.png) · [平涂对照](design/select/background/v009/compare.png) · [透明人物](design/select/background/v009/A-character.png) · [拆件建议](design/select/layer-plan.png)
 

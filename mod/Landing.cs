@@ -14,7 +14,34 @@ internal sealed partial class BattleEffects
     // can reclaim the body while the previous ground effect finishes.
     private interface ITransformation { void Release(); }
     private ITransformation? transformed;
-    private sealed class Landing:LayeredEffect,ITransformation
+    // Keep the dragon in encounter units while the human transition follows
+    // the caster. Cancel shrink around the feet, including the skin's offset.
+    private abstract class DragonEffect:LayeredEffect
+    {
+        protected readonly BattleEffects host;
+        protected readonly Node2D dragonBack,dragonFront;
+        private readonly NCreatureVisuals visual;
+        private readonly Transform2D atCast;
+
+        protected DragonEffect(BattleEffects host){
+            this.host=host;
+            visual=host.layer.GetParent<NCreatureVisuals>();
+            atCast=host.layer.Transform*host.back.Transform;
+            dragonBack=Add(host.back,new Node2D{Name="DragonBack"});
+            dragonFront=Add(host.front,new Node2D{Name="DragonFront"});
+            SyncDragon();
+        }
+
+        protected void SyncDragon(){
+            // Follow the shrink tween. Preserve encounter zoom, enlargement
+            // and the original attack direction if another card turns the hero.
+            float k=Math.Max(1,visual.DefaultScale/Math.Max(.001f,visual.Scale.Y));
+            var desired=Transform2D.Identity.Scaled(Vector2.One*k)*atCast;
+            dragonBack.Transform=(host.layer.Transform*host.back.Transform).AffineInverse()*desired;
+            dragonFront.Transform=(host.layer.Transform*host.front.Transform).AffineInverse()*desired;
+        }
+    }
+    private sealed class Landing:DragonEffect,ITransformation
     {
         private static Dictionary<(bool,int),FrameData> frames=new();
         internal static bool Ready=>frames.Count>0;
@@ -27,7 +54,6 @@ internal sealed partial class BattleEffects
                 throw new IOException("Missing transformation");
             frames=data;
         }
-        private readonly BattleEffects host;
         private readonly Node2D orb,shadow;
         private readonly Color bodyTint,orbTint,shadowTint;
         private readonly Sprite2D field,caster;
@@ -36,19 +62,18 @@ internal sealed partial class BattleEffects
         private bool hit,lift;
         internal CardPlay Play {get;}
         private readonly bool cast;
-        public Landing(BattleEffects host,NCreature[] enemies,CardPlay play){
+        public Landing(BattleEffects host,NCreature[] enemies,CardPlay play):base(host){
             Play=play;
             cast=play.Card is CrushUnder;
-            this.host=host;
             orb=host.layer.GetNode<Node2D>("Orrery");
             shadow=host.layer.GetNode<Node2D>("Shadow");
-            var xs=enemies.Select(n=>host.back.ToLocal(n.VfxSpawnPosition).X).ToArray();
-            var floor=enemies.Average(n=>host.back.ToLocal(n.GlobalPosition).Y)-10;
+            var xs=enemies.Select(n=>dragonBack.ToLocal(n.VfxSpawnPosition).X).ToArray();
+            var floor=enemies.Average(n=>dragonBack.ToLocal(n.GlobalPosition).Y)-10;
             var center=new Vector2((xs.Min()+xs.Max())*.5f,floor);
             // Keep the cropped torso above the viewport even in zoomed-out rooms.
-            float top=host.back.GetGlobalTransformWithCanvas().AffineInverse().Origin.Y;
+            float top=dragonBack.GetGlobalTransformWithCanvas().AffineInverse().Origin.Y;
             size=new(Math.Clamp((xs.Max()-xs.Min()+365)/575,.82f,1.55f),Math.Max(1,(floor-top+18)/443));
-            field=Add(host.back,new Sprite2D{Name="LandingField",Centered=false,Position=center});
+            field=Add(dragonBack,new Sprite2D{Name="LandingField",Centered=false,Position=center});
             caster=Add(host.front,new Sprite2D{Name="LandingCaster",Centered=false});
             ShowBars();
             host.transformed?.Release();
@@ -88,6 +113,7 @@ internal sealed partial class BattleEffects
             return true;
         }
         private void Render(){
+            SyncDragon();
             // Crush Under has an extra Cast before the attack. Use it for entry.
             float t=hit?age:Math.Min(.283f,age*(cast ? .91f : 1.78f));
             int i=Mathf.RoundToInt(t*60);

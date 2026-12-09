@@ -219,6 +219,61 @@ internal static class CombatTest
             var body=layer.GetNode<Node2D>("Body");
             var action=layer.GetNode<Sprite2D>("Action");
             var orb=layer.GetNode<Sprite2D>("Orrery");
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SHRINK")=="1"){
+                var foes=combat.HittableEnemies.ToArray();
+                var ctx=new ThrowingPlayerChoiceContext();
+                foreach(var enemy in foes){
+                    await CreatureCmd.SetMaxHp(enemy,900);await CreatureCmd.SetCurrentHp(enemy,900);
+                }
+                await PlayerCmd.GainEnergy(50,player);await PlayerCmd.GainStars(50,player);
+                var baseline=new Dictionary<Type,Transform2D>();
+                var normalBody=body.GlobalTransform.Y.Length();
+                MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.PlayContainer.Modulate=Colors.Transparent;
+                async Task Probe<T>(string mode) where T:CardModel{
+                    foreach(var debris in player.PlayerCombatState!.Hand.Cards.OfType<Debris>().ToArray())
+                        await CardPileCmd.Add(debris,PileType.Discard);
+                    var card=combat.CreateCard<T>(player);
+                    await CardPileCmd.Add(card,PileType.Hand);
+                    int hp=foes[0].CurrentHp;
+                    if(!card.TryManualPlay(card is CrashLanding?null:foes[0]))throw new Exception("Rejected "+card.Id);
+                    bool breath=card is Hegemony;
+                    int captured=0;
+                    for(int tick=0;tick<150;tick++){
+                        await Wait(.025);
+                        var field=layer.FindChild(breath?"BreathField":"LandingField",true,false);
+                        if(field==null){if(captured>0)break;continue;}
+                        int frame=field.GetMeta("frame").AsInt32();
+                        if(captured<2 && frame>=(captured==0?10:breath?32:41)){
+                            // Compare in encounter space so screen shake cannot move the baseline.
+                            var visual=layer.GetParent<Node2D>();
+                            var tr=visual.Transform*visual.GlobalTransform.AffineInverse()*field.GetParent<Node2D>().GlobalTransform;
+                            if(mode=="normal")baseline[typeof(T)]=tr;
+                            var reference=baseline[typeof(T)];
+                            if(tr.X.DistanceTo(reference.X)>.001f||tr.Y.DistanceTo(reference.Y)>.001f||
+                               tr.Origin.DistanceTo(reference.Origin)>.1f)
+                                throw new Exception($"Dragon transform changed {mode} {typeof(T).Name} {tr} vs {reference}");
+                            float expectedSize=normalBody*(mode is "hero" or "both" ? .5f : 1f);
+                            if(!Mathf.IsEqualApprox(body.GlobalTransform.Y.Length(),expectedSize))
+                                throw new Exception("Human scale changed "+mode);
+                            Shot($"{mode}-{typeof(T).Name}-{captured++}");
+                        }
+                    }
+                    await Wait(.3);
+                    GD.Print($"[test] shrink {mode} {typeof(T).Name} hp={hp}->{foes[0].CurrentHp} frames={captured}");
+                    if(captured!=2||foes[0].CurrentHp>=hp||body.Modulate.A!=1||orb.Modulate.A!=1)
+                        throw new Exception("Shrink hit, capture or recovery failed");
+                }
+                foreach(string mode in new[]{"normal","enemy","both","hero"}){
+                    if(mode=="enemy")foreach(var enemy in foes)await PowerCmd.Apply<ShrinkPower>(ctx,enemy,3,hero,null);
+                    if(mode=="both")await PowerCmd.Apply<ShrinkPower>(ctx,hero,-1,foes[0],null);
+                    if(mode=="hero")foreach(var enemy in foes)await PowerCmd.Remove<ShrinkPower>(enemy);
+                    await Wait(1);Shot(mode);
+                    await Probe<KnockoutBlow>(mode);await Probe<CrashLanding>(mode);await Probe<Hegemony>(mode);
+                }
+                await PowerCmd.Remove<ShrinkPower>(hero);await Wait(1);Shot("restored");
+                GD.Print("[test] shrink passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             if(crab){
                 NModalContainer.Instance?.Clear();
                 foreach(int side in new[]{-1,1}){
