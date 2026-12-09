@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Saves;
@@ -36,6 +37,12 @@ internal sealed partial class BattleEffects
 
     public static void Init()
     {
+        try{
+            // Mirror before attack effects convert their targets to local coordinates.
+            new Harmony("gpt.regent.cosmetic.facing").Patch(
+                AccessTools.Method(typeof(SurroundedPower),"FaceDirection"),
+                postfix:new HarmonyMethod(typeof(BattleEffects),nameof(OnFacing)));
+        }catch(Exception e){GD.PushError("[GPTRegent] facing hook ",e);}
         try{Dot.Install();}catch(Exception e){GD.PushError("[GPTRegent] keeping original minions ",e);}
         try{Blades.Install();}catch(Exception e){GD.PushError("[GPTRegent] blade hooks ",e);}
         try
@@ -59,6 +66,17 @@ internal sealed partial class BattleEffects
         try{PatchMissile(typeof(GuidingStar));}catch(Exception e){GD.PushError("[GPTRegent] keeping original Guiding Star ",e);}
         try{PatchDyingStar();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Dying Star slash ",e);}
         try{PatchComet();}catch(Exception e){GD.PushError("[GPTRegent] keeping original comet ",e);}
+    }
+
+    private static void OnFacing(SurroundedPower __instance){
+        if(Active.TryGetValue(__instance.Owner,out var host) && Live(host.layer))
+            host.Face(__instance.Facing);
+    }
+
+    private void Face(SurroundedPower.Direction direction){
+        // Reflect around the stock character origin, including the artwork offset.
+        float x=direction==SurroundedPower.Direction.Left?-1:1;
+        layer.Transform=new Transform2D(new Vector2(x,0),Vector2.Down,new Vector2(-8*x,-6));
     }
 
     public static void Attach(NCreature actor,Node2D layer,Node2D body)
@@ -94,6 +112,7 @@ internal sealed partial class BattleEffects
     private BattleEffects(Creature owner,Node2D layer,Node2D body)
     {
         this.owner=owner;this.layer=layer;this.body=body;
+        Face(owner.GetPower<SurroundedPower>()?.Facing??SurroundedPower.Direction.Right);
         motions=new Motions(layer,body);
         try{wings=new VoidWings(owner,layer,body);}
         catch(Exception e){GD.PushError("[GPTRegent] keeping original Void Form ",e);}

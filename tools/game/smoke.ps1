@@ -29,6 +29,7 @@ try{
  if($env:GPT_REGENT_FRAMES -eq '1'){$passed='[test] frames captured'}
  if($env:GPT_REGENT_PILES -eq '1'){$passed='[test] piles passed'}
  if($env:GPT_REGENT_SELECT -eq '1'){$passed='[test] select passed'}
+ if($env:GPT_REGENT_CRAB -eq '1'){$passed='[test] crab passed'}
  if(($env:GPT_REGENT_PULSE -eq '1' -or $env:GPT_REGENT_RADIATE -eq '1' -or $env:GPT_REGENT_FILTER -eq '1') -and (Select-String -LiteralPath "$cap/game.log" -Pattern 'SHADER ERROR|ERROR: .*GPTRegent')){throw "Check rendering in $cap/game.log"}
  if($proc.ExitCode -ne 0 -or !(Select-String -LiteralPath "$cap/game.log" -SimpleMatch $passed)){throw "Check $cap/game.log (exit $($proc.ExitCode))"}
 }finally{

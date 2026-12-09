@@ -134,6 +134,7 @@ internal static class CombatTest
                 await RunManager.Instance.EnterRoomDebug(RoomType.Shop);
                 await Wait(2);NModalContainer.Instance?.Clear();await Wait(.6);
                 Shot("shop");var merchant=Rig("shop");
+                if(!Mathf.IsEqualApprox(merchant.Scale.Y,.324f))throw new Exception("Shop scale");
                 await Record("shop",65);
                 var shopper=(NMerchantCharacter)merchant.GetParent();
                 var previousParent=shopper.GetParent();
@@ -144,6 +145,7 @@ internal static class CombatTest
                 await RunManager.Instance.EnterRoomDebug(RoomType.RestSite);
                 await Wait(2);NModalContainer.Instance?.Clear();await Wait(.6);
                 Shot("rest");var seat=Rig("rest");
+                if(!Mathf.IsEqualApprox(seat.Scale.Y,.9f))throw new Exception("Rest scale");
                 var room=(NRestSiteCharacter)seat.GetParent();
                 var anim=seat.Call("get_animation_state").AsGodotObject();
                 await Record("rest",110);
@@ -186,13 +188,14 @@ internal static class CombatTest
                 await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
             }
             GD.Print("[test] entering monster room");
-            var encounter=ModelDb.Encounter<BowlbugsWeak>().ToMutable();
+            bool crab=System.Environment.GetEnvironmentVariable("GPT_REGENT_CRAB")=="1";
+            var encounter=crab?ModelDb.Encounter<KaiserCrabBoss>().ToMutable():ModelDb.Encounter<BowlbugsWeak>().ToMutable();
             encounter.DebugSetRng(42);
             bool checkUi=System.Environment.GetEnvironmentVariable("GPT_REGENT_UI")=="1";
             if(checkUi){
                 var mapStart=RunManager.Instance.DebugOnlyGetState()!.Map.StartingMapPoint;
                 await RunManager.Instance.EnterMapCoordDebug(mapStart.Children.First().coord,RoomType.Monster,model:encounter);
-            }else await RunManager.Instance.EnterRoomDebug(RoomType.Monster,model:encounter);
+            }else await RunManager.Instance.EnterRoomDebug(encounter.RoomType,model:encounter);
             await Wait(4);
             Shot("battle");
             if(checkUi){
@@ -216,6 +219,23 @@ internal static class CombatTest
             var body=layer.GetNode<Node2D>("Body");
             var action=layer.GetNode<Sprite2D>("Action");
             var orb=layer.GetNode<Sprite2D>("Orrery");
+            if(crab){
+                NModalContainer.Instance?.Clear();
+                foreach(int side in new[]{-1,1}){
+                    var foe=combat.HittableEnemies.First(c=>side<0?c.HasPower<BackAttackLeftPower>():c.HasPower<BackAttackRightPower>());
+                    var strike=combat.CreateCard<StrikeRegent>(player);
+                    await CardPileCmd.Add(strike,PileType.Hand);
+                    int hp=foe.CurrentHp;
+                    if(!strike.TryManualPlay(foe))throw new Exception("Crab strike rejected");
+                    await Wait(.35);Shot("attack"+side);
+                    await Wait(2);Shot("idle"+side);
+                    if(foe.CurrentHp>=hp || Math.Sign(body.GlobalTransform.X.X)!=side ||
+                       Math.Sign(orb.GlobalPosition.X-((Node2D)layer).GlobalPosition.X)!=side)
+                        throw new Exception("Crab facing or hit mismatch "+side);
+                }
+                GD.Print("[test] crab passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             var state=body.Call("get_animation_state").AsGodotObject();
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_FILTER")=="1"){
                 var track=state.Call("get_current",0).AsGodotObject();

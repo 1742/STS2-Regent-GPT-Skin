@@ -67,7 +67,7 @@ public static class Skin
         try
         {
             data ??= Load(Base);
-            layer = new Node2D { Name = "GPTRegent", Position = new Vector2(-8,-6) };
+            layer = new Node2D { Name = "GPTRegent" };
             root.AddChild(layer);
             var shadow = new Polygon2D { Name = "Shadow", Color = new Color(0,0,0,.29f),
                 Polygon = Enumerable.Range(0,48).Select(i =>

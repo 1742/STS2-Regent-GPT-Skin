@@ -43,10 +43,10 @@ internal static class RoomSkin
             // Keep the original direct child, selection controls and player layout.
             if(node is Node2D sprite && sprite.Name=="SpineSprite" && sprite.GetParent() is NMerchantCharacter shop
                 && shop.SceneFilePath.EndsWith("/regent_merchant.tscn",StringComparison.Ordinal))
-                Bind(sprite,"shop",.36f,Vector2.Zero);
+                Bind(sprite,"shop",.324f,Vector2.Zero);
             else if(node is Node2D rest && rest.Name=="SpineSprite2" && rest.GetParent() is NRestSiteCharacter seat
                 && seat.Player?.Character is Regent)
-                Bind(rest,"rest",1f,new Vector2(18,182));
+                Bind(rest,"rest",.9f,new Vector2(18,182));
             else if(node is NCreatureVisuals visual && visual.SceneFilePath.EndsWith("/creature_visuals/regent.tscn",StringComparison.Ordinal)){
                 // A defeat outside combat creates a fresh visual without NCreature.
                 for(Node? p=visual.GetParent();p!=null;p=p.GetParent()){

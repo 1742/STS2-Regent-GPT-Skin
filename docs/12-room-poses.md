@@ -1,5 +1,7 @@
 # 商店、篝火与多人手势
 
+0.2.40 按多人截图缩小人物，暂取原尺寸的 90%。[商店](../assets/game/0.2.40/shop.png)缩放从 0.36 改为 0.324，[篝火](../assets/game/0.2.40/rest.png)从 1 改为 0.9。脚底、坐姿锚点和多人排位不变。离线房间测试通过，真实多人遮挡待复核。下文为早期参数。
+
 2026-12-08。用户选定商店 [v002 托肘思考](../assets/character/merchant/v002/thinking.png)和篝火 [v001 坐姿取暖](../assets/character/rest-site/v001/rest.png)。商店 v001 留作对照。0.2.26 已接入两个场景和四种手势。
 
 [实机片段](../assets/game/0.2.26/rooms.mp4) · [商店](../assets/game/0.2.26/shop.png) · [篝火](../assets/game/0.2.26/rest.png) · [三幕与熄火](../assets/game/0.2.26/light.png) · [手势](../assets/game/0.2.26/hands.png) · [抓取](../assets/game/0.2.26/grab.png)
