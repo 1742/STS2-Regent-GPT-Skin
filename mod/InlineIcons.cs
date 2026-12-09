@@ -1,6 +1,7 @@
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using System.Reflection;
 
@@ -31,9 +32,19 @@ internal static class InlineIcons
             // Both normal and upgrade descriptions pass through this overload.
             var format=typeof(CardModel).GetMethods(BindingFlags.NonPublic|BindingFlags.Instance)
                 .Single(m=>m.Name==nameof(CardModel.GetDescriptionForPile)&&m.GetParameters().Length==3);
-            new Harmony("gpt.regent.cosmetic.inline").Patch(format,
+            var harmony=new Harmony("gpt.regent.cosmetic.inline");
+            harmony.Patch(format,
                 postfix:new HarmonyMethod(typeof(InlineIcons),nameof(Replace)));
+            harmony.Patch(AccessTools.Method(typeof(HoverTipFactory),"ForEnergyWithIconPath"),
+                postfix:new HarmonyMethod(typeof(InlineIcons),nameof(ReplaceEnergyTip)));
         }catch(Exception e){GD.PushError("[GPTRegent] inline icons ",e);}
+    }
+
+    // The factory already resolved the local character. Preserve its localized
+    // text and tip ID by updating only the icon on the boxed HoverTip struct.
+    private static void ReplaceEnergyTip(IHoverTip __result){
+        if(__result is HoverTip tip && tip.Icon?.ResourcePath==EnergyIconHelper.GetPath("regent"))
+            AccessTools.PropertySetter(typeof(HoverTip),nameof(HoverTip.Icon)).Invoke(__result,new object[]{icons[0]});
     }
 
     private static void Replace(CardModel __instance,ref string __result){
