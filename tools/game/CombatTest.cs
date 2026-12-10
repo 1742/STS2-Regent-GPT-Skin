@@ -116,6 +116,48 @@ internal static class CombatTest
             await NGame.Instance.StartNewSingleplayerRun(player,false,ActModel.GetDefaultList(),
                 Array.Empty<ModifierModel>(),"GPTIDLE",GameMode.Standard,false);
             await Wait(1);
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_DAILY")=="1"){
+                string? lastPic=null;
+                foreach(var roomType in new[]{RoomType.Shop,RoomType.RestSite}){
+                    await RunManager.Instance.EnterRoomDebug(roomType);
+                    await Wait(2);NModalContainer.Instance?.Clear();await Wait(.7);
+                    var panel=(Sprite2D)tree.Root.FindChild("DailyHover",true,false)!;
+                    var actor=(Node2D)panel.GetParent();
+                    var hit=actor is NRestSiteCharacter restSeat?restSeat.Hitbox:actor.GetNode<Control>("DailyHit");
+                    var view=actor.GetViewport();
+                    var away=new Vector2(15,100);
+                    var point=away;
+                    void Move()=>view.PushInput(new InputEventMouseMotion{Position=point,GlobalPosition=point},true);
+                    tree.ProcessFrame+=Move;
+                    var center=hit.GetGlobalTransformWithCanvas()*(hit.Size*.5f);
+                    GD.Print("[test] daily ",roomType," viewport ",view.GetVisibleRect()," actor ",actor.GetGlobalTransformWithCanvas()," hit ",center," size ",hit.Size," filter ",hit.MouseFilter);
+                    var seen=new HashSet<string>();
+                    for(int i=0;i<8;i++){
+                        point=center;Move();await Wait(.55);
+                        if(!panel.IsVisibleInTree())throw new Exception("Missing daily "+view.GuiGetHoveredControl()?.GetPath());
+                        var key=panel.Texture.ResourceName;
+                        if(key==lastPic||!seen.Add(key))throw new Exception("Repeated "+key);
+                        lastPic=key;Shot(roomType+"-"+key);
+                        var spin=panel.GetNode<Sprite2D>("Orbit").Rotation;
+                        await Wait(.12);
+                        if(panel.Texture.ResourceName!=key||spin==panel.GetNode<Sprite2D>("Orbit").Rotation)throw new Exception("Daily animation");
+                        if(roomType==RoomType.Shop && i==7)break;
+                        point=away;Move();await Wait(.38);
+                        if(panel.Visible)throw new Exception("Daily stuck");
+                    }
+                    if(roomType==RoomType.Shop){
+                        point=center;Move();await Wait(.5);
+                        var goods=MegaCrit.Sts2.Core.Nodes.Rooms.NMerchantRoom.Instance!.Inventory;
+                        goods.Open();await Wait(.8);Shot("inventory");
+                        if(!goods.IsOpen||panel.Visible)throw new Exception("Inventory overlap");
+                        point=away;Move();goods.Close();await Wait(.7);
+                    }
+                    tree.ProcessFrame-=Move;
+                    GD.Print("[test] daily verified ",roomType);
+                }
+                GD.Print("[test] daily passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_ROOMS")=="1"){
                 async Task Record(string key,int count){
                     using var stamps=new StreamWriter(Path.Combine(path,key+".times"));
@@ -219,6 +261,71 @@ internal static class CombatTest
             var body=layer.GetNode<Node2D>("Body");
             var action=layer.GetNode<Sprite2D>("Action");
             var orb=layer.GetNode<Sprite2D>("Orrery");
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_CARD_HOVER")=="1"){
+                var face=(Sprite2D)tree.Root.FindChild("RegentHover",true,false)!;
+                var view=face.GetViewport();
+                var away=new Vector2(15,100);
+                var point=away;
+                void Move()=>view.PushInput(new InputEventMouseMotion{Position=point,GlobalPosition=point},true);
+                tree.ProcessFrame+=Move;
+                var cases=new Dictionary<Type,string>(HoverFace.Cards);
+                if(cases.Count!=26)throw new Exception("Card count");
+                cases.Add(typeof(Begone),"");
+                cases.Add(typeof(StrikeRegent),"");
+                foreach(var batch in cases.Chunk(4)){
+                    await CardPileCmd.RemoveFromCombat(player.PlayerCombatState!.Hand.Cards.ToList());
+                    foreach(var pair in batch)
+                        await CardPileCmd.Add(combat.CreateCard(ModelDb.GetById<CardModel>(ModelDb.GetId(pair.Key)),player),PileType.Hand);
+                    await Wait(.85);
+                    foreach(var pair in batch){
+                        var holder=tree.Root.FindChildren("*","",true,false)
+                            .OfType<MegaCrit.Sts2.Core.Nodes.Cards.Holders.NHandCardHolder>()
+                            .First(h=>h.IsVisibleInTree() && h.CardModel?.GetType()==pair.Key);
+                        var box=holder.Hitbox;
+                        point=box.GetGlobalTransformWithCanvas()*(box.Size*.5f);
+                        point.Y=view.GetVisibleRect().Size.Y*.94f;
+                        Move();await Wait(.55);
+                        if((face.Visible?face.Texture?.ResourceName:"")!=pair.Value){
+                            point=away;Move();await Wait(.5);
+                            point=box.GetGlobalTransformWithCanvas()*(box.Size*.5f);
+                            Move();await Wait(.6);
+                        }
+                        Shot(pair.Key.Name);
+                        GD.Print("[test] card hover ",pair.Key.Name," ",face.Visible?face.Texture?.ResourceName:"hidden"," ",view.GuiGetHoveredControl()?.GetPath());
+                        if((face.Visible?face.Texture?.ResourceName:"")!=pair.Value)throw new Exception("Wrong face "+pair.Key);
+                    }
+                    point=away;Move();await Wait(.6);
+                    if(face.Visible)throw new Exception("Card hover stuck");
+                }
+                tree.ProcessFrame-=Move;
+                GD.Print("[test] card hover passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_HOVER")=="1"){
+                var face=(Sprite2D)tree.Root.FindChild("RegentHover",true,false)!;
+                var orbit=face.GetNode<Sprite2D>("Orbit");
+                var view=face.GetViewport();
+                void Move(Vector2 point)=>view.PushInput(new InputEventMouseMotion{Position=point,GlobalPosition=point},true);
+                var pos=body.GetGlobalTransformWithCanvas().Origin-new Vector2(0,view.GetVisibleRect().Size.Y*.13f);
+                // Keep synthetic hover active even if the desktop pointer moves.
+                var targetPoint=pos;
+                void Hover()=>Move(targetPoint);
+                tree.ProcessFrame+=Hover;
+                await Wait(.55);
+                GD.Print("[test] hover ",pos," mouse ",view.GetMousePosition()," gui ",view.GuiGetHoveredControl()?.GetPath());
+                float angle=orbit.Rotation;
+                for(int i=0;i<4;i++){
+                    await CreatureCmd.SetCurrentHp(hero,new[]{75,50,30,12}[i]);
+                    await Wait(.55);Shot("hover"+i);
+                    if(!face.Visible||face.Texture?.ResourceName!="hp-"+i)throw new Exception("Hover tier "+i);
+                }
+                if(orbit.Rotation==angle)throw new Exception("Orbit stationary");
+                targetPoint=new Vector2(15,100);await Wait(.4);Shot("leave");
+                tree.ProcessFrame-=Hover;
+                if(face.Visible)throw new Exception("Hover stuck");
+                GD.Print("[test] hover passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SHRINK")=="1"){
                 var foes=combat.HittableEnemies.ToArray();
                 var ctx=new ThrowingPlayerChoiceContext();

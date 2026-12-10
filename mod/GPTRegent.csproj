@@ -11,6 +11,9 @@
     <Error Condition="@(PortraitSmall->Count()) != 95 Or @(PortraitBig->Count()) != 95" Text="Run python tools/game/portraits.py to build all 95 portrait pairs before building." />
   </Target>
   <ItemGroup>
+    <EmbeddedResource Include="../assets/character/expressions/daily/game/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <EmbeddedResource Include="../assets/character/expressions/cards/game/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <EmbeddedResource Include="../assets/character/expressions/hp/frame/v003/hp-*.png;../assets/character/expressions/hp/frame/v003/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <PortraitSmall Include="../assets/cards/game/*.small.webp" />
     <PortraitBig Include="../assets/cards/game/*.big.webp" />
     <EmbeddedResource Include="@(PortraitSmall);@(PortraitBig)" LogicalName="GPTRegent.Art.%(Filename).webp" />

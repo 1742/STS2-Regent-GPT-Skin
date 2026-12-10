@@ -98,6 +98,7 @@ public static class Skin
             original.Modulate = Colors.Transparent;
             GD.Print("[GPTRegent] attached ",body.GetPath());
             BattleEffects.Attach(creature,layer,body);
+            HoverFace.Attach(creature);
         }
         catch (Exception e)
         {

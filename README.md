@@ -1,5 +1,7 @@
 # GPT 龙娘 · 储君皮肤
 
+已安装 0.2.47。人物、手牌、篝火和商店悬停框统一缩至原来的 70%，位置移近龙娘。四档血量、26 张手牌及两处各八张日常插画已单人离线复测。[缩放前后实机对照](assets/game/0.2.47/index.html) · [测试记录](docs/09-game.md)。
+
 2026-12-10 卡面已整理为[95 张选版总览](assets/cards/selected/overview.jpg) · [逐牌原图](assets/cards/selected/README.md) · [可搜索画廊](assets/cards/selected/gallery.html) · [设计记录](docs/15-card-plan.md)。储君池 91 张，衍生 4 张。《新生之喜》选定 v005。共享《碎屑》沿用原版。已接入游戏。[95 张实机套框画廊](assets/game/0.2.43/index.html) · [战斗手牌](assets/game/0.2.43/hand.png)。
 
 《杀戮尖塔 2》角色外观 Mod，目标是让 GPT 龙娘以君王身份呈现储君的群星主题，保留原版玩法。参考米浴发布的 [Claude 大小姐愚者皮肤](https://steamcommunity.com/sharedfiles/filedetails/?id=3841341540)。项目名称和发布范围尚未定稿。

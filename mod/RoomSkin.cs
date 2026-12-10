@@ -68,6 +68,7 @@ internal static class RoomSkin
         sprite.TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps;
         sprite.Call("set_normal_material",Skin.Detail);
         sprite.SetMeta("gpt_room",name);
+        Callable.From(()=>DailyHover.Attach(sprite)).CallDeferred();
         GD.Print("[GPTRegent] room ",name);
     }
 
