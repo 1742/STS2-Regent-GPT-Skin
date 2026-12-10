@@ -1,8 +1,10 @@
 # 星归掌心 · 起手
 
+> 历史提案，全部设计均未定稿。见[最新反馈](11-battle-vfx.md#execution)。
+
 ## 02 · 腰侧取剑后平视切镜
 
-[v005 试剪](../assets/vfx/execution/swing/v005/opening.mp4) · [与 v004 对照](../assets/vfx/execution/swing/v005/compare.mp4)。新剪辑保留原片前 3.2 秒，后半改用新生成的两个镜头，待确认。
+[v005 试剪](../assets/vfx/execution/swing/v005/opening.mp4) · [与 v004 对照](../assets/vfx/execution/swing/v005/compare.mp4)。新剪辑保留原片前 3.2 秒，后半改用新生成的两个镜头，留作对照。
 
 用户指出，v004 从握剑绕到俯视的过程中，角色显得像三维游戏模型。尤其是肩线、脸和背景一起连续转动时，观众容易把注意力放在机位变化上。
 
@@ -19,7 +21,7 @@
 
 [v004 起手](../assets/vfx/execution/swing/v004/opening.mp4) · [分镜抽帧](../assets/vfx/execution/swing/v004/story.jpg)。以下保留早期目标脚本，实际差异见[试片记录](11-battle-vfx.md#execution)。
 
-[返回三段分镜](20-execution-storyboard.md)　2026-12-10　文字提案，待确认
+[返回三段分镜](20-execution-storyboard.md)　2026-12-10　文字提案，留作对照
 
 从战场到挥剑留痕，暂排 5.10 秒。全程一个镜头，第一次硬切留给敌人。以下时间是剪辑目标，动作段落可以单独生成。沿用上一稿的腰侧取剑提案。只细化起手。
 

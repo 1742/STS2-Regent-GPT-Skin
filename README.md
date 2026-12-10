@@ -8,9 +8,7 @@
 
 ## 当前状态 · 2026-12-10
 
-处决新增 Claude 提案[敕封星图 atlas/v001](assets/vfx/execution/atlas/v001/atlas.mp4)：战场转铜版星图，抬眼插入，敌人被测绘成星座后一刀划开图版、升天，定格海报。[关键帧](assets/vfx/execution/atlas/v001/beats.jpg)。用户放弃星图版画语法，留作对照。随后认可"近、远、近"结构，远景改为平面天体加合成光影，用户认可风格，漩涡改为右倾隧道已确认，[粗剪 structure/v005](assets/vfx/execution/structure/v005/cut.mp4) 统一碎屏画风、放大敌人；[structure/v006](assets/vfx/execution/structure/v006/cut.mp4) 抬眼特写改用 H3 视频，待确认。此前改试[固定远景剪影](assets/vfx/execution/wide/v001/wide.mp4)。战场碎开直接露出漩涡星空，龙娘悬浮、开天、坠地，始终保持同一机位。[抽帧](assets/vfx/execution/wide/v001/story.jpg) · [慢放](assets/vfx/execution/wide/v001/slow.mp4) · [制作记录](docs/11-battle-vfx.md#execution)。试剪待确认，尚未接入游戏。
-
-旧路线留作对照。[平视起手](assets/vfx/execution/swing/v005/opening.mp4) · [起手脚本](docs/21-execution-opening.md) · [三段分镜](docs/20-execution-storyboard.md) · [五段试剪](assets/vfx/execution/cut/v001/full.mp4)。
+处决设计全部重新开放。历版只供对照，没有已认可的方案或局部设计。用户反馈 structure/v007 除蓄势挥剑外，其余部分都很突兀。蓄势挥剑也未定稿。 [最近试剪](assets/vfx/execution/structure/v007/cut.mp4) · [历版记录](docs/11-battle-vfx.md#execution)
 
 **[0.2.43 普通包](assets/game/0.2.43/GPTRegent-0.2.43.zip)已安装。** 储君能量提示与牌面共用金色图标，星位序列和霸权已离线实测。 储君缩小时，化龙和复归的人形跟随缩小，白龙坠击与吐息保持正常比例。[十二组实机对照](assets/game/0.2.41/shrink.jpg)。
 
