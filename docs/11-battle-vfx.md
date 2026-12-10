@@ -12,6 +12,47 @@
 下文的逐牌分组、常驻候选和结算清单保留供后续更新参考。与本节冲突时以本节为准。
 
 <a id="execution"></a>
+**处决方向重定（2026-12-10，用户决定）**：主角必须是储君本人。画风与整个模组一致，即平面画风的天体和龙，不另起画风。唯一确定喜欢的体验是黑环布德奇冥开天（references/end-animation/heolstor.mp4），但它是远景，与"本人为主角"看似矛盾，尚未解决。
+
+**抬眼特写 glance/v001 与粗剪 structure/v006，待确认** · [粗剪](../assets/vfx/execution/structure/v006/cut.mp4) · [抽帧](../assets/vfx/execution/structure/v006/beats.jpg) · [H3 原片](../assets/vfx/execution/glance/v001/source.mp4) · [原片抽帧](../assets/vfx/execution/glance/v001/beats.jpg) · [首帧](../assets/vfx/execution/glance/v001/start.png)。用户选择特写用视频模型，先试一镜。首帧由 `node tools/vfx/execution-glance-start.mjs` 合成：atlas/v001 glance 抠绿，叠在 wide/v005 第 30 帧洞口右上星轨的放大虚化局部上，无日蚀，1792×1024。本机 ComfyUI（Comfy Desktop 安装目录下 `.venv` 的 Python 启动 main.py，`--base-directory F:\Comfy-Desktop\ComfyUI-Shared --port 8188`）H3 INT8 加 Turbo 8 步，沿用 swing/v005 的工作流和种子，时长 3 秒，无尾帧，耗时 148.90 秒，896×512、24 fps、73 帧。提示词和 API 工作流见同目录 prompt.txt、api.json。文件实测：画风、角、发饰、披肩纹样基本保持；发丝和耳坠持续飘动；约第 12 帧眨眼，睁眼后近侧眼中出现金色四芒星并保持到结尾，背景星轨间偶有四芒星闪烁；抬下巴幅度很小；眼下偶尔出现一道类似泪痕的细线；首帧即被轻微重新取景。structure/v006 在 v005 上把抬眼换成原片零基 6–59 帧，按 30 fps 播放，放大到 1280×720，共 289 帧。定格仍是 style/v002 静帧，背景带日蚀光环。运行 `node tools/vfx/execution-structure-v001.mjs --v006` 重建。
+
+**远景 wide/v005 与粗剪 structure/v005，待确认** · [粗剪](../assets/vfx/execution/structure/v005/cut.mp4) · [抽帧](../assets/vfx/execution/structure/v005/beats.jpg) · [远景单独](../assets/vfx/execution/wide/v005/wide.mp4) · [远景三分之一速](../assets/vfx/execution/wide/v005/slow.mp4) · [远景关键帧](../assets/vfx/execution/wide/v005/story.jpg)。用户确认 wide/v004 的隧道漩涡，要求继续往下做。wide/v005 在 v004 上处理已知问题（文件实测）：起手前移到 53 帧，沿用 opening/v001 的碎块和实时 Spine 待机（rig/v021 与星象仪），战场碎开后直接露出同一片隧道夜空，与远景同一画风；敌人放大到 2 倍、移到 (1030,616)，天光柱加宽到 160 px，碎片增至 120 片并加大；153–154 帧的整帧反色改为双色闪帧：亮处奶白、其余墨色，第二帧黑白对调，她在裂口里保持剪影；水面倒影随深度淡出，削弱裂口左下的楔形。共 143 帧（53–195）。structure/v005 的碎屏取 wide/v005 前 23 帧，远景取其后 120 帧，共 267 帧。仍未处理：两段特写是静帧推镜，没有动作；特写背景是 style/v002 带日蚀光环的圣所夜空，与远景已去掉的日蚀不一致。运行 `node tools/vfx/execution-wide-v005.mjs` 后再运行 `node tools/vfx/execution-structure-v001.mjs --v005`。
+
+**隧道漩涡 wide/v004 与粗剪 structure/v004，用户确认漩涡** · [粗剪](../assets/vfx/execution/structure/v004/cut.mp4) · [抽帧](../assets/vfx/execution/structure/v004/beats.jpg) · [远景单独](../assets/vfx/execution/wide/v004/wide.mp4) · [远景三分之一速](../assets/vfx/execution/wide/v004/slow.mp4) · [远景关键帧](../assets/vfx/execution/wide/v004/story.jpg) · [与原图对照](../assets/vfx/execution/wide/v004/compare.jpg)。用户认可 wide/v003 的风格，要求漩涡复刻布德奇冥原图的右倾隧道，去掉中间日蚀。wide/v004 只改漩涡（文件实测）：洞口在右侧 (872,418)，下沿贴地平线；每圈按深度在洞口与左下 (400,540) 之间插值圈心，半径 18–1150，越近越扁度越小、倾斜 -0.3 rad，所以右侧洞壁被压紧、左侧洞壁展开；星轨改为 1700 条短划；洞口外一圈亮紫洞壁，向内四档逐渐变暗，不留硬边；洞内星轨不被金光染色。光影、机位、节奏同 v003。structure/v004 只替换远景段，共 267 帧。v003 的已知问题均未处理。运行 `node tools/vfx/execution-wide-v004.mjs` 后再运行 `node tools/vfx/execution-structure-v001.mjs --v004`，单帧可用 `--still N`。
+
+**光影远景 wide/v003 与粗剪 structure/v003，用户认可风格** · [粗剪](../assets/vfx/execution/structure/v003/cut.mp4) · [抽帧](../assets/vfx/execution/structure/v003/beats.jpg) · [远景单独](../assets/vfx/execution/wide/v003/wide.mp4) · [远景三分之一速](../assets/vfx/execution/wide/v003/slow.mp4) · [远景关键帧](../assets/vfx/execution/wide/v003/story.jpg) · [v001/v002/v003 对照](../assets/vfx/execution/wide/v003/compare.jpg)。用户反馈 wide/v002 平面化后失去纵深和"黑夜里金光乍泄"的震撼。Claude 建议把作画与摄影分开：形状仍为 v002 的硬边平涂，光影交给合成层。wide/v003 改动（文件实测）：开裂前天空压到近黑，星轨按隧道透视分布，越远越细越暗，圆心随距离下移；挥剑后金色沿裂口按距离逐档染开星轨，范围随时间扩大；裂口以金为主、白芯收窄；合成层加沿裂口的透射光、阈值暖色辉光（只取亮部，半分辨率与四分之一分辨率两层模糊）、98–103 帧横向光条和暗角；她与敌人在辉光之后绘制，逆光下保持纯黑剪影。机位、节奏与帧号同 v002。structure/v003 只替换远景段，共 267 帧。已知问题（未改）：开头碎屏仍为 wide/v001 辉光天空；敌人偏小；特写仍为静帧；反色帧偏生硬；裂口左下水面倒影呈楔形。运行 `node tools/vfx/execution-wide-v003.mjs` 后再运行 `node tools/vfx/execution-structure-v001.mjs --v003`。
+
+**平面远景 wide/v002 与粗剪 structure/v002，待确认** · [粗剪](../assets/vfx/execution/structure/v002/cut.mp4) · [抽帧](../assets/vfx/execution/structure/v002/beats.jpg) · [远景单独](../assets/vfx/execution/wide/v002/wide.mp4) · [远景三分之一速](../assets/vfx/execution/wide/v002/slow.mp4) · [远景关键帧](../assets/vfx/execution/wide/v002/story.jpg)。用户认可"近、远、近"结构，要求把远景重画成模组的平面天体画风。wide/v002 沿用 wide/v001 的机位、她的位置和挥剑节奏（帧号 76–195），全部硬边分档平涂，不用辉光渐变：靛蓝天空四档台阶，星轨为三档色弧段，主层每秒 3°、副层 6°，漩涡中心改为日蚀黑盘细金环，远处残柱与近景圣所呼应。挥剑后裂口为紫、金、奶白、白四层透镜，附近星轨转为金色并加速。新增敌人剪影站在右侧水面，148 帧天光沿裂口直落，153–154 帧反色加震动，敌人碎成黑金三角片，水面横光与涟漪扩开。她始终悬停不动。structure/v002 只替换远景段，共 267 帧。已知问题：开头碎屏仍露出 wide/v001 的辉光天空；敌人在地平线附近偏小；特写仍为静帧。运行 `node tools/vfx/execution-wide-flat.mjs` 后再运行 `node tools/vfx/execution-structure-v001.mjs --v002`。
+
+**结构粗剪 structure/v001，用户认可结构** · [粗剪](../assets/vfx/execution/structure/v001/cut.mp4) · [抽帧](../assets/vfx/execution/structure/v001/beats.jpg)。Claude 提议用"近、远、近"化解矛盾：远景表现她最强的一刻，前后各一个短特写交代是她和她的意图。只用现有素材验证结构，画风与细节不作数：战场碎开取 wide/v001 0–22 帧，近景抬眼为 atlas/v001 glance 抠像叠 style/v002 I 夜空约 1 秒，远景开天取 wide/v001 76–175 帧，两帧白后接 style/v002 I 定格 3 秒。共 247 帧。远景仍是辉光画风，没有敌人和命中，特写是静帧推镜。运行 `node tools/vfx/execution-structure-v001.mjs` 重建。
+
+### 处决 · 君临
+
+**reign/v001 关键帧，暂停**。用户反馈：4 是右眼但画面右侧空着，7 披肩画错，日蚀光环变陨石的设计不行。用户收回"君王的从容与力量"这一气质设定，先重新想清楚要什么内容和风格 · · [分镜板](../assets/vfx/execution/reign/v001/board.jpg) · 关键帧 [脚](../assets/vfx/execution/reign/v001/keys/k2-feet.png)、[掌心](../assets/vfx/execution/reign/v001/keys/k3-palm.png)、[眼](../assets/vfx/execution/reign/v001/keys/k4-eye.png)、[龙](../assets/vfx/execution/reign/v001/keys/k5-dragon.png)、[定格](../assets/vfx/execution/reign/v001/keys/k7-hold.png)。
+
+曾定为展现君王的从容与力量，后由用户收回。设计原则（Claude 提案）是她的动作越小，世界的反应越大。
+
+制作思路来自拆 Claude 两段 a.ogv：均为 1080p30 带音轨的多镜头快切，每镜 0.3–0.7 秒只做一个动作，靠硬切避开动作连续性。本方案同样逐镜出关键帧、逐镜图生视频再硬切，敌人与命中由引擎绘制。镜头：1 远（引擎，沿用战场碎开起手）0.6 秒，2 鞋跟落水涟漪 0.5 秒，3 垂眼合拢星象仪 0.8 秒，4 抬眼瞳孔星芒 0.4 秒，5 随手下挥、白龙睁眼、日蚀拉成坠星 0.9 秒，6 命中（引擎）约 1.3 秒，7 转身定格可循环。
+
+五张关键帧由 Codex ImageGen 参考角色 v002、atlas/v001 抬眼图、style/v002 I 和白龙 v012 生成，1536×1024，分镜板裁中间 16:9。已知问题：眼特写瞳孔呈盾形、星芒偏小；龙镜头的坠星轨迹朝右上而非下落；定格的转身幅度不大。尚未做视频。运行 `node tools/vfx/execution-reign-board.mjs` 重排分镜板。
+
+### 处决 · 敕封星图
+
+**atlas/v001，留作对照**。用户认可平面感，但决定放弃星图、版画语法，牌面与特效已以真实天体、星空和龙为主。处决改为展现君王的从容与力量，并保留人物特写和动作 · · [试剪](../assets/vfx/execution/atlas/v001/atlas.mp4) · [三分之一速](../assets/vfx/execution/atlas/v001/slow.mp4) · [关键帧](../assets/vfx/execution/atlas/v001/beats.jpg) · 人物原图 [抬眼](../assets/vfx/execution/atlas/v001/source/glance.png)、[定格](../assets/vfx/execution/atlas/v001/source/hold.png)。
+
+概念：储君不打碎敌人，而是把它测绘进星表，变成天上的一个新星座。语法借 17 世纪铜版星图：排线代替网点，墨藏青、羊皮纸、金箔加一点紫，全部硬边。30 fps 共 216 帧，前 118 帧为演出，之后为可循环定格。
+
+| 帧 | 内容 |
+|---|---|
+| 0–24 | 战斗截图从她脚下转成铜版排线，金色前沿扩散，星图网、图框、刻度和拉丁图题依次画出。顶栏和手牌区变成页边空白。 |
+| 20–56 | 斜框插入抬眼近景，暗底放射线，眼神一闪。人物唯一的表演，没有手部动作。 |
+| 56–81 | 镜头推近敌人至 2.5 倍。瞄准刻度环、八颗星点依次落下，金线连成星座，引线标出星名。 |
+| 82–85 | 一道金线两帧划过整版，接两帧反色和逐帧震动表。 |
+| 86–122 | 放射光，图版沿斜线张开露出深空，敌人的白线雕版剥落，星座升到右上天位，刻度环与星名落定。 |
+| 118 起 | 定格海报：她托着掌心星偏左，身后星盘缓转，虚线弧连到新星座，右下为结算图框。 |
+
+素材与实测：两张人物图由 Codex 内置 ImageGen 参考角色 v002 和 ending/v003 生成，纯绿底由脚本抠像，其余全部由脚本从 0.2.32 实机截图 empty.png 画出。排线每帧按镜头逐像素重算，放大时分级加密，可直接改写成 Godot shader。敌人轮廓目前按颜色从截图里抠，游戏内应改用有无敌人两张截图相减。星名 SCARABAEVS、编号和拉丁文字均为占位。未接入游戏，未做声音。运行 `node tools/vfx/execution-atlas-v001.mjs` 重建，`--boards` 只出关键帧，`--still N` 出单帧。
+
 ### 处决 · 固定远景剪影
 
 **wide/v001，待确认** · [试剪](../assets/vfx/execution/wide/v001/wide.mp4) · [抽帧](../assets/vfx/execution/wide/v001/story.jpg) · [三分之一速](../assets/vfx/execution/wide/v001/slow.mp4) · [本地参考逐帧](../references/end-animation/heolstor-study.html)。
