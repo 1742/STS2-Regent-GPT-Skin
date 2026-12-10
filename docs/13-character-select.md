@@ -4,7 +4,7 @@
 
 ## 0.2.39 动态选人已安装
 
-[实机录像](../assets/game/0.2.39/select.mp4) · [七格截图](../assets/game/0.2.39/full-row.png) · [重选](../assets/game/0.2.39/reselect.png) · [普通包](../assets/game/0.2.39/GPTRegent-0.2.39.zip)
+[实机录像](../assets/game/0.2.39/select.mp4) · [七格截图](../assets/game/0.2.39/full-row.png) · [重选](../assets/game/0.2.39/reselect.png)
 
 用户选定 v014。选人沿用铜橙头像和锁定剪影。[导出脚本](../tools/game/select-animated.cjs)与预览共用八件坐标和着色器，游戏实时绘制，保留外层转场调色和透明度，无星座热点。完整构建已更新。此次从 0.2.36 基包增量生成 PCK，逐项校验 2822 个条目，普通 DLL 沿用原版发布 DLL。安装后三文件 SHA-256 相符，旧包备份在 .godot/game-build/before-039-sanctuary。
 
@@ -40,7 +40,7 @@ Godot 4.5.1 独立场景预览，尚未安装。沿用 v011 的六秒悬浮和�
 
 ## 0.2.38 与 v010 拆件初稿
 
-[实机](../assets/game/0.2.38/full-row.png) · [缩放对照](../assets/game/0.2.38/compare.png) · [普通包](../assets/game/0.2.38/GPTRegent-0.2.38.zip)
+[实机](../assets/game/0.2.38/full-row.png) · [缩放对照](../assets/game/0.2.38/compare.png)
 
 以 v009 A 人物可见边界中心为锚点缩至 95%，空景和水线固定，重新计算倒影。1280×720 下角尖距顶约 27 px，尾巴仍有一段在头像栏后。游戏用 v010/source.png 静态图。沿用 0.2.37 的普通 DLL，从 0.2.36 基包增量重建并校验 2806 项。独立离线档 40004 的 run-20261209-030836 验证切换、重选和临时显示七格。安装后三文件摘要一致，备份在 `.godot/game-build/before-038-scale`。
 
@@ -52,7 +52,7 @@ Godot 4.5.1 独立场景预览，尚未安装。沿用 v011 的六秒悬浮和�
 
 ## 0.2.37 静态接入
 
-[完整七格](../assets/game/0.2.37/full-row.png) · [锁定状态](../assets/game/0.2.37/unselected.png) · [再次选中](../assets/game/0.2.37/reselect.png) · [普通包](../assets/game/0.2.37/GPTRegent-0.2.37.zip)
+[完整七格](../assets/game/0.2.37/full-row.png) · [锁定状态](../assets/game/0.2.37/unselected.png) · [再次选中](../assets/game/0.2.37/reselect.png)
 
 - [场景](../tools/game/select-static.tscn)覆盖储君背景，直接显示 v009 A-source。用屏幕 UV 保持 16:9 原构图，避开外层二次放大。其他比例预设窄屏偏右裁切，宽屏延展两侧景物。保留游戏信息面板和切换逻辑。当前无动画和星座热点。
 - [导出](../tools/game/select-static.cjs)使用铜橙定稿，按绿色原稿的轮廓生成锁定剪影。完整构建已更新 build.ps1 和 pack.gd。本机旧特效缓存不全，本次由 Godot 4.5.1 导入新增资源后，以 [增量工具](../tools/game/select-increment.cjs) 从 0.2.36 PCK 新增场景、三组导入映射与纹理。逐项比对 2799 个原条目和 7 个新增条目。普通包与测试包共用同一 PCK，普通 DLL 不含测试入口。安装后三文件 SHA-256 一致。回退包在 `.godot/game-build/before-037-select`。

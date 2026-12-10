@@ -8,7 +8,7 @@
 
 ## 当前状态 · 2026-12-10
 
-**[0.2.43 普通包](assets/game/0.2.43/GPTRegent-0.2.43.zip)已安装。** 储君能量提示与牌面共用金色图标，星位序列和霸权已离线实测。 储君缩小时，化龙和复归的人形跟随缩小，白龙坠击与吐息保持正常比例。[十二组实机对照](assets/game/0.2.41/shrink.jpg)。
+**0.2.43 记录。** 储君能量提示与牌面共用金色图标，星位序列和霸权已离线实测。 储君缩小时，化龙和复归的人形跟随缩小，白龙坠击与吐息保持正常比例。[十二组实机对照](assets/game/0.2.41/shrink.jpg)。
 
 [商店和篝火](docs/12-room-poses.md)人物各缩小 10%，[帝皇蟹战斗](docs/09-game.md)跟随原版转身。单人离线验证通过，真实联机待测。
 
@@ -22,115 +22,115 @@
 
 选人背景 [领主 v002 四稿](design/select/background/v002/compare.png) 参考角色设定 v001，改用碎星剑，探索加冕台、王城、阵前和日蚀圣所。[无界面对照](design/select/background/v002/art.png) · [深夜观星室 v001](design/select/background/v001/preview.png) 留作对照。均为静态构图候选，界面为近似叠图，尚未选定或接入。运行 `node design/select/preview.cjs` 重建本地对照图。
 
-0.2.36 战斗界面 v005 已接入日落月升结束键、太阳抽牌堆、月牙弃牌堆和旋转消耗堆。[实机](assets/game/0.2.36/two.png) · [动图](assets/game/0.2.36/spin.gif) · [普通包](assets/game/0.2.36/GPTRegent-0.2.36.zip) · [实测](docs/09-game.md#piles-036)
+0.2.36 战斗界面 v005 已接入日落月升结束键、太阳抽牌堆、月牙弃牌堆和旋转消耗堆。[实机](assets/game/0.2.36/two.png) · [动图](assets/game/0.2.36/spin.gif) · [实测](docs/09-game.md#piles-036)
 
 0.2.35 将 Sol 和 Luna 费用角标简化为无天体的六瓣环，战斗计数器不变。[手牌对照](assets/game/0.2.35/compare.png) · [实测](docs/09-game.md#costs-035)
 
-0.2.34 储君卡框选 B 香槟金，费用角标用 Sol 和 Luna 六瓣星环。单人实测覆盖双费用、零费和星辉 X 费。[六张卡](assets/game/0.2.34/cards.png) · [手牌](assets/game/0.2.34/hand.png) · [普通包](assets/game/0.2.34/GPTRegent-0.2.34.zip) · [接入记录](docs/09-game.md#frames-034)
+0.2.34 储君卡框选 B 香槟金，费用角标用 Sol 和 Luna 六瓣星环。单人实测覆盖双费用、零费和星辉 X 费。[六张卡](assets/game/0.2.34/cards.png) · [手牌](assets/game/0.2.34/hand.png) · [接入记录](docs/09-game.md#frames-034)
 
 0.2.33 统一了卡牌正文的能量和星星图标。[三张实机截图](assets/game/0.2.33/cards.png) · [接入记录](docs/09-game.md#inline-033)
 
-[三版对照](assets/game/0.2.32/compare.png) · [实机动图](assets/game/0.2.32/counters.gif) · [录像](assets/game/0.2.32/combat.mp4) · [普通包](assets/game/0.2.32/GPTRegent-0.2.32.zip) · [实现与验证](docs/09-game.md#counters-032)
+[三版对照](assets/game/0.2.32/compare.png) · [实机动图](assets/game/0.2.32/counters.gif) · [录像](assets/game/0.2.32/combat.mp4) · [实现与验证](docs/09-game.md#counters-032)
 
 0.2.31 计数器试用 v002 B 掌心星象仪去底部计数点版（v007），留作对照。
 
-[三版对照](assets/game/0.2.31/compare.png) · [实机动图](assets/game/0.2.31/counters.gif) · [录像](assets/game/0.2.31/combat.mp4) · [普通包](assets/game/0.2.31/GPTRegent-0.2.31.zip) · [实现与验证](docs/09-game.md#counters-031)
+[三版对照](assets/game/0.2.31/compare.png) · [实机动图](assets/game/0.2.31/counters.gif) · [录像](assets/game/0.2.31/combat.mp4) · [实现与验证](docs/09-game.md#counters-031)
 
 0.2.30 日地双盘 v006 试调亮度、大小和位置，保留 v004 A 两个纵环。720p 下放大 22%，太阳中心右移 20 px。单人实测通过，留作对照。
 
-[原版与两版实机对照](assets/game/0.2.30/compare.png) · [录像](assets/game/0.2.30/combat.mp4) · [普通包](assets/game/0.2.30/GPTRegent-0.2.30.zip) · [测量记录](docs/09-game.md#counters-030)
+[原版与两版实机对照](assets/game/0.2.30/compare.png) · [录像](assets/game/0.2.30/combat.mp4) · [测量记录](docs/09-game.md#counters-030)
 
 0.2.29 能量和星星计数器采用 v004 A 日地双盘，保留两个纵环。独立离线档已验证出牌、得星、归零和多位数显示。卡牌费用图标未改。
 
-[实机动图](assets/game/0.2.29/counters.gif) · [完整录像](assets/game/0.2.29/combat.mp4) · [四种读数](assets/game/0.2.29/states.png) · [普通包](assets/game/0.2.29/GPTRegent-0.2.29.zip) · [实现与验证](docs/09-game.md#counters-029)
+[实机动图](assets/game/0.2.29/counters.gif) · [完整录像](assets/game/0.2.29/combat.mp4) · [四种读数](assets/game/0.2.29/states.png) · [实现与验证](docs/09-game.md#counters-029)
 
 0.2.28 [v001 C 冷脸头像和 B 龙角星徽](design/ui/v001/selected/preview.png)已接入，单人离线实测通过。[两版侧颜](design/ui/v003/compare.png)留作对照。
 
-[战斗顶栏](assets/game/0.2.28/battle.png) · [地图](assets/game/0.2.28/map.png) · [普通包](assets/game/0.2.28/GPTRegent-0.2.28.zip) · [接入与验证](docs/09-game.md#ui-028)
+[战斗顶栏](assets/game/0.2.28/battle.png) · [地图](assets/game/0.2.28/map.png) · [接入与验证](docs/09-game.md#ui-028)
 
 0.2.27 多人手势选定 v003，离线猜拳和抓取检查通过，真实联机待测。
 
-[手势](assets/game/0.2.27/hands.png) · [抓取](assets/game/0.2.27/grab.png) · [普通包](assets/game/0.2.27/GPTRegent-0.2.27.zip)
+[手势](assets/game/0.2.27/hands.png) · [抓取](assets/game/0.2.27/grab.png)
 
 0.2.26 已接入商店 v002 托肘思考、篝火 v001 坐姿取暖和四种多人手势。已在离线档检查场景和原生手势节点，真实联机待测。
 
-[实机片段](assets/game/0.2.26/rooms.mp4) · [三幕光照](assets/game/0.2.26/light.png) · [手势](assets/game/0.2.26/hands.png) · [实现与验证](docs/12-room-poses.md) · [普通包](assets/game/0.2.26/GPTRegent-0.2.26.zip)
+[实机片段](assets/game/0.2.26/rooms.mp4) · [三幕光照](assets/game/0.2.26/light.png) · [手势](assets/game/0.2.26/hands.png) · [实现与验证](docs/12-room-poses.md)
 
 0.2.25 用户选定待机清晰度 C。七类出牌和虚空形态无翼施法在自然收尾时对齐实时待机与星象仪。全动作、虚空形态、迫降与下砸、星尘四轮单人检查通过。放大后实时细线仍稍软。
 
-[半速对照](docs/idle-actions.mp4) · [逐项截图](docs/idle-actions.png) · [特殊动作](docs/idle-special.png) · [实测记录](docs/09-game.md#returns-live) · [普通包](assets/game/0.2.25/GPTRegent-0.2.25.zip)
+[半速对照](docs/idle-actions.mp4) · [逐项截图](docs/idle-actions.png) · [特殊动作](docs/idle-special.png) · [实测记录](docs/09-game.md#returns-live)
 
 0.2.24 虚空形态接入[星翼 v001](docs/11-battle-vfx.md#void-wings)，保留两侧星尘。形态中施放能力牌时展开同一对翼。每对亮星表示一次免费出牌，最多显示四对。第一版确定的战斗特效均已接入。
 
-[实战动图](assets/game/0.2.24/wings.gif) · [完整录像](assets/game/0.2.24/combat.mp4) · [实测记录](docs/09-game.md#void-live) · [普通包](assets/game/0.2.24/GPTRegent-0.2.24.zip)
+[实战动图](assets/game/0.2.24/wings.gif) · [完整录像](assets/game/0.2.24/combat.mp4) · [实测记录](docs/09-game.md#void-live)
 
 0.2.23 [超质量体 v003 · 聚岩坍缩](docs/11-battle-vfx.md#supermassive)已接入。岩球持续吸收碎岩，缩成小黑洞后炸开。单人实测四组均为单次命中，保留原版结算，爆炸比扣血晚约 0.24 秒。
 
-[实战动图](assets/game/0.2.23/mass.gif) · [完整录像](assets/game/0.2.23/combat.mp4) · [实测记录](docs/09-game.md#mass-live) · [普通包](assets/game/0.2.23/GPTRegent-0.2.23.zip)
+[实战动图](assets/game/0.2.23/mass.gif) · [完整录像](assets/game/0.2.23/combat.mp4) · [实测记录](docs/09-game.md#mass-live)
 
 0.2.22 [星尘 v001 · 背后逐星飞射](docs/11-battle-vfx.md#stardust)从第二发起使用实时握拳骨骼，呼吸、眨眼、头发、衣摆和尾巴继续播放。双敌 50 段和提前清场已实测。
 
-[角色放大对比，左旧右新](assets/game/0.2.22/compare.gif) · [50 段实录](assets/game/0.2.22/stardust-50.mp4) · [实测记录](docs/09-game.md#stardust-live) · [普通包](assets/game/0.2.22/GPTRegent-0.2.22.zip)
+[角色放大对比，左旧右新](assets/game/0.2.22/compare.gif) · [50 段实录](assets/game/0.2.22/stardust-50.mp4) · [实测记录](docs/09-game.md#stardust-live)
 
 超质量体离线稿保留较长蓄势，可切回 v002 地爆天星。[交互预览](design/GPT-supermassive-v003.html) · [三档对照](assets/vfx/supermassive/v003/growth.gif)
 
 [月面射击 v003 A 贯穿月环](docs/11-battle-vfx.md#lunar)已接入，银紫月面按实际攻击连射。零段、单段、升级四段和提前击杀通过离线实测。
 
-[四段实机动图](assets/game/0.2.20/lunar.gif) · [半速](assets/game/0.2.20/slow.mp4) · [完整实录](assets/game/0.2.20/combat.mp4) · [普通包](assets/game/0.2.20/GPTRegent-0.2.20.zip) · [实测记录](docs/09-game.md)
+[四段实机动图](assets/game/0.2.20/lunar.gif) · [半速](assets/game/0.2.20/slow.mp4) · [完整实录](assets/game/0.2.20/combat.mp4) · [实测记录](docs/09-game.md)
 
 [辐射 v001 脉冲星](docs/11-battle-vfx.md#radiate)沿用恒星脉冲 v003 的波面和残影，可[切换中心与段数](design/GPT-radiate-v001.html)。已选定并接入，按实际攻击逐波触发。
 
 **0.2.19** 七星落点在敌人脚下附近前后错开，保持七段节奏。 [七星 v006 七轨落星](docs/11-battle-vfx.md#seven-stars)按实际攻击落星，后一击震碎前一簇。已验证双敌、升级、途中击杀及提前结束。
 
-[实机动图](assets/game/0.2.19/seven.gif) · [完整实录](assets/game/0.2.19/combat.mp4) · [半速](assets/game/0.2.19/slow.mp4) · [普通包](assets/game/0.2.19/GPTRegent-0.2.19.zip) · [实测记录](docs/09-game.md)
+[实机动图](assets/game/0.2.19/seven.gif) · [完整实录](assets/game/0.2.19/combat.mp4) · [半速](assets/game/0.2.19/slow.mp4) · [实测记录](docs/09-game.md)
 
 两张仆从攻击已接入[白星 Dot 俯冲](docs/11-battle-vfx.md#minion-study)。仆从捐躯沿用通用格挡。三张号令沿用响指，其他技能、能力和被动不追加特效。已接入内容保留。见[第一版范围](docs/11-battle-vfx.md#first-release)。
 
 **0.2.17 记录。** 辐射已在离线单人验证四段、升级八段、途中击杀和跨回合零段。
 
-[实录](assets/game/0.2.17/combat.mp4) · [八段动图](assets/game/0.2.17/radiate.gif) · [半速](assets/game/0.2.17/slow.mp4) · [普通包](assets/game/0.2.17/GPTRegent-0.2.17.zip) · [实测记录](docs/09-game.md)
+[实录](assets/game/0.2.17/combat.mp4) · [八段动图](assets/game/0.2.17/radiate.gif) · [半速](assets/game/0.2.17/slow.mp4) · [实测记录](docs/09-game.md)
 
 **0.2.15 记录。** 君王之剑接入碎星 v002、暖白铸造 v002、银白出剑 v004 和追踪之刃次元斩 v003。累计铸造 15、30、50、70 时依次增至五剑。剑圣重放保留每次伤害，一次出牌只播一轮拂袖与剑阵。
 
-[实机精选](assets/game/0.2.15/highlights.mp4) · [完整实录](assets/game/0.2.15/combat.mp4) · [普通包](assets/game/0.2.15/GPTRegent-0.2.15.zip) · [实测与回退](docs/09-game.md) · [设计记录](docs/11-battle-vfx.md#blade-study)
+[实机精选](assets/game/0.2.15/highlights.mp4) · [完整实录](assets/game/0.2.15/combat.mp4) · [实测与回退](docs/09-game.md) · [设计记录](docs/11-battle-vfx.md#blade-study)
 
 **0.2.14 记录。** 仅手动打出防御类牌并直接给自己格挡时翻掌。翻掌与天球约在 0.16 秒同步到位。被动、跨回合和自动出牌得盾只播天球。
 
-[左新右旧半速对照](assets/game/0.2.14/compare.gif) · [实战录像](assets/game/0.2.14/combat.mp4) · [普通包](assets/game/0.2.14/GPTRegent-0.2.14.zip) · [实测与回退](docs/09-game.md)
+[左新右旧半速对照](assets/game/0.2.14/compare.gif) · [实战录像](assets/game/0.2.14/combat.mp4) · [实测与回退](docs/09-game.md)
 
 **0.2.13 记录。** 储君实际获得格挡时统一播放天球 v004。主动、被动和跨回合得盾共用，连续触发刷新同一层。铸造与君王之剑独立模型一起规划，本版未改。
 
-[格挡实录](assets/game/0.2.13/combat.mp4) · [连续得盾半速](assets/game/0.2.13/guard.gif) · [普通包](assets/game/0.2.13/GPTRegent-0.2.13.zip) · [实测与回退](docs/09-game.md)
+[格挡实录](assets/game/0.2.13/combat.mp4) · [连续得盾半速](assets/game/0.2.13/guard.gif) · [实测与回退](docs/09-game.md)
 
 **0.2.12 记录。** 决胜一击、王者之拳、王者之踢共用白龙坠击 v011，对准选中的敌人。迫降和下砸仍覆盖敌阵。储君池 32 张攻击牌已接入 27 张。
 
-[六次出牌实录](assets/game/0.2.12/combat.mp4) · [普通包](assets/game/0.2.12/GPTRegent-0.2.12.zip) · [实测与回退](docs/09-game.md)
+[六次出牌实录](assets/game/0.2.12/combat.mp4) · [实测与回退](docs/09-game.md)
 
 **0.2.11 记录。** 霸权和葬送共用[白龙吐息 v007](docs/11-battle-vfx.md#breath)，保留战场背景，不加夜空。储君池 32 张攻击牌已接入 24 张。
 
-[近远敌实录](assets/game/0.2.11/combat.mp4) · [近敌半速](assets/game/0.2.11/breath.gif) · [普通包](assets/game/0.2.11/GPTRegent-0.2.11.zip) · [实测与回退](docs/09-game.md)
+[近远敌实录](assets/game/0.2.11/combat.mp4) · [近敌半速](assets/game/0.2.11/breath.gif) · [实测与回退](docs/09-game.md)
 
 **0.2.10 记录。** 新月长矛和天际钻头共用[螺旋星矛 v007](docs/11-battle-vfx.md#lance)。游戏版试加持续火花和贯穿空间切割。储君池 32 张攻击牌已有 22 张接入特效。
 
-[24 段实录，隐藏展示牌](assets/game/0.2.10/drill24.mp4) · [末击慢放](assets/game/0.2.10/exit-slow.mp4) · [原界面完整实录](assets/game/0.2.10/combat.mp4) · [普通包](assets/game/0.2.10/GPTRegent-0.2.10.zip) · [验证与回退](docs/09-game.md)
+[24 段实录，隐藏展示牌](assets/game/0.2.10/drill24.mp4) · [末击慢放](assets/game/0.2.10/exit-slow.mp4) · [原界面完整实录](assets/game/0.2.10/combat.mp4) · [验证与回退](docs/09-game.md)
 
 **0.2.8 记录。** 星界脉冲和星灭共用[恒星脉冲 v003](docs/11-battle-vfx.md#pulse)。
 
 **0.2.7 记录。** 光子切割与伽马爆破共用[空间切割 v001](docs/11-battle-vfx.md#rift)。轰击手动和跨回合自动打出均使用单颗陨石 v021。
 
-[实战录像](assets/game/0.2.7/combat.mp4) · [伽马爆破半速](assets/game/0.2.7/gamma.gif) · [普通包](assets/game/0.2.7/GPTRegent-0.2.7.zip) · [验证与回退](docs/09-game.md)
+[实战录像](assets/game/0.2.7/combat.mp4) · [伽马爆破半速](assets/game/0.2.7/gamma.gif) · [验证与回退](docs/09-game.md)
 
 **沿用 0.2.6 星光射击。** 用户选定[星光射击 v004](docs/11-battle-vfx.md#starlight)。明耀打击、太阳打击、如此甚好、引导之星、天穹之力已在独立离线档实测。天穹之力一次握掌，按实际段数沿不同轨迹发射。
 
-[游戏实录](assets/game/0.2.6/combat.mp4) · [四发半速](assets/game/0.2.6/quad.gif) · [普通包](assets/game/0.2.6/GPTRegent-0.2.6.zip) · [实测与回退](docs/09-game.md)
+[游戏实录](assets/game/0.2.6/combat.mp4) · [四发半速](assets/game/0.2.6/quad.gif) · [实测与回退](docs/09-game.md)
 
 **沿用 0.2.5 的白龙。** [下砸和迫降共用白龙坠击 v011](docs/11-battle-vfx.md#dragon)。两牌均无夜色，复归直接淡入实时待机。下砸利用原版施法时间入场，保留临时降力量。迫降仍用碎屑填满手牌。
 
-[游戏实录](assets/game/0.2.5/combat.mp4) · [下砸半速](assets/game/0.2.5/crush.gif) · [普通包](assets/game/0.2.5/GPTRegent-0.2.5.zip) · [实测与回退](docs/09-game.md)。普通及升级下砸已在独立离线档验证。联机和快速模式尚未实测。
+[游戏实录](assets/game/0.2.5/combat.mp4) · [下砸半速](assets/game/0.2.5/crush.gif) · [实测与回退](docs/09-game.md)。普通及升级下砸已在独立离线档验证。联机和快速模式尚未实测。
 
 保留 [0.2.2 流星雨 v002](docs/11-battle-vfx.md#shower)。打击、陨星、彗星、碰撞轨迹、轰击共用单颗陨石 v021。防御保留 v004。
 
-**上一版 0.2.0 已确认。** 新版十种主动作均已在单人离线战斗中实测。**[联机仍待实测](docs/09-game.md#multiplayer)**。 [完整录像](assets/game/0.2.0/combat.mp4) · [君王之剑](assets/game/0.2.0/sweep.gif) · [十种动作截图](assets/game/0.2.0/motions.png) · [安装包](assets/game/0.2.0/GPTRegent-0.2.0.zip) · [测试范围和重建](docs/09-game.md)
+**上一版 0.2.0 已确认。** 新版十种主动作均已在单人离线战斗中实测。**[联机仍待实测](docs/09-game.md#multiplayer)**。 [完整录像](assets/game/0.2.0/combat.mp4) · [君王之剑](assets/game/0.2.0/sweep.gif) · [十种动作截图](assets/game/0.2.0/motions.png) · [测试范围和重建](docs/09-game.md)
 
 ### 新版动作选型
 
@@ -160,13 +160,13 @@
 
 ### 历史版本
 
-**0.1.9 · 白色星屑。** 保留 v015 跪姿。人物化为大量白色星屑，向上飞散并逐渐熄灭。普通速度约 3.75 秒。日常动作和攻防特效不变。[实战动图](assets/game/0.1.9/death.gif) · [左旧右新对照](assets/game/0.1.9/compare.mp4) · [完整录像](assets/game/0.1.9/combat.mp4) · [普通安装包](assets/game/0.1.9/GPTRegent-0.1.9.zip) · [实测记录](docs/09-game.md)
+**0.1.9 · 白色星屑。** 保留 v015 跪姿。人物化为大量白色星屑，向上飞散并逐渐熄灭。普通速度约 3.75 秒。日常动作和攻防特效不变。[实战动图](assets/game/0.1.9/death.gif) · [左旧右新对照](assets/game/0.1.9/compare.mp4) · [完整录像](assets/game/0.1.9/combat.mp4) · [实测记录](docs/09-game.md)
 
-**0.1.8 · 暖金粒子。** 储君死亡时松臂、单膝跪地、撑地，随后化为暖金粒子。沿用 v015 裙摆，移除死亡演出的外围星图和光环。日常动作仍用 v010，保留原打击、防御特效和卡面。[实战动图](assets/game/0.1.8/death.gif) · [完整录像](assets/game/0.1.8/combat.mp4) · [普通安装包](assets/game/0.1.8/GPTRegent-0.1.8.zip) · [实测记录](docs/09-game.md)
+**0.1.8 · 暖金粒子。** 储君死亡时松臂、单膝跪地、撑地，随后化为暖金粒子。沿用 v015 裙摆，移除死亡演出的外围星图和光环。日常动作仍用 v010，保留原打击、防御特效和卡面。[实战动图](assets/game/0.1.8/death.gif) · [完整录像](assets/game/0.1.8/combat.mp4) · [实测记录](docs/09-game.md)
 
-**0.1.7 · 受击。** 使用 battle/v012、rig/v010，保留 v007 响指和原有攻防特效。实际掉血时播放受击，完全格挡不触发。连续命中按结算逐次响应。[普通安装包](assets/game/0.1.7/GPTRegent-0.1.7.zip) · [完整实战](assets/game/0.1.7/combat.mp4) · [半速对照](assets/game/0.1.7/slow.gif) · [实测记录](docs/09-game.md) · [本地动作预览](design/GPT-hurt.html)
+**0.1.7 · 受击。** 使用 battle/v012、rig/v010，保留 v007 响指和原有攻防特效。实际掉血时播放受击，完全格挡不触发。连续命中按结算逐次响应。[完整实战](assets/game/0.1.7/combat.mp4) · [半速对照](assets/game/0.1.7/slow.gif) · [实测记录](docs/09-game.md) · [本地动作预览](design/GPT-hurt.html)
 
-**0.1.6 · 储君打击播放 rig/v007 响指**。[安装包](assets/game/0.1.6/GPTRegent-0.1.6.zip) · [实战半速](assets/game/0.1.6/slow.gif) · [近处录像](assets/game/0.1.6/near/combat.mp4) · [远处录像](assets/game/0.1.6/far/combat.mp4) · [实测记录](docs/09-game.md)
+**0.1.6 · 储君打击播放 rig/v007 响指**。[实战半速](assets/game/0.1.6/slow.gif) · [近处录像](assets/game/0.1.6/near/combat.mp4) · [远处录像](assets/game/0.1.6/far/combat.mp4) · [实测记录](docs/09-game.md)
 
 采用 battle/v012 与用户选定的 [v007](assets/character/rig/v007/Spine-v007.zip)。打击播放单次 snap，待机持续，防御只播放原有特效。沿用原版卡面。该版本已由 0.1.7 替换。
 
@@ -180,7 +180,7 @@
 
 **本地动作选型** · [方案 A 抬手敕令四格](assets/character/motion/command/v001/sequence.png) · [逐帧与慢放](design/GPT-command.html) · [制作记录](docs/08-motion.md)。以 v012 抱胸为起点，仅画上半身关键姿势，未拆件、未接入游戏。
 
-**0.1.5 的打击星轨沿用预览曲线，允许卡面短暂遮挡。** [实战录像](assets/game/0.1.5/combat.mp4) · [半速动图](assets/game/0.1.5/slow.gif) · [安装包](assets/game/0.1.5/GPTRegent-0.1.5.zip) · [接入与实测](docs/09-game.md)
+**0.1.5 的打击星轨沿用预览曲线，允许卡面短暂遮挡。** [实战录像](assets/game/0.1.5/combat.mp4) · [半速动图](assets/game/0.1.5/slow.gif) · [接入与实测](docs/09-game.md)
 
 角色使用 [v012 灰紫眼立绘](assets/character/battle/v012/source/idle.png) 和 rig/v006。战斗中只播放 12 秒抱胸待机，沿用原版卡面。近、远目标打击和连续防御已在独立离线局验证。[播放待机](design/GPT-idle.html) · [Spine 拆件包](assets/character/rig/v006/Spine-v006.zip)
 
@@ -200,7 +200,7 @@
 
 [三版立绘对照](assets/character/battle/v005/preview/compare.png)包含 v003 原图、v004 无描边平涂和 v005 平涂细化。后两版为试稿，尚未接入游戏。
 
-旧版 0.1.2 使用 [battle/v003 平视抱胸立绘](assets/character/battle/v003/source/idle.png) 和 rig/v005 的 12 秒待机。已在储君战斗中验证打击和防御期间持续待机。[实机新旧对照](assets/character/rig/v005/combat/compare.png) · [录像](assets/character/rig/v005/combat/combat.mp4) · [安装包](assets/character/rig/v005/combat/GPTRegent-v005.zip) · [接入记录](docs/09-game.md)
+旧版 0.1.2 使用 [battle/v003 平视抱胸立绘](assets/character/battle/v003/source/idle.png) 和 rig/v005 的 12 秒待机。已在储君战斗中验证打击和防御期间持续待机。[实机新旧对照](assets/character/rig/v005/combat/compare.png) · [录像](assets/character/rig/v005/combat/combat.mp4) · [接入记录](docs/09-game.md)
 
 旧版「星陨」打击 v002 与「双弧定星」v001 使用 v005 平视待机。[待机预览](design/GPT-idle.html) · [旧版推掌](design/GPT-idle.html?v=v004) · [08 动作记录](docs/08-motion.md) · [基础特效](docs/02-celestial-art.md)
 

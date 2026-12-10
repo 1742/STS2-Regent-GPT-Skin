@@ -1,10 +1,12 @@
 # 储君实战接入
 
+历史 Mod 安装包和本地回退备份已移出工作区。下方旧版本段落中的回退路径为当时记录。
+
 ## 0.2.48 · 调整三张手牌表情
 
 王国资产由得意坏笑改为星眸，创世纪由星眸改为神性觉醒，月面射击由神性觉醒改为暗面。其余 23 张保持不变。尺寸和触发沿用 0.2.47。
 
-[实机截图](../assets/game/0.2.48/overview.jpg)。独立离线档 40004，run-20261210-124121 验证 26 张触发牌和两张不触发对照。普通包已安装，三文件哈希一致。备份 .godot/game-build/before-048-faces。
+[实机截图](../assets/game/0.2.48/overview.jpg)。独立离线档 40004，run-20261210-124121 验证 26 张触发牌和两张不触发对照。[0.2.48 普通构建](../.godot/game-build/hover-skin/GPTRegent/)的清单、DLL 与 PCK 已与游戏安装目录核对，哈希一致。
 
 ## 0.2.47 · 悬停框缩放
 
@@ -176,7 +178,7 @@
 <a id="returns-live"></a>
 ## 0.2.25 · 出牌收尾与待机清晰度
 
-[半速实战对照](idle-actions.mp4) · [切换前后逐项截图](idle-actions.png) · [特殊动作](idle-special.png) · [普通包](../assets/game/0.2.25/GPTRegent-0.2.25.zip)
+[半速实战对照](idle-actions.mp4) · [切换前后逐项截图](idle-actions.png) · [特殊动作](idle-special.png)
 
 用户选定 C。实时 Spine 普通材质保留 Mipmaps，采样偏移 −0.8，保留顶点颜色和透明度。只改 DLL 和版本信息，沿用 0.2.24 的 PCK。七类出牌自然结束时对齐身体、掌心挂点和环角度，按各自源帧接续。序列的绘制原点均比打包锚点低 2 个预览像素，运行时修正贴图偏移。出牌时长、命中和打断规则不变。
 
@@ -223,7 +225,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 <a id="void-live"></a>
 ## 0.2.24 · 虚空形态星翼 v001
 
-[实战节选](../assets/game/0.2.24/wings.gif) · [完整实录](../assets/game/0.2.24/combat.mp4) · [事件](../assets/game/0.2.24/events.txt) · [检查结果](../assets/game/0.2.24/regression.txt) · [普通包](../assets/game/0.2.24/GPTRegent-0.2.24.zip)
+[实战节选](../assets/game/0.2.24/wings.gif) · [完整实录](../assets/game/0.2.24/combat.mp4) · [事件](../assets/game/0.2.24/events.txt) · [检查结果](../assets/game/0.2.24/regression.txt)
 
 2026-12-08，游戏 0.114.0，单人普通速度，独立离线档 40004。设置 `GPT_REGENT_VOID=1` 运行 `tools/game/smoke.ps1 -TestFolder void-test`。测试包补牌、补能、调整敌人生命，最后主动移除能力检查清理。最终 run-20261208-163441 采样 1712 帧，42.786 秒，1280×720，无声。普通包不含测试入口，已安装并核对三个文件的 SHA-256。
 
@@ -243,7 +245,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 <a id="mass-live"></a>
 ## 0.2.23 · 超质量体 v003 聚岩坍缩
 
-[半速实录](../assets/game/0.2.23/mass.gif) · [完整实录](../assets/game/0.2.23/combat.mp4) · [事件](../assets/game/0.2.23/events.txt) · [检查结果](../assets/game/0.2.23/regression.txt) · [普通包](../assets/game/0.2.23/GPTRegent-0.2.23.zip)
+[半速实录](../assets/game/0.2.23/mass.gif) · [完整实录](../assets/game/0.2.23/combat.mp4) · [事件](../assets/game/0.2.23/events.txt) · [检查结果](../assets/game/0.2.23/regression.txt)
 
 2026-12-08，游戏 0.114.0，独立离线档 40004，单人普通速度，1280×720。最终 run-20261208-160215 采样 525 帧，13.107 秒，无声。测试包向手牌加入超质量体，另向弃牌堆生成牌，走原版出牌队列。每次检查敌方伤害记录恰好一条、另一敌人生命不变、耗能 1、特效清理和待机恢复。
 
@@ -263,7 +265,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 <a id="stardust-live"></a>
 ## 0.2.22 · 星尘持续握拳
 
-[角色对比，左旧右新](../assets/game/0.2.22/compare.mp4) · [动图](../assets/game/0.2.22/compare.gif) · [50 段实录](../assets/game/0.2.22/stardust-50.mp4) · [完整实录](../assets/game/0.2.22/combat.mp4) · [骨骼采样](../assets/game/0.2.22/grip.csv) · [断言](../assets/game/0.2.22/regression.txt) · [普通包](../assets/game/0.2.22/GPTRegent-0.2.22.zip)
+[角色对比，左旧右新](../assets/game/0.2.22/compare.mp4) · [动图](../assets/game/0.2.22/compare.gif) · [50 段实录](../assets/game/0.2.22/stardust-50.mp4) · [完整实录](../assets/game/0.2.22/combat.mp4) · [骨骼采样](../assets/game/0.2.22/grip.csv) · [断言](../assets/game/0.2.22/regression.txt)
 
 0.2.21 连射时锁住整张攻击帧。新版沿用 v028 握碎星象仪，第二发起显示实时 Spine。轨道 0 播放原待机，轨道 1 只覆盖施法臂旋转和手型。握拳与 v028 共用手部绘制函数。隐藏 Spine 会暂停更新，因此起手时透明预播并对齐待机相位，避免切换时闪现摊掌。结束后手臂复位、松拳，星象仪淡入。单发和其他牌保留原路径。新握拳附件由 tools/game/atlas.mjs 生成，升级时需要同时更新 DLL 和 PCK。
 
@@ -274,7 +276,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 <a id="stardust"></a>
 ## 0.2.21 · 星尘 v001 背后逐星飞射
 
-[50 段实录](../assets/game/0.2.21/stardust-50.mp4) · [动图节选](../assets/game/0.2.21/stardust.gif) · [五组完整实录](../assets/game/0.2.21/combat.mp4) · [逐段事件](../assets/game/0.2.21/events.txt) · [断言](../assets/game/0.2.21/regression.txt) · [普通包](../assets/game/0.2.21/GPTRegent-0.2.21.zip)
+[50 段实录](../assets/game/0.2.21/stardust-50.mp4) · [动图节选](../assets/game/0.2.21/stardust.gif) · [五组完整实录](../assets/game/0.2.21/combat.mp4) · [逐段事件](../assets/game/0.2.21/events.txt) · [断言](../assets/game/0.2.21/regression.txt)
 
 2026-12-08，游戏 0.114.0，独立离线档 40004，单人普通速度，1280×720。测试包生成手牌、设置星辉与双敌生命，走原版出牌队列。构建 Smoke 版到 dust-test，设置 GPT_REGENT_STARDUST=1，运行 tools/game/smoke.ps1 -TestFolder dust-test。最终 run-20261208-154333 采样 1307 帧，无声。
 
@@ -294,7 +296,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.20 · 月面射击 v003 A 贯穿月环
 
-[四段动图](../assets/game/0.2.20/lunar.gif) · [半速](../assets/game/0.2.20/slow.mp4) · [完整实录](../assets/game/0.2.20/combat.mp4) · [事件](../assets/game/0.2.20/events.txt) · [断言](../assets/game/0.2.20/regression.txt) · [普通包](../assets/game/0.2.20/GPTRegent-0.2.20.zip)
+[四段动图](../assets/game/0.2.20/lunar.gif) · [半速](../assets/game/0.2.20/slow.mp4) · [完整实录](../assets/game/0.2.20/combat.mp4) · [事件](../assets/game/0.2.20/events.txt) · [断言](../assets/game/0.2.20/regression.txt)
 
 2026-12-08，游戏 0.114.0，独立离线档 40004，单人普通速度，1280×720。测试包生成手牌、补能并调整敌人生命。设置 GPT_REGENT_LUNAR=1 运行 tools/game/smoke.ps1 -TestFolder lunar-test。首轮 run-20261208-151722 通过后，将首发预估前摇调至 160 毫秒，人物加亮改为双向轮廓光。最终实录来自 run-20261208-151917，854 帧采样，21.33 秒，无声。
 
@@ -311,13 +313,13 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.19 · 七星落点下移
 
-[实录](../assets/game/0.2.19/combat.mp4) · [动图](../assets/game/0.2.19/seven.gif) · [左旧右新](../assets/game/0.2.19/compare.jpg) · [普通包](../assets/game/0.2.19/GPTRegent-0.2.19.zip)
+[实录](../assets/game/0.2.19/combat.mp4) · [动图](../assets/game/0.2.19/seven.gif) · [左旧右新](../assets/game/0.2.19/compare.jpg)
 
 用户希望落点在敌人脚下附近，各簇可以错开。按敌方平均脚底高度定位，保留各轨道的前后差异和左右分布。时序、连锁及末击收尾不变。2026-12-08 离线档 40004 复测普通、升级和提前击杀均通过。最终实录来自 run-20261208-150503，普通包已安装。联机与快速模式未测。
 
 ## 0.2.18 · 七星七轨落星 v006
 
-[完整实录](../assets/game/0.2.18/combat.mp4) · [普通牌原速](../assets/game/0.2.18/seven.gif) · [半速](../assets/game/0.2.18/slow.mp4) · [事件](../assets/game/0.2.18/events.txt) · [断言结果](../assets/game/0.2.18/regression.txt) · [普通包](../assets/game/0.2.18/GPTRegent-0.2.18.zip)
+[完整实录](../assets/game/0.2.18/combat.mp4) · [普通牌原速](../assets/game/0.2.18/seven.gif) · [半速](../assets/game/0.2.18/slow.mp4) · [事件](../assets/game/0.2.18/events.txt) · [断言结果](../assets/game/0.2.18/regression.txt)
 
 2026-12-08，游戏 0.114.0，独立离线档 40004，单人普通速度，1280×720。测试包生成七星、补能补星并调整敌人生命。设置 GPT_REGENT_SEVEN=1 运行 tools/game/smoke.ps1 -TestFolder seven-test。两轮记录在 .godot/game-build/run-20261208-145638 和 run-20261208-145734。第二轮把晶簇与陨石提到敌人前方，血条仍在上层。实录来自第二轮，406 帧采样，13.49 秒，无声。
 
@@ -333,7 +335,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.17 · 辐射脉冲星 v001
 
-[原速实录](../assets/game/0.2.17/combat.mp4) · [升级八段](../assets/game/0.2.17/radiate.gif) · [八段半速](../assets/game/0.2.17/slow.mp4) · [逐段事件](../assets/game/0.2.17/events.txt) · [结果](../assets/game/0.2.17/regression.txt) · [普通包](../assets/game/0.2.17/GPTRegent-0.2.17.zip)
+[原速实录](../assets/game/0.2.17/combat.mp4) · [升级八段](../assets/game/0.2.17/radiate.gif) · [八段半速](../assets/game/0.2.17/slow.mp4) · [逐段事件](../assets/game/0.2.17/events.txt) · [结果](../assets/game/0.2.17/regression.txt)
 
 2026-12-08，游戏 0.114.0，独立离线单人档 40004，普通速度，1280×720。用户选定[脉冲星 v001](11-battle-vfx.md#radiate)。保留握掌、引星和恒星脉冲波面，双极光束随星体摆动。每次实际攻击发一波，首个目标校准命中时刻。未改结算。普通包已安装并核对文件，可用下方 0.2.16 回退。
 
@@ -350,7 +352,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.16 · 白星 Dot
 
-[原速实录](../assets/game/0.2.16/combat.mp4) · [两次攻击半速](../assets/game/0.2.16/attacks.gif) · [事件](../assets/game/0.2.16/events.txt) · [结果](../assets/game/0.2.16/regression.txt) · [普通包](../assets/game/0.2.16/GPTRegent-0.2.16.zip)
+[原速实录](../assets/game/0.2.16/combat.mp4) · [两次攻击半速](../assets/game/0.2.16/attacks.gif) · [事件](../assets/game/0.2.16/events.txt) · [结果](../assets/game/0.2.16/regression.txt)
 
 2026-12-08，游戏 0.114.0，离线单人 40004，1280×720 普通速度。测试包设置 GPT_REGENT_DOT=1 运行 tools/game/smoke.ps1。生成手牌、补能、两敌各设 100 生命。记录在 .godot/game-build/run-20261208-143535，612 帧采样，15.28 秒无声。结束后已安装并核对普通包。可用下方 0.2.15 普通包回退。
 
@@ -360,7 +362,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.15 · 君王之剑与追踪之刃
 
-[实机精选](../assets/game/0.2.15/highlights.mp4) · [完整实录](../assets/game/0.2.15/combat.mp4) · [单体和群攻半速](../assets/game/0.2.15/attacks.gif) · [事件](../assets/game/0.2.15/events.txt) · [结果](../assets/game/0.2.15/regression.txt) · [普通包](../assets/game/0.2.15/GPTRegent-0.2.15.zip)
+[实机精选](../assets/game/0.2.15/highlights.mp4) · [完整实录](../assets/game/0.2.15/combat.mp4) · [单体和群攻半速](../assets/game/0.2.15/attacks.gif) · [事件](../assets/game/0.2.15/events.txt) · [结果](../assets/game/0.2.15/regression.txt)
 
 2026-12-08 使用独立离线档 40004、1280×720、普通速度实测。测试包设置 GPT_REGENT_BLADE=1 运行 tools/game/smoke.ps1。最终录像约 41.19 秒，1648 帧采样，无声。测试补牌、补能、调敌人生命，部分增剑档位直接调用 ForgeCmd。测试记录位于 .godot/game-build/run-20261208-140620。
 
@@ -373,7 +375,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.14 · 主动翻掌与天球同步
 
-[半速对照，左新右旧](../assets/game/0.2.14/compare.gif) · [实录](../assets/game/0.2.14/combat.mp4) · [事件](../assets/game/0.2.14/events.txt) · [动作采样](../assets/game/0.2.14/motions.csv) · [结果](../assets/game/0.2.14/regression.txt) · [普通包](../assets/game/0.2.14/GPTRegent-0.2.14.zip)
+[半速对照，左新右旧](../assets/game/0.2.14/compare.gif) · [实录](../assets/game/0.2.14/combat.mp4) · [事件](../assets/game/0.2.14/events.txt) · [动作采样](../assets/game/0.2.14/motions.csv) · [结果](../assets/game/0.2.14/regression.txt)
 
 按用户决定，翻掌仅在本人手动打出的防御类牌首次直接给自己正数格挡时播放。按本次 CardPlay 对应，自动打出、重放追加段、被动和延迟到账均不追加动作。群星之子、中子护盾、创世之柱打出时改用能力动作。群星荟萃用支援技能，仆从捐躯保留遣使。详见[逐牌表](10-card-motion.md)。
 
@@ -385,7 +387,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.13 · 通用格挡 v004
 
-[实录](../assets/game/0.2.13/combat.mp4) · [连续得盾半速](../assets/game/0.2.13/guard.gif) · [事件](../assets/game/0.2.13/events.txt) · [核对结果](../assets/game/0.2.13/regression.txt) · [普通包](../assets/game/0.2.13/GPTRegent-0.2.13.zip)
+[实录](../assets/game/0.2.13/combat.mp4) · [连续得盾半速](../assets/game/0.2.13/guard.gif) · [事件](../assets/game/0.2.13/events.txt) · [核对结果](../assets/game/0.2.13/regression.txt)
 
 [BattleEffects](../mod/BattleEffects.cs) 按 BlockGainedEntry 的实际受益者和正数金额触发。允许没有来源牌的记录，忽略重复通知。仅隐藏同帧、同容器、同位置的原版格挡盾。连续获得时刷新现有天球。保留出牌动作、音效、格挡数值和挡伤反馈。任何来源给换肤储君的格挡都适用，包括无色牌、遗物或队友提供的格挡。其他角色得盾仍使用原版。
 
@@ -400,7 +402,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.12 · 单体白龙坠击
 
-[六次出牌实录](../assets/game/0.2.12/combat.mp4) · [落点与时序](../assets/game/0.2.12/events.txt) · [两轮测试](../assets/game/0.2.12/regression.txt) · [普通包](../assets/game/0.2.12/GPTRegent-0.2.12.zip)
+[六次出牌实录](../assets/game/0.2.12/combat.mp4) · [落点与时序](../assets/game/0.2.12/events.txt) · [两轮测试](../assets/game/0.2.12/regression.txt)
 
 决胜一击、王者之拳、王者之踢共用白龙坠击 v011。只替换各自的原版命中特效，按选中目标定位，保留音效、伤害时机和附加效果。沿用 0.2.11 资源包，无夜空。迫降和下砸仍按全体存活敌人的位置确定中心和宽度。
 
@@ -410,7 +412,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.11 · 白龙吐息
 
-[原界面实录](../assets/game/0.2.11/combat.mp4) · [近敌半速](../assets/game/0.2.11/breath.gif) · [第二轮](../assets/game/0.2.11/alternate.mp4) · [时序](../assets/game/0.2.11/events.txt) · [测试记录](../assets/game/0.2.11/regression.txt) · [普通包](../assets/game/0.2.11/GPTRegent-0.2.11.zip)
+[原界面实录](../assets/game/0.2.11/combat.mp4) · [近敌半速](../assets/game/0.2.11/breath.gif) · [第二轮](../assets/game/0.2.11/alternate.mp4) · [时序](../assets/game/0.2.11/events.txt) · [测试记录](../assets/game/0.2.11/regression.txt)
 
 用户选定 v007。游戏版保留原场景，不加夜空。化龙时人物、星象仪和投影淡出，退场恢复实时待机。扫射前段按离线稿的 1.5 倍速播放，随后恢复原速。首轮伤害约在 0.17 秒结算，目标爆闪约在 0.36 秒。未延迟原版结算。展示牌偶尔遮住光束。
 
@@ -420,7 +422,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.10 · 螺旋星矛
 
-[原界面实录](../assets/game/0.2.10/combat.mp4) · [隐藏展示牌](../assets/game/0.2.10/clean.mp4) · [24 段](../assets/game/0.2.10/drill24.mp4) · [贯穿三倍慢放](../assets/game/0.2.10/exit-slow.mp4) · [时序](../assets/game/0.2.10/events.txt) · [普通包](../assets/game/0.2.10/GPTRegent-0.2.10.zip)
+[原界面实录](../assets/game/0.2.10/combat.mp4) · [隐藏展示牌](../assets/game/0.2.10/clean.mp4) · [24 段](../assets/game/0.2.10/drill24.mp4) · [贯穿三倍慢放](../assets/game/0.2.10/exit-slow.mp4) · [时序](../assets/game/0.2.10/events.txt)
 
 2026-12-08，游戏 0.114.0，独立离线档 40004，普通速度。用户选定 v007。持续火花和贯穿空间切割为本次游戏试装。只替换两张牌对应的视觉效果，保留原声、伤害和结算。原界面的中央展示牌会遮住部分尾迹。
 
@@ -437,7 +439,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.9 · 长柄碎星锤
 
-[实战录像](../assets/game/0.2.9/combat.mp4) · [远敌半速](../assets/game/0.2.9/hammer.gif) · [测试记录](../assets/game/0.2.9/regression.txt) · [时序](../assets/game/0.2.9/events.txt) · [普通包](../assets/game/0.2.9/GPTRegent-0.2.9.zip)
+[实战录像](../assets/game/0.2.9/combat.mp4) · [远敌半速](../assets/game/0.2.9/hammer.gif) · [测试记录](../assets/game/0.2.9/regression.txt) · [时序](../assets/game/0.2.9/events.txt)
 
 2026-12-08 在 0.114.0 独立离线档 40004、1280×720、普通速度双敌实测。三张牌仅替换原版钝击画面，保留音效和后续结算。淬炼刀刃不变。
 
@@ -455,7 +457,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 用户选定 v003。星界脉冲每段全体伤害共用一波，星灭一波并保留临时降力量。波面折射、星环、受光和龙娘残影已逐帧检查。敌人残影采样目标附近的画面，可能带上邻近背景。出牌卡面会短暂遮挡部分画面。
 
-[实战录像](../assets/game/0.2.8/combat.mp4) · [星界脉冲半速](../assets/game/0.2.8/pulse.gif) · [断言记录](../assets/game/0.2.8/regression.txt) · [普通包](../assets/game/0.2.8/GPTRegent-0.2.8.zip)
+[实战录像](../assets/game/0.2.8/combat.mp4) · [星界脉冲半速](../assets/game/0.2.8/pulse.gif) · [断言记录](../assets/game/0.2.8/regression.txt)
 
 2026-12-08 在 0.114.0 独立离线档 40004、1280×720、普通速度实测。测试包准备手牌、资源和敌人血量。双敌从各 200 生命开始，每次耗 3 星辉。
 
@@ -472,7 +474,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.7 · 空间切割与轰击
 
-[实战录像](../assets/game/0.2.7/combat.mp4) · [伽马爆破半速](../assets/game/0.2.7/gamma.gif) · [六帧对照](../assets/game/0.2.7/check.jpg) · [结果](../assets/game/0.2.7/regression.txt) · [事件](../assets/game/0.2.7/events.txt) · [普通包](../assets/game/0.2.7/GPTRegent-0.2.7.zip)
+[实战录像](../assets/game/0.2.7/combat.mp4) · [伽马爆破半速](../assets/game/0.2.7/gamma.gif) · [六帧对照](../assets/game/0.2.7/check.jpg) · [结果](../assets/game/0.2.7/regression.txt) · [事件](../assets/game/0.2.7/events.txt)
 
 用户选定[空间切割 v001](11-battle-vfx.md#rift)。[导出脚本](../tools/game/rift.mjs)分离掌心光和切口。[游戏端](../mod/Rift.cs)把细线对准实际目标，原版命中回调触发开裂和轻震。首轮局部复制出现黑块，改为仅在错位期间复制视口，着色器只在目标附近沿切线反向偏移。血条和意图临时提至上层，结束恢复。复测近远目标均可见错位和复原，出牌卡面短暂遮挡光线。
 
@@ -493,7 +495,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.6 · 星光射击 v004
 
-[实战录像](../assets/game/0.2.6/combat.mp4) · [四发半速](../assets/game/0.2.6/quad.gif) · [事件](../assets/game/0.2.6/events.txt) · [动作采样](../assets/game/0.2.6/motions.csv) · [结果](../assets/game/0.2.6/regression.txt) · [普通包](../assets/game/0.2.6/GPTRegent-0.2.6.zip)
+[实战录像](../assets/game/0.2.6/combat.mp4) · [四发半速](../assets/game/0.2.6/quad.gif) · [事件](../assets/game/0.2.6/events.txt) · [动作采样](../assets/game/0.2.6/motions.csv) · [结果](../assets/game/0.2.6/regression.txt)
 
 用户选定 [v004](11-battle-vfx.md#starlight)。[导出脚本](../tools/game/starlight.mjs)从预览分离星盘、主星、四条尾迹和命中。[游戏端](../mod/Starlight.cs)按目标位置变换尾迹，星体和命中保持尺寸。明耀打击、太阳打击、如此甚好和天穹之力替换对应原版命中特效，每次实际攻击开始时发射。引导之星仅隐藏本牌飞弹，保留等待、音效和震屏。其他牌使用游戏轻震。没有修改伤害时序，星爆可能略晚于扣血。远距离尾迹会拉长，出牌卡面会短暂遮挡轨迹。
 
@@ -511,7 +513,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.5 · 下砸与迫降共用白龙坠击
 
-[实战录像](../assets/game/0.2.5/combat.mp4) · [下砸半速](../assets/game/0.2.5/crush.gif) · [截图](../assets/game/0.2.5/combat.jpg) · [测试结果](../assets/game/0.2.5/regression.txt) · [事件](../assets/game/0.2.5/events.txt) · [普通包](../assets/game/0.2.5/GPTRegent-0.2.5.zip)
+[实战录像](../assets/game/0.2.5/combat.mp4) · [下砸半速](../assets/game/0.2.5/crush.gif) · [截图](../assets/game/0.2.5/combat.jpg) · [测试结果](../assets/game/0.2.5/regression.txt) · [事件](../assets/game/0.2.5/events.txt)
 
 用户确认两牌共用 v011。下砸在出牌开始时入场，利用原版 Cast，迫降沿用原时序。两牌均用原命中回调对齐前爪触地，按一次出牌播放一次。[下砸补丁](../mod/CrushEffect.cs)只替换该牌异步 OnPlay 内的地刺工厂调用，未匹配到本次化龙时保留原特效。游戏更新若改变该方法需复核。伤害、音效、临时力量与碎屑仍由原版处理。
 
@@ -531,7 +533,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.4 · 迫降移除夜色，修复人形复归跳位
 
-[实战录像](../assets/game/0.2.4/combat.mp4) · [复归四分之一速，左旧右新](../assets/game/0.2.4/return.gif) · [双敌半速](../assets/game/0.2.4/landing.gif) · [普通包](../assets/game/0.2.4/GPTRegent-0.2.4.zip)
+[实战录像](../assets/game/0.2.4/combat.mp4) · [复归四分之一速，左旧右新](../assets/game/0.2.4/return.gif) · [双敌半速](../assets/game/0.2.4/landing.gif)
 
 用户要求迫降保持战场原亮度。移除全屏夜色，保留地面投影，其他牌不变。旧版复归末尾从预渲染人形切到 Spine，脚底和掌心位置跳动。新版复归序列只画光和星屑，实时待机和掌心跟随全程运行，约 1.25–1.49 秒淡入。起手消散也校正了落脚位置。DLL 与 PCK 需要一起更新。
 
@@ -539,7 +541,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.3 · 迫降化龙
 
-[实战录像](../assets/game/0.2.3/combat.mp4) · [双敌半速](../assets/game/0.2.3/landing.gif) · [截图](../assets/game/0.2.3/combat.jpg) · [事件](../assets/game/0.2.3/events.txt) · [动作采样](../assets/game/0.2.3/motions.csv) · [回归](../assets/game/0.2.3/regression.txt) · [普通包](../assets/game/0.2.3/GPTRegent-0.2.3.zip)
+[实战录像](../assets/game/0.2.3/combat.mp4) · [双敌半速](../assets/game/0.2.3/landing.gif) · [截图](../assets/game/0.2.3/combat.jpg) · [事件](../assets/game/0.2.3/events.txt) · [动作采样](../assets/game/0.2.3/motions.csv) · [回归](../assets/game/0.2.3/regression.txt)
 
 用户选定[迫降 v011](11-battle-vfx.md#dragon)。[游戏实现](../mod/Landing.cs)分别定位储君和敌阵，用透明 BC7 序列播放化龙复归与落地。只替换 CrashLanding 的原版重击画面。按出牌时敌人位置调整落点，原命中回调首次触发时对齐触地，双敌只震一次，离地另有轻震。原版负责伤害、碎屑、卡面和音效，不增加结算等待。后续人物动作、受击或死亡可提前接管人形。下砸未改。
 
@@ -554,7 +556,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.2 · 流星雨与四张单颗陨石
 
-[实战原速](../assets/game/0.2.2/combat.mp4) · [流星雨半速](../assets/game/0.2.2/shower.gif) · [事件](../assets/game/0.2.2/events.txt) · [动作采样](../assets/game/0.2.2/motions.csv) · [回归](../assets/game/0.2.2/regression.txt) · [普通包](../assets/game/0.2.2/GPTRegent-0.2.2.zip)
+[实战原速](../assets/game/0.2.2/combat.mp4) · [流星雨半速](../assets/game/0.2.2/shower.gif) · [事件](../assets/game/0.2.2/events.txt) · [动作采样](../assets/game/0.2.2/motions.csv) · [回归](../assets/game/0.2.2/regression.txt)
 
 用户选定[流星雨 v002](11-battle-vfx.md#shower)。普通包已安装。防御 v004 不变，迫降保留原版特效。升级牌走同一类判断，本轮只打了未升级牌。
 
@@ -580,7 +582,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.2.1 · 储君打击 v021 试装
 
-[实战原速](../assets/game/0.2.1/combat.mp4) · [近远打击半速](../assets/game/0.2.1/strike.gif) · [事件](../assets/game/0.2.1/events.txt) · [动作采样](../assets/game/0.2.1/motions.csv) · [十动作回归](../assets/game/0.2.1/regression.txt) · [普通安装包](../assets/game/0.2.1/GPTRegent-0.2.1.zip)
+[实战原速](../assets/game/0.2.1/combat.mp4) · [近远打击半速](../assets/game/0.2.1/strike.gif) · [事件](../assets/game/0.2.1/events.txt) · [动作采样](../assets/game/0.2.1/motions.csv) · [十动作回归](../assets/game/0.2.1/regression.txt)
 
 用户选定打击 v021。已安装 0.2.1 普通包，待体验。仅替换储君基础打击的斩击表现，并单独调整该牌的 v028 握掌节奏。防御沿用 v004，其他牌的动作分派和原版卡面不变。
 
@@ -607,7 +609,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 用户已确认此版。下方实测结果仅覆盖单人离线战斗。
 
-[普通安装包](../assets/game/0.2.0/GPTRegent-0.2.0.zip) · [完整实战录像](../assets/game/0.2.0/combat.mp4) · [君王之剑动图](../assets/game/0.2.0/sweep.gif) · [死亡动图](../assets/game/0.2.0/death.gif) · [十种动作截图](../assets/game/0.2.0/motions.png) · [事件毫秒记录](../assets/game/0.2.0/events.txt) · [逐帧状态](../assets/game/0.2.0/motions.csv)
+[完整实战录像](../assets/game/0.2.0/combat.mp4) · [君王之剑动图](../assets/game/0.2.0/sweep.gif) · [死亡动图](../assets/game/0.2.0/death.gif) · [十种动作截图](../assets/game/0.2.0/motions.png) · [事件毫秒记录](../assets/game/0.2.0/events.txt) · [逐帧状态](../assets/game/0.2.0/motions.csv)
 
 2026-12-07 在 Windows 游戏 0.114.0、独立离线档 40004、普通速度、1280 × 720 下运行两轮 BOWLBUGS_WEAK。最终录像约 30.56 秒，共采样 1223 帧，无声。使用同源 Smoke 构建进入不保存本局的战斗，测试代码补充能量、准备手牌并控制部分来伤。出牌走游戏队列，铸造、变牌、结算和敌方回合由游戏执行。未使用 Steam 档案。
 
@@ -645,7 +647,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.1.9 · 白色星屑
 
-[安装包](../assets/game/0.1.9/GPTRegent-0.1.9.zip) · [实战](../assets/game/0.1.9/combat.mp4) · [左 0.1.8、右 0.1.9](../assets/game/0.1.9/compare.mp4) · [逐帧记录](../assets/game/0.1.9/death.csv)
+[实战](../assets/game/0.1.9/combat.mp4) · [左 0.1.8、右 0.1.9](../assets/game/0.1.9/compare.mp4) · [逐帧记录](../assets/game/0.1.9/death.csv)
 
 按用户要求参考原版储君的密集飞散效果，保留跪地时序。消散边缘变白，3,275 颗细点和四角星分批从人物轮廓升起，各自闪烁、扩散、淡出。死亡序列共 120 帧，普通速度 3.75 秒。后两张序列图扩大上方空间，保持脚底对齐。无外围框。原版画面只用于观察。
 
@@ -655,7 +657,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.1.8 · 跪地与粒子消散
 
-[普通安装包](../assets/game/0.1.8/GPTRegent-0.1.8.zip) · [实战动图](../assets/game/0.1.8/death.gif) · [14 秒录像](../assets/game/0.1.8/combat.mp4) · [事件](../assets/game/0.1.8/events.txt) · [逐帧记录](../assets/game/0.1.8/death.csv)
+[实战动图](../assets/game/0.1.8/death.gif) · [14 秒录像](../assets/game/0.1.8/combat.mp4) · [事件](../assets/game/0.1.8/events.txt) · [逐帧记录](../assets/game/0.1.8/death.csv)
 
 按用户决定移除死亡演出的外围星图、圆环、标注和指尖光圈，只保留人物化为暖金粒子。防御天球和打击星轨不变。旧版带星图分镜仅供对照。
 
@@ -669,7 +671,7 @@ v028 和 v029 从预览第 40 帧开始，每秒 50 帧，待机从第 8 秒起�
 
 ## 0.1.7 · v010 受击
 
-[普通包](../assets/game/0.1.7/GPTRegent-0.1.7.zip) · [20 秒无声录像](../assets/game/0.1.7/combat.mp4) · [左单次右三连半速](../assets/game/0.1.7/slow.gif) · [事件](../assets/game/0.1.7/events.txt) · [逐帧轨道与髋部位置](../assets/game/0.1.7/poses.csv)
+[20 秒无声录像](../assets/game/0.1.7/combat.mp4) · [左单次右三连半速](../assets/game/0.1.7/slow.gif) · [事件](../assets/game/0.1.7/events.txt) · [逐帧轨道与髋部位置](../assets/game/0.1.7/poses.csv)
 
 采用用户选定的 rig/v010，保留 battle/v012、v007 响指、打击 v005、防御 v004 和原版卡面。轨道 0 待机、1 响指、2 身体受击、3 眼睑。按实际受伤者匹配 DamageReceivedEntry。完全格挡、未掉血、自伤或游戏标明 SkipHurtAnim 时不启动新动作，已有动作自然结束。只读取结算结果。
 
@@ -692,7 +694,7 @@ Windows 游戏 0.114.0，1280×720，普通速度，离线档 40004，BOWLBUGS_W
 
 ## 0.1.6（历史） · 打击触发 v007 响指
 
-[普通安装包](../assets/game/0.1.6/GPTRegent-0.1.6.zip) · [半速实战](../assets/game/0.1.6/slow.gif) · [近处](../assets/game/0.1.6/near/combat.mp4) · [远处](../assets/game/0.1.6/far/combat.mp4)
+[半速实战](../assets/game/0.1.6/slow.gif) · [近处](../assets/game/0.1.6/near/combat.mp4) · [远处](../assets/game/0.1.6/far/combat.mp4)
 
 按用户选择打包 rig/v007 的 idle_loop 和 snap，保留眨眼与响指所用的全部附件。轨道 0 持续待机。匹配 StrikeRegent 的星轨启动时，在皮肤轨道 1 播放一次 snap，完成后清空该轨道。再次打击重新触发单次动作。没有打包固定间隔的 snap_double，未使用 v008。防御、卡面、原版命中回调和伤害结算不变。未添加指尖预览星芒或新音效。
 
@@ -702,7 +704,7 @@ Windows 游戏 0.114.0，1280×720，普通速度，离线档 40004，BOWLBUGS_W
 
 ## 0.1.5 · 恢复预览星轨
 
-[普通安装包](../assets/game/0.1.5/GPTRegent-0.1.5.zip) · [两局实战剪辑](../assets/game/0.1.5/combat.mp4) · [打击半速对比](../assets/game/0.1.5/slow.gif)
+[两局实战剪辑](../assets/game/0.1.5/combat.mp4) · [打击半速对比](../assets/game/0.1.5/slow.gif)
 
 按用户决定，星体从背后升起，沿预览弧线飞向实际目标，不再为中央卡牌额外抬高。卡面会短暂遮住轨迹。命中仍由原版结算回调触发。防御 v004 和 rig/v006 连续待机保持不变。
 
@@ -712,7 +714,7 @@ Windows 游戏 0.114.0，1280×720，普通速度，离线档 40004，BOWLBUGS_W
 
 ## 0.1.4（历史） · 背后定星与天球合拢
 
-[普通安装包](../assets/game/0.1.4/GPTRegent-0.1.4.zip) · [两局实战剪辑](../assets/game/0.1.4/combat.mp4) · [半速动图](../assets/game/0.1.4/slow.gif) · [近处原录像](../assets/game/0.1.4/near/combat.mp4) · [远处原录像](../assets/game/0.1.4/far/combat.mp4)
+[两局实战剪辑](../assets/game/0.1.4/combat.mp4) · [半速动图](../assets/game/0.1.4/slow.gif) · [近处原录像](../assets/game/0.1.4/near/combat.mp4) · [远处原录像](../assets/game/0.1.4/far/combat.mp4)
 
 用户决定接入储君基础打击 v005 和防御 v004。沿用 battle/v012、rig/v006 与原版卡面。包内角色动画只有 12 秒 idle_loop。其他卡牌、受伤、死亡等没有新增动作。
 
@@ -735,11 +737,11 @@ Windows 游戏 v0.114.0，1280 × 720，独立离线档 40004。使用同源测�
 
 ## 0.1.3 · rig/v006
 
-[安装包](../assets/character/rig/v006/combat/GPTRegent-v006.zip)只含清单、DLL 与 PCK。仍只播放 idle_loop，沿用原版卡面。构建入口为 `./tools/game/build.ps1`，当前图集输入为 rig/v006。运行 `./tools/rig/native/idle.ps1` 可在独立 Godot 工程加载实际 PCK 和本机游戏 Spine 扩展。750 帧检查通过，包含睁眼 726 帧、半闭 16 帧、闭眼 8 帧。未替换游戏安装目录中的旧包，未进行新版实战测试。
+当时的安装包只含清单、DLL 与 PCK。仍只播放 idle_loop，沿用原版卡面。构建入口为 `./tools/game/build.ps1`，当前图集输入为 rig/v006。运行 `./tools/rig/native/idle.ps1` 可在独立 Godot 工程加载实际 PCK 和本机游戏 Spine 扩展。750 帧检查通过，包含睁眼 726 帧、半闭 16 帧、闭眼 8 帧。未替换游戏安装目录中的旧包，未进行新版实战测试。
 
 ## 0.1.2 · rig/v005 历史实测
 
-[项目入口](../README.md) · [实战录像](../assets/character/rig/v005/combat/combat.mp4) · [安装包](../assets/character/rig/v005/combat/GPTRegent-v005.zip)
+[项目入口](../README.md) · [实战录像](../assets/character/rig/v005/combat/combat.mp4)
 
 用户选定 battle/v003 平视稿。[实机对照](../assets/character/rig/v005/combat/compare.png) 左为旧版，右为新版。当前游戏包 0.1.2 只播放 12 秒抱胸待机，保留呼吸、眨眼、头发、裙摆和龙尾运动。未新增特效。旧版[推掌录像](../assets/character/rig/v004/combat/combat.mp4)与完整制作稿留在本地供对照。
 
