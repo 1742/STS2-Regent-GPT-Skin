@@ -8,9 +8,9 @@
 
 ## 当前状态 · 2026-12-10
 
-处决起手沿用 I 稿圣所和战斗待机。[新版平视试剪](assets/vfx/execution/swing/v005/opening.mp4)保留 v004 至握剑，切平视眼神和侧向挥剑，待确认。[上旧下新对照](assets/vfx/execution/swing/v005/compare.mp4) · [分镜抽帧](assets/vfx/execution/swing/v005/story.jpg)。
+处决改试[固定远景剪影](assets/vfx/execution/wide/v001/wide.mp4)。战场碎开直接露出漩涡星空，龙娘悬浮、开天、坠地，始终保持同一机位。[抽帧](assets/vfx/execution/wide/v001/story.jpg) · [慢放](assets/vfx/execution/wide/v001/slow.mp4) · [制作记录](docs/11-battle-vfx.md#execution)。试剪待确认，尚未接入游戏。
 
-[起手脚本](docs/21-execution-opening.md) · [三段分镜](docs/20-execution-storyboard.md) · [制作记录](docs/11-battle-vfx.md#execution)。[原完整试剪](assets/vfx/execution/cut/v001/full.mp4)未改，尚未接入游戏。
+旧路线留作对照。[平视起手](assets/vfx/execution/swing/v005/opening.mp4) · [起手脚本](docs/21-execution-opening.md) · [三段分镜](docs/20-execution-storyboard.md) · [五段试剪](assets/vfx/execution/cut/v001/full.mp4)。
 
 **[0.2.43 普通包](assets/game/0.2.43/GPTRegent-0.2.43.zip)已安装。** 储君能量提示与牌面共用金色图标，星位序列和霸权已离线实测。 储君缩小时，化龙和复归的人形跟随缩小，白龙坠击与吐息保持正常比例。[十二组实机对照](assets/game/0.2.41/shrink.jpg)。
 

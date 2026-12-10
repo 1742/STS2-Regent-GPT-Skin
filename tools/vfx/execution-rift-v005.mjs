@@ -4,7 +4,8 @@ import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 const {createCanvas,loadImage}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas')
 const tail=process.argv.includes('--dive-tail')
-const gold=tail||process.argv.includes('--gold')
+const wide=process.argv.includes('--wide-sky')
+const gold=wide||tail||process.argv.includes('--gold')
 const steady=gold||process.argv.includes('--steady')
 const root='assets/vfx/execution',dir=tail?'.godot/execution-dive-sky':root+(gold?'/rift/v007':steady?'/rift/v006':'/rift/v005'),night=root+'/night/v003'
 const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe'
@@ -249,6 +250,22 @@ function draw(src,t){
  }
  g.restore()
 }
+if(wide){
+ const {nightAt}=await import('./execution-night-v003.mjs')
+ const cache='.godot/execution-wide-sky'
+ fs.mkdirSync(cache,{recursive:true})
+ const scaled=createCanvas(1280,720),b=scaled.getContext('2d')
+ // The vortex has its own steady clock, independent of the opening speed.
+ const keys=[0,24,90,94,98,110,140,165,190,210,216,224,236,255,299]
+ for(const i of [...keys,...Array.from({length:300},(_,n)=>n).filter(n=>!keys.includes(n))]){
+  const file=cache+'/'+i+'.jpg'
+  if(fs.existsSync(file))continue
+  const t=i<97?0:i<180?1.04+(i-97)*3.5/83:4.54+(i-180)/30
+  draw(nightAt(i/30,120),t)
+  b.drawImage(canvas,0,0,1280,720)
+  fs.writeFileSync(file,scaled.toBuffer('image/jpeg',97))
+ }
+}else{
 const still=process.argv.includes('--still'),keys=[17,33,82,143]
 const writer=still?null:spawn(ff,['-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1920x1080','-r','30','-i','-','-c:v','libx264','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart',dir+'/rift.mp4'],{stdio:['pipe','inherit','inherit']})
 const done=writer&&once(writer,'exit')
@@ -288,3 +305,4 @@ if(steady){
  if((await readDone)[0]||(await done)[0]||i!==F)throw Error('Incomplete render')
 }
 fs.writeFileSync(dir+'/preview.jpg',sheet.toBuffer('image/jpeg',95))
+}

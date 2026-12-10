@@ -64,7 +64,10 @@ function breakAway(f,ox,oy){
 // Keep evaluating the same idle loop while the arena leaves. Camera coordinates
 // are independent of the hand bone, so the instrument retains its small drift.
 const swingVersion=process.argv.includes('--swing-v003')?'v003':process.argv.includes('--swing-v002')?'v002':null
-if(swingVersion){
+if(process.argv.includes('--wide')){
+ const {renderWide}=await import('./execution-wide.mjs')
+ await renderWide({root,tmp,ff,enc,g,c,C,loadImage,sk,idle,S,raster,orb,mix,smooth,breakAway,glow})
+}else if(swingVersion){
  const {leadIn}=await import('./execution-swing-lead.mjs')
  await leadIn({root,tmp,ff,enc,g,c,loadImage,sk,idle,S,raster,orb,mix,smooth,breakAway,glow,version:swingVersion})
 }else{

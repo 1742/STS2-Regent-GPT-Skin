@@ -12,7 +12,24 @@
 下文的逐牌分组、常驻候选和结算清单保留供后续更新参考。与本节冲突时以本节为准。
 
 <a id="execution"></a>
-### 处决 · 挥剑与命中开天
+### 处决 · 固定远景剪影
+
+**wide/v001，待确认** · [试剪](../assets/vfx/execution/wide/v001/wide.mp4) · [抽帧](../assets/vfx/execution/wide/v001/story.jpg) · [三分之一速](../assets/vfx/execution/wide/v001/slow.mp4) · [本地参考逐帧](../references/end-animation/heolstor-study.html)。
+
+用户改试布德奇冥的演出。场景碎开直接接漩涡星空远景，只看龙娘轮廓。她悬浮、开天、坠地，全程不切近景。以下是试剪安排，落地效果、姿势和时长均待确认。
+
+| 时间 | 画面 |
+|---|---|
+| 0–3.1 秒 | 模拟战场从掌心附近碎开，露出已经悬在星轨前的剪影。保持横剑，地平线和人物尺度固定。 |
+| 3.1–5.5 秒 | 斜斩先留下暗痕，金光透出，裂隙逐渐张开。 |
+| 5.5–7.2 秒 | 收剑转势，屈膝后沿原位置垂直下落。裂隙保留。 |
+| 7.2–10 秒 | 触地后光柱加宽，地面裂开喷发，光退后仍是远景。 |
+
+复用 rig/v021、night/v003 星轨、rift/v007 裂隙、横剑动作和 dive/v003 姿势。全片程序合成，人物转势和落地仍是关键姿势预演。星轨主副层各按每秒 3°、6°转动。静音，未接入游戏，未覆盖旧路线。
+
+从项目根目录运行 `node tools/vfx/execution-opening-v001.mjs --wide`。首次生成天空缓存至 `.godot/execution-wide-sky`。修改天空参数后需换用新缓存。参考录像只用于观察节奏。
+
+#### 旧路线 · 挥剑与命中开天
 
 **平视切镜 swing/v005，待确认** · [起手](../assets/vfx/execution/swing/v005/opening.mp4) · [上 v004 下 v005](../assets/vfx/execution/swing/v005/compare.mp4) · [分镜](../assets/vfx/execution/swing/v005/story.jpg) · [独立生成原片](../assets/vfx/execution/swing/v005/source.mp4)。
 

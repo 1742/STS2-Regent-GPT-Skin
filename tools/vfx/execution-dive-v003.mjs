@@ -2,12 +2,10 @@
 import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 
-export async function renderDive({C,loadImage,root,tmp,normal,c,ff,enc,S,setArrival}){
- const dir=root+'/dive/v003',source=root+'/ending/v003/full.mp4'
- const sky='.godot/execution-dive-sky/rift.mp4'
- if(!fs.existsSync(sky))execFileSync(process.execPath,['tools/vfx/execution-rift-v005.mjs','--dive-tail'])
+export async function divePoses({C,loadImage,root,S,setArrival}){
+ const dir=root+'/dive/v003'
  const air=await loadImage(dir+'/air.png'),land=await loadImage(dir+'/land.png')
- const g=c.getContext('2d'),rad=Math.PI/180
+ const rad=Math.PI/180
  const frames=[0,791,1450,2172].slice(0,3).map((x,i)=>{
   const a=C([791,659,722][i],724)
   a.getContext('2d').drawImage(air,-x,0);return a
@@ -68,6 +66,15 @@ export async function renderDive({C,loadImage,root,tmp,normal,c,ff,enc,S,setArri
   ctx.save();ctx.translate(x,y+dy);ctx.scale(.245,.245)
   ctx.imageSmoothingQuality='high';ctx.drawImage(land,-1017,-1304);ctx.restore()
  })
+ return {pose,frames,land}
+}
+
+export async function renderDive({C,loadImage,root,tmp,normal,c,ff,enc,S,setArrival}){
+ const dir=root+'/dive/v003',source=root+'/ending/v003/full.mp4'
+ const sky='.godot/execution-dive-sky/rift.mp4'
+ if(!fs.existsSync(sky))execFileSync(process.execPath,['tools/vfx/execution-rift-v005.mjs','--dive-tail'])
+ const {pose,frames,land}=await divePoses({C,loadImage,root,S,setArrival})
+ const g=c.getContext('2d')
  const sheet=C(1440,1040),b=sheet.getContext('2d')
  const q=b.createLinearGradient(0,1040,500,0)
  q.addColorStop(0,'#302342');q.addColorStop(1,'#846080')
