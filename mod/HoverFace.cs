@@ -12,14 +12,14 @@ internal static class HoverFace
     internal static readonly Dictionary<Type,string> Cards = new(){
         [typeof(SovereignBlade)]="hp-1", [typeof(SeekingEdge)]="hp-1",
         [typeof(Tyranny)]="disdain", [typeof(MonarchsGaze)]="disdain",
-        [typeof(RoyalGamble)]="smug", [typeof(Royalties)]="smug", [typeof(Arsenal)]="smug",
+        [typeof(RoyalGamble)]="smug", [typeof(Arsenal)]="smug",
         [typeof(Charge)]="command", [typeof(SevenStars)]="command", [typeof(MeteorShower)]="command",
         [typeof(Guards)]="panic", [typeof(CrashLanding)]="panic",
         [typeof(SwordSage)]="serene", [typeof(TheSmith)]="serene", [typeof(Monologue)]="serene",
         [typeof(DecisionsDecisions)]="ponder", [typeof(BundleOfJoy)]="joy",
-        [typeof(BigBang)]="starry", [typeof(Genesis)]="starry", [typeof(Radiate)]="starry", [typeof(Stardust)]="starry",
-        [typeof(VoidForm)]="divine", [typeof(TheSealedThrone)]="divine", [typeof(LunarBlast)]="divine",
-        [typeof(DyingStar)]="dark", [typeof(Supermassive)]="dark"
+        [typeof(BigBang)]="starry", [typeof(Royalties)]="starry", [typeof(Radiate)]="starry", [typeof(Stardust)]="starry",
+        [typeof(VoidForm)]="divine", [typeof(TheSealedThrone)]="divine", [typeof(Genesis)]="divine",
+        [typeof(LunarBlast)]="dark", [typeof(DyingStar)]="dark", [typeof(Supermassive)]="dark"
     };
 
     private static string? HandFace(Control? hovered,NCreature hero)
