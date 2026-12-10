@@ -8,7 +8,9 @@
 
 ## 当前状态 · 2026-12-10
 
-第一版追加一套[处决](docs/11-battle-vfx.md#execution)。最新[五段试剪](assets/vfx/execution/cut/v001/full.mp4)将开天合并到敌人命中，按战场转场、取剑特写、挥剑、反色开天、侧颜收尾串联。当前细化取剑至挥剑，见[圣所推镜](assets/vfx/execution/sanctuary/v002/push.mp4)和[交臂蓄势](assets/vfx/execution/sanctuary/v005/pose.png)，待确认，尚未替换试剪。[旧版俯冲试剪](assets/vfx/execution/motion/v003/full.mp4)保留对照。尚未接入游戏。
+处决起手沿用 I 稿圣所和战斗待机。[新版平视试剪](assets/vfx/execution/swing/v005/opening.mp4)保留 v004 至握剑，切平视眼神和侧向挥剑，待确认。[上旧下新对照](assets/vfx/execution/swing/v005/compare.mp4) · [分镜抽帧](assets/vfx/execution/swing/v005/story.jpg)。
+
+[起手脚本](docs/21-execution-opening.md) · [三段分镜](docs/20-execution-storyboard.md) · [制作记录](docs/11-battle-vfx.md#execution)。[原完整试剪](assets/vfx/execution/cut/v001/full.mp4)未改，尚未接入游戏。
 
 **[0.2.43 普通包](assets/game/0.2.43/GPTRegent-0.2.43.zip)已安装。** 储君能量提示与牌面共用金色图标，星位序列和霸权已离线实测。 储君缩小时，化龙和复归的人形跟随缩小，白龙坠击与吐息保持正常比例。[十二组实机对照](assets/game/0.2.41/shrink.jpg)。
 

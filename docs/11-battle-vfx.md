@@ -14,6 +14,50 @@
 <a id="execution"></a>
 ### 处决 · 挥剑与命中开天
 
+**平视切镜 swing/v005，待确认** · [起手](../assets/vfx/execution/swing/v005/opening.mp4) · [上 v004 下 v005](../assets/vfx/execution/swing/v005/compare.mp4) · [分镜](../assets/vfx/execution/swing/v005/story.jpg) · [独立生成原片](../assets/vfx/execution/swing/v005/source.mp4)。
+
+用户认为握剑后绕到俯视显得像三维游戏。沿用 v004 首帧和参数，改提示词试同侧平视切镜。本机 H3 耗时 286.23 秒。剪辑保留 v004 前 96 帧，接新原片零基 72–105 帧眼神和 106–119 帧挥剑，挥剑裁近。静音 30 fps 共 153 帧。剑锷、耳饰跨镜有差异，挥剑较远，剑光短暂遮人。未更新完整试剪。运行 `node tools/vfx/execution-level-v005.mjs` 重建。
+
+**待机首帧 swing/v004，待确认** · [起手](../assets/vfx/execution/swing/v004/opening.mp4) · [上 v003 下 v004](../assets/vfx/execution/swing/v004/compare.mp4) · [分镜](../assets/vfx/execution/swing/v004/story.jpg) · [首帧](../assets/vfx/execution/swing/v004/start.png) · [原片](../assets/vfx/execution/swing/v004/source.mp4) · [原片四分之一速](../assets/vfx/execution/swing/v004/slow.mp4)。
+
+用户偏好 v003 分镜第一排第三格。直接从 v003/opening.mp4 提取零基 23 帧，1280×720，人物为 rig/v021。沿用 v003 的 H3 提示词、种子和采样参数，输入 start-rig23.png 对应本目录 start.png。本机耗时 285.11 秒。保留 v003 前 24 帧，跳过生成片重复首帧，放慢推近、缩短蓄势停留，止于原片零基 115 帧。静音 5.10 秒。省去待机切换 I 稿人物，近景仍有裁角、披肩变化和挥剑模糊。未替换完整试剪。运行 `node tools/vfx/execution-swing-review.mjs assets/vfx/execution/swing/v004` 重建。
+
+**I 稿已选定，起手 swing/v003 待确认** · [起手](../assets/vfx/execution/swing/v003/opening.mp4) · [上 v002 下 v003](../assets/vfx/execution/swing/v003/compare.mp4) · [抽帧](../assets/vfx/execution/swing/v003/story.jpg) · [原片](../assets/vfx/execution/swing/v003/source.mp4) · [原片四分之一速](../assets/vfx/execution/swing/v003/slow.mp4)。
+
+用户选定 style/v002/I.png。沿用 v002 的 H3 提示词、种子和 8 步参数，工作流输入名 start-I.png，对应本目录 start.png。生成耗时 288.02 秒。ImageGen 补画同构图无人物底图 sanctuary.png，推镜时对齐日蚀和水面。剪辑止于原片零基 116 帧，略过 111 帧强光，静音 30 fps 共 153 帧。可见拨星、腰侧接柄和四芒镂空。星到右手才成剑锷，披肩纹样漂移，抬镜裁角，待机切到新画时发束仍有跳动。未替换完整试剪。
+
+重建依次运行 `node tools/vfx/execution-opening-v001.mjs --swing-v003` 和 `node tools/vfx/execution-swing-review.mjs assets/vfx/execution/swing/v003`。
+
+**降低亮度 [style/v002 I](../assets/vfx/execution/style/v002/I.png)，待确认**。用户认为 G 的日蚀、白光和天空都太亮。[H](../assets/vfx/execution/style/v002/H.png) 整体压暗，人物偏暗。I 沿用细金环，缩小掌心星，恢复接近 B 的人物亮度。均为静帧。
+
+**蓝紫夜空与黄光日蚀 [style/v002 G](../assets/vfx/execution/style/v002/G.png)，待确认**。用户希望日蚀环更亮，试用黄光和蓝紫色天空。以 F 为底，黄光照亮发缘、远柱与水面，掌心星仍为白色。仅为静帧。
+
+**夜色与局部星光 [style/v002 F](../assets/vfx/execution/style/v002/F.png)，待确认**。用户喜欢白光提亮人物，希望圣所保留夜色。试用掌心星作局部白光，日蚀与远柱保留金边，水面维持暗蓝。尚未测试动态光照。
+
+**白光圣所 style/v002，待确认** · 用户更喜欢 B 的人物，希望去掉紫色环境，参考 Claude 明亮的白光。以 B 为底试作 [D 白昼](../assets/vfx/execution/style/v002/D.png)和 [E 深蓝天空、白光日蚀](../assets/vfx/execution/style/v002/E.png)。保留人物银紫色，两张均未替换视频。
+
+**自然神态与中性光色 [style/v002 C](../assets/vfx/execution/style/v002/C.png)，待确认**。用户觉得 B 比 A 好，但表现刻意，整体偏紫。C 试着放松嘴角和眼神，减少飘起的发束，将肤色、衣服和环境的色相分开。银发偏灰，笔触较明显。仅为静帧对照。
+
+**平面画风 style/v002，待确认** · [原首帧](../assets/vfx/execution/swing/v002/start.png) · [A 大色块](../assets/vfx/execution/style/v002/A.png) · [B 保留眼神与发束](../assets/vfx/execution/style/v002/B.png)。用户认为起手已有一些味道，但整体偏三维，希望接近 Claude 的平面艺术感。两张仅试静帧，未重跑视频。运动时的透视、阴影变化和镜头倾斜仍需单独检查。
+
+**起手 swing/v002，待确认** · [战场至留痕](../assets/vfx/execution/swing/v002/opening.mp4) · [分镜](../assets/vfx/execution/swing/v002/story.jpg) · [新首帧](../assets/vfx/execution/swing/v002/start.png) · [H3 原片](../assets/vfx/execution/swing/v002/source.mp4) · [原片四分之一速](../assets/vfx/execution/swing/v002/slow.mp4)。
+
+用户同意试做[腰侧取剑脚本](21-execution-opening.md)。ImageGen 参考角色 v002、battle/v016、旧侧颜和圣所全景绘制托掌首帧。本机 H3 INT8 Turbo 8 步，无尾帧，288.63 秒，896×512，24 fps，124 帧。输入 start.png，提示词和 ComfyUI API 工作流见同目录 prompt.txt、api.json。
+
+原片可见左掌放星、右腰接柄、抬镜和斜挥。星到右手才变剑锷，造型偏十字，未准确还原碎星。人物短暂闭眼，抬镜时地平线倾斜，角尖出框，衣袖和剑形有变化。模拟战场转场用 rig/v021 与选人底图，在掌心亮点切换到新画，衣发与背景仍有跳变。试剪压缩停顿，略过原片零基 111 帧的大片亮光，止于第 114 帧。静音 1280×720，30 fps，153 帧。仅试起手，未替换完整试剪或接入游戏。
+
+先运行 `node tools/vfx/execution-opening-v001.mjs --swing-v002` 生成前 32 帧，再运行 `node tools/vfx/execution-swing-review.mjs assets/vfx/execution/swing/v002` 合成并生成预览。
+
+**当前先定脚本** · [三段分镜初稿与参考图分析](20-execution-storyboard.md)。用户认为 H3 保持画风的效果可行，现有参考图与 Claude 的视觉差异、人物神态和动作仍需调整。取消坠地并更换收尾。腰侧接剑、站姿还星是新提案。以下为历次试验记录，旧选版状态以当时为准。
+
+**连续挥剑 swing/v001，技术验证** · [原片](../assets/vfx/execution/swing/v001/source.mp4) · [节奏剪辑](../assets/vfx/execution/swing/v001/timing.mp4) · [四分之一速](../assets/vfx/execution/swing/v001/slow.mp4) · [抽帧](../assets/vfx/execution/swing/v001/beats.jpg)。
+
+本机 RTX 4060 8 GB，ComfyUI H3 INT8 加 Turbo 8 步，任务耗时 290.31 秒。将 sanctuary/v005/pose.png 作为输入 pose.png，无尾帧。提示词和 API 工作流保存在同目录 prompt.txt、api.json。静音原片 896×512，24 fps，124 帧。转头睁眼、发束跟随和向右上挥剑可见，明显环绕和升镜不足，右臂伸出时袖口变化，收势遮住一眼。原片零基 109–113 帧可试接命中。剪辑试用蓄势一拍二、压缩等待、快速挥剑逐帧保留，共 91 帧。运行 node tools/vfx/execution-swing-review.mjs 重建预览。未接入完整试剪或游戏。
+
+**2026-12-10 制作方向更新**。用户决定按起手、命中、收尾三段制作，起手改用视频模型，取代此前暂停视频模型的决定。原五段仍可用于描述镜头。用户提出尝试连续生成人物演出，再剪入命中并局部重做。尚未试做新版，收尾制作方式未定，画风沿用 ending/v003。
+
+本地 Claude 普通和塔罗各有 a、c、loop 三个 OGV 文件，命中由脚本绘制。文件能确认播放形式，无法确认原作者是否使用视频模型或如何剪辑。见[本地逐帧研究](../references/end-animation/claude/index.html)。
+
 **交臂 sanctuary/v005，待确认** · [侧向近景](../assets/vfx/execution/sanctuary/v005/pose.png) · [偏正面对照](../assets/vfx/execution/sanctuary/v005/front.png)。用户指出 v004 人物变形、场景太紫。试用深蓝水面和中性肤色，减弱近肩透视。侧向稿左肘仍偏低。未改全景和试剪。
 
 **交臂 sanctuary/v004，留作对照** · [右肩近景](../assets/vfx/execution/sanctuary/v004/pose.png)。用户明确机位在人物右肩上方，身体整体朝画面右侧。镜头拉近，双臂上下分开，左臂略向下。此稿裁到角尖，尚未接入试剪。
