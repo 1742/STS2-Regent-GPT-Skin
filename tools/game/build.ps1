@@ -68,6 +68,9 @@ Copy-Item "$ui/character_icon_regent.png","$ui/character_icon_regent_outline.png
 Copy-Item "$ui/map_marker_regent.png" "$project/images/packed/map/icons"
 node "$PSScriptRoot/select-animated.cjs" "$project"
 if($LASTEXITCODE){throw 'Character select export failed'}
+$inline="$project/gpt_regent/inline"
+New-Item -ItemType Directory -Force $inline | Out-Null
+Copy-Item "$root/design/ui/inline/v001/energy.png","$root/design/ui/inline/v001/star.png" $inline
 & $Godot --headless --path $project --import
 if($LASTEXITCODE){throw 'Import failed'}
 $result=& $Godot --headless --path $project --quit-after 3 --script pack.gd -- "$out/GPTRegent.pck"

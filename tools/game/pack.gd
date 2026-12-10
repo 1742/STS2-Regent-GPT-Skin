@@ -8,6 +8,12 @@ func _initialize():
     assert(pack.pck_start(OS.get_cmdline_user_args()[0]) == OK)
     var scene = "res://scenes/screens/char_select/char_select_bg_regent.tscn"
     assert(pack.add_file(scene,ProjectSettings.globalize_path(scene)) == OK)
+    for name in ["energy", "star"]:
+        var remap = "res://gpt_regent/inline/" + name + ".png.import"
+        var settings = ConfigFile.new()
+        assert(settings.load(remap) == OK)
+        for file in [remap, settings.get_value("remap", "path")]:
+            assert(pack.add_file(file, ProjectSettings.globalize_path(file)) == OK)
     for name in DirAccess.get_files_at("res://gpt_regent/select"):
         if not name.ends_with(".png.import"): continue
         var remap = "res://gpt_regent/select/" + name

@@ -21,8 +21,6 @@
     <EmbeddedResource Include="../design/ui/frames/v003/sol.png" LogicalName="GPTRegent.sol.png" />
     <EmbeddedResource Include="../design/ui/frames/v003/luna.png" LogicalName="GPTRegent.luna.png" />
     <EmbeddedResource Include="../design/ui/counters/v012/game.png" LogicalName="GPTRegent.Counters.png" />
-    <EmbeddedResource Include="../design/ui/inline/v001/energy.png" LogicalName="GPTRegent.energy.png" />
-    <EmbeddedResource Include="../design/ui/inline/v001/star.png" LogicalName="GPTRegent.star.png" />
     <Reference Include="GodotSharp" HintPath="$(GameData)/GodotSharp.dll" Private="false"/>
     <Reference Include="sts2" HintPath="$(GameData)/sts2.dll" Private="false"/>
     <Reference Include="0Harmony" HintPath="$(GameData)/0Harmony.dll" Private="false"/>

@@ -1,6 +1,8 @@
 # GPT 龙娘 · 储君皮肤
 
-已安装 0.2.48。王国资产用星眸，创世纪用神性觉醒，月面射击用暗面。[新版实机截图](assets/game/0.2.48/overview.jpg)。人物、手牌、篝火和商店悬停框统一缩至原来的 70%，位置移近龙娘。四档血量、26 张手牌及两处各八张日常插画已单人离线复测。[缩放前后实机对照](assets/game/0.2.47/index.html) · [测试记录](docs/09-game.md)。
+已安装 0.2.49。修复换房或回主菜单后卡牌正文的能量、星辉图标缺失。决胜一击、霸权、明耀打击和群星荟萃已在简中图鉴与奖励选牌离线复测。[奖励选牌截图](assets/game/0.2.49/reward.png) · [测试记录](docs/09-game.md#inline-049)。
+
+0.2.48 将王国资产改用星眸，创世纪用神性觉醒，月面射击用暗面。[实机截图](assets/game/0.2.48/overview.jpg)。人物、手牌、篝火和商店悬停框统一缩至原来的 70%，位置移近龙娘。四档血量、26 张手牌及两处各八张日常插画已单人离线复测。[缩放前后实机对照](assets/game/0.2.47/index.html)。
 
 2026-12-10 卡面已整理为[95 张选版总览](assets/cards/selected/overview.jpg) · [逐牌原图](assets/cards/selected/README.md) · [可搜索画廊](assets/cards/selected/gallery.html) · [设计记录](docs/15-card-plan.md)。储君池 91 张，衍生 4 张。《新生之喜》选定 v005。共享《碎屑》沿用原版。已接入游戏。[95 张实机套框画廊](assets/game/0.2.43/index.html) · [战斗手牌](assets/game/0.2.43/hand.png)。
 

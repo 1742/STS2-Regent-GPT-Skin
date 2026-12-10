@@ -22,6 +22,12 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Unlocks;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
+using MegaCrit.Sts2.Core.Assets;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.Nodes.Screens.CardLibrary;
+using MegaCrit.Sts2.Core.Nodes.Screens.CardSelection;
 
 namespace GPTRegent;
 
@@ -49,6 +55,8 @@ internal static class CombatTest
             GD.Print("[test] starting offline combat");
             while (NGame.Instance == null) await Wait(.1);
             await NGame.Instance.GameStartupComplete;
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_INLINE")=="1")
+                LocManager.Instance.SetLanguage("zhs");
             await Wait(2);
             Shot("menu");
             GD.Print("[test] menu modal ",NModalContainer.Instance?.OpenModal?.GetType().Name);
@@ -609,8 +617,56 @@ internal static class CombatTest
                     throw new Exception("Other character changed");
                 if(!ModelDb.Card<BigBang>().GetDescriptionForPile(PileType.None).Contains(InlineIcons.Folder+"energy.png"))
                     throw new Exception("Library description missing icon");
+
+                string energy=InlineIcons.Folder+"energy.png";
+                string star=InlineIcons.Folder+"star.png";
+                var firstEnergy=PreloadManager.Cache.GetTexture2D(energy);
+                var firstStar=PreloadManager.Cache.GetTexture2D(star);
+                // Exercise the same eviction used on room changes and return to menu.
+                PreloadManager.Cache.UnloadMissedCacheAssets();
+                await Wait(.2);
+                if(GodotObject.IsInstanceValid(firstEnergy) || GodotObject.IsInstanceValid(firstStar))
+                    throw new Exception("Inline textures stayed cached");
+                foreach(string resource in new[]{energy,star}){
+                    if(ResourceLoader.Load<Texture2D>(resource)?.GetSize()!=new Vector2(24,24))
+                        throw new Exception("Failed to reload "+resource);
+                }
+                if(HoverTipFactory.ForEnergy(player) is not HoverTip tip || tip.Icon?.GetSize()!=new Vector2(24,24))
+                    throw new Exception("Energy tooltip lost its icon");
+
+                var reported=new (CardModel Card,string Icon)[]{
+                    (combat.CreateCard<KnockoutBlow>(player),star),
+                    (combat.CreateCard<Hegemony>(player),energy),
+                    (combat.CreateCard<ShiningStrike>(player),star),
+                    (combat.CreateCard<Constellation>(player),energy)};
+                void CheckCard(Node screen,CardModel card,string icon){
+                    var node=screen.FindChildren("*","",true,false).OfType<NCard>()
+                        .First(n=>n.IsVisibleInTree()&&n.Model?.Id==card.Id);
+                    if(!node.GetNode<RichTextLabel>("%DescriptionLabel").Text.Contains("[img]"+icon+"[/img]"))
+                        throw new Exception("Missing rendered icon for "+card.Id);
+                }
+                var reward=NCardRewardSelectionScreen.ShowScreen(reported.Select(pair=>new CardCreationResult(pair.Card)).ToArray(),[])!;
+                await Wait(1.1);
+                foreach(var (card,icon) in reported)CheckCard(reward,card,icon);
+                Shot("reward-after-eviction");
+
+                await NGame.Instance.ReturnToMainMenu();
+                await Wait(1.5);
+                NModalContainer.Instance?.Clear();
+                var stack=NGame.Instance.MainMenu!.SubmenuStack;
+                var library=stack.GetSubmenuType<NCardLibrary>();
+                stack.Push(library);
+                library.GetNode<NCardPoolFilter>("%RegentPool").IsSelected=true;
+                var search=library.GetNode<LineEdit>("%SearchBar/TextArea");
+                foreach(var (card,icon) in reported){
+                    search.Text=card.Title;
+                    search.EmitSignal(LineEdit.SignalName.TextSubmitted,search.Text);
+                    await Wait(.65);
+                    CheckCard(library,card,icon);
+                    Shot("library-"+card.Id.Entry.ToLowerInvariant());
+                }
                 GD.Print("[test] inline passed");
-                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+                NGame.Instance.Quit();return;
             }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_COUNTERS")=="1"){
                 var panel=tree.Root.FindChild("GPTCounters",true,false)??throw new Exception("Counters missing");
