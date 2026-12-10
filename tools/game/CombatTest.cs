@@ -451,6 +451,24 @@ internal static class CombatTest
                 GD.Print("[test] piles passed");
                 await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
             }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_ART")=="1"){
+                if(Portraits.Keys.Count!=95)throw new Exception("Portrait count");
+                var cards=Portraits.Keys.Order().Select(k=>combat.CreateCard(
+                    ModelDb.GetById<CardModel>(new ModelId("CARD",k.ToUpperInvariant())),player)).ToList();
+                foreach(var c in cards){
+                    var id=c.Id.Entry.ToLowerInvariant();
+                    if(!c.Portrait.ResourceName.EndsWith(id+".small.webp") ||
+                       !c.BigPortrait.ResourceName.EndsWith(id+".big.webp"))throw new Exception("Missing "+id);
+                }
+                await Wait(.8);Shot("hand");
+                var inspect=NGame.Instance.GetInspectCardScreen();
+                for(int i=0;i<cards.Count;i++){
+                    inspect.Open(cards,i);await Wait(.48);Shot(cards[i].Id.Entry.ToLowerInvariant());
+                    inspect.Close();await Wait(.12);
+                }
+                GD.Print("[test] portraits passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_FRAMES")=="1"){
                 var cards=new List<CardModel>{combat.CreateCard<CrescentSpear>(player),combat.CreateCard<SevenStars>(player),
                     combat.CreateCard<Stardust>(player),combat.CreateCard<Convergence>(player),

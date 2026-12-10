@@ -7,7 +7,13 @@
     <NuGetAudit>false</NuGetAudit>
     <DefineConstants Condition="'$(Smoke)'=='true'">$(DefineConstants);COMBAT_TEST</DefineConstants>
   </PropertyGroup>
+  <Target Name="CheckPortraits" BeforeTargets="PrepareForBuild">
+    <Error Condition="@(PortraitSmall->Count()) != 95 Or @(PortraitBig->Count()) != 95" Text="Run python tools/game/portraits.py to build all 95 portrait pairs before building." />
+  </Target>
   <ItemGroup>
+    <PortraitSmall Include="../assets/cards/game/*.small.webp" />
+    <PortraitBig Include="../assets/cards/game/*.big.webp" />
+    <EmbeddedResource Include="@(PortraitSmall);@(PortraitBig)" LogicalName="GPTRegent.Art.%(Filename).webp" />
     <EmbeddedResource Include="../design/ui/piles/v005/game/*.png" LogicalName="GPTRegent.Piles.%(Filename).png" />
     <EmbeddedResource Include="../design/ui/frames/v003/sol.png" LogicalName="GPTRegent.sol.png" />
     <EmbeddedResource Include="../design/ui/frames/v003/luna.png" LogicalName="GPTRegent.luna.png" />

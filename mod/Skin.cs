@@ -26,6 +26,7 @@ public static class Skin
         RoomSkin.Init(tree);
         InlineIcons.Init();
         CardFrames.Init();
+        Portraits.Init();
         CombatHud.Init();
         tree.NodeAdded += node =>
         {

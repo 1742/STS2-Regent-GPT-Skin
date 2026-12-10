@@ -1,5 +1,15 @@
 # 储君实战接入
 
+## 0.2.43 · 全套卡面
+
+[实机画廊](../assets/game/0.2.43/index.html) · [六张样例](../assets/game/0.2.43/sample.jpg) · [战斗手牌](../assets/game/0.2.43/hand.png) · [选版清单](../assets/cards/selected/README.md)
+
+按清单为 91 张池内牌和 4 张衍生牌替换普通及详情插画。共享碎屑不动。原图保留。早期试稿、对照图和一次性脚本归档在 [references/card-study/v001](../references/card-study/v001/)。从项目根目录用带 Pillow 的 Python 运行 `tools/game/portrait-catalog.py` 可重建选版清单和画廊。再运行 `tools/game/portraits.py` 生成 95 对 WebP，再构建 DLL。仅更改选版或裁切时也要重新生成。按卡牌 ID 和尺寸按需载入缓存，未匹配时走游戏原逻辑。沿用原 PCK。
+
+普通画窗 250×190，详情 1000×760。根据首轮截图给 23 张增加标题下方留白。流星雨和封印王座使用远古牌竖框，单独安排上方插画和下方暗色正文背景。远古框和衍生牌保留各自的游戏框型。
+
+2026-12-10 独立离线档 40004，1280×720。设置 GPT_REGENT_ART=1 运行 smoke.ps1。首轮 run-20261210-111435，修订后 run-20261210-111657。检查两种贴图的资源名并逐牌打开详情。用 `tools/game/portrait-gallery.py 截图目录` 按选版顺序整理截图。普通包与测试包的 190 份插画摘要一致。安装备份在 .godot/game-build/before-043-art。未逐张打出，未测联机。
+
 ## 0.2.42 · 能量悬停提示
 
 仅当游戏选用储君能量图标时，提示标题复用正文 v001 金色图标。离线档 40004 实测[星位序列](../assets/game/0.2.42/alignment.png)和[霸权](../assets/game/0.2.42/hegemony.png)。两张正文原本均正常，未定位其他牌偶发缺图。普通包沿用原 PCK，安装后三文件摘要一致。未测联机。
