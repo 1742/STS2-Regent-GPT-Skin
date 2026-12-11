@@ -2,16 +2,20 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {mesh,pack} from './mesh.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-import * as portrait from './v019.mjs';
-const calm=process.argv.includes('--v021');
+import * as original from './v019.mjs';
+import * as regalia from './v040.mjs';
+const hurtFit=process.argv.includes('--v041');
+const alternate=hurtFit||process.argv.includes('--v040');
+const portrait=alternate?regalia:original;
+const calm=alternate||process.argv.includes('--v021');
 const breeze=calm||process.argv.includes('--v020');
 const nextRig=breeze||process.argv.includes('--v019');
 const cel=process.argv.includes('--v018');
-const D='assets/character/rig/'+(calm?'v021':breeze?'v020':nextRig?'v019':cel?'v018':'v017'),W=1024,H=1536,N=W*H;
+const D='assets/character/rig/'+(hurtFit?'v041':alternate?'v040':calm?'v021':breeze?'v020':nextRig?'v019':cel?'v018':'v017'),W=1024,H=1536,N=W*H;
 for(const dir of ['parts','export','preview'])fs.mkdirSync(D+'/'+dir,{recursive:true});
 const save=(p,c)=>fs.writeFileSync(D+'/'+p+'.png',c.toBuffer('image/png'));
 const c=C(W,H),g=c.getContext('2d');
-g.drawImage(await loadImage('assets/character/battle/'+(nextRig?'v016':cel?'v014':'v013')+'/source/idle.png'),0,0);
+g.drawImage(await loadImage('assets/character/battle/'+(alternate?'v017':nextRig?'v016':cel?'v014':'v013')+'/source/idle.png'),0,0);
 const src=g.getImageData(0,0,W,H).data,owner=new Int16Array(N).fill(-1);
 const B={},bones=[];
 function bone(n,p,x,y){
@@ -76,6 +80,10 @@ if(cel){
 }
 if(nextRig){
  for(const row of rows)row[2]=portrait.contours[row[0]];
+ if(hurtFit){
+  // Keep the outer bell of the sleeve with the wrist on the wider recoil.
+  rows.find(r=>r[0]==='far_cuff')[2]='M376 280L401 256 424 273 427 325 411 351 404 380 374 401 369 355 357 331Z';
+ }
  bone('curl','hair3',128,365);bone('fringe','left_panel',205,552);
 }
 if(breeze){
@@ -178,6 +186,23 @@ function weights(name,b,x,y){
    w.hip-=upper;w.upper_skirt=upper;
   }
   if(side)w[side]=extra;
+  if(calm){
+   // The illustration spans several attachments at each slit. Bind a narrow
+   // collar around the visible leg to its bone, with a soft transition back
+   // to the animated cloth beyond the linework (half-size tracing units).
+   const pin=(leg,left,right,top)=>{
+    const distance=Math.max(left-x,x-right,top-y,y-686,0);
+    const amount=1-smooth(distance/38);
+    if(!amount)return;
+    for(const bone of Object.keys(w))w[bone]*=1-amount;
+    w[leg]=amount;
+   };
+   const calf=smooth((y-465)/120);
+   const left=alternate?257+5*calf:284-9*calf;
+   const right=alternate?329-17*calf:360-36*calf;
+   pin('far_leg',left,right,alternate?410:378);
+   pin('near_leg',197,250,600);
+  }
   return w;
  }
  if(nextRig&&name==='hair'){
@@ -313,5 +338,6 @@ if(calm){
  }
 }
 const data={skeleton:{spine:'4.2.43',images:'../parts/',x:-600,y:-12,width:W,height:H},bones,slots,skins:[{name:'default',attachments:skin}],animations:{idle_loop:{bones:tracks,slots:{lids:{attachment}}}}};
+if(alternate)bones.push({name:'orb_anchor',parent:'far_hand',x:60,y:38});
 for(const ext of ['json','spine-json'])fs.writeFileSync(D+'/export/regent-study.'+ext,JSON.stringify(data));
 console.log(bones.length,slots.length,pieces.length);

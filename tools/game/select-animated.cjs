@@ -9,11 +9,31 @@ async function main(project){
 
  const target=path.join(project,'gpt_regent/select');
  fs.mkdirSync(target,{recursive:true});
- const {names,shader}=require(design+'/background/v012/layers.cjs')(target,'v014');
+ const {names,shader:originalShader}=require(design+'/background/v012/layers.cjs')(target,'v014');
+ const terrace=path.join(design,'background/v020');
+ const [plate,actor]=await Promise.all(['terrace.png','astra.png'].map(file=>loadImage(path.join(terrace,file))));
+ const atlas=createCanvas(plate.width*2,plate.height);
+ const ctx=atlas.getContext('2d');
+ ctx.drawImage(plate,0,0);
+ ctx.drawImage(actor,plate.width,0);
+ const alternate=path.join(project,'gpt_regent/alternate');
+ fs.mkdirSync(alternate,{recursive:true});
+ fs.writeFileSync(path.join(alternate,'select.png'),atlas.toBuffer('image/png'));
+ const terraceShader=fs.readFileSync(path.join(terrace,'terrace.gdshaderinc'),'utf8');
+ const nightShader=fs.readFileSync(path.join(design,'background/v021/night.gdshaderinc'),'utf8');
+ const shader=originalShader
+   .replace('void fragment()',terraceShader+'\n'+nightShader+'\nvoid fragment()')
+   .replace('vec2 size=vec2(1672.,941.),p=uv*size;',`if(alternate){
+   COLOR *= terrace_night(terrace_scene(uv,t),uv,t);
+ }else{
+   vec2 size=vec2(1672.,941.),p=uv*size;`)
+   .replace('COLOR=vec4','COLOR*=vec4')
+   .replace(/}\s*$/, '}\n}');
  const scene=['[gd_scene format=3]',
    ...names.map(n=>'[ext_resource type="Texture2D" path="res://gpt_regent/select/'+n+'.png" id="'+n+'"]'),
-   '[sub_resource type="Shader" id="s"]','code = '+JSON.stringify(shader.replace('COLOR=vec4','COLOR*=vec4')),
-   '[sub_resource type="ShaderMaterial" id="m"]','shader = SubResource("s")',
+   '[ext_resource type="Texture2D" path="res://gpt_regent/alternate/select.png" id="regalia"]',
+   '[sub_resource type="Shader" id="s"]','code = '+JSON.stringify(shader),
+   '[sub_resource type="ShaderMaterial" id="m"]','shader = SubResource("s")','shader_parameter/regalia = ExtResource("regalia")',
    ...names.map(n=>'shader_parameter/'+n+' = ExtResource("'+n+'")'),
    '[node name="RegentBg" type="Control"]','anchor_right = 1','anchor_bottom = 1','mouse_filter = 2',
    '[node name="GPTSanctuary" type="ColorRect" parent="."]','material = SubResource("m")',

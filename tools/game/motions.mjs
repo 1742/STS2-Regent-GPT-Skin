@@ -4,7 +4,8 @@ import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {orb} from '../vfx/orrery-orb.mjs';
 const {createCanvas:C,loadImage}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const out=process.argv[2],root='.godot/game-build/motion-frames/';
+const alternate=process.argv.includes('--alternate');
+const out=process.argv[2],root='.godot/game-build/'+(alternate?'alternate-frames/':'motion-frames/');
 fs.mkdirSync(out,{recursive:true});
 // Name, renderer, first frame, count, fps and ground anchor in preview pixels.
 const clips=[
@@ -16,6 +17,11 @@ const clips=[
  ['orb',null,0,480,20,84,84],
  ['powerBody','awaken-v032 --body-only',40,99,50,684,878]
 ];
+const versions={death:'v042',attack:'v043',guard:'v044',skill:'v045',power:'v046',powerBody:'v046',command:'v047',dispatch:'v048',sweep:'v049'};
+if(alternate){
+ clips.splice(clips.findIndex(c=>c[0]==='orb'),1);
+ for(const clip of clips)clip[1]+=' --'+versions[clip[0]];
+}
 const file=(name,i)=>root+name+'/'+(name==='death'?'f':'')+i+'.png';
 async function render([name,command,start,count]){
  const dir=root+name+'/';fs.mkdirSync(dir,{recursive:true});

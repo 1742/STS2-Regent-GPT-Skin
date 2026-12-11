@@ -3,9 +3,15 @@ import assert from 'node:assert/strict';
 import * as S from '../../.godot/rig-analysis/node_modules/@esotericsoftware/spine-core/dist/index.js';
 const base=v=>'assets/character/rig/'+v+'/export/regent-study.';
 const read=(v,e)=>fs.readFileSync(base(v)+e,'utf8');
-const version=process.argv.includes('--v023')?'v023':'v022';
-const j=JSON.parse(read(version,'json')),old=JSON.parse(read('v021','json'));
-assert.deepEqual({...j,animations:{idle_loop:j.animations.idle_loop}},old);
+const alt=process.argv.includes('--v041');
+const version=alt?'v041':process.argv.includes('--v023')?'v023':'v022';
+const j=JSON.parse(read(version,'json')),old=JSON.parse(read(alt?'v040':'v021','json'));
+if(alt){
+ assert.deepEqual(j.bones,old.bones);
+ assert.deepEqual(j.slots,old.slots);
+ assert.deepEqual(j.animations.idle_loop,old.animations.idle_loop);
+ assert.deepEqual(j.animations.hurt,JSON.parse(read('v023','json')).animations.hurt);
+}else assert.deepEqual({...j,animations:{idle_loop:j.animations.idle_loop}},old);
 const atlas=new S.TextureAtlas(read(version,'atlas'));
 const data=new S.SkeletonJson(new S.AtlasAttachmentLoader(atlas)).readSkeletonData(j);
 const s=new S.Skeleton(data),idle=data.findAnimation('idle_loop'),hurt=data.findAnimation('hurt');

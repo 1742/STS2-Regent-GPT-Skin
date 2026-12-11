@@ -13,7 +13,7 @@ namespace GPTRegent;
 internal static class RoomSkin
 {
     private static readonly Dictionary<string,GodotObject> rigs=new();
-    private static readonly Dictionary<MethodBase,Texture2D> hands=new();
+    private static readonly Dictionary<(MethodBase,bool),Texture2D> hands=new();
 
     internal static void Init(SceneTree tree){
         tree.NodeAdded+=Added;
@@ -21,18 +21,21 @@ internal static class RoomSkin
         foreach(var (property,file) in new[]{("ArmPointingTexture","point"),("ArmRockTexture","rock"),
             ("ArmPaperTexture","paper"),("ArmScissorsTexture","scissors")}){
             try{
-                using var image=new Image();
-                if(image.LoadPngFromBuffer(Godot.FileAccess.GetFileAsBytes($"res://gpt_regent/hands/{file}.sheet"))!=Error.Ok)
-                    throw new IOException(file);
                 var getter=AccessTools.PropertyGetter(typeof(CharacterModel),property);
-                hands[getter]=ImageTexture.CreateFromImage(image);
+                foreach(bool alternate in new[]{false,true}){
+                    var folder=alternate?"alternate/hands":"hands";
+                    using var image=new Image();
+                    if(image.LoadPngFromBuffer(Godot.FileAccess.GetFileAsBytes($"res://gpt_regent/{folder}/{file}.sheet"))!=Error.Ok)
+                        throw new IOException(file);
+                    hands[(getter,alternate)]=ImageTexture.CreateFromImage(image);
+                }
                 harmony.Patch(getter,prefix:new HarmonyMethod(typeof(RoomSkin),nameof(Hand)));
             }catch(Exception e){GD.PushError("[GPTRegent] hand ",file," ",e);}
         }
     }
 
     private static bool Hand(CharacterModel __instance,MethodBase __originalMethod,ref Texture2D __result){
-        if(__instance is not Regent || !hands.TryGetValue(__originalMethod,out var image))return true;
+        if(__instance is not Regent || !hands.TryGetValue((__originalMethod,SkinSettings.Alternate),out var image))return true;
         __result=image;
         return false;
     }
@@ -60,7 +63,8 @@ internal static class RoomSkin
 
     private static void Bind(Node2D sprite,string name,float scale,Vector2 origin){
         if(sprite.HasMeta("gpt_room"))return;
-        if(!rigs.TryGetValue(name,out var rig))rigs[name]=rig=Skin.Load($"res://gpt_regent/{name}/{name}");
+        var path=SkinSettings.ActorRoot+name+"/"+name;
+        if(!rigs.TryGetValue(path,out var rig))rigs[path]=rig=Skin.Load(path);
         float side=Math.Sign(sprite.Scale.X);
         sprite.Call("set_skeleton_data_res",rig);
         sprite.Scale=new Vector2(side*scale,scale);

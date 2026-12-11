@@ -633,3 +633,178 @@ node tools/rig/sweep-v037.mjs --straight
 node tools/rig/sweep-v037.mjs --straight --cycle
 python tools/rig/package_v037.py --straight
 ```
+
+## v040
+
+用户选定 [battle/v017](../assets/character/battle/v017/source/idle.png) 为第二套战斗母稿，rig/v040 为第二套托掌待机。服装依据 design/character/v003。当前安装包仍为 0.2.51。
+
+[双套并排 MP4](../assets/character/rig/v040/preview/compare.mp4) · [循环 GIF](../assets/character/rig/v040/preview/compare.gif) · [拆件总览](../assets/character/rig/v040/preview/parts.png) · [Spine 拆件与导出包](../assets/character/rig/v040/Spine-v040.zip)
+
+23 张附件含半闭眼和闭眼。第二套重新描出肩饰、宽袖、裙片和手腕边界，沿用 v021 的骨骼层级、待机曲线和眨眼时间线。导出另带游戏使用的 orb_anchor，父骨为 far_hand，局部坐标 (60, 38)。星象仪独立绘制，使用 v004 八环两主六辅。
+
+离线预览左为 battle/v016 + rig/v021，右为 battle/v017 + rig/v040。同尺度、同相位，24 秒、每秒 20 帧。生成时逐项核对两侧骨骼（含掌心挂点）及完整待机时间线。对新版从 0 至 24 秒取样 481 个时点，双脚骨骼固定，全部骨骼首尾闭合。四分之一尺寸下检查颈、双肘、双腕、脊柱和髋骨中心像素，透明度均达 220/255。重建使用本机 .godot/rig-analysis 依赖。
+
+```powershell
+node tools/rig/build-v017.mjs --v040
+node tools/rig/compare-v040.mjs
+```
+
+## v041
+
+第二套受击和破盾共用一条 `hurt`。在已选 v040 上直接复制 v023 的受击时间线，按加法叠在持续播放的托掌待机上。v041 扩大托掌宽袖的拆件范围，使袖口外缘在后仰时随手腕移动。0.04 秒闭眼，0.22 秒交还待机眨眼，0.44 秒完成回稳。四节尾骨依次甩动，v004 星象仪随受击后的掌心移动。
+
+[原速并排视频](../assets/character/rig/v041/preview/compare.mp4) · [四分之一速动图](../assets/character/rig/v041/preview/slow.gif) · [Spine 导出包](../assets/character/rig/v041/Spine-v041.zip)
+
+左为 v023，右为 v041，原速 50 fps，第 1 秒同时命中。离线检查覆盖 240 个待机起始相位，每次以 50 fps 采样至受击结束，23 个网格均未翻面。用户已选定 v041 为第二套受击，破盾共用。
+
+```powershell
+node tools/rig/hurt-v041.mjs
+node tools/rig/check-v022.mjs --v041
+node tools/rig/compare-v040.mjs --hurt
+```
+
+## v042
+
+第二套死亡预览以 v041 为底，沿用 v027 悬浮消散。长发重新绑定到发骨，悬浮展开时露出的袖底、侧发、尾根及裙内衬单独补齐。两套使用相同的死亡骨骼和眼睑时间线，分别按人物轮廓自下而上化为白色星屑。
+
+[原速并排视频](../assets/character/rig/v042/preview/compare.mp4) · [循环动图](../assets/character/rig/v042/preview/compare.gif) · [人物 Spine 导出包](../assets/character/rig/v042/Spine-v042.zip)
+
+左 v027，右 v042。视频 6 秒、30 fps，0.6 秒时同时受击。已离线回读 154 个骨骼姿势并检查眼睑，采样网格未翻转。人物 Spine 包收录死亡姿势轨道，完整消散遮罩、星象仪及粒子由渲染脚本合成。用户选定 v042 为第二套死亡动作，已在 0.2.52 接入。
+
+```powershell
+node tools/rig/death-v026.mjs --v042
+python tools/rig/package_v026.py --v042
+```
+
+并排打包会读取本地 v027 的 180 帧；缺失时先按 v027 小节重建。
+
+## v043
+
+第二套通用攻击沿用 v028「握掌碎星」，单体、群体和多段共用一次握掌。v043 使用 v041 人物图集和已选待机曲线，单独修整抬肘后露出的衣身侧缘与宽袖内侧。手指、星象仪与星屑共用 v028 的手腕坐标和时间线。
+
+[全身原速并排](../assets/character/rig/v043/preview/compare.mp4) · [上身三倍慢放](../assets/character/rig/v043/preview/slow.gif) · [攻击透明序列](../assets/character/rig/v043/attack-v043.zip)
+
+左 v028，右 v043。原速 3 秒、50 fps，0.8 秒同时起手。透明序列按游戏攻击导出范围取第 40～108 帧，共 69 张，画布 640 × 816。用户选定 v043 为第二套通用攻击，单体、群体和多段共用。
+
+```powershell
+node tools/rig/crush-v028.mjs --v043
+New-Item -ItemType Directory -Force .godot/v043-attack-alpha | Out-Null
+$env:GPT_FRAME_DIR='.godot/v043-attack-alpha/'
+node tools/rig/crush-v028.mjs --v043 (40..108)
+Remove-Item Env:GPT_FRAME_DIR
+python tools/rig/package_v043.py
+```
+
+并排视频左侧使用已选 v028 的原速视频。
+
+## v044
+
+第二套主动防御「翻掌立盾」。沿用 v029 的展指手型、前伸翻腕和八环立盾时间线，使用 v041 人物图集及 v043 的宽袖修整。左 v029，右 v044，同尺度同相位。原速 50 fps，第 40 帧同时起手，第 62 帧八环全部对齐。预览中双脚骨位固定。
+
+[原速并排](../assets/character/rig/v044/preview/compare.mp4) · [上身慢放](../assets/character/rig/v044/preview/slow.gif) · [透明序列](../assets/character/rig/v044/guard-v044.zip)
+
+透明序列与现有 guard 的范围一致，第 40～103 帧，共 64 张，736 × 816。用户已选定 v044 为第二套主动防御，已在 0.2.52 接入。并排视频左侧取自 v029 的原速视频。
+
+```powershell
+node tools/rig/guard-v029.mjs --v044
+New-Item -ItemType Directory -Force .godot/v044-guard-alpha | Out-Null
+$env:GPT_FRAME_DIR='.godot/v044-guard-alpha/'
+node tools/rig/guard-v029.mjs --v044 (40..103)
+Remove-Item Env:GPT_FRAME_DIR
+python tools/rig/package_v043.py --v044
+```
+
+## v045
+
+第二套通用技能沿用 v031「双手调星」。托掌维持星象仪，另一只手抬起，以双指点向星核并向上拨动，八环依次转动，随后回到托掌待机。沿用 v031 的手腕轨迹、双指手型与星核闪光。以 v041 为底，复用 v042 的侧发和尾根补件、v043 的托掌侧袖口修整，另补调星侧上臂和抬袖后露出的发束与衣侧。
+
+[全身原速并排](../assets/character/rig/v045/preview/compare.mp4) · [上身三倍慢放](../assets/character/rig/v045/preview/slow.gif) · [透明序列](../assets/character/rig/v045/skill-v045.zip)
+
+左 v031、右 v045。视频 3 秒，50 fps，0.8 秒同时起手。点星区间检查指尖解算点与目标的距离小于 2 个预览像素，全程检查双脚骨位。按技能导出范围保留第 40～108 帧，共 69 张透明图，640 × 816。用户选定 v045 为第二套通用技能，已在 0.2.52 接入。
+
+```powershell
+node tools/rig/tune-v031.mjs --v045
+New-Item -ItemType Directory -Force .godot/v045-skill-alpha | Out-Null
+$env:GPT_FRAME_DIR='.godot/v045-skill-alpha/'
+node tools/rig/tune-v031.mjs --v045 (40..108)
+Remove-Item Env:GPT_FRAME_DIR
+python tools/rig/package_v043.py --v045
+```
+
+## v046
+
+第二套能力施放沿用 v032「展臂觉醒」。人物先收肩闭眼，再展臂仰头，两翼错开展开，星象仪离掌上浮。使用第二套掌型和 v045 展臂所需的上臂与侧发补件，复用 v042 袖底补件。星翼、睁眼时点和星象仪归掌轨迹均与 v032 共用。
+
+[原速并排视频](../assets/character/rig/v046/preview/compare.mp4) · [三倍慢放](../assets/character/rig/v046/preview/slow.gif) · [有翼与无翼透明序列](../assets/character/rig/v046/power-v046.zip)
+
+左 v032，右 v046。视频 4 秒，50 fps，第 0.8 秒同时起手。两组序列各 99 帧，第 40～138 帧，1280 × 960。powerBody 供虚空形态叠加独立星翼使用。用户已选定 v046 为第二套能力施放，已在 0.2.52 接入。
+
+```powershell
+node tools/rig/awaken-v032.mjs --v046
+foreach ($clip in 'power','powerBody') {
+    $env:GPT_FRAME_DIR=".godot/v046-$clip-alpha/"
+    New-Item -ItemType Directory -Force $env:GPT_FRAME_DIR | Out-Null
+    $options = if ($clip -eq 'powerBody') { '--body-only' } else { @() }
+    node tools/rig/awaken-v032.mjs --v046 @options (40..138)
+}
+Remove-Item Env:GPT_FRAME_DIR
+python tools/rig/package_v043.py --v046
+```
+
+## v047
+
+第二套储君号令沿用 v033「响指召令」。空闲手从身侧抬到肩旁扣指，起手后 0.48 秒弹开，指尖留下短光，托掌一侧的星核随即亮起。约 1.04 秒落臂。三张号令《下去！》《冲锋！！》《护驾！！！》共用。沿用第二套宽袖和侧发补件，扣指和弹指手型随手腕移动。
+
+[原速并排](../assets/character/rig/v047/preview/compare.mp4) · [上身三倍慢放](../assets/character/rig/v047/preview/slow.gif) · [透明序列](../assets/character/rig/v047/command-v047.zip)
+
+左 v033，右 v047。原速 3 秒，50 fps，第 30 帧起手，第 54 帧弹指。透明序列按 command 的范围导出第 30～86 帧，共 57 张，640 × 816。用户已选定 v047 为第二套储君号令，已在 0.2.52 接入。
+
+```powershell
+node tools/rig/minions.mjs snap --v047
+New-Item -ItemType Directory -Force .godot/v047-command-alpha | Out-Null
+$env:GPT_FRAME_DIR='.godot/v047-command-alpha/'
+node tools/rig/minions.mjs snap --v047 (30..86)
+Remove-Item Env:GPT_FRAME_DIR
+python tools/rig/package_v043.py --v047
+```
+
+## v048
+
+第二套仆从执行动作沿用 v036「前指遣使」抬手版。《仆从打击》《仆从俯冲》《仆从捐躯》共用。空闲手抬至胸前，食指朝敌方伸出，短暂停顿后收回。托掌与星象仪同步上移，抬手时调整托掌侧袖摆的角度，让出前指的轮廓。
+
+[全身原速并排](../assets/character/rig/v048/preview/compare.mp4) · [上身三倍慢放](../assets/character/rig/v048/preview/slow.gif) · [透明序列](../assets/character/rig/v048/dispatch-v048.zip)
+
+左 v036，右 v048。视频 2 秒，50 fps，第 30 帧同步起手。透明序列按 dispatch 的范围导出第 30～69 帧，共 40 张，640 × 816。用户已选定 v048 为第二套三张仆从牌的共用动作，已在 0.2.52 接入。
+
+```powershell
+node tools/rig/minions.mjs high --v048
+New-Item -ItemType Directory -Force .godot/v048-dispatch-alpha | Out-Null
+$env:GPT_FRAME_DIR='.godot/v048-dispatch-alpha/'
+node tools/rig/minions.mjs high --v048 (30..69)
+Remove-Item Env:GPT_FRAME_DIR
+python tools/rig/package_v043.py --v048
+```
+
+## v049
+
+第二套君王之剑动作沿用 v039「收臂拂袖直掌版」。空闲手收至胸前，再向外侧低位拂出；并拢的手指与前臂保持同向。手臂经过身前时缩短画面上的前臂投影，宽袖、袖口和手腕一起移动。另一手继续托住星象仪。
+
+[原速并排](../assets/character/rig/v049/preview/compare.mp4) · [三倍慢放](../assets/character/rig/v049/preview/slow.gif) · [透明序列](../assets/character/rig/v049/sweep-v049.zip)
+
+左 v039，右 v049。视频 2 秒、50 fps，第 30 帧同时起手。按游戏 sweep 的取帧范围导出第 28～72 帧，共 45 张，640 × 816。用户已选定 v049 为第二套君王之剑动作，已在 0.2.52 接入。
+
+```powershell
+node tools/rig/sweep-v037.mjs --v049
+New-Item -ItemType Directory -Force .godot/v049-sweep-alpha | Out-Null
+$env:GPT_FRAME_DIR='.godot/v049-sweep-alpha/'
+node tools/rig/sweep-v037.mjs --v049 (28..72)
+Remove-Item Env:GPT_FRAME_DIR
+python tools/rig/package_v043.py --v049
+```
+
+
+## 0.2.53 站姿腿部轮廓
+
+两套站姿共用裙片与内衬的网格生成器。每套按本稿的前后腿开衩位置，把开衩两侧贴着腿部线稿的顶点绑定到对应腿骨；向外用 38 个描图像素平滑过渡回裙骨。左右裙片与内衬都使用同一保护区，外摆、呼吸和受击沿用各自的动作曲线。
+
+[黑白原装修正前后](../assets/game/0.2.53/v021.gif) · [紫白礼装修正前后](../assets/game/0.2.53/v040.gif)。每张动图左为修正前、右为修正后，两个画面同步播放 8 秒裙摆周期。以每秒 12 帧读取放大图中的大腿皮肤横截面，黑白装 126 条有效扫描线原有 14 条宽度变化，紫白装 124 条原有 30 条变化；修正后两套在这些扫描线上的宽度变化都为 0 像素。

@@ -3,10 +3,11 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {mesh} from '../rig/mesh.mjs';
 const root=path.resolve(process.argv[2]||'.'),project=process.argv[3]||root+'/.godot/game-build/modern';
+const version=process.argv.includes('--v002')?'v002':'v001';
 const out=project+'/gpt_regent/rest/';
 fs.mkdirSync(out,{recursive:true});
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const src=await loadImage(root+'/assets/character/rest-site/v001/rest.png');
+const src=await loadImage(root+'/assets/character/rest-site/'+version+'/rest.png');
 const W=src.width,H=src.height,S=W/600;
 const sheet=createCanvas(2*W+48,H+184),ctx=sheet.getContext('2d');
 ctx.drawImage(src,8,8);
@@ -27,10 +28,17 @@ ctx.putImageData(base,8,8);ctx.putImageData(light,W+32,8);
 ctx.save();ctx.translate(8,H+32);ctx.scale(3,3);
 const fill=(d,c)=>{ctx.fillStyle=c;ctx.fill(new Path2D(d))};
 // Closed lids follow the cheek contours, leaving the bangs and brows exposed.
+if(version==='v002'){
+ fill('M15 13 Q31 19 48 28 L48 32 Q39 39 30 33 Q20 27 15 13Z','#f7cebb');
+ fill('M56 34 Q64 32 72 37 L69 41 Q62 46 56 43Z','#e9baa9');
+ fill('M16 21 Q30 32 46 32 Q32 36 21 27Z','#422b41');
+ fill('M57 40 Q64 41 71 36 Q67 42 58 42Z','#422b41');
+}else{
 fill('M13 12 Q26 17 47 25 L49 32 Q37 39 22 30 Z','#f8cfc2');
 fill('M55 38 Q60 31 67 34 L62 44 L56 43 Z','#f4cbbb');
 fill('M14 23 L21 25 L19 23 Q30 32 45 31 Q32 35 22 29 Z','#38263e');
 fill('M56 40 Q62 40 69 36 L66 40 Q61 42 56 40','#38263e');
+}
 ctx.restore();
 ctx.fillStyle='rgba(14,9,20,.34)';ctx.beginPath();ctx.ellipse(580,H+80,240,24,0,0,Math.PI*2);ctx.fill();
 fs.writeFileSync(out+'rest.png',sheet.toBuffer('image/png'));

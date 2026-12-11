@@ -101,7 +101,7 @@ internal sealed partial class BattleEffects
         }
         internal void Finish(){if(finish<0)finish=age;}
         private static void FrameArt(Sprite2D s,int id){
-            var f=frames[(false,id)];s.Texture=f.Texture;s.Offset=f.Offset;s.Visible=true;
+            var f=(id==302&&SkinSettings.Alternate?AlternateCasters:frames)[(false,id)];s.Texture=f.Texture;s.Offset=f.Offset;s.Visible=true;
         }
         private static void Glow(Sprite2D s,Vector2 p,float w,float h,Color c){
             FrameArt(s,300);s.Position=p;s.Scale=new(w/160,h/160);s.Modulate=c;

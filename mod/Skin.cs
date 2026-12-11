@@ -8,8 +8,7 @@ namespace GPTRegent;
 [ModInitializer(nameof(Init))]
 public static class Skin
 {
-    private const string Base = "res://gpt_regent/regent-study";
-    private static GodotObject? data;
+    private static readonly Dictionary<string,GodotObject> rigs=new();
     // Keep mip filtering on the moving mesh, but sample closer to the
     // detail level of the baked action frames. Preserve lighting and fades.
     private static ShaderMaterial? detail;
@@ -24,6 +23,7 @@ public static class Skin
     {
         var tree = (SceneTree)Engine.GetMainLoop();
         SkinSettings.Init();
+        AppearanceSelect.Init(tree);
         RoomSkin.Init(tree);
         InlineIcons.Init();
         CardFrames.Init();
@@ -68,7 +68,8 @@ public static class Skin
         Node2D? layer = null;
         try
         {
-            data ??= Load(Base);
+            var path=SkinSettings.ActorRoot+"regent-study";
+            if(!rigs.TryGetValue(path,out var data))rigs[path]=data=Load(path);
             layer = new Node2D { Name = "GPTRegent" };
             root.AddChild(layer);
             var shadow = new Polygon2D { Name = "Shadow", Color = new Color(0,0,0,.29f),

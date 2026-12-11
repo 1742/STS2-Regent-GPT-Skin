@@ -1,6 +1,7 @@
 // Work on a separate atlas. Coordinates are in the half-size setup pose.
 import fs from 'node:fs';
-export async function prepare(base,out,json,{createCanvas:C,loadImage,Path2D},repair=false){
+import {regaliaAtlas} from './float-regalia.mjs';
+export async function prepare(base,out,json,{createCanvas:C,loadImage,Path2D},repair=false,regalia=false){
  // Release the strands previously pinned behind the hanging arm. The setup
  // matrices in v023 are translations, so rebinding preserves setup positions.
  const origins=[],ids={};
@@ -24,6 +25,9 @@ export async function prepare(base,out,json,{createCanvas:C,loadImage,Path2D},re
   }
  }
  hair.vertices=weights;
+ if(regalia){
+  return regaliaAtlas(base,out,json,origins,ids,{C,loadImage,Path2D});
+ }
  const src=await loadImage(base+'.png'),c=C(2048,2110),g=c.getContext('2d');
  g.drawImage(src,0,0);
  let atlas=fs.readFileSync(base+'.atlas','utf8').replace('2048,1565','2048,2110').trimEnd()+'\n';

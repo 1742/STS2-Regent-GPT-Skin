@@ -4,7 +4,10 @@ import {drawHand} from '../rig/crush-hand.mjs';
 import {pack} from '../rig/mesh.mjs';
 const [root,project]=process.argv.slice(2);
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const rig=root+'/assets/character/rig/v023/';
+const alternate=process.argv.includes('--alternate');
+const folder=alternate?'gpt_regent/alternate':'gpt_regent';
+fs.mkdirSync(project+'/'+folder,{recursive:true});
+const rig=root+'/assets/character/rig/'+(alternate?'v041':'v023')+'/';
 const data=JSON.parse(fs.readFileSync(rig+'export/regent-study.spine-json','utf8'));
 const {idle_loop,hurt}=data.animations;
 if(!idle_loop||!hurt)throw Error('Expected v023');
@@ -45,7 +48,7 @@ for(const {name,attachment} of data.slots){
         if(!Object.keys(entries).length)delete skin.attachments[name];
     }
 }
-fs.writeFileSync(project+'/gpt_regent/regent-study.spine-json',JSON.stringify(data));
+fs.writeFileSync(project+'/'+folder+'/regent-study.spine-json',JSON.stringify(data));
 const parts=[];
 for(const name of [...textures].sort()){
     const c=name==="dust_fist"?fist:await loadImage(rig+'parts/'+name+'.png');
@@ -53,4 +56,4 @@ for(const name of [...textures].sort()){
 }
 // At battle scale one screen pixel covers about seven source pixels.
 // Leave room for the lower mip levels to sample transparent neighbors.
-pack(parts,createCanvas,(n,c)=>fs.writeFileSync(project+'/'+n+'.png',c.toBuffer('image/png')),project,16,'gpt_regent');
+pack(parts,createCanvas,(n,c)=>fs.writeFileSync(project+'/'+n+'.png',c.toBuffer('image/png')),project,16,folder);

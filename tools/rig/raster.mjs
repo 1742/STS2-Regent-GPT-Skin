@@ -31,6 +31,16 @@ function raster(hide=false,project=null){
      if(!alpha)continue;
      const opacity=slot.color.a;
      alpha*=opacity;r*=opacity;g*=opacity;blue*=opacity;
+     if(slot.data.blendMode===1){
+      const background=dst[b+3],total=Math.min(255,background+alpha);
+      if(total){
+       dst[b]=(dst[b]*background+r*slot.color.r)/total;
+       dst[b+1]=(dst[b+1]*background+g*slot.color.g)/total;
+       dst[b+2]=(dst[b+2]*background+blue*slot.color.b)/total;
+       dst[b+3]=total;
+      }
+      continue;
+     }
      const back=dst[b+3]*(1-alpha/255),total=alpha+back;
      dst[b]=(r+dst[b]*back)/total;dst[b+1]=(g+dst[b+1]*back)/total;dst[b+2]=(blue+dst[b+2]*back)/total;dst[b+3]=total;
      continue;

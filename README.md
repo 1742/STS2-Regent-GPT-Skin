@@ -1,6 +1,20 @@
 # GPT 龙娘 · 储君皮肤
 
-已安装 **0.2.51**。RitsuLib 设置页随游戏语言显示「GPT 储君美化」或「GPT Regent Cosmetics」，可分别切换卡面、战斗悬停、商店与篝火悬停、战斗特效，默认全开。战斗特效从下一场战斗生效。[关闭、重开及无库启动测试](docs/09-game.md#settings-050)。
+已安装 **0.2.58**。未保存外观时默认 Astra，已有选择继续生效。紫白装使用 v021 动态王城露台，黑白装 Lord 使用日蚀圣所。双向切换采用 0.52 秒深靛淡场。已离线验证首次默认、选择持久化、快速点回及切人重选。[露台实机](design/select/background/v021/select.mp4) · [切换录像](design/select/background/v021/transition.mp4)。
+
+安装与回退路径见[实战记录](docs/09-game.md#0258-正式包)。露台构图、拆件和过场参数见[选人场景](docs/13-character-select.md#0258-默认-astra-与外观过场)。
+
+紫白礼装的多人遗物手袖已选回 v004。[四种手势](assets/game/0.2.54/hands.png) · [抓取遗物](assets/game/0.2.54/grab.png)。
+
+0.2.53 起，两套站姿都已修正裙摆牵动大腿宽度的问题，战斗动作与商店待机同步更新。[黑白装修正对照](assets/game/0.2.53/v021.gif) · [紫白装修正对照](assets/game/0.2.53/v040.gif)。
+
+可在储君选人界面切换「黑白原装」与「紫白礼装」，并记住上次选择。战斗、商店和篝火同步使用所选外观。[选人实机对照](assets/game/0.2.52/select-compare.jpg) · [操作与接入记录](docs/13-character-select.md#0252-双外观)。
+
+第二套商店已选定 [v004 双层宽袖版](docs/12-room-poses.md#第二套商店-v004)。第二套篝火已选定 v002 坐姿取暖版。见[篝火并排预览](docs/12-room-poses.md#第二套篝火-v002)。
+
+第二套战斗外观已选定 [battle/v017 母稿](assets/character/battle/v017/source/idle.png)、[v040 待机](docs/08-motion.md#v040)、[v041 受击与破盾](docs/08-motion.md#v041)、[v042 死亡](docs/08-motion.md#v042)、[v043 通用攻击](docs/08-motion.md#v043)、[v044 主动防御](docs/08-motion.md#v044)、[v045 通用技能](docs/08-motion.md#v045)、[v046 能力施放](docs/08-motion.md#v046)、[v047 储君号令](docs/08-motion.md#v047)和 [v048 仆从共用动作](docs/08-motion.md#v048)。君王之剑已选定 [v049 收臂拂袖直掌版](docs/08-motion.md#v049)。
+
+0.2.51 的双语设置页已完成离线验证。RitsuLib 设置页随游戏语言显示「GPT 储君美化」或「GPT Regent Cosmetics」，可分别切换卡面、战斗悬停、商店与篝火悬停、战斗特效，默认全开。战斗特效从下一场战斗生效。[关闭、重开及无库启动测试](docs/09-game.md#settings-050)。
 
 0.2.49 修复换房或回主菜单后卡牌正文的能量、星辉图标缺失。决胜一击、霸权、明耀打击和群星荟萃已在简中图鉴与奖励选牌离线复测。[奖励选牌截图](assets/game/0.2.49/reward.png) · [测试记录](docs/09-game.md#inline-049)。
 
@@ -10,7 +24,7 @@
 
 《杀戮尖塔 2》角色外观 Mod，目标是让 GPT 龙娘以君王身份呈现储君的群星主题，保留原版玩法。参考米浴发布的 [Claude 大小姐愚者皮肤](https://steamcommunity.com/sharedfiles/filedetails/?id=3841341540)。项目名称和发布范围尚未定稿。
 
-## 当前状态 · 2026-12-10
+## 2026-12-10 及以前的开发记录
 
 **0.2.43 记录。** 储君能量提示与牌面共用金色图标，星位序列和霸权已离线实测。 储君缩小时，化龙和复归的人形跟随缩小，白龙坠击与吐息保持正常比例。[十二组实机对照](assets/game/0.2.41/shrink.jpg)。
 

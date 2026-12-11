@@ -52,14 +52,29 @@ try {
     node "$PSScriptRoot/../vfx/landing-preview.mjs" --v011 --game "$project/gpt_regent"
     if($LASTEXITCODE){throw 'Crash Landing export failed'}
 } finally { Pop-Location }
+$reuse=if($ReuseSheets){@('--reuse')}else{@()}
 if(!$ReuseSheets -or !(Select-String -Path "$project/gpt_regent/motion.tsv" -Pattern '^powerBody\s' -Quiet -ErrorAction SilentlyContinue)){
     Push-Location $root
     try {
-        $reuse=if($ReuseSheets){@('--reuse')}else{@()}
         node tools/game/motions.mjs "$project/gpt_regent" @reuse
         if($LASTEXITCODE){throw 'Motion sheets failed'}
     } finally { Pop-Location }
 }
+$alt="$project/gpt_regent/alternate"
+node "$PSScriptRoot/atlas.mjs" $root $project --alternate
+if($LASTEXITCODE){throw 'Alternate battle rig failed'}
+foreach($pair in @('merchant/v004:shop','rest-site/v002:rest')){
+    $src,$room=$pair.Split(':')
+    New-Item -ItemType Directory -Force "$alt/$room" | Out-Null
+    Copy-Item "$root/assets/character/$src/export/$room.*" "$alt/$room"
+}
+Push-Location $root
+try {
+    node tools/game/motions.mjs $alt --alternate @reuse
+    if($LASTEXITCODE){throw 'Alternate motion sheets failed'}
+    node tools/vfx/landing-preview.mjs --v011 --game $alt --alternate
+    if($LASTEXITCODE){throw 'Alternate caster frames failed'}
+} finally { Pop-Location }
 & "$PSScriptRoot/rooms.ps1" -Project $project -Godot $Godot
 # Keep the original Regent resource paths so the native top bar and map load the skin.
 $ui="$root/design/ui/v001/selected"

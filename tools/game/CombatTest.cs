@@ -58,6 +58,9 @@ internal static class CombatTest
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_INLINE")=="1")
                 LocManager.Instance.SetLanguage("zhs");
             await Wait(2);
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_OUTFIT")=="alternate"){
+                SkinSettings.Set("alternateOutfit",true);SkinSettings.Save();
+            }
             Shot("menu");
             GD.Print("[test] menu modal ",NModalContainer.Instance?.OpenModal?.GetType().Name);
             NModalContainer.Instance?.Clear();
@@ -84,6 +87,20 @@ internal static class CombatTest
                 NModalContainer.Instance?.Clear();
                 await Wait(.5);
                 Shot("select");
+                var outfit=screen.GetNode<Button>("InfoPanel/GPTAppearance");
+                var originalOutfit=SkinSettings.Alternate;
+                if(!outfit.Text.Contains(originalOutfit?"Astra":"Lord"))throw new Exception("Wrong outfit name");
+                var click=outfit.GetGlobalTransformWithCanvas()*(outfit.Size/2);
+                foreach(bool down in new[]{true,false}){
+                    using var mouse=new InputEventMouseButton{ButtonIndex=MouseButton.Left,Pressed=down,Position=click,GlobalPosition=click};
+                    outfit.GetViewport().PushInput(mouse,true);
+                }
+                if(outfit.GetThemeStylebox("focus") is not StyleBoxEmpty ||
+                    !outfit.Text.Contains(originalOutfit?"Lord":"Astra"))throw new Exception("Outfit click or focus style failed");
+                SkinSettings.Load();
+                if(SkinSettings.Alternate==originalOutfit)throw new Exception("Appearance selection did not persist");
+                await Wait(.6);
+                Shot("outfit-switched");
                 var bg=screen.GetNode<Control>("AnimatedBg");
                 if(bg.FindChild("GPTSanctuary",true,false)==null)throw new Exception("Animated sanctuary missing");
                 GD.Print("[test] icon ",regent.GetNode<TextureRect>("%Icon").Texture.ResourcePath);
@@ -98,23 +115,44 @@ internal static class CombatTest
                 regent.Select();
                 await Wait(1);
                 Shot("reselect");
+                var restored=screen.GetNode<Button>("InfoPanel/GPTAppearance");
+                restored.EmitSignal(BaseButton.SignalName.Pressed);
+                if(SkinSettings.Alternate!=originalOutfit)throw new Exception("Appearance return failed");
                 if(bg.FindChild("GPTSanctuary",true,false)==null)throw new Exception("Reselect failed");
                 // Preview the complete row without granting any profile unlocks.
                 foreach(var button in buttons){button.DebugUnlock();button.Visible=true;}
                 await Wait(.8);
                 Shot("full-row");
-                if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SELECT_VIDEO")=="1"){
+                bool filmSwitch=System.Environment.GetEnvironmentVariable("GPT_REGENT_SWITCH_VIDEO")=="1";
+                if(filmSwitch || System.Environment.GetEnvironmentVariable("GPT_REGENT_SELECT_VIDEO")=="1"){
                     var clock=System.Diagnostics.Stopwatch.StartNew();
                     var captureTimes=new List<string>();
-                    while(clock.Elapsed.TotalSeconds<12.2){
+                    int switches=0;
+                    while(clock.Elapsed.TotalSeconds<(filmSwitch?5.2:12.2)){
                         await tree.ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                         double now=clock.Elapsed.TotalSeconds;
                         if(now<captureTimes.Count/30.0)continue;
                         using var capturedImage=tree.Root.GetTexture().GetImage();
                         if(capturedImage.SaveJpg(Path.Combine(path,$"frame{captureTimes.Count:D4}.jpg"),.96f)!=Error.Ok)throw new IOException("select capture");
                         captureTimes.Add(now.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                        if(filmSwitch && switches<2 && now>=1.0+2.25*switches){
+                            restored.EmitSignal(BaseButton.SignalName.Pressed);
+                            switches++;
+                        }
                     }
                     File.WriteAllLines(Path.Combine(path,"times.txt"),captureTimes);
+                    if(filmSwitch){
+                        // Reverse before the dark point and make sure no stale tween commits later.
+                        restored.EmitSignal(BaseButton.SignalName.Pressed);
+                        await Wait(.07);
+                        restored.EmitSignal(BaseButton.SignalName.Pressed);
+                        await Wait(.65);
+                        var rect=(ColorRect)bg.FindChild("GPTSanctuary",true,false)!;
+                        var material=(ShaderMaterial)rect.Material;
+                        if(material.GetShaderParameter("alternate").AsBool()!=originalOutfit ||
+                           SkinSettings.Alternate!=originalOutfit || rect.GetNode<ColorRect>("GPTOutfitFade").Modulate.A>.001f)
+                            throw new Exception("Outfit transition reversal failed");
+                    }
                 }
                 GD.Print("[test] select passed");
                 NGame.Instance.Quit();return;

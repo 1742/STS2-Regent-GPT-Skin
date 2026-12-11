@@ -33,9 +33,10 @@ func _initialize():
         assert(imported.load(rig+".png.import")==OK)
         for path in [rig+".atlas",rig+".spine-json",rig+".png.import",imported.get_value("remap","path")]:
             assert(pack.add_file(path,ProjectSettings.globalize_path(path))==OK)
-    for hand in ["point","rock","paper","scissors"]:
-        var path = "res://gpt_regent/hands/"+hand+".sheet"
-        assert(pack.add_file(path,ProjectSettings.globalize_path(path))==OK)
+    for folder in ["hands","alternate/hands"]:
+        for hand in ["point","rock","paper","scissors"]:
+            var path = "res://gpt_regent/"+folder+"/"+hand+".sheet"
+            assert(pack.add_file(path,ProjectSettings.globalize_path(path))==OK)
     for path in [base+".atlas",base+".spine-json",base+".png.import",texture]:
         assert(pack.add_file(path, ProjectSettings.globalize_path(path)) == OK)
     for name in ["guard_back","guard_front"]:
@@ -65,13 +66,45 @@ func _initialize():
             data.store_buffer(frame.get_data())
             data.close()
             assert(pack.add_file(dest, ProjectSettings.globalize_path(dest)) == OK)
-    var index = "res://gpt_regent/motion.tsv"
+    pack_motions(pack, "res://gpt_regent/")
+    pack_alternate(pack)
+    assert(pack.flush() == OK)
+    print("GPTRegent packed")
+    quit()
+
+func pack_alternate(pack):
+    var folder = "res://gpt_regent/alternate/"
+    for name in ["regent-study","shop/shop","rest/rest","select"]:
+        var prefix = folder + name
+        var conf = ConfigFile.new()
+        assert(conf.load(prefix+".png.import") == OK)
+        var files = [prefix+".png.import",conf.get_value("remap","path")]
+        if name!="select":
+            files.append_array([prefix+".atlas",prefix+".spine-json"])
+        for file in files:
+            assert(pack.add_file(file,ProjectSettings.globalize_path(file)) == OK)
+    var index=folder+"caster.tsv"
+    assert(pack.add_file(index,ProjectSettings.globalize_path(index))==OK)
+    for row in FileAccess.get_file_as_string(index).split("\n",false):
+        var source=folder+row.split("\t")[2]
+        var image=Image.new()
+        assert(image.load_png_from_buffer(FileAccess.get_file_as_bytes(source))==OK)
+        assert(image.compress(Image.COMPRESS_BPTC)==OK)
+        var dest=source+".bc7"
+        var stream=FileAccess.open_compressed(dest,FileAccess.WRITE,FileAccess.COMPRESSION_ZSTD)
+        stream.store_buffer(image.get_data())
+        stream.close()
+        assert(pack.add_file(dest,ProjectSettings.globalize_path(dest))==OK)
+    pack_motions(pack,folder)
+
+func pack_motions(pack, folder):
+    var index = folder+"motion.tsv"
     assert(pack.add_file(index, ProjectSettings.globalize_path(index)) == OK)
     var pages = {}
     for line in FileAccess.get_file_as_string(index).split("\n",false):
         pages[line.split("\t")[2]] = true
     for page in pages:
-        var sheet = "res://gpt_regent/motion" + page + ".sheet"
+        var sheet = folder+"motion" + page + ".sheet"
         var image = Image.new()
         assert(image.load_png_from_buffer(FileAccess.get_file_as_bytes(sheet)) == OK)
         assert(image.get_size() == Vector2i(2048,2048))
@@ -82,6 +115,3 @@ func _initialize():
         stream.store_buffer(image.get_data())
         stream.close()
         assert(pack.add_file(packed, ProjectSettings.globalize_path(packed)) == OK)
-    assert(pack.flush() == OK)
-    print("GPTRegent packed")
-    quit()

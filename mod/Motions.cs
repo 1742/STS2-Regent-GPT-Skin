@@ -23,29 +23,37 @@ internal sealed class Motions
         _=>card.Type switch {CardType.Attack=>"attack",CardType.Skill=>"skill",CardType.Power=>"power",_=>null}
     };
 
-    private record Frame(int Fps,int Page,Rect2 Region,Vector2 Offset,float Scale);
-    private static readonly Dictionary<int,ImageTexture> Pages=new();
-    private static readonly Dictionary<string,List<Frame>> Clips=new();
+    private record Frame(string Root,int Fps,int Page,Rect2 Region,Vector2 Offset,float Scale);
+    private static Dictionary<(string,int),ImageTexture> Pages=new();
+    private static Dictionary<string,List<Frame>> Clips=new();
+    private static string? loadedRoot;
     private static void Load(){
-        if(Clips.Count>0)return;
+        var root=SkinSettings.ActorRoot;
+        if(root==loadedRoot)return;
+        var pages=new Dictionary<(string,int),ImageTexture>();
+        var clips=ReadClips(root);
+        if(SkinSettings.Alternate)clips["orb"]=ReadClips("res://gpt_regent/")["orb"];
+        foreach(var name in new[]{"orb","attack","guard","skill","power","powerBody","command","dispatch","sweep","death"})
+            if(!clips.ContainsKey(name))throw new IOException("Missing motion "+name);
+        foreach(var (folder,page) in clips.Values.SelectMany(c=>c).Select(f=>(f.Root,f.Page)).Distinct()){
+            using var stream=Godot.FileAccess.OpenCompressed($"{folder}motion{page}.sheet.bc7",
+                Godot.FileAccess.ModeFlags.Read,Godot.FileAccess.CompressionMode.Zstd);
+            if(stream==null||stream.GetLength()!=4194304)throw new IOException("Motion page "+page);
+            using var image=Image.CreateFromData(2048,2048,false,Image.Format.BptcRgba,stream.GetBuffer(4194304));
+            pages[(folder,page)]=ImageTexture.CreateFromImage(image);
+        }
+        Pages=pages;Clips=clips;loadedRoot=root;
+    }
+    private static Dictionary<string,List<Frame>> ReadClips(string root){
         var clips=new Dictionary<string,List<Frame>>();
-        foreach(var line in Godot.FileAccess.GetFileAsString("res://gpt_regent/motion.tsv").Split('\n',StringSplitOptions.RemoveEmptyEntries)){
+        foreach(var line in Godot.FileAccess.GetFileAsString(root+"motion.tsv").Split('\n',StringSplitOptions.RemoveEmptyEntries)){
             var a=line.Split('\t');
             int I(int i)=>int.Parse(a[i],CultureInfo.InvariantCulture);
             float F(int i)=>float.Parse(a[i],CultureInfo.InvariantCulture);
             if(!clips.TryGetValue(a[0],out var frames))clips[a[0]]=frames=new();
-            frames.Add(new(I(1),I(2),new(I(3),I(4),I(5),I(6)),new(F(7),F(8)),F(9)));
+            frames.Add(new(root,I(1),I(2),new(I(3),I(4),I(5),I(6)),new(F(7),F(8)),F(9)));
         }
-        foreach(var name in new[]{"orb","attack","guard","skill","power","command","dispatch","sweep","death"})
-            if(!clips.ContainsKey(name))throw new IOException("Missing motion "+name);
-        foreach(var page in clips.Values.SelectMany(c=>c).Select(f=>f.Page).Distinct()){
-            using var stream=Godot.FileAccess.OpenCompressed($"res://gpt_regent/motion{page}.sheet.bc7",
-                Godot.FileAccess.ModeFlags.Read,Godot.FileAccess.CompressionMode.Zstd);
-            if(stream==null||stream.GetLength()!=4194304)throw new IOException("Motion page "+page);
-            using var image=Image.CreateFromData(2048,2048,false,Image.Format.BptcRgba,stream.GetBuffer(4194304));
-            Pages[page]=ImageTexture.CreateFromImage(image);
-        }
-        foreach(var pair in clips)Clips.Add(pair.Key,pair.Value);
+        return clips;
     }
 
     private readonly Node2D body;
@@ -68,7 +76,7 @@ internal sealed class Motions
         var frames=Clips[name];
         var i=Math.Clamp((int)(t*frames[0].Fps),0,frames.Count-1);
         var f=frames[i];
-        sprite.Texture=Pages[f.Page];sprite.RegionRect=f.Region;sprite.Offset=f.Offset;
+        sprite.Texture=Pages[(f.Root,f.Page)];sprite.RegionRect=f.Region;sprite.Offset=f.Offset;
         sprite.Scale=Vector2.One*(.41f/f.Scale);
         // All card renders place the Spine origin two preview pixels below
         // the ground anchor stored in motion.tsv (also true for both powers).

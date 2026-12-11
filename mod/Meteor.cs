@@ -10,8 +10,10 @@ namespace GPTRegent;
 internal sealed partial class BattleEffects
 {
     private record FrameData(ImageTexture Texture,Vector2 Offset,float Scale,float Angle);
-    private static Dictionary<(bool,int),FrameData> ReadFrames(string name){
-        const string root="res://gpt_regent/";
+    private static Dictionary<(bool,int),FrameData>? alternateCasters;
+    private static Dictionary<(bool,int),FrameData> AlternateCasters=>
+        alternateCasters??=ReadFrames("caster","res://gpt_regent/alternate/");
+    private static Dictionary<(bool,int),FrameData> ReadFrames(string name,string root="res://gpt_regent/"){
         var loaded=new Dictionary<(bool,int),FrameData>();
         foreach(var line in Godot.FileAccess.GetFileAsString(root+name+".tsv").Split('\n',StringSplitOptions.RemoveEmptyEntries)){
             var a=line.Split('\t');

@@ -1,11 +1,15 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {S,C,loadImage,Path2D,renderer,root,base,sk,idle,bone,texture} from './open-arm-rig.mjs';
 import {orb} from '../vfx/orrery-orb.mjs';
-const [mode,...args]=process.argv.slice(2);
+const alternateHigh=process.argv.includes('--v048');
+const alternate=alternateHigh||process.argv.includes('--v047');
+const [mode,...args]=process.argv.slice(2).filter(arg=>arg!=='--v047'&&arg!=='--v048');
+const {S,C,loadImage,Path2D,renderer,root,base,sk,idle,bone,texture}=await import(alternate?'./tune-rig.mjs':'./open-arm-rig.mjs');
+if(alternate)assert.equal(mode,alternateHigh?'high':'snap');
 assert(['snap','wave','point','high'].includes(mode));
 const high=mode==='high',snap=mode==='snap',point=high||mode==='point';
-const tmp=high?'.godot/v036-high/':point?'.godot/v035-point/':snap?'.godot/v033-snap/':'.godot/v034-wave/';
+const version=alternateHigh?'v048':alternate?'v047':high?'v036':point?'v035':snap?'v033':'v034';
+const tmp='.godot/'+version+'-'+mode+'/';
 fs.mkdirSync(tmp,{recursive:true});
 async function pointTexture(path){
  const atlas=await texture(path),ctx=atlas.getContext('2d');
@@ -14,7 +18,7 @@ async function pointTexture(path){
  ctx.drawImage(repaired,155,890,258,450,155,890,258,450);
  return atlas;
 }
-const {raster}=await renderer(base,sk,C,point?pointTexture:texture,.5,true,[1240,1632,648,1572]);
+const {raster}=await renderer(base,sk,C,point&&!alternateHigh?pointTexture:texture,.5,true,[1240,1632,648,1572]);
 const c=C(640,816),g=c.getContext('2d'),pi=Math.PI;
 const hands=snap?await Promise.all(['pinch','release'].map(n=>loadImage(root+'v007/parts/'+n+'.png'))):[];
 const xy=n=>[344+bone(n).worldX/2,786-bone(n).worldY/2];
@@ -107,7 +111,23 @@ for(const i of frames){
  sk.findSlot('near_hand').color.a=swap?0:1;
  if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,640,816);}
  if(!process.env.GPT_FRAME_DIR){g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,2*pi);g.fill();}
- g.drawImage(raster(),20,0);
+ // Lift the loose hem with the supporting forearm, keeping the cuff opening
+ // at the wrist. This gives the horizontal index finger a clear silhouette.
+ const liftCuff=alternateHigh?curve(a,.04,0,.31,1,.42,.98,.74,0):0;
+ function drape(name,vertices){
+  if(name!=='far_cuff'&&name!=='far_sleeve')return;
+  const wrist=bone('far_hand');
+  const elbow=bone('far_elbow');
+  for(let k=0;k<vertices.length;k+=2){
+   const dx=vertices[k]-wrist.worldX,dy=vertices[k+1]-wrist.worldY;
+   const free=Math.min(1,Math.max(0,(Math.hypot(dx,dy)-55)/150));
+   const end=name==='far_cuff'?1:Math.min(1,Math.hypot(vertices[k]-elbow.worldX,vertices[k+1]-elbow.worldY)/165);
+   const angle=.48*liftCuff*free*free*(3-2*free)*end;
+   vertices[k]=wrist.worldX+dx*Math.cos(angle)-dy*Math.sin(angle);
+   vertices[k+1]=wrist.worldY+dx*Math.sin(angle)+dy*Math.cos(angle);
+  }
+ }
+ g.drawImage(raster(false,liftCuff?drape:null),20,0);
  if(swap)(point?pointHand:fingers)(a);
  g.drawImage(orb(t,8,2),x-84,y-84,168,168);
  if(snap){

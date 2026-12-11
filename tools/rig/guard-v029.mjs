@@ -1,3 +1,4 @@
+import {fitSleeve} from './regalia-sleeve.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -7,7 +8,9 @@ import {orb} from '../vfx/orrery-orb.mjs';
 import {paintGuardHand} from './guard-hand-v030.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const refined=process.argv.includes('--v030');
-const base='assets/character/rig/v021/export/regent-study',tmp=refined?'.godot/v030-guard/':'.godot/v029-guard/';
+const alternate=process.argv.includes('--v044');
+const base='assets/character/rig/'+(alternate?'v041':'v021')+'/export/regent-study';
+const tmp=alternate?'.godot/v044-guard/':refined?'.godot/v030-guard/':'.godot/v029-guard/';
 fs.mkdirSync(tmp,{recursive:true});
 const atlas=new S.TextureAtlas(fs.readFileSync(base+'.atlas','utf8'));
 const data=new S.SkeletonJson(new S.AtlasAttachmentLoader(atlas)).readSkeletonData(JSON.parse(fs.readFileSync(base+'.json')));
@@ -16,6 +19,7 @@ const sk=new S.Skeleton(data),idle=data.findAnimation('idle_loop'),bone=n=>sk.fi
 async function cleanAtlas(path){
  const im=await loadImage(path),tex=C(im.width,im.height),ctx=tex.getContext('2d');
  ctx.drawImage(im,0,0);
+ if(alternate){fitSleeve(ctx,base,Path2D);return tex;}
  ctx.save();ctx.translate(155,890);ctx.globalCompositeOperation='destination-out';
  ctx.fill(new Path2D('M215 302 L258 302 L258 350 L232 350 Z'));ctx.restore();
  // Restore the sleeve fabric exposed by elbow flexion.
@@ -92,7 +96,7 @@ function hand(u){
  g.fillStyle=skin;g.fill(new Path2D('M-8 10 Q-8 -4 2 -23 L17 -18 Q17 2 0 12 Z'));
  g.restore();
 }
-const frames=detail?[62]:process.argv.includes('--cycle')?Array.from({length:525},(_,i)=>150+2*i):process.argv.slice(2).filter(n=>n!=='--v030').map(Number);
+const frames=detail?[62]:process.argv.includes('--cycle')?Array.from({length:525},(_,i)=>150+2*i):process.argv.slice(2).filter(n=>n!=='--v030'&&n!=='--v044').map(Number);
 const feet=()=>['near_foot','far_foot'].flatMap(n=>[bone(n).worldX,bone(n).worldY]);
 pose(8,-1);const fixed=feet();
 for(const i of frames.length?frames:Array.from({length:150},(_,i)=>i)){
@@ -118,9 +122,9 @@ for(const i of frames.length?frames:Array.from({length:150},(_,i)=>i)){
  if(!process.env.GPT_FRAME_DIR){g.fillStyle='#252c31';g.beginPath();g.ellipse(316,784,107,10,0,0,tau);g.fill();}
  const xy=n=>[344+bone(n).worldX/2,786-bone(n).worldY/2];
  const [ex,ey]=xy('far_elbow'),[sx,sy]=xy('far_upper');
- g.strokeStyle='#42344b';g.lineWidth=34;g.lineCap='round';g.beginPath();
+ g.strokeStyle=alternate?'#50436e':'#42344b';g.lineWidth=34;g.lineCap='round';g.beginPath();
  g.moveTo(sx+6,sy+21);g.lineTo(ex,ey-4);g.lineTo(mix(ex,wx,.65),mix(ey,wy,.65));g.stroke();
- g.beginPath();g.arc(ex-1,ey+2,20,0,tau);g.fillStyle='#42344b';g.fill();
+ g.beginPath();g.arc(ex-1,ey+2,20,0,tau);g.fillStyle=g.strokeStyle;g.fill();
  g.drawImage(raster(),20,0,620,816);
  const r=84*size;
  g.drawImage(orb(clock,8,2,0,alignment),x-r,y-r,2*r,2*r);

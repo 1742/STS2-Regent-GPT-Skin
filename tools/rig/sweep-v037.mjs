@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {S,C,Path2D,renderer,base,sk,idle,bone,texture} from './open-arm-rig.mjs';
 import {orb} from '../vfx/orrery-orb.mjs';
 
-const straight=process.argv.includes('--straight');
+const alternate=process.argv.includes('--v049');
+const {S,C,Path2D,renderer,base,sk,idle,bone,texture}=await import(alternate?'./tune-rig.mjs':'./open-arm-rig.mjs');
+const straight=alternate||process.argv.includes('--straight');
 const low=straight||process.argv.includes('--low');
-const tmp=straight?'.godot/v039-sweep/':low?'.godot/v038-sweep/':'.godot/v037-sweep/';
+const tmp=alternate?'.godot/v049-sweep/':straight?'.godot/v039-sweep/':low?'.godot/v038-sweep/':'.godot/v037-sweep/';
 fs.mkdirSync(tmp,{recursive:true});
 const {raster}=await renderer(base,sk,C,texture,.5,true,[1280,1632,688,1572]);
 const c=C(640,816),g=c.getContext('2d');
@@ -86,7 +87,7 @@ function flatHand(a,k){
  shape(light,'M16 -10 L49 -19 L74 -17 L53 -14 Z','M16 -10 L49 -19 L76 -15 L53 -14 Z');
  g.restore();
 }
-const args=process.argv.slice(2).filter(arg=>!['--low','--straight'].includes(arg));
+const args=process.argv.slice(2).filter(arg=>!['--low','--straight','--v049'].includes(arg));
 const frames=args[0]==='--cycle'?Array.from({length:550},(_,i)=>100+2*i):
  args.length?args.map(Number):Array.from({length:100},(_,i)=>i);
 pose(8,-1);

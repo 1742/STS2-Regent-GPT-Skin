@@ -16,6 +16,28 @@
 
 商店内进入结算时 NGameOverScreen 调用 die 并重挂人物。专用 die 短暂停留后淡出，时长 1.3 秒。节点重入时不重新绑定骨架。
 
+### 第二套商店 v003
+
+本轮按皮肤 v002 的站姿托肘思考制作第二套对照。服装取自 design/character/v003，人物使用第二套身形、发束与裙片，双臂另绘露肩、金边紫袖与白色宽袖口，沿用 v002 双手的位置。两套商店的 relaxed_loop 时间线一致，24 秒内轻抚下颏两次。完整循环已离线渲染，待用户确认。
+
+[并排视频](../assets/character/merchant/v003/preview/compare.mp4) · [循环动图](../assets/character/merchant/v003/preview/compare.gif) · [抚颏同帧](../assets/character/merchant/v003/preview/thinking.png) · [商店 Spine 导出包](../assets/character/merchant/v003/shop-v003.zip)
+
+```powershell
+node tools/game/shop.mjs --merchant-v003
+node tools/rig/compare-merchant.mjs
+```
+
+### 第二套商店 v004
+
+用户指出上一稿袖子与服装有差异。v004 对照 design/character/v003 和 battle/v017，将第二套拆件里的靛紫金边外袖及流苏贴合两侧上臂，抚颏侧复用白袖折面，托肘侧按水平前臂重画喇叭袖开口及下垂内衬。商店 v003 保留作修订前对照。用户已选定 v004 为第二套商店待机。
+
+[袖型前后局部](../assets/character/merchant/v004/preview/sleeves.png) · [与黑白装同相位待机](../assets/character/merchant/v004/preview/compare.mp4) · [Spine 导出包](../assets/character/merchant/v004/shop-v004.zip)
+
+```powershell
+node tools/game/shop.mjs --merchant-v004
+node tools/rig/compare-merchant.mjs --v004
+```
+
 ## 篝火
 
 原版 `scenes/rest_site/characters/regent_rest_site.tscn` 使用独立坐姿。根缩放约 0.76，直接子节点 SpineSprite2 位于 (7.895,11.842)。ControlRoot 下保留点击区、选中框和左右气泡。NRestSiteCharacter 遍历直接子级 SpineSprite，按幕在轨道 0 随机起播，并在多人布局中翻转位置和横向缩放。
@@ -35,6 +57,10 @@
 ## 多人选遗物
 
 **[v003 已选定](../assets/character/hands/v003/preview.png)**。用户反馈 v002 手部不自然。重绘手背、指节、指甲和腕部，沿用 v002 翻袖与结徽。四张图由 tools/game/hands-v003.mjs 读取 assets/character/hands/v003/source.png 组装。0.2.27 已安装并核对三个文件，旧版备份在 .godot/game-build/before-027-hands。资源包仅四张手图改变。离线档 40004 实测 run-20261208-174720 通过指向、猜拳、跳过和抓取，未测真实联机。[实机手势](../assets/game/0.2.27/hands.png) · [抓取](../assets/game/0.2.27/grab.png)
+
+**紫白礼装手势 v005 对照稿。** 按用户反馈重新对照 v003 设定与商店 v004，取战斗定稿 far_cuff 的白色折袖和 near_sleeve 的金边、流苏，按抬手视角组合，并露出腕环。商店版和战斗版均为衣袖参考。离线原生节点已验证四种手型和抓取，真实联机待测。[修订对照](../assets/game/0.2.55/sleeves.png) · [抓取实机](../assets/game/0.2.55/grab.png)。
+
+**紫白礼装手势已选回 v004。** 对应服装设定 v003，使用金边白色喇叭袖、靛紫外袖、金绳和白色流苏。黑白原装沿用手势 v003。两套共用手部原画和手腕对位，抓取点、猜拳动作与跳过逻辑沿用游戏节点。构建从 `assets/character/hands/v004/` 取四张定稿。[四手型预览](../assets/character/hands/v004/preview.png) · [紫白礼装抓取实机](../assets/game/0.2.54/grab.png)。
 
 **v002 候选稿。** 按用户要求参考 Claude 的手型和 [v002 设定](../design/character/v002.png)重画四种手势。改用自然甲色、无深色外轮廓的肤色分面、深紫窄袖和象牙白翻口。袖口用项目自己的结徽路径。生成脚本为 `tools/game/hands-v002.mjs`。v001 和 v002 均留作对照。
 
@@ -71,3 +97,11 @@ run-20261208-171954 十种战斗动作通过，1225 帧。随后只降低了篝�
 
 - `assets/character/rest-site/v001/rest.png`  `9bc5660f81d7ab4eb808f15b0f245d12070cf2738477e03d9462f9ed1623678c`
 - `assets/character/hands/v003/source.png`  `a4b30a443d866d0aea346e1e08e49df48f881df8bf77b0c485c7ce9e619dbec7`
+
+### 第二套篝火 v002
+
+第二套沿用 v001 坐在石上、双手向火取暖的姿势，换上 v003 的靛紫金边外袖、白色宽袖和流苏。两套共用八秒的呼吸、发梢与手部动作，以及三种环境火光的时间轴。闭眼贴片按新稿眼形绘制。用户已选定 v002 为第二套篝火待机。
+
+[两套篝火待机视频](../assets/character/rest-site/v002/preview/compare.mp4) · [循环动图](../assets/character/rest-site/v002/preview/compare.gif) · [Spine 导出包](../assets/character/rest-site/v002/rest-v002.zip)
+
+运行 `node tools/rig/compare-rest.mjs` 可从两套立绘重建导出文件和同步预览。

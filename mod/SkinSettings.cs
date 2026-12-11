@@ -13,6 +13,8 @@ internal static class SkinSettings
     private static string file="";
     private static int scheduled;
     internal static bool Enabled(string key)=>values.GetValueOrDefault(key,true);
+    internal static bool Alternate=>values.GetValueOrDefault("alternateOutfit",true);
+    internal static string ActorRoot=>Alternate?"res://gpt_regent/alternate/":"res://gpt_regent/";
     internal static void Set(string key,bool value)=>values[key]=value;
 
     internal static void Init(){

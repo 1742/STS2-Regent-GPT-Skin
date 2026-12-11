@@ -130,7 +130,8 @@ internal sealed partial class BattleEffects
         }
         private static void Show(Sprite2D sprite,bool hero,int i,Vector2 scale){
             sprite.SetMeta("frame",i);
-            if(!frames.TryGetValue((hero,i),out var frame)){sprite.Hide();return;}
+            var art=hero&&i<=10&&SkinSettings.Alternate?AlternateCasters:frames;
+            if(!art.TryGetValue((hero,i),out var frame)){sprite.Hide();return;}
             sprite.Texture=frame.Texture;
             sprite.Offset=frame.Offset/frame.Scale;
             sprite.Scale=scale*frame.Scale;

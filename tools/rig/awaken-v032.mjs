@@ -1,13 +1,14 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {S,C,loadImage,renderer,root,base,sk,idle,bone,texture} from './open-arm-rig.mjs';
+const alternate=process.argv.includes('--v046');
+const {S,C,loadImage,renderer,root,base,sk,idle,bone,texture}=await import(alternate?'./tune-rig.mjs':'./open-arm-rig.mjs');
 import {wing} from './wings-v032.mjs';
 import {orb} from '../vfx/orrery-orb.mjs';
-const tmp='.godot/v032-awaken/';
+const tmp=alternate?'.godot/v046-awaken/':'.godot/v032-awaken/';
 fs.mkdirSync(tmp,{recursive:true});
 const {raster}=await renderer(base,sk,C,texture,.5,true,[1580,1780,790,1620]);
 const W=1280,H=960,c=C(W,H),g=c.getContext('2d'),wc=C(W,H),wg=wc.getContext('2d');
-const palm=await loadImage(root+'v021/parts/far_hand.png');
+const palm=await loadImage(root+(alternate?'v041':'v021')+'/parts/far_hand.png');
 const tau=2*Math.PI,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,u)=>a+(b-a)*u;
 function ease(x){x=clamp(x);return x*x*(3-2*x)}
 function curve(t,...k){
@@ -36,7 +37,7 @@ function pose(t,a){
  const b=bone('far_hand'),[x,y]=xy('far_hand');
  return {open,x:x+30*b.a+19*b.b,y:y-30*b.c-19*b.d+1120/480*(-34+1.35*Math.sin(t*tau/4))};
 }
-const frames=process.argv.includes('--cycle')?Array.from({length:500},(_,i)=>200+2*i):process.argv.slice(2).filter(x=>x!=='--body-only').map(Number);
+const frames=process.argv.includes('--cycle')?Array.from({length:500},(_,i)=>200+2*i):process.argv.slice(2).filter(x=>x!=='--body-only'&&x!=='--v046').map(Number);
 pose(8,-1);const feet=()=>[...xy('near_foot'),...xy('far_foot')],fixed=feet();
 for(const i of frames.length?frames:Array.from({length:200},(_,i)=>i)){
  const t=8+i/50,a=(i%200-40)/50,lag=pose(t-.09,a-.09),{open}=pose(t,a);

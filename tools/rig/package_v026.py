@@ -2,9 +2,9 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import hashlib, json, re, subprocess, sys
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
-version='v027' if '--v027' in sys.argv else 'v026'
+version='v042' if '--v042' in sys.argv else 'v027' if '--v027' in sys.argv else 'v026'
 root=Path('assets/character/rig')/version
 src=Path('.godot')/(version+'-death')
 assert all((src/f'f{i}.png').is_file() for i in range(180)), 'Finish death-v026.mjs before packaging'
@@ -26,6 +26,29 @@ with ZipFile(root/f'Spine-{version}.zip','w',ZIP_DEFLATED) as z:
 with ZipFile(root/f'Spine-{version}.zip') as z:
     assert z.testzip() is None
 ff=Path('.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe')
+if version=='v042':
+    # Compare the original approved render against the alternate at the same frame.
+    old=root.parent/'v027'
+    assert j['animations']['death']==json.loads((old/'export/regent-study.json').read_text())['animations']['death']
+    labels=Image.new('RGB',(1120,36),'#343d42')
+    pen=ImageDraw.Draw(labels)
+    font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',20)
+    for x,label in [(280,'黑白装 · v027'),(840,'第二套 · v042')]:
+        pen.text((x,18),label,fill='#eeeaf1',font=font,anchor='mm')
+    labels.save(src/'labels.png')
+    args=[ff,'-loglevel','error','-y','-filter_complex_threads','1']
+    for frames in [src.with_name('v027-death'),src]:
+        args+=['-framerate','30','-i',frames/'f%d.png']
+    subprocess.run(args+['-i',src/'labels.png','-filter_complex',
+        '[0:v][1:v]hstack,scale=1120:728:flags=lanczos,pad=1120:764:0:36[body];[body][2:v]overlay',
+        '-frames:v','180','-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',out/'compare.mp4'],check=True)
+    subprocess.run([ff,'-loglevel','error','-y','-i',out/'compare.mp4','-filter_complex',
+        'fps=20,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer',
+        '-loop','0',out/'compare.gif'],check=True)
+    for folder in [src,src.with_name('v027-death')]:
+        with Image.open(folder/'f179.png') as last:
+            assert len(last.convert('RGB').getcolors())==1
+    sys.exit(0)
 subprocess.run([ff,'-loglevel','error','-y','-framerate','30','-i',src/'f%d.png','-frames:v','180',
                 '-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',out/'death.mp4'],check=True)
 subprocess.run([ff,'-loglevel','error','-i',out/'death.mp4','-f','null','-'],check=True)

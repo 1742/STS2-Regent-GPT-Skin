@@ -10,6 +10,16 @@ const lowCrouch=version==='v005'||version==='v006',keys=lowCrouch?JSON.parse(fs.
 const joints=(a,b,q)=>blend(a,b,q,0,keys);
 const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe',dir='assets/vfx/crash-landing/'+version+'/';
 const [bg,human]=await Promise.all(['arena','poses'].map(n=>loadImage('assets/vfx/strike/v007/'+n+'.png')));
+const alternate=process.argv.includes('--alternate');
+let casterPoses=human;
+if(alternate){
+ casterPoses=createCanvas(3520,1350);
+ const poses=casterPoses.getContext('2d');
+ for(let i=0;i<=25;i++){
+  const frame=await loadImage('.godot/game-build/alternate-frames/attack/'+(40+i)+'.png');
+  poses.drawImage(frame,i%10*352,Math.floor(i/10)*450,352,450);
+ }
+}
 const fissures=version==='v011',varied=fissures||version==='v010',crystals=varied||version==='v009',sourceDir=crystals?dir+'../v008/':dir;
 fs.mkdirSync(dir,{recursive:true});
 const dragon=await Promise.all((version!=='v004'?['source/03.png','source/04.png','source/06.png']:['../v003/source/03.png','../v003/source/04.png','source/06.png']).map(async(f,i)=>puppet(createCanvas,await loadImage(sourceDir+f),i,keys)));
@@ -71,11 +81,11 @@ function hero(t,liveReturn=false){
  // In the game the live Spine rig fades in. The offline preview uses the
  // idle reference at the same anchor because it has no Spine runtime.
  if(fissures && t>=1100){
-  if(!liveReturn)at(0,0,0,S(r(t,1250,1490)),()=>g.drawImage(human,0,0,352,450,226,273,176,225))
+  if(!liveReturn)at(0,0,0,S(r(t,1250,1490)),()=>g.drawImage(casterPoses,0,0,352,450,226,273,176,225))
  }else at(0,0,0,1,()=>{
   g.beginPath();
   for(let j=0;j<60;j++){const x=226+j*3,y=273+cl(p*1.24-rand(j)*.12-j*.002)*226;g.rect(x,y,3,500-y)}
-  g.clip();g.drawImage(human,i%10*352,Math.floor(i/10)*450,352,450,226,273,176,225)
+  g.clip();g.drawImage(casterPoses,i%10*352,Math.floor(i/10)*450,352,450,226,273,176,225)
  });
  for(let j=0;j<93;j++){
   let q=t<1100?r(t,46+j,290+j*2):1-r(t,1190+j,1420+j*2);
@@ -218,6 +228,7 @@ if(game>=0){
  if(!fissures)throw Error('Game export requires --v011');
  const dest=process.argv[game+1],rows=[];
  for(const caster of [false,true])for(let i=0;i<=114;i++){
+  if(alternate&&(!caster||i>10))continue;
   const t=i*1000/60,k=caster?1:.75,dx=caster?0:-50,dy=caster?100:8;
   g.resetTransform();g.clearRect(0,0,1280,720);
   g.save();g.translate(dx,dy);g.scale(k,k);
@@ -239,7 +250,13 @@ if(game>=0){
   fs.writeFileSync(dest+'/'+file,tile.toBuffer('image/png'));
   rows.push([+caster,i,file,(l-dx)/k-(caster?323:924),(top-dy)/k-(caster?490:443),1/k,0,tile.width,tile.height].join('\t'))
  }
- fs.writeFileSync(dest+'/landing.tsv',rows.join('\n')+'\n');
+ if(alternate){
+  const tile=createCanvas(176,228);
+  tile.getContext('2d').drawImage(casterPoses,0,0,352,450,0,0,176,225);
+  fs.writeFileSync(dest+'/shadow.sheet',tile.toBuffer('image/png'));
+  rows.push([0,302,'shadow.sheet',-84,-217,1,0,176,228].join('\t'));
+ }
+ fs.writeFileSync(dest+(alternate?'/caster.tsv':'/landing.tsv'),rows.join('\n')+'\n');
  process.exit(0)
 }
 if(version!=='v004'){frame(535);fs.writeFileSync(dir+'low.png',c.toBuffer('image/png'))}
