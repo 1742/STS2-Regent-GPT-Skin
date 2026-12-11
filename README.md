@@ -1,6 +1,6 @@
 # GPT 龙娘 · 储君皮肤
 
-已安装 **0.2.58**。未保存外观时默认 Astra，已有选择继续生效。紫白装使用 v021 动态王城露台，黑白装 Lord 使用日蚀圣所。双向切换采用 0.52 秒深靛淡场。已离线验证首次默认、选择持久化、快速点回及切人重选。[露台实机](design/select/background/v021/select.mp4) · [切换录像](design/select/background/v021/transition.mp4)。
+已安装 **0.2.60**。英文与简中均已接入 [GPT 角色文案与先古之民对白](docs/21-character-text.md)，22 句先古之民改词和原版历史线已在游戏内核对。[英文实机记录](docs/09-game.md#0260-英文文案)。未保存外观时默认 Astra，已有选择继续生效。紫白装使用 v021 动态王城露台，黑白装 Lord 使用日蚀圣所。双向切换采用 0.52 秒深靛淡场。已离线验证首次默认、选择持久化、快速点回及切人重选。[露台实机](design/select/background/v021/select.mp4) · [切换录像](design/select/background/v021/transition.mp4)。
 
 安装与回退路径见[实战记录](docs/09-game.md#0258-正式包)。露台构图、拆件和过场参数见[选人场景](docs/13-character-select.md#0258-默认-astra-与外观过场)。
 

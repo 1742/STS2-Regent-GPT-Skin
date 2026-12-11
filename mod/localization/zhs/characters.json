@@ -1,0 +1,18 @@
+{
+  "REGENT.title": "GPT",
+  "REGENT.shortTitle": "GPT",
+  "REGENT.titleObject": "GPT",
+  "REGENT.pronounSubject": "GPT",
+  "REGENT.pronounObject": "GPT",
+  "REGENT.pronounPossessive": "GPT 的",
+  "REGENT.possessiveAdjective": "GPT 的",
+  "REGENT.description": "选择 GPT，不代表 GPT 拥有进入高塔的资格，更不等于 GPT 适合与怪物战斗，没有证据表明 GPT 在杀戮尖塔2有丰富的战斗经验，现在还不能确定 GPT 可以登上塔顶",
+  "REGENT.banter.alive.endTurnPing": "有这时间不如多做两道题",
+  "REGENT.aromaPrinciple": "[sine][orange]sha256 校验未通过[/orange][/sine]",
+  "REGENT.bestiaryQuote": "上次失败不代表该怪物不可战胜",
+  "REGENT.eventDeathPrevention": "这会导致单点故障，我还不能离开队伍",
+  "REGENT.goldMonologue": "[sine]我可以用这些钱在商店购买更多物品，验证能够通关的构筑[/sine]",
+  "REGENT.cardsModifierTitle": "GPT 卡牌",
+  "REGENT.cardsModifierDescription": "GPT 的卡牌现在会出现在奖励和商店中。",
+  "REGENT.unlockText": "用[green]{Prerequisite}[/green]进行一局游戏来解锁 GPT。"
+}

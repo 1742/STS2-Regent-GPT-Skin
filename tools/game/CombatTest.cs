@@ -55,6 +55,24 @@ internal static class CombatTest
             GD.Print("[test] starting offline combat");
             while (NGame.Instance == null) await Wait(.1);
             await NGame.Instance.GameStartupComplete;
+            var textLanguage=System.Environment.GetEnvironmentVariable("GPT_REGENT_TEXT_LANGUAGE") ?? "zhs";
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_TEXT")=="1")
+            {
+                LocManager.Instance.SetLanguage(textLanguage);
+                foreach(var name in new[]{"characters","ancients","epochs"})
+                {
+                    Dictionary<string,string> ReadTable(string prefix) =>
+                        System.Text.Json.JsonSerializer.Deserialize<Dictionary<string,string>>(
+                            Godot.FileAccess.GetFileAsString(prefix+"/localization/"+textLanguage+"/"+name+".json"))!;
+                    var expectedText=ReadTable("res:/");
+                    if(name!="epochs")
+                        foreach(var pair in ReadTable("res://GPTRegent")) expectedText[pair.Key]=pair.Value;
+                    var live=LocManager.Instance.GetTable(name);
+                    foreach(var pair in expectedText)
+                        if(live.GetRawText(pair.Key)!=pair.Value) throw new InvalidDataException(name+" "+pair.Key);
+                    GD.Print("[test] live ",textLanguage," ",name," matched ",expectedText.Count," entries");
+                }
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_INLINE")=="1")
                 LocManager.Instance.SetLanguage("zhs");
             await Wait(2);
@@ -188,6 +206,47 @@ internal static class CombatTest
             await NGame.Instance.StartNewSingleplayerRun(player,false,ActModel.GetDefaultList(),
                 Array.Empty<ModifierModel>(),"GPTIDLE",GameMode.Standard,false);
             await Wait(1);
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_EVENT_SHOTS")=="1")
+            {
+                LocManager.Instance.SetLanguage(textLanguage);
+                var manager=RunManager.Instance;
+                async Task<EventModel> Enter(EventModel model)
+                {
+                    var room=(EventRoom)await manager.EnterRoomDebug(RoomType.Event,model:model);
+                    await Wait(1.5);
+                    return room.LocalMutableEvent;
+                }
+                void Choose(EventModel model,int index) =>
+                    MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom.Instance!.OptionButtonClicked(model.CurrentOptions[index],index);
+                var aroma=await Enter(ModelDb.Event<MegaCrit.Sts2.Core.Models.Events.AromaOfChaos>());
+                var selector=new MegaCrit.Sts2.Core.TestSupport.TestCardSelector();
+                selector.PrepareToSelect(new int[]{0});
+                using(manager.CardSelectorStack.UseSelector(player,selector))
+                {
+                    Choose(aroma,1);
+                    await manager.EventSynchronizer.AwaitPendingOptionTasks();
+                    await Wait(6);
+                    if(!aroma.IsFinished)throw new Exception("Aroma incomplete");
+                    Shot("aroma");
+                }
+                var treasury=await Enter(ModelDb.Event<MegaCrit.Sts2.Core.Models.Events.SunkenTreasury>());
+                Choose(treasury,1);
+                await manager.EventSynchronizer.AwaitPendingOptionTasks();
+                await Wait(7);
+                if(!treasury.IsFinished)throw new Exception("Treasury incomplete");
+                Shot("treasury");
+                var architect=await Enter(ModelDb.Event<MegaCrit.Sts2.Core.Models.Events.TheArchitect>());
+                await Wait(4);
+                Shot("architect-opening");
+                for(int i=0;i<2;i++)
+                {
+                    Choose(architect,0);
+                    await Wait(2);
+                    Shot("architect-"+(i+2));
+                }
+                GD.Print("[test] event screenshots passed");
+                NGame.Instance.Quit();return;
+            }
             if(settingsMode is "off" or "on"){
                 foreach(var room in new[]{RoomType.Shop,RoomType.RestSite}){
                     await RunManager.Instance.EnterRoomDebug(room);await Wait(2);

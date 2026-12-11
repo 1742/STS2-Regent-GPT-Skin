@@ -6,6 +6,10 @@ func _initialize():
     assert(config.load(base + ".png.import") == OK)
     var texture = config.get_value("remap","path")
     assert(pack.pck_start(OS.get_cmdline_user_args()[0]) == OK)
+    for locale in ["eng", "zhs"]:
+        for table in ["characters", "ancients"]:
+            var path = "res://GPTRegent/localization/" + locale + "/" + table + ".json"
+            assert(pack.add_file(path, ProjectSettings.globalize_path(path)) == OK)
     var scene = "res://scenes/screens/char_select/char_select_bg_regent.tscn"
     assert(pack.add_file(scene,ProjectSettings.globalize_path(scene)) == OK)
     for name in ["energy", "star"]:

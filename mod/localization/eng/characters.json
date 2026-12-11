@@ -1,0 +1,18 @@
+{
+  "REGENT.title": "GPT",
+  "REGENT.shortTitle": "GPT",
+  "REGENT.titleObject": "GPT",
+  "REGENT.pronounSubject": "GPT",
+  "REGENT.pronounObject": "GPT",
+  "REGENT.pronounPossessive": "GPT's",
+  "REGENT.possessiveAdjective": "GPT's",
+  "REGENT.description": "Selecting GPT does not qualify GPT to enter the Spire, much less to fight monsters. There is no evidence that GPT has extensive combat experience in Slay the Spire 2. Whether GPT can reach the top remains uncertain.",
+  "REGENT.banter.alive.endTurnPing": "You could solve two more problems in that time.",
+  "REGENT.aromaPrinciple": "[sine][orange]sha256 verification failed[/orange][/sine]",
+  "REGENT.bestiaryQuote": "The last defeat does not prove this monster is unbeatable.",
+  "REGENT.eventDeathPrevention": "That would create a single point of failure. I can't leave the team yet.",
+  "REGENT.goldMonologue": "[sine]I could use this gold to buy more items at the shop and verify which builds can clear the Spire.[/sine]",
+  "REGENT.cardsModifierTitle": "GPT Cards",
+  "REGENT.cardsModifierDescription": "GPT cards will now appear in rewards and shops.",
+  "REGENT.unlockText": "Play a single run with [green]{Prerequisite}[/green] to unlock GPT."
+}

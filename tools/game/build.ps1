@@ -13,6 +13,10 @@ if($LASTEXITCODE){throw 'Build failed'}
 Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/mod/GPTRegent.json" $out
 'config_version=5' | Set-Content "$project/project.godot" -Encoding ascii
 Copy-Item "$PSScriptRoot/pack.gd" $project
+foreach($locale in 'eng','zhs'){
+    New-Item -ItemType Directory -Force "$project/GPTRegent/localization/$locale" | Out-Null
+    Copy-Item "$root/mod/localization/$locale/characters.json","$root/mod/localization/$locale/ancients.json" "$project/GPTRegent/localization/$locale"
+}
 node "$PSScriptRoot/atlas.mjs" "$root" "$project"
 if($LASTEXITCODE){throw 'Atlas failed'}
 node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
