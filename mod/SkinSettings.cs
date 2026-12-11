@@ -56,9 +56,7 @@ internal static class SkinSettings
             var main=typeof(SkinSettings).Assembly;
             var context=AssemblyLoadContext.GetLoadContext(main)!;
             context.Resolving+=ResolveRitsu;
-            using var stream=main.GetManifestResourceStream("GPTRegent.RitsuBridge.dll")!;
-            var page=context.LoadFromStream(stream).GetType("GPTRegent.RitsuBridge.Page",true)!;
-            page.GetMethod("Register")!.Invoke(null,[Keys,(Func<string,bool>)Enabled,(Action<string,bool>)Set,(Action)Save]);
+            RitsuSettingsPage.Register(Keys,Enabled,Set,Save);
             GD.Print("[GPTRegent] RitsuLib settings registered");
         }catch(Exception e){GD.PushWarning("[GPTRegent] settings page: "+e.GetBaseException().Message);}
     }

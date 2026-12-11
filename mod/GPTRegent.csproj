@@ -6,7 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <NuGetAudit>false</NuGetAudit>
     <DefineConstants Condition="'$(Smoke)'=='true'">$(DefineConstants);COMBAT_TEST</DefineConstants>
+    <RitsuLibRoot Condition="'$(RitsuLibRoot)'==''">$(GameData)/../../../workshop/content/2868840/3747602295</RitsuLibRoot>
+    <RitsuLibReferenceTarget>0.114.0</RitsuLibReferenceTarget>
   </PropertyGroup>
+  <Import Project="$(RitsuLibRoot)/RitsuLib.References.props" />
   <Target Name="CheckPortraits" BeforeTargets="PrepareForBuild">
     <Error Condition="@(PortraitSmall->Count()) != 95 Or @(PortraitBig->Count()) != 95" Text="Run python tools/game/portraits.py to build all 95 portrait pairs before building." />
   </Target>
@@ -14,7 +17,6 @@
     <EmbeddedResource Include="../assets/character/expressions/daily/game/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <EmbeddedResource Include="../assets/character/expressions/cards/game/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <EmbeddedResource Include="../assets/character/expressions/hp/frame/v003/hp-*.png;../assets/character/expressions/hp/frame/v003/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
-    <ProjectReference Include="../bridge/GPTRegent.RitsuBridge.csproj" ReferenceOutputAssembly="false" OutputItemType="EmbeddedResource" LogicalName="GPTRegent.RitsuBridge.dll" />
     <PortraitSmall Include="../assets/cards/game/*.small.webp" />
     <PortraitBig Include="../assets/cards/game/*.big.webp" />
     <EmbeddedResource Include="@(PortraitSmall);@(PortraitBig)" LogicalName="GPTRegent.Art.%(Filename).webp" />

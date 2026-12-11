@@ -1,11 +1,12 @@
+using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib;
 using STS2RitsuLib.Settings;
 using STS2RitsuLib.Utils.Persistence;
 
-namespace GPTRegent.RitsuBridge;
+namespace GPTRegent;
 
-public static class Page
+internal static class RitsuSettingsPage
 {
 #if COMBAT_TEST
     public static void CheckLanguages(){
@@ -16,8 +17,8 @@ public static class Page
             foreach(string lang in new[]{"eng","zhs"}){
                 loc.SetLanguage(lang);
                 var section=page.Sections.Single();
-                var labels=new[]{page.Title.Resolve(),page.Description.Resolve(),section.Title.Resolve()}
-                    .Concat(section.Entries.SelectMany(e=>new[]{e.Label.Resolve(),e.Description.Resolve()})).ToArray();
+                var labels=new[]{page.Title?.Resolve(),page.Description?.Resolve(),section.Title?.Resolve()}
+                    .Concat(section.Entries.SelectMany(e=>new[]{e.Label?.Resolve(),e.Description?.Resolve()})).ToArray();
                 if(labels.Length!=11 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
                     throw new InvalidOperationException("Incomplete settings localization: "+lang);
                 Godot.GD.Print("[test] ",lang," ",string.Join(" | ",labels));
@@ -34,6 +35,7 @@ public static class Page
         if(binding.Read()!=value)throw new InvalidOperationException(key);
     }
 #endif
+    [MethodImpl(MethodImplOptions.NoInlining)]
     public static void Register(string[] keys, Func<string,bool> read, Action<string,bool> write, Action save)
     {
         const string id="GPTRegent";

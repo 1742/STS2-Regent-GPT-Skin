@@ -176,17 +176,15 @@ internal static class CombatTest
                 NGame.Instance.Quit();return;
             }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SETTINGS")=="language"){
-                var bridge=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="GPTRegent.RitsuBridge");
-                bridge.GetType("GPTRegent.RitsuBridge.Page")!.GetMethod("CheckLanguages")!.Invoke(null,null);
+                RitsuSettingsPage.CheckLanguages();
                 GD.Print("[test] languages passed");
                 NGame.Instance.Quit();return;
             }
             string? settingsMode=System.Environment.GetEnvironmentVariable("GPT_REGENT_SETTINGS");
             bool settingsOn=settingsMode=="on";
             void Switch(string key,bool value){
-                var bridge=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="GPTRegent.RitsuBridge");
                 var others=SkinSettings.Keys.Where(k=>k!=key).ToDictionary(k=>k,SkinSettings.Enabled);
-                bridge.GetType("GPTRegent.RitsuBridge.Page")!.GetMethod("Exercise")!.Invoke(null,[key,value]);
+                RitsuSettingsPage.Exercise(key,value);
                 SkinSettings.Load();
                 if(SkinSettings.Enabled(key)!=value || others.Any(p=>SkinSettings.Enabled(p.Key)!=p.Value))
                     throw new Exception("Setting did not persist independently: "+key);

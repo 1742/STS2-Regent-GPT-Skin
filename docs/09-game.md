@@ -1,5 +1,13 @@
 # 储君实战接入
 
+## 0.2.61 工坊构建
+
+RitsuLib 设置页编译进主程序集，仍在 RitsuLib 的运行时、共享和设置程序集就绪后注册。工坊包只包含 `GPTRegent.json`、`GPTRegent.dll` 和 `GPTRegent.pck`。PCK 沿用 0.2.60，已核对 SHA-256。
+
+编译使用游戏 API 0.114.0 的 RitsuLib 0.6.18 参考程序集，通过 MSBuild 的 `RitsuLibRoot` 指定。游戏 0.115.0 的独立离线档 40004 已验证 0.6.18 和 0.6.19 下的中英文设置、0.6.18 下四个开关的关闭与恢复，以及移出 RitsuLib 后的默认表现。日志在 `.godot/game-build/workshop061/verified-*`。
+
+2026-12-11 20:06（北京时间），Steam 确认已收到内容包、主封面和六张展示图，工坊条目保持私密。[工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)
+
 历史 Mod 安装包和本地回退备份已移出工作区。下方旧版本段落中的回退路径为当时记录。
 
 ## 0.2.60 英文文案
