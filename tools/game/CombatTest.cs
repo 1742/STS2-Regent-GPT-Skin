@@ -119,11 +119,60 @@ internal static class CombatTest
                 GD.Print("[test] select passed");
                 NGame.Instance.Quit();return;
             }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SETTINGS")=="language"){
+                var bridge=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="GPTRegent.RitsuBridge");
+                bridge.GetType("GPTRegent.RitsuBridge.Page")!.GetMethod("CheckLanguages")!.Invoke(null,null);
+                GD.Print("[test] languages passed");
+                NGame.Instance.Quit();return;
+            }
+            string? settingsMode=System.Environment.GetEnvironmentVariable("GPT_REGENT_SETTINGS");
+            bool settingsOn=settingsMode=="on";
+            void Switch(string key,bool value){
+                var bridge=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="GPTRegent.RitsuBridge");
+                var others=SkinSettings.Keys.Where(k=>k!=key).ToDictionary(k=>k,SkinSettings.Enabled);
+                bridge.GetType("GPTRegent.RitsuBridge.Page")!.GetMethod("Exercise")!.Invoke(null,[key,value]);
+                SkinSettings.Load();
+                if(SkinSettings.Enabled(key)!=value || others.Any(p=>SkinSettings.Enabled(p.Key)!=p.Value))
+                    throw new Exception("Setting did not persist independently: "+key);
+            }
+            if(settingsMode=="absent"){
+                if(AppDomain.CurrentDomain.GetAssemblies().Any(a=>a.GetName().Name=="STS2-RitsuLib.Runtime") ||
+                   SkinSettings.Keys.Any(k=>!SkinSettings.Enabled(k)))throw new Exception("No-library defaults");
+            }else if(settingsMode!=null){
+                if(SkinSettings.Keys.Any(k=>SkinSettings.Enabled(k)==settingsOn))throw new Exception("Unexpected saved defaults");
+                foreach(var key in SkinSettings.Keys)Switch(key,settingsOn);
+                var sample=ModelDb.Card<SevenStars>();
+                if(new[]{sample.Portrait,sample.BigPortrait}.Any(t=>t==null || t.ResourceName.StartsWith("GPTRegent.Art.")!=settingsOn))
+                    throw new Exception("Portrait fallback");
+            }
             SaveManager.Instance.SetFtuesEnabled(false);
             var player = Player.CreateForNewRun<Regent>(new UnlockState(SaveManager.Instance.Progress),1UL);
             await NGame.Instance.StartNewSingleplayerRun(player,false,ActModel.GetDefaultList(),
                 Array.Empty<ModifierModel>(),"GPTIDLE",GameMode.Standard,false);
             await Wait(1);
+            if(settingsMode is "off" or "on"){
+                foreach(var room in new[]{RoomType.Shop,RoomType.RestSite}){
+                    await RunManager.Instance.EnterRoomDebug(room);await Wait(2);
+                    NModalContainer.Instance?.Clear();await Wait(.5);
+                    var panel=(Sprite2D)tree.Root.FindChild("DailyHover",true,false)!;
+                    var actor=panel.GetParent();
+                    var hit=actor is NRestSiteCharacter rest?rest.Hitbox:actor.GetNode<Control>("DailyHit");
+                    await VerifyHover(panel,hit.GetGlobalTransformWithCanvas()*(hit.Size*.5f),SkinSettings.RoomHover,room.ToString());
+                }
+            }
+            async Task VerifyHover(Sprite2D panel,Vector2 point,string key,string name){
+                var view=panel.GetViewport();
+                void Move()=>view.PushInput(new InputEventMouseMotion{Position=point,GlobalPosition=point},true);
+                tree.ProcessFrame+=Move;
+                try{
+                    foreach(bool value in new[]{settingsOn,!settingsOn,settingsOn}){
+                        Switch(key,value);
+                        await Wait(.65);
+                        if(panel.IsVisibleInTree()!=value)throw new Exception(name+" hover expected "+value);
+                        Shot(name+"-"+value);
+                    }
+                }finally{tree.ProcessFrame-=Move;}
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_DAILY")=="1"){
                 string? lastPic=null;
                 foreach(var roomType in new[]{RoomType.Shop,RoomType.RestSite}){
@@ -522,6 +571,30 @@ internal static class CombatTest
                     if(prior-victim.CurrentHp!=6||layer.FindChild("Meteor",true,false)!=null)throw new Exception("Strike damage or cleanup");
                 }
                 if(!body.Visible||!orb.Visible||action.Visible)throw new Exception("No return to idle "+card.Id.Entry);
+            }
+            if(settingsMode!=null){
+                bool custom=settingsMode!="off";
+                if(settingsMode!="absent"){
+                    var panel=(Sprite2D)tree.Root.FindChild("RegentHover",true,false)!;
+                    var point=body.GetGlobalTransformWithCanvas().Origin-new Vector2(0,panel.GetViewport().GetVisibleRect().Size.Y*.13f);
+                    await VerifyHover(panel,point,SkinSettings.CombatHover,"combat");
+                    // Flip during combat. This encounter must keep its original mode.
+                    Switch(SkinSettings.Effects,!custom);
+                }
+                var foes=combat.HittableEnemies.ToArray();
+                foreach(var foe in foes){await CreatureCmd.SetMaxHp(foe,200);await CreatureCmd.SetCurrentHp(foe,200);}
+                await PlayerCmd.GainStars(7,player);
+                await Add<SevenStars>();
+                int stock=0;
+                void Added(Node n){if(n.SceneFilePath.EndsWith("/vfx_starry_impact.tscn"))stock++;}
+                tree.NodeAdded+=Added;
+                try{await Play<SevenStars>();}finally{tree.NodeAdded-=Added;}
+                int hits=BattleEffects.Events.Count(e=>e.Name.StartsWith("seven contact"));
+                GD.Print($"[test] settings {settingsMode} stock={stock} custom={hits} hp={string.Join(",",foes.Select(f=>f.CurrentHp))}");
+                if((stock>0)==custom||hits!=(custom?7:0)||foes.Any(f=>f.CurrentHp!=151))throw new Exception("Seven Stars fallback");
+                if(settingsMode!="absent")Switch(SkinSettings.Effects,custom);
+                GD.Print("[test] settings passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
             }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_PILES")=="1"){
                 var ui=MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui;

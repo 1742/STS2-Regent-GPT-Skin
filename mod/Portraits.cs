@@ -23,6 +23,7 @@ internal static class Portraits
     private static bool BigPortrait(CardModel __instance,ref Texture2D __result)=>Use(__instance,"big",ref __result);
 
     private static bool Use(CardModel card,string size,ref Texture2D result){
+        if(!SkinSettings.Enabled(SkinSettings.Art))return true;
         var key=card.Id.Entry.ToLowerInvariant();
         if(!Keys.Contains(key))return true;
         var name=Prefix+key+"."+size+".webp";

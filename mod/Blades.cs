@@ -109,7 +109,7 @@ internal sealed partial class BattleEffects
         }
         private static void Forged(NSovereignBladeVfx __instance){
             if(shader==null||__instance.Card?.Owner?.Creature is not {} who||
-                !Active.TryGetValue(who,out var host)||!Live(host.layer)||host.death!=null)return;
+                !Active.TryGetValue(who,out var host)||!host.effectsEnabled||!Live(host.layer)||host.death!=null)return;
             try{
                 if(host.blades==null)host.playing.Add(host.blades=new Blades(host));
                 host.blades.Bind(__instance);

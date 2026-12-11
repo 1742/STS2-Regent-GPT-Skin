@@ -25,6 +25,7 @@ internal sealed partial class BattleEffects
     private readonly List<Animation> playing = new();
     private readonly Creature owner;
     private readonly Motions motions;
+    private readonly bool effectsEnabled=SkinSettings.Enabled(SkinSettings.Effects);
     private VoidWings? wings;
     private CardPlayStartedEntry? lastPlay;
     private bool hurting,closingEyes;
@@ -114,7 +115,7 @@ internal sealed partial class BattleEffects
         this.owner=owner;this.layer=layer;this.body=body;
         Face(owner.GetPower<SurroundedPower>()?.Facing??SurroundedPower.Direction.Right);
         motions=new Motions(layer,body);
-        try{wings=new VoidWings(owner,layer,body);}
+        try{if(effectsEnabled)wings=new VoidWings(owner,layer,body);}
         catch(Exception e){GD.PushError("[GPTRegent] keeping original Void Form ",e);}
         back=new Node2D{Name="SkyBack",Scale=Vector2.One*Scale};
         front=new Node2D{Name="SkyFront",Scale=Vector2.One*Scale};
@@ -150,6 +151,7 @@ internal sealed partial class BattleEffects
                     if(clip!=null&&clip!="guard"){
                         transformed?.Release();
                         var card=play.CardPlay.Card;
+                        if(!effectsEnabled){motions.Play(clip,false);return;}
                         if(clip=="power"&&wings?.Cast(card is VoidForm)==true)clip="powerBody";
                         bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                         if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
@@ -190,6 +192,7 @@ internal sealed partial class BattleEffects
                         motions.Play("guard",false);
                         Trace("play guard "+block.CardPlay!.Card.GetType().Name);
                     }
+                    if(!effectsEnabled)return;
                     if(playing.OfType<Guard>().FirstOrDefault() is {} active)active.Refresh(manual);
                     else playing.Add(new Guard(this,manual));
                     var actor=NCombatRoom.Instance?.GetCreatureNode(owner);
@@ -230,7 +233,7 @@ internal sealed partial class BattleEffects
         try
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
-               !Active.TryGetValue(play.Player.Creature,out var host) || !Live(host.layer))return;
+               !Active.TryGetValue(play.Player.Creature,out var host) || !host.effectsEnabled || !Live(host.layer))return;
             if(play.Card is Supermassive && vfx=="vfx/vfx_attack_slash" && host.playing.OfType<Mass>().Any(f=>f.Play==play)){
                 vfx=null;Trace("mass replace slash");return;
             }

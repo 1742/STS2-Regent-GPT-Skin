@@ -64,7 +64,7 @@ internal static class HoverFace
             var now=Time.GetTicksMsec();
             var hp=hero.Entity.CurrentHp;
             var max=hero.Entity.MaxHp;
-            if(hp<=0 || max<=0 || !hero.IsVisibleInTree() || Input.IsMouseButtonPressed(MouseButton.Left)){
+            if(!SkinSettings.Enabled(SkinSettings.CombatHover) || hp<=0 || max<=0 || !hero.IsVisibleInTree() || Input.IsMouseButtonPressed(MouseButton.Left)){
                 pending=null;left=0;face.Hide();return;
             }
             var hit=hero.Hitbox;

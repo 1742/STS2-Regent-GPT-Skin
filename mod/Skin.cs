@@ -23,6 +23,7 @@ public static class Skin
     public static void Init()
     {
         var tree = (SceneTree)Engine.GetMainLoop();
+        SkinSettings.Init();
         RoomSkin.Init(tree);
         InlineIcons.Init();
         CardFrames.Init();

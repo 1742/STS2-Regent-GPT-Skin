@@ -42,7 +42,7 @@ internal sealed partial class BattleEffects
     private static NLargeMagicMissileVfx? ReplaceLarge(NLargeMagicMissileVfx? missile,CardPlay play){
         try{
             if(missile!=null&&play.Card is Bombardment&&Strike.Ready&&play.Target is {} target&&
-                Active.TryGetValue(play.Player.Creature,out var host)&&Live(host.layer)&&host.death==null&&
+                Active.TryGetValue(play.Player.Creature,out var host)&&host.effectsEnabled&&Live(host.layer)&&host.death==null&&
                 NCombatRoom.Instance?.GetCreatureNode(target) is {} victim&&Live(victim)){
                 var fx=new Strike(host,victim);
                 host.playing.Add(fx);
@@ -57,14 +57,14 @@ internal sealed partial class BattleEffects
     private static NSmallMagicMissileVfx? ReplaceMissile(NSmallMagicMissileVfx? missile,CardPlay play){
         try{
             if(missile!=null&&play.Card is GuidingStar&&Starlight.Ready&&play.Target is {} enemy&&
-                Active.TryGetValue(play.Player.Creature,out var caster)&&Live(caster.layer)&&caster.death==null&&
+                Active.TryGetValue(play.Player.Creature,out var caster)&&caster.effectsEnabled&&Live(caster.layer)&&caster.death==null&&
                 NCombatRoom.Instance?.GetCreatureNode(enemy) is {} node&&Live(node)){
                 var stars=new Starlight(caster,true);
                 caster.playing.Add(stars);stars.Launch(node);
                 missile.Hide();Trace("guiding missile hidden");
             }
             if(play.Card is Comet&&missile!=null&&Strike.Ready&&play.Target is {} target&&
-                Active.TryGetValue(play.Player.Creature,out var host)&&Live(host.layer)&&host.death==null&&
+                Active.TryGetValue(play.Player.Creature,out var host)&&host.effectsEnabled&&Live(host.layer)&&host.death==null&&
                 NCombatRoom.Instance?.GetCreatureNode(target) is {} victim&&Live(victim)){
                 host.motions.Play("attack",true);
                 var fx=new Strike(host,victim);

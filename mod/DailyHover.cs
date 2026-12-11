@@ -42,7 +42,7 @@ internal static class DailyHover
         void Tick()
         {
             var now=Time.GetTicksMsec();
-            bool blocked=!actor.IsVisibleInTree() || Input.IsMouseButtonPressed(MouseButton.Left)
+            bool blocked=!SkinSettings.Enabled(SkinSettings.RoomHover) || !actor.IsVisibleInTree() || Input.IsMouseButtonPressed(MouseButton.Left)
                 || (rest==null && NMerchantRoom.Instance?.Inventory?.IsOpen!=false);
             if(blocked){enter=leave=0;panel.Hide();return;}
             var hovered=view.GuiGetHoveredControl();

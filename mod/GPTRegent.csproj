@@ -14,6 +14,7 @@
     <EmbeddedResource Include="../assets/character/expressions/daily/game/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <EmbeddedResource Include="../assets/character/expressions/cards/game/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <EmbeddedResource Include="../assets/character/expressions/hp/frame/v003/hp-*.png;../assets/character/expressions/hp/frame/v003/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <ProjectReference Include="../bridge/GPTRegent.RitsuBridge.csproj" ReferenceOutputAssembly="false" OutputItemType="EmbeddedResource" LogicalName="GPTRegent.RitsuBridge.dll" />
     <PortraitSmall Include="../assets/cards/game/*.small.webp" />
     <PortraitBig Include="../assets/cards/game/*.big.webp" />
     <EmbeddedResource Include="@(PortraitSmall);@(PortraitBig)" LogicalName="GPTRegent.Art.%(Filename).webp" />

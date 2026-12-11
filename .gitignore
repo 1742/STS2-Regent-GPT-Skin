@@ -20,6 +20,8 @@ design/character/*.jpg
 # Local .NET build outputs
 /mod/bin/
 /mod/obj/
+/bridge/bin/
+/bridge/obj/
 
 # Local in-game comparison captures linked from docs/09-game.md
 /docs/idle-*.png
