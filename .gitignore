@@ -9,6 +9,7 @@ design/*.png
 design/character/*.png
 design/character/*.jpg
 发布展示/*.jpg
+发布展示/战斗特效GIF
 
 # Local research viewer embeds third-party reference textures.
 /design/rig-study.html
