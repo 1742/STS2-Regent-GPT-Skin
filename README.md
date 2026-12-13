@@ -30,6 +30,7 @@
 | 角色造型、选人场景和房间表现 | [角色设定](docs/01-character.md) · [选人场景](docs/13-character-select.md) · [商店、篝火与遗物手势](docs/12-room-poses.md) |
 | 骨骼、动作和逐卡行为 | [Spine 与储君接口](docs/04-spine-regent.md) · [连续动作](docs/08-motion.md) · [逐牌动作映射](docs/10-card-motion.md) |
 | 战斗特效、卡面和文案 | [特效设计与接入](docs/11-battle-vfx.md) · [卡面设计索引](docs/15-card-plan.md) · [角色文案](docs/21-character-text.md) |
+| 处决动画研究 | [白龙近身俯冲 v020 试片](design/GPT-execution-dragon-v020.html) · [Astra 归掌 v020 流程样片](design/GPT-execution-fl2va-v020.html) · [画风标准](docs/23-animation-style.md) · [研究记录与历版预览](docs/22-execution.md) · 未接入游戏 |
 | 文件组织、版本变化和回归 | [项目布局与分包](docs/06-project-layout.md) · [版本与实测记录](docs/09-game.md) |
 
 ## 制作与参考

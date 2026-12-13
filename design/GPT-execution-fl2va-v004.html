@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 战场入镜 04</title>
+<style>
+:root{color-scheme:dark;--gold:#f5d9a3;--faint:#bcbad6;--line:#383756}
+*{box-sizing:border-box}
+body{max-width:1320px;margin:auto;padding:22px 4vw 50px;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#faf8ff;background:#101022}
+header,nav,.row,.group{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1{font:24px Georgia,serif;color:var(--gold);letter-spacing:3px;margin:0}h1 span{font:16px system-ui;letter-spacing:1px;color:#ebe8fb}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+button,select{font:inherit;background:#1d1c36;border:1px solid var(--line);padding:7px 13px;cursor:pointer;border-radius:6px;color:inherit}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true],#play{background:#e6ddff;color:#171533}
+nav{margin:20px 0}.group{gap:6px}small,footer{font-size:14px;color:var(--faint)}
+video{display:block;width:100%;max-height:63vh;aspect-ratio:16/9;background:#080916;cursor:pointer}
+.row{margin:12px 0}input{width:100%;margin:8px 0 4px;accent-color:var(--gold)}
+#clock{font-variant-numeric:tabular-nums}
+#note{margin:16px 0}footer{border-top:1px solid var(--line);padding-top:16px}
+.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.plates img{display:block;width:100%;aspect-ratio:16/9;margin-bottom:4px}
+@media(max-width:700px){.plates{grid-template-columns:repeat(2,1fr)}body{padding-top:14px}h1{font-size:19px}button,select{font-size:14px;padding:6px 9px}}
+</style>
+<header><h1>ASTRA　<span>星轨交会　/　战场入镜 04</span></h1><a href="GPT-execution-board-v003.html">返回八环分镜 ↗</a></header>
+<nav><div class="group"><button id="joined">战场起步 · 八环</button><button id="previous">v003 · 全身起步</button></div><small id="meta"></small></nav>
+<video id="film" playsinline muted preload="auto" aria-label="从战场远景到指尖拨环"></video>
+<div class="row"><div class="group">
+<button id="prev" aria-label="上一帧">←</button><button id="play">播放</button><button id="next" aria-label="下一帧">→</button><button id="loop" aria-pressed="true">循环</button>
+<select id="rate" aria-label="播放速度"><option value=".25">¼ 速</option><option value=".5">½ 速</option><option value="1" selected>原速</option></select></div>
+<small id="clock"></small></div>
+<input type="range" id="seek" min="0" step="1" value="0" aria-label="定位画面">
+<div class="row"><div id="cues" class="group"></div><a id="file" target="_blank">打开视频 ↗</a></div>
+<p id="note"></p>
+<div class="plates" aria-label="画面来源">
+<a href="../assets/game/0.2.52/battle.png" target="_blank"><img src="../assets/game/0.2.52/battle.png" alt="">实战截图 ↗</a>
+<a href="../assets/character/execution/fl2va/v004/terrace.png" target="_blank"><img src="../assets/character/execution/fl2va/v004/terrace.png" alt="">露台底图 ↗</a>
+<a href="../assets/character/execution/fl2va/v003/stance.png" target="_blank"><img src="../assets/character/execution/fl2va/v003/stance.png" alt="">全身画稿 ↗</a>
+<a href="../assets/character/execution/fl2va/v002/glance.png" target="_blank"><img src="../assets/character/execution/fl2va/v002/glance.png" alt="">面部画稿 ↗</a>
+</div>
+<footer>实战截图 · Spine v040 · FL2VA v003 · 八环星象仪　/　24 fps · 无声 · 离线试片<br>空格播放或暂停，左右方向键逐帧。按 C 对照两个版本的对应画面，v004 的 F44 对应 v003 的 F0。</footer>
+<script>
+const $=id=>document.getElementById(id),v=$('film'),base='../assets/character/execution/fl2va/v004/';
+const clips={
+ joined:{n:129,size:'1280 × 720',cue:[0,12,23,36,43,44,87,115,128],note:'F12 星环在掌心展开，F23 战场退尽。F43 是骨骼远景的最后一帧，F44 接近身影片。F87 看眼神，F115 看指尖与环的遮挡。'},
+ previous:{n:85,path:'../v003/joined',size:'1024 × 576',cue:[0,10,16,32,43,55,71,84],note:'v003 从全身起步，保留空掌。这里的画面给新版提供了后半段的推镜与手部动作。'}
+};
+let clip,pending=null;
+v.loop=true;
+function update(){
+ const f=pending??Math.max(0,Math.min(clip.n-1,Math.floor(v.currentTime*24+.001)));
+ $('seek').value=f;
+ $('clock').textContent='F'+String(f).padStart(2,'0')+' / '+(clip.n-1)+'　'+(f/24).toFixed(2)+' s';
+}
+function go(f){
+ v.pause();pending=Math.min(clip.n-1,Math.max(0,f));
+ v.currentTime=(pending+.1)/24;update()
+}
+function choose(key,match=false){
+ const f=Number($('seek').value);
+ const frame=match?(key==='joined'?f+44:Math.max(0,f-44)):0;
+ v.pause();pending=null;clip=clips[key];
+ for(const id of Object.keys(clips))$(id).setAttribute('aria-pressed',key===id);
+ $('meta').textContent=clip.size+'　/　'+clip.n+' 帧　/　'+(clip.n/24).toFixed(2)+' 秒';
+ $('note').textContent=clip.note;$('seek').max=clip.n-1;
+ $('cues').replaceChildren();
+ for(const f of clip.cue){const b=document.createElement('button');b.textContent='F'+f;b.onclick=()=>go(f);$('cues').append(b)}
+ v.onloadedmetadata=()=>{if(frame>0)go(frame)};
+ v.src=$('file').href=base+(clip.path??key)+'.mp4';v.playbackRate=Number($('rate').value);
+ $('play').textContent='播放';update()
+}
+for(const id of Object.keys(clips))$(id).onclick=()=>choose(id);
+$('seek').oninput=()=>go(+$('seek').value);
+$('prev').onclick=()=>go(+$('seek').value-1);$('next').onclick=()=>go(+$('seek').value+1);
+$('rate').onchange=()=>v.playbackRate=Number($('rate').value);
+$('loop').onclick=()=>{$('loop').setAttribute('aria-pressed',v.loop=!v.loop)};
+function track(){update();if(!v.paused)requestAnimationFrame(track)}
+v.onplay=()=>{pending=null;$('play').textContent='暂停';track()};
+v.onpause=()=>{$('play').textContent='播放';update()};
+v.onseeked=()=>{pending=null;update()};
+v.onclick=$('play').onclick=()=>v.paused?v.play():v.pause();
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+ if(e.code==='KeyC'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();choose(clip===clips.joined?'previous':'joined',true);return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(+$('seek').value+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'){e.preventDefault();$('play').click()}
+});
+choose('joined');
+</script>
+</html>

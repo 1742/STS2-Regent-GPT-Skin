@@ -5,9 +5,11 @@ function star(g,x,y,r,color){
  g.beginPath();for(let i=0;i<8;i++){const a=i*tau/8,s=i%2?.29:1;g.lineTo(x+Math.cos(a)*s*r*.78,y+Math.sin(a)*s*r)}
  g.closePath();g.fillStyle=color;g.fill();
 }
-export function orb(t,count,primary=count,breakup=0,alignment=null,turn=0){
+export function orb(t,count,primary=count,breakup=0,alignment=null,turn=0,expansion=1){
  const quiet=primary<count;
- const c=C(288,288),g=c.getContext('2d');g.scale(4,4);g.translate(36,36);
+ // Expand orbital radii independently of the star, glow and metal thickness.
+ const half=Math.max(36,Math.ceil(28*expansion+4));
+ const c=C(8*half,8*half),g=c.getContext('2d');g.scale(4,4);g.translate(half,half);
  const u=t*tau/24,items=[];
  const glow=g.createRadialGradient(0,0,0,0,0,21);glow.addColorStop(0,'#ffdb8699');glow.addColorStop(1,'#ffcf6500');g.fillStyle=glow;g.fillRect(-22,-22,44,44);
  // The two basis vectors span a circular orbit. Its normal precesses;
@@ -42,6 +44,7 @@ export function orb(t,count,primary=count,breakup=0,alignment=null,turn=0){
    a+=(([-.5,.5,.5,.5,1.5,2.5,3.5,3.5][index]*Math.PI)-a)*lock;
    b+=(Math.acos(.52)-b)*lock;
   }
+  r*=expansion;
   const fine=index>=primary;
   const loss=Math.min(1,Math.max(0,breakup*2.5-(count-1-index)*.21));
   if(loss>=1)continue;

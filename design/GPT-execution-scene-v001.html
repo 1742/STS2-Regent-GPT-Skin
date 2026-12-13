@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 处决远景 01</title>
+<style>
+:root{color-scheme:dark;--gold:#f3d6a1;--dim:#b1aec6;--line:#353449}
+*{box-sizing:border-box}
+body{background:#0d0e19;color:#f2efff;margin:auto;max-width:1600px;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;padding:24px 3.6vw}
+header,nav,.bar,footer,.caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1{font:24px Georgia,serif;color:var(--gold);margin:0;letter-spacing:3px}
+h1 span{font:17px system-ui;letter-spacing:1px;color:#faf7ff}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.bar{margin:18px 0}
+nav{gap:5px}
+button{font:inherit;color:inherit;background:#181a2e;border:1px solid var(--line);border-radius:5px;padding:6px 13px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--gold)}
+button[aria-pressed=true]{color:#171529;background:#e4dbfa}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#0d0e19}
+figure{margin:0;min-width:0}
+figcaption{padding:9px 2px 0;display:flex;align-items:center;gap:12px}
+b{color:var(--gold);letter-spacing:1.5px;font-size:16px;font-weight:500}
+small,footer{font-size:14px;color:var(--dim)}
+figcaption a{margin-left:auto;font-size:14px}
+.picture{display:block;padding:0;border:0;width:100%;cursor:zoom-in;border-radius:0}
+img{width:100%;height:auto;aspect-ratio:16/9;display:block}
+main.single{display:block;max-width:1280px;margin:auto}
+.single .picture{cursor:zoom-out}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+input{accent-color:var(--gold)}
+@media(max-width:940px){main{grid-template-columns:1fr}body{padding:16px}figcaption{flex-wrap:wrap;gap:6px}h1{font-size:20px}nav{gap:4px}button{padding:6px 9px;font-size:14px}small{font-size:13px}}
+</style>
+<header><h1>ASTRA　<span>星轨交会　/　处决远景 01</span></h1><a href="GPT-execution-fl2va-v004.html">回看王城入场 ↗</a></header>
+<div class="bar"><nav aria-label="画面选择"></nav><label><input id="clean" type="checkbox"> 仅看背景画稿</label></div>
+<main></main>
+<footer><span>点击画面放大或返回。按 0 / A / B / C 切换，按 Esc 并排查看。</span><span>1280 × 720　·　Spine v040　·　掌心八环</span></footer>
+<script>
+const shots=[
+ ['0','实战','原始战场截图','../assets/game/0.2.52/battle.png'],
+ ['A','星蚀遗迹','保留树根与断柱，石子刚离地','ruins'],
+ ['B','坍缩的战场','右侧地面断开，藤蔓与石柱悬浮','collapse'],
+ ['C','无尽星渊','只留脚下石台，轨迹伸入暗处','starfall']
+];
+const main=document.querySelector('main'),nav=document.querySelector('nav'),clean=document.querySelector('#clean');
+let active=-1;
+for(const [i,title] of ['并排','实战','A　遗迹','B　坍缩','C　星渊'].entries()){
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>show(i-1);nav.append(b)
+}
+for(const [i,[key,label,caption]] of shots.entries()){
+ const el=document.createElement('figure');
+ el.innerHTML='<button class="picture"><img alt="'+label+'"></button><figcaption><b>'+(i?key+'　':'')+label+'</b><small>'+caption+'</small><a target="_blank">原图 ↗</a></figcaption>';
+ el.querySelector('button').onclick=()=>show(active<0?i:-1);main.append(el)
+}
+function show(index){
+ active=index;main.classList.toggle('single',index!==-1);
+ [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',index===i-1));
+ [...main.children].forEach((el,i)=>{
+  el.hidden=index!==-1&&i!==index;
+  const file=shots[i][3];
+  const path=i?'../assets/character/execution/scene/v001/'+file+(clean.checked?'':'-astra')+'.png':file;
+  el.querySelector('a').href=path;el.querySelector('img').src=path
+ })
+}
+clean.onchange=()=>show(active);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ const key=e.key.toUpperCase(),idx=shots.findIndex(row=>row[0]===key);
+ if(idx!==-1)show(idx);else if(key==='ESCAPE')show(-1);
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft')show((Math.max(0,active)+(e.key==='ArrowRight'?1:3))%4)
+});
+show(-1);
+</script>
+</html>

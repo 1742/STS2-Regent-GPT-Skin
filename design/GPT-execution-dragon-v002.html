@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 四翼白龙 · 屈臂与横旋</title>
+<style>
+:root{color-scheme:dark;--gold:#f4d499;--rule:#413756;--dim:#c3bcd6}
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;padding:20px 4vw 50px;background:#100e21;color:#f9f6ff;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}h1{font:25px Georgia;letter-spacing:3px;color:var(--gold);margin:0}h1 span{color:#f8efff;font:17px system-ui;letter-spacing:1px}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}header,nav,section,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,section,footer{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding-bottom:14px}nav{margin:18px 0 12px}
+button,select{font:inherit;border:1px solid var(--rule);background:#241e3b;padding:6px 12px;color:inherit;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--gold)}button[aria-pressed=true],#play{background:var(--gold);color:#21162c}video{width:100%;max-height:65vh;display:block;background:#130e22;cursor:pointer}
+#pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;color:var(--gold);padding:3px 0 6px}#pair[hidden]{display:none}input{width:100%;margin:12px 0;accent-color:var(--gold)}
+small,footer,#note{font-size:14px;color:var(--dim)}#clock{font-variant-numeric:tabular-nums}
+#beats{margin-top:12px}#beats button{font-size:13px;padding:4px 9px}
+footer{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+@media(max-width:590px){body{font-size:13px}h1 span{font-size:14px}button,select{padding:5px 7px}#beats button{font-size:12px}}
+</style>
+<header><h1>ASTRA　<span>四翼白龙　/　屈臂与横旋 02</span></h1><a href="../assets/character/execution/dragon/v002/flight.blend" download>Blender 工程 ↗</a></header>
+<nav><button id="flight">屈臂横旋</button><button id="guide">只看动作</button><button id="compare">双版对照</button><button id="previous">v001 纵滚</button><small id="info"></small></nav>
+<div id="pair" hidden><span>v001 · 纵向翻滚</span><span>v002 · 水平回旋</span></div>
+<video id="film" playsinline muted preload="auto" aria-label="白龙屈臂举起光刃、俯冲、水平回旋"></video>
+<input type="range" min="0" max="95" step="1" value="0" id="seek" aria-label="整段帧号">
+<section><div class="row"><button id="prev">←</button><button id="play">播放</button><button id="next">→</button>
+<select id="speed" aria-label="速度"><option value="1">原速</option><option value=".5">½ 速</option><option value=".25">¼ 速</option></select>
+<button id="repeat" aria-pressed="false">循环</button></div><small id="clock"></small></section>
+<div id="beats" class="row"></div>
+<p id="note"></p>
+<footer><span>空格播放或暂停　·　左右键逐帧　·　C 切换两版　·　切换时保留帧号</span>
+<div class="row"><a href="../assets/character/dragon/design/v012/white-dragon.png">白龙设定 ↗</a>　<a id="file" target="_blank">单独打开影片 ↗</a></div></footer>
+<script>
+const $=s=>document.getElementById(s),v=$('film'),seek=$('seek');
+const notes={
+ flight:'先看 F38 的肘和腕，再看 F61–80 的水平回旋。建议用 ½ 速看清转向。当前仅为 Blender 动作预演。',
+ guide:'同样的四翼四肢和镜头，隐藏光刃与尾迹，核对两侧前爪、后腿和尾巴的路径。',
+ compare:'左侧是 v001，右侧是 v002。两段都是 24 fps，镜头和动作节拍有调整，按时间同步。',
+ previous:'v001 保留第一次的短肢、星弧和纵向滚转，用于对照。'
+};
+const beats={0:'升空',14:'下拍',26:'屈臂',38:'竖举',49:'俯冲',56:'展臂',61:'转平',65:'扫过',70:'背身',76:'回正',80:'余势',95:'拉升'};
+let key,first,last,pending=null;
+function show(){
+ const f=pending??Math.max(first,Math.min(last,first+Math.floor(24*v.currentTime+.001)));
+ seek.value=f;$('clock').textContent='F'+f+'  /  '+last+'　'+(f/24).toFixed(2)+' 秒';
+}
+function go(f){
+ v.pause();pending=Math.max(first,Math.min(last,+f));v.currentTime=(pending-first+.1)/24;show()
+}
+function select(k){
+ const f=Number(seek.value);v.pause();key=k;
+ [first,last]=[0,95];
+ seek.min=first;seek.max=last;pending=Math.min(last,Math.max(first,f));
+ for(const id of Object.keys(notes))$(id).setAttribute('aria-pressed',id===key);
+ $('pair').hidden=k!=='compare';$('note').textContent=notes[k];
+ $('info').textContent='24 fps · F'+first+'–'+last+' · '+((last-first+1)/24).toFixed(2)+' 秒';
+ $('beats').replaceChildren();
+ for(const [n,title] of Object.entries(beats)){
+   if(+n<first||+n>last)continue;
+   let b=document.createElement('button');b.textContent=n+' '+title;b.onclick=()=>go(n);$('beats').append(b)
+ }
+ v.onloadedmetadata=()=>go(pending??first);
+ v.src=$('file').href='../assets/character/execution/dragon/'+(k==='previous'?'v001/flight':'v002/'+k)+'.mp4';
+ v.playbackRate=Number($('speed').value);show()
+}
+v.onseeked=()=>{pending=null;show()};
+function refresh(){show();if(!v.paused)requestAnimationFrame(refresh)}
+v.onplay=()=>{pending=null;$('play').textContent='暂停';refresh()};
+v.onpause=()=>{$('play').textContent='播放';show()};
+v.onclick=$('play').onclick=()=>v.paused?v.play():v.pause();
+$('prev').onclick=()=>go(+seek.value-1);$('next').onclick=()=>go(+seek.value+1);
+seek.oninput=()=>go(seek.value);$('speed').onchange=()=>v.playbackRate=+$('speed').value;
+$('repeat').onclick=()=>{$('repeat').setAttribute('aria-pressed',v.loop=!v.loop)};
+for(const k in notes)$(k).onclick=()=>select(k);
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+ const action={Space:'play',ArrowRight:'next',ArrowLeft:'prev',KeyC:key==='previous'?'flight':'previous'}[e.code];
+ if(action){e.preventDefault();$(action).click()}
+});
+select('flight')
+</script>
+</html>

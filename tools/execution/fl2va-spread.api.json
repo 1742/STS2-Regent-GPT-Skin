@@ -1,0 +1,184 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "unfold.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "resolve.png"
+    }
+  },
+  "4": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "5": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1
+    }
+  },
+  "6": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "7": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "6",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ],
+      "prompt": "A continuous hand-drawn cinematic anime performance, a sweeping fast camera pull-back and a deliberate opening of BOTH arms, all one take. Start extremely close on calm attentive violet eyes gazing to screen RIGHT. Pull back smoothly and swiftly to a waist-up portrait as her free hand retracts gracefully down to her waist on screen left, her other hand upturned near her shoulder screen RIGHT, palm steadily facing the sky. Brief anticipation. Then she opens both arms wide in one decisive sweeping movement. Her left hand on screen right rises and extends outward in a high diagonal arc, palm always up and fingers pointing to the right. Her other hand opens outward and down toward screen left. Both arms extend at the same time. Shoulders open, purple flared wide sleeves billow with delayed follow-through, very long lavender hair and tail stream to the LEFT. Come to rest in a confident expansive open pose, fabric still moving in wind. Keep intent quiet expression throughout, no speaking or smiling. Same very dark indigo night sky, fixed background. Clear fingers. Empty hands. No objects, no orbits no special effects. No cut or scene change.",
+      "width": 1024,
+      "height": 576,
+      "length": 56,
+      "first_frame": [
+        "2",
+        0
+      ],
+      "last_frame": [
+        "1",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "conditioning": [
+        "17",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "11": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1
+    }
+  },
+  "12": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 30261
+    }
+  },
+  "13": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "12",
+        0
+      ],
+      "guider": [
+        "9",
+        0
+      ],
+      "sampler": [
+        "10",
+        0
+      ],
+      "sigmas": [
+        "11",
+        0
+      ],
+      "latent_image": [
+        "8",
+        1
+      ]
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "push/frames"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "gather.png"
+    }
+  },
+  "17": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "8",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ],
+      "latent": [
+        "8",
+        1
+      ],
+      "image": [
+        "16",
+        0
+      ],
+      "frame_idx": 23
+    }
+  }
+}

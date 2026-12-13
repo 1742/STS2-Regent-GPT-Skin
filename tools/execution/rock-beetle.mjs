@@ -1,0 +1,2 @@
+// Simplified outline measured against the left enemy in assets/game/0.2.52/battle.png.
+export const outline='M10 12 L13 5 L11 -10 L25 -24 L41 -21 L49 -40 L69 -42 L83 -31 L94 -28 L98 -15 L97 -8 Q102 12 84 23 L88 26 L100 22 L99 39 L96 27 L85 32 L80 26 Q67 32 57 29 L55 40 L43 37 L39 48 L38 37 Q38 30 49 33 L48 26 L34 29 Q33 37 26 38 Q16 48 10 36 Q16 40 21 34 L26 31 L26 28 L12 28 Q4 24 7 36 Q-7 31 5 21 L12 17 Z';

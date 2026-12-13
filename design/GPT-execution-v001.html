@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 星环起手 v001</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0c1a;color:#f4ebff;font:15px/1.6 system-ui,"Microsoft YaHei";padding:2vh 3vw}
+main{max-width:1152px;margin:auto}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+h1{font:500 23px/1.5 system-ui;margin:0}small{font-size:13px;letter-spacing:.08em;color:#c4b9d2}b,output,a{color:#f8d79f;font-weight:500}
+video{background:#080717;aspect-ratio:16/9;max-height:67vh;margin:12px auto 6px;display:block;width:100%;cursor:pointer}
+input{accent-color:#f6c779;cursor:pointer}input[type=range]{width:100%;margin:6px auto 12px}
+button{background:#211e33;font:inherit;color:#e9e3f9;padding:5px 14px;border:1px solid #413b5c;border-radius:5px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#f4d89d}button[aria-pressed=true],#play{background:#ebca95;color:#201836;border-color:#ebca95}
+div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}output{font:15px monospace;min-width:132px;text-align:right}
+#marks{margin:16px 0;display:grid;grid-template-columns:repeat(6,1fr)}#marks button{font-size:14px}
+footer{border-top:1px solid #373247;padding-top:10px;font-size:13px;color:#b7aecb}a{text-underline-offset:3px}
+@media(max-width:740px){#marks{grid-template-columns:repeat(3,1fr)}button{padding:5px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1><b>ASTRA</b>　星环起手</h1><small>处决试镜　/　v001　·　60 fps　·　1.60 s</small></header>
+<video src="../assets/character/execution/v001/astra.mp4" preload="auto" playsinline></video>
+<input type="range" id="range" min="0" step="1" max="95" value="0" aria-label="画面帧号">
+<nav>
+<div><button id="play">播放</button><button id="back">← 上一帧</button><button id="next">下一帧 →</button></div>
+<div><button data-speed=".25">¼ 速</button><button data-speed=".5">½ 速</button><button data-speed="1" aria-pressed="true">原速</button></div>
+<div><label><input type="checkbox" id="repeat"> 循环</label><label><input type="checkbox" id="sound" checked> 临时音效</label><button id="full">全屏</button></div>
+<output></output>
+</nav>
+<div id="marks"></div>
+<footer><span>空格播放或暂停，左右键逐帧。含短暂亮光。</span><div><a href="../assets/character/execution/v001/storyboard.jpg">20 帧分镜</a>　<a href="../assets/character/execution/v001/slow.mp4">静音慢放</a></div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video'),bar=$('range');
+const keys=[[0,'起势'],[24,'展环'],[48,'穿环'],[59,'遮幅'],[69,'收指'],[81,'亮瞳']];
+let frame=0;
+function paint(n){
+ frame=Math.max(0,Math.min(n,95));bar.value=frame;
+ document.querySelector('output').textContent='F '+String(frame).padStart(2,'0')+' · '+(frame/60).toFixed(3)+' s';
+ const at=keys.findLastIndex(([i])=>i<=frame);
+ [...$('marks').children].forEach((b,i)=>b.setAttribute('aria-pressed',at===i));
+}
+function go(n){v.pause();paint(n);v.currentTime=(frame+.3)/60}
+function play(){if(!v.paused){v.pause();return}if(v.ended||frame===95)go(0);v.play()}
+for(const [n,name] of keys){const b=document.createElement('button');b.textContent=String(n).padStart(2,'0')+'　'+name;b.onclick=()=>go(n);$('marks').appendChild(b)}
+for(const b of document.querySelectorAll('[data-speed]'))b.onclick=()=>{
+ v.playbackRate=+b.dataset.speed;
+ document.querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(v.paused)play()
+};
+v.onclick=$('play').onclick=play;
+$('repeat').onchange=()=>v.loop=$('repeat').checked;
+$('sound').onchange=()=>v.muted=!$('sound').checked;
+$('full').onclick=()=>v.requestFullscreen();
+$('back').onclick=()=>go(frame-1);$('next').onclick=()=>go(frame+1);
+bar.oninput=()=>go(+bar.value);
+v.onplay=()=>$('play').textContent='暂停';v.onpause=()=>$('play').textContent='播放';
+v.onended=()=>paint(95);
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')play();else go(frame+(e.key==='ArrowLeft'?-1:1))}
+};
+function tick(){if(!v.paused&&!v.seeking)paint(Math.floor(v.currentTime*60+.001));requestAnimationFrame(tick)}
+paint(0);tick()
+</script>
+</html>

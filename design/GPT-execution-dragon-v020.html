@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 四翼白龙 · 近身俯冲</title>
+<style>
+:root{color-scheme:dark;--gold:#f4d499;--rule:#413756;--dim:#c3bcd6}
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;padding:20px 4vw 50px;background:#100e21;color:#f9f6ff;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}h1{font:25px Georgia;letter-spacing:3px;color:var(--gold);margin:0}h1 span{color:#f8efff;font:17px system-ui;letter-spacing:1px}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}header,nav,section,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,section,footer{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding-bottom:14px}nav{margin:18px 0 12px}
+button,select{font:inherit;border:1px solid var(--rule);background:#241e3b;padding:6px 12px;color:inherit;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--gold)}button[aria-pressed=true],#play{background:var(--gold);color:#21162c}video{width:100%;max-height:65vh;display:block;background:#130e22;cursor:pointer}
+#pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;color:var(--gold);padding:3px 0 6px}#pair[hidden]{display:none}input{width:100%;margin:12px 0;accent-color:var(--gold)}
+small,footer,#note{font-size:14px;color:var(--dim)}#clock{font-variant-numeric:tabular-nums}
+#beats{margin-top:12px}#beats button{font-size:13px;padding:4px 9px}
+footer{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+@media(max-width:590px){body{font-size:13px}h1 span{font-size:14px}button,select{padding:5px 7px}#beats button{font-size:12px}}
+#film{aspect-ratio:16/9}#film.duo{aspect-ratio:1924/540}
+#beats button.active{color:var(--gold);border-color:var(--gold)} #beats button:disabled{opacity:.36;cursor:initial}
+#pair[hidden]{display:none}#pair{font-size:13px;letter-spacing:1.2px}
+#clock, #info{font-variant-numeric:tabular-nums}#note{min-height:2rem}
+#art{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+#art a{font-size:13px}#art img{width:100%;display:block;border-radius:4px;margin-bottom:4px}
+#art a:hover img{outline:1px solid var(--gold)}
+@media(max-width:740px){#art{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<header><h1>ASTRA　<span>四翼白龙　/　近身俯冲　/　20</span></h1><a href="../assets/character/execution/dragon/v020/raw.mp4">H3 原片 ↗</a></header>
+<nav><button id="dive">俯冲横扫</button><button id="flight">接日蚀</button><button id="compare">并排对照</button><button id="before">上一版</button><button id="detail">¼ 速看近身</button><small id="info"></small></nav>
+<div id="pair"><span>v019　/　日蚀风暴</span><span>v020　/　近身俯冲</span></div>
+<video id="film" playsinline muted preload="auto" aria-label="白龙俯冲与横扫预演"></video>
+<input type="range" min="0" max="45" step="1" value="0" id="seek" aria-label="当前帧号">
+<section><div class="row"><button id="prev">←</button><button id="play">播放</button><button id="next">→</button>
+<select id="speed" aria-label="速度"><option value="1">原速</option><option value=".5">½ 速</option><option value=".25">¼ 速</option></select>
+<button id="repeat" aria-pressed="false">循环</button></div><small id="clock"></small></section>
+<div id="beats" class="row"></div>
+<p id="note"></p>
+<div id="art" aria-label="原画"></div>
+<footer><span>空格播放或暂停　·　左右键逐帧　·　V 原位切换　·　C 并排　·　合成段含强闪光</span>
+<div class="row"><a href="GPT-execution-dragon-v019.html" target="_blank">上一版试片 ↗</a>　<a id="file" target="_blank">单独打开影片 ↗</a></div></footer>
+<script>
+const $=s=>document.getElementById(s),v=$('film'),seek=$('seek');
+const modes={
+ dive:[45,'F82–127 · 沿用首帧的天空和色调，白龙从左侧转向镜头。下方六张原画可点击查看细节。'],
+ flight:[88,'含快速闪光。F128–130 金色光幕掠过，F131 接四角星，F132 起沿用日蚀命中。'],
+ compare:[45,'左侧 v019，右侧 v020。留意日蚀和云层的位置，观察龙身何时遮住天空。'],
+ before:[45,'v019 · 原来的远景和掌中黑日。按 V 原位切换两版。']
+};
+const beats={82:'蓄势',106:'压低',118:'转向',125:'近身',126:'展臂',127:'横扫',129:'光幕',132:'命中',153:'爆开'};
+let key='dive',pending=0,last='dive',detail=false;
+function local(f){return f-82}
+function source(f){return f+82}
+function show(){
+ const f=pending??Math.min(+seek.max,Math.floor(24*v.currentTime+.001));
+ seek.value=f;
+ $('clock').textContent='F'+source(f)+' / '+source(+seek.max)+'　'+(f/24).toFixed(3)+' 秒';
+ for(const b of $('beats').children)b.classList.toggle('active',+b.dataset.f===f)
+}
+function go(f){
+ detail=false;v.pause();pending=Math.max(0,Math.min(+seek.max,Math.round(f)));
+ if(v.readyState)v.currentTime=(pending+.05)/24;
+ show()
+}
+function select(k){
+ const f=source(+seek.value);key=k;if(k!=='compare')last=k;
+ for(const id in modes)$(id).setAttribute('aria-pressed',id===k);
+ const [end,note]=modes[k];
+ $('pair').hidden=k!=='compare';v.classList.toggle('duo',k==='compare');
+ $('note').textContent=note;seek.max=end;
+ $('info').textContent='24 fps · '+(end+1)+' 帧';
+ for(const b of $('beats').children){
+   const n=local(+b.dataset.source);
+   b.dataset.f=n;b.textContent='F'+b.dataset.source+' '+beats[b.dataset.source];b.hidden=+b.dataset.source>(k==='flight'?170:127);
+ }
+ const src='../assets/character/execution/dragon/'+(k==='before'?'v019/dive':'v020/'+k)+'.mp4';
+ if(v.getAttribute('src')!==src)v.src=$('file').href=src;
+ go(local(f));speed()
+}
+function speed(){v.playbackRate=Number($('speed').value)}
+function refresh(){
+ if(detail&&v.currentTime>=(detail+1)/24){go(detail);return}
+ show();if(!v.paused)requestAnimationFrame(refresh)
+}
+$('detail').onclick=()=>{go(local(118));$('speed').value='.25';speed();v.loop=false;$('repeat').setAttribute('aria-pressed','false');detail=key==='flight'?local(137):+seek.max;v.play()};
+v.onloadedmetadata=()=>{if(pending!==null)v.currentTime=(pending+.05)/24;speed()};
+v.onseeked=()=>{if(!v.seeking){pending=null;show()}};
+v.onplay=()=>{pending=null;$('play').textContent='暂停';refresh()};
+v.onpause=()=>{$('play').textContent='播放';show()};
+v.onclick=$('play').onclick=()=>{if(!v.paused){v.pause();return}if(v.ended||+seek.value===+seek.max)go(0);v.play()};
+$('prev').onclick=()=>go(+seek.value-1);$('next').onclick=()=>go(+seek.value+1);
+seek.oninput=()=>go(seek.value);$('speed').onchange=speed;
+$('repeat').onclick=()=>{$('repeat').setAttribute('aria-pressed',v.loop=!v.loop)};
+for(const k in modes)$(k).onclick=()=>select(k);
+for(const n of Object.keys(beats)){
+ const b=document.createElement('button');b.dataset.source=n;b.onclick=()=>go(local(+n));$('beats').append(b)
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+ const action={Space:'play',ArrowRight:'next',ArrowLeft:'prev',KeyV:key==='before'?'dive':'before',KeyC:key==='compare'?last:'compare'}[e.code];
+ if(action){e.preventDefault();$(action).click()}
+});
+for(const n of Object.keys(beats).slice(0,6)){
+ const a=document.createElement('a'),img=new Image();
+ a.href=img.src='../assets/character/execution/dragon/v020/keys/f'+n.padStart(3,'0')+'.png';
+ img.alt=beats[n];a.target='_blank';a.rel='noopener';a.append(img,'F'+n+' '+beats[n]+' ↗');$('art').append(a)
+}
+if(location.hash==='#close'){seek.value=36;$('speed').value='.25'}
+select(location.hash==='#impact'?'flight':'dive')
+</script>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 望月星逸与两种站姿</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f6dda8;--sub:#c7c3de;--ink:#101124;--line:#393954;--k:1}
+body{margin:auto;background:var(--ink);color:#fdf9ff;font:15px/1.68 system-ui,"Microsoft YaHei",sans-serif;max-width:1450px;padding:0 3vw 60px}
+header,.row,nav,.ctrl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--line);padding:20px 0}
+strong{font:24px Georgia,serif;letter-spacing:4px;color:var(--gold)}
+nav{gap:22px}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--gold)}
+p,small,nav{color:var(--sub)}h1,h2,p{margin:0}h1,h2{font-size:clamp(20px,2.1vw,29px);font-weight:550;letter-spacing:.04em}
+p{margin:10px 0;max-width:75ch}section{padding:24px 0;border-bottom:1px solid var(--line)}
+.ctrl{gap:3px;padding:4px;background:#20213e;border-radius:7px}
+button{font:inherit;font-size:14px;background:none;color:var(--sub);padding:6px 13px;cursor:pointer;border:0;border-radius:4px}
+button[aria-pressed=true]{background:#e3dcff;color:var(--ink)}
+#sheet{background:var(--ink);padding:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.look{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+img{display:block;width:100%}
+.title{display:flex;justify-content:space-between;align-items:center;gap:2px;padding:8px 4px 12px;color:var(--gold);font-size:17px;flex-wrap:wrap}
+small{font-size:13px}
+.face{display:block;aspect-ratio:2.06;overflow:hidden;position:relative;background:#292842;margin-bottom:5px}
+.face img{position:absolute;max-width:none}
+.slot{display:block;height:calc(390px * var(--k));overflow:hidden;position:relative;background:#1c1d36}
+.world{position:absolute;left:50%;top:0;width:360px;height:390px;transform:translateX(-50%) scale(var(--k));transform-origin:top center;overflow:hidden}
+.scene .world,.scene .world:before{background-image:url('../references/claude-exhibition/局内-2分31秒.png');background-size:1920px 1080px;background-position:-320px -388px}
+.scene .world:before{content:"";position:absolute;left:30px;top:-18px;width:245px;height:374px;background-position:-555px -370px;mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent),linear-gradient(transparent,black 14%,black 96%,transparent);mask-composite:intersect}
+.scene .world:after{content:"";position:absolute;left:98px;top:323px;width:166px;height:24px;background:radial-gradient(ellipse,#05071280,transparent 70%)}
+.world img{position:absolute;width:auto;left:180px;transform:translateX(-55%);z-index:1}
+.light .slot{background:#d8d5dd}.light .face{background:#eae7ec}
+.scroll{overflow:auto}#sheet{min-width:calc(840px * var(--k) + 36px)}
+.note{display:block;font-size:14px;color:var(--sub);padding-top:9px}
+#portraits .grid{margin-top:18px}#portraits img{aspect-ratio:4/5;object-fit:contain;background:#22213d}
+@media(max-width:790px){.look,#portraits .grid{grid-template-columns:1fr}nav{gap:12px}.title{font-size:14px}.title small{font-size:12px}}
+</style>
+<header><strong>ASTRA　/　02</strong><nav><a href="#poses">站姿</a><a href="#portraits">原画与胸像</a><a href="#eyes">处决近景</a><a href="GPT-execution-style-v001.html">上轮研究 ↗</a></nav></header>
+<main>
+<section id="poses">
+<div class="row"><h1>同一身礼装，两种站姿</h1>
+<div class="ctrl" id="scale"><button>200 px</button><button aria-pressed="true">300 px</button><button>480 px</button></div>
+<div class="ctrl" id="back"><button aria-pressed="true" value="scene">战场</button><button value="dark">深底</button><button value="light">浅底</button></div>
+</div>
+<p>上排看眉眼，下排看全身。A 沿用现有托掌姿势，B 将垂在身侧的手抬到领口。点击任一幅查看原图。</p>
+<div class="scroll"><div id="sheet" class="grid"></div></div>
+<small>按角尖到鞋底对齐，数字为 CSS 像素。战场使用本地参考截图合成，未加星象仪。窄屏可左右滑动。</small>
+</section>
+<section id="portraits"><h2>从《望月星逸》到战场</h2>
+<div class="grid">
+<a href="character/GPT-望月星逸.png"><img src="character/GPT-望月星逸.png" alt="望月星逸原图"><span class="note">原图　/　微微歪头，手指搭在领口</span></a>
+<a data-id="gentle"><img alt="正面胸像"><span class="note">正面　/　保留轻启的嘴唇与散开的发梢</span></a>
+<a data-id="regard"><img alt="右望胸像"><span class="note">右望　/　将发结移到画面左侧，露出近侧耳朵</span></a>
+</div></section>
+<section id="eyes"><h2>她看向对手的那一刻</h2>
+<div class="look"><a data-id="../v001/bust"><img alt="上轮近景"><span class="note">v001　/　斜长眼尾，发束向后展开</span></a><a data-id="resolve"><img alt="本轮近景"><span class="note">v002　/　收唇，视线落稳，脸颊旁留几缕碎发</span></a></div>
+</section>
+</main>
+<script>
+const base='../assets/character/execution/style/v002/',sheet=document.querySelector('#sheet');
+for(const a of document.querySelectorAll('a[data-id]'))a.href=a.firstElementChild.src=base+a.dataset.id+'.png';
+for(const [name,label,path,y,h,eyeX,eyeY,crop] of [
+ ['v017','现用立绘','../assets/character/battle/v017/source/idle.png',37,1486,609,251,453],
+ ['A　托掌','手臂自然垂落',base+'palm.png',8,1524,611,258,501],
+ ['B　扶领','指尖触及领扣',base+'oath.png',9,1524,607,249,500]
+]){
+ const a=document.createElement('a');a.href=path;
+ a.innerHTML='<span class="title">'+name+'<small>'+label+'</small></span><span class="face"><img alt="'+name+' 眉眼"></span><span class="slot"><span class="world"><img alt="'+name+' 站姿"></span></span>';
+ const [face,full]=a.querySelectorAll('img');
+ face.src=full.src=path;
+ face.style.cssText='width:'+102400/crop+'%;left:'+(50-eyeX*100/crop)+'%;top:'+(50-eyeY*206/crop)+'%';
+ full.style.cssText='height:'+1536*300/h+'px;top:'+(35-y*300/h)+'px';
+ sheet.append(a)
+}
+for(const a of document.querySelectorAll('a:has(img)'))a.target='_blank';
+function bind(group,action){
+ const buttons=[...document.querySelectorAll('#'+group+' button')];
+ for(const b of buttons)b.onclick=()=>{buttons.forEach(el=>el.setAttribute('aria-pressed',el===b));action(b)};
+ buttons.find(b=>b.getAttribute('aria-pressed')==='true').click()
+}
+bind('back',b=>sheet.className='grid '+b.value);
+bind('scale',b=>document.documentElement.style.setProperty('--k',parseInt(b.textContent)/300))
+</script>
+</html>

@@ -5368,6 +5368,1414 @@
           "sha256": "f12f8f84a0054c356ea2cc98f427aa27619688239d80f422b330c7be8a614a70"
         }
       ]
+    },
+    {
+      "id": "character.execution",
+      "version": "v001",
+      "status": "study",
+      "source": "Astra 星环处决起手。v040 骨骼、王城露台、四张近景和六格手稿。离线试镜，未接入游戏。",
+      "based_on": [
+        "character.orrery@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/v001/art/closed.png",
+          "sha256": "4b35b7ab08b254cc69dbe2c0b322b07eaeb567c7fd9f4ba438db6f124eab7b06"
+        },
+        {
+          "path": "assets/character/execution/v001/art/end.png",
+          "sha256": "acb03829b772b16bb149abb6f63d2cbfa019ae26c7ab5027095c5618ff8cf3b1"
+        },
+        {
+          "path": "assets/character/execution/v001/art/hands.png",
+          "sha256": "c7ac25008beec4971538a4e4afec30ad727a5089f199cb590064631d3173cfd7"
+        },
+        {
+          "path": "assets/character/execution/v001/art/mid.png",
+          "sha256": "effa84ad658c6d0fa4f465ce41526e3a97501fc5b066c97732092883ecbe5a8c"
+        },
+        {
+          "path": "assets/character/execution/v001/art/portrait.png",
+          "sha256": "e4146e3385d769e3edfbab6d5d939e9595694be201f06d46239417290c338a15"
+        },
+        {
+          "path": "assets/character/execution/v001/astra.mp4",
+          "sha256": "c139d5c2bb65640c79cffea6f2659af0d40a84609b2407d10e9137df7759685d"
+        },
+        {
+          "path": "assets/character/execution/v001/slow.mp4",
+          "sha256": "5f7fdd8c8afb383ec7a04a23d53bbe6648279ec807f2bb039021dfbd146316d1"
+        },
+        {
+          "path": "assets/character/execution/v001/storyboard.jpg",
+          "sha256": "f6682b1bc67d446f3e282dd9293966c087c384b0c30b3568c7e030e4327e8928"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.style",
+      "version": "v001",
+      "status": "study",
+      "source": "Astra 战斗立绘与处决造型研究。八张静态候选和一张对照页截图，未选定，未接入游戏。",
+      "based_on": [],
+      "files": [
+        {
+          "path": "assets/character/execution/style/v001/balanced.png",
+          "sha256": "04f620c48f33a0de46fc5998391d6d712604c287e2fed56bdd96947182f930fd"
+        },
+        {
+          "path": "assets/character/execution/style/v001/bust.png",
+          "sha256": "12c3d8c5393d880a4b9b1ac7822cd9bf16808d0ccbe58ad3af2716f69f22c933"
+        },
+        {
+          "path": "assets/character/execution/style/v001/eyes.png",
+          "sha256": "4666421650bd790c7b3186552f1710e27ba4ea6aa96559179dec4693d20ed36d"
+        },
+        {
+          "path": "assets/character/execution/style/v001/full.png",
+          "sha256": "28ef9365de15be3ea5fcd23d9f4698ec9f46c5fd8742e1b53330b4f3c731d745"
+        },
+        {
+          "path": "assets/character/execution/style/v001/knees.png",
+          "sha256": "ebbe162a77ed9b3b041774d5f47b255417f999da172148717af19216d3a3248a"
+        },
+        {
+          "path": "assets/character/execution/style/v001/lift.png",
+          "sha256": "c7e8641a094bab0244d91bc2f3e30224f9a251664f023311559af6ff73dcc8cd"
+        },
+        {
+          "path": "assets/character/execution/style/v001/medium.png",
+          "sha256": "d4a266a2534ec992d6c1d6f1d6611775526c733a16296971d06dc7790e8c58f5"
+        },
+        {
+          "path": "assets/character/execution/style/v001/overview.png",
+          "sha256": "e7f356028a23cc67c1a6a8ff6e1c972fa8d012c9e3e3b7d33992e1c08407df7e"
+        },
+        {
+          "path": "assets/character/execution/style/v001/simple.png",
+          "sha256": "044fc8a8ac1d08fdeb2eb722bc1139b2c502026280ffacf5dd9121e708207289"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.style",
+      "version": "v002",
+      "status": "study",
+      "source": "Astra 战斗立绘与处决造型研究。望月星逸胸像、右望、收唇近景、托掌与扶领两种站姿及对照页截图，未选定，未接入游戏。",
+      "based_on": [],
+      "files": [
+        {
+          "path": "assets/character/execution/style/v002/gentle.png",
+          "sha256": "28f4ae591e73c9fd1a695ca58918a5bec3ccf73b068d29593eca04be4cae1226"
+        },
+        {
+          "path": "assets/character/execution/style/v002/oath.png",
+          "sha256": "6f924b7c1b3dfc1d9bce9f2f7a83f44ec5e221eae3f7b1526b585c620527842d"
+        },
+        {
+          "path": "assets/character/execution/style/v002/overview.png",
+          "sha256": "699ddf83d91eaf84ec4f4d71f4cb38556abbc9f1636b4c5f3863f8676848dc9d"
+        },
+        {
+          "path": "assets/character/execution/style/v002/palm.png",
+          "sha256": "5a714ff78dd61f294b464afa38b0f4313afc9d472ee9b8032f791c6d3dcef6b6"
+        },
+        {
+          "path": "assets/character/execution/style/v002/regard.png",
+          "sha256": "0fbb8857105f30c957fb5df3bbd9f6c2219b164795e77977412ff852d99d044f"
+        },
+        {
+          "path": "assets/character/execution/style/v002/resolve.png",
+          "sha256": "291c6e90eb0c9853e38486aa7ce3a792cbb9bca19b187fdd2b63bde2fd285968"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.storyboard",
+      "version": "v002",
+      "status": "study",
+      "source": "Astra 星轨交会处决分镜。起手、展臂分解、命中与归掌三页静态稿，未选定，未接入游戏。",
+      "based_on": [],
+      "files": [
+        {
+          "path": "assets/character/execution/storyboard/v002/motion.png",
+          "sha256": "3572c080e84308f4ba5180c88830c1d46344ed68e7ff8e3d68ac61802a880f73"
+        },
+        {
+          "path": "assets/character/execution/storyboard/v002/opening.png",
+          "sha256": "bad0da22f60544b2740a404d1b254fbc1a3795ab1bffb16627fb76ceac2234bb"
+        },
+        {
+          "path": "assets/character/execution/storyboard/v002/return.png",
+          "sha256": "b69ef28dfec62a4c2128bfaebc2612c96beb1a75072654906d85d4121746001f"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.storyboard",
+      "version": "v003",
+      "status": "study",
+      "source": "Astra 星轨交会处决分镜。八环加速与交会，三张底图、两页分镜和无声视频，未选定，未接入游戏。",
+      "based_on": [
+        "character.orrery@v004",
+        "character.execution.storyboard@v002"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/storyboard/v003/end3.png",
+          "sha256": "4bddbd5353dc9e7399ea52d54422cd338dda0b9b399c0aef0a7a4abe787f8498"
+        },
+        {
+          "path": "assets/character/execution/storyboard/v003/lead3.png",
+          "sha256": "b24ffb33fbf353ec410eb70334e95d5bae48c8b1d9991462db3b28687991339f"
+        },
+        {
+          "path": "assets/character/execution/storyboard/v003/opening.png",
+          "sha256": "78a5d4c6290abfbab3b84aff6c200e4bdca9a7701cb0219ad2389f2308d1df82"
+        },
+        {
+          "path": "assets/character/execution/storyboard/v003/orrery.mp4",
+          "sha256": "fcbfad9af6a123a1220ca80e9bd764ac2657324516f30298a300215527f1dce6"
+        },
+        {
+          "path": "assets/character/execution/storyboard/v003/return.png",
+          "sha256": "7a078da853b04d388fca6c517e38a65ff08023ded61971e7bc2b031612140779"
+        },
+        {
+          "path": "assets/character/execution/storyboard/v003/start3.png",
+          "sha256": "5848107db394fe9066a8fb1173e8e97be296bedc32e7a2d7d279dbdbe941ea7e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v001",
+      "status": "study",
+      "source": "Astra 首尾帧运镜研究。远景首帧、三段本机 FL2VA 试片和分段剪辑，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.storyboard@v003"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v001/approach.mp4",
+          "sha256": "be97432930cbb46b1c8af195ec9d5f132753302d02491242f502c9db3cdcd839"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v001/distant.png",
+          "sha256": "b38e61d6f561b86ebeee3ea9d5be880fc8e998382acfcfc243c7ff38443a2539"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v001/joined.mp4",
+          "sha256": "9fc4e2689ab10e23d143331f033de1fb7bb2c1bfea9c00fe0da13f241652f0ad"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v001/push.mp4",
+          "sha256": "d14aa65586d8d2148d12308ce94dcb2a1e78ac33026b63afc67c85c84a6c3a46"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v001/wide.mp4",
+          "sha256": "f164d16f83f65b8b453f4e674e67c6108bc66bd9f317b3ff7d8526bcf41211f2"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v002",
+      "status": "study",
+      "source": "Astra 首尾帧运镜研究。四张独立画稿、三段本机 FL2VA 试片和分段剪辑，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.fl2va@v001",
+        "character.execution.storyboard@v003"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v002/advance.mp4",
+          "sha256": "2517a19d154c2cd4bb40afa481c5a05ef64498589d7fd1d77808fd413916fea3"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v002/approach.png",
+          "sha256": "9d8d19ae82a6b5dfdb0f165aa451c0e6f171a7219cb76b943dd804b39a3b3a82"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v002/courtyard.png",
+          "sha256": "1b24c9efa98d6fe14a7aa0dd7298c3f05c388d29e4d8762e09ccc684cc78d1e5"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v002/fingers.png",
+          "sha256": "a36efed394f59e4f638dec41be903dfa246f33b2d48952c6cd5d1867fad1a561"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v002/focus.mp4",
+          "sha256": "a028ce84d8f84bf13224c03bf0b7b362a7d5d1a2d00597ce6de9973647a55cef"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v002/glance.png",
+          "sha256": "9d8f90f4dd1e63ef99446523b0bc71482c177d6ddb1e47d6fe8c53ad489063da"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v002/joined.mp4",
+          "sha256": "72bd9cb87b3cc95e8a6086467163c923a1f3598c51e9ba32cfbcc55f3dcf1d99"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v002/reach.mp4",
+          "sha256": "05315307e33765f6d5ed1367aa0bdd6ee663648e04c29183d29f11a2365b1d0a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v003",
+      "status": "study",
+      "source": "Astra 首尾帧运镜研究。三张新画稿、五图和首尾图的本地同参对照、城景稳定剪辑，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.fl2va@v002"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v003/chest.png",
+          "sha256": "96c61a983d047f0b8e41dcce3419e6077e2e6fab2227cf3ffdabdde56c5f6ac8"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v003/joined.mp4",
+          "sha256": "06afed6991b679515c484e0df29cd2b97c9338035e095d20e6ee1485788754a1"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v003/knees.png",
+          "sha256": "385a8bfb2c50e03e427d03e2eed65edc9f58f4b120c47bdbaae746caa1a5c035"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v003/multi.mp4",
+          "sha256": "0d287b2abd3bc404fb040e655ffe38c83bc0d708dc9e17778a6a7ff5066e7043"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v003/pair.mp4",
+          "sha256": "5419c2d36a5c62f70a17746ed572f39c5513a7f633321c20b82052af3d954051"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v003/stance.png",
+          "sha256": "8cd906d26a2b43dd94117a7c28e6a20fb8b628cf4f9637e64b9fdb8bf6044e60"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v004",
+      "status": "study",
+      "source": "Astra 战场远景入场研究。空露台与骨骼入场、八环和 v003 近景合成，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.fl2va@v003",
+        "character.rig@v040"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v004/joined.mp4",
+          "sha256": "5544acb5a4d48668e5bfbf4006d7e784e92cf98e5c296b2b5f7f4bbeb66fa3a2"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v004/terrace.png",
+          "sha256": "5bdb7467c06698296c4ce04454029223a97cb8e77863460611705e07b251a057"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.scene",
+      "version": "v001",
+      "status": "study",
+      "source": "Astra 处决远景。星蚀遗迹、坍缩的战场与无尽星渊同站位对照，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.fl2va@v004",
+        "character.rig@v040"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/scene/v001/abyss.png",
+          "sha256": "a9a20d2433aaf70cfd12df1638d592e850cee05a58480049466773efdc732a51"
+        },
+        {
+          "path": "assets/character/execution/scene/v001/collapse-astra.png",
+          "sha256": "da53515a0ae0b4ad74f53adc9bf1897e9f901cf8ef0ffeb6ff5458cd6f7ae649"
+        },
+        {
+          "path": "assets/character/execution/scene/v001/collapse.png",
+          "sha256": "d404ddd8bfafc238235528a5f8d281c08a5032b0d89040040bc15c80afd7a5a9"
+        },
+        {
+          "path": "assets/character/execution/scene/v001/compare.jpg",
+          "sha256": "07628cbe136fa88bdbac1b2299bd1c370f2f3913ce8b9dd97622bdf892c306c3"
+        },
+        {
+          "path": "assets/character/execution/scene/v001/ruins-astra.png",
+          "sha256": "9daa3bbd22903cccdff60c522eec262b2df83a86aad8d0c0464cb65861577061"
+        },
+        {
+          "path": "assets/character/execution/scene/v001/ruins.png",
+          "sha256": "909ad16f4c6a192e2cbaee8bf26aac3e70c72e405776a8f7340d2ada805fbb30"
+        },
+        {
+          "path": "assets/character/execution/scene/v001/starfall-astra.png",
+          "sha256": "0d4c38357413b497f2e3034c35046a5107b5aff896fd6a87f3b29afd1b401f4c"
+        },
+        {
+          "path": "assets/character/execution/scene/v001/starfall.png",
+          "sha256": "c21f903051f67e4b3ed3e3b290ea5ff475ba175dc9d3bebf963fa705f11fdcd0"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v005",
+      "status": "study",
+      "source": "Astra 掠崖上摇试片。三景、石台、Spine 与两段 FL2VA 合成至拨环，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.scene@v001",
+        "character.execution.fl2va@v004",
+        "character.execution.fl2va@v003",
+        "character.execution.fl2va@v002",
+        "character.rig@v040"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v005/ascend.png",
+          "sha256": "26f8d2089e818a5512b886aff4005f5f8a4c238e09c8c578548e2737560b2812"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v005/basalt.png",
+          "sha256": "3cc8746b11302e12e96d72f22ab2e2308048bb436a4cf026e081152fe6443412"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v005/intent.png",
+          "sha256": "13638d5b69750d7eb892dcc4baadc6b47831f69c590858c5889556f0fc253d0e"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v005/joined.mp4",
+          "sha256": "6303ad838c127a5b43c3889bc02b555b4d9b7c3985d7bb1d5493bb94d71456f2"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v005/lower.mp4",
+          "sha256": "6958e2ff7ea64536ad339a79de627b0998e9611183bfd9b801a70aa10c1d7e76"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v005/rise.mp4",
+          "sha256": "44b6db41948395026c35b7f7a56efed846825d8fc2c1277548afb2624db572f5"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v005/step.png",
+          "sha256": "3b08202e8ff43dbb638fc09e6498b5f6e872b9eb6cdc8a206fba3066450248c4"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v005/tune.png",
+          "sha256": "55a9ab028d6b9e944503d6aad7d040f99206ee208279ccbd3608c5443741746c"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v006",
+      "status": "study",
+      "source": "Astra 碎岩入镜试片。战场地面上浮时露出 H3 坍缩推进，接 v005 近景，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.scene@v001",
+        "character.execution.fl2va@v005"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v006/dive.mp4",
+          "sha256": "5fa3b634974f7daff3e07300861b4f3cedc7373abad0520b3444c6985e9c2ce8"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v006/joined.mp4",
+          "sha256": "7d4b9391225f65c1470501816dfc1f50ddca359356c697925d5f55777297e2c8"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v007",
+      "status": "study",
+      "source": "Astra 抬眸展臂试片。接 v006 拨环，眼内星轨、八环投影与星流分层合成，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.fl2va@v006",
+        "character.execution.fl2va@v005",
+        "character.execution.fl2va@v003",
+        "character.execution.storyboard@v003"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v007/gather.png",
+          "sha256": "f41f12b7ce329b61e8330a40cd942f86cfd2e0a2d441e3af10adab6ee630c48f"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v007/gesture.mp4",
+          "sha256": "d1d52d56008d88c0169c1d51fc2bce8c287515fc8450b3fc868082557e845888"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v007/joined.mp4",
+          "sha256": "3a569971229a5cbb5cfce72cab5bd2902f66ddb840b050f6036ebf7b230386d4"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v007/lookup.mp4",
+          "sha256": "83e013f896b5eac0923dd1d5fbc6cce48fbf0ab097d08568c5401555849eea03"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v007/openarms.mp4",
+          "sha256": "24954fdb737f59941bc77dbd87cacdcfa16b4f434a8ae54d983964d5035a6e1b"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v007/resolve.png",
+          "sha256": "5cbae6311f63991ce7417a3e8a1827fc36034a6330f224fed059f2f8c01204c0"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v007/retract.mp4",
+          "sha256": "7bb1577bd470f1ccfe33bdc8954602a429ece773155f9845456fc816e3fdc2e1"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v007/spread.mp4",
+          "sha256": "2afc478a23f527e14557e0ad4bb06b0efb5ad6d38c23231df97b5921ec39cdcc"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v007/unfold.png",
+          "sha256": "64caa999da92444087a93478a7fd534b57084f1022d1bdc2658e560ff51be26e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v008",
+      "status": "study",
+      "source": "Astra 拨环直切反色命中。手部沿用 H3 原片，加速八环和反色碎片单独合成，离线试片，未接入游戏。",
+      "based_on": [
+        "character.execution.fl2va@v006",
+        "character.execution.fl2va@v005",
+        "character.execution.storyboard@v003"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v008/joined.mp4",
+          "sha256": "3146c5e725b784a3fbd97c7b6368a9a5ed70dff8d7598beb69f7c52c72178d82"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v008/strike.mp4",
+          "sha256": "3448170dc323c81fef4727c88a5be9c66a20dc2874c6e40d8bdc14b50742c4bd"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v009",
+      "status": "study",
+      "source": "Astra 八环高速旋转延长 12 帧，反色命中时长不变。离线试片，未选定，未接入游戏。",
+      "based_on": [
+        "character.execution.fl2va@v008"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v009/joined.mp4",
+          "sha256": "cae5d70ae9677205b67995571113fa2b6a59e38509eed0865c57b898becd7fdf"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v009/strike.mp4",
+          "sha256": "63a8caa4aa2d6bce0e1e0c9c57e924167dc3931e6d2d0e5033fdc40aab4cb334"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v010",
+      "status": "study",
+      "source": "Astra 八环边转边扩大，峰值 30 倍，半径增至 2.25 倍。沿用 v009 时长，离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v009"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v010/joined.mp4",
+          "sha256": "7e7f9393f788a0c1daeb8732d497373264fa863efdfc8510ed7509ff60a17f72"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v010/strike.mp4",
+          "sha256": "a8337a4157da687151011971f67c55a35f8a21ffbcfc2c00339f91e73b5c7bd5"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v011",
+      "status": "study",
+      "source": "Astra 星蚀命中。背石甲虫剪影化作星座，A 星图与 B 贴纸对照，离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v010"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v011/compare.mp4",
+          "sha256": "da744ac536665dad34389bb101b23eaeda0bcf84f7891a820bda697ae8bfd677"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v011/joined.mp4",
+          "sha256": "7f54f58a6cafd0d93d460550ed8232be141dfb59ef54a1473bfdcf3a01113fd0"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v011/stickers.mp4",
+          "sha256": "f96aca42861d08763a1e0f7f1bbd067371d5e3a71cb493fd0e98311bf6d79ab3"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v011/strike.mp4",
+          "sha256": "8c293aaf2abc983d35875ec98c01cb5085bb5652ab5336a210331831a1e5120e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v012",
+      "status": "study",
+      "source": "Astra 双段命中。双环交会、短暗场、远星放射与当场画面拼贴。离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v010",
+        "character.execution.fl2va@v011"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v012/joined.mp4",
+          "sha256": "c87d997ef3205f82d12a4a399e6608b84250cb634203875d014c6c363bffa23c"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v012/strike.mp4",
+          "sha256": "f5b8ffcc3bc9df48e435a5ed1c5d2fcfa1f2ff16469595a0dfe1a5a9ca869366"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v013",
+      "status": "study",
+      "source": "Astra 八环日蚀。双盘合相、原位爆开与边缘分色拼贴。离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v010",
+        "character.execution.fl2va@v011",
+        "character.execution.fl2va@v012"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v013/joined.mp4",
+          "sha256": "1eba29752be74f80aca23e194edc3f592dbfed412a171fcea0639c7d2137d86f"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v013/strike.mp4",
+          "sha256": "4f6b7c983d21393585efaffe2b352c3753f98b09933e9e8f7717c50275f52d13"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v014",
+      "status": "study",
+      "source": "Astra 暗场日蚀。八环收紧，剪影裂开后全屏放射。离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v013"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v014/joined.mp4",
+          "sha256": "0c20781b448a2cd2691d4834ccba8f5a58ef849a5adf83be820d88970761fc5d"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v014/strike.mp4",
+          "sha256": "add22cda7eaa2e2c098e643feb5d9a488c5059eda3dd9229475072ecc661a888"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v015",
+      "status": "study",
+      "source": "Astra 八环收放。四角星与星轨收至不可见，合相后由中心展开至出画。离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v014"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v015/joined.mp4",
+          "sha256": "d097fc2286ebc80e50faa2dc8933140dac464303d55654453e68bb15970c3956"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v015/strike.mp4",
+          "sha256": "c96976e34299a61f9c3a94f5c9ed24e32ae2921f671b3944a83d326e242c96fc"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v016",
+      "status": "study",
+      "source": "Astra 黑底日蚀。日蚀和裂开阶段使用中性黑底，沿用 v015 八环收放。离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v015"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v016/joined.mp4",
+          "sha256": "7bbb28d25d499faa5496f69ab1cb60da9a14e6e58a411ced34bcf7bf278abd8b"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v016/strike.mp4",
+          "sha256": "487dcafebb1f01c0ea754063dade823cb84b7186ce40997d3b3fa5e184f28d48"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v017",
+      "status": "study",
+      "source": "Astra 日蚀缩小。日轮与甲虫宽高均为 v016 的 80%，八环与放射范围不变。离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v017/joined.mp4",
+          "sha256": "f8d5c6ade4cf95cd4f9ba6d18375c8c064489740eb6df4b502c9aee302ca1311"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v017/strike.mp4",
+          "sha256": "05cd40932c1f4c91dc4d9a7f820186f40c7c9259aa30b1d0836083095f01c09b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v018",
+      "status": "study",
+      "source": "Astra 日蚀合相去掉轮缘闪光，保留 v017 的尺寸、金边与八环收放。离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v017"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v018/joined.mp4",
+          "sha256": "1dfd12ba4aff476edc01b0c313577cb2ba447febaee4621975969a64ec1bdd2f"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v018/strike.mp4",
+          "sha256": "415d3867a52eceb4821dac36ef4c0f9226e6e6735f672fecaffd203c540d7ef5"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v019",
+      "status": "study",
+      "source": "Astra 星归掌心。白场过渡、H3 归掌和循环动作、星图海报。无声离线试片，未选定。",
+      "based_on": [
+        "character.execution.fl2va@v018",
+        "character.execution.fl2va@v005",
+        "character.execution.fl2va@v007"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v019/ending.mp4",
+          "sha256": "9e2159412ba1f3a184b27d83cd24511d32411f6f0fb0d3142f729f6def561242"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v019/joined.mp4",
+          "sha256": "f401ab54d17dfa855836f953054ae31757e058fc18d2972b02704d1ea2f23651"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v019/loop.mp4",
+          "sha256": "5b32f053f7e2b153c81074f16fa166aee1f9ffe42db788324f80f52f3a351ee9"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v019/return.mp4",
+          "sha256": "e0005d8f095bf9acab202f1ca0b39a97e85b8613a9b52d4cc6f2f4faf7be5822"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v019/vigil.mp4",
+          "sha256": "431d69d159b302e77ca85d99335d3cc921b0cc1881723217776dfc8b99a77c7b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.fl2va",
+      "version": "v020",
+      "status": "study",
+      "source": "Astra 拉远归掌。用户认可的流程样片，画风与动作待深化。无声离线试片，未接入游戏。",
+      "based_on": [
+        "character.execution.fl2va@v019",
+        "character.execution.fl2va@v007",
+        "character.execution.fl2va@v005"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/fl2va/v020/ending.mp4",
+          "sha256": "02c95f78d3201912a15fd96c5e9d200b866733e549ec0e3b5578c8c848f2050a"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v020/joined.mp4",
+          "sha256": "4c916d1142330c00656e4d81a47656b0e661c93946b080007faeb1781dd28755"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v020/loop.mp4",
+          "sha256": "ef56f4ec59e9774e091b27aabd244c1898deada436e3e5e146dfddc569d8f257"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v020/return.mp4",
+          "sha256": "c6cf0b7b5f6cdb88f0fd4a7ab1cc7ecbf55ac6999c7087ad2c68a1caa34ff916"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v020/settle.png",
+          "sha256": "5e83d016eed8f4811ea3886a6e290adb2803982cd7bfdc85fa7cbf0420269e6d"
+        },
+        {
+          "path": "assets/character/execution/fl2va/v020/vigil.mp4",
+          "sha256": "4205c831b35c2a1db3f6defee04ff85ea5fafb45d3af9aa98990c8117a0d13be"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.keyframes",
+      "version": "v001",
+      "status": "study",
+      "source": "Astra 转肩拨环出手原画，参照 design/character/v003.png，静态候选，未选定。",
+      "based_on": [],
+      "files": [
+        {
+          "path": "assets/character/execution/keyframes/v001/sweep.png",
+          "sha256": "147827bee32db446c1db816be3c01a4d551566df19dab4200074f22d352a7697"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v001",
+      "status": "study",
+      "source": "Astra 四翼白龙 Blender 飞行预演与 H3 十帧引导对照。离线研究，未选定。",
+      "based_on": [
+        "character.dragon@v012"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v001/compare.mp4",
+          "sha256": "2b3a1e42cf08fb32732fe904d96c06fa21ee3740d66a80b3363b2493ac650252"
+        },
+        {
+          "path": "assets/character/execution/dragon/v001/flight.blend",
+          "sha256": "8642ac7724f58fa11b7476c88b0ed364dc560c8f02f8a31d66ecfcdba1bc3711"
+        },
+        {
+          "path": "assets/character/execution/dragon/v001/flight.mp4",
+          "sha256": "f8b4fccb8806747bc507de2098a7c92412bd5eb23f5a0545063f692fc672d6e4"
+        },
+        {
+          "path": "assets/character/execution/dragon/v001/guide.mp4",
+          "sha256": "ae9e72bb0a5d281b719683cd137bc2f7c3f78215c370f4ca9c4d989c1fe829e4"
+        },
+        {
+          "path": "assets/character/execution/dragon/v001/h3.mp4",
+          "sha256": "f503399c4447e25bd7b68353366083b28d3c438c4874b2f7c5aacd2459c4b409"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v002",
+      "status": "study",
+      "source": "四翼白龙长肢屈臂、俯冲横旋 Blender 离线预演与 v001 对照。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v002/compare.mp4",
+          "sha256": "2f3d4fe53c1e4bfabd93bb06dc58005b6e87672f55a064f7fd47f9f3aeb74649"
+        },
+        {
+          "path": "assets/character/execution/dragon/v002/flight.blend",
+          "sha256": "948d99731d4e8ac27c84d528a9179f858821badbb1bf76834681039d9ae7deea"
+        },
+        {
+          "path": "assets/character/execution/dragon/v002/flight.mp4",
+          "sha256": "cfed954d3c6a1c0a7c55c0323fc52dc9844daba2c9e7374efa7adc1ca7ff17e3"
+        },
+        {
+          "path": "assets/character/execution/dragon/v002/guide.mp4",
+          "sha256": "8f0cc4d659263f15c7672943ba3c3a89fe83b3f4646ba1fc2a5dd5ffc0e1f5ba"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v003",
+      "status": "study",
+      "source": "四翼白龙俯视弧线俯冲、近身左旋 Blender 离线预演与 v002 对照。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v002"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v003/compare.mp4",
+          "sha256": "1c70e356afad0b48448d01c560fa189305bae54449a4aab9bde782d16c6f7154"
+        },
+        {
+          "path": "assets/character/execution/dragon/v003/flight.blend",
+          "sha256": "d7efb5c820908258d39ed64bb928873abe45cffe8d760ac20e3adfa53e98fbf3"
+        },
+        {
+          "path": "assets/character/execution/dragon/v003/flight.mp4",
+          "sha256": "ab958269b149d2f706d3fffa1184758d340ac0ad267ad616dc214be01e470aae"
+        },
+        {
+          "path": "assets/character/execution/dragon/v003/guide.mp4",
+          "sha256": "7b38cfed0d214c8f4227be0613118aae6a4bf1a4d5d039ff8bdf2d32bb441db7"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v004",
+      "status": "study",
+      "source": "四翼白龙向左横飞、转向镜头陡冲 Blender 离线预演与 v003 对照。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v003"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v004/compare.mp4",
+          "sha256": "ddcf39b5cac28e92279b906276ec7247dce97eb21f721111438059b9c1e54c0a"
+        },
+        {
+          "path": "assets/character/execution/dragon/v004/flight.blend",
+          "sha256": "807cafa9990b1c1ce608b97799e2927ea4a6d5babbc4b284dce2c4473d615657"
+        },
+        {
+          "path": "assets/character/execution/dragon/v004/flight.mp4",
+          "sha256": "8c9ded19dd3b503f142589d4e9d0865641519d371c70649b2438ec7b2aef91e1"
+        },
+        {
+          "path": "assets/character/execution/dragon/v004/guide.mp4",
+          "sha256": "5a19749aed634ba92baad57be138aca6f854f189c1604a10422b4d7b4a4aea8b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v005",
+      "status": "study",
+      "source": "四翼白龙固定低机位、近身横旋 Blender 离线预演与 v004 对照。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v005/compare.mp4",
+          "sha256": "5fb03aa0f98f28a672d44f4d0e3e9a695ed86be41e8d40603504d5bf140cda1d"
+        },
+        {
+          "path": "assets/character/execution/dragon/v005/flight.blend",
+          "sha256": "2a23af879bba6451c41fd9a59a924e5c150427a2c92c73504a1d11c9135084f7"
+        },
+        {
+          "path": "assets/character/execution/dragon/v005/flight.mp4",
+          "sha256": "d2dfe5ee2fdbbd1bb929d23b83b9cd12034bff45e46a916b3e00d9d53a9fa84d"
+        },
+        {
+          "path": "assets/character/execution/dragon/v005/guide.mp4",
+          "sha256": "e4f3185fd557c1d46ccfef433f5753dec72087313488acd99dd0349658366154"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v006",
+      "status": "study",
+      "source": "四翼白龙低机位转向、翼下掠镜与近身横旋 Blender 离线预演。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v005"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v006/flight.blend",
+          "sha256": "ebba15d6a975102dc72ab821daaf13fcb03823b00429fab6b85c8f4e66ee102d"
+        },
+        {
+          "path": "assets/character/execution/dragon/v006/flight.mp4",
+          "sha256": "9317b1c2592bbaf418a4757626c97039d835e2755a88bccf7649c707ab0060df"
+        },
+        {
+          "path": "assets/character/execution/dragon/v006/guide.mp4",
+          "sha256": "2a2f6d0ba5341be1f68aeca173f92838e0f05577eec590df2c65c8b2eeeb7f43"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v007",
+      "status": "study",
+      "source": "四翼白龙左爪转腕与 v006 局部慢放对照， Blender 离线预演。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v006"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v007/flight.blend",
+          "sha256": "03b7adfde353ac1b11bbfdc9806cd50950e9a50ea9f1323f0b63a54ce6541f91"
+        },
+        {
+          "path": "assets/character/execution/dragon/v007/flight.mp4",
+          "sha256": "a42cfb517623a4de8a994c9ddfc4ca8b4b42f7b1ce26ebdfd14c1c571fe334c3"
+        },
+        {
+          "path": "assets/character/execution/dragon/v007/guide.mp4",
+          "sha256": "6bdfa33fcb378ae4a44b6de3d1cadbc54fa8712fbfc552aa32e8bff39b14e8b3"
+        },
+        {
+          "path": "assets/character/execution/dragon/v007/wrist.mp4",
+          "sha256": "bfbe2f73a90eecb7da8b20f2e806aeb1df0ac979c0ea6bd636d082d4642998f4"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v008",
+      "status": "study",
+      "source": "四翼白龙手背朝外与 v007 俯冲慢放对照， Blender 离线预演。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v007"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v008/flight.blend",
+          "sha256": "41e0bd71e4df5e9a97acba9a09e65d7407737c285656c914cec8666ac61cd266"
+        },
+        {
+          "path": "assets/character/execution/dragon/v008/flight.mp4",
+          "sha256": "6ed0d1987e000e4a7ae50b3fd9c932f413bcf6b854b946cc9e60d73b2cffd633"
+        },
+        {
+          "path": "assets/character/execution/dragon/v008/guide.mp4",
+          "sha256": "00aea93c5b3df9d680d140382befcee94ba985c16efc2c468b910125b2892f1a"
+        },
+        {
+          "path": "assets/character/execution/dragon/v008/wrist.mp4",
+          "sha256": "556d23c9bd2bcb0968a0640673decf79262a37c4d3bf8e682e2748fb45462c61"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v009",
+      "status": "study",
+      "source": "四翼白龙横扫转腕与 v008 局部慢放对照， Blender 离线预演。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v008"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v009/flight.blend",
+          "sha256": "839a93ff1366051ef85beef988fc744553971d280e1d57673109e187b8d85c70"
+        },
+        {
+          "path": "assets/character/execution/dragon/v009/flight.mp4",
+          "sha256": "619ada1008e15b1e33ada743c90f822d4337c5df44835b01cdfa8af8710d859e"
+        },
+        {
+          "path": "assets/character/execution/dragon/v009/guide.mp4",
+          "sha256": "3cf6df3402160b907d71972814e7243e4994bf9b523529150d5f92b80a0e6ed3"
+        },
+        {
+          "path": "assets/character/execution/dragon/v009/wrist.mp4",
+          "sha256": "d35cba471979b2b915ccd607e6210e48136251e56d4987b3d6a2e0dc55d20395"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v010",
+      "status": "study",
+      "source": "四翼白龙俯冲转腕、雷光后掠与随龙侧视， Blender 离线预演。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v009"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v010/flight.blend",
+          "sha256": "d762aed92f910197957060b316eba9ef73e581813edccafda955cfced0002354"
+        },
+        {
+          "path": "assets/character/execution/dragon/v010/flight.mp4",
+          "sha256": "be58039d3cc3832ec259672eb6be2be942cb995df4239f3076aee5276fcff6e2"
+        },
+        {
+          "path": "assets/character/execution/dragon/v010/guide.mp4",
+          "sha256": "475df8b94c375f098e4c4ca888dcb2ed391c54e123aba181dacbe6b2fc7ee13b"
+        },
+        {
+          "path": "assets/character/execution/dragon/v010/profile.mp4",
+          "sha256": "63d9f367b96c657ffc6e1f5ec45e6782df635faa21d66c1a0355425d81326d1c"
+        },
+        {
+          "path": "assets/character/execution/dragon/v010/wrist.mp4",
+          "sha256": "5b90f28a3eb3bc2b6a86bc5eeefbf96c421bfaaef2f0f99683db8ba695850f3f"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v011",
+      "status": "approved",
+      "source": "四翼白龙 Blender 离线动作预演。已确认俯冲、近镜横扫与 F129 满屏切点。F130 起暂接 v020 日蚀，白龙专属命中待定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v010",
+        "character.execution.fl2va@v020"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v011/cut.mp4",
+          "sha256": "255132ad52025fde7c5a2cbf5d2c7c17185876108742d9d9219bc2d15ff054f8"
+        },
+        {
+          "path": "assets/character/execution/dragon/v011/flight.blend",
+          "sha256": "8f273b07df4f9476ae076326e8c07075e7249b4a671fc6ebef644fc1c6b0d348"
+        },
+        {
+          "path": "assets/character/execution/dragon/v011/flight.mp4",
+          "sha256": "e29d4596e1617e1c797466253b42f229552fca03461a57a9a212f9a7f2138183"
+        },
+        {
+          "path": "assets/character/execution/dragon/v011/guide.mp4",
+          "sha256": "becd1c6f4cef6e0a2535cba9f41fe659f2707f2d5a6fdd95b865c68e3c9fc1ca"
+        },
+        {
+          "path": "assets/character/execution/dragon/v011/profile.mp4",
+          "sha256": "82954a28ef3b92210b354e0dc956ee578d8ee29e22a039c6a8b09dade7f1fd6d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v012",
+      "status": "study",
+      "source": "四翼白龙 v011 引导本地 H3，含原片、同帧对照和日蚀合成。试片未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v011",
+        "character.execution.fl2va@v020"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v012/compare.mp4",
+          "sha256": "8d17bc05e3b3145751d32bfc5221fdfde85a37d72be3ed29662cc1bc2d890e68"
+        },
+        {
+          "path": "assets/character/execution/dragon/v012/cut.mp4",
+          "sha256": "cd51e422646e59ff815199ef295cb16d119656a7f450a499b927becad6485adc"
+        },
+        {
+          "path": "assets/character/execution/dragon/v012/flight.mp4",
+          "sha256": "c26c00ac6fcbbbbf141f3473bab52ce8e62149fd44565d01aa44b3243a0ca08f"
+        },
+        {
+          "path": "assets/character/execution/dragon/v012/raw.mp4",
+          "sha256": "13dc983efc1967b9b051f729d3f8781785b614d28f6197db8b89b407ecb739ac"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v013",
+      "status": "study",
+      "source": "内置 ImageGen 参考白龙设定和 v011 第 82 帧绘制日珥蓄势原画。用户更喜欢初稿 first.png，修订稿留作对照。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v011"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v013/first.png",
+          "sha256": "1155b32805f9795bd2f0a6a4cec67d3dd9e2923d2d9a4258c732535955e24982"
+        },
+        {
+          "path": "assets/character/execution/dragon/v013/prominence.png",
+          "sha256": "8a97a43bae1d8162774a6004ffb5b0f9163f2dcd59acd40a66e8c8c10b165fe8"
+        },
+        {
+          "path": "assets/character/execution/dragon/v013/prompt.md",
+          "sha256": "32d58291782a99c7e57135af4ecea607a8981591e14c774ada4a32f8a5b4a84d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v014",
+      "status": "study",
+      "source": "内置 ImageGen 参考 v011 第 125 帧与 v013 第一稿绘制白龙近身原画。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v011",
+        "character.execution.dragon@v013"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v014/f125.png",
+          "sha256": "e89fc954683cc66ee0152ce113f6b0da6c51ffb94a0467bbccb5a80b97b1be93"
+        },
+        {
+          "path": "assets/character/execution/dragon/v014/prompt.md",
+          "sha256": "afad26c1a537d5583b771784bd5fd88b4f1d3acfd1f55916219210e92c7615b8"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v015",
+      "status": "study",
+      "source": "内置 ImageGen 参考 F125 原画与 v011 第 126 帧绘制白龙展臂原画。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v011",
+        "character.execution.dragon@v014"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v015/f126.png",
+          "sha256": "7a8d33fc940a602250ceb1325664351fe0bbccde326bcd810cdfe93ba4159d92"
+        },
+        {
+          "path": "assets/character/execution/dragon/v015/prompt.md",
+          "sha256": "5b8f69e7fbb4851c6918a16259fcbca264f37bda846614bd6d05064a88dbf959"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v016",
+      "status": "study",
+      "source": "白龙日珥第一批原画。内置 ImageGen 绘制 F82、F106、F118、F127，F125 和 F126 沿用 v014 与 v015。未选定。",
+      "based_on": [
+        "character.dragon@v012",
+        "character.execution.dragon@v011",
+        "character.execution.dragon@v013",
+        "character.execution.dragon@v014",
+        "character.execution.dragon@v015"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v016/f082.png",
+          "sha256": "b52830838367e627795ca70d7ebae94aa7c22c3e725a790aebd780c18abc7fc3"
+        },
+        {
+          "path": "assets/character/execution/dragon/v016/f106.png",
+          "sha256": "1e22cf0703608fe0e0842c18cf36db9755fd1e23d9e4b7dc95b470c9a5297551"
+        },
+        {
+          "path": "assets/character/execution/dragon/v016/f118.png",
+          "sha256": "a451a0720271355691c77b4e95a9aff78d74886ecf1ba450f48661e73ca37d48"
+        },
+        {
+          "path": "assets/character/execution/dragon/v016/f125.png",
+          "sha256": "e89fc954683cc66ee0152ce113f6b0da6c51ffb94a0467bbccb5a80b97b1be93"
+        },
+        {
+          "path": "assets/character/execution/dragon/v016/f126.png",
+          "sha256": "7a8d33fc940a602250ceb1325664351fe0bbccde326bcd810cdfe93ba4159d92"
+        },
+        {
+          "path": "assets/character/execution/dragon/v016/f127.png",
+          "sha256": "b27afaf0d07cb82b916e26dec573e32b28c49498365b5ace05416531deb74dec"
+        },
+        {
+          "path": "assets/character/execution/dragon/v016/prompt.md",
+          "sha256": "6fc6a4e71ab39b8ed5300fe6319f1c1ab3797fb63709832a3a8609eb2e647c7e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v017",
+      "status": "study",
+      "source": "v016 六张原画引导本地 H3，F82–127 俯冲横扫，合成版暂接 v020 日蚀。未选定。",
+      "based_on": [
+        "character.execution.dragon@v011",
+        "character.execution.dragon@v013",
+        "character.execution.dragon@v016",
+        "character.execution.fl2va@v020"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v017/compare.mp4",
+          "sha256": "91b77bac21ae9663c85b3e147133d00054e37d246a9d2bc19c3b0521e3396783"
+        },
+        {
+          "path": "assets/character/execution/dragon/v017/dive.mp4",
+          "sha256": "db80c9896ca69cc213caaceacbd3e2781c048aea6084730f9b000473bd153c29"
+        },
+        {
+          "path": "assets/character/execution/dragon/v017/flight.mp4",
+          "sha256": "1178a257974a46f6cb7c97abb73f8e95c985e68aab3ac54423006ff007650303"
+        },
+        {
+          "path": "assets/character/execution/dragon/v017/raw.mp4",
+          "sha256": "e656924fbae97669f32f30817aa2cf372b2b5e5c16914ddffd449b5cd34fbada"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v018",
+      "status": "study",
+      "source": "白龙天空异象、日珥光芯和横扫拖尾。ImageGen 天空原画与 v017 离线合成。未选定。",
+      "based_on": [
+        "character.execution.dragon@v017"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v018/compare.mp4",
+          "sha256": "2843b66a72cae7b969822ea031b80873a58009242c893a55f9b0abe1ca87f4a8"
+        },
+        {
+          "path": "assets/character/execution/dragon/v018/dive.mp4",
+          "sha256": "c8ea580a54a9a8cb127d2f463327db9beaf7931c252bad2cf23249c48dfc6ebb"
+        },
+        {
+          "path": "assets/character/execution/dragon/v018/flight.mp4",
+          "sha256": "3a6d33908ca2a8a6d5031aa14936b9ac01b84a0e7f41b9b6c0ba3b97f213e23b"
+        },
+        {
+          "path": "assets/character/execution/dragon/v018/prompt.md",
+          "sha256": "11203cb3f3582c13e06cd58189ab75606b318158d5b2b63e651939aa6b8ab5cf"
+        },
+        {
+          "path": "assets/character/execution/dragon/v018/storm.png",
+          "sha256": "33def68da623602a2bff9cad5e14e1370276524c507d2d5c9e4bd65a551dd3c1"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v019",
+      "status": "study",
+      "source": "以 v018 为构图参考，ImageGen 整帧重绘六张原画，统一天空、日冕、白龙与日珥。本地 H3 多帧引导试作。未选定。",
+      "based_on": [
+        "character.execution.dragon@v018",
+        "character.execution.dragon@v017"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v019/compare.mp4",
+          "sha256": "af27ceca4dc531de1645dbcc5f0eb3fb35f395e8831099658c2ec10544658e09"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/dive.mp4",
+          "sha256": "f34318362b8629d8bb1b4d3f175913269aaa178921d5f7561ab637b774961ba5"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/flight.mp4",
+          "sha256": "25b7fbe294fe76b3b4aa66cba9533dc264e4e89f126aa40de1d5dcde8ca56c41"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/keys/f082.png",
+          "sha256": "39eb8efc064361e860e5e62dbddef9be557b652594ed9bc3eabebf6d027f6a66"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/keys/f106.png",
+          "sha256": "ee53978aaeb570009875b2e30070ad1f5dc7bdd6846334db1fde940c08add7e8"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/keys/f118.png",
+          "sha256": "377d3babb7ab3cdb477b96e68887d5eb80abd4cf3459a0f30413eb73cdc266a7"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/keys/f125.png",
+          "sha256": "8dbc38b2b270f5c99772179aecb7273e71c8eee59e806bcfe185b29366e0ac9c"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/keys/f126.png",
+          "sha256": "990c8e216153c1615968af82d82403ced59cdfb297b7728f1bf54ea7568b3518"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/keys/f127.png",
+          "sha256": "f52bb796c74678c0588588029220c8dc62c4ddb2baefd5e2e513f70e291a35c2"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/prompt.md",
+          "sha256": "aa474241e7ac10293026d50a7d237a01b99258e04b83e91043a6053929733594"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/raw.mp4",
+          "sha256": "6c3aee188c57c5e2045e1bd4033e464c070b364a7880671203691ec492684076"
+        },
+        {
+          "path": "assets/character/execution/dragon/v019/video.txt",
+          "sha256": "0a04c5c84708adf886c4ec36386e4f00e0cc507af1157671b8935808fc41aa03"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dragon",
+      "version": "v020",
+      "status": "study",
+      "source": "以 v019 F82 为画风参考。六张原画统一天空与机位，放大白龙，移除掌中黑球。本地 H3 近身俯冲试作。未选定。",
+      "based_on": [
+        "character.execution.dragon@v019"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dragon/v020/compare.mp4",
+          "sha256": "63bb39a7066358a18445cea12b0c6cbd9417c32bd94dfb85de6f4107ea49ee09"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/dive.mp4",
+          "sha256": "e10ac90dc11668c245e77c4b2983d90e7681cb27d30564fcb5412b4df7a8a3da"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/flight.mp4",
+          "sha256": "be460951b4e1897dc8c1e6804434b5e9cc1cfdbbe8eedfd035d513b77ea3d298"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/keys/f082.png",
+          "sha256": "d0e8492af87d9444a1a0d017f44ea45072f9bf6554cf6ae83dcc13717b949553"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/keys/f106.png",
+          "sha256": "6804e39b93a2976d2d383c39a30eedb8cf68feb5b86baea4162231b73bdc31b6"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/keys/f118.png",
+          "sha256": "cb2de7ab90c0bfd052fc65b3b0bf78c9f76484cbd127727577c520e88b9c1c48"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/keys/f125.png",
+          "sha256": "e6e64ed6ee86189fca5a3302b8726b3e40485e53629e955bed9200c24a544ee1"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/keys/f126.png",
+          "sha256": "6fa8a092122f0a21594411024362a48731eba3f7adbb6f3dae268e37f6588a67"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/keys/f127.png",
+          "sha256": "c14a423974f9495dd5f83b705e5109f70a9c59c6cb3fc00aff7846285cdb3016"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/prompt.md",
+          "sha256": "6c01bd5e9fe11d20f8794db331f3c1fb0c6878a498ed37be4ada70e2a5e41b64"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/raw.mp4",
+          "sha256": "02710f785357a0d60806acfed0ede92148d844b68547a8815eada79b8d8b3b03"
+        },
+        {
+          "path": "assets/character/execution/dragon/v020/video.txt",
+          "sha256": "c2f84c10ec7669b1e437b3fd132cd5bb6ff2bef937e8a3587100a5c8a3041698"
+        }
+      ]
     }
   ],
   "selections": [

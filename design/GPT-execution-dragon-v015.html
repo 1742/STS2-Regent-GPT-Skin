@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 白龙展臂 · F125–126</title>
+<style>
+:root{color-scheme:dark;--muted:#bcb5d4;--gold:#ffda98;--rule:#39314f}
+*{box-sizing:border-box}body{margin:auto;padding:32px 3vw 40px;background:#100e21;color:#f3edff;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;max-width:1950px}
+header,nav,footer,figcaption,.group{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,nav,footer,figcaption{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:16px}h1{font-weight:500;font-size:20px;margin:0}h1 span{font:25px Georgia;letter-spacing:4px;color:var(--gold);margin-right:16px}
+nav{padding:18px 0}button{font:inherit;color:inherit;border:1px solid var(--rule);background:#211c38;border-radius:6px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}button[aria-pressed=true]{color:#201732;background:var(--gold)}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0;min-width:0}img{display:block;width:100%;height:auto;aspect-ratio:1672/941;cursor:pointer;object-fit:contain}
+figcaption{padding:8px 0;font-size:14px}small,footer{color:var(--muted);font-size:14px}
+main.single{grid-template-columns:minmax(0,1fr);max-width:min(100%,121vh);margin:auto}[hidden]{display:none!important}
+footer{margin-top:16px;border-top:1px solid var(--rule);padding-top:16px}
+@media(max-width:760px){main{grid-template-columns:1fr}body{padding-top:16px}h1{font-size:17px}button{padding:5px 10px}h1 span{font-size:20px}}
+</style>
+<header><h1><span>ASTRA</span>白龙 · 近身展臂</h1><small>F125 → F126　 /　24 fps　 /　相隔 41.7 毫秒</small></header>
+<nav aria-label="查看方式"><div class="group">
+<button data-mode="both" aria-pressed="true">并排</button>
+<button data-mode="125" aria-pressed="false">F125 近身</button>
+<button data-mode="126" aria-pressed="false">F126 展臂</button>
+</div><small>点击画面或按空格切换帧　·　按 Esc 返回并排</small></nav>
+<main id="stage">
+<figure data-frame="125"><img src="../assets/character/execution/dragon/v014/f125.png" alt="俯冲到镜头前，左臂横在胸前，日珥斜向左下">
+<figcaption>F125　近身 <a href="../assets/character/execution/dragon/v014/f125.png" target="_blank">原图 ↗</a></figcaption></figure>
+<figure data-frame="126"><img src="../assets/character/execution/dragon/v015/f126.png" alt="龙头掠过上沿，左臂展开，日珥转为近乎水平">
+<figcaption>F126　展臂 <a href="../assets/character/execution/dragon/v015/f126.png" target="_blank">原图 ↗</a></figcaption></figure>
+</main>
+<footer><span>← 上一帧　→ 下一帧　·　两张原画直接切换，无补间</span>
+<a href="GPT-execution-dragon-v011.html#cut">查看 v011 动作预演 ↗</a></footer>
+<script>
+const stage=document.getElementById('stage'),figures=[...stage.querySelectorAll('figure')],buttons=[...document.querySelectorAll('button')];
+let mode='both';
+function view(id){
+ mode=id;
+ stage.classList.toggle('single',id!=='both');
+ for(const fig of figures)fig.hidden=id!=='both'&&id!==fig.dataset.frame;
+ for(const btn of buttons)btn.setAttribute('aria-pressed',String(id===btn.dataset.mode))
+}
+const toggle=()=>view(mode==='125'?'126':'125');
+for(const b of buttons)b.onclick=()=>view(b.dataset.mode);
+for(const fig of figures)fig.querySelector('img').onclick=()=>mode==='both'?view(fig.dataset.frame):toggle();
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+ if(e.code==='ArrowLeft')view('125');
+ if(e.code==='ArrowRight')view('126');
+ if(e.code==='Escape')view('both')
+})
+</script></html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 四翼白龙 · 左爪手背朝外</title>
+<style>
+:root{color-scheme:dark;--gold:#f4d499;--rule:#413756;--dim:#c3bcd6}
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;padding:20px 4vw 50px;background:#100e21;color:#f9f6ff;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}h1{font:25px Georgia;letter-spacing:3px;color:var(--gold);margin:0}h1 span{color:#f8efff;font:17px system-ui;letter-spacing:1px}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}header,nav,section,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,section,footer{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding-bottom:14px}nav{margin:18px 0 12px}
+button,select{font:inherit;border:1px solid var(--rule);background:#241e3b;padding:6px 12px;color:inherit;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--gold)}button[aria-pressed=true],#play{background:var(--gold);color:#21162c}video{width:100%;max-height:65vh;display:block;background:#130e22;cursor:pointer}
+#pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;color:var(--gold);padding:3px 0 6px}#pair[hidden]{display:none}input{width:100%;margin:12px 0;accent-color:var(--gold)}
+small,footer,#note{font-size:14px;color:var(--dim)}#clock{font-variant-numeric:tabular-nums}
+#beats{margin-top:12px}#beats button{font-size:13px;padding:4px 9px}
+footer{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+@media(max-width:590px){body{font-size:13px}h1 span{font-size:14px}button,select{padding:5px 7px}#beats button{font-size:12px}}
+#stage.paired{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px}
+#stage video{aspect-ratio:16/9;object-fit:contain}video[hidden]{display:none}
+@media(max-width:680px){#stage.paired{grid-template-columns:1fr}#stage.paired video{max-height:32vh}}
+</style>
+<header><h1>ASTRA　<span>四翼白龙　/　左爪手背朝外 08</span></h1><a href="../assets/character/execution/dragon/v008/flight.blend" download>Blender 工程 ↗</a></header>
+<nav><button id="flight">完整预演</button><button id="guide">只看动作</button><button id="compare">原片对照</button><button id="before">v007 对照</button><button id="detail">¼ 速看俯冲</button><small id="info"></small></nav>
+<div id="pair" hidden><span id="caption">本地参考 · 30 fps</span><span>白龙 v008 · 24 fps</span></div>
+<div id="stage">
+<video id="ref" hidden playsinline muted preload="none" aria-label="本地动作参考"></video>
+<video id="film" playsinline muted preload="auto" aria-label="白龙从翼下出剑，近镜横旋后远去"></video>
+</div>
+<input type="range" min="0" max="194" step="1" value="0" id="seek" aria-label="整段帧号">
+<section><div class="row"><button id="prev">←</button><button id="play">播放</button><button id="next">→</button>
+<select id="speed" aria-label="速度"><option value="1">原速</option><option value=".5">½ 速</option><option value=".25">¼ 速</option></select>
+<button id="repeat" aria-pressed="false">循环</button></div><small id="clock"></small></section>
+<div id="beats" class="row"></div>
+<p id="note"></p>
+<footer><span>空格播放或暂停　·　左右键逐帧　·　C 开关新旧对照　·　参考片含强闪光</span>
+<div class="row"><a href="../assets/character/dragon/design/v012/white-dragon.png">白龙设定 ↗</a>　<a id="file" target="_blank">单独打开影片 ↗</a></div></footer>
+<script>
+const $=s=>document.getElementById(s),v=$('film'),ref=$('ref'),seek=$('seek');
+const notes={
+ flight:'俯冲时左爪手背朝外，四根爪尖收向掌心。按 C 查看同帧的 v007。',
+ guide:'隐藏光刃和尾迹，观察左前爪从右肩旁向前伸出的过程。',
+ before:'左侧 v007，右侧 v008。留意 F117–130 的手背和爪尖。点「¼ 速看俯冲」单独回放这段动作。',
+ compare:'按时间同步。左侧直接读取本机参考视频，右侧是简模。两段帧率不同，暂停时按右侧时刻定位。参考片含强闪光。'
+};
+const beats={0:'起势',24:'离地',60:'聚光',65:'现刃',84:'蓄势',104:'侧倾',117:'俯冲',122:'手背',123:'近身',125:'出剑',126:'转腕',127:'横扫',132:'掠镜',137:'转身',141:'低旋',156:'远去',182:'消散'};
+let key, pending=null, lastMode='flight';
+function sync(force=false){
+ if(ref.hidden||ref.readyState<1)return;
+ const time=pending===null?v.currentTime:pending/24;
+ if(force||Math.abs(ref.currentTime-time)>.048)ref.currentTime=Math.min(time,ref.duration);
+}
+function show(){
+ const f=pending??Math.min(194,Math.floor(24*v.currentTime+.001));
+ seek.value=f;$('clock').textContent='F'+f+' / 194　'+(f/24).toFixed(3)+' 秒';
+}
+function go(f){
+ v.pause();ref.pause();pending=Math.max(0,Math.min(194,+f));
+ if(v.readyState)v.currentTime=(pending+.05)/24;
+ show();sync(true)
+}
+function select(k){
+ const f=Number(seek.value);v.pause();ref.pause();key=k;
+ const paired=k==='compare'||k==='before';
+ if(!paired)lastMode=k;
+ for(const id in notes)$(id).setAttribute('aria-pressed',id===k);
+ $('pair').hidden=ref.hidden=!paired;
+ $('caption').textContent=k==='before'?'白龙 v007 · 24 fps':'本地参考 · 30 fps';
+ $('stage').classList.toggle('paired',!ref.hidden);
+ $('note').textContent=notes[k];
+ $('info').textContent='24 fps · F0–194 · 8.125 秒';
+ const refFile=k==='before'?'../assets/character/execution/dragon/v007/flight.mp4':'../references/dragon/Fortissax/弗尔桑克斯飞天雷刃.mp4';
+ if(paired && ref.getAttribute('src')!==refFile){
+   ref.preload='auto';ref.src=refFile;
+ }
+ const src='../assets/character/execution/dragon/v008/'+(k==='guide'?'guide':'flight')+'.mp4';
+ if(v.getAttribute('src')!==src)v.src=$('file').href=src;
+ go(f);speed()
+}
+function speed(){ref.playbackRate=v.playbackRate=Number($('speed').value)}
+let detail=false;
+$('detail').onclick=()=>{
+ go(108);$('speed').value='.25';speed();
+ detail=true;$('play').click()
+};
+function refresh(){if(detail&&v.currentTime>=136/24){detail=false;go(136);return}show();if(!v.paused){sync();requestAnimationFrame(refresh)}}
+v.onloadedmetadata=()=>{go(pending??0);speed()};
+ref.onloadedmetadata=()=>{sync(true);speed()};
+ref.onerror=()=>{$('note').textContent='无法读取左侧对照片，仍可查看右侧预演。'};
+v.onseeked=()=>{pending=null;show();sync(true)};
+v.onplay=()=>{pending=null;$('play').textContent='暂停';refresh()};
+v.onpause=()=>{if(v.paused)detail=false;ref.pause();$('play').textContent='播放';show();sync(true)};
+v.onclick=ref.onclick=$('play').onclick=()=>{
+ if(!v.paused){v.pause();return}
+ if(v.ended)go(0);
+ sync(true);
+ if(!ref.hidden)ref.play().catch(()=>{});
+ v.play().catch(()=>ref.pause())
+};
+$('prev').onclick=()=>go(+seek.value-1);$('next').onclick=()=>go(+seek.value+1);
+seek.oninput=()=>go(seek.value);$('speed').onchange=speed;
+$('repeat').onclick=()=>{$('repeat').setAttribute('aria-pressed',ref.loop=v.loop=!v.loop)};
+for(const k in notes)$(k).onclick=()=>select(k);
+for(const [n,title] of Object.entries(beats)){
+ const b=document.createElement('button');b.textContent=n+' '+title;b.onclick=()=>go(n);$('beats').append(b)
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+ const action={Space:'play',ArrowRight:'next',ArrowLeft:'prev',KeyC:key==='before'?lastMode:'before'}[e.code];
+ if(action){e.preventDefault();$(action).click()}
+});
+if(location.hash==='#wrist'){$('speed').value='.25';seek.value=122;select('before')}else select('flight')
+</script>
+</html>
