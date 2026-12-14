@@ -40,6 +40,7 @@ internal sealed partial class BattleEffects
         return code;
     }
     private static NLargeMagicMissileVfx? ReplaceLarge(NLargeMagicMissileVfx? missile,CardPlay play){
+        if(Execution.Replacing(play)){missile?.Hide();return missile;}
         try{
             if(missile!=null&&play.Card is Bombardment&&Strike.Ready&&play.Target is {} target&&
                 Active.TryGetValue(play.Player.Creature,out var host)&&host.effectsEnabled&&Live(host.layer)&&host.death==null&&
@@ -55,6 +56,7 @@ internal sealed partial class BattleEffects
         return missile;
     }
     private static NSmallMagicMissileVfx? ReplaceMissile(NSmallMagicMissileVfx? missile,CardPlay play){
+        if(Execution.Replacing(play)){missile?.Hide();return missile;}
         try{
             if(missile!=null&&play.Card is GuidingStar&&Starlight.Ready&&play.Target is {} enemy&&
                 Active.TryGetValue(play.Player.Creature,out var caster)&&caster.effectsEnabled&&Live(caster.layer)&&caster.death==null&&

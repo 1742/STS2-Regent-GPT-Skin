@@ -1,0 +1,14 @@
+{
+  "version": "v008",
+  "first": "v003/keys/fall",
+  "last": "v008/keys/farewell",
+  "frames": 39,
+  "prompt": "She gracefully lifts her chin and gently closes her eyes. Her billowing white sleeve sweeps FROM LEFT TOWARD THE RIGHT across the lower part of the picture. This enormous white fabric ripple completely hides her arms and hands. Her shoulders turn gently to her right. Her long white hair crests in the wind and flies toward screen left. The tassel swings up toward screen left as well. The camera tracks and pulls back rapidly, revealing more sky and her silhouette. She gently lowers the sleeve off frame to the right, and only then, once the camera is far away, the palm already facing up and gently arched in profile comes back into view from the very right edge of the picture. The camera eases to a stop. She opens her eyes slowly, then looks back at us over her shoulder. A single graceful breath and her long hair undulating in the breeze, relaxing quietly in that gaze. No cuts. Keep her mouth completely closed. Her lovely youthful face is calm and quietly serious, soft and tender eyes. Accurate hands small and delicate, only in the far right of the frame near the very end, NO extreme perspective. No object in her palm. Clean cel colors, perfectly even green background, no lights, no effects, no text.",
+  "guides": [
+    [
+      9,
+      "v008/keys/silk"
+    ]
+  ],
+  "seed": 42744
+}

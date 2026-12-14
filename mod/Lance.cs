@@ -1,5 +1,6 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
@@ -17,11 +18,12 @@ internal sealed partial class BattleEffects
         internal sealed class Plan { internal int Count=1; }
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<AttackCommand,Plan> plans=new();
         // Observe the engine's resolved count without running modifiers twice.
-        private static void CountHits(AttackCommand __1,decimal __result){
+        private static void CountHits(ICombatState __0,AttackCommand __1,decimal __result){
+            Execution.BeforeHits(__0,__1,__result);
             if(plans.TryGetValue(__1,out var p))p.Count=(int)Math.Clamp(decimal.Ceiling(__result),1,int.MaxValue);
         }
         internal static Plan Observe(AttackCommand cmd)=>plans.GetValue(cmd,_=>new Plan());
-        static HitPlans(){
+        internal static void Install(){
             new Harmony("gpt.regent.cosmetic.hitcount").Patch(AccessTools.Method(typeof(Hook),nameof(Hook.ModifyAttackHitCount)),
                 postfix:new HarmonyMethod(typeof(HitPlans),nameof(CountHits)));
         }

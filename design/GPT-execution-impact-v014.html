@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 眸中日蚀 | 反相试剪 v014</title>
+<style>
+:root{color-scheme:dark;--ground:#0c0b13;--surface:#191625;--rule:#39324c;--text:#faf5ec;--soft:#bbb6ce;--dim:#928aa9;--sun:#f3cb82;--moon:#c5aeff;--paper:#fff5df;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse 85% 65% at 35% 0,#31244866,transparent),var(--ground);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(95vw,1610px,max(1100px,calc(164vh - 17px)));margin:auto;padding:16px 0 36px}
+header,.row,.chips,.controls,.tools,.facts,.readout,.bar,.links{display:flex;align-items:center;gap:10px}
+header,.row,.facts,.tools{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:.07em;display:flex;align-items:center;gap:14px;font-weight:550}
+h1 b{font:26px/1.1 Georgia,serif;color:var(--sun);letter-spacing:.18em}
+h1 span{border-left:1px solid var(--rule);padding-left:14px}
+h2{font-size:16px;font-weight:550}
+a{color:var(--sun);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer;border:0;background:transparent;border-radius:5px;padding:6px 11px;font-weight:500;touch-action:manipulation}
+button:hover,select:hover{background:#332948}
+button[aria-pressed=true]{background:#403459;color:#f1e9ff}
+button:disabled{opacity:.43;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+small,.sub{color:var(--soft);font-size:12px}em{font-style:normal;color:var(--sun)}
+.mono,.readout>span{font:14px var(--mono);letter-spacing:.025em}
+#caution{color:var(--sun);font-size:13px}
+.chips{padding:3px;gap:2px;background:#110f19;border:1px solid var(--rule);border-radius:8px}
+.chips button{padding:5px 12px;font-size:13px}
+#soft[aria-pressed=true]{background:#523e27;color:#ffdea2}
+.tools{margin:13px 0;flex-wrap:wrap}
+nav{display:flex;gap:3px;flex-wrap:wrap}
+nav button[aria-pressed=true]{color:var(--sun);background:#322835}
+.tools button{padding:6px 13px}
+.tools small{font-family:var(--mono)}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) clamp(313px,23vw,357px);gap:18px}
+section,aside,.player{min-width:0}
+#gate{position:relative;background:#06050b;display:grid;place-items:center;border-radius:6px;overflow:hidden;aspect-ratio:16/9}
+#gate.dual{aspect-ratio:1920/612}
+video,canvas{display:block;width:100%;height:100%;object-fit:contain}
+video{cursor:pointer}
+#gate:fullscreen{aspect-ratio:auto;width:100%;height:100%;border-radius:0}
+canvas{pointer-events:none;position:absolute;inset:0}
+#leave{display:none;background:#1a1625d9;position:absolute;top:18px;right:18px}
+#gate:fullscreen #leave{display:block}
+#err{padding:1em;border:1px solid var(--sun);color:#ffdea2}
+#timeline{accent-color:var(--moon);width:100%;margin:10px 0 4px;cursor:pointer}
+.controls{flex-wrap:wrap;gap:5px}
+.controls button{font-size:13px;padding:6px 10px}
+.controls #toggle{border-radius:6px;min-width:67px;background:var(--sun);color:#1e1527;font-weight:700}
+.controls #replay{color:var(--sun);border:1px solid #635036}
+select{border:1px solid var(--rule);background:#181520;padding:5px 7px;font-size:13px}
+.readout{gap:16px;margin-left:auto;color:var(--soft)}
+.readout #timecode{font-size:17px;color:var(--sun)}
+#what{color:var(--text);font-size:14px;min-width:2em}
+.facts{flex-wrap:wrap;gap:6px;color:var(--soft);font-size:13px;margin-top:10px;padding:10px 2px;border-block:1px solid #312b40}
+.facts strong{font-size:15px;color:var(--text);font-weight:550}
+#explain{font-size:14px;color:var(--soft);margin:10px 0 4px;line-height:1.75}
+aside{padding:16px;background:linear-gradient(150deg,#211c32 0%,#15131f 95%);border:1px solid #38304a;border-radius:10px;align-self:start}
+#cuts{display:grid;gap:7px}
+.legend{display:flex;gap:18px;margin:13px 0 11px;font-size:12px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:8px;background:var(--ink);margin-right:6px}
+.pick{width:100%;text-align:left;padding:10px 12px;border:1px solid #3a344c;background:#191621;border-radius:6px}
+.pick[aria-pressed=true]{border-color:var(--moon);background:#34294c}
+.pick .row{gap:5px}
+.pick b{font-size:15px;white-space:nowrap}
+.pick i{font:600 17px var(--mono);font-style:normal;color:var(--moon);margin-right:9px}
+.pick em{margin-left:8px;font-size:11px;font-weight:500}
+.pick strong{font:17px var(--mono);color:var(--paper)}
+.pick small{font:13px var(--mono);margin-left:auto;padding-right:9px}
+.bar{height:5px;background:#302a40;margin-top:9px;gap:0}
+.bar span{height:100%;background:var(--ink);border-right:2px solid #1c1727}
+.study{border-top:1px solid var(--rule);margin-top:15px;padding-top:12px}
+.study b{font-weight:500;font-size:14px}
+#steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+#steps button{background:#16121e;border:1px solid var(--rule);font:16px var(--mono);padding:7px 0}
+#steps button:hover{background:#302444}
+#steps button[aria-pressed=true]{color:#271a19;background:var(--sun)}
+#steps button:disabled{cursor:default}
+#compare{display:block;margin-top:11px;color:var(--sun)}
+#zoom{margin-top:18px}
+#zoom h2{font-size:15px}
+#beats{display:flex;flex-wrap:wrap;gap:4px}
+#beats button{font-size:13px;padding:4px 10px;color:var(--soft)}
+#beats button:hover{color:var(--text)}
+#beats button[aria-pressed=true]{color:var(--sun)}
+.sequence{overflow-x:auto;padding:5px 3px;margin:6px -3px}
+#cues{display:grid;gap:4px}
+.tile{padding:0;background:#191624;border-top:3px solid var(--ink);border-radius:0 0 3px 3px;overflow:hidden;text-align:center}
+.tile b{display:block;width:100%;aspect-ratio:16/9;background-image:url('../assets/character/execution/impact/v014/review/strip.jpg');background-size:1800% 2100%;background-repeat:no-repeat}
+.tile span{display:block;font:13px/1.9 var(--mono);color:var(--soft)}
+.tile:hover,.tile[aria-pressed=true]{outline:2px solid var(--sun);outline-offset:0}
+.tile[aria-pressed=true] span{color:var(--sun)}
+footer{margin-top:17px;border-top:1px solid var(--rule);padding-top:12px}
+.links{flex-wrap:wrap;gap:8px 22px;font-size:13px}
+footer p{margin-top:13px}
+@media(max-height:830px) and (min-width:1051px){
+ main{padding-top:11px}header{padding-bottom:9px}.tools{margin:8px 0}.pick{padding:8px 11px}aside{padding:13px}.study{margin-top:12px;padding-top:9px}
+}
+@media(max-width:1100px){
+ .editor{grid-template-columns:minmax(0,1fr) 294px;gap:12px}
+ aside{padding:12px}.pick{padding:8px}.pick small{padding-right:3px}.pick em{margin-left:5px}
+ .readout{gap:9px}.controls{gap:3px}.controls button{padding:5px 7px}
+ .tools button{padding-inline:9px}
+}
+@media(max-width:950px){
+ .editor{grid-template-columns:1fr}.tools small{display:none}.tools{margin:8px 0}.tools button{font-size:13px}
+ header,.tools,.row{flex-wrap:wrap}
+ #cuts{grid-template-columns:1fr 1fr}.study{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+ .study p{align-self:center}#steps{margin:0}#compare{margin:0}
+ .sequence{margin-top:4px}#zoom{margin-top:16px}
+}
+@media(max-width:620px){
+ h1{font-size:18px}h1 b{font-size:22px}header{gap:10px}header>.row{width:100%}
+ .study{display:block}#steps{margin:10px 0}#compare{margin-top:10px}
+ .readout{width:100%;justify-content:flex-end;margin-top:6px}.pick small{display:none}
+ .pick b,.pick strong{font-size:14px}.pick em{display:none}.tools button{padding-inline:7px}
+ .chips button{padding-inline:9px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><b>ASTRA</b><span>眸中日蚀</span></h1>
+  <div class="row"><span id="caution">含快速明暗翻转</span>
+    <div class="chips" role="group" aria-label="曝光"><button id="flash">黑白闪切</button><button id="soft">金线减闪</button></div>
+  </div>
+</header>
+<div class="tools">
+ <nav aria-label="观看范围">
+  <button id="strike">命中</button><button id="astra">完整演出</button>
+  <button id="pair">D 与 F 同步</button><button id="ratio">半速 D 对原速 F</button><button id="six">同为六帧</button><button id="repair">笔触修整</button>
+ </nav><small>v014　 /　 24 FPS　 /　 1080p</small>
+</div>
+<div class="editor">
+ <section class="player" aria-label="播放器">
+  <div id="gate">
+   <video id="movie" muted playsinline preload="auto" tabindex="0" aria-label="点击播放或暂停"></video>
+   <canvas hidden id="curtain" width="1280" height="720" aria-hidden="true"></canvas>
+   <button id="leave">退出全屏</button>
+  </div>
+  <p id="err" role="alert" hidden></p>
+  <input id="timeline" type="range" min="146" max="226" value="146" step="1" aria-label="跳到整片帧号">
+  <div class="controls">
+   <button id="toggle" disabled>播放</button>
+   <button id="begin" title="回到开头">首帧</button>
+   <button id="replay" title="从撤掉放射前六帧开始播放">重看眼睛</button>
+   <button id="prev" aria-label="上一帧">−1</button><button id="next" aria-label="下一帧">+1</button>
+   <select id="rate" aria-label="播放速度"><option value="1" selected>1×</option><option value="0.5">½×</option><option value="0.3333333333333333">⅓×</option><option value="0.25">¼×</option></select>
+   <button id="repeat" aria-pressed="false">循环</button>
+   <button id="expand">全屏</button>
+   <div class="readout"><span id="elapsed"></span><b id="what"></b><span id="timecode"></span></div>
+  </div>
+  <div class="facts"><strong id="stamp"></strong><span class="mono" id="status"></span><a id="raw" target="_blank" hidden></a></div>
+  <p id="explain"></p>
+ </section>
+ <aside aria-label="剪辑版本">
+  <div class="row">
+   <h2 id="metric">反相时长</h2>
+   <select id="match" aria-label="切换版本时怎样对齐">
+     <option value="pose">对齐动作</option><option value="start">对齐反相起点</option><option value="clock">保留帧号</option>
+   </select>
+  </div>
+  <div class="legend">
+   <span><i style="--ink:var(--moon)"></i>入瞳</span>
+   <span id="midtag"><i style="--ink:var(--paper)"></i>反相</span>
+   <span><i style="--ink:var(--sun)"></i>收星</span><small>单位为帧</small>
+  </div>
+  <div id="cuts"></div>
+  <div class="study">
+   <div class="row"><b id="isolated">只改变反相帧数</b><small>v013</small></div>
+   <div id="steps"></div>
+   <p class="sub">沿用 D 的 5 帧入瞳和 2 帧收星，单独判断中间留多久。2 帧即原版 D。</p>
+   <a id="compare" target="_blank">七档原速连看 ↗</a>
+  </div>
+ </aside>
+</div>
+<section id="zoom" aria-label="逐帧预览">
+ <div class="row">
+   <h2 id="sequenceTitle">从入瞳到白场</h2>
+   <div id="beats"></div>
+ </div>
+ <div class="sequence"><div id="cues"></div></div>
+ <p class="sub">点击任一格看原画面。数字 1–4 切换 D、E、F、G，左右键逐帧，空格播放，G 换曝光，R 重看眼睛。切换时暂停。</p>
+</section>
+<footer>
+ <div class="links">
+  <a id="direct" target="_blank">打开当前影片</a>
+  <a id="reel" target="_blank">四版原速连看</a>
+  <a id="board" target="_blank">反相对照</a>
+  <a id="exposure" target="_blank">纯时长逐帧图</a>
+  <a id="fboard" target="_blank">F 逐帧图</a>
+  <a href="../assets/character/execution/impact/v014/review/timing.jpg" target="_blank">时长图</a>
+  <a href="../assets/character/execution/impact/v014/review/detail.jpg" target="_blank">修整细节</a>
+  <a href="../assets/character/execution/impact/v014/review/inks.mp4" target="_blank">两种曝光</a>
+ </div>
+ <p class="sub">单片使用完整演出的帧号。双片的时间轴、下方画格和原画跟随右侧 F。画面顶部标出的速度和毫秒数以播放器设为 1× 为准。黑白版含快速明暗翻转，金线版仍有白场。离线试剪，尚未定稿。</p>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),video=$('movie'),range=$('timeline');
+const base='../assets/character/execution/impact/',proof=base+'v014/review/',lab=base+'v013/review/';
+const modes=['strike','astra','pair','ratio','six','repair'],main=['D','E','F','G'],order=Array.from('DEFG345678');
+const press=(el,on)=>el.setAttribute('aria-pressed',String(on));
+const colors=['var(--moon)','var(--paper)','var(--sun)'];
+const edits={
+ D:['v012/return','回光',5,2,2,'原剪只有两格。第一格看见暗日，第二格就到了白星最大的位置。'],
+ E:['v014/short','掠影',5,4,3,'中段约 167 毫秒，与半速播放 D 的中段等长。前两格留住黑日，后两格把白星打开。'],
+ F:['v014/total','全蚀',6,6,3,'金光落到瞳心。黑日先留三格，接着三格让白星张开、冲到最大，再微微回收。黑星收回去时，瞳孔也跟着变了形。'],
+ G:['v014/long','长夜',7,7,4,'从眼睛显露到白场共 750 毫秒，与半速 D 等长。白星起势稍晚，落回紫眼时多一格收星。']
+};
+let code='F',mode='strike',soft=false,frame=146,lo=146,hi=226,serial=0,pending=null,ready=false,trackId=0;
+const ms=n=>Math.round(n*1000/24);
+const mark=f=>'F'+String(f).padStart(3,'0');
+const dual=m=>['pair','ratio','six','repair'].includes(m);
+function layout(k){
+ const [path,title,eye,black,back,description]=edits[k]??['v013/b'+k,k+' 帧测试',5,Number(k),2,
+    '固定入瞳和收星，保留 D 的首尾画。中段为 '+ms(Number(k))+' 毫秒。白星仍在最后一格达到最大。'];
+ const neg=193+eye,pos=neg+black,white=pos+back;
+ const folder=base+path+(soft?'-soft':'')+'/';
+ return {k,title,eye,black,back,neg,pos,white,folder,description,version:path.split('/')[0],
+   anchors:[0,193,neg,pos,white,white+89],trio:[eye,black,back]}
+}
+const source=(m,k)=>{
+ const d=layout(k),suffix=soft?'-soft':'';
+ if(m==='ratio')return [proof+'half-vs-real.mp4',163,234];
+ if(m==='six')return [proof+'six.mp4',146,226];
+ if(m==='repair')return [proof+'retouch.mp4',146,226];
+ if(m==='pair')return [proof+'sync'+suffix+'.mp4',146,226];
+ if(m==='astra')return [d.folder+'astra.mp4',0,d.white+88];
+ return [d.folder+'strike.mp4',146,d.white+18]
+};
+function convert(f,old,k){
+ const a=layout(old),b=layout(k),lock=$('match').value;
+ if(old===k||lock==='clock')return f;
+ if(lock==='start')return f+b.neg-a.neg;
+ if(f<193)return f;
+ if(f>=a.white)return f-a.white+b.white;
+ const edges=a.anchors,after=b.anchors;
+ const i=edges.findIndex(n=>n>f)-1;
+ return after[i]+Math.round((f-edges[i])*(after[i+1]-after[i]-1)/(edges[i+1]-edges[i]-1))
+}
+function describe(d,n){
+ return [[0,'起势'],[42,'抬眸'],[68,'遮日'],[90,'凝视'],[107,'牵幕'],[141,'甩袖'],
+   [159,'掩日'],[166,'合相'],[171,'破日'],[176,'裂幕'],[183,'放射'],[187,'拼贴'],
+   [193,'入瞳'],[d.neg,soft?'金线':'反相'],[d.pos,'收星'],[d.white,'白场'],
+   [d.white+3,'回身'],[d.white+35,'海报']].findLast(r=>r[0]<=n)[1]
+}
+function makeButtons(){
+ for(const [i,k] of main.entries()){
+   const d=layout(k),button=document.createElement('button');
+   button.className='pick';button.id='pick'+k;button.title='按 '+(i+1)+' 看 '+d.title;
+   const bands=d.trio.map((width,j)=>'<span style="--ink:'+colors[j]+';width:'+100*width/18+'%"></span>').join('');
+   button.innerHTML='<span class="row"><b><i>'+k+'</i>'+d.title+(k==='F'?'<em>推荐</em>':'')+
+     '</b><small>'+d.trio.join(' / ')+'</small><strong>'+ms(d.black)+' ms</strong></span><span class="bar">'+bands+'</span>';
+   button.onclick=()=>choose(k);$('cuts').append(button)
+ }
+ for(let n=2;n<=8;n++){
+   const b=document.createElement('button');
+   b.id='test'+n;b.textContent=n;b.onclick=()=>choose(n===2?'D':String(n));
+   b.title=n+' 帧，约 '+ms(n)+' 毫秒';
+   $('steps').append(b)
+ }
+}
+function draw(d){
+ const count=d.white-193;
+ const strip=$('cues'),jumps=$('beats');
+ strip.replaceChildren();jumps.replaceChildren();
+ strip.style.gridTemplateColumns='repeat('+count+',1fr)';
+ strip.style.minWidth=count*68+'px';
+ const row=order.indexOf(d.k)+(soft?11:0);
+ for(let i=0;i<count;i++){
+   const n=193+i,b=document.createElement('button');
+   b.className='tile';b.title=mark(n)+' · '+describe(d,n);
+   b.style.setProperty('--ink',colors[n<d.neg?0:n<d.pos?1:2]);
+   b.innerHTML='<b style="background-position:'+100*i/17+'% '+100*row/20+'%"></b><span>'+mark(n)+'</span>';
+   b.onclick=()=>jump(n);strip.append(b)
+ }
+ for(const n of [183,193,d.neg,d.pos,d.white,d.white+3]){
+   const b=document.createElement('button');
+   b.textContent=describe(d,n)+'  '+mark(n);b.onclick=()=>jump(n);
+   jumps.append(b)
+ }
+}
+function labels(d,file){
+ const suffix=soft?'-soft':'',label=soft?'金线':'反相',wide=dual(mode);
+ for(const k of main)press($('pick'+k),code===k);
+ for(let i=2;i<=8;i++)press($('test'+i),code===(i===2?'D':String(i)));
+ for(const k of modes)press($(k),mode===k);
+ press($('soft'),soft);press($('flash'),!soft);
+ $('caution').textContent=soft?'已减闪，仍含白场':'含快速明暗翻转';
+ $('midtag').innerHTML='<i style="--ink:var(--paper)"></i>'+label;
+ $('isolated').textContent='只改变'+label+'帧数';
+ $('metric').textContent=label+'时长';
+ $('gate').classList.toggle('dual',wide);
+ $('ratio').disabled=$('six').disabled=$('repair').disabled=soft;
+ $('ratio').title=$('six').title=$('repair').title=soft?'切到黑白闪切后可用':'';
+ $('sequenceTitle').textContent=(wide?'右侧 F   ·   ':'')+'入瞳至白场前    /    '+countText(d);
+ $('stamp').textContent=(wide?'右片    ':'')+(main.includes(code)?code+'  ':'')+d.title+'  ·  '+d.version;
+ $('status').textContent=mark(lo)+' – '+mark(hi)+'   /   '+((hi-lo+1)/24).toFixed(3)+' s';
+ const note={pair:'两片同时从 F146 开始。留意左边亮起白场时，右边停在白星的哪一格。',
+   ratio:'左片是 D 的半速，右片是 F 的原速。两片同时翻黑。左片的反相约 167 毫秒，右片 250 毫秒。',
+   six:'只有 F199–204 的六格原画不同。左边沿用时长测试的大星晚放，右边让白星提前打开，收回一点再切回紫眼。',
+   repair:'两边的节奏和星芒大小相同。翻黑时看上睫毛如何退开，收星时看瞳孔周围有无第二层黑边。'};
+ $('explain').textContent=note[mode]??(soft?'保留眼白和纸色。金线在虹膜里展开，'+ms(d.black)+' 毫秒后开始收星，再淡入白场。':d.description);
+ $('direct').href=file;
+ $('reel').href=proof+'reel'+suffix+'.mp4';$('compare').href=lab+'reel'+suffix+'.mp4';
+ $('board').href=proof+'keyframes'+suffix+'.jpg';$('board').textContent=label+'对照';
+ $('fboard').href=proof+'frames'+suffix+'.jpg';$('exposure').href=lab+'widths'+suffix+'.jpg';
+ draw(d)
+}
+function countText(d){return (d.white-193)+' 帧，'+ms(d.white-193)+' 毫秒'}
+function current(n){
+ frame=Math.min(hi,Math.max(lo,Math.round(n)));
+ range.value=frame;const d=layout(code);
+ $('timecode').textContent=mark(frame);$('what').textContent=describe(d,frame);
+ $('elapsed').textContent=(frame/24).toFixed(3)+' s';
+ const tiles=$('cues').children;
+ for(let j=0;j<tiles.length;j++)press(tiles[j],frame===193+j);
+ const stops=[183,193,d.neg,d.pos,d.white,d.white+3,d.white+35];
+ for(const [j,btn] of Array.from($('beats').children).entries())press(btn,frame>=stops[j]&&frame<stops[j+1]);
+ const raw=$('raw');
+ raw.hidden=soft||frame<193||frame>=d.white;
+ if(!raw.hidden){
+   raw.href=d.folder+'stills/'+frame+'.png';
+   raw.textContent=mark(frame)+' 原画 ↗'
+ }
+}
+function warn(t){$('err').hidden=false;$('err').textContent=t}
+function at(t){return Math.max(lo,Math.min(hi,lo+Math.floor(t*24+.0001)))}
+function jump(n){
+ video.pause();
+ current(n);
+ if(!ready){pending=frame;return}
+ video.currentTime=(frame-lo+.12)/24
+}
+function stop(){
+ if(trackId&&video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(trackId);
+ trackId=0
+}
+function track(){
+ if(!video.requestVideoFrameCallback||video.paused||trackId)return;
+ const id=serial;
+ trackId=video.requestVideoFrameCallback((_,meta)=>{
+   if(id!==serial)return;
+   trackId=0;
+   if(video.paused)return;
+   if(!video.seeking)current(at(meta.mediaTime));
+   track()
+ })
+}
+function cover(m){
+ const c=$('curtain');
+ if(!c.hidden||video.readyState<2||!video.videoWidth)return;
+ c.height=dual(m)?408:720;
+ const g=c.getContext('2d');
+ g.fillStyle='#06050b';g.fillRect(0,0,c.width,c.height);
+ const z=Math.min(c.width/video.videoWidth,c.height/video.videoHeight);
+ const a=video.videoWidth*z,b=video.videoHeight*z;
+ g.drawImage(video,(c.width-a)/2,(c.height-b)/2,a,b);
+ c.hidden=false
+}
+function uncover(){
+ const id=serial,c=$('curtain');
+ if(c.hidden||!ready||video.seeking||video.readyState<2)return;
+ requestAnimationFrame(()=>{
+   if(id===serial&&!video.seeking&&video.readyState>=2)c.hidden=true
+ })
+}
+function load(m,k,n){
+ cover(m);
+ const id=++serial;
+ video.pause();stop();ready=false;
+ mode=m;code=dual(m)?'F':k;
+ const [file,first,last]=source(mode,code);
+ lo=first;hi=last;range.min=lo;range.max=hi;
+ $('err').hidden=true;$('toggle').disabled=$('replay').disabled=true;
+ labels(layout(code),file);current(n);pending=frame;
+ video.onloadedmetadata=()=>{
+   if(id!==serial)return;
+   if(Math.round(video.duration*24)!==hi-lo+1){warn('影片时长和帧表不符。请核对版本。');return}
+   ready=true;video.playbackRate=Number($('rate').value);
+   $('toggle').disabled=$('replay').disabled=false;
+   const dest=pending;pending=null;
+   if(dest!==lo)jump(dest)
+ };
+ video.onerror=()=>{if(id===serial)warn('本地影片载入失败，可从下方链接单独打开影片。')};
+ video.src=file;video.load()
+}
+function choose(k){
+ const dest=convert(frame,code,k);
+ load(mode==='astra'?'astra':'strike',k,dest)
+}
+function change(m){
+ if(m===mode)return;
+ if(dual(m)){
+   if(soft&&m!=='pair')return;
+   const d=source(m,'F'),dest=convert(frame,code,'F');
+   load(m,'F',dest<d[1]||dest>d[2]?d[1]:dest)
+ }else{
+   load(m,code,m==='astra'?0:frame<146||frame>layout(code).white+18?146:frame)
+ }
+}
+function ink(value){
+ if(value===soft)return;
+ soft=value;
+ load(soft&&['ratio','six','repair'].includes(mode)?'pair':mode,code,frame)
+}
+function play(){
+ video.play().catch(e=>{if(e.name!=='AbortError')warn('未能启动播放，请单独打开影片。')})
+}
+function toggle(){
+ if(!ready)return;
+ if(!video.paused){video.pause();return}
+ if(video.ended||frame>=hi)jump(lo);
+ play()
+}
+function replay(){
+ if(!ready)return;
+ jump(187);play()
+}
+async function full(){
+ try{
+   if(document.fullscreenElement)await document.exitFullscreen();
+   else if($('gate').requestFullscreen)await $('gate').requestFullscreen();
+   else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+   else warn('浏览器不支持全屏，请单独打开影片。')
+ }catch{warn('无法切换全屏，请单独打开影片。')}
+}
+video.onloadeddata=video.oncanplay=video.onplaying=uncover;
+video.onplay=()=>{$('toggle').textContent='暂停';track()};
+video.onpause=()=>{$('toggle').textContent='播放';stop()};
+video.onended=()=>{if(!video.loop)current(hi)};
+video.ontimeupdate=()=>{if(ready&&!video.requestVideoFrameCallback&&!video.paused&&!video.seeking)current(at(video.currentTime))};
+video.onseeked=()=>{if(ready&&!video.seeking){current(at(video.currentTime));uncover()}};
+video.onclick=$('toggle').onclick=toggle;
+$('prev').onclick=()=>jump(frame-1);$('next').onclick=()=>jump(frame+1);
+$('begin').onclick=()=>jump(lo);$('replay').onclick=replay;
+$('rate').onchange=()=>{video.playbackRate=Number($('rate').value);video.focus({preventScroll:true})};
+$('match').onchange=()=>video.focus({preventScroll:true});
+$('repeat').onclick=()=>{video.loop=!video.loop;press($('repeat'),video.loop)};
+$('expand').onclick=$('leave').onclick=full;
+$('soft').onclick=()=>ink(true);$('flash').onclick=()=>ink(false);
+for(const m of modes)$(m).onclick=()=>change(m);
+range.oninput=()=>jump(Number(range.value));
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
+ const key=e.key.toLowerCase();
+ const action={' ':toggle,r:replay,g:()=>ink(!soft),f:full,arrowleft:()=>jump(frame-1),
+   arrowright:()=>jump(frame+1),home:()=>jump(lo),end:()=>jump(hi)}[key];
+ if(action){e.preventDefault();action()}
+ else if(/^[1-4]$/.test(key)){e.preventDefault();choose(main[Number(key)-1])}
+});
+makeButtons();
+load('strike','F',146);
+</script>
+</body>
+</html>

@@ -93,6 +93,7 @@ internal sealed partial class BattleEffects
             return code;
         }
         private static NHitSparkVfx? Spark(Creature target,bool interactable,CardModel? source){
+            if(Execution.ReplacingCard(source))return null;
             if(source is SovereignBlade && Active.TryGetValue(source.Owner.Creature,out var host)&&host.blades!=null){
                 Trace("blade spark replaced");return null;
             }

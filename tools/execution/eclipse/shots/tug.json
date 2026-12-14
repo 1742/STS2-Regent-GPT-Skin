@@ -1,0 +1,14 @@
+{
+  "version": "v003",
+  "first": "v003/keys/crown",
+  "last": "v003/keys/arc",
+  "frames": 56,
+  "prompt": "The wind catches her hair blowing to the left. Her eyes turn toward us, her lips close as she slowly curls her raised fingers inward and softly bends her wrist as if catching an invisible thread. Her raised hand stays fully within frame. She then pivots from the hips and leads a broad downward movement with her elbow, drawing her raised RIGHT arm smoothly down from the top right of the picture to the lower left in one long curve, in slow motion. She rolls the wrist, fingers uncurl as the hand comes forward and down across her chest, then out to screen left. From behind her the other hand sweeps out to the right and both arms unfurl. The voluminous trailing white sleeve rises up, following the hand in a huge looping billow. Her large flowing hair crests to the right after the body changes direction. The camera glides with her and stays low, maintaining eye contact. Every moment is moving, graceful and exceptionally smooth, long continuous well articulated action. Tender, gentle but serious gaze, attentive violet eyes. Keep the exact flat colors of the character and uniform solid chroma green behind her. No objects held, no added special effects, no light, no change in scenery, no text or transition.",
+  "guides": [
+    [
+      15,
+      "v003/keys/hook"
+    ]
+  ],
+  "seed": 42744
+}

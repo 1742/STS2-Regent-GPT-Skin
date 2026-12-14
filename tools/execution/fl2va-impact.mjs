@@ -29,12 +29,13 @@ function star(x,y,w,h,c,b=.145){
 function clear(c){g.fillStyle=c;g.fillRect(-80,-80,W+160,H+160)}
 // Separate the ink at the edges of the print under hard acceleration.
 function lens(power){
- const frame=g.getImageData(0,0,W,H),d=frame.data,src=d.slice();
- for(let y=0;y<H;y++){
-   const top=y*W*4,scan=y%3===1?.963:1;
-   for(let x=0;x<W;x++){
-     const j=top+x*4,u=x/640-1,v=y/360-1,r=u*u+.65*v*v;
-     const k=Math.min(4,Math.round(r*power),x,W-1-x)*4;
+ const w=canvas.width,h=canvas.height,s=w/W;
+ const frame=g.getImageData(0,0,w,h),d=frame.data,src=d.slice();
+ for(let y=0;y<h;y++){
+   const top=y*w*4,scan=Math.floor(y/s)%3===1?.963:1;
+   for(let x=0;x<w;x++){
+     const j=top+x*4,u=x/(w/2)-1,v=y/(h/2)-1,r=u*u+.65*v*v;
+     const k=Math.min(Math.round(4*s),Math.round(r*power*s),x,w-1-x)*4;
      const a=scan*(1-.093*r*r);
      d[j]=src[j+k]*a;d[j+1]*=a;d[j+2]=src[j+2-k]*a;
    }

@@ -1,0 +1,9 @@
+# v001/keys/close.png
+
+ImageGen · `assets/character/execution/eclipse/v001/keys/contact.png`
+
+```text
+Draw the follow-through pose of this exact original anime frame, 0.4 second later. Same picture size, matching locked 16:9 camera, exact character and background. Key change: she has REACHED HIGHER, stretching her arm about 16 percent of the entire picture height higher in the exact same diagonal direction, completely blocking out the sun with her HAND. The center of the back of the hand lies precisely at (83%,12%) of the picture. Increase the reach so that some fingertips now disappear OFF THE TOP BORDER. Keep the long graceful upward diagonal of her hand the same as the input, no sideways gesture. Four delicate fingers are drawing close to one another naturally, gently arched knuckles, thumb on left, back of hand to us. NO yellow disc anywhere, NO SUN visible anywhere. Cool blue sky continues behind the hand. Her sleeve is carried up in a long sweeping arc with a beautiful large new billow in its white lining.
+
+The effect is quiet, precise and beautiful. The warm contour has just gone out on her face. Her eye remains open, focused on the stellar position up right, tiny lips now softly closed. The recognizable soft serious profile, gentle brow, single tassel, crescent clasp, indigo with narrow gold trim and white silk sleeve unchanged. The shoulder rises in response and comes forward. The wind has swept her tassel and loose hair locks further back to screen left and lifted the ends UP. Keep both horns and curl within frame. Keep exactly the same blue sky, same few clouds in the exact same place, only the light is a touch cooler now. Preserve the clean flat soft two tone anime production cel art. No changes to framing or scale. Only ONE hand, no jewelry added to wrist, no lines, no props, effects or text. Do NOT rotate the wrist down. Single edge to edge 16:9 frame.
+```

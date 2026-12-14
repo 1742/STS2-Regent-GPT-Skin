@@ -1,0 +1,14 @@
+{
+  "version": "v001",
+  "first": "v001/keys/before",
+  "last": "v001/keys/close",
+  "frames": 39,
+  "prompt": "Continuous real-time motion, high frame rate, every frame a different pose, very smooth. The camera is steady. She slowly stretches her right arm UP in one fluid arc to shield herself from the sun. The right hand travels upward and slightly RIGHT all the way through the last frame. First it rises with the elbow leading, flowing cloth below it. Then her fingers stretch and close gently in front of the small stationary sun, its light passing through the gaps until completely covered by her palm. Chin lifts, lips close, eyes remain open. The wind streaming through her hair makes her long pale hair and tassel rise and undulate behind her to the left as her white sleeve follows her arm. Delicate subtle acting. Same soft flat colors. Absolutely smooth natural timing on ones with no hold or duplicate frames, no jump cuts, no added effects.",
+  "guides": [
+    [
+      19,
+      "v001/keys/contact"
+    ]
+  ],
+  "seed": 30261
+}

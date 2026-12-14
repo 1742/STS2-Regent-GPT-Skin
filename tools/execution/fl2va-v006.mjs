@@ -6,6 +6,8 @@ const {createCanvas:C,loadImage}=createRequire(import.meta.url)('../../.godot/ri
 const W=1280,H=720,canvas=C(W,H),g=canvas.getContext('2d');
 const dir='assets/character/execution/fl2va/v006';
 const [game,slate,basalt]=await Promise.all(['assets/game/0.2.52/battle.png','assets/character/execution/scene/v001/ruins.png','assets/character/execution/fl2va/v005/basalt.png'].map(p=>loadImage(p)));
+let battlefield=game;
+export function useBattlefield(source){battlefield=source??game}
 const mix=(a,b,t)=>a+(b-a)*t,clamp=x=>Math.min(1,Math.max(0,x));
 const smooth=x=>clamp(x)**2*(3-2*clamp(x));
 const {cos,sin,PI}=Math;
@@ -104,7 +106,7 @@ function lift(f,{j,x,y,ps,start,near,foot}){
    });
  }
  g.save();outline(top);g.clip();g.transform(w,h,-h*k,w*k,u,v);
- if(change<1)g.drawImage(game,-x,-y);
+ if(change<1)g.drawImage(battlefield,-x,-y);
  if(change){
    g.globalAlpha=fade*change;g.drawImage(ground,-x,-y);
    g.fillStyle='rgba(48,32,91,'+(.1+.19*t)+')';g.fillRect(-x,-y,W,H);
@@ -123,7 +125,7 @@ function lift(f,{j,x,y,ps,start,near,foot}){
 
 
 function fracture(f){
- if(f<=0){g.drawImage(game,0,0);return}
+ if(f<=0){g.drawImage(battlefield,0,0);return}
  if(f>26)return;
  // Fissures cast a cool light up through the widening gaps.
  const a=ease(f,0,6)*(1-ease(f,6,17));
@@ -161,7 +163,7 @@ const dive=readFrames('dive',56,dir);
 const source=[...Array.from({length:26},(_,i)=>i),
               ...Array.from({length:16},(_,i)=>i+28),45,48,52];
 const join=source.length; // F45, the shared shoe drawing, is rise F0.
-export {canvas};
+export {canvas,fracture};
 export function drawEntry(f,spin){
  if(f<join){
    frame(g,dive,source[f]);

@@ -56,6 +56,7 @@ internal sealed partial class BattleEffects
 
     private static NSpikeSplashVfx? ReplaceSpikes(Creature target,VfxColor color,CardPlay play)
     {
+        if(Execution.Replacing(play))return null;
         if(Active.TryGetValue(play.Player.Creature,out var host)&&host.LandingFor(play)!=null){
             Trace("crush spikes replaced");
             return null;

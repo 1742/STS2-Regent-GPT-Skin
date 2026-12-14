@@ -1,5 +1,88 @@
 # 储君实战接入
 
+<a id="execution-064"></a>
+## 0.2.64 处决音效与播放性能
+
+**本机安装**　2026-12-14 按用户决定安装 0.2.64 普通包，旧版 0.2.60 三文件已备份到 `.godot/game-build/before-064-astra/`。DLL 和清单已更新，PCK 与旧版相同。安装目录三文件 SHA-256 均与普通包一致，未更新工坊。安装后未启动游戏，实战听感由用户后续确认。
+
+用户反馈偶尔能听见命中音，测试窗口也有掉帧。2026-12-14 在 0.115.0 离线档 40004、1280×720、RTX 4060、D3D12 下用七星+ 复现。原片仍为 1080p、24 fps。触发沿用 [0.2.63](#execution-063)。
+
+**声音**　原版 CreatureCmd 在伤害结算时额外发起音效，清空 AttackCommand 的命中资源仍会听见。原版 SfxCmd.PlayDamage 在战斗进入结束状态后跳过，所以前一段没有击杀的多段攻击更容易听见。日志捕获到两次储君攻击、一次昆虫受击、一次死亡、一次敌人消散和 victory.mp3。最后一项走另一条音频路径。
+
+[Execution.cs](../mod/Execution.cs) 在演出接管期间过滤 FMOD 角色、敌人、格挡事件及临时攻击和胜利音频。首只敌人的普通攻击、受击、死亡和处决后的金币音效仍放行。音乐总线由 0.25 降至 0，退出恢复 0.25。测试驱动为 Dummy，验证依据是游戏运行时音频调用和总线读数，没有做扬声器听测。
+
+**帧耗时**　[播放器](../mod/Execution/player.gd) 在 Astra 战斗加载时准备开头和结算素材。工作线程提前解码后续 5 帧，主线程更新纹理。敌人数据仍在出牌时获取，在转场之后才重绘裁切。录屏改为异步 JPEG 编码和写盘，取消片中额外同步 PNG 截图。profile 只记录绘制时间和片内帧号。
+
+**单次对照**　游戏平均渲染帧率按首尾两次处决绘制之间的间隔计算。入场耗时为战斗最后一次绘制到处决第一次绘制的间隔，P95 统计从处决首次绘制之后至离场的帧间隔。漏帧以 FramePostDraw 实际显示的片内帧号计，共 340 帧。录像按时间戳输出到 60 fps，不补画动作。
+
+| 版本 | 模式 | 日志尾号 | 入场 ms | P95 ms | 平均渲染 fps | 漏帧 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 优化前 | profile | 201342 | 173.6 | 33.8 | 59.6 | 3 |
+| 优化后 | profile | 201841 | 57.7 | 25.3 | 59.9 | 0 |
+| 优化前 | record | 201435 | 204.9 | 126.3 | 19.6 | 57 |
+| 优化后 | record | 201934 | 55.1 | 24.2 | 59.2 | 0 |
+
+两次完整播放均成功悬停查看、退出并领取 18 金币。单体复测 202038 确认普通打击破盾和受击声放行，斩杀牌攻击、敌人死亡和消散声被拦截，Esc 退出后才触发的胜利提示和金币音效照常放行。普通播放时仍有个别长帧，最长约 68 ms，未覆盖其他设备和怪物的自定义音效。
+
+按下方流程构建测试包，GPT_REGENT_EXECUTION 设为 profile 或 record。用 `node tools/game/execution-profile.mjs .godot/game-build/run-20261214-201841` 读取对应目录的 draws.csv。[新版实机录像，静音，含快速闪白](../assets/game/0.2.64/astra.mp4) · [本地普通包](../.godot/game-build/execution064/GPTRegent-0.2.64.zip)。已核对普通包三文件摘要，测试后原安装 0.2.60 三文件摘要与备份一致。
+
+<a id="execution-063"></a>
+## 0.2.63 出牌时预判处决
+
+用户确定斩杀时直接从出牌进入处决，跳过普通攻击特效，片中屏蔽游戏音乐。沿用单人 Astra 和战斗特效开关。下方 0.2.62 是等胜利后才播放的旧版。
+
+**触发时机**　[BattleEffects](../mod/BattleEffects.cs) 在出牌时暂缓这张牌的角色动作与攻击特效。[Execution](../mod/Execution.cs) 在 BeforeAttack 之后读取游戏计算好的命中次数，在第一次攻击特效之前判定。彗星、轰击、引导之星、下砸 和星灭会先施法或发射飞弹，提前到 CardPlayStarted 预判。预计无法结束战斗就照常启动原有特效。预判能结束战斗才取当前画面和活着的敌人，在全屏演出下继续游戏原有伤害、死亡、奖励流程。CombatWon 只确认胜利，不再启动影片。结算栏按 AfterDamageGiven 的实际结果累加。
+
+**预判范围**　用 Hook.ModifyDamage 和 CreatureCmd.GetDamageResultsPreview 检查每名存活主敌，多段共用同一份格挡。取预计最后倒下的主敌展示。遇到阻止战斗结束、免死、伤害转移、随机攻击有多个候选或缺少 Spine 主体时保留普通攻击。预览阶段不消费随机数。无法完全预测每一击之后才发生的状态变化，如果本次出牌结束后战斗仍继续就撤下演出并恢复音乐。
+
+**音乐**　记录 FMOD 的 bgm_bus 实时音量，演出层建立时归零，退出、跳过、失败清理时恢复。不会停掉曲目或写入设置，音效、环境音和系统音量保持原设置。
+
+**实测**　2026-12-14，0.115.0，离线档 40004，双盛碗虫，1280×720。[七星+ 实机录像，含快速闪白](../assets/game/0.2.63/astra.mp4) · [日蚀](../assets/game/0.2.63/execution-169.png) · [掌心结算](../assets/game/0.2.63/execution-265.png) · [查看卡牌](../assets/game/0.2.63/inspect.png)。录像使用 Dummy 驱动，音乐验证读取的是游戏内总线数值，未做扬声器听测。
+
+| smoke 模式 | 日志目录时间 | 出牌与验证 |
+| --- | --- | --- |
+| single | 200753 | 打击+ 对 7 血 3 格挡正常放陨石，[剩 1 血](../assets/game/0.2.63/one-hp.png)。第二张打击+ 在扣血前进片，9 伤害，溢出 8，Esc 跳过 |
+| record | 200904 | 七星+ 在敌人仍有 10 血时进入演出，普通七轨落星没有启动，实际两段 14 伤害，溢出 4，悬停放大后点击退出 |
+| comet | 200958 | 彗星+ 在敌人仍有 10 血时进片，跳过飞弹攻击画面，44 伤害，溢出 34，Esc 跳过 |
+
+三场均未在第一只怪死亡时误触发，斩杀只播一次。游戏音乐总线从 0.25 降至 0，退出后恢复 0.25，均领取 18 金币。0.115 已把单体目标从私有字段改为 SingleTarget，并给伤害预览增加时机参数。单体初测漏判已修正，0.114 的兼容路径未实机复测。首领转阶段、复杂连锁和联机未测。
+
+复测沿用下方构建与录制流程，将 GPT_REGENT_EXECUTION 设为相应模式。日志位于 `.godot/game-build/run-20261214-对应时间/game.log`。[0.2.63 本地普通包](../.godot/game-build/execution063/GPTRegent-0.2.63.zip)沿用同一份 PCK 与处决媒体，已核对压缩包内三文件摘要，未包含测试入口。
+
+<a id="execution-062"></a>
+## 0.2.62 Astra 处决实测
+
+2026-12-14 本地测试版。[实机录像，约 19 秒，静音，含快速闪白](../assets/game/0.2.62/astra.mp4) · [日蚀中的盛碗虫](../assets/game/0.2.62/execution-169.png) · [掌心结算](../assets/game/0.2.62/execution-265.png) · [悬停放大](../assets/game/0.2.62/inspect.png) · [奖励](../assets/game/0.2.62/rewards.png) · [领取后](../assets/game/0.2.62/collected.png)
+
+用户选定 [Astra 人物 v015](25-astra-film.md)、[闪星直切白场](28-astra-totality.md#命中-v015-闪星直切白场)和[掌心结算 v003](../tools/execution/settlement/README.md)。收尾沿用稳头底片，54 帧一轮，每两至三轮眨眼一次。
+
+**本轮试用规则**　单人 Astra 开启战斗特效时，自己的攻击牌直接击杀最后一名主敌，在游戏确认获胜后播放一次。暂不限卡牌和伤害门槛。Lord、联机、非攻击牌致死和无法提取 Spine 主体的目标跳过。开头 0.35 秒防误触，随后点空白、按 Esc、回车、空格或手柄 A/B 跳过。结算卡悬停放大，整段从开场计时 22 秒后自动淡出。游戏照常生成奖励。
+
+**实现与统计**　[Execution.cs](../mod/Execution.cs) 在 Hook.AfterDamageGiven 读取致死结果，CombatWon 才显示演出。0.115.0 进入战斗结束状态后可能不写最后一击的 DamageReceived 历史，故直接计入该次结果，倒查至本次出牌开始，排除重复。伤害为这张牌对最后目标的未格挡伤害加溢出，段数只计实际命中该目标的次数。牌名和卡图取 Title 和 BigPortrait。
+
+[播放器](../mod/Execution/player.gd) 用当场战斗截图衔接前 13 帧。在独立视口重绘敌方 Spine 和可见子层，按轮廓裁切，F159–188 经[着色器](../mod/Execution/projection.gdshader)合入日蚀和切割。F208 开始归掌，F240 起循环。结算与独立预览共用 panel.gd、gaze.gd、foil.gdshader。未给无声原片另配音效。
+
+**离线实测**　游戏 0.115.0，独立档 40004，1280×720，双盛碗虫。测试脚本设定敌人血量、提供升级牌和所需星辉，调用实际出牌和领奖流程。三次均先用打击击杀第一只，未提前触发。击杀第二只后只播放一次，均领取到 18 金币。日志在 `.godot/game-build/run-20261214-对应时间/game.log`。
+
+| 时间 | 斩杀牌 | 目标剩余血量 | 第 1 回合实测 | 退出 |
+| --- | --- | --- | --- | --- |
+| 195142 | 七星+ | 10 | 14 伤害，2 段，溢出 4，卵壳与虫体同时显示 | 悬停放大后点空白 |
+| 195237 | 打击+ | 4 | 9 伤害，1 段，溢出 5 | 片中按 Esc |
+| 195344 | 七星+ | 10 | 与首次一致，录下出牌至领取奖励共 459 帧 | 悬停放大后点空白 |
+
+早期测试修正了致死段漏计、卵壳缺失和鼠标悬停失效。部分运行在战斗前预载时报 Invalid Task ID，退出时有 Godot 资源清理提示，演出和领奖断言均通过。尚未验证首领、其他怪物轮廓、超宽屏、手柄、超时退出、英文排版和关闭特效的路径。
+
+**构建与复测**　[重建步骤](#重建当前版本)中的 build.ps1 会先运行 `node tools/game/execution.mjs --hd`。本地需保留 eclipse 制作素材、impact/v015/direct/astra.mp4、settlement/v001 的 frame.png 和 foil.png、settlement/v002/frames，以及 .godot/rig-analysis 中的 Canvas、FFmpeg 依赖。生成的 execution-media/astra.bin 共 353 项，随脚本和着色器嵌入 DLL。本轮用同一媒体编译普通与测试 DLL，沿用 0.2.61 的 PCK。[本地普通包](../.godot/game-build/execution062/GPTRegent-0.2.62.zip)已核对三文件摘要，不含 CombatTest。测试后原安装 0.2.60 三文件 SHA-256 与首次备份一致，工坊未更新。
+
+按下方步骤构建测试包后，选择 multi、single 或 record 运行一次。record 额外输出游戏帧和微秒时间戳。录像工具按原时间重采样到 24 fps，输出文件须为新文件。
+
+```powershell
+$env:GPT_REGENT_EXECUTION = 'record'
+try { ./tools/game/smoke.ps1 } finally { Remove-Item Env:GPT_REGENT_EXECUTION }
+# 将下行目录换成本次 smoke.ps1 输出的路径
+node tools/game/execution-reel.mjs .godot/game-build/run-20261214-195344 .godot/game-build/replay.mp4
+```
+
 ## 0.2.61 工坊构建
 
 RitsuLib 设置页编译进主程序集，仍在 RitsuLib 的运行时、共享和设置程序集就绪后注册。工坊包只包含 `GPTRegent.json`、`GPTRegent.dll` 和 `GPTRegent.pck`。PCK 沿用 0.2.60，已核对 SHA-256。

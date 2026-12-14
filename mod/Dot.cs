@@ -23,6 +23,7 @@ internal sealed partial class BattleEffects
         }
 
         private static bool ReplaceDive(Creature __0,Creature __1,ref NMinionDiveBombVfx? __result){
+            if(Execution.ReplacingDive(__0,__1)){__result=null;return false;}
             if(!Active.TryGetValue(__0,out var host)||!host.effectsEnabled||Launch(host,__1,1)==null)return true;
             __result=null;
             return false;

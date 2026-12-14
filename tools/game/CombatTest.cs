@@ -34,6 +34,14 @@ namespace GPTRegent;
 // Built only into the isolated test variant. Use the normal game action queue.
 internal static class CombatTest
 {
+    private static int leaked;
+    private static bool monitoring;
+    private static void LogSound(string __0,bool __runOriginal){
+        if(!__runOriginal)return;
+        if(monitoring && Execution.CombatSound(__0))leaked++;
+        GD.Print("[test] audio ",Time.GetTicksMsec()," ",__0);
+    }
+
     public static void Start(SceneTree tree)
     {
         var args = OS.GetCmdlineArgs();
@@ -597,6 +605,157 @@ internal static class CombatTest
             var hand=player.PlayerCombatState!.Hand;
             async Task Add<T>() where T:CardModel =>
                 await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<T>(player),PileType.Hand,player);
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_EXECUTION") is string proof){
+                var audit=new HarmonyLib.Harmony("gpt.regent.test.audio");
+                var logSound=new HarmonyLib.HarmonyMethod(typeof(CombatTest),nameof(LogSound)){priority=HarmonyLib.Priority.Last};
+                audit.Patch(HarmonyLib.AccessTools.Method(typeof(MegaCrit.Sts2.Core.Nodes.Audio.NAudioManager),"PlayOneShot",
+                    new[]{typeof(string),typeof(Dictionary<string,float>),typeof(float)}),prefix:logSound);
+                audit.Patch(HarmonyLib.AccessTools.Method(typeof(MegaCrit.Sts2.Core.Audio.Debug.NDebugAudioManager),"Play"),prefix:logSound);
+                var foes=combat.HittableEnemies.ToArray();
+                var primary=foes[0];
+                var victim=foes[1];
+                await CreatureCmd.SetCurrentHp(primary,1);
+                bool skip=proof is "single" or "comet";
+                await CreatureCmd.SetCurrentHp(victim,proof=="single"?7:10);
+                if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
+                int presentations=0;
+                int hpAtStart=0;
+                Node? filmNode=null;
+                var draws=new List<(ulong Time,int Frame)>(4000);
+                void SampleDraw(){
+                    var n=GodotObject.IsInstanceValid(filmNode)?filmNode!.Get("current").AsInt32():-1;
+                    draws.Add((Time.GetTicksUsec(),n));
+                }
+                void Seen(Node n){
+                    if(n.Name!="AstraExecution")return;
+                    presentations++;hpAtStart=victim.CurrentHp;filmNode=n;
+                    monitoring=true;
+                    n.TreeExited+=()=>monitoring=false;
+                }
+                tree.NodeAdded+=Seen;
+                if(!hand.Cards.OfType<StrikeRegent>().First().TryManualPlay(primary))throw new Exception("Strike rejected");
+                await Wait(2.3);
+                Shot("one-left");
+                if(presentations!=0 || primary.IsAlive || !victim.IsAlive)throw new Exception("Premature execution");
+                CardModel finisher;
+                if(proof=="single"){
+                    await CreatureCmd.GainBlock(victim,3,ValueProp.Unpowered,null);
+                    await Add<StrikeRegent>();
+                    var near=hand.Cards.OfType<StrikeRegent>().First();
+                    CardCmd.Upgrade(near);
+                    int prior=BattleEffects.Events.Count;
+                    if(!near.TryManualPlay(victim))throw new Exception("Near miss rejected");
+                    await Wait(2.3);
+                    Shot("one-hp");
+                    if(victim.CurrentHp!=1 || presentations!=0 || !BattleEffects.Events.Skip(prior).Any(e=>e.Name=="launch"))
+                        throw new Exception("Near miss should play normal FX and leave 1 HP");
+                    GD.Print("[test] ordinary FX at 7 HP + 3 block, 1 HP left");
+                    await Add<StrikeRegent>();finisher=hand.Cards.OfType<StrikeRegent>().First();
+                }else if(proof=="comet"){
+                    await PlayerCmd.GainStars(5,player);
+                    await Add<Comet>();finisher=hand.Cards.OfType<Comet>().First();
+                }else{
+                    await PlayerCmd.GainStars(7,player);
+                    await Add<SevenStars>();finisher=hand.Cards.OfType<SevenStars>().First();
+                }
+                CardCmd.Upgrade(finisher);
+                var title=finisher.Title;
+                await Wait(.5);
+                int effectsBefore=BattleEffects.Events.Count;
+                var music=Execution.MusicBus??throw new Exception("Missing music bus");
+                float Volume()=>music.Get("volume").AsSingle();
+                float before=Volume();
+                GD.Print("[test] music before ",before);
+                var shots=new List<ulong>();
+                var shotDir=Path.Combine(path,"capture");
+                using var pendingImages=new System.Collections.Concurrent.BlockingCollection<(int Index,Image Shot)>(6);
+                var writer=Task.CompletedTask;
+                int capturedFrame=-1;
+                ulong nextCapture=0;
+                void Record(){
+                    var now=Time.GetTicksUsec();
+                    int f=GodotObject.IsInstanceValid(filmNode)?filmNode!.Get("current").AsInt32():-1;
+                    if(f>=0 ? f==capturedFrame : now<nextCapture)return;
+                    var shot=tree.Root.GetTexture().GetImage();
+                    if(!pendingImages.TryAdd((shots.Count,shot))){shot.Dispose();return;}
+                    capturedFrame=f;
+                    nextCapture=f>=0 || nextCapture+80000<now ? now+41667 : nextCapture+41667;
+                    shots.Add(now);
+                }
+                RenderingServer.FramePostDraw+=SampleDraw;
+                if(proof=="record"){
+                    Directory.CreateDirectory(shotDir);
+                    writer=Task.Run(()=>{
+                        foreach(var (index,shot) in pendingImages.GetConsumingEnumerable()){
+                            using(shot)File.WriteAllBytes(Path.Combine(shotDir,$"{index:0000}.jpg"),shot.SaveJpgToBuffer(.96f));
+                        }
+                    });
+                    RenderingServer.FramePostDraw+=Record;
+                }
+                await Wait(.6);
+                if(!finisher.TryManualPlay(skip?victim:null))throw new Exception("Finisher rejected");
+                Node? Movie()=>tree.Root.GetNodeOrNull<Node>("AstraExecution");
+                for(int i=0;i<160 && Movie()==null;i++)await Wait(.05);
+                var show=Movie()??throw new Exception("No execution");
+                await Wait(.055);
+                GD.Print("[test] start hp=",hpAtStart," music during ",Volume());
+                if(hpAtStart!=(proof=="single"?1:10) || Volume()!=0)throw new Exception("Late film or audible BGM");
+                foreach(int f in skip?new[]{5,26,55}:new[]{3,9,16,31,80,126,159,165,169,174,182,191,201,209,248,265,308}){
+                    for(int i=0;i<500&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
+                        await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
+                    if(Movie()==null)throw new Exception("Film ended at "+f);
+                    if(proof is not ("profile" or "record"))Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
+                }
+                var panel=show.Get("panel").AsGodotObject();
+                if(BattleEffects.Events.Skip(effectsBefore).Any(e=>e.Name.StartsWith("seven ")||e.Name=="launch"||e.Name.StartsWith("play ")||e.Name.Contains("missile")))
+                    throw new Exception("Finisher played normal FX");
+                if(Volume()!=0)throw new Exception("Music returned during film");
+                var totals=panel.Get("result").AsGodotArray();
+                int expectedDamage=proof switch{"single"=>9,"comet"=>44,_=>14};
+                if(totals[0].AsString()!=title||totals[2].AsInt32()!=expectedDamage||
+                    totals[3].AsInt32()!=(skip?1:2)||totals[4].AsInt32()!=expectedDamage-hpAtStart||
+                    totals[5].AsInt32()!=1||victim.IsAlive||presentations!=1)
+                    throw new Exception("Execution stats mismatch "+totals);
+                if(skip){
+                    tree.Root.PushInput(new InputEventKey{Keycode=Key.Escape,Pressed=true},true);
+                    tree.Root.PushInput(new InputEventKey{Keycode=Key.Escape,Pressed=false},true);
+                }else{
+                    var view=tree.Root.GetVisibleRect().Size;
+                    tree.Root.PushInput(new InputEventMouseMotion{Position=view*new Vector2(.85f,.30f)},true);
+                    await Wait(.45);if(proof is not ("profile" or "record"))Shot("inspect");
+                    if(panel.Get("zoom").AsDouble()<.95)throw new Exception("Card did not enlarge");
+                    tree.Root.PushInput(new InputEventMouseMotion{Position=view*.5f},true);
+                    await Wait(.4);
+                    foreach(bool down in new[]{true,false})tree.Root.PushInput(new InputEventMouseButton{Position=view*.5f,ButtonIndex=MouseButton.Left,Pressed=down},true);
+                }
+                await Wait(2);
+                RenderingServer.FramePostDraw-=SampleDraw;
+                File.WriteAllLines(Path.Combine(path,"draws.csv"),draws.Select(d=>$"{d.Time},{d.Frame}"));
+                Shot("rewards");
+                tree.NodeAdded-=Seen;
+                if(Movie()!=null || presentations!=1 || CombatManager.Instance.IsInProgress)throw new Exception("Execution did not exit");
+                if(tree.Root.FindChildren("*","",true,false).OfType<MegaCrit.Sts2.Core.Nodes.Screens.NRewardsScreen>().All(n=>!n.IsVisibleInTree()))
+                    throw new Exception("No reward screen");
+                var gold=tree.Root.FindChildren("*","",true,false).OfType<MegaCrit.Sts2.Core.Nodes.Rewards.NRewardButton>()
+                    .First(b=>b.Reward is MegaCrit.Sts2.Core.Rewards.GoldReward);
+                int balance=player.Gold;
+                gold.Call("OnRelease");
+                await Wait(1.2);Shot("collected");
+                if(proof=="record"){
+                    RenderingServer.FramePostDraw-=Record;
+                    pendingImages.CompleteAdding();
+                    await writer;
+                    File.WriteAllLines(Path.Combine(path,"capture-us.txt"),shots.Select(t=>(t-shots[0]).ToString()));
+                }
+                if(player.Gold<=balance)throw new Exception("Gold not collected");
+                GD.Print("[test] music restored ",Volume());
+                if(leaked!=0)throw new Exception($"Execution leaked {leaked} combat sounds");
+                if(!Mathf.IsEqualApprox(Volume(),before))throw new Exception("Music not restored");
+                GD.Print("[test] execution passed ",title," ",proof," gold=",player.Gold-balance);
+                await NGame.Instance.ReturnToMainMenu();
+                NGame.Instance.Quit();
+                return;
+            }
             bool massTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_MASS")=="1";
             bool voidTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_VOID")=="1";
             bool dustTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_STARDUST")=="1";

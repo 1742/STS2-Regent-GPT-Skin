@@ -38,6 +38,8 @@ internal sealed partial class BattleEffects
 
     public static void Init()
     {
+        try{HitPlans.Install();Execution.CanForecast=true;}
+        catch(Exception e){GD.PushError("[GPTRegent] attack count hook ",e);}
         try{
             // Mirror before attack effects convert their targets to local coordinates.
             new Harmony("gpt.regent.cosmetic.facing").Patch(
@@ -105,6 +107,7 @@ internal sealed partial class BattleEffects
             try{Shower.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original shower ",e);}
             try{Landing.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original landing ",e);}
             Active[actor.Entity]=new BattleEffects(actor.Entity,layer,body);
+            Execution.WarmUp(actor.Entity,layer);
             try{Blades.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock blades ",e);}
         }
         catch(Exception e){ GD.PushError("[GPTRegent] FX unavailable ",e); throw; }
@@ -141,27 +144,31 @@ internal sealed partial class BattleEffects
                 var latest=history.Entries.LastOrDefault();
                 if(latest is CardPlayStartedEntry play && play!=lastPlay && death==null && play.CardPlay.Player.Creature==owner){
                     lastPlay=play;
-                    if(play.CardPlay.Card is SovereignBlade && blades!=null){
-                        if(!play.CardPlay.IsFirstInSeries){Trace("blade replay");return;}
-                        blades.Launch(play.CardPlay.Target);
+                    void StartVisuals(){
+                        if(play.CardPlay.Card is SovereignBlade && blades!=null){
+                            if(!play.CardPlay.IsFirstInSeries){Trace("blade replay");return;}
+                            blades.Launch(play.CardPlay.Target);
+                        }
+                        var clip=Motions.Select(play.CardPlay.Card);
+                        // Wait for this exact manual play to grant positive block to its owner.
+                        pendingGuard=clip=="guard"&&!play.CardPlay.IsAutoPlay&&play.CardPlay.IsFirstInSeries ? play : null;
+                        if(clip!=null&&clip!="guard"){
+                            transformed?.Release();
+                            var card=play.CardPlay.Card;
+                            if(!effectsEnabled){motions.Play(clip,false);return;}
+                            if(clip=="power"&&wings?.Cast(card is VoidForm)==true)clip="powerBody";
+                            bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
+                            if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
+                            bool star=card is Stardust or LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
+                            if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
+                                motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
+                            if(card is Supermassive && Mass.Start(this,play.CardPlay))motions.MassWindup(Mass.Windup);
+                            Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
+                        }
                     }
-                    var clip=Motions.Select(play.CardPlay.Card);
-                    // Wait for this exact manual play to grant positive block to its owner.
-                    pendingGuard=clip=="guard"&&!play.CardPlay.IsAutoPlay&&play.CardPlay.IsFirstInSeries ? play : null;
-                    if(clip!=null&&clip!="guard"){
-                        transformed?.Release();
-                        var card=play.CardPlay.Card;
-                        if(!effectsEnabled){motions.Play(clip,false);return;}
-                        if(clip=="power"&&wings?.Cast(card is VoidForm)==true)clip="powerBody";
-                        bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
-                        if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
-                        bool star=card is Stardust or LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
-                        if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
-                            motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
-                        if(card is Supermassive && Mass.Start(this,play.CardPlay))motions.MassWindup(Mass.Windup);
-                        Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
-                    }
+                    if(!effectsEnabled || !Execution.TakePlay(play.CardPlay,StartVisuals))StartVisuals();
                 }
+                if(latest is CardPlayFinishedEntry finished)Execution.Finished(finished.CardPlay);
                 if(latest is CardPlayFinishedEntry dustEnd && dustEnd.CardPlay.Card is Stardust && dustEnd.CardPlay==lastPlay?.CardPlay)
                     motions.ReleaseDust();
                 if(latest is CardPlayFinishedEntry lunarEnd && lunarEnd.CardPlay.Card is LunarBlast)
@@ -234,6 +241,8 @@ internal sealed partial class BattleEffects
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
                !Active.TryGetValue(play.Player.Creature,out var host) || !host.effectsEnabled || !Live(host.layer))return;
+            if(Execution.Waiting(play))return;
+            if(Execution.Replacing(play)){vfx=sfx=tmpSfx=null;return;}
             if(play.Card is Supermassive && vfx=="vfx/vfx_attack_slash" && host.playing.OfType<Mass>().Any(f=>f.Play==play)){
                 vfx=null;Trace("mass replace slash");return;
             }

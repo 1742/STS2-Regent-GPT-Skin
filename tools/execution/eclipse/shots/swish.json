@@ -1,0 +1,14 @@
+{
+  "version": "v003",
+  "first": "v003/keys/arc",
+  "last": "v007/keys/fold",
+  "frames": 22,
+  "prompt": "An intense single forward camera move. As the camera swoops toward her, the last enormous ripple of her white silk sleeve rises from the bottom of the image past the camera, completely hiding her face in the end. Wide to extremely close, turning toward us. She lowers her chin, watching the opponent with focused, calm, beautiful eyes, big hair billows back to the right. Her right arm drops down out of view at lower left, and the folds of the white lining of her trailing huge sleeve whip UP from the bottom RIGHT through the lens. We see her face glowing with soft determination over the billowing white silk for one moment, then the gold trimmed violet and white sleeve comes up over her face until absolutely nothing but the flowing fabric is left visible in the frame. This is a rapid billow of clean sweeping cel shapes, a hand drawn silk wipe. Keep every part of the background a flat pure green color. No objects, no other people, no lettering or effects.",
+  "guides": [
+    [
+      11,
+      "v003/keys/fall"
+    ]
+  ],
+  "seed": 42744
+}

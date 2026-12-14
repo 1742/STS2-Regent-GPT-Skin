@@ -41,11 +41,11 @@ function slice(img,x,y,a,w,h,shear,crop){
  g.drawImage(img,-u/2,-v/2,u,v);
  g.restore()
 }
-function collage(t){
+function collage(t,inserts){
  const enter=1-ease(t,19,23),out=ease(t,30,36),a=enter+out;
  // Keep the circular corona open. The narrow insets point back to it.
- slice(eye,247-314*a-2*(t-25),571+171*a,-.463,498,89,26,1.19);
- slice(finger,1142+293*a,136-141*a,-.465,361,69,10,1.04);
+ slice(inserts?.eye??eye,247-314*a-2*(t-25),571+171*a,-.463,498,89,26,1.19);
+ slice(inserts?.finger??finger,1142+293*a,136-141*a,-.465,361,69,10,1.04);
  for(let j=0;j<3;j++){
    const x=[105,221,91][j]-321*a-(t-25)*.95;
    slice(tiles[j],x,[112,133,229][j]-66*a,.012,108,j?81:110,0,1.02);
@@ -230,11 +230,11 @@ function shards(t,discScale=1){
    g.restore()
  }
 }
-function explode(t,flash=19,{drawOrbits=orbits,coreScale,extraRings=true,discScale=1}={}){
+function explode(t,flash=19,{drawOrbits=orbits,coreScale,extraRings=true,discScale=1,inserts}={}){
  const p=ease(t,19,29),u=t-19;
  const mono=t===flash;
  rays(t,true,mono,center,extraRings);
- if(!mono)collage(t);
+ if(!mono)collage(t,inserts);
  drawOrbits(t,false);
  g.save();g.translate(...center);
  if(extraRings)for(let i=0;i<4;i++){

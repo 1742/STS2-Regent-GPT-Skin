@@ -67,7 +67,7 @@ function drawOrbits(t,front){
  }
  g.restore()
 }
-export function impact(t,background,discScale,rimGlint){
+export function impact(t,background,discScale,rimGlint,inserts){
  const {core}=radii(t);
  if(t<19){
    // Keep a small pulse on the solar rim, independent of the shrinking star.
@@ -76,7 +76,7 @@ export function impact(t,background,discScale,rimGlint){
  }else if(t<21){
    crack(t,{drawOrbits,coreRadius:core,background,discScale});
  }else{
-   explode(t,21,{drawOrbits,coreScale:t<25?core/174:undefined,extraRings:false,discScale});
+   explode(t,21,{drawOrbits,coreScale:t<25?core/174:undefined,extraRings:false,discScale,inserts});
  }
 }
 export function renderConvergence(dir,background,discScale=1,{rimGlint=true}={}){

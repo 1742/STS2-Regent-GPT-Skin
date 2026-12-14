@@ -35,6 +35,7 @@ internal sealed partial class BattleEffects
         return code;
     }
     private static void DyingStarSlash(Creature target,string path,bool force,CardPlay play){
+        if(Execution.Replacing(play))return;
         if(path=="vfx/vfx_attack_slash"&&ReplacedDyingStars.TryGetValue(play,out _)){
             Trace("pulse slash replaced");return;
         }

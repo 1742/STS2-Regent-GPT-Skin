@@ -8,6 +8,11 @@ $flavor=if($Smoke){'test'}else{'skin'}
 $out="$work/$flavor/GPTRegent"
 $project="$work/modern"
 New-Item -ItemType Directory -Force $out,"$project/gpt_regent" | Out-Null
+Push-Location $root
+try {
+    node tools/game/execution.mjs --hd
+    if($LASTEXITCODE){throw 'Execution export failed'}
+} finally { Pop-Location }
 dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
 if($LASTEXITCODE){throw 'Build failed'}
 Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/mod/GPTRegent.json" $out

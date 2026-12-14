@@ -34,6 +34,7 @@ try{
  if($env:GPT_REGENT_EVENT_SHOTS -eq '1'){$passed='[test] event screenshots passed'}
  if($env:GPT_REGENT_CRAB -eq '1'){$passed='[test] crab passed'}
  if($env:GPT_REGENT_SHRINK -eq '1'){$passed='[test] shrink passed'}
+ if($env:GPT_REGENT_EXECUTION){$passed='[test] execution passed'}
  if(($env:GPT_REGENT_PULSE -eq '1' -or $env:GPT_REGENT_RADIATE -eq '1' -or $env:GPT_REGENT_FILTER -eq '1') -and (Select-String -LiteralPath "$cap/game.log" -Pattern 'SHADER ERROR|ERROR: .*GPTRegent')){throw "Check rendering in $cap/game.log"}
  if($env:GPT_REGENT_HOVER -eq "1"){$passed="[test] hover passed"}
  if($env:GPT_REGENT_CARD_HOVER -eq "1"){$passed="[test] card hover passed"}

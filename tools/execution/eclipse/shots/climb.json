@@ -1,0 +1,14 @@
+{
+  "version": "v007",
+  "first": "v007/keys/step",
+  "last": "v002/keys/regard",
+  "frames": 22,
+  "prompt": "A single high speed upward tracking shot. Her feet stay absolutely still both on the ground. The lens skims straight UP, climbing almost in contact with her flowing silk skirt at incredible speed. Her gold-trimmed indigo sleeve and the white lining whip down through the whole screen, edge to edge, briefly hiding everything in huge curving folds of white, pale purple and indigo. Camera clears the top edge of the flowing cloth reveal and arrives below her face. Beautiful youthful sincere gaze at us. Her right hand is already at her collarbone, left arm entirely out of shot. Long white hair ripples to the left. Low angle, thin cel lines and soft simple color shapes, uniform daylight, no effects, no text or blur, no other objects.",
+  "guides": [
+    [
+      10,
+      "v007/keys/fold"
+    ]
+  ],
+  "seed": 30261
+}
