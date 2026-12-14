@@ -1,6 +1,6 @@
 using System.Reflection;
 using System.Runtime.Loader;
-using System.Text.Json;
+using System.Text.Json.Nodes;
 using Godot;
 
 namespace GPTRegent;
@@ -9,11 +9,24 @@ internal static class SkinSettings
 {
     internal const string Art="cardArt", CombatHover="combatHover", RoomHover="roomHover", Effects="battleEffects";
     internal static readonly string[] Keys=[Art,CombatHover,RoomHover,Effects];
-    private static Dictionary<string,bool> values=new();
+    internal const string ExecutionMode="executionMode", ExecutionDamage="executionDamage";
+    internal const string Never="never", ByCard="byCard", Eclipse="eclipse";
+    internal const int MaxDamageThreshold=500;
+    private static JsonObject values=new();
     private static string file="";
     private static int scheduled;
-    internal static bool Enabled(string key)=>values.GetValueOrDefault(key,true);
-    internal static bool Alternate=>values.GetValueOrDefault("alternateOutfit",true);
+    private static T Read<T>(string key,T fallback)=>
+        values[key] is JsonValue node && node.TryGetValue<T>(out var value) ? value : fallback;
+    internal static bool Enabled(string key)=>Read(key,true);
+    internal static bool Alternate=>Enabled("alternateOutfit");
+    internal static string Animation {
+        get=>Read(ExecutionMode,ByCard) switch {Never=>Never,Eclipse=>Eclipse,_=>ByCard};
+        set=>values[ExecutionMode]=value;
+    }
+    internal static int MinimumDamage {
+        get=>Math.Clamp(Read(ExecutionDamage,0),0,MaxDamageThreshold);
+        set=>values[ExecutionDamage]=Math.Clamp(value,0,MaxDamageThreshold);
+    }
     internal static string ActorRoot=>Alternate?"res://gpt_regent/alternate/":"res://gpt_regent/";
     internal static void Set(string key,bool value)=>values[key]=value;
 
@@ -30,12 +43,12 @@ internal static class SkinSettings
 
     internal static void Load(){
         try{
-            values=File.Exists(file)?JsonSerializer.Deserialize<Dictionary<string,bool>>(File.ReadAllText(file))??new():new();
+            values=File.Exists(file)?JsonNode.Parse(File.ReadAllText(file))?.AsObject()??new():new();
         }catch(Exception e){values=new();GD.PushWarning("[GPTRegent] settings read: "+e.Message);}
     }
     internal static void Save(){
         try{
-            File.WriteAllText(file+".tmp",JsonSerializer.Serialize(values));
+            File.WriteAllText(file+".tmp",values.ToJsonString());
             File.Move(file+".tmp",file,true);
         }catch(Exception e){GD.PushWarning("[GPTRegent] settings save: "+e.Message);}
     }

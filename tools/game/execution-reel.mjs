@@ -20,7 +20,9 @@ for(let k=0,i=0;k*1e6/fps<=times.at(-1);k++){
     cached=i;
 }
 fs.mkdirSync(path.dirname(output),{recursive:true});
+const mix=path.join(run,'mix.wav');
+const sound=fs.existsSync(mix)?['-i',mix,'-c:a','aac','-b:a','192k']:['-an'];
 execFileSync(ffmpeg,['-v','error','-n','-f','image2pipe','-framerate',String(fps),'-c:v','mjpeg','-i','-',
-    '-an','-c:v','libx264','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart',output],
+    ...sound,'-t',String(frames.length/fps),'-c:v','libx264','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart',output],
     {input:Buffer.concat(frames),stdio:['pipe','inherit','inherit']});
 console.log(output,frames.length,'frames at',fps,'fps');

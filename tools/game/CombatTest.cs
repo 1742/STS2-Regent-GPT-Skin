@@ -188,6 +188,26 @@ internal static class CombatTest
                 GD.Print("[test] languages passed");
                 NGame.Instance.Quit();return;
             }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_EXECUTION") is "threshold" or "below" or "never"){
+                if(SkinSettings.Animation!=SkinSettings.ByCard || SkinSettings.MinimumDamage!=0)
+                    throw new Exception("Unexpected execution defaults");
+                RitsuSettingsPage.Exercise(SkinSettings.Art,false);
+                SkinSettings.Set("alternateOutfit",false);
+                SkinSettings.Save();
+                SkinSettings.Load();
+                RitsuSettingsPage.SetExecution(SkinSettings.Never,500);
+                if(SkinSettings.Alternate || SkinSettings.Enabled(SkinSettings.Art))
+                    throw new Exception("Legacy settings lost");
+                SkinSettings.Set("alternateOutfit",true);
+                RitsuSettingsPage.Exercise(SkinSettings.Art,true);
+                if(SkinSettings.Animation!=SkinSettings.Never || SkinSettings.MinimumDamage!=500)
+                    throw new Exception("Execution settings lost");
+                var mode=System.Environment.GetEnvironmentVariable("GPT_REGENT_EXECUTION");
+                RitsuSettingsPage.SetExecution(mode switch{
+                    "never"=>SkinSettings.Never,"threshold"=>SkinSettings.Eclipse,_=>SkinSettings.ByCard
+                },mode switch{"threshold"=>14,"below"=>15,_=>0});
+                GD.Print("[test] saved execution ",SkinSettings.Animation," minimum ",SkinSettings.MinimumDamage);
+            }
             string? settingsMode=System.Environment.GetEnvironmentVariable("GPT_REGENT_SETTINGS");
             bool settingsOn=settingsMode=="on";
             void Switch(string key,bool value){
@@ -615,7 +635,9 @@ internal static class CombatTest
                 var primary=foes[0];
                 var victim=foes[1];
                 await CreatureCmd.SetCurrentHp(primary,1);
-                bool skip=proof is "single" or "comet";
+                bool targeted=proof is "single" or "comet";
+                bool skip=targeted || proof=="impact";
+                bool record=proof is "record" or "impact";
                 await CreatureCmd.SetCurrentHp(victim,proof=="single"?7:10);
                 if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
                 int presentations=0;
@@ -672,9 +694,16 @@ internal static class CombatTest
                 var writer=Task.CompletedTask;
                 int capturedFrame=-1;
                 ulong nextCapture=0;
+                var recorder=new AudioEffectRecord();
+                int mixBus=AudioServer.GetBusIndex("Master");
+                int effectIndex=AudioServer.GetBusEffectCount(mixBus);
                 void Record(){
                     var now=Time.GetTicksUsec();
                     int f=GodotObject.IsInstanceValid(filmNode)?filmNode!.Get("current").AsInt32():-1;
+                    if(f>=0){
+                        var phase=filmNode!.Get("departure").AsGodotObject().Get("phase").AsDouble();
+                        if(phase>=0)f=1000+(int)phase;
+                    }
                     if(f>=0 ? f==capturedFrame : now<nextCapture)return;
                     var shot=tree.Root.GetTexture().GetImage();
                     if(!pendingImages.TryAdd((shots.Count,shot))){shot.Dispose();return;}
@@ -683,7 +712,9 @@ internal static class CombatTest
                     shots.Add(now);
                 }
                 RenderingServer.FramePostDraw+=SampleDraw;
-                if(proof=="record"){
+                if(record){
+                    AudioServer.AddBusEffect(mixBus,recorder);
+                    recorder.SetRecordingActive(true);
                     Directory.CreateDirectory(shotDir);
                     writer=Task.Run(()=>{
                         foreach(var (index,shot) in pendingImages.GetConsumingEnumerable()){
@@ -693,18 +724,46 @@ internal static class CombatTest
                     RenderingServer.FramePostDraw+=Record;
                 }
                 await Wait(.6);
-                if(!finisher.TryManualPlay(skip?victim:null))throw new Exception("Finisher rejected");
+                if(proof=="thorns"){
+                    var ctx=new ThrowingPlayerChoiceContext();
+                    await PowerCmd.Apply<ThornsPower>(ctx,hero,15,hero,null);
+                    await CreatureCmd.Damage(ctx,hero,1,ValueProp.Move,victim);
+                }else if(proof=="autoplay"){
+                    await CardCmd.AutoPlay(new ThrowingPlayerChoiceContext(),finisher,null);
+                }else if(!finisher.TryManualPlay(targeted?victim:null))throw new Exception("Finisher rejected");
                 Node? Movie()=>tree.Root.GetNodeOrNull<Node>("AstraExecution");
+                if(proof is "below" or "never" or "autoplay" or "thorns"){
+                    // Direct test commands bypass the action queue's normal end-of-action victory check.
+                    if(proof is "autoplay" or "thorns")await CombatManager.Instance.CheckWinCondition();
+                    for(int i=0;i<200 && CombatManager.Instance.IsInProgress;i++)await Wait(.05);
+                    await Wait(.6);
+                    RenderingServer.FramePostDraw-=SampleDraw;
+                    tree.NodeAdded-=Seen;
+                    if(victim.IsAlive || CombatManager.Instance.IsInProgress || presentations!=0 || Movie()!=null)
+                        throw new Exception($"Expected ordinary victory for {proof}: hp={victim.CurrentHp} inCombat={CombatManager.Instance.IsInProgress} films={presentations}");
+                    if(proof!="thorns" && !BattleEffects.Events.Skip(effectsBefore).Any(e=>e.Name.StartsWith("seven ")))
+                        throw new Exception("Missing normal Seven Stars effects");
+                    GD.Print("[test] execution passed ",proof," ordinary victory");
+                    await NGame.Instance.ReturnToMainMenu();
+                    NGame.Instance.Quit();
+                    return;
+                }
                 for(int i=0;i<160 && Movie()==null;i++)await Wait(.05);
                 var show=Movie()??throw new Exception("No execution");
                 await Wait(.055);
+                var echo=show.Get("departure").AsGodotObject();
+                var score=echo.Get("score").As<AudioStreamPlayer>();
+                var answer=echo.Get("answer").As<AudioStreamPlayer>();
+                double Phase()=>echo.Get("phase").AsDouble();
+                GD.Print("[test] audio bus ",score.Bus," gain ",AudioServer.GetBusVolumeDb(AudioServer.GetBusIndex(score.Bus))," dB, master ",AudioServer.GetBusVolumeDb(mixBus));
+                if(!score.Playing || score.Bus!="SFX" || answer.Bus!="SFX")throw new Exception("Execution audio did not start on SFX");
                 GD.Print("[test] start hp=",hpAtStart," music during ",Volume());
                 if(hpAtStart!=(proof=="single"?1:10) || Volume()!=0)throw new Exception("Late film or audible BGM");
-                foreach(int f in skip?new[]{5,26,55}:new[]{3,9,16,31,80,126,159,165,169,174,182,191,201,209,248,265,308}){
+                foreach(int f in proof=="impact"?new[]{184}:targeted?new[]{5,26,55}:new[]{3,9,16,31,80,126,159,165,169,174,182,191,201,209,248,265,308}){
                     for(int i=0;i<500&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
                         await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
                     if(Movie()==null)throw new Exception("Film ended at "+f);
-                    if(proof is not ("profile" or "record"))Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
+                    if(!record && proof!="profile")Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
                 }
                 var panel=show.Get("panel").AsGodotObject();
                 if(BattleEffects.Events.Skip(effectsBefore).Any(e=>e.Name.StartsWith("seven ")||e.Name=="launch"||e.Name.StartsWith("play ")||e.Name.Contains("missile")))
@@ -713,7 +772,7 @@ internal static class CombatTest
                 var totals=panel.Get("result").AsGodotArray();
                 int expectedDamage=proof switch{"single"=>9,"comet"=>44,_=>14};
                 if(totals[0].AsString()!=title||totals[2].AsInt32()!=expectedDamage||
-                    totals[3].AsInt32()!=(skip?1:2)||totals[4].AsInt32()!=expectedDamage-hpAtStart||
+                    totals[3].AsInt32()!=(targeted?1:2)||totals[4].AsInt32()!=expectedDamage-hpAtStart||
                     totals[5].AsInt32()!=1||victim.IsAlive||presentations!=1)
                     throw new Exception("Execution stats mismatch "+totals);
                 if(skip){
@@ -722,13 +781,27 @@ internal static class CombatTest
                 }else{
                     var view=tree.Root.GetVisibleRect().Size;
                     tree.Root.PushInput(new InputEventMouseMotion{Position=view*new Vector2(.85f,.30f)},true);
-                    await Wait(.45);if(proof is not ("profile" or "record"))Shot("inspect");
+                    await Wait(.45);if(!record && proof!="profile")Shot("inspect");
                     if(panel.Get("zoom").AsDouble()<.95)throw new Exception("Card did not enlarge");
-                    tree.Root.PushInput(new InputEventMouseMotion{Position=view*.5f},true);
-                    await Wait(.4);
-                    foreach(bool down in new[]{true,false})tree.Root.PushInput(new InputEventMouseButton{Position=view*.5f,ButtonIndex=MouseButton.Left,Pressed=down},true);
+                    if(score.Playing)throw new Exception("Score replayed on loop");
+                    if(proof=="auto"){
+                        for(int i=0;i<220 && Phase()<0;i++)await Wait(.05);
+                        if(show.Get("elapsed").AsDouble()<22)throw new Exception("Early timeout");
+                    }else{
+                        var click=panel.Get("center").AsVector2()*view/new Vector2(1280,720);
+                        foreach(bool down in new[]{true,false})tree.Root.PushInput(new InputEventMouseButton{Position=click,ButtonIndex=MouseButton.Left,Pressed=down},true);
+                    }
                 }
-                await Wait(2);
+                for(int i=0;i<20 && Phase()<0;i++)await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
+                if(Phase()<0 || !answer.Playing || echo.Get("has_card").AsBool()==skip)throw new Exception("Missing exit or wrong card origin");
+                GD.Print("[test] departure ",show.Get("elapsed")," origin ",echo.Get("focus")," at ",Time.GetTicksUsec());
+                foreach(bool down in new[]{true,false})tree.Root.PushInput(new InputEventKey{Keycode=Key.Escape,Pressed=down},true);
+                await Wait(.5);
+                if(Phase()<10 || score.Playing || !answer.Playing || echo.Get("begins").AsInt32()!=1 || Volume()!=0 ||
+                    show.Get("background").As<ColorRect>().Visible || show.Get("picture").As<Sprite2D>().Visible || panel.Get("visible").AsBool())
+                    throw new Exception("Bad handoff under return transition");
+                if(proof is "single" or "auto")Shot("return");
+                await Wait(1.7);
                 RenderingServer.FramePostDraw-=SampleDraw;
                 File.WriteAllLines(Path.Combine(path,"draws.csv"),draws.Select(d=>$"{d.Time},{d.Frame}"));
                 Shot("rewards");
@@ -741,8 +814,13 @@ internal static class CombatTest
                 int balance=player.Gold;
                 gold.Call("OnRelease");
                 await Wait(1.2);Shot("collected");
-                if(proof=="record"){
+                if(record){
                     RenderingServer.FramePostDraw-=Record;
+                    recorder.SetRecordingActive(false);
+                    var mix=recorder.GetRecording();
+                    AudioServer.RemoveBusEffect(mixBus,effectIndex);
+                    if(mix==null || mix.SaveToWav(Path.Combine(path,"mix.wav"))!=Error.Ok)throw new Exception("Failed to record mix");
+                    GD.Print("[test] mix seconds ",mix.GetLength()," capture ",(shots[^1]-shots[0])/1e6," from ",shots[0]);
                     pendingImages.CompleteAdding();
                     await writer;
                     File.WriteAllLines(Path.Combine(path,"capture-us.txt"),shots.Select(t=>(t-shots[0]).ToString()));

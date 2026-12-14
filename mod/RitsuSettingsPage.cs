@@ -16,14 +16,31 @@ internal static class RitsuSettingsPage
         try{
             foreach(string lang in new[]{"eng","zhs"}){
                 loc.SetLanguage(lang);
-                var section=page.Sections.Single();
-                var labels=new[]{page.Title?.Resolve(),page.Description?.Resolve(),section.Title?.Resolve()}
-                    .Concat(section.Entries.SelectMany(e=>new[]{e.Label?.Resolve(),e.Description?.Resolve()})).ToArray();
-                if(labels.Length!=11 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
+                var entries=page.Sections.SelectMany(s=>s.Entries).ToArray();
+                var choices=entries.OfType<ChoiceModSettingsEntryDefinition<string>>().Single();
+                var labels=new[]{page.Title?.Resolve(),page.Description?.Resolve()}
+                    .Concat(page.Sections.Select(s=>s.Title?.Resolve()))
+                    .Concat(entries.SelectMany(e=>new[]{e.Label?.Resolve(),e.Description?.Resolve()}))
+                    .Concat(choices.Options.Select(o=>o.Label.Resolve())).ToArray();
+                if(labels.Length!=19 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
                     throw new InvalidOperationException("Incomplete settings localization: "+lang);
                 Godot.GD.Print("[test] ",lang," ",string.Join(" | ",labels));
             }
         }finally{loc.SetLanguage(previous);}
+    }
+    public static void SetExecution(string mode,int damage){
+        var entries=ModSettingsRegistry.GetPages().Single(p=>p.ModId=="GPTRegent").Sections
+            .Single(s=>s.Id=="execution").Entries;
+        var choice=entries.OfType<ChoiceModSettingsEntryDefinition<string>>().Single();
+        var slider=entries.OfType<IntSliderModSettingsEntryDefinition>().Single();
+        if(!choice.Options.Any(o=>o.Value==mode) || damage<slider.MinValue || damage>slider.MaxValue)
+            throw new InvalidOperationException("Invalid execution option");
+        choice.Binding.Write(mode);
+        slider.Binding.Write(damage);
+        slider.Binding.Save();
+        SkinSettings.Load();
+        if(choice.Binding.Read()!=mode || slider.Binding.Read()!=damage)
+            throw new InvalidOperationException("Execution settings did not persist");
     }
     public static void Exercise(string key,bool value){
         var page=ModSettingsRegistry.GetPages().Single(p=>p.ModId=="GPTRegent");
@@ -45,7 +62,7 @@ internal static class RitsuSettingsPage
         var title=Text("GPT 储君美化","GPT Regent Cosmetics");
         RitsuLibFramework.RegisterModSettings(id,page=>{
             page.WithTitle(title).WithModDisplayName(title)
-                .WithDescription(Text("控制卡面、悬停插画和战斗特效的开关。","Toggle card art, hover illustrations, and combat effects."));
+                .WithDescription(Text("调整卡面、悬停插画、战斗特效和处决动画。","Customize card art, hover illustrations, combat effects and finishers."));
             page.AddSection("visuals",section=>{
                 section.WithTitle(Text("外观","Appearance"));
                 void Toggle(string key,ModSettingsText label,ModSettingsText description){
@@ -72,6 +89,24 @@ internal static class RitsuSettingsPage
                             break;
                     }
                 }
+            });
+            page.AddSection("execution",section=>{
+                section.WithTitle(Text("Astra 单人处决","Astra solo finishers"));
+                var mode=ModSettingsBindings.Callback(id,SkinSettings.ExecutionMode,
+                    ()=>SkinSettings.Animation,v=>SkinSettings.Animation=v,save,SaveScope.Global);
+                section.AddChoice(SkinSettings.ExecutionMode,Text("处决动画","Finisher animation"),mode,
+                    new ModSettingsChoiceOption<string>[]{
+                        new(SkinSettings.Never,Text("从不","Never")),
+                        new(SkinSettings.ByCard,Text("按卡牌","By card")),
+                        new(SkinSettings.Eclipse,Text("执月遮幕","Lunar Veil"))
+                    },Text("开启战斗特效后，仅手动打出攻击牌结束战斗时触发。按卡牌目前均使用「执月遮幕」。",
+                        "Requires combat effects and a manually played attack that ends combat. By card currently uses Lunar Veil for every card."));
+                var minimum=ModSettingsBindings.Callback(id,SkinSettings.ExecutionDamage,
+                    ()=>SkinSettings.MinimumDamage,v=>SkinSettings.MinimumDamage=v,save,SaveScope.Global);
+                section.AddIntSlider(SkinSettings.ExecutionDamage,Text("处决最低伤害","Minimum finisher damage"),
+                    minimum,0,SkinSettings.MaxDamageThreshold,description:Text(
+                        "累计本牌对最后目标的伤害，扣除格挡，含溢出。设为 0 不限伤害。",
+                        "Total damage to the last target after block, including overkill. Set to 0 for no minimum."));
             });
         });
     }

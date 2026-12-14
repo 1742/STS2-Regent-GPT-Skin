@@ -14,7 +14,7 @@ var capture: SubViewport
 var current := -1
 var elapsed := 0.
 var exiting := false
-var fading := 0.
+var departure
 var running := false
 var cropped := false
 var pointer := Vector2.ZERO
@@ -60,7 +60,8 @@ func png(n: int, mipmaps := false) -> Image:
 	if mipmaps: im.generate_mipmaps()
 	return im
 
-func prepare(read_frame: Callable, poster: GDScript, eye: GDScript, foil: String, project: String) -> bool:
+func prepare(read_frame: Callable, poster: GDScript, eye: GDScript, foil: String, project: String,
+		outro: GDScript, fold: String, main_wav: PackedByteArray, exit_wav: PackedByteArray) -> bool:
 	stream = read_frame
 	for i in AHEAD: request(i)
 	layer = 115
@@ -83,6 +84,16 @@ func prepare(read_frame: Callable, poster: GDScript, eye: GDScript, foil: String
 	gaze = eye.new(samples)
 	projection.shader = Shader.new()
 	projection.shader.code = project
+	var song := AudioStreamWAV.load_from_buffer(main_wav)
+	var tail := AudioStreamWAV.load_from_buffer(exit_wav)
+	if song == null or tail == null: return false
+	var effect := Shader.new()
+	effect.code = fold
+	departure = outro.new()
+	add_child(departure)
+	departure.setup(song,tail,effect)
+	departure.score.bus = &"SFX"
+	departure.answer.bus = &"SFX"
 	return expose(0)
 
 func begin(stats: Array, face: Texture2D, english: bool, layers: Array) -> bool:
@@ -96,6 +107,7 @@ func begin(stats: Array, face: Texture2D, english: bool, layers: Array) -> bool:
 	parts = layers
 	resize()
 	pointer = get_viewport().get_mouse_position()
+	departure.reset()
 	running = true
 	return true
 
@@ -192,13 +204,30 @@ func _input(event):
 	elif event is InputEventJoypadButton and event.pressed and event.button_index in [JOY_BUTTON_A,JOY_BUTTON_B]:
 		exiting = true
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if not panel.hovering: exiting = true
+		exiting = true
 
 func _process(dt):
 	if not running: return
 	resize()
 	# The first delta may include the time spent capturing the arena before frame 0.
 	elapsed += minf(dt,1./FPS) if current<12 else dt
+	if exiting or elapsed>=22.:
+		exiting = true
+		if departure.phase < 0.:
+			# Let the last quarter-second ring out after input and music return.
+			var tail: AudioStreamPlayer = departure.answer
+			tail.reparent(get_tree().root,false)
+			tail.process_mode = Node.PROCESS_MODE_ALWAYS
+			get_tree().create_timer(2.).timeout.connect(tail.queue_free)
+			departure.begin(panel,panel.visible)
+		else:
+			departure.step(dt,panel,picture)
+			if departure.phase >= departure.COVER: background.hide()
+			if departure.phase >= departure.TOTAL:
+				running = false
+				print("[GPTRegent] execution complete ",current)
+				queue_free()
+		return
 	var f := floori(elapsed*FPS)
 	# The enemy is first visible at F159. Stay out of the opening wipe.
 	if not cropped and f>=32:
@@ -218,12 +247,3 @@ func _process(dt):
 		panel.visible = true
 		panel.timer = elapsed-CODA/float(FPS)
 		panel.advance(dt,transform.affine_inverse()*pointer)
-	if exiting or elapsed>=22.:
-		fading = minf(fading+dt/.44,1.)
-		var opacity := 1.-smoothstep(0.,1.,fading)
-		background.modulate.a = opacity
-		picture.modulate.a = opacity
-		panel.modulate.a = opacity
-		if fading>=1.:
-			print("[GPTRegent] execution complete ",current)
-			queue_free()

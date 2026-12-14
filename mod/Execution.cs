@@ -34,6 +34,12 @@ internal static class Execution
         using var file=new StreamReader(Open(name));
         return file.ReadToEnd();
     }
+    private static byte[] Audio(string name){
+        using var file=Open(name+".wav");
+        var bytes=new byte[file.Length];
+        file.ReadExactly(bytes);
+        return bytes;
+    }
     private static GDScript Script(string name){
         if(scripts.TryGetValue(name,out var script))return script;
         script=new GDScript{SourceCode=Text(name+".gd")};
@@ -116,7 +122,8 @@ internal static class Execution
     private static CanvasLayer? prepared;
     private static Media? preparedMedia;
     internal static void WarmUp(Creature owner,Node host){
-        if(!CanForecast || !SkinSettings.Alternate || !SkinSettings.Enabled(SkinSettings.Effects) ||
+        if(!CanForecast || SkinSettings.Animation==SkinSettings.Never ||
+           !SkinSettings.Alternate || !SkinSettings.Enabled(SkinSettings.Effects) ||
            owner.CombatState?.Players.Count!=1 || RunManager.Instance.NetService.Type!=NetGameType.Singleplayer)return;
         Prepare();
         var queued=prepared;
@@ -132,7 +139,8 @@ internal static class Execution
             preparedMedia=new Media();
             prepared=Script("player").Call("new").As<CanvasLayer>();
             if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),Script("panel"),
-                Script("gaze"),Text("foil.gdshader"),Text("projection.gdshader")).AsBool())
+                Script("gaze"),Text("foil.gdshader"),Text("projection.gdshader"),
+                Script("departure"),Text("fold.gdshader"),Audio("sky"),Audio("return")).AsBool())
                 throw new InvalidOperationException("Film preparation failed");
         }catch(Exception e){DiscardPrepared();GD.PushWarning("[GPTRegent] execution preparation "+e);}
     }
@@ -152,7 +160,9 @@ internal static class Execution
         try{
             var card=play.Card;
             var dealer=play.Player.Creature;
-            if(!CanForecast || card.Type!=CardType.Attack || play.Player.Character is not Regent ||
+            // Both ByCard and Eclipse use the same film until another card-specific cut exists.
+            if(!CanForecast || play.IsAutoPlay || !play.IsFirstInSeries || SkinSettings.Animation==SkinSettings.Never ||
+               card.Type!=CardType.Attack || play.Player.Character is not Regent ||
                card.Owner!=play.Player || dealer.CombatState is not {} state || state.Players.Count!=1 ||
                RunManager.Instance.NetService.Type!=NetGameType.Singleplayer ||
                !SkinSettings.Alternate || !SkinSettings.Enabled(SkinSettings.Effects) ||
@@ -223,24 +233,28 @@ internal static class Execution
         if(random && living.Length!=1)return false; // never consume target RNG
         Creature? last=null;
         int latestHit=0;
+        long lastDamage=0;
         foreach(var enemy in living.Where(e=>e.IsPrimaryEnemy)){
             if((!multi && single!=enemy) || !enemy.IsHittable || !Hook.ShouldDie(run,state,enemy,out _))return false;
             decimal amount=Hook.ModifyDamage(run,state,enemy,dealer,damage,props,play.Card,play,
                 ModifyDamageHookType.All,CardPreviewMode.Normal,out _);
             // Preview in isolation. Spend block once across hits, without writing HP or block.
             int hp=enemy.CurrentHp,spent=0;
+            long total=0;
             for(int hit=1;hit<=count && hp>0;hit++){
                 var preview=DamagePreview.Read(state,enemy,amount+spent,props,dealer,play.Card);
                 if(preview.Count!=1 || preview[0].Receiver!=enemy)return false;
                 var result=preview[0];
                 if(result.BlockedDamage==spent && result.UnblockedDamage==0)return false;
                 spent=result.BlockedDamage;
+                // Match the poster: include overkill, exclude block and hits after death.
+                total+=(long)result.UnblockedDamage+result.OverkillDamage;
                 hp-=result.UnblockedDamage;
-                if(hp<=0 && hit>=latestHit){last=enemy;latestHit=hit;}
+                if(hp<=0 && hit>=latestHit){last=enemy;latestHit=hit;lastDamage=total;}
             }
             if(hp>0)return false;
         }
-        if(last==null)return false;
+        if(last==null || lastDamage<SkinSettings.MinimumDamage)return false;
         var actor=NCombatRoom.Instance?.GetCreatureNode(last);
         if(actor==null || !actor.Body.IsClass("SpineSprite"))return false;
         // Frame the copy in a transparent viewport, without touching the original.
