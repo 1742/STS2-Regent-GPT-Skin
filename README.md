@@ -25,6 +25,8 @@
 
 ## 开发者入口
 
+**Lord《碎星开天》第三轮停在动作选案，v245 三条试片均未接入游戏。** [本地审片页](design/GPT-execution-gesture.html) · [A 簪星](assets/character/execution/dawn/v245/edit/pin.mp4) · [B 见礼](assets/character/execution/dawn/v245/edit/bow.mp4) · [C 倒悬](assets/character/execution/dawn/v245/edit/kite.mp4) · [与 v225 同速对照](assets/character/execution/dawn/v245/compare/four.mp4) · [导演选案与技术判断](docs/33-lord-gesture.md) · [三维预演和复剪](tools/execution/gesture/README.md)
+
 **Lord 处决《碎星开天》v156 为第二轮修订的独立对照基准，未接入游戏。** [本地放映室](design/GPT-execution-dawn-v156.html) · [处决片，含快速闪白](assets/character/execution/dawn/v156/print/film.mp4) · [短片《燕归》](assets/character/execution/dawn/v156/edit/short.mp4) · [Godot 交互预览](design/GPT-execution-dawn-v156.cmd) · [导演笔记和制作记录](docs/30-lord-daybreak.md) · [复剪流程](tools/execution/dawn/README.md) · [归档与空间记录](docs/31-lord-space.md) · [第二轮导演修订](docs/32-lord-rift.md)
 
 制作下一套处决时先看[从一只手到回星 · Astra 处决制作流程](docs/29-execution-workflow.md)，包含人物九镜头、命中与声音对位、掌心循环、回星退场和实机复测。

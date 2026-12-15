@@ -1,0 +1,14 @@
+{
+  "version": "v239",
+  "first": "v233/keys/coil",
+  "last": "v233/keys/level",
+  "frames": 39,
+  "seed": 234883,
+  "prompt": "Rear tracking shot, back to camera throughout. She quietly winds her whole upper body to the left. All at once she unfurls into a single blazing fast, powerful, ballet-like horizontal stroke with the crystal sword in the right hand from the far LEFT side of the screen across in front of her body to the far RIGHT. Spine, shoulders and hips turn in a single sweeping motion, right arm fully extending right. The sword foreshortens in the middle of the arc. Her free left arm flies out the other way. Her immense flowing hair and flaring skirt fly from right to left, continuing to whip after her body stops. Camera rapidly pulls back to show her full figure in flight during the stroke then coasts back slowly. A quiet floating follow-through with arm outstretched to the right, trailing hair and cape billow in the wake. Hand drawn Japanese cel animation. One continuous shot, no cuts. Retain the same gentle young adult face and exact black and ivory costume. The long white hair moves in beautiful separate waving locks with delayed inertia, black and white tassel flying after her head. Strong changes of speed. Keep an absolutely plain solid emerald green chroma key background through the entire shot. No particles, no streaks, no extra objects, no light effects.",
+  "guides": [
+    [
+      17,
+      "v238/keys/radius"
+    ]
+  ]
+}

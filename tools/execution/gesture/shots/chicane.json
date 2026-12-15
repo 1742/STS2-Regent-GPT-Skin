@@ -1,0 +1,14 @@
+{
+  "version": "v234",
+  "first": "v233/keys/draw",
+  "last": "v233/keys/coil",
+  "frames": 39,
+  "seed": 234511,
+  "prompt": "Fast continuous ninety then one hundred eighty degree tracking arc AROUND the girl, while she fluidly spins to the RIGHT. Starts looking at her face over the sword. She looks to the right, tilts her chin up, pivots into full profile facing right. Camera dives in under her right shoulder as the huge star guard passes very close to the lens. She turns her back in one swift motion while her right arm draws the blade across the front of her body over to frame LEFT, coiling for the final release. Camera continues around to her back. Her long white hair lashes across the view and flows to screen right, arm reaches across, head and hips turning at different speeds, the head leading. One sword remains in her right hand. Hand drawn Japanese cel animation. One continuous shot, no cuts. Retain the same gentle young adult face and exact black and ivory costume. The long white hair moves in beautiful separate waving locks with delayed inertia, black and white tassel flying after her head. Strong changes of speed. Keep an absolutely plain solid emerald green chroma key background through the entire shot. No particles, no streaks, no extra objects, no light effects.",
+  "guides": [
+    [
+      17,
+      "v233/keys/passback"
+    ]
+  ]
+}
