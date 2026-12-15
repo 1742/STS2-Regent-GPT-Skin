@@ -1,0 +1,21 @@
+config_version=5
+
+[application]
+config/name="Lord · 碎星开天　终幕试映"
+run/main_scene="res://stage.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[audio]
+driver/mix_rate=48000
+driver/output_latency=15
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.037, 0.023, 0.089, 1)
+textures/default_filters/use_nearest_mipmap_filter=false

@@ -1,0 +1,10 @@
+{
+  "name": "v213/blink",
+  "references": [
+    "assets/character/execution/dawn/v060/keys/solace.png"
+  ],
+  "prompt": "An extremely precise alternate exposure for a single-frame blink in Japanese cel animation. Please edit ONLY her two open eyes. Make the moment both eyelids are gently closed: one beautifully clean, rich dark curved eyelash line for each fully shut eye, tapered tip, resting close to the lower lash line. No iris, no glint, no squeeze. Natural relaxed blink of a quietly attentive woman. Her mouth, eyebrows, nose, face, head, bangs, expression, hair and pose and the rest of the entire supplied frame must stay the same. No smile. Please preserve the registration and colors of the existing full-frame anime cel exactly, the tiny curl at the top, facial proportions and hair overlap. Widescreen 16:9 identical existing crop, key green background. No other differences, no text.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v213/keys/blink.png"
+}

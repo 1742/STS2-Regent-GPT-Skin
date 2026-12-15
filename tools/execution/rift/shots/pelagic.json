@@ -1,0 +1,18 @@
+{
+  "version": "v170",
+  "first": "v164/keys/wrist",
+  "last": "v158/keys/keel",
+  "frames": 39,
+  "seed": 20010747,
+  "prompt": "The view rides her shoulder and pulls smoothly out behind her in one gorgeous Japanese animation drawing sequence. She lifts her right elbow above the horns and rotates her shoulder outwards. Upper back turns first then right elbow then wrist. One graceful continuous flowing gesture like a conductor. As the right hand rises, a single narrow long rigid lilac rod turns CLOCKWISE through a long sweep above the head, pointing left, then upward through the top of the frame, finally pointing to the upper RIGHT. She keeps a firm grip on the purple end of the rod at ALL times, small gold star guard touching her knuckles and rotating with the hand. Hold the rod perfectly straight during the motion. Her hips turn to follow as she drops and leans to her right. Hair and fabric lift and billow in broad rolling curves. Seen entirely from the back, two curved horns and the little hair ornament undamaged. Fluid but crystal clear flat Japanese cel character animation. Perfectly plain chroma green behind. No special effects. No streaks or change of colors, absolutely sharp throughout, no blur.",
+  "guides": [
+    [
+      13,
+      "v168/keys/zenith"
+    ],
+    [
+      23,
+      "v158/keys/freeboard"
+    ]
+  ]
+}

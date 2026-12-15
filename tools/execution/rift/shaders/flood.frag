@@ -1,0 +1,91 @@
+#version 330
+#include "common.glsl"
+uniform sampler2D terrain,splash;
+uniform float horizon,realFrame,intake,leak,tail,burst,spire;
+uniform int form,route;
+void main(){
+    float f=realFrame;
+    float t=f-276.;
+    vec2 at=vec2(.584,horizon+.087);
+    vec2 p=(uv-at)*ASP;
+    float x=p.x;
+    float h=uv.y-horizon;
+    vec2 q=p*vec2(1.,4.69);
+    float dist=length(q);
+    float far=bell(h/.14);
+    float flicker=wisps(vec2(x*21.+f*.013,h*77.7-f*.041));
+    vec3 gold=vec3(1.235,.641,.166);
+    vec3 fire=vec3(1.46,1.137,.607);
+    vec3 hot=vec3(1.341,1.26,.983);
+    vec3 cold=vec3(.439,.538,.941);
+    float head=dist-.079*t;
+    float age=S(275.,278.,f);
+    float mist=bell((head+.163)/.182)*S(.05,.0,abs(h-.039));
+    float shock=S(.14,.0,abs(head))*age;
+    vec2 ripple=q/max(.005,dist)*shock;
+    vec2 w=uv-ripple*vec2(.011,.008)*S(-.026,.006,h);
+    vec3 base=texture(terrain,w).rgb;
+    float pull=1.-S(.01,.165,abs(h));
+    float suction=bell((dist-.408+.43*intake)/.09)*intake;
+    float deflect=sin(head*31.)*bell(head/.15);
+    float low=S(-.014,.016,h);
+    vec4 water=texture(splash,uv);
+    float phase=wisps(p*vec2(11.12,27.)-vec2(.06,.041)*t);
+    float opening=S(268.,273.,f)*(1.-S(276.,278.,f));
+    float mirror=bell(x/.005);
+    float tip=S(267.,275.,f);
+    vec3 shine=vec3(.0);
+    shine+=fire*mirror*opening*(.258+.47*far)*(route>=4?low:1.);
+    shine+=fire*bell((x+.021*(phase-.5))/.003)*opening*low*1.64;
+    shine+=gold*opening*low*bell(x/.112)*.48;
+    shine+=cold*low*suction*(.122+.48*flicker);
+    shine+=fire*low*age*(bell(head/.006)+.26*bell((head+.21)/.011))*(.46+.84*flicker);
+    shine+=gold*.45*age*low*shock;
+    shine+=gold*(.211+phase*.51)*age*mist;
+    float beam=bell(x/(.013+.049*burst+.033*tail));
+    float caustic=bell(x/(.124+.097*burst))*far;
+    float brightend=1.-S(.027,.169,h);
+    float gap=S(-.214,.0,h);
+    float foot=bell((h-.049)/.067);
+    float bloom=.113*age*bell((h-.041)/.273);
+    shine+=fire*spire*beam*gap*(brightend*(1.17+.447*phase)+.39*low);
+    shine+=gold*spire*caustic*(.39+.54*phase);
+    shine+=fire*age*(.08+.49*foot)*bell(x/.21);
+    shine+=gold*burst*bloom;
+    if(route>=4){
+        float awake=S(264.,274.,f)*S(278.,276.,f);
+        base*=1.-.394*awake*low*(1.-.31*bell(x/.061));
+        float wo=abs(x+.003*sin(32.*h));
+        float slice=exp(-wo/(.0021+.022*low));
+        shine+=gold*slice*awake*low*(.769+phase*.66);
+        float slit=bell(wo/.0028)*awake*low;
+        shine+=hot*slit;
+        float host=exp(-abs(h)*7.4)*age;
+        float silver=bell(x/.457)*bell((h-.014)/.175);
+        float shadow=smoothstep(-.18,.1,h);
+        float radius=max(.014,(t*.073));
+        float lens=bell((length(p*vec2(.116,2.))-.067)/.113);
+        shine+=fire*host*silver*age*(.197+.131*flicker+.113*lens);
+        shine+=gold*bell(x/(.23+.36*burst))*bell(h/.06)*(.643+.62*phase)*age;
+        shine+=fire*age*(.554+.37*flicker)*bell(x/.18)*bell((h-.058)/.24);
+    }
+    vec3 c=base+shine;
+    c=c*(1.-water.a)+water.rgb;
+    c+=shine*(.17*water.a);
+    c+=gold*(.351*burst+.136*age)*far*bell(x/.361);
+    c+=hot*burst*beam*gap*brightend*1.127;
+    if(form>=4){
+        float follow=S(277.,283.,f);
+        vec3 direct=base+shine*(1.-follow*.751);
+        direct+=gold*burst*beam*.448*gap;
+        vec3 held=direct*(1.-water.a)+water.rgb;
+        held+=shine*(.053*water.a);
+        held+=gold*(.143*burst+.036*age)*far*bell(x/.361);
+        float lift=bell(x/.077)*bell((h-.094)/.071);
+        float sh=bell(h/.24);
+        held*=1.-sh*vec3(.025,.155,.1)*age;
+        held+=hot*burst*beam*gap*.261;
+        c=mix(c,held,follow*(form==5?.968:.842));
+    }
+    color=vec4(c,1.);
+}

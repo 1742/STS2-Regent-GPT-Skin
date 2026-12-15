@@ -1,0 +1,22 @@
+{
+  "version": "v157",
+  "first": "v001/keys/coil",
+  "last": "v157/keys/farwing",
+  "frames": 39,
+  "seed": 621810,
+  "prompt": "Draw an unbroken thrilling orbiting anime shot following the flight of a violet star. The camera tracks VERY close to the fist as it flies past and swings round the woman's right shoulder in a fast camera orbit from her front to her back. Her right fist holding the star carries it from the lower left across the bottom of frame, then sharply UP at the far right as she whips round to face away from us. The right arm is leading. End with the back of her head and shoulders. Single smooth acceleration in one direction. The lilac crystal is a single straight rigid object and turns with her fist, the point always hanging below her fist, not pointed upwards. Hair and cape float in long sweeping arcs and twist to the left behind her, lagging her turn. Calm and poised young horned woman, beautiful simple graphic theatrical Japanese cel animation. Serene expression with closed lips, slight lift of chin, relaxed eyebrows. Keep her one large decorative black and white knot above her right ear, single light tassel swinging behind. No cuts, no dissolve, one figure and one prop throughout in perfect focus on a uniform chroma emerald green field. No VFX, no sparks, no lettering.",
+  "guides": [
+    [
+      8,
+      "v040/keys/pitch"
+    ],
+    [
+      16,
+      "v040/keys/overhang"
+    ],
+    [
+      24,
+      "v001/keys/pass"
+    ]
+  ]
+}

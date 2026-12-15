@@ -1,0 +1,13 @@
+{
+  "name": "v158/leewake",
+  "references": [
+    "assets/character/execution/dawn/v158/keys/shoal.png",
+    "assets/character/execution/dawn/v158/keys/keel.png",
+    "design/character/v002.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "Make a corrected cel edit of reference one. Keep the same crop, 16:9 and BACK view of the same heroine looking to screen left. Preserve the beautiful body pose exactly, big simple, elegant and clean flat shapes. The wind has now tossed the hair HIGHER UP and to the RIGHT streaming overhead in big curving strands, just a few long strands throwing off to the right. The three things to correct:\n1. Take away the black and white knot and all the tassel ornaments from this side of her HEAD (they are on the side we cannot see at this angle). Unbroken plain silver hair over the left temple, no ribbon or knot in her hair whatsoever. Leave the pink pointed ear and two raised striped horns. \n2. Add the missing ivory cuff at the wrist touching the closed right fist, just to the right of her sword hand on screen LEFT. This is a folded white cuff with lavender shadow, just like the one on the open arm. Keep the hand fully gripping. Lower her sword hand slightly and turn the long sword DOWN a little more, so its sharp point is near the bottom left corner. Turn her head a little down in a precise arc. Make the grip one continuous line through the star guard, same perfect anatomy. Preserve the star cutout and two diagonal narrow seams.\n3. Change her short fluttering ivory mantle: it starts on the shoulder on screen left now. Make it fly up in a beautiful elongated soft billow to the right covering part of her back, like a wave overtaking her a beat after her movement. It has a single braided black knot like in image one, tucked near its base on her LEFT shoulder. Her black sleeve below is still visible falling diagonally to the open hand. Maintain one character with two arms and the same outfit. Same flat emerald green screen background, no effects. Spare color blocks, don't add any detail.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v158/keys/leewake.png"
+}

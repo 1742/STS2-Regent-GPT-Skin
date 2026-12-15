@@ -1,0 +1,10 @@
+#version 330
+#include "common.glsl"
+uniform sampler2D spray,sky;
+uniform int look;
+void main(){
+    vec3 raw=texture(sky,uv).rgb;
+    vec4 mist=texture(spray,uv);
+    vec3 c=raw*(1.-.468*sat(mist.a))+mist.rgb;
+    color=vec4(c,1.);
+}

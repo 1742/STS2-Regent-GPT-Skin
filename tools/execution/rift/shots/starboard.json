@@ -1,0 +1,18 @@
+{
+  "version": "v159",
+  "first": "v159/keys/harp",
+  "last": "v159/keys/ebb",
+  "frames": 39,
+  "seed": 980633,
+  "prompt": "A fast unbroken camera move from behind the right shoulder of a young woman suspended in air. She unwinds her bent right elbow, extends her right hand briskly out towards the upper right, whipping her purple crystal around in a powerful rising backhand sweep with no pause, turning her back toward camera. One single rigid full-length sword. Its point travels across from out behind her head, then sweeps in the upper half of the picture in one direction, tracing a single large arc across the screen from LEFT to RIGHT, then settles gently. Her closed fingers hold the same purple handle throughout, the gold star stays next to her fist always. Camera cranes back to reveal her whole figure suspended in the air, floating, legs fairly close together, long hair arcing up then out to screen left. Her head turns away from the lens and tilts up, with both horns and tassel always visible. Lift and delay in the flying skirts, pale tail and hair. Elegant, clear Japanese theatrical anime movement, graphic clean color shapes, no motion blur, no trails or streaks or effects or light. No change of shot. Completely flat green throughout the background.",
+  "guides": [
+    [
+      14,
+      "v158/keys/freeboard"
+    ],
+    [
+      24,
+      "v158/keys/keel"
+    ]
+  ]
+}

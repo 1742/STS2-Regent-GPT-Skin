@@ -1,0 +1,14 @@
+{
+  "version": "v228",
+  "first": "v158/keys/freeboard",
+  "last": "v158/keys/keel",
+  "frames": 22,
+  "seed": 819023,
+  "prompt": "In one continuous movement the arm unfurls and drives an elegant broad clockwise circle. Highest quality crisp graphic Japanese theatrical animation on a perfectly flat even green key. Extremely important: the shoulder rotates, the elbow unwraps, the hand cleaves through space in a single clean arc from near the ear to right far away from her at full extension. Body bends as a unit as she leans, dips down and turns right, her shoulder and hip twist, a light ripple travels through one ivory cape and her long white hair lifting to the left. Her empty left hand follows. Her right hand always grasps the same purple grip with its clear distinct little gold four-pointed star. A single straight long pale purple crystal moves from pointing up slightly to the left through vertical to pointing up right as she sweeps. Keep it solid like a baton with stable details. Complete continuous motion, absolutely smooth, no sudden changes, no transition, no lines in the background, no rush lines or luminous elements.",
+  "guides": [
+    [
+      9,
+      "v227/keys/vane"
+    ]
+  ]
+}

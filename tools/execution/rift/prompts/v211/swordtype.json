@@ -1,0 +1,8 @@
+{
+  "name": "v211/swordtype",
+  "references": [],
+  "prompt": "An original bold expressive custom Chinese logotype for an animated film, in perfect silhouette. Exactly four perfectly legible Simplified Chinese characters: 碎星开天 . Upper line reads 碎星, lower line reads 开天. Two staggered lines of two characters each. Wide landscape canvas. Design with hard angular Japanese anime title lettering, striking contrasts between very heavy upright stems and elegant sharp spurs like the sharp triangular facets of a crystal. High contrast and forceful but clean and refined. Elegant classical Mincho serif skeleton, expressively hand lettered and bespoke angular joins, slightly oblique forward energy. Sweeping stroke in the final 天. One tiny four-pointed glint of negative white space cut into a thick stroke and nothing more. Stagger the two lines: 碎星 at top LEFT, 开天 offset to bottom RIGHT with very little overlap; each pair of characters close together. Keep all four glyphs entire, perfectly legible and correct, with generous white margins and clearly separated strokes. Solid pure black inscription with crisp vector-like edges on a pure solid white background. No border, no box, no other text, no English, no katakana, no weapons, no illustration, no brush splatter, no grunge, no gradients or shading, no 3d effect. Only the amazing bespoke graphic title typography.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v211/keys/swordtype.png"
+}

@@ -1,0 +1,26 @@
+{
+  "version": "v162",
+  "first": "v043/keys/meridian",
+  "last": "v162/keys/stillwater",
+  "frames": 39,
+  "seed": 670122,
+  "prompt": "A masterfully animated theatrical anime action cel shot from close to the hand, looking up at a noble young woman's unreadable gentle quiet expression. In one continuous arc she lowers her right wrist and then sweeps her right fist across from the left, down, right past and almost touching our camera at the bottom of the shot and out toward the right. The gold star and purple crystal are rigidly following the hand. Her right shoulder turns forward and drops, right arm crossing in front of her chest, the silver hair and white cloth whip around the other direction behind her. Her eyes remain relaxed and intent with slit pupils. Gaze down at the edge passing then back to us. Mouth small and closed, no smile, no anger, no exertion. The camera follows the gold star in a flowing movement. Striking foreshortening. No cut, absolutely no lighting or special effects. Simple graphic cel colors, no smearing. Uniform chroma green background never changing.",
+  "guides": [
+    [
+      7,
+      "v044/keys/silent"
+    ],
+    [
+      13,
+      "v040/keys/pitch"
+    ],
+    [
+      19,
+      "v040/keys/overhang"
+    ],
+    [
+      26,
+      "v001/keys/pass"
+    ]
+  ]
+}
