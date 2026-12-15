@@ -1,0 +1,14 @@
+{
+  "version": "v060",
+  "first": "v013/prints/downbeat",
+  "last": "v014/prints/fall",
+  "frames": 22,
+  "prompt": "A single decisive and fluid sweep of her right hand, turning the crystal sword from diagonal toward straight down. Starting with a large foreshortened white fist on a hilt, track the girl's wrist as she turns her shoulders to the right, back to a profile view of her face. The arm retracts and bends, her elbow dropping back by her side. Her grip is firm, closed white fingers always holding the same hilt high above the guard. One smooth arc. Her long hair flares behind her as her shoulder turns. Properly foreshortened hands. Graphic black and white Japanese hand animation on solid jet black. The bold silhouettes read perfectly. No speed lines or smears, no flashes of light. Retain the simplicity of the original. No new objects, no text.",
+  "guides": [
+    [
+      7,
+      "v060/prints/plunge"
+    ]
+  ],
+  "seed": 60209
+}

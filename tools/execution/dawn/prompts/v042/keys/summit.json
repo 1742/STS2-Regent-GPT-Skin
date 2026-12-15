@@ -1,0 +1,14 @@
+{
+  "name": "v042/keys/summit",
+  "references": [
+    "assets/character/execution/dawn/v007/keys/spiral.png",
+    "assets/character/execution/dawn/v042/keys/azimuth.png",
+    "assets/character/execution/dawn/v041/keys/east.png",
+    "assets/character/execution/dawn/v040/keys/pitch.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "A single finished Japanese anime key animation cel, landscape 16:9. Draw a precise correction frame of reference 1 with an improved FACE. Almost IDENTICAL to image 1, trace its excellent dynamic pose and costume and hair, NO changes to composition or scale at all. The hand holding the blade is still in the lower left, extension of long arm, same starred pale purple crystal with one black star cutout and gold-trimmed dark purple star guard. The far arm reaches out to screen right, same cloak, same fluttering hem and broad waves of hair. Match the proportions and scale exactly and keep the pose. A low camera. Make the character's face match the beautiful face in images 2 and 3 precisely, same raised chin. Include a deliberately distinct little dark rose stroke of her tiny CLOSED lips in plain view, like image 2. A small fine nose that still reads, delicate chin. Open violet eyes watching the sky on the upper right, with little vertical slit pupils and just a spot of light. Relaxed, serene, quietly concentrating. No aggression, no smile, no caricature. One carefully inked black and white interwoven knot and tassel above her visible ear as seen in the first image. A clean cinematic anime cel, clarity and economy of images 2 and 3, sharp solid color fields with hard flat cel shadows, no thick outline or complex detail, no new accessories, no gradients. Keep the stellar lavender glow OFF. Absolutely even flat chroma GREEN #00bf82 behind every gap, no scenery, no effects. No typography, no inset, no border. Only one full composition exactly like image 1, correcting her facial features.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v042/keys/summit.png"
+}

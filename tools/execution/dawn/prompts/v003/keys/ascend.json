@@ -1,0 +1,12 @@
+{
+  "name": "v003/keys/ascend",
+  "references": [
+    "assets/character/execution/dawn/v003/keys/listen.png",
+    "assets/character/execution/dawn/v002/keys/reach.png",
+    "design/character/GPT-望月星逸.png"
+  ],
+  "prompt": "Use case: identity-preserve. The next animation drawing in the exact same close shot as the FIRST cel. One 16:9 anime cel, no typography or panels, solid even green chroma key background in all gaps. Identical graphic simplicity, completely flat matte shapes and one crisp shape of shadow per material. Her head has now tilted BACK, her face angled UP to screen right, a gust from BELOW blowing her silver bangs up and off her eye, the black-and-white tassel streaming far to the left horizontally. Chin high in the air, nose pointed up slightly, right-facing profile, looking UP towards the top right into the light that opened above her. Her single soft lilac eye in profile with the dark narrow vertical oval pupil is OPEN. Very emotional, quiet, absorbed in the wonder of what she sees. Tiny lips now CLOSED, corners level. The wind makes one wisp of pale hair sweep back across her cheek below the eye. Keep the lovely round youthful cheek and little chin. NO anger, no smirking, no grin. The second image shows her head angle and design only (do not include her sword or arms); image 3 for natural, attentive expression only. Keep the exact black and ivory costume of image 1 and 2. Still an extreme TIGHT CLOSEUP on her profile, with the near elf ear on the left side of frame, same single visible near eye at center right, the top of her head and most of her horns outside the upper border. Extract the motion of a gale catching her hair and earring. Keep the entire lit contour very clean, bare green screen without lighting. Do not add any environment, dust, stars, effects, reflections, glows or typography.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v003/keys/ascend.png"
+}

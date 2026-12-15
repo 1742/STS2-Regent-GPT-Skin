@@ -1,0 +1,13 @@
+{
+  "name": "v079/keys/loft",
+  "references": [
+    "assets/character/execution/dawn/v072/keys/benediction.png",
+    "assets/character/execution/dawn/v005/gate/bellow.png",
+    "design/character/v002.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "A new perfectly clean full-body Japanese cel animation KEYFRAME set against pure flat emerald chroma-key green, 16:9 WIDESCREEN. The silver-haired dragon princess from these references is seen from BEHIND and 3/4 to profile, facing SCREEN LEFT, floating. Full figure including two horns, boots, tail and the entire sword visible INSIDE this frame, clear margin all around on green. This is the CONTINUATION of the moment in image ONE, same graceful quiet expression but a wider camera and different pose. Her head is turned to profile, just a glimpse of her left-facing eye, gazing up toward the upper left with a gentle expression of wonder. A strong morning wind blows her luminous long silver hair, ivory shoulder mantle and black panels of her long fluttering dress strongly toward the RIGHT of this drawing in several beautiful bold S curves. Black long-sleeved top, two ivory and lilac striped curling horns, interlaced dark rosette on her temple and same one on the back of the mantle, pale pointed ear, little ivory tassel flying behind. Her dark arrow-ended pale silver dragon tail forms a beautiful long arc trailing to the RIGHT, separate from two pointed short black high heeled boots which dangle close together like a ballerina. Her LEFT arm, empty hand with ivory cuff, is raised delicately out sideways to the LEFT, reaching out and palm up like a bird might land there. Her other arm on SCREEN RIGHT is relaxed straight down, and her right hand holds one slim lavender crystal sword, distinctive golden purple FOUR-pointed STAR cross guard, with long lilac three-part blade pointing diagonally down RIGHT. Keep some empty green between blade and dress hem. Full figure centered, extensive empty breathing space left, subject occupies about 81 percent height. Very precise hands, restrained quiet confident bearing, small waist. Flat blocked minimal two value cel shadows, match the first two drawings' elegant simplicity. No effects, absolutely no birds, no glow, no words, completely flat solid green backdrop. Single character, single sword, one tail.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v079/keys/loft.png"
+}

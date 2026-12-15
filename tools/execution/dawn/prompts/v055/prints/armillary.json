@@ -1,0 +1,11 @@
+{
+  "name": "v055/prints/armillary",
+  "references": [
+    "assets/character/execution/dawn/v001/art/aurora.png",
+    "assets/character/execution/dawn/v015/prints/riven.png"
+  ],
+  "prompt": "Create a new very graphic 16:9 widescreen anime printmaking plate on black. Translate the city from image 1 into black and white ONLY with the bold organic die cut style of image 2. No text. White positive silhouette on an entirely solid black empty sky. The ground forms an infinitely thin straight white hairline edge at y = 85 percent of the frame. Above this ground on the RIGHT is the same elegant city from image one, but rearrange it to concentrate almost everything on the right side of this composition. Rhythmical sequence of aqueduct arches receding into distance, very thin needle-like spires, intricate triangular turrets. The one dominant architectural element is the elegant needle tower crowned by a giant ringed celestial armillary sphere, at x=71% across, on the RIGHT side of frame, very distinctive silhouette all the way to y=12% at top. Very thin filigree lines on the armillary. A few curling shapes of clouds in the contours of the city mass at the bottom only. Leave most of the left side blank solid black. No disc or sun. The base of the picture below the hairline white horizon must be pure black. No reflection. Very legible simplified architectural shapes, no people. Two flat inks pure white and deepest black only. No framing elements or panel edges. No texture, no shading. Think papercut silhouette for a gold foil ornament.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v055/prints/armillary.png"
+}

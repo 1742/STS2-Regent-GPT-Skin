@@ -1,0 +1,12 @@
+{
+  "name": "v095/keys/transfer",
+  "references": [
+    "assets/character/execution/dawn/v072/keys/benediction.png",
+    "assets/character/execution/dawn/v091/keys/descent.png",
+    "assets/character/execution/dawn/v085/keys/reverie.png"
+  ],
+  "prompt": "Create a single new hand-drawn Japanese anime keyframe of this exact original young horned silver haired royal girl. Same super clean cel anime drawing as the three input animation frames, wide 16:9 cinematic framing, perfectly uniform chroma key green #00ff00 backdrop. No gradients in the green, no other subjects, no text, effects, stray lights. Draw the action BETWEEN input 1 and input 3, with input 2 as a guide to face, scale and costume, but solve continuity of both arms correctly. Camera now on her LEFT, medium closeup from the waist up, a perfect side profile facing screen LEFT, head on the right at x=62%, violet eyes gazing up and a hint of soft closed smile. A gentle breeze lifts her white mantle with black circular knot insignia and long, wonderfully graphic locks of pale silver hair to the right, flowing off the frame. Her body has started turning slightly toward the camera. She has lowered her sword. BOTH hands in the drawing, clearly separated. Her LEFT arm, the one closest to the audience with the visible black sleeve extending beneath the white cape, is bent FORWARD across her waist, in the very bottom foreground toward screen left. It ends with a big ivory cuff and the left hand still clasping the purple sword handle. Only a tiny part of the gold star guard at bottom left and purple hilt with lavender crystal pommel, already going DOWN and cropped by lower edge of frame. Her OTHER arm, beyond the torso, is also bent, in a separate clear arc ABOVE the sword, lifting an EMPTY graceful slim relaxed hand toward her collarbone, close to her sternum with natural elegant fingers slightly apart. Bend the wrist so fingertips face right about to touch the white diamond on her chest. Put green space between the two hands, no crossing. Key action: left foreground hand down with sword leaving bottom of the image, empty background hand already lifting into the frame. Keep her ears, tassel, striped horns, EXPRESSION and flat cel shades exactly on model. No props other than one sword hilt.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v095/keys/transfer.png"
+}

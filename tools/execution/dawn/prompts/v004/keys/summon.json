@@ -1,0 +1,13 @@
+{
+  "name": "v004/keys/summon",
+  "references": [
+    "assets/character/execution/dawn/v004/keys/poise.png",
+    "design/character/v002.png",
+    "assets/character/battle/v016/source/idle.png",
+    "assets/character/execution/dawn/v001/keys/coil.png"
+  ],
+  "prompt": "A NEW KEY very precisely matching the FIRST reference original Lord character cel. Match the art and colors of the first, maintain the identical features, two curved horns each banded twice, small ahoge, pointed ear, black ivory braided temple clip and single narrow tassel, outfit and emblem shapes of image 1. Landscape 16:9, background edge-to-edge solid uniform chroma key green #00bf82. Nothing else in background. Beautiful Japanese anime film frame.\nLater in the same continuous floating shot. The camera has DOLLIED BACK to a dynamic waist-up view and she has lifted her chin slightly. She looks down and outward to the LEFT in focus and quiet, her eyes gently open, serene, youthful and attentive, lips closed. Lady stands off-centre on the RIGHT. Her RIGHT arm (on image LEFT) now reaches out into the large empty space to the LEFT of her, extending gracefully like a conductor in front of her. Her right forearm and beautiful slender bare hand are FORESHORTENED coming toward camera, wrist almost level with heart, palm turned DOWN, suspended over an invisible object. Delicately curl and splay her fingers down slightly as if about to grasp a floating object, very natural and precise five fingers, index and middle fingers reaching furthest to the left. A narrow ivory turned cuff at wrist, fitted black sleeve. Her other arm trails back out of shot to the right, ivory shoulder mantle with braided emblem is lifting. Her abundant very pale silver hair surges outward in huge bold locks curving over to the RIGHT and curling through upper right of frame. She has no wings or armor. No magic, NO objects in hand, no sword, no text, not even a sparkle. Clean cel character on green. Crisp two-tone flat planes with minimal ink; no gradients.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v004/keys/summon.png"
+}

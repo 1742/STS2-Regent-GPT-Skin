@@ -1,0 +1,14 @@
+{
+  "version": "v097",
+  "first": "v072/keys/benediction",
+  "last": "v085/keys/reverie",
+  "frames": 39,
+  "prompt": "A quiet wordless moment in a Japanese anime. Her lips stay gently closed in a thin line. A tiny serene smile only in her soft eyes as she watches something far to the left. She turns into the breeze, delicately rests her open right hand on the white shawl at her collarbone. The nearer left arm swings slowly down and carries her long straight crystal sword diagonally down left and out through the lower edge of the frame. The two gestures overlap, each one a smooth unfolding arc. She tilts her chin up and her eyes lift. Long silver tresses rise and stream gracefully to the right behind her in the wind. A single continuous unbroken animation, subtle smooth dolly back from a side view, expressive, delicate, consistent, clean, exquisite and very simple Japanese hand drawn cel animation, perfectly calm solid saturated chroma green screen.",
+  "guides": [
+    [
+      16,
+      "v095/keys/transfer"
+    ]
+  ],
+  "seed": 97021
+}

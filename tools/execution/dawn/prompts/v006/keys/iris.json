@@ -1,0 +1,13 @@
+{
+  "name": "v006/keys/iris",
+  "references": [
+    "assets/character/execution/dawn/v004/keys/summon.png",
+    "design/character/v002.png",
+    "assets/character/execution/dawn/v003/keys/listen.png",
+    "design/character/GPT-望月星逸.png"
+  ],
+  "prompt": "One exquisite EXTREME CLOSEUP of one eye of our original dragon lady. Draw the Japanese anime movie closeup of her NEAR eye from the first frame. Same pale colors, dark sculptural thick upper eyelid and a few graphic lash points tapering upward on the RIGHT, clearly defined large pale lilac iris which contains the signature strong elongated near-black VERTICAL SLIT pupil, consistent with references. Use the second image as the model sheet, the third for simplicity, fourth only for tenderness. Highly specific staging: macro lens, the SINGLE eye runs across the center 54 percent of the entire picture. The iris is looking out at us slightly to the right. The center of the pupil is at the center of the image (50 percent across and 50 percent down). The iris DIAMETER is 44% of picture height. Up above, a sliver of a soft lilac eyebrow. Her gaze is fully open, calm, curious, unflinching, extremely attentive and soft. A simple double-plane violet iris with a very pale moonlit gray lower crescent and two tiny pearl dots of white on one side. Her silver-lilac bangs frame the eye in bold diagonal tapered locks near the edges, a few locks suspended in a breeze. The rest is soft pink ivory face. Flat understated pastel cel animation art from a top modern anime film. Very few clean shapes, confident crisp color fields. NO sky or stars IN THE EYE (will be animated in compositing), no twinkle or magic, no texture, no glitter, no makeup or intricate details, no writing, no gradients. Nothing else behind, skin fills frame. Only one eye in this entire 16:9 landscape composition. No nose or mouth.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v006/keys/iris.png"
+}

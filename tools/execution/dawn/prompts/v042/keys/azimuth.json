@@ -1,0 +1,14 @@
+{
+  "name": "v042/keys/azimuth",
+  "references": [
+    "assets/character/execution/dawn/v041/keys/east.png",
+    "assets/character/execution/dawn/v022/keys/bearing.png",
+    "assets/character/execution/dawn/v041/keys/north.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png",
+    "assets/character/execution/dawn/v007/keys/spiral.png"
+  ],
+  "prompt": "Create a single edge-to-edge landscape 16:9 cel of theatrical anime key animation. This is the next shot of the original anime character from the FIRST reference image. Follow the FIRST sample closely, including beautifully clear face, tiny dark rose lip line and attentive eyes with dark, narrow, vertical oval pupils. The camera is pulling back and slightly lower, to a medium view ending just below her ribcage. Dramatic windswept low view. The arm poses and design are shown in image 2, with these changes. Her right hand and her right elbow at the LEFT of the image are raised HIGHER above her temple. The clenched fist is clearly seen at upper LEFT, holding the purple hilt of one rigid segmented pale violet crystal sword (see image 4) OVERHEAD, blade pointing diagonally UP RIGHT from her raised hand to the TOP of the image, leaving frame near the middle. The blade makes a 34-degree rising line, from the left and out through the top, just skimming her near horn. The four point star-shaped opening is see-through GREEN, guard is a large very simple gold-trimmed purple four-point star as in image 2. Her wrist is clearly seen inside a folded ivory cuff, with a plain fitted black sleeve. Her near eye placed around x=48% y=36%. Her face and gaze tilt up and toward screen RIGHT in unwavering attention. Relaxed sincere small closed mouth clearly visible with dark pink mark as in reference 1 or 3. Keep both eyes clear. Same single black and ivory knot at her near temple on screen LEFT above the tasselled long elf ear. Both horns lightly cropped at the top. Her free arm extends out to screen right, fingertips out of frame. White short mantle with a single black and ivory knot on that shoulder. Dramatic long pale flowing hair and cloak in bold simple strands lifting towards the sky in the wind to screen RIGHT. Very pure cel animation colors, one graphic shadow shape per plane. No allover outlines, no gradients. Match photos 1 and 2 and model details. All background gaps behind her are absolutely flat pure jade chroma GREEN #00bf82. No environment or props other than character and one sword, no effects, no energy, no light, no particles, no extra details. No typography, no panels.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v042/keys/azimuth.png"
+}

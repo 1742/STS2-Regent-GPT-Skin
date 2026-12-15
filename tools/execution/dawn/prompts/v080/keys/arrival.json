@@ -1,0 +1,13 @@
+{
+  "name": "v080/keys/arrival",
+  "references": [
+    "assets/character/execution/dawn/v079/keys/loft.png",
+    "assets/character/execution/dawn/v072/keys/benediction.png",
+    "assets/character/execution/dawn/v005/gate/bellow.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "New animated key pose for this same original anime sequence. A few frames EARLIER than the first drawing: a full figure side shot of the original youthful horned heroine FLOATING IN PLACE, her face is in exact gentle left-facing profile just like in image TWO, soft and intent. Chroma GREEN uniform background as in the first. Entire figure about 84% height in a horizontal 16:9 frame, uncut right to the tips of her feet and horns. Both banded lilac and white ram horns are visible (the far horn at least partly behind her fringe), soft silver hair, tassel, cape, skirt and long pale draconic tail slowly curving behind her to the right with a dark arrowhead. Her black, long-sleeved RIGHT arm on the right side of the picture hangs low at the back holding a single slim lavender sword with gold and purple four pointed star guard EXACTLY like image one, lower the sword point closer to feet. Sword hilt inside her tightly wrapped small hand. Sword tip and boots both in frame. Her other (empty) LEFT hand with ivory cuff rests near her own collarbone as if in a moment of wonder, elbow bent at her waist. A poised relaxed posture, long slim legs and pointed boots together. Camera has shifted a few degrees in front of her. Mimic the first image's beautiful black and ivory outfit exactly. Great care with her small profile face, a straight very slight smile, watchful soft gaze up and to the LEFT. This is one frame of hand drawn Japanese cel animation with solid flat colors, minimal, delicate precise lines, no painted shading. Keep her slim body and tiny delicate head. Pure solid chroma green, one original character. No glow, writing or effects.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v080/keys/arrival.png"
+}

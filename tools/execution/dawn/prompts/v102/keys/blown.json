@@ -1,0 +1,10 @@
+{
+  "name": "v102/keys/blown",
+  "references": [
+    "assets/character/execution/dawn/v102/keys/highwater.png"
+  ],
+  "prompt": "Draw a single new action frame of the same independent ANIMATION EFFECT plate on solid uniform bright GREEN chroma background. The supplied cel was the wave curling in on itself. This new cel shows a huge explosion of whitewater bursting and shearing OUTWARDS. A Japanese feature anime effects animator's really powerful extreme with elongated angular tapered spears of spray. Several different sizes like the feathers on the wing of a giant bird. It rips diagonally upwards and flies off the sides of the image with a huge momentum, still flung from the one same point at x50%, y87%. No inward curl. The tips all point OUT towards the outside of the frame, up-left and up-right. Get as far as possible away from regular smooth curves. Sharp, wild and asymmetrical, some very long and some very short. A powerful 2D hand-drawn shock wave. Elegant, clean, lots of negative space through the middle and between channels of foam. The longest white stream of light reaches far above the others on the right. Some flying offshoots as the wave breaks into long, long drops. Only the water splash, with the same 3 cel colors as in the reference. No lines, no lights, no particles, no sun, no halo, no text, no scene. Very wide 16:9 frame. Green margins at top and bottom. The entire middle between the two branching plumes is empty green all the way down to the point where the spray meets.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v102/keys/blown.png"
+}

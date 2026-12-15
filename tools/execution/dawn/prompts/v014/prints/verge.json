@@ -1,0 +1,12 @@
+{
+  "name": "v014/prints/verge",
+  "references": [
+    "assets/character/execution/dawn/v013/prints/downbeat.png",
+    "assets/character/execution/dawn/v003/keys/listen.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "One beautiful original black and white animation drawing on a 16:9 landscape screen, extreme macro of our girl from reference 1. Face turned toward the RIGHT and tilted down with the camera very close almost level with the edge of one eye. See references 2 and 3 for character model only. HER SOFT SINGLE VIOLET DRAGON EYE (here in black and white) MUST BE ENORMOUS with a single fine vertical slitted oval pupil. Very serious, focused, tender and young, relaxed brow, as if watching the last drop of rain fall. Show ONLY the ONE eye, with her long elegant eyelash sweeping up at its left corner, slightly raised upper eyelid. The IRIS is a tilted circle, its center at the exact center of this composition, height two thirds of the entire image height. Clear pure black ink pupil. Create an inner halo by engraving tapered sunray marks along the rim of the iris. A single tiny star glints in it. Her long silver bangs in a few abstract sharp white strands swing across the top right. Dramatic shapes of shadow and white paper light. Close enough that the nose, ears, eyebrows, mouth and other eye are all completely cut off at edges. Art direction is like reference 1, extremely flat, large simple ink shapes in a striking Japanese woodcut, a few small engraved lines in the iris, razor sharp linework, striking beautiful solid blacks and pure white blanks. TWO inks only. No background, color, gray or texture wash. No sword, glasses, text, collage, panel layout or logo.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v014/prints/verge.png"
+}

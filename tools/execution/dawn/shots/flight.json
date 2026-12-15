@@ -1,0 +1,14 @@
+{
+  "version": "v005",
+  "first": "v001/keys/pass",
+  "last": "v002/keys/reach",
+  "frames": 39,
+  "prompt": "An unbroken 2D hand drawn anime film shot in ultra-slow motion from a low angle. The camera grazes the girl's foreshortened right hand, then arcs around her shoulder. Her fist travels to screen right and away from the lens, moving up as she unfurls her shoulder on the follow through of one sweeping horizontal magical gesture. The lavender crystal sword she holds turns, the blade rises gracefully from the bottom on the right through horizontal and then up to screen upper right. Great perspective and gentle change of angle. She follows with her chin, looking forward slightly up with her steady attentive eyes. Very long wavy silver hair, skirt and far forearm follow the turn in the updraft, streaming towards screen left. One continuous arc and a very smooth deceleration, one sword, one gold star guard, one hand. Pure chroma green behind the character, no flashes, no particles or motion trails. Clean flat cel shapes, closed mouth, gentle solemn expression.",
+  "guides": [
+    [
+      10,
+      "v005/keys/skim"
+    ]
+  ],
+  "seed": 80395
+}

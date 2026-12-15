@@ -1,0 +1,13 @@
+{
+  "name": "v002/keys/suspension",
+  "references": [
+    "assets/character/execution/dawn/v002/keys/reach.png",
+    "design/character/v002.png",
+    "assets/character/battle/v016/source/idle.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "Draw a matching cel for our Japanese anime film, the instant after pose one. The camera has flown in a long arc to BEHIND her and much farther away. Extremely clean flat cel style of picture one. Landscape 16:9, pure uniform solid chroma GREEN background (#00bf82) covering the whole frame. No sky or light effects or particles or text. Model sheet two and full body three are for her outfit, slim body proportions, long tail and horns, fourth reference is her one magical sword.\nOne gorgeous iconic FULL BODY SILHOUETTE of Lord floating completely weightlessly, BACK TO THE CAMERA, head looking slightly toward screen RIGHT, chin tipped up at the heavens. She is a lean graceful young grown dragon woman dressed in our precise monochrome formal court dress. She faces away from us. Small face, upright curved striped horns, elf ears. Her thick silver hair in a few enormous beautiful rolling ribbons is swept away from her back towards the LEFT, uncovering her black high collar. Her RIGHT arm reaches out and upward fully extended to the RIGHT as in frame 1. Slim black sleeve, broad ivory cuff at the wrist. One bare closed right hand grasps the purple handle of the straight long lavender sword with the golden four-pointed star guard. Its blade points to 2 o'clock, two thin diagonal gaps and a green four-point star cutout in it, as reference one. Her other arm floats back and down on the left with relaxed open fingertips. Ivory cape over that left shoulder lifting in the wind. Long, layered angular ivory coat-skirt with an ink-black star lining flying high to the left, an elegant pale long segmented dragon tail peeking out, tapering and curling back toward the left. Toes pointed down in dark heeled ankle boots with silver trim and diamond motif. Legs together, one knee bent lightly behind. Both feet clearly off ground. Maintain the quiet poise of a dancer. Place her BODY centered just left of center, x=44%, with head y=25%, her whole figure from horns to feet inside the frame with generous green margins on all four sides. Sword tip well within frame. Large crisp soft-color shapes, one flat shape of lilac shadow per material. No wings, no floating objects, no motion streaks. Do not draw any landscape. Make a clean cutout silhouette against pure even green, no cast shadow.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v002/keys/suspension.png"
+}

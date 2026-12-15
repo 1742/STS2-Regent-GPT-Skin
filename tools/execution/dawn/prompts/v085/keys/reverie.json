@@ -1,0 +1,13 @@
+{
+  "name": "v085/keys/reverie",
+  "references": [
+    "assets/character/execution/dawn/v072/keys/benediction.png",
+    "assets/character/execution/dawn/v080/keys/arrival.png",
+    "assets/character/execution/dawn/v079/keys/loft.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "A new BETWEEN key drawing from the same hand-drawn Japanese animation. One clean WIDESCREEN 16:9 horizontal frame on solid emerald chroma green. The character from image ONE has turned her upper body towards the camera a bit and looks up to the LEFT, in the EXACT posture of image TWO. Medium close-up waist shot. Camera pulled back just far enough to show both striped horns, top of her head, one black-sleeved arm with a single white cuff, its graceful relaxed slender hand held close and lightly touching her own collarbone. Her OTHER arm has lowered offscreen, below frame with its hand and the entire sword out of view. Her entire lower body is cropped away too. No sword or other props. Pose and placement halfway in between images 1 and 2. The center of her face is at 53% across from the left edge and just above the upper third. Keep the youthful left-facing profile, very slight quiet smile, lovely small nose, chin, very clean delineated eye with vertical pupil, temple knot pin, elf ear, windblown tassel and luminous silver locks of image ONE, the elegant white overlapped shoulder cape with black knot emblem and the black turtleneck of image TWO. Both striped lilac and ivory horns, one partly behind the other. The long hair and mantle trail to the RIGHT in a continuous wind. Keep empty breathing room ahead of her on the left. Gorgeous authentic precise simplified Japanese anime cel style, minimal two values of shading, no gradients, no texture. Chroma green background perfectly flat and unbroken. No other person, no bird, no props, no shadow, no effects, no typography or watermarks.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v085/keys/reverie.png"
+}

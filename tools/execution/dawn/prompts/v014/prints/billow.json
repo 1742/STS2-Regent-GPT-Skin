@@ -1,0 +1,10 @@
+{
+  "name": "v014/prints/billow",
+  "references": [
+    "assets/character/execution/dawn/v013/prints/breach.png"
+  ],
+  "prompt": "An original very wide 16:9 landscape Japanese theatrical anime animation impact drawing. Image 1 is one frame of our film. This is the next event, as the point of the light reflects up and the sky FALLS THROUGH the surface of the water. No actual sword left at all. Only an immense ABRUPT SPIKE of white light reflected on an illustrative sea of solid black ink. The center of the image at 50% width and 56% height is the point of impact. A vertical flash-shaped WHITE COLUMN, breaking a black mirror sea precisely in two, hangs between a matching inverted wave at the top edge and wave at bottom, like two great frozen splashes pulled apart. Mythic scale. A lot of empty solid black around this one incandescent pillar. In the bottom half the ocean SHOOTS UP in two gigantic asymmetrical white cresting sheets like two iridescent swept-back horns or the half-open petals of a flower, water in thin angular ribbons and a few diamond drops; the side edges dissolve into a few long horizontal bright strokes on a dark reflective surface. Camera at water level. Emphasize dynamic arcs, staccato slashes and sharp glints and angular tapering shapes. The center should be OPEN and simple, so a dark silhouette can be added later. Bold clean cel animation cut paper negative space. Absolutely TWO TONES, pure BLACK and pure WHITE. No characters or actual horns, no gray, no color, no texture, no gradation, no text, logos or border, no split screen. More graphic than realistic. A powerful striking legible abstract composition meant to be seen in 4 frames.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v014/prints/billow.png"
+}

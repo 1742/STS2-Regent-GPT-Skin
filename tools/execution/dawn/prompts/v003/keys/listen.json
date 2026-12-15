@@ -1,0 +1,12 @@
+{
+  "name": "v003/keys/listen",
+  "references": [
+    "assets/character/execution/dawn/v002/keys/reach.png",
+    "design/character/v002.png",
+    "design/character/GPT-望月星逸.png"
+  ],
+  "prompt": "Identity-preserve. Cut in very, very close on the face of Lord from our animation cel ONE. The cut is complete. She notices an unexpected light from FAR BELOW. She is suspended in midair. Draw her face in exquisite right facing side profile from the collarbone up, her chin just dipping and her one beautiful open soft lavender eye with a narrow vertical dark oval pupil directed down-right in wonder, gently parted lips. Keep a very youthful, tender but serious, relaxed expression of complete attention. Show skin and eyelashes vividly, simple graphic wet eye shine, a clean little nose. Emphasize the emotion with a bold and very cinematic profile silhouette. No frown, no smile, no speech. Her eye should be just right of center. The slender pointed ear and ONE swinging long white black-tipped tassel are at the left of her cheek, hints of the base of her ringed horn at the upper left, tip of horn and crown of head far ABOVE the crop. Long rolling silver hair is still streaming behind her towards the left. A few soft locks fall close to her lashes. End the composition at her black high collar with silver diamond, far too close for any hands, sword or arms in frame. Use the first image for her features, costume and the exact proportion of her chubby cheek, pointed chin and pupil, the second as the original flat color reference, the third only for her natural soft gaze. Keep her VERY simple minimally outlined cel treatment, ONE delicate angular lilac shadow on each material, large clean flat areas, gentle peach skin and darker eyelashes, cinematic feature anime. No gradations, texture, decorative marks, highlights or special lighting. Uniform green chroma background in every gap (#00bf82) - we are lighting it in post. One widescreen frame landscape 16:9 without text or borders.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v003/keys/listen.png"
+}

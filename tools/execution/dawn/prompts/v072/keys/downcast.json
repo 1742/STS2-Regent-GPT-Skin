@@ -1,0 +1,14 @@
+{
+  "name": "v072/keys/downcast",
+  "references": [
+    "assets/character/execution/dawn/v060/keys/solace.png",
+    "assets/character/execution/dawn/v064/keys/calm.png",
+    "design/character/GPT-望月星逸.png",
+    "design/character/v002.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "Draw the next acting key of the original young woman Lord, clean exquisite Japanese 2D cel, a single 16:9 horizontal film frame filled edge to edge with pure solid chroma green (#00bc82) behind her. First reference is the previous key, keep its EXACT screen composition, sword angle, clothing and size. Her hand still holds the ceremonial sword over her near shoulder, the tip still toward bottom left. The crystal sections are light lavender with two diagonal gaps, the clear four-point cutout centered at 49% width 76% height, gold and violet four point guard at 55% width 72% height, correctly articulated gripping fingers with white cuff just to the right. Keep her knotted rosette and tassel, pointed ear, white curling horns with deep black bases, soft round wisp of hair.\nChange only the following action. She turns further toward SCREEN LEFT to a tender three-quarter profile, head lowered by a few degrees. Her eyes OPEN, lowered to look directly at the little hole in her sword just to the LEFT of her own hand. The weight and tenderness of a young girl seeing the very first sign of spring. Soft and gentle interest, sincere, quiet, attentive. Relaxed eyebrows, short fine closed lips, youthful proportions, pale lilac irises with crisp black vertical slit pupils filigree thin, one tiny white glint, smooth pale skin with simple cel shadows. The long pale hair is now gently falling down and flowing behind her to SCREEN RIGHT. Be very spare with the number of locks. Beautiful clean silhouettes in the graphic style of the first reference. Leave the whole screen left above the blade empty green and still. No new props, no bird, no effects, no gradients, no glows, no text or captions, solid chroma background only.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v072/keys/downcast.png"
+}

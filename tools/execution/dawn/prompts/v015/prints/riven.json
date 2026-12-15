@@ -1,0 +1,11 @@
+{
+  "name": "v015/prints/riven",
+  "references": [
+    "assets/character/execution/dawn/v013/prints/breach.png",
+    "assets/character/execution/dawn/v014/prints/billow.png"
+  ],
+  "prompt": "One spectacular, very wide (16:9) original theatrical anime impact drawing, one frame AFTER the celestial blast in image 2. This is a very different pose of the WATER, highly dynamic and almost abstract. An immense wave of broken OBSIDIAN, like a breaking sea of big angular chunks of glass and dark plumes of ink, being hurled OUTWARD in a wide CRESCENT to both edges of the frame, up from a point at the exact center. A huge, almost blinding BLANK WHITE horizontal chasm cuts through the center of the picture from side to side opening up like an eye through black sheets of water. Within the empty white chasm only ONE needle-thin black vertical calligraphic cut in the exact center. Debris limited to the outer edges, broken away in strongly defined flat triangles and paper-thin shavings. ABSTRACT perspective and sharply tapering shapes converging on the impact point for staggering speed. Aim for wild swirling fluid feeling, sweeping arcs, total visual impact. Extreme two colors ONLY flat deep black shapes on snow white paper in the style of a Japanese woodcut. The entire canvas is a single cut-paper print. No people, no architecture or objects, text, gradients, signatures, borders, grayscale, panels, rays of light, star shapes or titles.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v015/prints/riven.png"
+}

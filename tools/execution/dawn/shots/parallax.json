@@ -1,0 +1,18 @@
+{
+  "version": "v019",
+  "first": "v001/keys/coil",
+  "last": "v005/keys/skim",
+  "frames": 39,
+  "prompt": "An elegant unbroken sweeping anime camera shot of the same young woman. Her bare right hand firmly clenched around the purple handle carries the huge four-pointed purple gold star guard of one crystal sword from lower left, across the bottom of the frame very near to the lens and out to screen right. A swift single fluid turn of her right shoulder toward the viewer. The camera cranes up close to follow the star guard and her knuckles, breathtaking foreshortening. Her left hand and arm trail back. Flowing silver hair and mantle rise and billow upward. The girl herself stays serenely focused, lips closed, violet eyes open at all times. One single continuous motion. No cuts. No flashes, effects or white streaks. The background remains solid green chroma key at all times even through hair. Clean flat color hand drawn anime art. No speed lines or glowing objects.",
+  "guides": [
+    [
+      14,
+      "v019/keys/lens"
+    ],
+    [
+      28,
+      "v001/keys/pass"
+    ]
+  ],
+  "seed": 71864
+}

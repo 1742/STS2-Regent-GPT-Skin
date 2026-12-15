@@ -1,0 +1,12 @@
+{
+  "name": "v091/keys/descent",
+  "references": [
+    "assets/character/execution/dawn/v072/keys/benediction.png",
+    "assets/character/execution/dawn/v085/keys/reverie.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "An IN-BETWEEN anime cel drawing between the two reference poses. Wide 16:9 green screen frame. A very specific moment. The character of reference ONE has ONLY JUST started to turn toward us, her gaze still slightly upward to the left, her calm quiet smile and left-facing profile exactly like reference ONE. Her right hand still grips the sword but has now moved down to WAIST height, BELOW her chest, at 54% across and 91% down the frame, partly cropped by bottom edge. Keep the exact position and size of her fist as in image ONE but lower it. The straight, slim lavender blade follows the hand DOWN almost completely OUT of the frame to the BOTTOM LEFT. The sword grip, fist, gold and purple four-pointed guard and just the start of the crystal blade visible low in the picture right at the BOTTOM only. Only a tiny part of the actual blade visible, pointing down-left. Her other hand is still offscreen. Clear space in front of her face. Mild gust lifts her silver hair and ribbon of her ivory mantle toward the right, beautiful fluttering tassel, black knot pin, ivory and lilac striped horns, pointed elf ear. The framing has widened just a little from reference one and her shoulder is no longer so high. Precise grip and fingers. Keep her slim, graceful, youthful. Clean and minimal flat colored Japanese animation cel, single drawing, no glow or effects. Absolutely even bright green background to the edges. No other objects. No text, no panels, no borders.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v091/keys/descent.png"
+}

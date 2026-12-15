@@ -13744,6 +13744,2732 @@
           "sha256": "9fdc68e91e81c48f821b85796160f962b80a639e7f27b00d5acbd56ee8322279"
         }
       ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v001",
+      "status": "study",
+      "source": "《碎星开天》· 扭身出剑、首尾与过镜引导、双层天空。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v001/SHA256SUMS.txt",
+          "sha256": "ef0ee726fe7ae1da2f035c26c63e981c3ed65d42fde53bf53ea780751f4f407b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v002",
+      "status": "study",
+      "source": "《碎星开天》· 举剑近景、横掠和收势初拍。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v002/SHA256SUMS.txt",
+          "sha256": "3a774368ed4b17dce4f64adaa5154ba30faeb1b8b68a3057cc7cb5eca415012a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v003",
+      "status": "study",
+      "source": "《碎星开天》· 迎光的侧脸与四秒出剑试剪。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v002"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v003/SHA256SUMS.txt",
+          "sha256": "7a09a0e07f78b75a646df9d81b9aa565ab3799310d322f8c7f2c33bb5ef0963b"
+        },
+        {
+          "path": "assets/character/execution/dawn/v003/gesture/preview.mp4",
+          "sha256": "961113561196314f2e9803e810ee9e7ecfea22f9a210ca28bd358c81dc2aef6d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v004",
+      "status": "study",
+      "source": "《碎星开天》· 镜湖离水与抬手召星。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v002",
+        "character.execution.dawn@v003"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v004/SHA256SUMS.txt",
+          "sha256": "9e7f5f61cb6fe45f69816ac0536cafeaeb52baed0ddee748e9dfa7e1a12bfbb5"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v005",
+      "status": "study",
+      "source": "《碎星开天》· 补拍横剑与受风的背影。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v002"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v005/SHA256SUMS.txt",
+          "sha256": "977aa1d9935485d284bbb5971da138846606511ab243a33cda9065dd251a5681"
+        },
+        {
+          "path": "assets/character/execution/dawn/v005/gesture/preview.mp4",
+          "sha256": "c22f4c59c58dc06c17f13b58ec23fa721125145719d17549d4f14a95dacf819a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v006",
+      "status": "study",
+      "source": "《碎星开天》· 接柄合指与星孔睁眼。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v003",
+        "character.execution.dawn@v004",
+        "character.execution.dawn@v005"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v006/SHA256SUMS.txt",
+          "sha256": "b650da0d5659dedbde1b2e742cfc8db6b40b58f721ad46820648a7623d5101ac"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v007",
+      "status": "study",
+      "source": "《碎星开天》· 蓄力姿态与城外天穹。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v004",
+        "character.execution.dawn@v006"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v007/SHA256SUMS.txt",
+          "sha256": "a293ffb1a2b020f99ed796b297d9b46880e98c9abf4ea16bbdb9aa73411bcdd6"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v008",
+      "status": "study",
+      "source": "《碎星开天》· 回眸、结算待机与晨光。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v002",
+        "character.execution.dawn@v003",
+        "character.execution.dawn@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v008/SHA256SUMS.txt",
+          "sha256": "9a9b19f4f4fc5033e7dc7781da5744ed278cf4ce266cec844b8debece15a7008"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v009",
+      "status": "study",
+      "source": "《碎星开天》· 挥剑和开天时差试剪。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v009/SHA256SUMS.txt",
+          "sha256": "c517f05aae65c1f3011885e0ba70254ba5bcb6e400466656c0f3fa095489712e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v010",
+      "status": "study",
+      "source": "《碎星开天》· 剑身星孔和目光匹配。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v010/SHA256SUMS.txt",
+          "sha256": "c32d61d040c39f16e3c74ae648470c03b0b7121fb63d139c9062971d697d54aa"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v011",
+      "status": "study",
+      "source": "《碎星开天》· 战场换景、镜湖和召回。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v011/SHA256SUMS.txt",
+          "sha256": "a650d3fb6963a951465e2c071a1402d2be0ef221ef90383da0bbd165df69a2b2"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v012",
+      "status": "study",
+      "source": "《碎星开天》· 战场换景、镜湖和召回。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v012/SHA256SUMS.txt",
+          "sha256": "021ddb1a8aa820c34f21e5c7c8d6df4aa7419b4b59e760e6b18af793fb57bd98"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v013",
+      "status": "study",
+      "source": "《碎星开天》· 版画命中原画与粗剪。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v002",
+        "character.execution.dawn@v003",
+        "character.execution.dawn@v007"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v013/SHA256SUMS.txt",
+          "sha256": "93fbbb84e8b66ffb3cc1d379f3ea70e458564b764d3b23c8cc69cf8ce2d5031c"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v014",
+      "status": "study",
+      "source": "《碎星开天》· 版画命中原画与粗剪。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v003",
+        "character.execution.dawn@v006",
+        "character.execution.dawn@v007",
+        "character.execution.dawn@v013"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v014/SHA256SUMS.txt",
+          "sha256": "f855ad5dd9cded95dfb10624bc66b83706acff49b71ba5e35bcb5530fe665051"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v015",
+      "status": "study",
+      "source": "《碎星开天》· 套印与第一条人物贯通剪辑。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v002",
+        "character.execution.dawn@v008",
+        "character.execution.dawn@v013",
+        "character.execution.dawn@v014"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v015/SHA256SUMS.txt",
+          "sha256": "2b094f40e3554ee063fa4bb8a60d1c9459a9199f2a67794525a594cc2d16588c"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v016",
+      "status": "study",
+      "source": "《碎星开天》· 命中收腕、回身与卡面印版。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v008",
+        "character.execution.dawn@v013",
+        "character.execution.dawn@v014",
+        "character.execution.dawn@v015"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v016/SHA256SUMS.txt",
+          "sha256": "68305e8742ae296b7499ecebbfb4253498b0cddbd1b47526f333d47c249c5e56"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v017",
+      "status": "study",
+      "source": "《碎星开天》· 动态卡框、敌影套印和回眸构图。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v017/SHA256SUMS.txt",
+          "sha256": "c24ee41060fd6cf87789ba2c9bb73ed0e70ff68c368ba325861896176f994edd"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v018",
+      "status": "study",
+      "source": "《碎星开天》· 回眸循环、主体替换和星孔退场。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v018/SHA256SUMS.txt",
+          "sha256": "41eb09e805f832616e529f9ced8e16527bd4295daa3d207627463ff476bb10f2"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v019",
+      "status": "study",
+      "source": "《碎星开天》· 撤剑、眼神和蓄势机位。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v005"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v019/SHA256SUMS.txt",
+          "sha256": "2b039796168e1598d1c59190879da48b47e2667e70cba673c12c3b1e0930664a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v020",
+      "status": "study",
+      "source": "《碎星开天》· 撤剑、眼神和蓄势机位。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v020/SHA256SUMS.txt",
+          "sha256": "f0e7216390d32ac75afa819b625b1df4a04d8dc3eaec07c0270981093f88240a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v021",
+      "status": "study",
+      "source": "《碎星开天》· 独立 Godot 预览与临时结算。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v005",
+        "character.execution.dawn@v019"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v021/SHA256SUMS.txt",
+          "sha256": "879ebca2da779ff435d60604bcefdcdc4dfb8f37234c110ab7df0775052e6814"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v022",
+      "status": "study",
+      "source": "《碎星开天》· 转肩补拍、剪接与第一轮配乐。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v006",
+        "character.execution.dawn@v007"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v022/SHA256SUMS.txt",
+          "sha256": "6c0ca33cce210cc57ed1abfa8116ac9f6c45ff1533558d86591af93265311589"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v023",
+      "status": "study",
+      "source": "《碎星开天》· 转肩补拍、剪接与第一轮配乐。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v023/SHA256SUMS.txt",
+          "sha256": "4d1c1f1ecb9f0043402191c62c142288077008dda9c927a207c191b6f2ef30bf"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v024",
+      "status": "study",
+      "source": "《碎星开天》· 转肩补拍、剪接与第一轮配乐。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v024/SHA256SUMS.txt",
+          "sha256": "d779c24aeaa3e9daf00fda9c76db13fabe311e32c22e582b7012362021bc1d66"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v025",
+      "status": "study",
+      "source": "《碎星开天》· 第一版带声全片和独立交互合验。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v005",
+        "character.execution.dawn@v006",
+        "character.execution.dawn@v007",
+        "character.execution.dawn@v008",
+        "character.execution.dawn@v011",
+        "character.execution.dawn@v016",
+        "character.execution.dawn@v017",
+        "character.execution.dawn@v019",
+        "character.execution.dawn@v021",
+        "character.execution.dawn@v022",
+        "character.execution.dawn@v024"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v025/SHA256SUMS.txt",
+          "sha256": "e1a421cc3264ea8aefea2f57f786dcc763a582583278e648a21d4b5d20f8ed83"
+        },
+        {
+          "path": "assets/character/execution/dawn/v025/print/film.mp4",
+          "sha256": "88587be2d85b215c1e1f405af41d7b31d04e54432e6103b202dee705e86b1873"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v026",
+      "status": "study",
+      "source": "《碎星开天》· 裂边厚度与缝内王城。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v026/SHA256SUMS.txt",
+          "sha256": "6c3cf2d96a06b3802eb8b3d163b7928f83d0777f087e68c2ec230308c35c031a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v027",
+      "status": "study",
+      "source": "《碎星开天》· 裂边厚度与缝内王城。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v027/SHA256SUMS.txt",
+          "sha256": "b80d37c5b3159eb7eddc9fb944dd39dfe1dff4c1fbc4e54d4f8873fe1257ef78"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v028",
+      "status": "study",
+      "source": "《碎星开天》· 翻印回身的连续表演。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v015"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v028/SHA256SUMS.txt",
+          "sha256": "682869ebdc8b8356553fb5a05c09e30a5aabe6b58b19372efe90275a7cd2754b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v029",
+      "status": "study",
+      "source": "《碎星开天》· 裂隙采光与水面反照。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v029/SHA256SUMS.txt",
+          "sha256": "37c41870abc0706e08012f6634fc007d5c1fa394f452593131af7761e836d028"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v030",
+      "status": "study",
+      "source": "《碎星开天》· 裂隙采光与水面反照。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v030/SHA256SUMS.txt",
+          "sha256": "c7c3f99c330557bb8c5984719af6dc053f99d5e82c3c2b124f31dd927d7e58eb"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v031",
+      "status": "study",
+      "source": "《碎星开天》· 白纸推近与回头衔接。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v031/SHA256SUMS.txt",
+          "sha256": "0592b97d4a461877c97d3dff2c1773d46163ef991fa471e204e372b7501560a7"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v032",
+      "status": "study",
+      "source": "《碎星开天》· 水珠、指尖和视线补拍。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v004"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v032/SHA256SUMS.txt",
+          "sha256": "4f35bc06c8215e298e41fdc6830753b1c485524e45f0817c1c30ef3484e7a4b7"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v033",
+      "status": "study",
+      "source": "《碎星开天》· 水珠、指尖和视线补拍。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v004",
+        "character.execution.dawn@v007"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v033/SHA256SUMS.txt",
+          "sha256": "438316ad35f8677ca74ed23fa43882774450f670826837ec805d180b2f63ba9d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v034",
+      "status": "study",
+      "source": "《碎星开天》· 握柄、收指和剑前闭眼。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v006"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v034/SHA256SUMS.txt",
+          "sha256": "aef026141f9792aebaad58c03180a6b24bf0a4a26b84caa3b48c3611b4248519"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v035",
+      "status": "study",
+      "source": "《碎星开天》· 握柄、收指和剑前闭眼。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v004",
+        "character.execution.dawn@v007",
+        "character.execution.dawn@v033"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v035/SHA256SUMS.txt",
+          "sha256": "63e09bdd417e64b25f765f97286c4c545f1a2eb98a4b3bbab48edd64045e2443"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v036",
+      "status": "study",
+      "source": "《碎星开天》· 瞳孔与星光过门。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v036/SHA256SUMS.txt",
+          "sha256": "13df774f4cbbb25ee0572cd7e4d7d356719383c6c8d86346007cbd3a3ba33e76"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v037",
+      "status": "study",
+      "source": "《碎星开天》· 瞳孔与星光过门。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v037/SHA256SUMS.txt",
+          "sha256": "ff39965c3e9217d1d5836c81913bbb78b51592cbe3120d2bb279d9c033a3ef0b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v038",
+      "status": "study",
+      "source": "《碎星开天》· 水滴沿手指推进。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v038/SHA256SUMS.txt",
+          "sha256": "43a0e11fb4b0016d1bca643b694a8b6c95ecd42cafc4520b4f20dc6c7d053026"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v039",
+      "status": "study",
+      "source": "《碎星开天》· 水滴沿手指推进。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v039/SHA256SUMS.txt",
+          "sha256": "b0b679bbf7f7838a90b14fe0a9827b5736c7eee25476acc5c36e7e48d987f247"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v040",
+      "status": "study",
+      "source": "《碎星开天》· 剑锋近镜、手的透视与速度。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v005",
+        "character.execution.dawn@v019",
+        "character.execution.dawn@v021",
+        "character.execution.dawn@v032"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v040/SHA256SUMS.txt",
+          "sha256": "d5d895674ee764b49c1870d38172dc0123be78e69055ff91176c829539d88191"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v041",
+      "status": "study",
+      "source": "《碎星开天》· 从眼睛退出星孔到举剑。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v022",
+        "character.execution.dawn@v032",
+        "character.execution.dawn@v040"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v041/SHA256SUMS.txt",
+          "sha256": "988d6b145525af7929eb4397a78a600c626b90b5cdf6cd8d535347afc6084736"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v042",
+      "status": "study",
+      "source": "《碎星开天》· 过头挥剑、转肩和衣袖连贯性。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v007",
+        "character.execution.dawn@v022",
+        "character.execution.dawn@v040",
+        "character.execution.dawn@v041"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v042/SHA256SUMS.txt",
+          "sha256": "4ad46dac8ec110b37a4309258701ebbc032137bef00c517d426b630c56ececfb"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v043",
+      "status": "study",
+      "source": "《碎星开天》· 过头挥剑、转肩和衣袖连贯性。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v022",
+        "character.execution.dawn@v041",
+        "character.execution.dawn@v042"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v043/SHA256SUMS.txt",
+          "sha256": "81744b0854145b1bafa74dcb7ae94517320b33bc3b3efd417e2e2dcc97fe42d3"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v044",
+      "status": "study",
+      "source": "《碎星开天》· 肩背停顿、呼吸和光线强度。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v040",
+        "character.execution.dawn@v041",
+        "character.execution.dawn@v042"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v044/SHA256SUMS.txt",
+          "sha256": "7b61cf06dd26126d21256a4f7a36e9e86f35ed9df9725bab1b1af34dc5b52c3d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v045",
+      "status": "study",
+      "source": "《碎星开天》· 把星孔接回蓄势手臂。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v041",
+        "character.execution.dawn@v042",
+        "character.execution.dawn@v043"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v045/SHA256SUMS.txt",
+          "sha256": "2a4ce33970eeb0933bc834d94d76ec20dc144cd865ffc209da5cd2e2b7253147"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v046",
+      "status": "study",
+      "source": "《碎星开天》· 剑光轨迹与天裂起点。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v046/SHA256SUMS.txt",
+          "sha256": "b43e4ff9dbea640248bacff87c5a873b4dcb1f33975f5c1a9d5e8f529bef8410"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v047",
+      "status": "study",
+      "source": "《碎星开天》· 星轨、侧光和天幕纵深。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v047/SHA256SUMS.txt",
+          "sha256": "1967842a0888cea26075a0135b21852212f04d3c75901ab75f133726ce0f0af4"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v048",
+      "status": "study",
+      "source": "《碎星开天》· 星轨、侧光和天幕纵深。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v048/SHA256SUMS.txt",
+          "sha256": "e61d4ec30e1a74d67ac74e22eb67bd9f663a50c65f2a859570cb8e9e7908ed9f"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v049",
+      "status": "study",
+      "source": "《碎星开天》· 星轨、侧光和天幕纵深。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v049/SHA256SUMS.txt",
+          "sha256": "c43fdcc7ed356d1f04380bf0b7ea43d168c8e67f6dae5d490e3b7740be4d83eb"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v050",
+      "status": "study",
+      "source": "《碎星开天》· 挥剑末端侧身、远景和迎光特写。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v002",
+        "character.execution.dawn@v003"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v050/SHA256SUMS.txt",
+          "sha256": "5f4e4456eca8ffb7688c85ecc302fbedaa6b8fbd777d8a3f1bdabeac52816aa1"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v051",
+      "status": "study",
+      "source": "《碎星开天》· 挥剑末端侧身、远景和迎光特写。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v002",
+        "character.execution.dawn@v050"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v051/SHA256SUMS.txt",
+          "sha256": "4e23490b32e23c1f62b4390707eec019938a557395100cc2cbadf417112ea51d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v052",
+      "status": "study",
+      "source": "《碎星开天》· 挥剑末端侧身、远景和迎光特写。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v052/SHA256SUMS.txt",
+          "sha256": "76dc4fa751d1eb86c5ad862c1e8d67f75c277dd03a79ee0d797e3cf65520ed13"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v053",
+      "status": "study",
+      "source": "《碎星开天》· 剑尖反光与衣发轮廓。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v053/SHA256SUMS.txt",
+          "sha256": "dc333dca8105dd2878ee134d6d0d26f6bdac738e77afc7d159c698b3fade55ae"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v054",
+      "status": "study",
+      "source": "《碎星开天》· 剑尖反光与衣发轮廓。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v054/SHA256SUMS.txt",
+          "sha256": "208b4cc3f159d7c9fda9bc96a6f5a4f30ae7a76e46c4dd2b2738b020ca06101a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v055",
+      "status": "study",
+      "source": "《碎星开天》· 铜版睁眼、城池和倒影先斩。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001",
+        "character.execution.dawn@v003",
+        "character.execution.dawn@v014",
+        "character.execution.dawn@v015",
+        "character.execution.dawn@v050"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v055/SHA256SUMS.txt",
+          "sha256": "c96c96bc686104fec257b03acecc955b4aca310fb177dc3fdd9ac19f454dd940"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v056",
+      "status": "study",
+      "source": "《碎星开天》· 铜版睁眼、城池和倒影先斩。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v056/SHA256SUMS.txt",
+          "sha256": "dfc1d14c682529495e49b9242dde4615196cd2e1fc7ac0332801eab544488eff"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v057",
+      "status": "study",
+      "source": "《碎星开天》· 铜版睁眼、城池和倒影先斩。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v057/SHA256SUMS.txt",
+          "sha256": "6895429a7001125aa2116ae2b92f59ca7781a34025b19bff5c0c1a92d440a90a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v058",
+      "status": "study",
+      "source": "《碎星开天》· 负形穿纸、套印与第二击。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v013",
+        "character.execution.dawn@v015",
+        "character.execution.dawn@v055"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v058/SHA256SUMS.txt",
+          "sha256": "558b01c1e93af82f4bbdfaf7ce4c7bbd140ab882187743dfa13f7a6b2123eea0"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v059",
+      "status": "study",
+      "source": "《碎星开天》· 负形穿纸、套印与第二击。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v059/SHA256SUMS.txt",
+          "sha256": "e72d03692323ebf15d350103dd1e09761c2fe31ba3349c949ad978297ba487c0"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v060",
+      "status": "study",
+      "source": "《碎星开天》· 下按收腕重拍、回眸与动态结算。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v008",
+        "character.execution.dawn@v013",
+        "character.execution.dawn@v014",
+        "character.execution.dawn@v041",
+        "character.execution.dawn@v055"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v060/SHA256SUMS.txt",
+          "sha256": "b36e85fcb2037ad95565a11083db25dd01413d124adbc88704242aecbcd2540e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v061",
+      "status": "study",
+      "source": "《碎星开天》· 命中收腕节拍与套印速度。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v008",
+        "character.execution.dawn@v014",
+        "character.execution.dawn@v060"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v061/SHA256SUMS.txt",
+          "sha256": "dbe26cc8f7969dcab0316b0718b4b99940366f6845109b8fe7cb0bb1763fedfa"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v062",
+      "status": "study",
+      "source": "《碎星开天》· 命中收腕节拍与套印速度。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v062/SHA256SUMS.txt",
+          "sha256": "887013c1d3f22fe9a81b0e18931f11d5a4afeeeda66c7331f7096d4323071236"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v063",
+      "status": "study",
+      "source": "《碎星开天》· 镜湖到退场的声场。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v063/SHA256SUMS.txt",
+          "sha256": "8d4caa5cf94ac5cf5ee09f450b0ee16b2840802a910140128ccd2d7aa8b16c27"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v064",
+      "status": "study",
+      "source": "《碎星开天》· 回头表演补拍与混音。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v008",
+        "character.execution.dawn@v060"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v064/SHA256SUMS.txt",
+          "sha256": "061bbe4e13f1c996b2581b177816f16bb2635c6160b2a6ed9523c08d38ffe73c"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v065",
+      "status": "study",
+      "source": "《碎星开天》· 结算构图与循环动作。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v065/SHA256SUMS.txt",
+          "sha256": "303cbca3e2893321e93e72d6821b391d5cbb92d9c71ce7fb41614e3423c31797"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v066",
+      "status": "study",
+      "source": "《碎星开天》· 结算构图与循环动作。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v066/SHA256SUMS.txt",
+          "sha256": "ffe14c06dffafba12f704b833fc517f126476a6ad1453089a1e9739524841af1"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v067",
+      "status": "study",
+      "source": "《碎星开天》· 结算构图与循环动作。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v067/SHA256SUMS.txt",
+          "sha256": "2f100d5a130acabbb39a3d57e5750b6b9a62eaf2d9852ed6bd5554090efa226e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v068",
+      "status": "study",
+      "source": "《碎星开天》· 晶体切面、断缝和吸合。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v068/SHA256SUMS.txt",
+          "sha256": "746a45bc1a4116bc08bd3fd9b356e7cf22ecf25fb16621e2c02f8efaf441470b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v069",
+      "status": "study",
+      "source": "《碎星开天》· 晶体切面、断缝和吸合。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v069/SHA256SUMS.txt",
+          "sha256": "932c963eaaa536a7a83de36e23b22a35e261ca81430a7c001975c6f3ea31b893"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v070",
+      "status": "study",
+      "source": "《碎星开天》· 重剪后的完整交互与带声预览。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v025",
+        "character.execution.dawn@v028",
+        "character.execution.dawn@v034",
+        "character.execution.dawn@v035",
+        "character.execution.dawn@v040",
+        "character.execution.dawn@v041",
+        "character.execution.dawn@v044",
+        "character.execution.dawn@v045",
+        "character.execution.dawn@v051",
+        "character.execution.dawn@v055",
+        "character.execution.dawn@v060",
+        "character.execution.dawn@v064",
+        "character.execution.dawn@v067",
+        "character.execution.dawn@v069"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v070/SHA256SUMS.txt",
+          "sha256": "53723c4fbb9dd31250a216b9c1e5867a3b00c9c0427cef08ed7dcf25d1ec6cde"
+        },
+        {
+          "path": "assets/character/execution/dawn/v070/print/film.mp4",
+          "sha256": "15754cd374575f72bd86f3bca000a4f6c82648864d9578f90fb1ee29ae3debba"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v071",
+      "status": "study",
+      "source": "《碎星开天》· 摘星、抬指和镜湖反射补拍。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v004",
+        "character.execution.dawn@v032"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v071/SHA256SUMS.txt",
+          "sha256": "c1a6ee2fc8784186de72a78eadfd0f590649bd7be81335bdb4931b6e0c5cac7d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v072",
+      "status": "study",
+      "source": "《碎星开天》· 摘星、抬指和镜湖反射补拍。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v003",
+        "character.execution.dawn@v060",
+        "character.execution.dawn@v064"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v072/SHA256SUMS.txt",
+          "sha256": "a9608c5956a9dc0e75f0e3a437766145e3054b02354410eef7f31fee5cf1496e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v073",
+      "status": "study",
+      "source": "《碎星开天》· 摘星、抬指和镜湖反射补拍。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v035",
+        "character.execution.dawn@v041"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v073/SHA256SUMS.txt",
+          "sha256": "6f1b995a122167a1d48b219c9f9c801072dde7661370643e4717b51f1f565194"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v074",
+      "status": "study",
+      "source": "《碎星开天》· 从指尖的水珠切到掌心。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v074/SHA256SUMS.txt",
+          "sha256": "7b506b2c56733e0186088729811bf5ddfd81a6cdd38ec45640b6be41312aa110"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v075",
+      "status": "study",
+      "source": "《碎星开天》· 补拍张掌，调整倒影与视线。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v004",
+        "character.execution.dawn@v032",
+        "character.execution.dawn@v071"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v075/SHA256SUMS.txt",
+          "sha256": "55268bfe06d963faf6f120119681be6479150a4e72ec4f132a2266459e59db4d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v076",
+      "status": "study",
+      "source": "《碎星开天》· 补拍张掌，调整倒影与视线。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v076/SHA256SUMS.txt",
+          "sha256": "337697100eb2a0fea4e5fb9d6af872a26263676cbbdfb31989c9f941fe22095a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v077",
+      "status": "study",
+      "source": "《碎星开天》· 补拍张掌，调整倒影与视线。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v077/SHA256SUMS.txt",
+          "sha256": "3dab4612034b0f106e67168bca1697f3aac279cf6b95b8df1507698050446ade"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v078",
+      "status": "study",
+      "source": "《碎星开天》· 命中套印复检。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v078/SHA256SUMS.txt",
+          "sha256": "5c8f39221e032646a0291e43414362284761d31ef950a693ea91146533f0254a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v079",
+      "status": "study",
+      "source": "《碎星开天》· 纸燕原画、剑格和掌心。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v005",
+        "character.execution.dawn@v072"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v079/SHA256SUMS.txt",
+          "sha256": "dc4ed749af32ea6237d7a01f4fdc86554e698735ee1fcd280a76ea313e6bbdf5"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v080",
+      "status": "study",
+      "source": "《碎星开天》· 纸燕原画、剑格和掌心。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v005",
+        "character.execution.dawn@v072",
+        "character.execution.dawn@v079"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v080/SHA256SUMS.txt",
+          "sha256": "00b5d37742d0868b3ad86122c5ce67a99f198f27c951beaae5ef5cb0546d0345"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v081",
+      "status": "study",
+      "source": "《碎星开天》· 纸燕振翅、折面和起飞。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v081/SHA256SUMS.txt",
+          "sha256": "a270f46491cc21549299ec4892e3c2c4943967e34434ff2e78431c52b7390024"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v082",
+      "status": "study",
+      "source": "《碎星开天》· 纸燕振翅、折面和起飞。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v082/SHA256SUMS.txt",
+          "sha256": "b12e48f0b367e1ea74e89e5700b3cdf9eb52ba37d0fbffc69907fa56065e8d42"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v083",
+      "status": "study",
+      "source": "《碎星开天》· 钟塔、天空和纸燕尾声。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v001"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v083/SHA256SUMS.txt",
+          "sha256": "6ebc03406a29cc8d5501c746bdafa58fb527d0accfb6f4a932ded23a83909b71"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v084",
+      "status": "study",
+      "source": "《碎星开天》· 钟塔、天空和纸燕尾声。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v084/SHA256SUMS.txt",
+          "sha256": "fd798ee7406f122a795bacacb87cdc74479a9e8cf563b4a1b7b0ee4e87a7479d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v085",
+      "status": "study",
+      "source": "《碎星开天》· 掌心承接与放飞的近景。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v072",
+        "character.execution.dawn@v079",
+        "character.execution.dawn@v080"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v085/SHA256SUMS.txt",
+          "sha256": "91368c04d38bf5597209a2f3b0503a0f42208fa822978f9fe8188ed843a49d02"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v086",
+      "status": "study",
+      "source": "《碎星开天》· 掌心承接与放飞的近景。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v086/SHA256SUMS.txt",
+          "sha256": "f4e3b112f7fb6902e7dfa51fadcf7f31dfc789e3f3858927e0b955a6aa003222"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v087",
+      "status": "study",
+      "source": "《碎星开天》· 纸燕飞行和回身过门。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v087/SHA256SUMS.txt",
+          "sha256": "103291a58097c7272233a92ced94d573dc6d80dd8258a2a404880ae35eaab5ab"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v088",
+      "status": "study",
+      "source": "《碎星开天》· 纸燕飞行和回身过门。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v088/SHA256SUMS.txt",
+          "sha256": "741e65ccabd883647e9c61e3ba3a1f349faf8102330d579ef53757f4e4019e4a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v089",
+      "status": "study",
+      "source": "《碎星开天》· 指间交接与放飞机位。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v089/SHA256SUMS.txt",
+          "sha256": "af147c4a4538938b7b91f704196e7c9034fed754614be97df0080b7b4e2aba48"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v090",
+      "status": "study",
+      "source": "《碎星开天》· 指间交接与放飞机位。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v090/SHA256SUMS.txt",
+          "sha256": "3852c4efc7db726bd0ff9dcae2d9ff396f6bcc7d0ba54d60b3dbd3c5d49be30e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v091",
+      "status": "study",
+      "source": "《碎星开天》· 独立短片的收手补拍。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v072",
+        "character.execution.dawn@v085"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v091/SHA256SUMS.txt",
+          "sha256": "ee7c36321ee71295b289abc2fea92163d73498d9dbb45ddc6038e73e66e91468"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v092",
+      "status": "study",
+      "source": "《碎星开天》· 可寻址预览包和压缩对照。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v092/SHA256SUMS.txt",
+          "sha256": "e43717dad50afda7258130101fa73b14ac52187488cdf533deb5dfc5fe03b8b3"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v093",
+      "status": "study",
+      "source": "《碎星开天》· 可寻址预览包和压缩对照。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v093/SHA256SUMS.txt",
+          "sha256": "02caf1ee6b14c4f12031394a61b4dbdf52c6c999920177c7c7e410e0b1e5f04f"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v094",
+      "status": "study",
+      "source": "《碎星开天》· 水珠与眼神修订后的处决片。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v070",
+        "character.execution.dawn@v071",
+        "character.execution.dawn@v075",
+        "character.execution.dawn@v092",
+        "character.execution.dawn@v093"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v094/SHA256SUMS.txt",
+          "sha256": "2c9119d9e436ee0e35cb71270adceb749a3fce0714f28910efa343f0d2fc8792"
+        },
+        {
+          "path": "assets/character/execution/dawn/v094/print/film.mp4",
+          "sha256": "a3dbc454cfa2e4d8b860f908527fed8714d3884595c502397f1e3f5bfafca24d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v095",
+      "status": "study",
+      "source": "《碎星开天》· 短片收势、手部和机位。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v072",
+        "character.execution.dawn@v085",
+        "character.execution.dawn@v091"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v095/SHA256SUMS.txt",
+          "sha256": "63d01fbc4a60972bd9a8f66f6d1486f1e33e59110c1e885993350bf207498ff0"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v096",
+      "status": "study",
+      "source": "《碎星开天》· 燕归首剪、配乐和飞燕。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v083",
+        "character.execution.dawn@v085",
+        "character.execution.dawn@v091",
+        "character.execution.dawn@v094",
+        "character.execution.dawn@v095"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v096/SHA256SUMS.txt",
+          "sha256": "94a264f83a84d4f4cdef482507b66b621d5ff38b006cc147d936666d3aaf062b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v097",
+      "status": "study",
+      "source": "《碎星开天》· 掌心收势与短片速度。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v072",
+        "character.execution.dawn@v085",
+        "character.execution.dawn@v095"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v097/SHA256SUMS.txt",
+          "sha256": "ad86062179f874b4e7b6dd7664215bf28571b24e5bd5279bf96c7a7f943e8c1c"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v098",
+      "status": "study",
+      "source": "《碎星开天》· 两版成片和视口复核。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v098/SHA256SUMS.txt",
+          "sha256": "1b7b6994cabc501194a05c74b8b400efa5c12e2d1fe32b2bb5ce51779dd9d637"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v099",
+      "status": "study",
+      "source": "《碎星开天》· 天幕逆光、裂口宽度与明暗层次。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v099/SHA256SUMS.txt",
+          "sha256": "da520e41a0fa50fd7fd031298af74e2c74852612bc7e89e70ad373a6a0b93a93"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v100",
+      "status": "study",
+      "source": "《碎星开天》· 天幕逆光、裂口宽度与明暗层次。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v100/SHA256SUMS.txt",
+          "sha256": "c4996651c9255da620d598ad6e79bfefae7fec4da10d783813ae468c8d3536b4"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v101",
+      "status": "study",
+      "source": "《碎星开天》· 天幕逆光、裂口宽度与明暗层次。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v101/SHA256SUMS.txt",
+          "sha256": "5d8c903c31e2640f5a1289e3ce5460178a5a5f2acfd8e68616a0471b04e467b3"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v102",
+      "status": "study",
+      "source": "《碎星开天》· 水浪与涌潮的连续动画。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v101"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v102/SHA256SUMS.txt",
+          "sha256": "c48bfb53bc01d29c5b3c6c47f5b50a0036a098a8c93392edafa1ff743e4e9ff3"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v103",
+      "status": "study",
+      "source": "《碎星开天》· 浪头、空隙与近景水花。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v103/SHA256SUMS.txt",
+          "sha256": "edb6e16fc8b339ea2b88711baa0722e719fdfbf6c74260ff2ce73122f22b6b0a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v104",
+      "status": "study",
+      "source": "《碎星开天》· 浪头、空隙与近景水花。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v104/SHA256SUMS.txt",
+          "sha256": "0c393e61a037add9dc6ae82d3a014383c20e9dfbd33256cb5204c84ac6bb089e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v105",
+      "status": "study",
+      "source": "《碎星开天》· 浪头、空隙与近景水花。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v105/SHA256SUMS.txt",
+          "sha256": "771739a117614642604c26ec433111b4a1c0bb1648cf6993a759b3aecf5219ac"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v106",
+      "status": "study",
+      "source": "《碎星开天》· 浪头、空隙与近景水花。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v106/SHA256SUMS.txt",
+          "sha256": "cdcc3a66d92420083d14168943b9302d43e6c362c19e5a93833a55389635b3d3"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v107",
+      "status": "study",
+      "source": "《碎星开天》· 浪头、空隙与近景水花。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v107/SHA256SUMS.txt",
+          "sha256": "453653fb151eb32904c34bf6c53c5136a128d28359148e46e8304e0d132e9eb3"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v108",
+      "status": "study",
+      "source": "《碎星开天》· 涌潮版短片与交互底片。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v108/SHA256SUMS.txt",
+          "sha256": "4d05ee00f025d71a76908a5e84767668b1afc5f45e731ff08b23c8c2e6c30af3"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v109",
+      "status": "study",
+      "source": "《碎星开天》· 指尖在鬓发前的遮挡与补线。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v109/SHA256SUMS.txt",
+          "sha256": "9c5befd3720f0ab36f5a8cb7e35c024de83605fbeae987a54e9b4d57891eff03"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v110",
+      "status": "study",
+      "source": "《碎星开天》· 指尖在鬓发前的遮挡与补线。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v110/SHA256SUMS.txt",
+          "sha256": "54e8173184eeb440480a1c7c9b0875545a16a694a1db90c8a4b832df1c1b1643"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v111",
+      "status": "study",
+      "source": "《碎星开天》· 短片尾声回收视线。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v079",
+        "character.execution.dawn@v080"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v111/SHA256SUMS.txt",
+          "sha256": "e433453dc22c0a8460c02c6184853b0181cd36e659de6daced101be7a3489a7c"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v112",
+      "status": "study",
+      "source": "《碎星开天》· 发梢、手指与耳廓逐格修整。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v112/SHA256SUMS.txt",
+          "sha256": "5f65c50633bc932847172a8b88d255430bf1c3db5a06660142ae73fa851976d6"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v113",
+      "status": "study",
+      "source": "《碎星开天》· 发梢、手指与耳廓逐格修整。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v113/SHA256SUMS.txt",
+          "sha256": "066a83143052e16066f0373794142a0d35696b08625aea4dbb440c3f7cc4ca73"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v114",
+      "status": "study",
+      "source": "《碎星开天》· 发梢、手指与耳廓逐格修整。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v114/SHA256SUMS.txt",
+          "sha256": "51e39c4a91c83e0f33f6a5a54aeaae358551b0935b8e421024737f410e49fa97"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v115",
+      "status": "study",
+      "source": "《碎星开天》· 燕群、独燕、归塔机位与尾奏。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v115/SHA256SUMS.txt",
+          "sha256": "35b59ac394282771c4f27ba444bc77c8dd4c6a9a672bc9c6a76f498134caceac"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v116",
+      "status": "study",
+      "source": "《碎星开天》· 燕群、独燕、归塔机位与尾奏。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v116/SHA256SUMS.txt",
+          "sha256": "86e335339a5ecc5ff153341a6eafd35d637b72b50b2a2a9593f6f36933ec5903"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v117",
+      "status": "study",
+      "source": "《碎星开天》· 燕群、独燕、归塔机位与尾奏。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v117/SHA256SUMS.txt",
+          "sha256": "d6c01be928ef56ca78248385c32d7cdabbf502d4da44f5b86c2e2b2fa898bc6a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v118",
+      "status": "study",
+      "source": "《碎星开天》· 燕群、独燕、归塔机位与尾奏。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v118/SHA256SUMS.txt",
+          "sha256": "be16664a42cd2ccbcb38e93ce9bf4217d0d7e17e8b320a2a5f836f35a9a76366"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v119",
+      "status": "study",
+      "source": "《碎星开天》· 独燕归塔成片与交互底片。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v108",
+        "character.execution.dawn@v111",
+        "character.execution.dawn@v114",
+        "character.execution.dawn@v118"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v119/SHA256SUMS.txt",
+          "sha256": "71532a0b46ac75356a438ba0c3793fd7d1b94efd0fce38ae71249a5c3293d8fa"
+        },
+        {
+          "path": "assets/character/execution/dawn/v119/edit/short.mp4",
+          "sha256": "e49703afc2ae22a4f4fb446cb6bc43b3f1588288efb236936805b71fe58c1025"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v120",
+      "status": "study",
+      "source": "《碎星开天》· 星孔与眼神的遮挡关系。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v120/SHA256SUMS.txt",
+          "sha256": "5d5ec5fb304a47090859e7eaac4ee9d6c9a4b7eeba093702699dbef854c63e3e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v121",
+      "status": "study",
+      "source": "《碎星开天》· 星孔与眼神的遮挡关系。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v121/SHA256SUMS.txt",
+          "sha256": "dc7d8ccbf865c4111372b58b3bd959076c772950ca4bac1c59f9113e4b565468"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v122",
+      "status": "study",
+      "source": "《碎星开天》· 镜湖涟漪和水珠路径。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v122/SHA256SUMS.txt",
+          "sha256": "e70ba53a168c0477869a5aa9d287957e946f74a73c8befb9f3dcc1ecfa740a95"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v123",
+      "status": "study",
+      "source": "《碎星开天》· 镜湖涟漪和水珠路径。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v123/SHA256SUMS.txt",
+          "sha256": "c7570327c43e5d6a163d40dcd8ccf3bddec1ec8ccf50dcb50d4999790d916f22"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v124",
+      "status": "study",
+      "source": "《碎星开天》· 镜湖涟漪和水珠路径。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v124/SHA256SUMS.txt",
+          "sha256": "7864d2699fd9d03dccd27ac5470f220bf4a315e72f6fe9ef8ce64fb42a71ed22"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v125",
+      "status": "study",
+      "source": "《碎星开天》· 指尖与眼神的呼吸停顿。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v125/SHA256SUMS.txt",
+          "sha256": "080423672576e2e7656f6c85d372da710a205ae4ba162830dc76013e2d437bb4"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v126",
+      "status": "study",
+      "source": "《碎星开天》· 指尖与眼神的呼吸停顿。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v126/SHA256SUMS.txt",
+          "sha256": "3013ca4cdafd41515a06cf8347912cfc079763d7f70cf4292df0684274c72541"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v127",
+      "status": "study",
+      "source": "《碎星开天》· 指尖与眼神的呼吸停顿。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v127/SHA256SUMS.txt",
+          "sha256": "5b4ec9bf4864f609dfc843868513be7b7de05e6a66f86a623de79c7f45515e88"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v128",
+      "status": "study",
+      "source": "《碎星开天》· 重拍摘星的两条成片。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v119",
+        "character.execution.dawn@v121",
+        "character.execution.dawn@v124",
+        "character.execution.dawn@v127"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v128/SHA256SUMS.txt",
+          "sha256": "d3362fb211cefa405d2207fd113d7dafbfb8f087fe84b8f6c50f239be7bdd4e0"
+        },
+        {
+          "path": "assets/character/execution/dawn/v128/print/film.mp4",
+          "sha256": "a364759ff5212d7170dabb42f00c0f9eff1588c7b7e95bdba00b1d55821ff796"
+        },
+        {
+          "path": "assets/character/execution/dawn/v128/edit/short.mp4",
+          "sha256": "c7f277769a991ccc4790ed0c009e0b4f5be0e82363d0cb07e540967ab4821699"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v129",
+      "status": "study",
+      "source": "《碎星开天》· 星孔在两只眼睛上的投光。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v129/SHA256SUMS.txt",
+          "sha256": "43eda8a7ca758c3ad396bece5743fc04fa18761247d4d543df84689b2cffc5fc"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v130",
+      "status": "study",
+      "source": "《碎星开天》· 星孔在两只眼睛上的投光。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v130/SHA256SUMS.txt",
+          "sha256": "1a10bdac800a958f622264e92f85a611afae98a0c6dd2e35f7c8c0d1973bf541"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v131",
+      "status": "study",
+      "source": "《碎星开天》· 剑尖停顿与星轨速度。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v131/SHA256SUMS.txt",
+          "sha256": "d5a62db05c6bde43b4236e1258d7c5aba5de7f9b7d751c96104c74aed27f4026"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v132",
+      "status": "study",
+      "source": "《碎星开天》· 剑尖停顿与星轨速度。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v132/SHA256SUMS.txt",
+          "sha256": "456430480be9b006b2ea59eedd0360014d9e11e3031369948409808fad3f325a"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v133",
+      "status": "study",
+      "source": "《碎星开天》· 风起后长发的冷暖分面。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v133/SHA256SUMS.txt",
+          "sha256": "c5ab25f7e883d84678bc44dcf7844711b5de59039d26c686b82822488cb26b48"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v134",
+      "status": "study",
+      "source": "《碎星开天》· 风起后长发的冷暖分面。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v134/SHA256SUMS.txt",
+          "sha256": "e07654ddd043445168afb6ea15cfb059583c083fc8f069a1e83d31a8f0750966"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v135",
+      "status": "study",
+      "source": "《碎星开天》· 补画握柄四指、剑尾与护手。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v135/SHA256SUMS.txt",
+          "sha256": "1014408ef8afd03a2a540a019226a64b40dcb1f21c0e9a462c36713f9276900d"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v136",
+      "status": "study",
+      "source": "《碎星开天》· 补画握柄四指、剑尾与护手。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v136/SHA256SUMS.txt",
+          "sha256": "b58f3dee1c4aac8de9ffc38effec531588f4e5a1ecd6e86892b130663e574d67"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v137",
+      "status": "study",
+      "source": "《碎星开天》· 收剑转角试算，f122 为不完整试片。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v137/SHA256SUMS.txt",
+          "sha256": "7157080f6ce2e28c6c3254a4186636160ad00274586df3de3f53ee9d32419c5e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v138",
+      "status": "study",
+      "source": "《碎星开天》· 腕部惯性、剑尖位置与补袖。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v138/SHA256SUMS.txt",
+          "sha256": "1696d4233955fe5df86c4f61a5a4f2f0f882ea886c06202131dce2ba5c44f7fb"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v139",
+      "status": "study",
+      "source": "《碎星开天》· 腕部惯性、剑尖位置与补袖。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v139/SHA256SUMS.txt",
+          "sha256": "622de9376096e156db4e5a63ddfd081a369fd40efac4229801df12becb313e6c"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v140",
+      "status": "study",
+      "source": "《碎星开天》· 瞳孔反射与迎光机位。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v140/SHA256SUMS.txt",
+          "sha256": "fc6250c47ccb38096445e4626c6e54b946ffcf23148aafb6e12bbdb473f3839c"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v141",
+      "status": "study",
+      "source": "《碎星开天》· 瞳孔反射与迎光机位。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v141/SHA256SUMS.txt",
+          "sha256": "627875637d69090ee5d775736936d243213684c38097c602cdf85c8c55e8b28e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v142",
+      "status": "study",
+      "source": "《碎星开天》· 瞳孔反射与迎光机位。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v142/SHA256SUMS.txt",
+          "sha256": "1a9ba310c6278d514c601c3b3df7dba8366553dc22b9a6fc394faf4892299928"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v143",
+      "status": "study",
+      "source": "《碎星开天》· 迎光近景修改后的全片。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v128",
+        "character.execution.dawn@v130",
+        "character.execution.dawn@v132",
+        "character.execution.dawn@v134",
+        "character.execution.dawn@v139",
+        "character.execution.dawn@v142"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v143/SHA256SUMS.txt",
+          "sha256": "5e4d9877261d0ed87b4c5e7f3926767fdc9a1bc6abe6c5647bc148e4a1caf848"
+        },
+        {
+          "path": "assets/character/execution/dawn/v143/print/film.mp4",
+          "sha256": "ca4e3a6f480acfeb480950816673fa5250cbcb4d7aea74369ff6db09e56a8f8d"
+        },
+        {
+          "path": "assets/character/execution/dawn/v143/edit/short.mp4",
+          "sha256": "ce019f2349aa296f3e4ace245fa6ba6a39c8766dec446b50c62b61d35520fbb3"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v144",
+      "status": "study",
+      "source": "《碎星开天》· 题签金剑三段归位与悬停。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v144/SHA256SUMS.txt",
+          "sha256": "71720e753a5fb5d46fb2b761d8822ec22e81080c77b767e103dfa498304b7e48"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v145",
+      "status": "study",
+      "source": "《碎星开天》· 水滴、呼吸、晶体与乐队避让。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v145/SHA256SUMS.txt",
+          "sha256": "0eb2788b97fe1cf141ed9d09be18e7a4d38cec813e7c41bd34af8ddcf62b1bbf"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v146",
+      "status": "study",
+      "source": "《碎星开天》· 水滴、呼吸、晶体与乐队避让。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v146/SHA256SUMS.txt",
+          "sha256": "e301a0688fd6824a7959d4bc4bf43dfa3b4b6ca1378386f3646d848441d5d46e"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v147",
+      "status": "study",
+      "source": "《碎星开天》· 水滴、呼吸、晶体与乐队避让。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v147/SHA256SUMS.txt",
+          "sha256": "acb605685c1b20255a373824138465cfe3b5e4d4aa8fea040b7801a22d790298"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v148",
+      "status": "study",
+      "source": "《碎星开天》· 水滴、呼吸、晶体与乐队避让。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v148/SHA256SUMS.txt",
+          "sha256": "f877b379669de51a924b89f7676aae477ac8b3517a936dc4a92127d287651b4b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v149",
+      "status": "study",
+      "source": "《碎星开天》· 双片配乐与独立分轨。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v149/SHA256SUMS.txt",
+          "sha256": "939adfc5b778cf0a75150bf9bff772cc02b2086f756f57dc032e5cc1edf7c2df"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v150",
+      "status": "study",
+      "source": "《碎星开天》· 末次套印的刻边与一格星孔。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v150/SHA256SUMS.txt",
+          "sha256": "cf1f4d69952861304ad5a20a39d7e2773d389ae0518c291a4916de1e57947462"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v151",
+      "status": "study",
+      "source": "《碎星开天》· 末次套印的刻边与一格星孔。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.design@v002",
+        "character.battle@v016"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v151/SHA256SUMS.txt",
+          "sha256": "fe963eac5cd1453e4e66dd65f9e94aadb4dbc3716d8c1ed7bca1b280e6763b44"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v152",
+      "status": "study",
+      "source": "《碎星开天》· 双版合成、无损母版与 Godot 复验。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v143",
+        "character.execution.dawn@v144",
+        "character.execution.dawn@v149",
+        "character.execution.dawn@v151"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v152/SHA256SUMS.txt",
+          "sha256": "b155cfd2921ad4dc89c50f0e1c09ef04832166d404a89d0fb9781bdd3cb2ee6d"
+        },
+        {
+          "path": "assets/character/execution/dawn/v152/print/film.mp4",
+          "sha256": "1e0871da5c5911348320f53caf6b8654ef7fc674f9522a251830989b144bc49a"
+        },
+        {
+          "path": "assets/character/execution/dawn/v152/edit/short.mp4",
+          "sha256": "ef30599b5f0d32b71c88cf6ef4c3f678cfd799868a3e87a1ee3d10e53cbd10ab"
+        },
+        {
+          "path": "assets/character/execution/dawn/v152/review/rebuild.json",
+          "sha256": "0b52587f311ffdbb919dcf810a134520710e777f26036d27d6c5d188710beb4d"
+        },
+        {
+          "path": "assets/character/execution/dawn/v152/stream/lord.bin",
+          "sha256": "50dda5c410c9c38301eb8429fe94397a32701c58dc7e00f030ff59cc452e43da"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v153",
+      "status": "study",
+      "source": "《碎星开天》· 左手遇到白裙的影线和指形。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v005",
+        "character.execution.dawn@v152"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v153/SHA256SUMS.txt",
+          "sha256": "7aa5f9f3e115749a787927c1d563ce70404a2b54aa89c29df8dc88911ab03c2b"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v154",
+      "status": "study",
+      "source": "《碎星开天》· 左手落在裙上的明暗与指节。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v153"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v154/SHA256SUMS.txt",
+          "sha256": "eda2a912139cc419f6be636ff9a7bdca907217581d768ecf31ed3162f41a9fb0"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v155",
+      "status": "study",
+      "source": "《碎星开天》· 拇指离开裙摆的时间和投影。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v154"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v155/SHA256SUMS.txt",
+          "sha256": "585fc202836cfa6a65470fd9f7b2f6c29f736596e5a58755f10d7f6183c4e7f1"
+        }
+      ]
+    },
+    {
+      "id": "character.execution.dawn",
+      "version": "v156",
+      "status": "study",
+      "source": "《碎星开天》· 黑白 Lord 完整双版候审、交互与复剪底稿。本地制作，逐文件校验见清单和 docs/30。",
+      "based_on": [
+        "character.execution.dawn@v152",
+        "character.execution.dawn@v155"
+      ],
+      "files": [
+        {
+          "path": "assets/character/execution/dawn/v156/SHA256SUMS.txt",
+          "sha256": "03a3c9e918a086f6226a660a32ddd6bed07d2271c5fec35ea6ae07fae65f7cf1"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/print/film.mp4",
+          "sha256": "fb84f2914841a0d26cca32dc39e4de7fa97215fce34f9c34db51c43abcfe02fb"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/edit/short.mp4",
+          "sha256": "907ef2ce7b503e7cc32c626b24486bb079321e03605f22067164cb5161109c2c"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/print/acting.mp4",
+          "sha256": "68cc073cb7894c7e393fdb7b37a374be2dbd46274b5ebe03302afa598edc4bf4"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/edit/acting.mp4",
+          "sha256": "c8fd7e65faaece4c6b2393fd8005294bf73fe0d0b880c75793148aab2d93dffd"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/print/impact.mp4",
+          "sha256": "7aacd3290af4da2aeb511d14f4f0ed27aad6be3b53bf4bdd450afcfad3357389"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/print/loop.mp4",
+          "sha256": "be1ae840f82f75dc42282ff54c39998e9eeed55f7478f26412a7ac0bfb60f6d2"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/print/finale.mp4",
+          "sha256": "15a0d6f3e505137b04b08aef998e371f83b5b8bab77fe1d730ef407496312e34"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/print/godot.mp4",
+          "sha256": "f45b019e4be7be72d25aac7c547c066b2679fbcc851b973cfa2ca2d536b414a9"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/sound/dawn.wav",
+          "sha256": "1526f535df997f958fff61f11f67ef4dae173b5ca83146abe97dca7a7d2f1113"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/sound/parting.wav",
+          "sha256": "5e638b3106d866858588dfe6564fa65b20e7be9434a7084b254b9dc49d5ff985"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/swallow/swallow.wav",
+          "sha256": "1cda7abbb725df012f6bff204df13852b66e3f389ed93caedb8957cae186224f"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/stream/reel.json",
+          "sha256": "7b8a2de8ab8fde7455bf59811cb37103d52393fd24b1ce0211568711848ed609"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/stream/lord.bin",
+          "sha256": "992f954bf8b17b5839221378b913de79f694ef2e2ef4b8783d9fa4c9d12206f7"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/cut.json",
+          "sha256": "79fc740fa75d67ab5c8de1600b852dc1464e732fb4987f2dc703536a3bc457af"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/review/early-final.mp4",
+          "sha256": "e89e58716c2370834933d4e69bcd15cf822d497eed484b86cc3cff92cec6eaf5"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/review/unlit.mp4",
+          "sha256": "15e9b80f938dd016d989ffefa40c2b8ba92267a1109aff1706537ad9993ad466"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/masters/lord.mkv",
+          "sha256": "532ac3059cb1d78c0ba324af2e75a935b0e426d6355482886539d84605cceade"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/masters/swallow.mkv",
+          "sha256": "d4750d979b68c5ee912033c19dd8a32576616ab1d1455824b8007360ff176316"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/masters/acting.mkv",
+          "sha256": "8f2c2fdc3afc184026aa44710c6e2605cb37340e3cae00d19686c778799e4346"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/masters/acting-swallow.mkv",
+          "sha256": "41ddda0351d789e8be15557c1d5002c541bd8de36a57d4ec9d5c8e75fa5959c7"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/masters/plates.mkv",
+          "sha256": "08225dde5dcfe85585543b3bc1af103525e7561b17d583dc5981b378cb1595ea"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/Lord-Daybreak-v156-r2.zip",
+          "sha256": "4ab53f9096473ba3684ba399dbfbf75c51f79d2c6f8a6ad324f48ccc9dead158"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/Lord-source-v156.zip",
+          "sha256": "b0ce88c529723d0932e0d080a8ca76a9aea60adbfe20fa439f933817cead50cf"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/Lord-screen-v156.zip",
+          "sha256": "327946c29edf25c604bb4a56c0365623c0cb90d304a7439e1b3b29fe464e3522"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/review/rebuild.json",
+          "sha256": "542080e0517df33b6c08d153bb0141c7503bc6ac7d1e3dfc50cbbe1f8c3da269"
+        },
+        {
+          "path": "assets/character/execution/dawn/v156/review/runtime/win156c/summary.json",
+          "sha256": "3c11b4201c78431c3978c0064299f5aa179b1bc3a91ad2a8b94620c3373dfe39"
+        }
+      ]
     }
   ],
   "selections": [

@@ -1,0 +1,13 @@
+{
+  "name": "v064/keys/calm",
+  "references": [
+    "assets/character/execution/dawn/v008/keys/aftermath.png",
+    "assets/character/execution/dawn/v060/keys/solace.png",
+    "design/character/GPT-望月星逸.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "One very precise moving in-between drawing. A 16:9 anime key on pure emerald green. Same exact girl, costume and scale as image 2. Two elegant lilac striped horns. This is specifically the action halfway from image 1 to image 2. Back towards camera, right shoulder forward. Show a moving three-quarter PROFILE looking to screen left. Turning slightly from the first image into the second pose. She is still just a bit more in profile than in image 2, both her eyes still GENTLY CLOSED, her small mouth CLOSED, chin tilted down toward her shoulder, peaceful and sincere. Large, airy locks of pale silver hair from her long hair billow upwards, carry across the right half of the frame, and curl back up on a gust. White braid rosette with tassel on the near temple, pointed elf ear. Her white capelet billows up over her right upper arm, with dark simple knot emblem.\nThe young woman is in the process of drawing her hand and the crystal sword UP toward her shoulder. Slender hand with a black sleeve and white cuff, natural closed fingers gripping the indigo hilt of the same ceremonial sword as in image 2. The hand and indigo hilt are CLEARLY LOWER, not yet up beside her cheek. Golden star guard CENTERED near X=42% Y=86%, the purple faceted crystal blade and the four point star aperture extend from there diagonally DOWN toward the bottom LEFT and crop out of the bottom edge. Pommel between the guard and her chin. The hand around the grip is at x=51%, y=76%. The center of her calm closed eyes is at x=67% y=42%. The wind is still lifting her long hair and her mantle. Beautiful economical strokes, large blocks of pure flat color. Immaculate cel anime. Uniform chroma green up to the silhouette. No atmosphere, backgrounds, no luminous effects, no extra accessories, no text.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v064/keys/calm.png"
+}

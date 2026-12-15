@@ -1,0 +1,12 @@
+{
+  "name": "v033/keys/intake",
+  "references": [
+    "assets/character/execution/dawn/v007/keys/lower.png",
+    "assets/character/execution/dawn/v004/keys/poise.png",
+    "design/character/GPT-望月星逸.png"
+  ],
+  "prompt": "ONE new key animation cel, 16:9 wide closeup. It is very important to keep the exact camera position, costume, pose and scale in image 1. This is a facial acting retake of this one drawing just BEFORE she raises her eyes. The face in the FIRST image looks a little blank. Redraw that first picture giving it the breath of life of reference image TWO. Her lips are clearly inked in a tiny dark rose, BARELY OPEN like a single tiny bead of an inhale. Keep a fine but clear visible short nose line. Relaxed brows, very natural, earnest gaze looking down towards the lower left, clear thin vertical dragon iris pupils in pale lilac eyes with a pinprick gleam. Deep black, beautifully clean eyelash graphic. Retain her youthful soft features, not a smile or a frown. Still air about to change. Frame her as in IMAGE ONE, head to the left of center at x=0.38 of image width, eyes at the middle vertically, face tilted to the left. Ivory white hair in just a few wonderfully clear cel-shaded shapes floating to screen right on a gentle wind, the black and white knot dangling to the RIGHT of her head with one tassel by her pointed ear. Preserve the two striped horns, high black collar, ivory shoulder cape on the right. Her right black sleeve extends offscreen bottom left, hand out of the frame. Perfectly clean graphic minimalist Japanese cel design. No other objects, no flare, no text, no added detailing, no shading layers, no props or scenery, no light FX. Pure, blank, even chroma key green background behind her. No green on the character.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v033/keys/intake.png"
+}

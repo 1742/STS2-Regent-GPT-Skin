@@ -1,0 +1,14 @@
+{
+  "version": "v071",
+  "first": "v004/keys/poise",
+  "last": "v032/keys/bid",
+  "frames": 56,
+  "prompt": "A single fluid continuous tracking shot of a young woman inviting a tiny invisible thing to settle upon her hand. From rest she gracefully lifts her hand to the height of her eyes, palm up, the thumb and forefinger open to a soft pinch, then releases, rolling the wrist until the palm faces down and reaching gently out to screen-left, fingers extended, curving down and coming to a full rest. Her thoughtful eyes follow a point just above her own fingertips. Short thin closed lip line remains still. No speech. Her pale hair and pale mantle flow in the same continuous breeze to screen right, the tassel behind her ear swings at the very last. A subtle inhale, no change in mood, intense but serene concentration. Cool luminous Japanese cel animation, neat clean line, consistent hands, slow camera pulls back, plain solid green background stays utterly smooth, no object, nothing in her fingers, no words.",
+  "guides": [
+    [
+      20,
+      "v032/keys/wish"
+    ]
+  ],
+  "seed": 71291
+}

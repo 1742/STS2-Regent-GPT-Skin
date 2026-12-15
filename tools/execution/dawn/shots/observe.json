@@ -1,0 +1,9 @@
+{
+  "version": "v033",
+  "first": "v033/keys/intake",
+  "last": "v007/keys/sight",
+  "frames": 39,
+  "prompt": "Japanese hand drawn 2D cel animation, very high quality. Close shot tracking around the face from the side to the front. She gazes down and to the left, takes a tiny breath, delicately closes her eyes for one long moment of concentration as she gently raises her chin and turns her head, then opens her eyes slowly to look into the lens. Her lips close softly and stay still. She remains serious and serene. Both eyes match, slit pupils. Keep her delicate nose and small mouth visible at all times. The long pale hair and tassel by her cheek ride a rising wind, rippling and curling upwards. Strong wind, soft expression. No speaking, smiling, frowning or trembling. No arms or hands in frame. No props. Clean solid green chroma key behind her, no other colors in background, no vfx.",
+  "guides": [],
+  "seed": 76843
+}

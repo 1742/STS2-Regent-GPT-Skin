@@ -1,0 +1,14 @@
+{
+  "name": "v072/keys/benediction",
+  "references": [
+    "assets/character/execution/dawn/v072/keys/downcast.png",
+    "assets/character/execution/dawn/v060/keys/solace.png",
+    "assets/character/execution/dawn/v003/keys/ascend.png",
+    "design/character/GPT-望月星逸.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "Create one new beautiful production animation key for an original widescreen Japanese anime. Use the first drawing as the frame before the movement. Sixteen by nine landscape, exactly the same scale, framing and flat uniform emerald chroma green background. Picture 1 shows the actor looking down at her lowered sword on her shoulder. In THIS drawing she has just looked up and to SCREEN LEFT, following something off screen. Her dark violet black vertical slit pupil has climbed very slightly to the top of her large pale lavender iris, looking with pure quiet attention up to the left. Her chin is slightly raised, delicate full profile facing screen left, her short closed lip line relaxing into a tiny tender, warm smile, a very slight lift at the corner almost imperceptible. Her nose, small rounded chin, youthful head and horns carefully on model with 1 and 2. Visible curved white horns with dark bases, the single braid knot rosette and tassel at the temple facing us, long pointed ear, tiny loose curl of hair. Her bright pale hair and white cape billow behind to screen right with simple gracefully designed rhythmic BIG shapes. One lock of hair blows to the right past her ear. No separate strands. The white tassel lifts diagonally towards the right. \nTHE SWORD is still held lightly over the SAME shoulder in exactly the same position as image 1. Index through pinky delicately hold the dark indigo grip. The blade points down to bottom left and ends just at the lower left corner. Preserve the straight crystal sword, two precise oblique breaks in the lavender blade, four-point star cutout, gold star guard. Keep the left half of the picture above the sword completely empty green. The scene is purely one of her trusting attention. NO other object, bird, effects, shadows on green, lights, text, captions. Clean minimal coloured line anime, almost flat two tones, the same restrained lilac shadows, the gentle and innocent expression matters most. ONE single animation frame.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v072/keys/benediction.png"
+}

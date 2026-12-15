@@ -1,0 +1,13 @@
+{
+  "name": "v061/keys/dawn",
+  "references": [
+    "assets/character/execution/dawn/v060/keys/solace.png",
+    "design/character/GPT-望月星逸.png",
+    "assets/character/execution/dawn/v008/keys/after.png",
+    "assets/character/execution/dawn/v014/prints/still.png"
+  ],
+  "prompt": "A precise acting retake of the first reference keyframe of this horned anime girl. Keep the exact same 16:9 HORIZONTAL composition, cropped arms, head position and size, same costume, same sword shape and size, and same SOLID green screen. The main correction is subtle, focus on BEAUTIFUL, QUIET EYES and expression. She has just come to rest. The gaze is soft, serene and purposeful as if to say in silence 'It is done.' Exactly halfway between image 1 and image 3's eye openness. Slightly less wide-eyed than 1, not at all surprised. Use the quiet expression and delicate lashes of reference 2. Deep but pale silver lavender irises with clearly visible single long thin vertical pointed black slit pupils like the ink drawing image four. A tiny white catchlight on each eye. Closed mouth relaxed, barely curved, tender subtle sense of relief, NOT smiling, NOT proud, not sad. NO blush. She is very young, kind, sincere and graceful. Only simple restrained cel animation colors as in image 3, especially the thick clean locks of flowing hair. Let the locks behind her decelerate and their tips curl around the sword. She is gently but surely holding the hilt, four softly folded fingers together over it and one hidden thumb. Rich indigo leather handle. A single consistent straight line from white crystal pommel through center of golden and dark violet four-pointed crossguard to the sword tip at lower left. Three light lavender crystal pieces separated by two thin slanted green slits. Clean flat shapes and warm high-end anime film line work. Green chroma field no shadows no lights no writing. Nothing in leftmost 34% except for the blade at the bottom.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v061/keys/dawn.png"
+}

@@ -1,0 +1,26 @@
+{
+  "version": "v040",
+  "first": "v001/keys/coil",
+  "last": "v005/keys/skim",
+  "frames": 39,
+  "prompt": "A single masterfully animated Japanese anime low angle continuous tracking shot. Elegant professional cel animation. In one great sweeping arc the woman's right shoulder rotates out towards camera, bringing her right wrist and the violet star forward from the left, down across the bottom of the screen and past the lens. The star travels almost directly towards the camera, appearing to swell dramatically in perspective as it flies close by, then it travels to the right. Her fist is closed and intact around the purple band throughout. The back small crystal turns out of sight behind the hand, then emerges to the left of her fist. Her face remains very clear and surprisingly calm. Intent eyes with slit pupils. Keep her mouth small, still and visible, lips closed, eyebrows smooth. Long silver locks, lifted cape and long tassel streaming on the wind, responding with a slight delay to her body turning. Her left empty hand trails behind her and her head gradually turns towards screen right. Simple beautiful flat colored anime cels. Visible details of the gold-bordered purple star and the four-pointed cutout in the lilac shape are consistent, rigid and crisp. No vfx, no added decoration or props of any kind, no streaks or no blurry frames. Flat solid green background behind everything.",
+  "guides": [
+    [
+      8,
+      "v040/keys/pitch"
+    ],
+    [
+      16,
+      "v019/keys/lens"
+    ],
+    [
+      22,
+      "v021/keys/drift"
+    ],
+    [
+      30,
+      "v001/keys/pass"
+    ]
+  ],
+  "seed": 149115
+}

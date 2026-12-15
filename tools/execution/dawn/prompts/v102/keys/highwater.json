@@ -1,0 +1,10 @@
+{
+  "name": "v102/keys/highwater",
+  "references": [
+    "assets/character/execution/dawn/v101/rising/frames/273.png"
+  ],
+  "prompt": "Design ONLY one new isolated element of Japanese 2-D hand-drawn effects animation, on a perfectly clean, flat chroma key GREEN #00ff00 screen. Extra-wide landscape 16:9 anime cell. The example is to know the light colours, NOTHING in it should be copied into the drawing. No girl, no flying person, no scenery at all, no sword, no night, no sky, no clouds, no horizon, no ring, no beam, no sea itself. Draw ONLY a tremendously beautiful dynamic paper-cut animation layer of sparkling WATER thrown upwards and OUTWARDS out of a point low down at the very centre, by the first sunburst at dawn. It splays horizontally, wider than it is tall. One impact event in side view, the action originates around x50% y83%. Think a gigantic wing-like fan of two diverging sheets of stylised water moving left and right. Middle channel empty green all the way down to the origin of the splash. The LONGER outermost two razor-sharp thin sprays scythe to either side almost parallel to the bottom edge and fly off both edges. Above are beautiful sweeping curves made of a SMALL NUMBER of deep curling chunky waves with natural asymmetric tips rearing up. Arching and curling OUT. Very graphic powerful Japanese anime water, sumptuously clean and art-directed. Flat dark indigo and grape shadow for an occasional deep plane at the base, broad warm apricot gold and pure white solid sunlit areas for the sweeping stylized arcs. Huge shapes, crisp angled nibs full of energy, a few large calligraphic drops flying off. Really elegant silhouettes, bold, no outline, no soft brush shading, no rendering, no mist, no sparkles, no glitter. Flat solid opaque colours for compositing. Perfectly SOLID green in gaps between fingers of spray, clear green on lower margin y89% to bottom, clear green at top margin as well. No text.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v102/keys/highwater.png"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "v007/keys/lower",
+  "references": [
+    "assets/character/execution/dawn/v007/keys/sight.png",
+    "assets/character/execution/dawn/v006/keys/oath.png",
+    "assets/character/execution/dawn/v004/keys/summon.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "Please draw the shot a moment BEFORE the first image. A very clean theatrical cel, same animation, same 16:9 landscape aspect. The first image rules, the others are the original design. This is the background actress layer, with all props removed, so absolutely NO sword and no hands may be in this layer. Her NEXT pose will be that first picture facing the viewer. Here, a moment earlier, she has turned towards picture left into a soft 3/4 view, looking down toward her extended arm which goes out of shot to the lower left, like the third image. Her chin a little lower, her upper eyelids softly lowered, expression tender but attentive, examining something below her. Long pointed ear, slender black and ivory temple ornament on the RIGHT, single tassel hangs straight down. The two iconic lavender banded curved horns and head in view at top center. Keep her eye spacing, vertical slit lilac pupils, exactly her features, age, black high collar, white shoulder mantle with its simple black knot and the same color palette. Her gorgeous flowing pale silver hair curves low back to the right in stunning, simple, deliberately arranged sweeping locks. Chest-up portrait. Elegant, simple, bold solid flat shadow areas, no fine lines, no detail in the great masses of hair. No shiny gradients. Empty SHAPELESS flat uniform green #00bf82 background. No lights, no objects, no letters.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v007/keys/lower.png"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "v102/keys/drop",
+  "references": [
+    "assets/character/execution/dawn/v102/keys/highwater.png"
+  ],
+  "prompt": "Generate the FIRST keyframe of this compositing plate for a hand drawn anime water splash on perfectly clean chroma green in a wide landscape 16:9 movie frame. Same green, same cel-animation style of the referenced splash effect, but time is just beginning, the very first instant of contact before it splashes up. Essential: all of the picture is a completely solid bright flat empty green background, EXCEPT for ONE tiny point at x=50% y=87%, low down in the frame. Here at y=87%, a very small creamy white four-point star hits an invisible water surface. A tiny arc of thrown gold spray on either side of this glint, no more than the width of a thumbnail across both. ONE TINY SHAPE far in the middle near the BOTTOM EDGE separated from it by a margin of green. It only takes up 8% of the width of the entire frame, with at least 90% of the composition empty chroma key bright green #00ff00. Nothing else. Keep the tiny mark right near the bottom, NOT in the middle. No gradients, no cloud, no horizon, no ocean, no text. Opaque crisp solid cel colours.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v102/keys/drop.png"
+}

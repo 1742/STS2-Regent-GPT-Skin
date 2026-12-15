@@ -1,0 +1,11 @@
+{
+  "name": "v034/keys/touchstone",
+  "references": [
+    "assets/character/execution/dawn/v006/keys/hesitate.png",
+    "assets/character/execution/dawn/v006/keys/catch.png"
+  ],
+  "prompt": "ANIMATION BREAKDOWN DRAWING. Draw one clean Japanese cel anime frame exactly in between these two provided extreme close-ups, pure 16:9 green screen, no text, no shadows on green. This is the intermediate pose halfway between an open and closed hand. Keep the gold and lilac floating fantasy star at the RIGHT two thirds at exactly the same scale and orientation. Its center is at x=.695 y=.68 of the picture. Purple band horizontal and straight. Little diamond floating at x=.11 on left is entirely clear, nothing near it. Black sleeve, one broad ivory cuff extending from top near the right. One graceful bare hand, the back of the hand towards camera. Draw the four gently separated fingers now draped loosely OVER AND IN FRONT OF the horizontal purple band, not yet curled up, still visible all the way down to the fingertips. Four long softly curved fingers hang down (occupying the space between x=.21 and x=.435 of the picture) slightly cupped towards the right at their tips, the little finger shorter. The thumb behind the band almost hidden. One hand only, carefully drawn anatomy, definitely only four fingers and one thumb. The gentle change in angle from wrist to knuckles and from knuckles to separately drooping fingers must be clear. This is a middle pose, don't draw a fist and don't draw the hand floating above the band. Respect all proportions. The ONLY objects in the scene are this single character hand, the black sleeve and cuff, and the gold and lilac magical star with the same sharply geometric drawn facets and cutout as in the supplied animation keys. Nothing else. Exact same clean thin delicate linework, perfectly clean large 2-tone flat cel shapes, same colors, green ONLY behind everything. No lights. Fill the frame.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v034/keys/touchstone.png"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "v032/keys/bid",
+  "references": [
+    "assets/character/execution/dawn/v004/keys/summon.png",
+    "assets/character/execution/dawn/v004/keys/poise.png",
+    "design/character/GPT-望月星逸.png"
+  ],
+  "prompt": "Clean up ONE animation key drawing for an original anime production. Very wide cinematic 16:9 frame. Redraw the FIRST attached image with an extremely high degree of fidelity, same picture, same flat emerald chroma key background, exactly the same pose, crop and hand direction. Mood and clean cel style of image TWO, and gentle attentiveness of the third face. Keep the smooth planes of the full face extremely simple and luminous. Crucial changes: lower her chin just a touch to look down and left towards her own outstretched bare fingers. Show a tiny clearly inked closed mouth as a simple dark rose short stroke, VERY slightly downturned and small, and a short visible nose line. Small lilac irises with one very clear thin vertical dark slit each and just a tiny white glint. Usual soft relaxed, nearly horizontal brows. She takes everything seriously and gives everyone her attention. She does not smile or scowl. Head and horns at the upper right, one black/ivory knot with a long black and white tassel on screen right by her pointed ear. Keep both horn tips inside, keep the one ivory shoulder cape and the high black collar. Hair and cape float in slow clean curls offscreen right. Leading arm is straight, wearing a black sleeve with a single broad ivory cuff. One clearly articulated bare hand extends in the LEFT foreground, palm DOWN, reaching to gently take hold of something that is below her (do not draw the object). See back of hand. Loose elegant, lightly bent fingers pointing down and to the left. Four fingers and a thumb, anatomically accurate. Preserve the original silhouette. Pure anime cel production drawing, very delicate colored line, crisp two tones on hair and skin, no rendering tricks. No text, no effects, no background detail, green is ONLY the background.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v032/keys/bid.png"
+}

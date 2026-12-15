@@ -1,0 +1,14 @@
+{
+  "version": "v001",
+  "first": "v001/keys/coil",
+  "last": "v001/keys/zenith",
+  "frames": 39,
+  "prompt": "In a single flowing theatrical 2D anime shot, in graceful slow motion, the silver-haired woman turns at the waist to her right on screen. She drives ONE great sweeping arc with her right hand, from the LOWER LEFT up past the lens toward the UPPER RIGHT. The one straight crystal sword is gripped firmly throughout, sweeps toward us, the point passing very close to camera in extreme foreshortening before the blade extends to the right. She lifts her eyes toward the high right and settles the arm fully outstretched. The camera arcs swiftly around her shoulder from front to side. The free hand sweeps back behind her as the body rotates. The white cape and sweeping locks of hair stream violently outward in the wake of the turn, lifting and curling to the left as her arm comes to rest. Her expression stays gentle, calm and very focused, lips closed, attentive violet eyes open. Clean flat anime colors. Smooth continuous motion from first to last frame, one movement, one right hand holding a single crystal sword with gold star guard. Keep the uniform green screen background. No particles, no effects, no lines or lettering.",
+  "guides": [
+    [
+      18,
+      "v001/keys/pass"
+    ]
+  ],
+  "seed": 30261
+}

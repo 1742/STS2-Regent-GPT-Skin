@@ -1,0 +1,10 @@
+{
+  "name": "v071/keys/pinky",
+  "references": [
+    "assets/character/execution/dawn/v071/keys/pearldiver.png"
+  ],
+  "prompt": "Inpainting correction of a single anime drawing. Look carefully at the raised hand of the girl at screen left. The current hand is INCORRECT, it has only four visible digits. Redraw just the hand at screen left, give it FIVE distinct readable visible digits anatomically accurate. Add a slender pinky curling to the left of the topmost finger, bending away and up with some negative space. Her index finger and thumb are still pinching invisible air with a small gap between the tips. Middle finger extends over index and ring finger above that. The fifth finger, her pinky, curls to the left of the others. The nails are on the side facing the viewer, the palm is turned away. We should be able to count all five elegant fingers just by their silhouette and all joints are correct. Restrained and dainty natural gesture with very clear small separations, not splayed. Preserve absolutely everything else exactly the same, especially her expression, thin quiet closed lip line and the vertical slit pupils, natural pale skin, cropped at her waist and the top of the horns, two tone simple anime cel, the same uniformly flat green background. One single widescreen 16:9 frame, nothing else, no text.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v071/keys/pinky.png"
+}

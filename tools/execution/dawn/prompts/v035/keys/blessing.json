@@ -1,0 +1,12 @@
+{
+  "name": "v035/keys/blessing",
+  "references": [
+    "assets/character/execution/dawn/v007/keys/sight.png",
+    "assets/character/execution/dawn/v033/keys/intake.png",
+    "assets/character/execution/dawn/v004/keys/poise.png"
+  ],
+  "prompt": "Repaint the FIRST cel in the sequence as one hand-drawn 16:9 Japanese animation key, with exactly two important changes: precisely closed eyes, and the tiny mouth closed after the intake of breath. NO change to that first cel's framing, face size, proportions or direction. Her face is centered at x=.375; eyes at y=.455; straight on, slightly down. Her eyes are very gently CLOSED, both eyelids drawn as elegant SOFT relaxed black lash arcs cleanly visible between the bangs, thin raised relaxed brows. Both eyes closed in preparation, no sleepiness or sadness. Her lips touch and form a small rose-dark horizontal little line, tiny clear nose tick noted with a simple line. A sincerely focused woman taking a moment, quiet expression. All large pale silver hair curls and the two-piece ivory and black tassel to the right trailing in a slow graceful motion to the right; keep her spiral double horns, single braided black and white hair knot on the RIGHT, pointed ears, ivory shoulder cape on right and high collar costume from first cel. Fine clear colored lines, elegant and incredibly simple flat two-value shapes of color, nearly lineless. A picture of just her head and shoulders and the flat uniform green chroma key background. Identical green as provided. Empty green corners, no words, no wind strokes or effects, no scenery, no objects, no texture. The other two references establish her expression and ease, keep the frontal view of FIRST.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v035/keys/blessing.png"
+}

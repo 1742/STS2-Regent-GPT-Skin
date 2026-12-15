@@ -1,0 +1,12 @@
+{
+  "name": "v032/keys/wish",
+  "references": [
+    "assets/character/execution/dawn/v004/keys/poise.png",
+    "assets/character/execution/dawn/v004/keys/summon.png",
+    "design/character/GPT-望月星逸.png"
+  ],
+  "prompt": "Create ONE new beautiful acting keyframe that falls precisely between image ONE and image TWO, from the same character animation shoot, clean modern Japanese 2D anime cel. Wide 16:9 picture. Contained emotion. She has just raised her chin from looking down, and the one hand that was near her chest has lifted up close to her face, wrist turned. A gesture like setting a tiny firefly free, but NO prop. Camera is traveling just a little back and to the left. Her elegant youthful face is a three-quarter view looking toward the left foreground. Her beautifully drawn right hand on screen LEFT reaches up in an elegant arc towards the screen left, rising from a loose broad white cuff and black sleeve, wrist bent back. Elbow low, visible forearm. Fingers delicately unfurl upwards at eye level. Palm facing slightly upward and inwards. ONE hand only with graceful, anatomically perfect gently curved fingers. No extra fingers. She is intently looking with both eyes at her fingertips, tiny lilac irises with beautifully inked thin black VERTICAL pupils and one tiny white point each, relaxed brows, small clearly visible slightly parted mouth in a tiny breath, sincere focused wonder. No frown, no smile. Her hand has stopped just SHORT of touching her face, with a little air between them, fingertips silhouetted cleanly against the solid green. Place her head at 58% of screen width, eyes about 35% of screen height. Her whole head down to mid torso, a little closer than image 2. Both spiral horns. Single black and white braided knot with a tassel on screen RIGHT next to her long pointed ear. Her long pale silver-lilac hair is lifted by a slow wind and spills off towards screen right in very broad locks; the ivory shoulder cape begins to lift off her screen RIGHT shoulder. Match the same expressive graphic shapes, subtle colored ink or lineless interior, minimal clear 2-tone cel shapes and exact face of ONE. Only the character. Flat even chroma key EMERALD GREEN background all the way to the edges, NO green on her. No firefly, object, VFX, motion lines, lettering or other graphic elements.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v032/keys/wish.png"
+}

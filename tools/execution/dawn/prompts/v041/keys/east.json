@@ -1,0 +1,13 @@
+{
+  "name": "v041/keys/east",
+  "references": [
+    "assets/character/execution/dawn/v041/keys/north.png",
+    "assets/character/execution/dawn/v022/keys/bearing.png",
+    "assets/character/execution/dawn/v040/keys/pitch.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "Draw the next matching theatrical anime animation cel, a landscape 16:9 shot edge to edge. Camera has TRACKED BACK from the close-up in reference 1, to reveal the same woman's shoulders. No sword visible at all. She has just lifted her chin a little higher and turned to the RIGHT, exactly the head tilt and direction in reference 2. BOTH eyes in view. Keep the face, expression, delicate defined nose, tiny distinct dark rose mouth and stunning clear vertical pupil eyes of reference 1 IDENTICAL with same model, colors, cel shadow shapes and proportions. Eye on our left centered at x=49% y=40%. Chin near 65% frame height. Head is centered. Seen from a little below. Both lavender striped horns are cut off by the TOP of the frame. Her black and ivory interwoven knot on the near, LEFT side of head and one long ivory tassel, just as the 1st and 2nd sample. The tassel swings slightly to the right now in front of her long pointy ear. The gaze is directed UP AND TO SCREEN RIGHT. The lower third of the frame is her high black mandarin collar with small diamond, black sleeve extending OUT to screen LEFT, and white mantle on her extended screen-RIGHT shoulder fastened with black ivory knot. Crop at upper chest. Both hands, her two forearms and all props are OUTSIDE the picture, completely. Her long silver lilac hair billows dramatically behind her across to the right in large elegant windswept undulating ribbons, detached bangs lifting. Clear planes of flat color with just one hard-edged flat shadow. Exact same line economy as the first image, no outlines except where needed. No light effects, no gradients, no details or ornament added. Jade GREEN chroma #00bf82 uniformly fills all the background gaps. NO sword, NO foreground props, NO text, no guide, no inset, no panel, no stripes on green, no lighting effects.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v041/keys/east.png"
+}

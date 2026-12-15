@@ -1,0 +1,12 @@
+{
+  "name": "v055/prints/mercy",
+  "references": [
+    "assets/character/execution/dawn/v055/prints/eclipse.png",
+    "assets/character/execution/dawn/v014/prints/still.png",
+    "assets/character/execution/dawn/v003/keys/listen.png"
+  ],
+  "prompt": "Please create the next animation key after image 1. In a pure black and white Japanese anime serigraph. The first image is frame one: the girl bowed, serene and contemplative with her eye shut. Draw this NEW moment in the same shot, exact same girl, now LIFTING her chin, opening her eye, quietly looking forward and down toward the lower right. Show her calm sincere resolve. A new and different breeze lifts her long hair in wide serpentine calligraphic curves, it streams towards the UPPER left, the single white tassel swings back out in the air at about a 35 degree angle toward screen left, following her movement. Image 2 and 3 show the design of her eyes: delicate upper line, long vertical black slit pupil in a large pale iris. Use pure black and white ink, only two flat values. Relaxed eyebrows, no frown, very attentive, focused yet gentle. Lips softly together. Preserve the crop, the size of her head and the black silhouette of the negative space around her profile. Preserve the jet black right one quarter of the picture, preserve pure white face. Her nose is located at x=74% and has risen to y=58%. Same black and white knot round rosette hair clip. Some horn cropped at the top. Sharp clean lines, bold ink areas, flat. 16:9 wide landscape cinematic composition, no frame, no marks, no text. A single image.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v055/prints/mercy.png"
+}

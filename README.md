@@ -25,6 +25,8 @@
 
 ## 开发者入口
 
+**Lord 处决《碎星开天》v156 为第二轮修订的独立对照基准，未接入游戏。** [本地放映室](design/GPT-execution-dawn-v156.html) · [处决片，含快速闪白](assets/character/execution/dawn/v156/print/film.mp4) · [短片《燕归》](assets/character/execution/dawn/v156/edit/short.mp4) · [Godot 交互预览](design/GPT-execution-dawn-v156.cmd) · [导演笔记和制作记录](docs/30-lord-daybreak.md) · [复剪流程](tools/execution/dawn/README.md) · [归档与空间记录](docs/31-lord-space.md)
+
 制作下一套处决时先看[从一只手到回星 · Astra 处决制作流程](docs/29-execution-workflow.md)，包含人物九镜头、命中与声音对位、掌心循环、回星退场和实机复测。
 
 运行代码在 [`mod/`](mod/)，构建入口为 [`tools/game/build.ps1`](tools/game/build.ps1)。Windows 构建需要游戏目录、.NET 9 SDK、Godot 4.5.1 Mono 和本地制作素材。部分原画、拆件和预览保存在本地，克隆仓库后需按资产登记表恢复构建所需文件。[构建步骤](docs/09-game.md#重建当前版本) · [本地素材与恢复](docs/05-workflow.md) · [资产登记表](assets/catalog.json)

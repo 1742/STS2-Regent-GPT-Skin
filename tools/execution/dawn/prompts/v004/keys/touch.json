@@ -1,0 +1,12 @@
+{
+  "name": "v004/keys/touch",
+  "references": [
+    "design/character/v002.png",
+    "assets/character/battle/v016/source/idle.png",
+    "assets/character/execution/dawn/v002/keys/suspension.png"
+  ],
+  "prompt": "Original animation key art, a wide landscape 16:9 anime film still of a small detail of our own character in images 1,2,3. Use just her feet and lower costume in the soft pastel flat cel style of those references. Low horizontal camera very close to the ground. A beautiful graceful almost-weightless slow step, profile facing screen-right. Her two ankle boots are the main feature, a PAIR of identical slim black and charcoal ankle boots with a narrow medium heel, a slim pale diamond clasp set on a slim silver geometric piping on the outer ankle, silver toe piping and dark solid sole, as in the design. Near woman's boot on the right side of the picture, large enough, its heel lifted far off ground, poised lightly on the very point of the toe at screen 63% horizontal, 80% down. Her back boot at left already starting to float trailing behind, toe pointing down, with a little light lavender cast shadow on its INNER side ONLY, no shadow on green. Two elegant lower calves only in soft flat charcoal gray stockings, narrow skin gap high up near knee as model, knees well OUT of frame. Cropped from upper border, left side near the top: a few broad trailing arrow-shaped tips of her white and deep aubergine-black origami skirt lined in sparse little ivory four-point stars (as model sheet, NOT a cape), her pale scaled tapering dragon tail tip curls down and out of left edge. Tousled by an invisible wind to the left. Hair and upper body not visible. Refined sharp cel outlines, large solid flat shapes, one graphic lilac shadow per material, no gradient or 3d rendering, no complex embellishments. Perfectly clean background in a single flat solid saturated matte jade GREEN #00bf82, including under both shoes. Need the entire bottom 18% of the frame to be empty green for later visual effects. No floor, water, no lines or reflection, no text or symbols, no extra objects, no frames, no background.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v004/keys/touch.png"
+}

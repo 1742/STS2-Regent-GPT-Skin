@@ -1,0 +1,13 @@
+{
+  "name": "v055/prints/eclipse",
+  "references": [
+    "assets/character/execution/dawn/v014/prints/fall.png",
+    "assets/character/execution/dawn/v014/prints/still.png",
+    "assets/character/execution/dawn/v050/keys/horizon.png",
+    "design/character/GPT-望月星逸.png"
+  ],
+  "prompt": "Draw one stunning hand-inked keyframe for an original Japanese animated film. A landscape 16:9 frame. Absolute two-tone BLACK and WHITE silhouette ink for a serigraph, exactly like references 1 and 2. No color. THIS SHOT is a very tight intimate PROFILE looking to screen right. Same girl as the references (same Lord), the silhouette of her cheek and the tip of her nose are at 73 percent from left, the single visible eye is at x=60% y=42%. Slightly dipped chin. Her right-facing face is large and bright white, over a pure pitch black background. Eyes softly CLOSED in concentration, beautiful simple curved black stroke of the upper lid with elegant lashes. Quiet brow and mouth, sincere gentle teenage heroine. Smooth tapering white hair ribbons wind sharply towards screen left across this black ink image, in handsome graphic undulating gestures broken by large wedge shaped shadows and areas of pure solid black. Center the pattern of her black-and-white woven round rosette hair ornament right at her temple, with straight tassel and one visible long pointed ear. Include the near horn, its tip cropped above the picture. Shoulders are low and dark. Her jaw and throat in beautiful silhouette with one fine white edge. Clear shape design for a film, contour hierarchy, dynamic, bold. No props. No swords in this composition. No secondary pictures or frames. No type, no hatching, no gradients, no textures, no stars, no background marks.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v055/prints/eclipse.png"
+}

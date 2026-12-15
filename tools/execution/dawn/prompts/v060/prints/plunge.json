@@ -1,0 +1,13 @@
+{
+  "name": "v060/prints/plunge",
+  "references": [
+    "assets/character/execution/dawn/v013/prints/downbeat.png",
+    "assets/character/execution/dawn/v014/prints/fall.png",
+    "assets/character/execution/dawn/v055/prints/mercy.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "One very precise new 16:9 widescreen two-tone black and white Japanese anime keyframe, no grays. In-between drawing from the first image to the second image where this same horned girl is turning the crystal artifact point-down. Key a pose AFTER frame 1, BEFORE frame 2, about 36 percent along the movement. Camera orbits from the overhead view of #1 into the side view of #2. The back of her gripping right fist is still strongly foreshortened toward lens, but now a bit smaller and a little higher than the giant fist in image 1 while she turns her shoulder and chest. The fist in a white cuff is just below and to screen right of her chin and IN FRONT of her upper chest. Long black sleeve on that forearm angles down and to the LEFT to a BENT elbow at the far left side of her body. This arm is in front of her torso. CLEAR WHITE CLOSED FIST, with visible fingers wrapped over the same hilt, same fine elegant gold star guard (here in BLACK AND WHITE) very clearly separate and JUST BEYOND the pinky end of her fist, the stiff straight blade continuing down to lower right cropped by bottom edge, about 48 degrees below horizontal. She is calmly looking down. Simple white teardrop face, pointed elf ear, round knot ornament and one tassel, two striped horns. Her head halfway between three-quarter front and the profile. Long swooping white curls swept powerfully UP and to the LEFT. Keep the ink drawing bold and clean, lively animated gesture. Uniform jet black negative space on the right edge like images 1 and 2. Same size of figure and body crop as in the first two images. Hair silhouette against black. No text, no borders, no extra elements at all. Absolutely monochrome.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v060/prints/plunge.png"
+}

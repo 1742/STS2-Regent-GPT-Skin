@@ -1,0 +1,13 @@
+{
+  "name": "v013/prints/plumb",
+  "references": [
+    "assets/character/execution/dawn/v013/prints/downbeat.png",
+    "design/character/v002.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png",
+    "assets/character/execution/dawn/v002/keys/bellow.png"
+  ],
+  "prompt": "Original Japanese theatrical animation. Draw a new frame in our sequence. Image 1 is our preceding key drawing. Match exactly that original character model and IMMENSE, graphic BLACK AND WHITE ink-brush graphic silhouettes with extremely clean sweeping contours, only two solid inks pure black and pure paper white. Image 2 is the original design of our character, image 3 our segmented star sword. Widescreen 16:9 ultra wide from edge to edge, ONE illustration, NO titles, panels, borders, text, speed lines, gradients, color, grey or wash. Large areas of absolute black, abstract flat white shapes inside it. NO wings or feathers. Our horned elf girl Lord has an attentive, calm youthful expression with relaxed brows, a single braided rose knot and slim tassel at her near temple, sweeping silver hair, long pointed ears, two large curved striped horns, a plain fitted black high collar tunic and long black sleeves, white turned cuffs, a single asymmetric ivory mantle on the far shoulder, and long split white pointed skirts, black boots, one very slender scaled pale dragon tail emerging from behind her waist. Next pose, show her completing the DOWNWARD movement of her wrist. PROFILE view facing RIGHT. Deliberately change the camera. A mid-long shot looking slightly UP from below her knee, her face at approximately 50% width and 21% height, leaning forward tenderly, eyes almost closed with concentration, chin tilted down. Her arm on the near side is now straight down and at full length, her fist clear, clasping the hilt of the tall vertical three-section crystal blade, its point aimed at the bottom edge of the frame, just a little to the right of center. Show the four pointed star-shaped guard and the four-point star-shaped hole on the blade. Her other arm streams back to the left. The wind is lifting ALL that abundant straight silver hair horizontally out behind her, trailing in big white locks diagonally up to the LEFT, and the tail and skirt, too. Enormous negative space, bare black sky to the right. Graceful sense of enormous potential energy coming to an end. Like she is making the final silent brushstroke of a calligraphy. NO ground, stars or background decoration.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v013/prints/plumb.png"
+}
