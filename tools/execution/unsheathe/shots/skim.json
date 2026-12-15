@@ -1,0 +1,14 @@
+{
+  "version": "v256",
+  "first": "v253/keys/take",
+  "last": "v253/keys/stretch",
+  "frames": 39,
+  "seed": 6253014,
+  "prompt": "A sword is pulled out of the picture plane toward the young woman. A dramatic extreme wide lens. Starting close to her fist she sharply PULLS the foreshortened purple crystal sword AWAY from the viewer towards screen left and up. Its blade recedes from the near right foreground, then passes diagonally UP in front of her face, going above her head. The camera surges out following it, travelling up to a slightly high angle. She straightens and opens her shoulders wide, right elbow drawing back, right fist comes up at the left side of the picture, her empty left hand sweeps out closer to the lens, fully extended to screen right. Torso turns to her left. Eyes glance towards screen right just ahead of the turn. Fast and graceful single pull, mantle, skirt, immense white hair and tassel billow out to the right behind her. One single stiff crystal blade, no slashes yet. Hand-drawn Japanese cel animation, clean thin lines, crisp flat colors, retain her identical face and black and ivory costume. Gentle resolute eyes, closed lips, silent. Her immense pale hair flows naturally in distinct sweeping shapes with trailing inertia. Plain solid emerald green chroma key backdrop in all frames, no background detail, no writing, no particles or beams of light. One continuous camera, no cut.",
+  "guides": [
+    [
+      17,
+      "v256/keys/graze"
+    ]
+  ]
+}

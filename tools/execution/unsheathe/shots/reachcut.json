@@ -1,0 +1,14 @@
+{
+  "version": "v255",
+  "first": "v249/keys/turnkey",
+  "last": "v249/keys/still",
+  "frames": 39,
+  "seed": 6249018,
+  "prompt": "Rear tracking shot, her BACK toward camera throughout, floating upright. First her shoulders wind slightly to the left. Then with one very quick explosive motion she swings the long crystal sword in her RIGHT hand all the way from the far LEFT of screen across the front of her body to the far RIGHT, sweeping the horizon in one single decisive flat horizontal arc. Her shoulders and hips turn right as the sword foreshortens during the stroke. Her arm snaps straight out and STOPS extended to the right well before the end. The left arm extends low. Hair, mantle, skirt race from right to left, in a huge wave which only starts as the sword stops and streams left long after. Her feet stay together pointing straight DOWN. No kick or spin. Camera trucks back rapidly at the moment of the stroke from the waist to the entire straight vertical floating figure, then much slower for the long follow-through. Great changes of speed.  Hand-drawn Japanese cel animation, clean thin lines, crisp flat colors, retain her identical face and black and ivory costume. Gentle resolute eyes, closed lips, silent. Her immense pale hair flows naturally in distinct sweeping shapes with trailing inertia. Plain solid emerald green chroma key backdrop in all frames, no background detail, no writing, no particles or beams of light. One continuous camera, no cut.",
+  "guides": [
+    [
+      17,
+      "v249/keys/brink"
+    ]
+  ]
+}

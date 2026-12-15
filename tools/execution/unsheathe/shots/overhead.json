@@ -1,0 +1,14 @@
+{
+  "version": "v254",
+  "first": "v253/keys/stretch",
+  "last": "v253/keys/current",
+  "frames": 39,
+  "seed": 6253119,
+  "prompt": "Spectacular vertical camera sweep. The camera rapidly cranes UP and OVER Lord's head, looking straight DOWN for a moment at her horns and arms, then dives down the other side to her back. We see the top of her head between the two horns, shoulder mantle, black and ivory skirt whipping far below. Lord herself stays upright, adjusting her heading slightly towards the right of the picture as the camera crosses. Her right hand carries ONE rigid lilac crystal sword. Both arms first extend wide, she draws the right elbow across her chest AT THE END into a tight coil to the left to prepare a horizontal swing. NO strike yet. The hair lags following in a tall white arc and flares out to screen right. Dynamic wide lens. One unbroken camera move over her head and down. Hand-drawn Japanese cel animation, clean thin lines, crisp flat colors, retain her identical face and black and ivory costume. Gentle resolute eyes, closed lips, silent. Her immense pale hair flows naturally in distinct sweeping shapes with trailing inertia. Plain solid emerald green chroma key backdrop in all frames, no background detail, no writing, no particles or beams of light. One continuous camera, no cut.",
+  "guides": [
+    [
+      17,
+      "v253/keys/zenith"
+    ]
+  ]
+}

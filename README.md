@@ -25,7 +25,9 @@
 
 ## 开发者入口
 
-**Lord《碎星开天》第三轮停在动作选案，v245 三条试片均未接入游戏。** [本地审片页](design/GPT-execution-gesture.html) · [A 簪星](assets/character/execution/dawn/v245/edit/pin.mp4) · [B 见礼](assets/character/execution/dawn/v245/edit/bow.mp4) · [C 倒悬](assets/character/execution/dawn/v245/edit/kite.mp4) · [与 v225 同速对照](assets/character/execution/dawn/v245/compare/four.mp4) · [导演选案与技术判断](docs/33-lord-gesture.md) · [三维预演和复剪](tools/execution/gesture/README.md)
+**Lord《碎星开天》第四轮已确定虚空拔剑，v258 三条动作试片等用户选镜。** [本地审片页](design/GPT-execution-unsheathe.html) · [A 横引](assets/character/execution/dawn/v258/edit/span.mp4) · [B 落锋](assets/character/execution/dawn/v258/edit/rain.mp4) · [C 隙中](assets/character/execution/dawn/v258/edit/inside.mp4) · [三案动作板](assets/character/execution/dawn/v258/compare/contact.jpg) · [导演笔记](docs/34-lord-unsheathe.md) · [预演和复剪](tools/execution/unsheathe/README.md)。仅拍到天幕初开，无声，未接入游戏。
+
+**Lord《碎星开天》第三轮 v245 保留作动作对照。** [本地审片页](design/GPT-execution-gesture.html) · [A 簪星](assets/character/execution/dawn/v245/edit/pin.mp4) · [B 见礼](assets/character/execution/dawn/v245/edit/bow.mp4) · [C 倒悬](assets/character/execution/dawn/v245/edit/kite.mp4) · [与 v225 同速对照](assets/character/execution/dawn/v245/compare/four.mp4) · [导演选案与技术判断](docs/33-lord-gesture.md) · [三维预演和复剪](tools/execution/gesture/README.md)
 
 **Lord 处决《碎星开天》v156 为第二轮修订的独立对照基准，未接入游戏。** [本地放映室](design/GPT-execution-dawn-v156.html) · [处决片，含快速闪白](assets/character/execution/dawn/v156/print/film.mp4) · [短片《燕归》](assets/character/execution/dawn/v156/edit/short.mp4) · [Godot 交互预览](design/GPT-execution-dawn-v156.cmd) · [导演笔记和制作记录](docs/30-lord-daybreak.md) · [复剪流程](tools/execution/dawn/README.md) · [归档与空间记录](docs/31-lord-space.md) · [第二轮导演修订](docs/32-lord-rift.md)
 

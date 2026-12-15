@@ -1,0 +1,14 @@
+{
+  "version": "v255",
+  "first": "v247/keys/latch",
+  "last": "v233/keys/coil",
+  "frames": 56,
+  "seed": 482514,
+  "prompt": "A single fluid action. In one sweeping motion the girl forcefully takes a sword from the black opening at picture right, holding on with her right hand. The slender purple blade slides rapidly from RIGHT to LEFT directly under her eyes. The little black slit instantly shrinks to nothing. Her arms spread wide apart and she looks to screen RIGHT. Without slowing down she pivots her shoulders and the camera races around her extended right arm, from her beautiful face past that one rigid sword to her back. See her profile facing right for a moment, her immense hair whips behind. She winds up with her right arm drawn across the chest so the sword emerges to the left of her silhouette, but does not swing yet. Keep the body upright. The movement carries right through to the back view, stopping only at the very end. Fast wide-lens perspective change. Hand-drawn Japanese cel animation, clean thin lines, crisp flat colors, retain her identical face and black and ivory costume. Gentle resolute eyes, closed lips, silent. Her immense pale hair flows naturally in distinct sweeping shapes with trailing inertia. Plain solid emerald green chroma key backdrop in all frames, no background detail, no writing, no particles or beams of light. One continuous camera, no cut.",
+  "guides": [
+    [
+      17,
+      "v247/keys/arc"
+    ]
+  ]
+}

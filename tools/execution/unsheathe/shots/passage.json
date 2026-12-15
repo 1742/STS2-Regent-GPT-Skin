@@ -1,0 +1,14 @@
+{
+  "version": "v250",
+  "first": "v249/keys/catchwind",
+  "last": "v249/keys/turnkey",
+  "frames": 39,
+  "seed": 6249007,
+  "prompt": "One fast unbroken orbit around the woman's open left hand, tracking from the front around the side to BEHIND her. Her open LEFT palm and flowing white cuff pass very near the lens, strongly foreshortened. She turns her face and shoulders towards screen LEFT, the camera overtakes her and shows her back. Keep her waist in frame. Her RIGHT hand carries a single rigid slender crystal sword, which stays on the LEFT of the picture. The arms stay spread as she pivots smoothly, body upright, her gaze leads the turn then the hip and shoulder follow with energy. Hair and half cape blow in a broad wave off to screen right. At the end she is seen from the back with sword extending to the LEFT, right shoulder pulled across and both boots pointing down motionless below the frame. Hand-drawn Japanese cel animation, clean thin lines, crisp flat colors, retain her identical face and black and ivory costume. Gentle resolute eyes, closed lips, silent. Her immense pale hair flows naturally in distinct sweeping shapes with trailing inertia. Plain solid emerald green chroma key backdrop in all frames, no background detail, no writing, no particles or beams of light. One continuous camera, no cut.",
+  "guides": [
+    [
+      17,
+      "v249/keys/palm"
+    ]
+  ]
+}

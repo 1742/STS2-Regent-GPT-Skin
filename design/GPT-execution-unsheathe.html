@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碎星开天 · 虚空拔剑｜Lord 第四轮动作试映</title>
+<style>
+:root{color-scheme:light;--ink:#212039;--dust:#665f70;--paper:#f5f2eb;--line:#d6d0c8;--wine:#66487c;--violet:#3f3767;--gold:#f4d695;--serif:"STZhongsong","Songti SC",SimSun,serif;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0 auto;padding:0 clamp(12px,4.2vw,96px) 5em;max-width:2048px;font:15px/1.5 "Microsoft YaHei",system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}button,select,input{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}a{color:inherit;text-decoration-color:#af9e8c;text-underline-offset:5px}
+a:hover{color:var(--wine)}:focus-visible{outline:2px solid #ae6d36;outline-offset:3px}
+header,footer,.row,.group,nav,.toolbar,.slot,.chapter,.aux,.endnotes{display:flex;align-items:center}
+header,footer,.row,.toolbar,.aux,.endnotes{justify-content:space-between}
+header{height:clamp(74px,10vh,113px);gap:24px}
+.brand{display:flex;align-items:center;gap:17px}.brand svg{width:36px;height:55px}
+h1,h2,h3,.name{font-family:var(--serif);font-weight:600}
+h1{font-size:clamp(24px,2.35vw,45px);letter-spacing:.13em;line-height:1}
+.kicker,.counter,.cap,.frame,time,.idx{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kicker{letter-spacing:.16em;font-size:12px;color:var(--wine)}
+.endnotes{gap:24px;color:var(--dust);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(296px,24vw,420px);gap:clamp(23px,3vw,65px);align-items:start}
+#screen{background:#121123;min-width:0;color:#f6f2f3;align-self:start}
+#screen:fullscreen{display:flex;flex-direction:column;justify-content:center;padding:0 1vw}
+#screen:fullscreen #film{max-height:calc(100vh - 130px)}
+#film{display:flex;align-items:center;justify-content:center;cursor:pointer;outline-offset:0}
+#film figure{flex:1;min-width:0;position:relative}
+.projection{position:relative;background:#131431}
+#first{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#131431}
+video{background:#1a1935;display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:min(65vh,1100px)}
+:fullscreen video{max-height:calc(100vh - 160px)}
+#film figcaption{display:none;font-size:13px;line-height:32px;color:#ddd8ed;background:#1d1b34;text-align:center}
+[hidden]{display:none!important}
+#film.pair figure{width:50%}#film.pair figcaption{display:block}#film.pair figure+figure{border-left:1px solid #49435c}
+#film.pair video{max-height:calc(100vh - 190px)}
+main:has(.pair){grid-template-columns:1fr}
+main:has(.pair) nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+main:has(.pair) aside>.row{display:none}#reel{white-space:nowrap}#reel[aria-pressed=true]{font-weight:600}
+#scrub{padding:11px 20px 10px}
+input[type=range]{display:block;appearance:none;width:100%;margin:0;background:linear-gradient(90deg,var(--gold) var(--progress,0%),#56526b var(--progress,0%)) no-repeat center/100% 3px;height:16px;accent-color:var(--gold)}
+input::-webkit-slider-thumb{appearance:none;background:var(--gold);width:9px;height:14px;border:0;transform:skew(-12deg)}
+.toolbar{gap:9px 16px;flex-wrap:wrap;margin-top:6px}
+.group{gap:8px}.toolbar button{min-width:32px;min-height:32px;font-size:15px;padding:2px 6px;color:#dbd8ea}
+.toolbar button:hover,.toolbar button[aria-pressed=true]{color:var(--gold);background:#322e4b}
+#play{background:var(--gold);color:#19152e;font-size:14px;width:62px;font-weight:700}
+#play:hover{color:#131028;background:#ffefbf}
+.frame{font-size:14px;color:#e0dcef}.frame strong{color:var(--gold);font-weight:400}
+#rate button{font:14px var(--mono)}.muted{color:var(--dust);font-size:13px}
+#beats{display:flex;gap:3px;flex-wrap:wrap;margin-top:12px}
+#beats button{padding:5px 10px;border-left:2px solid var(--line);font-size:14px;color:var(--dust)}
+#beats button:hover,#beats button.on{border-color:var(--wine);color:var(--wine);background:#eae4df}
+#beats .idx{padding-right:9px;font-size:12px}
+aside .row{border-top:2px solid;padding:11px 0}h2{font-size:22px;letter-spacing:.09em}
+nav{flex-direction:column;align-items:stretch}
+.slot{border-bottom:1px solid var(--line);padding:clamp(10px,1.6vh,22px) 0;gap:15px;text-align:left;width:100%;position:relative}
+.slot:before{position:absolute;content:"";left:0;top:-1px;background:var(--wine);height:2px;width:0}
+.slot[aria-pressed=true]:before{width:100%}.slot[aria-pressed=true],.slot:hover{color:var(--wine)}
+.slot img{width:36%;max-width:168px;aspect-ratio:1.3;object-fit:cover}
+.slot[aria-pressed=false] img{filter:saturate(.58)}.slot:hover img{filter:none}
+.slot .desc{font-size:14px;line-height:1.65;display:block;color:var(--dust);margin-top:5px}
+.name{font-size:clamp(21px,1.8vw,33px);letter-spacing:.11em}
+.idx{font-size:15px;color:var(--wine);padding-right:10px}
+.cap{margin-top:6px;display:block;color:var(--dust);letter-spacing:.02em;font-size:12px}
+.compare{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:21px 0 10px}
+.compare label{font-size:14px}.compare select{border:1px solid #bfb9b9;border-radius:0;padding:7px 8px;background:transparent;font-size:14px}
+#ref{flex:1;min-width:164px;max-width:290px}
+.aux{flex-wrap:wrap;gap:10px;font-size:13px;padding:9px 0}
+#note{margin-top:clamp(26px,4.5vh,68px);padding:24px 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,34%);gap:clamp(20px,5vw,100px)}
+#note .chapter{gap:15px;margin-bottom:9px}.chapter em{color:var(--wine);font:14px var(--mono)}
+#note p{line-height:1.9;color:#464154;max-width:60em}
+#note a{display:inline-block;margin-right:17px;line-height:2.36;font-size:14px}
+#note a:last-child{margin-right:0}
+#study{border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;font-size:16px;color:var(--violet);font-weight:700}
+#study article{display:grid;grid-template-columns:1fr 1fr;gap:2vw;margin:1.1em 0 2.7em}
+#study h3{font-size:20px;margin:.5em 0}#study p{margin-bottom:.65em;color:var(--dust);font-size:14px}
+#study video{aspect-ratio:32/9}footer{font-size:12px;padding-top:23px;color:var(--dust)}
+.message{padding:1em;color:#ffd9af}kbd{font:13px var(--mono);background:#e8e3dc;padding:2px 6px}
+.old{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px;font-size:13px;color:var(--violet)}#related{padding:6px 12px;background:#2e2647;color:#fff1d0;border-left:3px solid #d7ac6f}#related:hover{background:#49395f}#beats button{font-size:13px;padding:5px 8px}#film video{background:#0e0d1f}.slot img{object-position:center}.compare{margin-top:14px}#study h3{font-weight:600}.brand{position:relative}.brand:after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:linear-gradient(90deg,#e0b673,transparent)}
+@media(max-width:1050px){main{grid-template-columns:1fr;gap:12px}aside>.row{display:none}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.slot{gap:8px}.slot img{width:31%}.slot .desc{font-size:13px}.endnotes span:last-child{display:none}.compare{margin:13px 0 3px}video{max-height:63vh}}
+@media(max-width:750px){.endnotes{display:none}h1{font-size:24px}.brand{gap:8px}#film.pair{display:grid}#film.pair figure{width:100%}#film.pair video{max-height:31vh}#film.pair figcaption{line-height:22px;font-size:12px}.slot,.aux{display:block}.slot img{width:100%;aspect-ratio:1.65;display:block;margin-bottom:6px}.slot .cap,.slot .desc,.slot .idx,.counter{display:none}.slot .name{font-size:19px}#scrub{padding:8px}#beats button{font-size:12px;padding:4px 6px}.toolbar{gap:5px}.toolbar button{padding:0 3px;font-size:13px;min-width:26px}.group{gap:4px}#rate button{font-size:13px}.frame{font-size:12px}#play{width:46px}#note,#study article{grid-template-columns:1fr}#study article{gap:25px}#note p{font-size:14px}.aux a{display:inline-block;margin-right:16px}#ref{max-width:185px}.kicker{font-size:10px}footer{gap:14px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+ <svg aria-hidden="true" viewBox="0 0 40 60" fill="none"><path d="M2 31 15 26 20 2 25 26 38 31 25 36 20 57 15 36Z" fill="#28233d"/><path d="M11 31 18 29 20 18 22 29 29 31 22 33 20 42 18 33Z" fill="#f4d695"/><path d="M1 45 39 17" stroke="#a78052" stroke-width="1.6"/></svg>
+ <h1>碎星开天</h1><span class="kicker">LORD　/　虚空拔剑 Ⅳ</span></div>
+ <div class="endnotes"><span>无声　·　24 帧 / 秒</span><span><kbd>空格</kbd> 播停　 <kbd>←</kbd> <kbd>→</kbd> 逐帧　 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 切换</span></div>
+</header>
+<main>
+ <section aria-label="审片">
+ <div id="screen">
+  <div id="film" title="点击播放或暂停">
+   <figure><div class="projection"><video id="a" muted playsinline preload="auto" aria-label="候选动作"></video><img id="first" hidden alt=""></div><figcaption id="ca"></figcaption></figure>
+   <figure id="second" hidden><video id="b" muted playsinline preload="auto" aria-label="对照片"></video><figcaption id="cb"></figcaption></figure>
+  </div>
+  <p role="alert" class="message" hidden></p>
+  <div id="scrub">
+   <input id="bar" type="range" min="0" step="1" value="0" aria-label="帧号，从零起">
+   <div class="toolbar">
+    <div class="group">
+     <button id="play">播放</button><button id="back" title="上一帧 (←)" aria-label="上一帧">◂│</button><button id="next" title="下一帧 (→)" aria-label="下一帧">│▸</button>
+     <div class="frame"><strong id="now">F000</strong> / <span id="last"></span></div>
+    </div>
+    <div class="group" id="rate"><button data-rate=".25">¼×</button><button data-rate=".5">½×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+    <div class="group"><button id="again" title="回到起手播放">重播</button><button id="repeat" aria-pressed="false">循环</button><button id="reel" aria-pressed="false" title="依次播放 A、B、C，保留当前速度">三条连看</button><button id="full">全屏</button></div>
+   </div>
+  </div>
+ </div>
+ <div id="beats" aria-label="跳到关键姿态"></div>
+ </section>
+ <aside>
+  <div class="row"><h2>从虚空拔剑</h2><span class="kicker">三 条 运 镜</span></div>
+  <nav aria-label="三个候选"></nav>
+  <div class="compare">
+   <label for="ref">同看</label>
+   <select id="ref" aria-label="选择对照片"></select>
+   <select id="sync" aria-label="同步方式" hidden><option value="beat">对齐出手</option><option value="open">对齐展开</option><option value="turn">对齐转背</option><option value="start">对齐起手</option></select>
+  </div>
+  <p class="muted" id="help">选一条旧片或预演，在同一画幅下并排看。</p>
+  <div class="old"><button id="related">对照上一轮</button><a id="side" target="_blank">并排视频 ↗</a></div>
+  <div class="aux"><a id="open" target="_blank">原速视频 ↗</a><a id="slow" target="_blank">半速视频 ↗</a><a id="board" target="_blank">分镜表 ↗</a></div>
+ </aside>
+</main>
+<section id="note">
+ <div>
+  <div class="chapter"><em id="marker"></em><h2 id="takeTitle"></h2></div>
+  <p id="director"></p>
+ </div>
+ <div><div class="chapter"><h2>看动作底稿</h2></div>
+   <p id="guidance"></p>
+   <a id="stage" target="_blank">运镜预演</a><a id="pair" target="_blank">剪影与观察机位</a><a id="blend" download>Blender 工程</a><a id="sheet" target="_blank">三维与原画对照</a>
+ </div>
+</section>
+<details id="study">
+ <summary>试镜对照　/　从原画到转身</summary>
+ <article id="experiments"></article>
+</details>
+<footer><span>第四轮动作试镜　/　剪至天幕初开</span><span><a href="../assets/character/execution/dawn/v258/compare/contact.jpg" target="_blank">三案动作板</a>　 <a id="quad" target="_blank">四格同看</a>　 <a href="../docs/34-lord-unsheathe.md">制作记录</a></span></footer>
+<script>
+"use strict";
+const root='../assets/character/execution/dawn/', ver='v258', cut=root+ver+'/', $=s=>document.querySelector(s);
+const candidates=[
+  {
+    "letter": "A",
+    "key": "span",
+    "name": "横引",
+    "line": "从身侧抽剑，跟着护手绕到背后。",
+    "prev": [
+      107,
+      81,
+      44,
+      65
+    ],
+    "n": 108,
+    "portrait": 37,
+    "anchor": 86,
+    "open": 49,
+    "turn": 69,
+    "beats": [
+      [
+        0,
+        "凝视"
+      ],
+      [
+        24,
+        "扣住"
+      ],
+      [
+        37,
+        "过眼"
+      ],
+      [
+        49,
+        "展臂"
+      ],
+      [
+        59,
+        "掠镜"
+      ],
+      [
+        69,
+        "转背"
+      ],
+      [
+        86,
+        "横切"
+      ],
+      [
+        103,
+        "停势"
+      ]
+    ],
+    "title": "把两条横线连起来",
+    "note": "伸向右边，往左抽出。近景停在指尖合拢的一瞬，随护手掠到眼下。镜头绕过她的右肩，最后再看她朝右划开天空。",
+    "hint": "沿用 v245「簪星」最后的直立横切。可以把两片对齐，看新的拔剑怎样接上熟悉的背影。",
+    "relation": [
+      "245pin",
+      "beat",
+      "横切",
+      30
+    ],
+    "poses": [
+      [
+        0,
+        "v247/intent",
+        0
+      ],
+      [
+        24,
+        "v247/latch",
+        26
+      ],
+      [
+        40,
+        "v247/transit",
+        37
+      ],
+      [
+        47,
+        "v247/arc",
+        49
+      ],
+      [
+        60,
+        "v247/shoulder",
+        62
+      ],
+      [
+        69,
+        "v233/coil",
+        76
+      ],
+      [
+        83,
+        "v238/radius",
+        87
+      ],
+      [
+        88,
+        "v233/level",
+        104
+      ]
+    ]
+  },
+  {
+    "letter": "B",
+    "key": "rain",
+    "name": "落锋",
+    "line": "从天顶抽剑，镜头从空手旁绕过。",
+    "prev": [
+      114,
+      88,
+      48,
+      68
+    ],
+    "n": 109,
+    "portrait": 37,
+    "anchor": 87,
+    "open": 50,
+    "turn": 64,
+    "beats": [
+      [
+        0,
+        "抬眼"
+      ],
+      [
+        16,
+        "握住"
+      ],
+      [
+        30,
+        "下引"
+      ],
+      [
+        37,
+        "低机位"
+      ],
+      [
+        50,
+        "展臂"
+      ],
+      [
+        61,
+        "掠掌"
+      ],
+      [
+        87,
+        "横切"
+      ],
+      [
+        105,
+        "停势"
+      ]
+    ],
+    "title": "将下落的力送向两侧",
+    "note": "一抬头就能看见天空里的剑柄。她向下一拉，发梢还在往上飘。手臂展开时，摄影机贴近空着的手，剑始终留在画面另一边。",
+    "hint": "点「同看 v245 · 见礼」对齐展臂。镜头经过掌心时，可以留意她的侧脸和肩线。",
+    "relation": [
+      "245bow",
+      "open",
+      "展开",
+      20
+    ],
+    "poses": [
+      [
+        0,
+        "v249/approach",
+        0
+      ],
+      [
+        23,
+        "v249/high",
+        23
+      ],
+      [
+        37,
+        "v249/eclipse",
+        37
+      ],
+      [
+        47,
+        "v249/catchwind",
+        50
+      ],
+      [
+        60,
+        "v249/palm",
+        60
+      ],
+      [
+        76,
+        "v249/turnkey",
+        75
+      ],
+      [
+        88,
+        "v249/brink",
+        89
+      ],
+      [
+        96,
+        "v249/still",
+        108
+      ]
+    ]
+  },
+  {
+    "letter": "C",
+    "key": "inside",
+    "name": "隙中",
+    "line": "从裂隙里望出去，随剑越过双角。",
+    "prev": [
+      110,
+      84,
+      43,
+      69
+    ],
+    "n": 123,
+    "portrait": 32,
+    "anchor": 103,
+    "open": 65,
+    "turn": 82,
+    "beats": [
+      [
+        0,
+        "侧影"
+      ],
+      [
+        17,
+        "探手"
+      ],
+      [
+        25,
+        "缝内"
+      ],
+      [
+        39,
+        "合指"
+      ],
+      [
+        55,
+        "抽剑"
+      ],
+      [
+        65,
+        "展臂"
+      ],
+      [
+        76,
+        "越顶"
+      ],
+      [
+        103,
+        "横切"
+      ],
+      [
+        118,
+        "余势"
+      ]
+    ],
+    "title": "先让观众站在剑这一边",
+    "note": "手探进黑缝，视点立刻到了里面。她隔着狭长的开口向我们伸手。镜头随剑离开虚空，越过头顶，再从上方落到她背后。",
+    "hint": "切到「C · 慢绕」，对齐展开看越顶。主剪更早落到肩后，最后停在近处，让视线随发束横过她的后背。",
+    "relation": [
+      "245kite",
+      "turn",
+      "转背",
+      25
+    ],
+    "poses": [
+      [
+        "v256/tide",
+        "v256/drive",
+        0
+      ],
+      [
+        "v256/drive",
+        "v256/threshold",
+        18
+      ],
+      [
+        0,
+        "v253/peephole",
+        25
+      ],
+      [
+        23,
+        "v253/take",
+        43
+      ],
+      [
+        33,
+        "v256/graze",
+        56
+      ],
+      [
+        45,
+        "v253/stretch",
+        66
+      ],
+      [
+        59,
+        "v253/zenith",
+        82
+      ],
+      [
+        69,
+        "v253/current",
+        95
+      ],
+      [
+        83,
+        "v256/through",
+        105
+      ],
+      [
+        104,
+        "v253/horizon",
+        122
+      ]
+    ]
+  }
+];
+const refData=[
+  {
+    "key": "245pin",
+    "name": "v245 · 簪星",
+    "fps": 24,
+    "n": 97,
+    "path": "v245/edit/pin.mp4",
+    "anchor": 75,
+    "open": 30,
+    "turn": 55,
+    "memo": "留意最后伸直手臂之后，发梢什么时候才追上来。"
+  },
+  {
+    "key": "245bow",
+    "name": "v245 · 见礼",
+    "fps": 24,
+    "n": 116,
+    "path": "v245/edit/bow.mp4",
+    "anchor": 97,
+    "open": 55,
+    "turn": 74,
+    "memo": "切到「对齐展开」看片中的手掌和她身后的腰线。"
+  },
+  {
+    "key": "245kite",
+    "name": "v245 · 倒悬",
+    "fps": 24,
+    "n": 109,
+    "path": "v245/edit/kite.mp4",
+    "anchor": 84,
+    "open": 61,
+    "turn": 71,
+    "memo": "切到「对齐转背」看衣发与肩膀的先后。"
+  },
+  {
+    "key": "unison",
+    "name": "A · 连续拔剑",
+    "fps": 24,
+    "n": 105,
+    "path": "v257/edit/unison.mp4",
+    "anchor": 83,
+    "open": 42,
+    "turn": 60,
+    "memo": "从合指到转背，连续生成一段。适合对齐展开看腰肩和眼神。"
+  },
+  {
+    "key": "weight",
+    "name": "B · 拉远初剪",
+    "fps": 24,
+    "n": 105,
+    "path": "v257/edit/weight.mp4",
+    "anchor": 87,
+    "open": 50,
+    "turn": 64,
+    "memo": "比较最后的白弧与余势。"
+  },
+  {
+    "key": "crest",
+    "name": "C · 慢绕",
+    "fps": 24,
+    "n": 129,
+    "path": "v257/edit/crest.mp4",
+    "anchor": 109,
+    "open": 65,
+    "turn": 90,
+    "memo": "对齐展开，可以比较两种越过头顶的方式。"
+  },
+  {
+    "key": "peephole",
+    "name": "C · 从眼睛起",
+    "fps": 24,
+    "n": 108,
+    "path": "v256/edit/inside.mp4",
+    "anchor": 86,
+    "open": 51,
+    "turn": 68,
+    "memo": "最初的内侧机位。对齐起手，看看少了侧面开场之后还有多少空间感。"
+  },
+  {
+    "key": "225",
+    "name": "Lord · v225",
+    "path": "v225/match/film.mp4",
+    "fps": 24,
+    "n": 206,
+    "anchor": 185,
+    "memo": "v225 只播到天裂。"
+  },
+  {
+    "key": "156",
+    "name": "Lord · v156",
+    "path": "v156/print/film.mp4",
+    "fps": 24,
+    "n": 206,
+    "anchor": 177,
+    "memo": "v156 只播到天裂。"
+  },
+  {
+    "key": "192",
+    "name": "Lord · v192 去光效",
+    "path": "v192/contact/silence.mp4",
+    "fps": 24,
+    "n": 54,
+    "anchor": 31
+  },
+  {
+    "key": "astra",
+    "name": "Astra · 人物段",
+    "path": "../assets/character/execution/eclipse/v015/acting.mp4",
+    "fps": 24,
+    "n": 117,
+    "anchor": 86
+  },
+  {
+    "key": "overgrowth",
+    "name": "Claude · 普通 A 段",
+    "path": "../references/execution/claude/overgrowth-parts/a.mp4",
+    "fps": 30,
+    "n": 145,
+    "anchor": 121,
+    "memo": "参考原片为 30 帧 / 秒，含快速明暗变化。"
+  },
+  {
+    "key": "tarot",
+    "name": "Claude · 塔罗 A 段",
+    "path": "../references/execution/claude/tarot-parts/a.mp4",
+    "fps": 30,
+    "n": 182,
+    "anchor": 110,
+    "memo": "参考原片为 30 帧 / 秒，含快速明暗变化。"
+  },
+  {
+    "key": "shot",
+    "name": "Claude · 射击 A 段",
+    "path": "../references/execution/claude/shot-parts/a.mp4",
+    "fps": 30,
+    "n": 132,
+    "anchor": 118,
+    "memo": "参考原片为 30 帧 / 秒，含快速明暗变化。"
+  }
+];
+const experiments=[
+  {
+    "name": "横引　/　出剑经过哪里",
+    "path": "v258/trials/eye.mp4",
+    "note": "同一对首尾原画、同一提示和种子。左边从胸前拉开，右边加一张星孔从眼下经过的画。看护手接近时，视线是否还能留在她脸上。",
+    "links": [
+      [
+        "眼下星孔",
+        "v247/keys/transit.png"
+      ],
+      [
+        "首尾试剪",
+        "v251/edit/span.mp4"
+      ],
+      [
+        "引导试剪",
+        "v251/edit/iris.mp4"
+      ]
+    ]
+  },
+  {
+    "name": "横引　/　从哪一侧看见背影",
+    "path": "v258/trials/lens.mp4",
+    "note": "左边只给首尾，护手经过很自然，画到背面时剑却换边了。右边加侧身姿势，镜头和晶体几乎贴住，接着能看到右肩被带到前面。",
+    "links": [
+      [
+        "侧身原画",
+        "v247/keys/shoulder.png"
+      ],
+      [
+        "护手贴镜",
+        "v248/raw/trace.mp4"
+      ],
+      [
+        "连续拔剑试剪",
+        "v257/edit/unison.mp4"
+      ]
+    ]
+  },
+  {
+    "name": "落锋　/　留在她身边，还是贴着护手",
+    "path": "v258/trials/drop.mp4",
+    "note": "左边的前几格能看清晶体被抽出来，随后剑又反穿了裂口。右边的低角度拍到她垂眼的一瞬。试片把左边的起始动作接到右边的脸上。",
+    "links": [
+      [
+        "低机位",
+        "v249/keys/high.png"
+      ],
+      [
+        "近景",
+        "v249/keys/eclipse.png"
+      ],
+      [
+        "混剪与转背",
+        "v257/edit/weight.mp4"
+      ]
+    ]
+  },
+  {
+    "name": "落锋　/　手掌与肩背",
+    "path": "v258/trials/hand.mp4",
+    "note": "左边，贴近掌心之后突然退回侧面。右边，手一过去就能看见肩背和飘起的发束。两边的手都很大，正式试剪让手在近处更快地通过。",
+    "links": [
+      [
+        "展臂原画",
+        "v249/keys/catchwind.png"
+      ],
+      [
+        "经过手掌",
+        "v249/keys/palm.png"
+      ]
+    ]
+  },
+  {
+    "name": "落锋　/　一次挥出",
+    "path": "v258/trials/wind.mp4",
+    "note": "左边自带两道白弧，看起来像多挥了一次。右边加了右手指向远处的短透视，仍有一片亮光。主剪另拍了停势，让头发和裙摆先后跟上。",
+    "links": [
+      [
+        "双弧初剪",
+        "v252/edit/ring.mp4"
+      ],
+      [
+        "短透视引导版",
+        "v252/edit/valley.mp4"
+      ],
+      [
+        "另拍的余势",
+        "v255/raw/fallwind.mp4"
+      ]
+    ]
+  },
+  {
+    "name": "隙中　/　从剑的另一端看她",
+    "path": "v258/trials/lift.mp4",
+    "note": "左边从很近的剑面跳到一条窄线。右边在两个姿势之间插入一张宽阔的晶体横过眼下的原画。",
+    "links": [
+      [
+        "贴镜原画",
+        "v256/keys/graze.png"
+      ],
+      [
+        "缝内开场",
+        "v256/edit/inside.mp4"
+      ]
+    ]
+  },
+  {
+    "name": "隙中　/　越顶和绕行",
+    "path": "v258/trials/camera.mp4",
+    "note": "从同一格开始同速播放。左边从双角上方越过去，右边沿裙摆绕了一段。选左边，保留她在空中直立的感觉。",
+    "links": [
+      [
+        "越顶试剪",
+        "v257/edit/crossing.mp4"
+      ],
+      [
+        "慢绕试剪",
+        "v257/edit/crest.mp4"
+      ]
+    ]
+  },
+  {
+    "name": "隙中　/　横切的余势",
+    "path": "v258/trials/wake.mp4",
+    "note": "左边多出一道白弧，盖过了真正的切口。右边补一张右手朝远处伸出的背影。手已经停在右侧，头发才横过后背。",
+    "links": [
+      [
+        "中间背影",
+        "v256/keys/through.png"
+      ],
+      [
+        "停势原画",
+        "v253/keys/horizon.png"
+      ]
+    ]
+  }
+];
+const a=$('#a'), b=$('#b'), bar=$('#bar'), ref=$('#ref'), sync=$('#sync'), msg=$('.message');
+let chain=false,which=0, other=null, frame=0, rate=1, repeating=false, epoch=0;
+const current=()=>candidates[which], clamp=(x,l,r)=>Math.min(r,Math.max(l,x)), fmt=n=>'F'+String(n).padStart(3,'0');
+function show(info){
+ msg.textContent=info; msg.hidden=!info;
+}
+function node(el,className,words){
+ const x=document.createElement(el); if(className)x.className=className; if(words)x.textContent=words; return x
+}
+function playSafe(el){
+ const token=epoch;
+ el.play().catch(err=>{if(token===epoch && err.name!=='AbortError')show('视频未能播放，请查看下方原速文件。')})
+}
+function update(f){
+ frame=clamp(f,0,current().n-1);
+ const t=current();
+ $('#now').textContent=fmt(frame); bar.value=frame;
+ bar.style.setProperty('--progress',(100*frame/(t.n-1))+'%');
+ const n=t.beats.filter(row=>row[0]<=frame).length-1;
+ Array.from($('#beats').children).forEach((el,i)=>el.classList.toggle('on',i===n));
+ if(other){
+  const goal=target((frame+.08)/24);
+  $('#cb').textContent=other.name+'　'+fmt(clamp(Math.floor(goal*other.fps+.001),0,other.n-1))+(goal<0 || goal>=other.n/other.fps?' · 停格':'');
+  $('#ca').textContent=t.letter+'　'+t.name+'　'+fmt(frame);
+ }
+}
+function target(seconds){
+ if(!other||sync.value==='start')return seconds;
+ const prop=sync.value==='beat'||other[sync.value]===undefined?'anchor':sync.value;
+ return seconds+other[prop]/other.fps-current()[prop]/24;
+}
+function align(hard=false){
+ if(!other||b.readyState<1)return;
+ const t=target(a.currentTime),end=other.n/other.fps;
+ const goal=clamp(t,0,end-.5/other.fps);
+ const hold=t<0 || t>=end || a.paused || a.ended;
+ if(hold&&!b.paused)b.pause();
+ if(hard||(!b.seeking&&Math.abs(b.currentTime-goal)>(hold ? .5/other.fps : .065)))b.currentTime=goal;
+ if(!hold&&b.paused&&!b.error&&!b.seeking){b.playbackRate=rate;playSafe(b)}
+}
+function pause(){a.pause();b.pause()}
+function jump(n,cont=false){
+ const f=clamp(n,0,current().n-1);
+ pause();
+ a.currentTime=(f+.08)/24;update(f);align(true);
+ if(cont)start()
+}
+function start(){
+ if(a.ended||frame===current().n-1)jump(0);
+ a.playbackRate=rate;playSafe(a);align(true)
+}
+function toggle(){if(a.paused)start();else{pause();jump(Math.floor(a.currentTime*24+.0001))}}
+function tick(){
+ if(!a.paused&&!a.ended){
+  const n=Math.floor(a.currentTime*24+.0001);
+  if(n!==frame)update(n);
+  align()
+ }
+ requestAnimationFrame(tick)
+}
+a.onplay=()=>{$('#play').textContent='暂停'};
+a.onpause=()=>{$('#play').textContent='播放';b.pause()};
+function series(on){
+ chain=on;
+ $('#reel').setAttribute('aria-pressed',on);
+ $('#reel').textContent=on?'连看 '+(which+1)+'/3':'三条连看'
+}
+a.onended=()=>{
+ pause();
+ if(chain&&which<candidates.length-1){setTake(which+1,true,true);return}
+ if(chain)series(false);
+ if(repeating)jump(0,true);
+ else{update(current().n-1);align(true)}
+};
+$('#reel').onclick=()=>{
+ if(chain){series(false);return}
+ repeating=false;$('#repeat').setAttribute('aria-pressed',false);
+ ref.value='';setTake(0,true,true)
+};
+a.onloadedmetadata=()=>{a.playbackRate=rate;align(true)};
+a.onerror=()=>show('无法读取当前试片，请检查本地素材路径。');
+b.onerror=()=>{if(other&&b.getAttribute('src'))show('缺少对照片，切换为单片可继续审片。')};
+b.onloadedmetadata=()=>{b.playbackRate=rate;align(true)};
+bar.oninput=()=>jump(Number(bar.value));
+$('#play').onclick=$('#film').onclick=toggle;
+$('#next').onclick=()=>jump(frame+1);$('#back').onclick=()=>jump(frame-1);
+$('#again').onclick=()=>jump(0,true);
+$('#repeat').onclick=e=>{series(false);repeating=!repeating;e.currentTarget.setAttribute('aria-pressed',repeating)};
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#screen').requestFullscreen();
+document.onfullscreenchange=()=>{$('#full').textContent=document.fullscreenElement?'退出全屏':'全屏'};
+document.querySelectorAll('[data-rate]').forEach(btn=>btn.onclick=()=>{
+ rate=Number(btn.dataset.rate);a.playbackRate=b.playbackRate=rate;
+ document.querySelectorAll('[data-rate]').forEach(el=>el.setAttribute('aria-pressed',btn===el))
+});
+
+function source(item){return item.path.startsWith('../')?item.path:root+item.path}
+function companion(){
+ const name=ref.value;
+ b.pause();show('');
+ const st=current();
+ other=null;
+ if(name==='stage')other={name:st.name+' · 三维预演',anchor:st.prev[1],open:st.prev[2],turn:st.prev[3],path:'v246/stage/'+st.key+'.mp4',fps:24,n:st.prev[0]};
+ else if(name.startsWith('alt')){const c=candidates[+name.at(-1)];other={name:c.letter+'　'+c.name,path:ver+'/edit/'+c.key+'.mp4',anchor:c.anchor,open:c.open,turn:c.turn,fps:24,n:c.n}}
+ else if(name)other=refData.find(d=>d.key===name);
+ for(const opt of Array.from(sync.options))if(opt.value==='turn'||opt.value==='open')opt.disabled=other?.[opt.value]===undefined;
+ if(other&&other[sync.value]===undefined&&sync.value!=='start')sync.value='beat';
+ $('#second').hidden=sync.hidden=!other;
+ $('#film').classList.toggle('pair',!!other);
+ if(other){
+  b.src=source(other);b.load();
+  $('#help').textContent='两边使用相同倍速。短片超出范围时停在首尾帧。'+(other.memo||'');
+ }else{
+  b.removeAttribute('src');b.load();
+  $('#help').textContent='选一条旧片或预演，在同一画幅下并排看。'
+ }
+ update(frame)
+}
+function options(){
+ const old=ref.value;
+ ref.replaceChildren(new Option('单片',''),new Option('对应三维预演','stage'));
+ candidates.forEach((c,i)=>{if(i!==which)ref.add(new Option(c.letter+' · '+c.name,'alt'+i))});
+ refData.forEach(r=>ref.add(new Option(r.name,r.key)));
+ if(Array.from(ref.options).some(x=>x.value===old))ref.value=old;
+}
+// Preload the actual first frame of each cut. The video surface can otherwise
+// flash white between decoders in Chromium, especially during continuous play.
+const firstFrames=candidates.map(t=>{
+ const still=node('img');still.src=cut+'cover/'+t.key+'-first.jpg';return still
+});
+function project(i){
+ const layer=$('#first'),token=epoch;
+ layer.src=firstFrames[i].src;layer.hidden=false;
+ const reveal=()=>{if(token===epoch)layer.hidden=true};
+ a.src=cut+'edit/'+candidates[i].key+'.mp4';a.load();
+ if(a.requestVideoFrameCallback)a.requestVideoFrameCallback(reveal);
+ else a.onloadeddata=()=>requestAnimationFrame(reveal);
+ a.onseeked=reveal;
+ a.ontimeupdate=()=>{if(a.currentTime>0.08)reveal()};
+}
+function setTake(i,run,continuous=false){
+ ++epoch;pause();which=i;series(continuous);const t=current();show('');
+ project(i);bar.max=t.n-1;$('#last').textContent=fmt(t.n-1);
+ document.querySelectorAll('.slot').forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
+ $('#beats').replaceChildren(...t.beats.map(([at,label])=>{
+  const btn=node('button');btn.append(node('span','idx',fmt(at)),label);btn.onclick=()=>jump(at);
+  return btn
+ }));
+ $('#marker').textContent=t.letter+'　/';$('#takeTitle').textContent=t.title;
+ $('#director').textContent=t.note;$('#guidance').textContent=t.hint;
+ for(const [id,url] of Object.entries({open:'edit/'+t.key+'.mp4',board:'edit/'+t.key+'.jpg',slow:'slow/'+t.key+'.mp4',sheet:'cover/'+t.key+'-keys.jpg'}))$('#'+id).href=cut+url;
+ for(const [id,ext] of Object.entries({stage:'.mp4',pair:'-pair.mp4',blend:'.blend'}))$('#'+id).href=root+'v246/stage/'+t.key+ext;
+ $('#related').textContent='同看 '+refData.find(d=>d.key===t.relation[0]).name+' · '+t.relation[2];
+ $('#side').href=cut+'compare/'+t.key+'.mp4';
+ other=null;update(0);options();companion();
+ if(run)start()
+}
+$('#related').onclick=()=>{
+ const t=current(),[k,mode]=t.relation;pause();series(false);ref.value=k;sync.value=mode;
+ companion();jump(t[mode==='beat'?'anchor':mode]-t.relation[3],true)
+};
+ref.onchange=()=>{series(false);pause();companion();jump(frame);ref.blur()};
+sync.onchange=()=>{jump(frame);sync.blur()};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select,summary')||e.target.closest('#study'))return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(frame+(e.key==='ArrowRight'?1:-1))}
+ if(/^[123]$/.test(e.key))setTake(Number(e.key)-1,true);
+ if(e.key==='Home'){e.preventDefault();jump(0)}
+ if(e.key==='End'){e.preventDefault();jump(current().n-1)}
+});
+candidates.forEach((t,i)=>{
+ const btn=node('button','slot'),pic=node('img'),caption=node('span'),name=node('span','name');
+ pic.src=cut+'cover/'+t.key+'.jpg';pic.alt='';
+ name.append(node('span','idx',t.letter),t.name);
+ caption.append(name,node('span','desc',t.line),node('span','cap',t.n+' F　/　'+(t.n/24).toFixed(2)+' s'));
+ btn.append(pic,caption);btn.onclick=()=>setTake(i,true);$('nav').append(btn)
+});
+for(const t of experiments){
+ const el=node('section'),vid=node('video');
+ vid.src=source(t);vid.controls=vid.muted=vid.playsInline=true;vid.preload='metadata';vid.setAttribute('aria-label',t.name);
+ vid.onplay=()=>{pause();document.querySelectorAll('#study video').forEach(v=>{if(v!==vid)v.pause()})};
+ el.append(vid,node('h3','',t.name),node('p','',t.note));
+ for(const [label,url] of t.links||[]){const a=node('a','',label);a.href=root+url;a.target='_blank';el.append(a,'　')}
+ $('#experiments').append(el);
+}
+$('#study').ontoggle=()=>{if(!$('#study').open)document.querySelectorAll('#study video').forEach(v=>v.pause())};
+a.addEventListener('play',()=>document.querySelectorAll('#study video').forEach(v=>v.pause()));
+$('#quad').href=cut+'compare/four.mp4';
+const opening=candidates.findIndex(t=>t.key===location.hash.slice(1));setTake(Math.max(opening,0),false);requestAnimationFrame(tick);
+</script>
+</body></html>
