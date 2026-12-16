@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>处决放映室 · GPT 储君美化</title>
+<link rel="stylesheet" href="screen.css">
+<script defer src="screen.js"></script>
+</head>
+<body>
+<header><a href="../index.html">←　设计总览</a><span>GPT　REGENT　 /　放映室</span><a href="../../docs/execution/README.md">制作手册 ↗</a></header>
+<main>
+  <nav aria-label="选择影片">
+    <a href="#astra"><small>ASTRA</small>执月遮幕</a>
+    <a href="#lord"><small>LORD</small>碎星开天</a>
+    <a href="#archive"><small>V156</small>永久对照</a>
+    <a href="#sound">分轨试听 ↓</a>
+  </nav>
+  <p class="notice">影片含快速闪白及黑白反相，请按需播放。切换影片后会暂停。</p>
+  <div class="theater">
+    <div>
+      <video controls playsinline preload="metadata" aria-label="处决影片"></video>
+      <p id="failure" role="alert" hidden>无法打开本地影片。请核对资产清单和浏览器的 H.264 / AAC 支持。</p>
+      <div class="controls">
+        <output id="frame" aria-live="off"></output>
+        <button id="prev" title="上一格（←）">−1 格</button>
+        <button id="next" title="下一格（→）">+1 格</button>
+        <select aria-label="播放速度" id="speed"><option value="0.25">¼ 倍</option><option value="0.5">½ 倍</option><option value="1" selected>原速</option><option value="1.5">1.5 倍</option></select>
+        <button id="loop" aria-pressed="false">片段循环</button>
+        <a id="source" target="_blank" rel="noopener">打开原片 ↗</a>
+      </div>
+      <section aria-label="片源版本" id="clips"></section>
+      <p id="description"></p>
+    </div>
+    <aside>
+      <div class="heading"><h1 id="title"></h1><a id="guide">详解 ↗</a></div>
+      <p id="details"></p>
+      <div id="chapters" aria-label="关键画格"></div>
+      <p id="help">选取一行定位画格。空格播放或暂停，左右键逐格，循环区间截止到下一行。</p>
+    </aside>
+  </div>
+  <section class="lower" id="sound">
+    <div class="heading"><h2>分轨试听</h2><a href="../../docs/execution/sound.md">声点与退场 ↗</a></div>
+    <div class="grid">
+      <article><h3>Astra · 主声</h3><p>接光、牵幕和双击。听撤线时声音怎样回到瞳心。</p><audio controls preload="none" aria-label="Astra 主声" src="../../assets/execution/astra/v015/audio/sky.wav"></audio></article>
+      <article><h3>Lord · 引剑混音</h3><p>449 格的混音输入。铺纸与抬手按最终剪辑另配。</p><audio controls preload="none" aria-label="Lord 引剑混音" src="../../assets/execution/lord/v332/audio/sound.wav"></audio></article>
+      <article><h3>共用 · 回星</h3><p>确认瞬间起铃。第二拍落在遮满全屏的第 10 格。</p><audio controls preload="none" aria-label="共用回星" src="../../assets/execution/astra/v015/audio/return.wav"></audio></article>
+    </div>
+  </section>
+  <section class="lower">
+    <div class="heading"><h2>实机与交互</h2><a href="../../docs/execution/review.md">检查清单 ↗</a></div>
+    <div class="grid">
+      <article><a href="astra/regard.png"><img src="astra/regard.png" alt="Astra 近景" loading="lazy"></a><h3>掌心与回星</h3><p>在 Windows 文件夹内双击启动器，使用 Godot 4.5.1。回星会先准备 208 格预览。</p>
+        <a href="astra/settlement.cmd">掌心结算</a>　<a href="astra/echo.cmd">带声回星</a></article>
+      <article><a href="lord/reflection.jpg"><img src="lord/reflection.jpg" alt="水面镜像对照" loading="lazy"></a><h3>水线与敌影</h3><p>打开六幅对照，检查背晶方向。当前版的真实目标、悬停与领取奖励请看实机。</p>
+        <a href="lord/reflection.jpg">六格对照</a>　<a href="../../assets/game/0.2.67/lord.mp4">实机录像</a></article>
+      <article><a href="../GPT-execution-dawn-v156.html"><img src="../../assets/character/execution/dawn/v156/gallery/film.jpg" alt="Lord 永久对照" loading="lazy"></a><h3>Lord · 永久对照</h3><p>v156 保留双片、独立交互和原始底稿。放映室可切换声轨，按动作同步分屏。</p>
+        <a href="../GPT-execution-dawn-v156.html">双片放映室</a>　<a href="../../docs/execution/v156.md">取回旧工具</a></article>
+    </div>
+  </section>
+  <noscript>请启用 JavaScript 以选择片源和逐帧定位。<a href="../../assets/game/0.2.65/astra.mp4">Astra 实机</a> · <a href="../../assets/game/0.2.67/lord.mp4">Lord 实机</a></noscript>
+</main>
+<footer><a href="../../docs/execution/style.md">画风与分镜参考</a><a href="../../docs/development/assets.md">资产与恢复</a></footer>
+</body></html>

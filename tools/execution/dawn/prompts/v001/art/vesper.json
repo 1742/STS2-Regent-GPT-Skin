@@ -1,8 +1,0 @@
-{
-  "name": "v001/art/vesper",
-  "references": [],
-  "prompt": "Use case: illustration-story. Full bleed 16:9 panoramic ANIME background painting. A beautiful quiet deep blue violet MIDNIGHT sky over a distant horizon of fairyland cloud banks at almost the very bottom, vast and DARK, contemplative and immense. Clean cinematic Japanese theatrical animation background art, 2D, large bold angular shadow shapes. The upper 82 percent is OPEN SPACE, almost empty velvety deep ultramarine to rich periwinkle blue-black gradient, a few long dark indigo translucent billows of interstellar dust curving from the upper left toward lower right, some faint pinprick white stars with NO glow. Ghostly blue-violet nebula wisps. Leave room for a grand vault of spinning starlight to be added later. At the bottom 18 percent only, the very tops of distant storm clouds band the horizon, moonless layers of shape defined by thin lilac silver edges rim-lit from BELOW the cloud sea, tapering across the screen, a few small vaporous streaks and wind. One or two FAR DISTANT floating black rock tips with fragments of a celestial ivory viaduct disappearing into the clouds, on the extreme left edge and right edge only. Darkest midnight-blue shadowed masses and cobalt accents, restrain hue shifts. No land, no water, no visible source of light, NO moon, sun, eclipse, planets or lens flare. No people, no markings, no text, graphic, frame, trails, starscape swirl, aurora, magic circles, rain, birds, city scene or gold. Frame entirely filled with this tranquil, nocturnal sky.",
-  "transparent_background": false,
-  "mode": "Built-in ImageGen",
-  "output": "assets/character/execution/dawn/v001/art/vesper.png"
-}

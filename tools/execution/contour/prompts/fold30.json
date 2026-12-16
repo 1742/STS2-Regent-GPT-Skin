@@ -1,9 +1,0 @@
-{
-  "images": [
-    "assets/character/execution/dawn/v288/guide/strand31.png",
-    "assets/character/execution/dawn/v260/keys/catch.png",
-    "assets/character/execution/dawn/v288/keys/shoulder21.png"
-  ],
-  "prompt": "Production retake of IMAGE ONE, exact 16:9 Japanese cel animation. Clean up the current drawing with the exact same crop, gesture, color scheme, figure and objects in the same positions. Precisely fix two drawing errors on image 1. a) Her right hand in the foreground screen left has just touched the violet rod. This is one frame BEFORE reference 2. The four visible fingers in front of the purple bar must be softly curving over its surface and just beginning to curl, still slightly MORE OPEN and hanging DOWN than in picture 2. Her thumb is BEHIND that purple rod, its tip is occluded. A straight, rigid, uniformly thick violet prop should pass *behind* the four fingers and in FRONT of her thumb, no bump, no notch. Four slender clearly distinct fingers in front, pinky, ring, middle, index. Fine natural fingernail contours, slim pink colored lines and clean flat cel highlights like image 2. Keep the white cuff, raised screen left shoulder, elbow, lettering-free prop, star ornament and framing of the first image. b) On the black costume, remove the short stray disconnected white line to the lower right of the little white central diamond. Keep the other three white straps meeting the central diamond as in the second picture. Clean up the ragged parts of the pale lilac hair beside her right shoulder into clear tapered shapes. Maintain beautiful focused slightly lowered gaze, delicate face, calm closed lips, subtle colors and thin ink. Preserve all body proportions of reference 1. Flat chroma green BG like first picture with identical crop. NO new light, motion graphics, props, shards, text or outlines.",
-  "output": "assets/character/execution/dawn/v288/keys/fold30.png"
-}

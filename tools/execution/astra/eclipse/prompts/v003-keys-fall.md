@@ -1,0 +1,11 @@
+# v003/keys/fall.png
+
+ImageGen · `assets/execution/astra/v015/film/v003/keys/arc.png` · `assets/execution/astra/v015/film/v002/keys/regard.png` · `design/character/astra/design.png`
+
+```text
+Take the first original keyframe to the very end of her graceful turn 10 frames later, now in the middle of a blazing fast follow-through. New layout and pose. Camera rushes in towards her from BELOW, rolling an extra 17 degrees to follow her right sleeve across the foreground. Input 1 pose immediately before, input 2 is her beautiful face, 3 exact costume.
+
+An extreme, very cinematic rotated close up. Her extended RIGHT arm sweeps down completely out of view BELOW the left edge, the trailing enormous WHITE silk inner bell sleeve with its hard indigo and lavender shadow folds sweeps towards us in a HUGE bold, airy curve up across the bottom TWO THIRDS of the composition, so close to lens it is about to wipe over the face itself. It streams in diagonally from LEFT bottom and billows HIGH at screen right. Just the right shoulder in its indigo, cream golden crescent with purple stone at the left and her luminous eyes ABOVE the fabric are still visible. No hand in this frame at all. Head large tilted framing, slightly to the RIGHT OF CENTER. Both eyes seen above the top edge of the white fabric. Keep her face a BEAUTIFUL three quarter closeup, the upper tips of horns go off the top of frame. Her gaze goes DOWN towards the opponent. Soft quiet earnest young face and small closed lips, calm brow. Large pale lilac bangs trail to the RIGHT past her eyes. Her long hair and white tassel shoot out to screen RIGHT following her accelerating turn. Hairpin near the temple on the left. The momentum really shows, but every edge is drawn cleanly.
+
+Strong graphic sense of overlap. Airy large curving white sweep, angular lavender shadow, violet outer band edged in simple champagne piping. 2D anime production cel, thin tinted lines, clean two tone flat blocks of color with the simple elegance of ref 3. Featureless solid chroma key GREEN background wherever a gap shows behind her. No speed marks, stars, accessories, magic, blur, writing, objects or graphic overlays. No visible hands. One frame, widescreen landscape 16:9.
+```

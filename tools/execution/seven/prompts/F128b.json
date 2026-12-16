@@ -1,9 +1,0 @@
-{
-  "images": [
-    "design/character/v002.png",
-    "assets/character/execution/dawn/v293/study/128large.png",
-    "assets/character/execution/dawn/v292/plates/F112c.png"
-  ],
-  "prompt": "请仿照图一中第三个背面人设画一张完整全身背影悬停姿态。只画图二的动作，一比一精确遵循图二中每个部位在画面里的位置、尺寸及比例，图三是镜头拉远前的同一人物，造型和用色保持一致。双脚自然下垂并拢，靴底与双角都有留白，手臂和剑同样向画面右上方略斜伸展，剑尖完整。图二左下方的手是她放松的左手，务必有五个手指！上方短拇指，下面四根纤细修长、清晰分离、长短错落的手指。非常注意背面长发的设计感，奔向画面左侧，浅淡的灰紫发束与象牙白色的亮面交叠，发束宽而有轻盈的弧度，内侧干净的灰紫阴影，几乎没有高光和碎发。左侧头饰与白色小披肩上的四瓣结，流苏，袖口。深紫黑衣料与银紫色菱扣。尾巴从腰带下方立体的象牙色裙褶开口伸出，朝右下方卷出漂亮的弧线，尾尖朝左，曲线严格遵循图二，使用原设图一中淡淡的细密菱形覆瓦状鳞片、深灰紫背鳍，不要一节节圆环。裙裾向左飘，黑色内衬上两颗四芒星和一道淡色椭圆。右手紫色剑柄、金紫四芒星护手、星形镂空。浅紫的修长晶体剑身上正好两道平行斜缝。所有画法延续图一设定中利落而极为简洁的色块塑形，清透的淡色，几乎看不到描线。不要画多余的图案或装饰。 Single full-bleed horizontal 16:9 illustration, maximum detail and resolution. Solid perfectly uniform turquoise-green #14CC95 background edge to edge. No green influence or rim on the subject. No lettering, labels, multiple views, ground, cast shadow on backdrop, effects, sparkles, trails, motion blur or scene lighting.",
-  "output": "assets/character/execution/dawn/v293/raw/F128b.png"
-}

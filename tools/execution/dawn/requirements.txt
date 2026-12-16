@@ -1,8 +1,0 @@
-# Python 3.13. Re-edit from saved RGB takes. Inference dependencies are separate.
-numpy==2.5.4
-scipy==1.18.1
-opencv-python==5.0.0.93
-pillow==13.0.0
-moderngl==5.13.0
-glcontext==3.2.0
-imageio-ffmpeg==0.7.0

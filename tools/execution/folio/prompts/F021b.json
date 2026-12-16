@@ -1,8 +1,0 @@
-{
-  "images": [
-    "design/character/v002.png",
-    "assets/character/execution/dawn/v292/study/layout021.png"
-  ],
-  "prompt": "请像图一的原作者在同一套设定里补画一张插图。图一是唯一的造型与画风依据，尤其是最右侧头像。图二仅仅是这张新画的分镜定位纸，严格保留图二的整个横屏镜头和构图，重画全部细节。极清透、轻盈克制、接近无勾线的平面色块绘画。认真复刻图一的淡淡的灰紫白发、飘带一样的整束头发、层次简明的薰衣草灰背光面、零星浅色切面，避免繁琐高光、渐变厚涂和细碎发丝。肤色白里透一点暖意。深灰紫的黑衣、乳白的披肩、发饰和肩头一大一小两枚象牙白和深紫交织的四瓣结纹。请严格画出设定中精灵少女的容貌。小脸，脸颊有少许稚气，微扬浅眉与舒展平静的上眼皮，漂亮而略显疏离的细长眼睛，睫毛尖细有力，白眼角，清透浅丁香灰紫虹膜，小小的深色竖瞳，不添加眼睛高光。鼻尖和小嘴只用一两笔极淡的桃红色。她天生高贵，既不压眉也不微笑。 头倾斜，视线朝画面左下俯视自己的指尖，手背向镜头，人物自己的右手近大远小地前伸，清楚的五指，拇指在这只手的最右边靠近白袖口。这条黑袖在画面左半边极度透视缩短，一直通到画面左侧的右肩，胳膊下面空出一片背景，露出完整胸前交叉带和画面右侧另一边的白披肩。无道具。One single full-bleed 16:9 landscape illustration, maximum resolution. Flat uniform solid turquoise green #14CC95 background edge to edge, no green light on figure. Neutral studio colors. No scenery, gradients in backdrop, effects, stars in the air, glow, motion blur, UI, letters, border or other views.",
-  "output": "assets/character/execution/dawn/v292/raw/F021b.png"
-}

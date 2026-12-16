@@ -1,9 +1,0 @@
-{
-  "images": [
-    "assets/character/execution/dawn/v288/guide/old27.png",
-    "assets/character/execution/dawn/v288/keys/right1.png",
-    "assets/character/execution/dawn/v260/keys/catch.png"
-  ],
-  "prompt": "Single sakuga correction key, Japanese cel animation frame, 16:9. Image 1 on indigo is the EDIT TARGET. Preserve EVERYTHING exactly in #1 except the foreground hand, which has incorrect anatomy and MUST be redrawn from scratch. Keep the huge closeup hand emerging from exactly the same low cuff in #1. She is reaching down and forward with a beautiful relaxed RIGHT HAND from HER OWN RIGHT shoulder. Image 2 is the correct hand design a few frames ago. Image 3 shows her next pose, her fingers have closed further down. This new drawing should be halfway between the HAND POSES of #2 and #3 but still a huge foreground hand and in composition #1 with the fingertips along the bottom edge. Now the knuckles have lifted slightly and the four fingers are more bent than in #2. The back of her hand faces us smoothly. Show EXACTLY FIVE clearly distinct digits. From image left to right, a delicately raised short slim LITTLE finger at the far left, a longer RING finger slightly lower, the MIDDLE finger dipping lowest, the INDEX finger which is closest to the viewer and the thickest of the four fingers. On the SCREEN RIGHT the THUMB points down at a slightly different angle by the cuff, separated from index by an open arc of indigo, it is beginning to curl back underneath the hand, visible. Correct anatomical size and perspective. Four fingers curving down with gently tapered tips and small natural nails. Thin colored lines with cel shade on pale rose-pink skin. Hand brightly lit from above. Preserve her face, camera, pose, indigo plain background from #1. No props, no writing or panels, no FX.",
-  "output": "assets/character/execution/dawn/v288/keys/right27.png"
-}

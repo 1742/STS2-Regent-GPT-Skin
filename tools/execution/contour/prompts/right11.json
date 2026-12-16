@@ -1,9 +1,0 @@
-{
-  "images": [
-    "assets/character/execution/dawn/v268/keys/reach8b.png",
-    "assets/character/execution/dawn/v288/keys/right09.png",
-    "assets/character/execution/dawn/v288/keys/right13.png"
-  ],
-  "prompt": "Precision inbetween correction for Japanese anime. Output only IMAGE 1 with tiny retake to its hand. Keep every other aspect of the composition of image 1 fixed. The back of her extended RIGHT hand at VIEWER LEFT (x14–30%, y41–57%) is missing a thumb. The four long pale fingers are already present. Redraw this delicate hand as the natural pose BETWEEN animation frames 2 and 3. Add the shorter, plumper clearly raised thumb, screen-rightmost of five digits, on the near edge by the white cuff and curling downward, separated by green space from the index finger. All five nails softly defined. Allow the slender pinky (far screen left) to ride slightly higher than its neighbor. Pinky, ring finger, middle finger, index, thumb from screen left to right. Relaxed reaching downward. All five distinct fingertips separated by green gaps. Fine pale rose line art, crisp color blocks with the cel shadow of the underside. NO other change to the sleeve or cuff position, face, other arm, cropped body, floating hair or outfit. Seamless flat chrome green background, one 16:9 landscape cel exactly as in the first image, no added objects or text.",
-  "output": "assets/character/execution/dawn/v288/keys/right11.png"
-}

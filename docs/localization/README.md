@@ -1,0 +1,56 @@
+# 游戏文本 · 角色与事件
+
+Astra 与 Lord 共用 GPT 的称呼、选人介绍、事件台词和[先古之民对白](ancients.md)。游戏仍按 `REGENT` 查找储君。历史线沿用原文，外观名只用于区分两套服装。
+
+## 写作与场景
+
+选人介绍用一段认真推敲证据的长句。进入游戏后，短气泡只说当下的反应。写对白时先连读前后两句，再决定哪里适合用校验、会话或测试来开玩笑。英文保留笑点和停顿，按英文语序断句。
+
+- **多人催结束回合**的气泡属于发出提醒的存活角色。死亡分支仍用原文。
+- **多人事件**中，玩家点了会让自己死亡的选项时，游戏拦住这次点击，在按钮旁显示角色心声。此时角色还没有支付代价。
+- **混沌芳香**选「维持理智」后，结果页会连续插入三次信条。文本表只写一次，保留波动与橙色标签。「放任自流」走另一段梦境。
+- **怪物图鉴**用于见过但还没打败的敌人，避免写死某个敌人或战斗经过。
+- **淹水金库**打开受诅咒的第二个箱子才会出现独白。前后旁白提到买空商店与花钱消灾，GPT 想的是验证构筑。
+
+## 双语定稿
+
+[简中角色表](../../mod/localization/zhs/characters.json) · [英文角色表](../../mod/localization/eng/characters.json)
+
+下表省略键前缀 `REGENT.` 和排版标签。修改时以两个 JSON 为准，更新对应行并保留解锁条件 `{Prerequisite}`，由游戏填入前置角色。
+
+| 场景与键名 | 简体中文 | English |
+| --- | --- | --- |
+| 全称<br>`title` | GPT | GPT |
+| 简称<br>`shortTitle` | GPT | GPT |
+| 宾格名称<br>`titleObject` | GPT | GPT |
+| 主语<br>`pronounSubject` | GPT | GPT |
+| 宾语<br>`pronounObject` | GPT | GPT |
+| 所有格<br>`pronounPossessive` | GPT 的 | GPT's |
+| 物主形容词<br>`possessiveAdjective` | GPT 的 | GPT's |
+| 选人介绍<br>`description` | 选择 GPT，不代表 GPT 拥有进入高塔的资格，更不等于 GPT 适合与怪物战斗，没有证据表明 GPT 在杀戮尖塔2有丰富的战斗经验，现在还不能确定 GPT 可以登上塔顶 | Selecting GPT does not qualify GPT to enter the Spire, much less to fight monsters. There is no evidence that GPT has extensive combat experience in Slay the Spire 2. Whether GPT can reach the top remains uncertain. |
+| 催结束回合<br>`banter.alive.endTurnPing` | 有这时间不如多做两道题 | You could solve two more problems in that time. |
+| 混沌芳香<br>`aromaPrinciple` | sha256 校验未通过 | sha256 verification failed |
+| 怪物图鉴<br>`bestiaryQuote` | 上次失败不代表该怪物不可战胜 | The last defeat does not prove this monster is unbeatable. |
+| 阻止致死选择<br>`eventDeathPrevention` | 这会导致单点故障，我还不能离开队伍 | That would create a single point of failure. I can't leave the team yet. |
+| 淹水金库<br>`goldMonologue` | 我可以用这些钱在商店购买更多物品，验证能够通关的构筑 | I could use this gold to buy more items at the shop and verify which builds can clear the Spire. |
+| 卡池标题<br>`cardsModifierTitle` | GPT 卡牌 | GPT Cards |
+| 卡池说明<br>`cardsModifierDescription` | GPT 的卡牌现在会出现在奖励和商店中。 | GPT cards will now appear in rewards and shops. |
+| 角色解锁<br>`unlockText` | 用{Prerequisite}进行一局游戏来解锁 GPT。 | Play a single run with {Prerequisite} to unlock GPT. |
+
+## 界面用语
+
+| 位置 | 用语与核对方式 |
+| --- | --- |
+| [选人](../../mod/AppearanceSelect.cs) | 「外观」对应 Outfit，两种语言均显示 Astra 或 Lord。检查切换前后的按钮宽度 |
+| [RitsuLib 设置](../../mod/RitsuSettingsPage.cs) | 标题为「GPT 储君美化」和 GPT Regent Cosmetics。「跟随外观」对应 Match outfit，「执月遮幕」对应 Lunar Veil，「碎星开天」对应 Daybreak。显示名和[存档值](../../mod/SkinSettings.cs)分开维护 |
+| [Lord 结算](../../mod/Execution/lord_panel.gd) | 伤害、溢出、回合对应 DMG、Over、Turn。用长卡名和多位伤害检查排版 |
+
+## 打包与核对
+
+[构建脚本](../../tools/game/build.ps1)复制两个语种的 `characters.json` 和 `ancients.json`。[PCK 打包脚本](../../tools/game/pack.gd)将它们写入 `res://GPTRegent/localization/`。每张表的两种语言应使用同一组键，角色各 16 项，先古之民各 22 句。对照[工程清单](../../tools/inventory/project.json)核实数量，并检查换行、标签配对和占位符。按[离线测试](../development/game.md#离线测试)切换语言，检查选人长文、设置项和事件文本，联机专用分支另行验收。
+
+## 写作参考
+
+- [游戏简中角色表](../../references/game-assets/localization/zhs/characters.json) · [两个事件的完整简中正文](../../references/game-assets/localization/zhs/events.json)
+- [混沌芳香的两个分支](../../references/game-source/MegaCrit.Sts2.Core.Models.Events/AromaOfChaos.cs) · [淹水金库开箱逻辑](../../references/game-source/MegaCrit.Sts2.Core.Models.Events/SunkenTreasury.cs) · [多人致死选项的处理](../../references/game-source/MegaCrit.Sts2.Core.Nodes.Events/NEventOptionButton.cs)
+- 创作参考包括[Astra 能想到妙解，也会误判意图](https://www.reddit.com/r/OpenAI/comments/1w7qxdr/astra_gpt6_high_intelligence_low_intuition/) · [用户外出一下午，Codex 还在做同一个任务](https://www.reddit.com/r/codex/comments/1wo2vmi/i_went_out_for_the_afternoon_and_codex_worked_for/) · [中文 GPT 龙娘二创整理](https://aiher.ai/gpt/)

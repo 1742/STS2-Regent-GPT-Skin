@@ -1,8 +1,0 @@
-{
-  "images": [
-    "assets/character/execution/dawn/v268/keys/reach14.png",
-    "assets/character/execution/dawn/v288/keys/right1.png"
-  ],
-  "prompt": "Draw a single beautiful corrective anime key drawing. Horizontal 16:9. First image is the EDIT TARGET with an incorrect left hand; second is the style and anatomy reference with her correct right hand several frames in the future. Preserve #1's entire composition, sky-green matte, camera, girl, face, eyes, forearm and EXACT SAME white cuff. REPLACE THE ENTIRE foreground hand in #1 with the graceful female RIGHT hand from #2, attaching her wrist in the same white cuff of #1. It is reaching to the lower left with softly curled fingers and elegantly staggered fingertips. This moment occurs 4 frames earlier than #2: her hand is turned slightly more to the left and open, soft arched knuckles, the raised little finger lifted away from its neighbors. The audience sees the smooth back of the hand. From the leftmost fingertip to the right: small pinky held a little higher, then ring finger, then the deepest dipping middle finger, then long index, then separate short bolder thumb reaching downwards at far right towards the lower cuff. Thumb is closest to us, on the SCREEN RIGHT as in #2, with a fine glimpse of thumbnail and a V of green negative space between the thumb and index. Correct connected right hand structure, exactly five graceful digits. Beautiful clear silhouette with delicate pink colored lines, minimal anatomy lines and two clear planes of flat soft shadow on the fingers. Preserve high quality youthful Japanese cel animation style of #2, absolutely no letters, diagrams, effects or object.",
-  "output": "assets/character/execution/dawn/v288/keys/right17.png"
-}

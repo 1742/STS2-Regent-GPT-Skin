@@ -1,8 +1,0 @@
-{
-  "images": [
-    "assets/character/execution/dawn/v293/study/hand.png",
-    "assets/character/execution/dawn/v293/study/refhand.png"
-  ],
-  "prompt": "Perform a precise animation correction on the first image only. Replace the incomplete open hand with the full FIVE fingers in reference two, graceful, slender, relaxed. Exactly FIVE separate fingertips visible, green spaces between them. Thumb points screen left, the four long fingers below it gently splayed toward bottom left, index then middle then ring then shorter little finger. Keep the size of the first hand, same wrist enters the exact same cuff. Do not move the sleeve or change any framing. Delicate lineless flat pale peach with a few soft pink cut shadows at the webbing. Clean simple shapes, no ink, no extra detail. Retain first picture's exact green background, color, position and 16:9 landscape crop.",
-  "output": "assets/character/execution/dawn/v293/raw/F128hand.png"
-}

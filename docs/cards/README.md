@@ -31,4 +31,4 @@ python -B tools/cards/export.py
 python -B tools/cards/gallery.py --overview
 ```
 
-套框图是实机留样，重新导出 WebP 不会自动更新。按[离线测试流程](../09-game.md#离线测试)在独立游戏副本启用 `GPT_REGENT_ART=1`，确认日志包含 `[test] portraits passed`。运行 `python -B tools/cards/frames.py <本次截图目录>`，从 1280 × 720 截图裁出 480 × 606 的详情卡，并保留整幅手牌图。重新打开画廊，检查所有原画与套框一一对应、标题不挡眼睛、技能焦点在小图上可辨。
+套框图是实机留样，重新导出 WebP 不会自动更新。按[离线测试流程](../development/game.md#离线测试)在独立游戏副本启用 `GPT_REGENT_ART=1`，确认日志包含 `[test] portraits passed`。运行 `python -B tools/cards/frames.py <本次截图目录>`，从 1280 × 720 截图裁出 480 × 606 的详情卡，并保留整幅手牌图。重新打开画廊，检查所有原画与套框一一对应、标题不挡眼睛、技能焦点在小图上可辨。

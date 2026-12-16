@@ -2,342 +2,67 @@
   "version": "0.2.67",
   "groups": [
     {
-      "id": "execution.shared",
+      "id": "execution.runtime",
       "build": [
-        ".godot/rig-analysis/package.json",
-        ".godot/rig-analysis/package-lock.json",
-        ".godot/rig-analysis/node_modules/**/*",
-        "assets/character/execution/echo/v001/return.wav",
-        "tools/execution/settlement/echo/departure.gd",
-        "tools/execution/settlement/echo/fold.gdshader",
         "mod/Execution/**/*"
       ],
-      "source": [
-        "assets/character/execution/echo/v001/rewards.png"
-      ],
       "tools": [
-        "mod/Execution.cs",
-        "mod/GPTRegent.csproj",
-        "tools/game/build.ps1",
-        "tools/execution/rock-beetle.mjs",
-        "tools/execution/settlement/echo/**/*",
         "tools/game/execution-reel.mjs",
-        "tools/game/execution-profile.mjs"
+        "tools/game/execution-profile.mjs",
+        "tools/game/build.ps1",
+        "mod/Execution.cs",
+        "mod/GPTRegent.csproj"
       ],
       "preview": [
-        "assets/character/execution/echo/v001/full.mp4",
-        "design/GPT-execution-echo-v001.cmd"
-      ],
-      "references": [
-        "references/execution/claude/**/*",
-        "references/execution/heolstor/**/*",
-        "assets/character/execution/style/**/*",
-        "assets/character/execution/storyboard/**/*"
-      ],
-      "review": [
-        ".godot/fl2va/**/*.blend",
-        ".godot/fl2va/**/*.py",
-        ".godot/fl2va/**/*.cjs",
-        ".godot/fl2va/**/*.mjs",
-        ".godot/fl2va/*/output/push/frames_*.png",
-        ".godot/astra-comfy/**/*",
-        ".godot/astra-shot/**/*",
-        ".godot/astra-impact/**/*",
-        ".godot/astra-cadence/**/*",
-        ".godot/astra-reversal/**/*",
-        ".godot/eclipse/**/*",
-        ".godot/echo/**/*",
-        ".godot/rift/**/*",
-        ".godot/lord/**/*"
-      ],
-      "notes": "回星音效与脚本由两套处决共用。rewards.png 仅供离线预览，SHA-256 与 run-20261214-201934 中的同名截图相同。页面与参考作品不入包。"
+        "assets/game/0.2.65/astra.mp4",
+        "assets/game/0.2.65/impact.mp4",
+        "assets/game/0.2.67/lord.mp4"
+      ]
     },
     {
-      "id": "execution.astra.film",
-      "build": [
-        "assets/game/0.2.52/battle.png",
-        "assets/character/rig/v040/export/regent-study.png",
-        "assets/character/rig/v040/export/regent-study.atlas",
-        "assets/character/rig/v040/export/regent-study.json",
-        "assets/character/execution/scene/v001/ruins.png",
-        "assets/character/execution/scene/v001/collapse.png",
-        "assets/character/execution/fl2va/v005/basalt.png",
-        "assets/character/execution/fl2va/v005/lower.mp4",
-        "assets/character/execution/fl2va/v006/dive.mp4",
-        "assets/character/execution/eclipse/v006/keys/evening.png",
-        "assets/character/execution/eclipse/v006/keys/midnight.png",
-        "assets/character/execution/eclipse/v011/rgb/ledge.mkv",
-        "assets/character/execution/eclipse/v014/clean/ledge.mkv",
-        "assets/character/execution/echo/v001/sky.wav"
-      ],
+      "id": "execution.lord.permanent",
       "source": [
-        "design/character/v003.png",
-        "assets/character/execution/scene/v001/collapse-astra.png",
-        "assets/character/execution/eclipse/v*/keys/*.png",
-        "assets/character/execution/eclipse/v*/raw/*.api.json",
-        "assets/character/execution/eclipse/v*/raw/*.log",
-        "assets/character/execution/eclipse/v*/raw/*.mp4",
-        "assets/character/execution/eclipse/v011/rgb/*.mkv",
-        "assets/character/execution/eclipse/v014/clean/*.mkv",
-        "assets/character/execution/eclipse/v015/cut.json",
-        "assets/character/execution/eclipse/v015/timing.csv",
-        "assets/character/execution/eclipse/v015/astra.mp4"
-      ],
-      "tools": [
-        "tools/game/execution.mjs",
-        "tools/rig/raster.mjs",
-        "tools/vfx/orrery-orb.mjs",
-        "tools/execution/eclipse/**/*",
-        "tools/execution/fl2va.py",
-        "tools/execution/fl2va-closeup.mjs",
-        "tools/execution/fl2va-impact.mjs",
-        "tools/execution/fl2va-v006.mjs",
-        "tools/execution/fl2va-v008.mjs",
-        "tools/execution/fl2va-v013.mjs",
-        "tools/execution/fl2va-v014.mjs",
-        "tools/execution/fl2va-v015.mjs",
-        "tools/execution/fl2va-v016.mjs"
-      ],
-      "preview": [
-        "assets/character/execution/eclipse/v015/acting.mp4",
-        "assets/game/0.2.65/astra.mp4"
-      ],
-      "notes": "Astra 重新合成 F000–026 的战场覆盖率时读取早期战场、场景、手掌星象仪和 v040 待机。模块加载时解码 dive.mp4 和 lower.mp4。复剪用九组 v011/v014 无损镜头，v011 的 351 帧与对应 .godot/fl2va 原始 PNG 逐帧 RGB 一致。若重新提取 H3 原始帧，plates.py 还会从 raw/*.log 首行定位缓存。"
-    },
-    {
-      "id": "execution.astra.impact",
-      "build": [
-        "assets/character/execution/impact/v001/art/brush-sun.png",
-        "assets/character/execution/impact/v001/art/tear.png",
-        "assets/character/execution/impact/v001/art/broadside.png",
-        "assets/character/execution/impact/v001/art/sundial.png",
-        "assets/character/execution/impact/v002/art/iris-print.png",
-        "assets/character/execution/impact/v002/art/bolt.png",
-        "assets/character/execution/impact/v002/art/salt.png",
-        "assets/character/execution/impact/v003/art/offprint.png",
-        "assets/character/execution/impact/v004/art/windrose.png",
-        "assets/character/execution/impact/v008/art/shawl.png",
-        "assets/character/execution/impact/v015/direct/astra.mp4",
-        "assets/character/execution/eclipse/v015/stills/iris.png",
-        "assets/character/execution/eclipse/v015/stills/touch.png",
-        "assets/character/execution/eclipse/v015/stills/dark.png",
-        "assets/character/execution/eclipse/v015/stills/glance.png",
-        "assets/character/execution/eclipse/v015/stills/hook.png"
-      ],
-      "source": [
-        "assets/character/execution/impact/v001/art/lithograph.png",
-        "assets/character/execution/impact/v012/return/astra.mp4",
-        "assets/character/execution/impact/v012/return/plates.mp4",
-        "assets/character/execution/impact/v012/return/exposure.csv",
-        "assets/character/execution/impact/v012/return/splice.json",
-        "assets/character/execution/impact/v015/direct/exposure.csv",
-        "assets/character/execution/impact/v015/direct/splice.json"
-      ],
-      "tools": [
-        "tools/execution/impact/**/*"
-      ],
-      "preview": [
-        "assets/character/execution/impact/v015/direct/strike.mp4",
-        "assets/game/0.2.65/impact.mp4"
-      ],
-      "notes": "从 v015/direct 取 208 张前段图，F159–188 用 v012 的 return 重新渲染实际敌影。v001–v008 的版画需保留。"
-    },
-    {
-      "id": "execution.astra.settlement",
-      "build": [
-        "assets/character/execution/settlement/v001/frame.png",
-        "assets/character/execution/settlement/v001/foil.png",
-        "assets/character/execution/settlement/v002/frames/*.jpg",
-        "tools/execution/settlement/panel.gd",
-        "tools/execution/settlement/gaze.gd",
-        "tools/execution/settlement/foil.gdshader"
-      ],
-      "source": [
-        "assets/character/execution/settlement/v002/clean.mp4",
-        "assets/character/execution/eclipse/v015/cut.json"
-      ],
-      "tools": [
-        "tools/execution/settlement/*.mjs",
-        "tools/execution/settlement/*.gd",
-        "tools/execution/settlement/*.tscn",
-        "tools/execution/settlement/project.godot",
-        "tools/execution/settlement/README.md"
-      ],
-      "preview": [
-        "assets/character/execution/settlement/v003/demo.mp4",
-        "design/GPT-execution-settlement-v003.cmd"
-      ],
-      "notes": "v003 为运行时眨眼规则。导出 32 帧入场和 54 帧循环，共 86 张 JPEG。astra.bin 含 353 项。"
-    },
-    {
-      "id": "execution.lord.film",
-      "build": [
-        ".godot/lord/py/**/*",
-        "assets/character/execution/dawn/v156/masters/lord.mkv",
-        "assets/character/execution/dawn/v309/edit.json",
-        "assets/character/execution/dawn/v312/sound.wav",
-        "assets/character/execution/dawn/v314/cuts/F000.png",
-        "assets/character/execution/dawn/v323/final/film.mp4",
-        "assets/character/execution/dawn/v332/final/film.mp4"
-      ],
-      "source": [
-        "design/character/v002.png",
-        "assets/vfx/sovereign/orbit/v001/sprite-large.png",
-        "assets/character/execution/dawn/v001/art/vesper.png",
-        "assets/character/execution/dawn/v156/cut.json",
-        "assets/character/execution/dawn/v156/sound/stems/*.wav",
-        "assets/character/execution/dawn/v164/rgb/fathom.mkv",
-        "assets/character/execution/dawn/v164/clean/fathom.mkv",
-        "assets/character/execution/dawn/v164/raw/fathom.*",
-        "assets/character/execution/dawn/v164/keys/**/*",
-        "assets/character/execution/dawn/v176/rgb/downdraught.mkv",
-        "assets/character/execution/dawn/v176/clean/downdraught.mkv",
-        "assets/character/execution/dawn/v176/raw/downdraught.*",
-        "assets/character/execution/dawn/v176/keys/**/*",
-        "assets/character/execution/dawn/v180/rgb/latitude.mkv",
-        "assets/character/execution/dawn/v180/clean/latitude.mkv",
-        "assets/character/execution/dawn/v180/raw/latitude.*",
-        "assets/character/execution/dawn/v180/keys/**/*",
-        "assets/character/execution/dawn/v187/rgb/whitecaps.mkv",
-        "assets/character/execution/dawn/v187/raw/whitecaps.*",
-        "assets/character/execution/dawn/v187/keys/**/*",
-        "assets/character/execution/dawn/v225/match/film.mp4",
-        "assets/character/execution/dawn/v291/edit/acting.mp4",
-        "assets/character/execution/dawn/v293/reference/**/*",
-        "assets/character/execution/dawn/v297/acting-D.mp4",
-        "assets/character/execution/dawn/v297/timing.json",
-        "assets/character/execution/dawn/v299/reference/**/*",
-        "assets/character/execution/dawn/v302/seedance-2.5.mp4",
-        "assets/character/execution/dawn/v302/prompt.txt",
-        "assets/character/execution/dawn/v303/edit.json",
-        "assets/character/execution/dawn/v303/sound.wav",
-        "assets/character/execution/dawn/v304/origin.json",
-        "assets/character/execution/dawn/v304/actor.mkv",
-        "assets/character/execution/dawn/v304/edit.json",
-        "assets/character/execution/dawn/v306/sound.wav",
-        "assets/character/execution/dawn/v307/keys/**/*",
-        "assets/character/execution/dawn/v307/raw/**/*",
-        "assets/character/execution/dawn/v307/rgb/drift.mkv",
-        "assets/character/execution/dawn/v307/clean/drift.mkv",
-        "assets/character/execution/dawn/v30[3-9]/final/film.mp4",
-        "assets/character/execution/dawn/v310/final/film.mp4",
-        "assets/character/execution/dawn/v310/exposure.json",
-        "assets/character/execution/dawn/v312/edit.json",
-        "assets/character/execution/dawn/v312/final/film.mp4",
-        "assets/character/execution/dawn/v314/raw/**/*",
-        "assets/character/execution/dawn/v314/alpha/**/*",
-        "assets/character/execution/dawn/v314/layers/**/*",
-        "assets/character/execution/dawn/v314/director/**/*",
-        "assets/character/execution/dawn/v314/cuts/**/*",
-        "assets/character/execution/dawn/v314/index.json",
-        "assets/character/execution/dawn/v314/sha256.json",
-        "assets/character/execution/dawn/v318/keys/**/*",
-        "assets/character/execution/dawn/v318/raw/**/*",
-        "assets/character/execution/dawn/v318/rgb/*.mkv",
-        "assets/character/execution/dawn/v320/raw/**/*",
-        "assets/character/execution/dawn/v320/rgb/*.mkv",
-        "assets/character/execution/dawn/v321/raw/**/*",
-        "assets/character/execution/dawn/v321/rgb/*.mkv",
-        "assets/character/execution/dawn/v322/raw/**/*",
-        "assets/character/execution/dawn/v322/rgb/*.mkv",
-        "assets/character/execution/dawn/v322/final/film.mp4",
-        "assets/character/execution/dawn/v328/entry.mp4",
-        "assets/character/execution/dawn/v329/final/film.mp4",
-        "assets/character/execution/dawn/v330/final/film.mp4",
-        "assets/character/execution/dawn/v331/final/film.mp4",
-        "assets/character/execution/dawn/v332/waterprint.frag",
-        "assets/character/execution/dawn/v332/verified.json"
-      ],
-      "tools": [
-        "tools/game/lord.py",
-        "tools/execution/corona/**/*",
-        "tools/execution/imprint/**/*",
-        "tools/execution/dawn/**/*",
-        "tools/execution/rift/**/*",
-        "tools/execution/seven/**/*",
-        "tools/execution/brace/**/*"
-      ],
-      "preview": [
-        "assets/game/0.2.67/lord.mp4",
-        "design/GPT-execution-lakeline.html"
-      ],
-      "references": [
         "assets/character/execution/dawn/v156/**/*",
-        "assets/character/execution/dawn/v232/**/*.blend",
-        "assets/character/execution/dawn/v246/**/*.blend"
-      ],
-      "review": [
-        "assets/character/execution/dawn/v*/raw/**/*",
-        "assets/character/execution/dawn/v*/keys/**/*",
-        "assets/character/execution/dawn/v*/rgb/**/*",
-        "assets/character/execution/dawn/v*/clean/**/*",
-        "assets/character/execution/dawn/v*/plates/**/*",
-        "assets/character/execution/dawn/v*/prints/**/*",
-        "assets/character/execution/dawn/records/**/*"
-      ],
-      "notes": "Python 模块 cinema.py 使用 .godot/lord/py 下的 moderngl 和 glcontext。实机开场依赖 v314 与 v323，声音来自 v312 的 PCM 再剪，母版去掉 8 帧预演后使用。复剪包含从入场到定稿的主要上游素材，深层配景和早期镜头的依赖还需独立复剪验证。"
-    },
-    {
-      "id": "execution.lord.impact",
-      "build": [
-        "assets/character/execution/dawn/v013/prints/breach.png",
-        "assets/character/execution/dawn/v013/prints/downbeat.png",
-        "assets/character/execution/dawn/v014/prints/billow.png",
-        "assets/character/execution/dawn/v014/prints/fall.png",
-        "assets/character/execution/dawn/v014/prints/still.png",
-        "assets/character/execution/dawn/v015/prints/riven.png",
-        "assets/character/execution/dawn/v015/prints/soundless.png",
-        "assets/character/execution/dawn/v055/clean/edict.mkv",
-        "assets/character/execution/dawn/v055/rgb/edict.mkv",
-        "assets/character/execution/dawn/v055/prints/armillary.png",
-        "assets/character/execution/dawn/v058/prints/pierce.png"
-      ],
-      "source": [
-        "assets/character/execution/dawn/v055/prints/eclipse.png",
-        "assets/character/execution/dawn/v055/prints/mercy.png",
-        "assets/character/execution/dawn/v055/raw/edict.api.json",
-        "assets/character/execution/dawn/v055/raw/edict.log",
-        "assets/character/execution/dawn/v055/raw/edict.mp4"
+        "assets/character/execution/dawn/records/v001-v155-manifests.zip",
+        "assets/character/execution/echo/v001/rewards.png",
+        "assets/character/execution/dawn/v011/guide/forest.png",
+        "assets/character/execution/dawn/v017/press/subject.png",
+        "assets/character/execution/dawn/v017/card/die.png",
+        "assets/character/execution/dawn/v017/card/leaf.png"
       ],
       "tools": [
-        "tools/execution/dawn/shots/edict.json",
-        "tools/execution/dawn/shaders/**/*",
-        "tools/execution/dawn/printshop.py",
-        "tools/execution/dawn/plateset.py",
-        "tools/execution/corona/lakeline.py"
+        "tools/execution/dawn/theater/**/*"
       ],
       "preview": [
-        "assets/character/execution/dawn/v332/review/F313.png"
+        "design/GPT-execution-dawn-v156.html",
+        "design/GPT-execution-dawn-v156.cmd",
+        "assets/character/execution/dawn/v025/print/film.mp4",
+        "assets/character/execution/dawn/v025/print/impact.mp4",
+        "assets/character/execution/dawn/v070/print/film.mp4",
+        "assets/character/execution/dawn/v116/sky.mp4",
+        "assets/character/execution/dawn/v119/edit/short.mp4",
+        "assets/character/execution/dawn/v123/three.mp4",
+        "assets/character/execution/dawn/v127/three.mp4",
+        "assets/character/execution/dawn/v128/print/film.mp4",
+        "assets/character/execution/dawn/v130/three.mp4",
+        "assets/character/execution/dawn/v132/three.mp4",
+        "assets/character/execution/dawn/v139/free/acting.mp4",
+        "assets/character/execution/dawn/v142/three.mp4",
+        "assets/character/execution/dawn/v143/print/film.mp4",
+        "assets/character/execution/dawn/v143/print/finale.mp4",
+        "assets/character/execution/dawn/v144/impression.mp4",
+        "assets/character/execution/dawn/v155/tips.mp4"
       ],
-      "notes": "F302–343 对应 v309 剪辑表中的水面版画 12–40。读取 v055 的 edict 原片和精修片，运行时替换敌影及其倒影。"
+      "notes": "Lord v156 原目录、全部放映包和制作包永久保留。按原有播放器的同步对照链接保留早期片段，禁止覆盖。"
     },
     {
-      "id": "execution.lord.settlement",
-      "build": [
-        "assets/cards/game/sovereign_blade.big.webp",
-        "assets/character/execution/dawn/v001/art/aurora.png",
-        "assets/character/execution/dawn/v216/folio/t*.png",
-        "assets/character/execution/dawn/v216/folio/b1_37.png",
-        "assets/character/execution/dawn/v216/folio/b1_38.png",
-        "assets/character/execution/dawn/v216/folio/b2_37.png",
-        "assets/character/execution/dawn/v216/folio/b2_38.png",
-        "assets/character/execution/dawn/v217/plume/w*.png"
-      ],
+      "id": "execution.guides",
       "source": [
-        "assets/character/execution/dawn/v216/kite/**/*",
-        "assets/character/execution/dawn/v216/folio/**/*",
-        "assets/character/execution/dawn/v217/plume/lining*.png"
-      ],
-      "tools": [
-        "tools/execution/corona/crown.py",
-        "tools/execution/corona/poster.py",
-        "tools/execution/corona/plate.frag",
-        "tools/execution/rift/lapwing.py"
+        "docs/execution/*.md"
       ],
       "preview": [
-        "assets/character/execution/dawn/v332/review/last.jpg"
-      ],
-      "notes": "F391–419 用 v216 的 t16 至 t35 和 v156 的九帧参考。F420 开始的 168 帧取 v217 人物和 v216 的局部眼部补片。Lord 共 588 张画面与 61 张遮罩，lord.bin 含 649 项。"
+        "design/execution/**/*"
+      ]
     }
   ]
 }

@@ -42,7 +42,9 @@
         "mod/localization/eng/characters.json",
         "mod/localization/zhs/characters.json"
       ],
-      "source": [],
+      "source": [
+        "docs/localization/README.md"
+      ],
       "tools": [],
       "preview": [],
       "entriesPerLanguage": 16
@@ -53,7 +55,9 @@
         "mod/localization/eng/ancients.json",
         "mod/localization/zhs/ancients.json"
       ],
-      "source": [],
+      "source": [
+        "docs/localization/ancients.md"
+      ],
       "tools": [],
       "preview": [],
       "entriesPerLanguage": 22
@@ -67,11 +71,6 @@
         "assets/catalog.json",
         "assets/.gdignore",
         "tools/game/.gdignore",
-        "docs/03-claude-reference.md",
-        "docs/05-workflow.md",
-        "docs/06-project-layout.md",
-        "docs/09-game.md",
-        "docs/21-character-text.md",
         "docs/development/*.md",
         "docs/character/*.md",
         "docs/vfx/*.md",
@@ -94,20 +93,6 @@
         "design/index.html",
         "design/expressions/size-check.png"
       ]
-    },
-    {
-      "id": "project.execution-references",
-      "source": [
-        "assets/character/battle/v016/source/idle.png",
-        "assets/character/battle/v017/source/idle.png",
-        "assets/character/dragon/design/v012/white-dragon.png",
-        "assets/character/expressions/cards/game/divine.png",
-        "assets/cards/forge/v001/sovereign_blade.png",
-        "design/character/GPT-望月星逸.png",
-        "design/select/background/v020/terrace.png",
-        "assets/vfx/sovereign/design/v002/shattered-star.png"
-      ],
-      "notes": "处决脚本、提示词及设定引用。与 execution.json 合并核对，处决迁移前保留原路径。"
     }
   ]
 }

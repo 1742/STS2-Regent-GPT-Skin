@@ -2,18 +2,18 @@
 // Two matte passes recover the live battlefield coverage and enemy UVs
 // underneath the actual wipe, negative drawing, travelling star and debris.
 import fs from 'node:fs';
-import {createCanvas} from '../execution/impact/graphics.mjs';
-import {C,W,H,P,usePlates,ff} from '../execution/eclipse/cine.mjs';
+import {createCanvas} from '../execution/astra/impact/graphics.mjs';
+import {C,W,H,P,usePlates,ff} from '../execution/astra/eclipse/cine.mjs';
 import {execFileSync} from 'node:child_process';
-import {arrival} from '../execution/eclipse/arrival.mjs';
-import {live} from '../execution/eclipse/prologue.mjs';
-import {prepare} from '../execution/impact/v012.mjs';
-import {useBattlefield} from '../execution/fl2va-v006.mjs';
-import {useTargetPlate} from '../execution/impact/beetle.mjs';
+import {arrival} from '../execution/astra/eclipse/arrival.mjs';
+import {live} from '../execution/astra/eclipse/prologue.mjs';
+import {prepare} from '../execution/astra/impact/v012.mjs';
+import {useBattlefield} from '../execution/astra/fl2va-v006.mjs';
+import {useTargetPlate} from '../execution/astra/impact/beetle.mjs';
 
 if(P!==1920)throw Error('Pass --hd');
 const out='.godot/game-build/execution-media';
-const src='assets/character/execution',film=src+'/impact/v015/direct/astra.mp4';
+const src='assets/execution/astra/v015',film=src+'/impact/direct/astra.mp4';
 fs.mkdirSync(out,{recursive:true});
 const id=n=>String(n).padStart(3,'0');
 const c=C(W,H),g=c.getContext('2d');
@@ -71,8 +71,8 @@ for(let n=0;n<208;n++){
  chunks.push(fs.readFileSync(out+'/'+id(n)+'.jpg'));
  if(n<27||(n>=159&&n<189))chunks.push(fs.readFileSync(out+'/'+id(n)+'.png'));
 }
-for(let i=0;i<86;i++)chunks.push(fs.readFileSync(src+'/settlement/v002/frames/'+String(i).padStart(2,'0')+'.jpg'));
-for(const name of ['frame','foil'])chunks.push(fs.readFileSync(src+'/settlement/v001/'+name+'.png'));
+for(let i=0;i<86;i++)chunks.push(fs.readFileSync(src+'/settlement/frames/'+String(i).padStart(2,'0')+'.jpg'));
+for(const name of ['frame','foil'])chunks.push(fs.readFileSync(src+'/settlement/'+name+'.png'));
 const sizes=Buffer.alloc(4*chunks.length);
 if(chunks.length!==353)throw Error('Execution stream index changed');
 chunks.forEach((b,i)=>sizes.writeUInt32LE(b.length,i*4));

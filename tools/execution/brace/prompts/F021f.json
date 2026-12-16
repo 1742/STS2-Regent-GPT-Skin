@@ -1,9 +1,0 @@
-{
-  "images": [
-    "assets/character/execution/dawn/v299/raw/F021b.png",
-    "assets/character/execution/dawn/v299/raw/F021e.png",
-    "assets/character/execution/dawn/v299/raw/F021a.png"
-  ],
-  "prompt": "Edit only the reaching right arm in the FIRST picture. Retain the LOW ELBOW below her hand and the same stunning closeup of the face in image 1. Now open that elbow to a gentler angle of 125 degrees, elbow slightly higher and farther from her, and lower her wrist a little. Show the bare wrist emerging gracefully from the cuff before it arches into the hand. The forearm and wrist should be one flowing, almost horizontal gesture from the lowered elbow toward viewer and to screen LEFT. Very important: avoid a broken wrist angle. Draw a three-quarter view of the cuff, not a front view. \nUse the beautiful slender delicate right HAND OF IMAGE 2 exactly, about that size and orientation, draping down to the left as though about to touch an invisible mirror. Subtle pale nail shapes, index and middle reach the farthest, relaxed slightly tucked thumb on screen right, pinky raised on left. All five fingertips fully surrounded by green margin. Show the folds of the long plum sleeve at the low elbow, shoulder projecting from screen left of chest, as in image 1. The long hair trails to screen right. Keep the face, head tilt, clothing, gaze, and framing of image 1 exactly. Same quality: airy perfectly delicate clean pastel lineless anime illustration with limited flat cel shapes. Single full-bleed horizontal 16:9 illustration, maximum detail and resolution. Solid perfectly uniform turquoise-green #14CC95 background edge to edge. No green influence or rim on the subject. No lettering, labels, multiple views, ground, cast shadow on backdrop, effects, sparkles, trails, motion blur or scene lighting.",
-  "output": "assets/character/execution/dawn/v299/raw/F021f.png"
-}

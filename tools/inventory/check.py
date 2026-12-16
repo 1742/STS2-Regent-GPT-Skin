@@ -9,8 +9,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 LOCK = HERE / 'files.sha256'
-RECIPES = ('project', 'character', 'vfx', 'cards', 'ui', 'execution')
+RECIPES = ('project', 'character', 'vfx', 'cards', 'ui', 'execution', 'astra', 'lord', 'lord-cut')
 ROLES = ('build', 'source', 'tools', 'preview')
+PERMANENT = 'assets/character/execution/dawn/v156/'
+# SHA-256 of the sorted path and content digest rows in the original permanent archive.
+V156_DIGEST = '0e03eb3b21f4da0a1a919ce3dd008f0142c0a99de5ed6869f941ef74e8a86d5a'
 
 
 def read(path):
@@ -51,6 +54,15 @@ def expand():
                             files[rel].add('portraits')
         if name == 'cards':
             check_cards(data['cards'], files)
+        if name in ('lord', 'lord-cut'):
+            role = 'build' if name == 'lord' else 'source'
+            for output, selected in data['mounts'].items():
+                dest = Path(output)
+                if (dest.anchor or '..' in dest.parts or dest.parts[:1] != ('assets',)
+                        or role not in files.get(selected, set())):
+                    raise ValueError(f'Invalid {name} input: {output} <- {selected}')
+    if sum(k.startswith(PERMANENT) for k in files) != 789:
+        raise ValueError('Check Lord v156 against its permanent backup before proceeding')
     print(f'GPTRegent {version} | {len(groups)} groups | {len(files)} files')
     for role in ROLES:
         names = [k for k, roles in files.items() if role in roles]
@@ -112,6 +124,9 @@ def main():
     if args.list:
         return
     hashes = {k: sha(ROOT / k) for k in sorted(files)}
+    permanent = ''.join(f'{h}  {k}\n' for k, h in hashes.items() if k.startswith(PERMANENT))
+    if hashlib.sha256(permanent.encode('utf8')).hexdigest() != V156_DIGEST:
+        raise SystemExit('Lord v156 differs from its original archive. Refusing to accept this baseline.')
     if args.record:
         LOCK.write_text(''.join(f'{h}  {k}\n' for k, h in hashes.items()), 'utf8', newline='\n')
         print('Recorded', LOCK)

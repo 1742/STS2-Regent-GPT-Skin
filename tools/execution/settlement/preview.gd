@@ -26,8 +26,7 @@ var elapsed := 0.0
 func _ready():
 	data = ProjectSettings.globalize_path("res://").path_join("../../../assets").simplify_path() + "/"
 	demo = "--demo" in OS.get_cmdline_user_args()
-	if "--original" in OS.get_cmdline_user_args(): version = 1
-	elif "--stable" in OS.get_cmdline_user_args(): version = 2
+	if "--stable" in OS.get_cmdline_user_args(): version = 2
 	hold_demo = "--hold" in OS.get_cmdline_user_args()
 	load_frames()
 	show_frame(0)
@@ -36,7 +35,7 @@ func _ready():
 	background.texture = screen
 	background.scale = Vector2.ONE * 1280./screen.get_width()
 	add_child(background)
-	setup(preload("res://foil.gdshader"),image("character/execution/settlement/v001/frame.png"),image("character/execution/settlement/v001/foil.png"))
+	setup(preload("res://foil.gdshader"),image("execution/astra/v015/settlement/frame.png"),image("execution/astra/v015/settlement/foil.png"))
 	restart()
 
 func image(path: String) -> Texture2D:
@@ -47,14 +46,13 @@ func image(path: String) -> Texture2D:
 
 func active_version() -> int:
 	if not compare: return version
-	return 2 if version != 2 else 1
+	return 2 if version != 2 else 3
 
 func load_frames():
-	var folder := "v001" if active_version() == 1 else "v002"
 	frames.clear()
 	for i in 86:
-		frames.append(FileAccess.get_file_as_bytes(data+"character/execution/settlement/%s/frames/%02d.jpg" % [folder,i]))
-	if version == 3: gaze_layer = Gaze.new(frames)
+		frames.append(FileAccess.get_file_as_bytes(data+"execution/astra/v015/settlement/frames/%02d.jpg" % i))
+	gaze_layer = Gaze.new(frames)
 	last_frame = -1
 
 func show_frame(t: float):
@@ -97,7 +95,6 @@ func _input(event):
 		match event.keycode:
 			KEY_B:
 				compare = not compare
-				if version != 3: load_frames()
 				show_frame(timer)
 				select(number)
 			KEY_P, KEY_TAB:

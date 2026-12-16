@@ -6,15 +6,15 @@ import numpy as np
 import av
 import cv2
 
-root=Path("assets/character/execution/echo/v001")
+root=Path("assets/execution/astra/v015/audio")
 def wav(name):
     sr,x=wavfile.read(root/(name+".wav"))
     assert sr==48000 and x.shape[1]==2
     return x.astype(float).mean(axis=1)/32768
 sky=wav("sky")
 tail=wav("return")
-for name,count,anchors in [('full',388,[340]),('auto',576,[528]),('compare',84,[36]),('cases',245,[36,120,204])]:
-    file=root/(name+'.mp4')
+for name,count,anchors in [('full',388,[340])]:
+    file=root.parent/'preview'/(name+'.mp4')
     with av.open(str(file)) as v:
         assert v.streams.video[0].average_rate==24
         assert v.streams.audio[0].rate==48000 and v.streams.audio[0].channels==2

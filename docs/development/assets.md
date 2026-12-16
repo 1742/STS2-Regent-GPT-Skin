@@ -1,8 +1,8 @@
 # 资产清单与恢复
 
-[项目入口](../../README.md) · [当前清单](../../assets/catalog.json) · [核对工具](../../tools/inventory/) · [游戏接入](../09-game.md)
+[项目入口](../../README.md) · [当前清单](../../assets/catalog.json) · [核对工具](../../tools/inventory/) · [游戏接入](game.md)
 
-项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../mod/GPTRegent.json) 决定。当前 0.2.67 的选版入口为 `catalog.json` 的 `current`。`assets` 兼容处决登记脚本及其引用。完整的旧版登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程](../05-workflow.md)和[目录约定](../06-project-layout.md)。
+项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../mod/GPTRegent.json) 决定。当前 0.2.67 的选版入口为 `catalog.json` 的 `current`。`permanent` 单列 Lord v156，原始登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
 ## 找到制作资产
 
@@ -12,7 +12,10 @@
 | [特效](../../tools/inventory/vfx.json) | [战斗特效与逐卡映射](../vfx/README.md) | 共用场地、七星、白龙和君王之剑等按效果定稿。poses.png 与六张 idle 图集保留原始输入，当前人物重绘与其不同 |
 | [卡面](../../tools/inventory/cards.json) | [原画与套框](../cards/README.md) | 按游戏 ID 选 95 张原画。版本、裁切参数、套框文件名在同一张表。普通构建会重新导出 190 张 WebP |
 | [界面](../../tools/inventory/ui.json) | [选人](../select/README.md)、[UI](../ui/README.md) 与 [悬停](../expressions/README.md) | 选人场景以外观和版本区分，保留背景、图层、着色器和纹理参数。悬停原画和套框分开 |
-| [处决](../../tools/inventory/execution.json) | 镜头、剪辑、声音、动态战场、结算和回星 | Astra 读取 0.2.52 战场及 v005 的 lower.mp4。Lord 读取 v156 母片、v309 剪辑表、v312 声轨、v314 图层、v323 与 v332 影片等 |
+| [共用与永久对照](../../tools/inventory/execution.json) | [处决制作手册](../execution/README.md) · [离线放映室](../../design/execution/index.html) | v156 原目录 789 项与配套播放器、早期同步对照片分别保留。更新清单前会对 v156 原始文件集合单独核验 |
+| [Astra](../../tools/inventory/astra.json) | [九段原片、版画、声音和结算](../execution/astra-rebuild.md) | v015 含场景、入场、九段无损镜头、命中与结算。回星声音和奖励样图由两套共用 |
+| [Lord 复剪](../../tools/inventory/lord-cut.json) · [游戏导出](../../tools/inventory/lord.json) | [全片、混音与动态层](../execution/lord-rebuild.md) | v332 与 v156 母版、十二条非音乐分轨一同使用。两个 mounts 表分别建立复剪与游戏导出的临时目录。表中左侧为合成器内部路径，右侧为现行输入 |
+| [游戏文本](../../tools/inventory/project.json) | [角色与事件](../localization/README.md) · [先古之民](../localization/ancients.md) | 简中和英文各含 16 项角色文本、22 句对白。按键名配对检查四张 JSON 表 |
 | [工程与发布](../../tools/inventory/project.json) | 运行代码、编译入口、实机样片与发布展示 | 普通包和测试包使用不同的编译条件。不得发布包含 CombatTest 的测试包 |
 
 每组以仓库根目录为起点。多个组共用同一文件时，只存一份摘要。
@@ -58,8 +61,26 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 | current | 校准选人纹理和导入标识后的构建脚本、初始清单、核对工具与说明 |
 | phase2 | 分类整理后的新文件、修改项与校验表。其余未变化文件由此前各卷提供 |
 | phase2-safety | 未在旧卷中的临时特效样片 |
+| phase3 | 两套处决的版本目录、复剪工具、分类文档、放映室和清单。v156 仍由原始独立卷恢复 |
+| phase3-final | 计入独立播放器战场、敌影与备用卡框的最终清单和校验表 |
+| manuals | 制作与开发手册、游戏文本专题、更新后的演示入口和校验表 |
 
 各卷独立于游戏发布包。手工恢复整理前的工作区时使用前七卷。恢复当前分类目录优先使用 restore.py，避免直接覆盖旧卷引入已退役的文件。外部 references/、本机安装的软件与游戏、测试副本和大部分渲染缓存不在备份范围内。
+
+## 从处决镜头复剪
+
+复剪从已选原片、关键帧、分层与声音素材开始，工作区选用未占用的名称。无需重新运行生成模型。按[手册](../execution/README.md)准备本机依赖，再在根目录执行。
+
+```powershell
+& $py -B tools/execution/astra/rebuild.py astra-recut
+if ($LASTEXITCODE) { throw 'Astra 复剪失败' }
+& $py -B tools/execution/lord/verify_actor.py
+if ($LASTEXITCODE) { throw 'Lord 人物透明层不一致' }
+& $py -B tools/execution/lord/rebuild.py lord-recut
+if ($LASTEXITCODE) { throw 'Lord 复剪失败' }
+```
+
+复剪工作区保留在 build/。普通打包从已核对的影片重新导出游戏媒体流，独立复剪另行核对全部中间剪辑。不要在 v156 的永久目录内运行制作脚本。历史对照的独立制作工具与原始目录结构保存在 [v156 制作包](../execution/v156.md)内。
 
 ## 隔离重建
 
@@ -83,7 +104,7 @@ try {
 
 ## 0.2.67 验收基线
 
-63 组制作清单共 2,673 个去重项，涵盖 95 张选定卡面及其 190 张导出。隔离副本从清单开始，重新渲染两套动作、特效与处决，使用本机 .NET 10.0.405 SDK 和 net9.0 引用包。导入前先生成选人图层，Astra 的 alternate/select 需与六张骨架贴图一起开启 mipmaps。Godot 日志写到构建工作区。
+用 `check.py --list` 查看当前组数和去重后的文件总数。清单涵盖 95 张选定卡面及其 190 张导出。隔离副本从清单开始，重新渲染两套动作、特效与处决，使用本机 .NET 10.0.405 SDK 和 net9.0 引用包。导入前先生成选人图层，Astra 的 alternate/select 需与六张骨架贴图一起开启 mipmaps。Godot 日志写到构建工作区。
 
 | 对照项目 | 与发布包的比较结果 |
 | --- | --- |
@@ -93,11 +114,13 @@ try {
 | 人物与界面 | 126 项人物输出、47 项界面制作输出、3 张预览、13 项选人文件逐字节一致 |
 | 卡面与特效 | 190 张游戏图与总览一致。95 张套框由离线实机重新采集。21 项特效的 29 段演示可完整解码，游戏特效随 PCK 逐项比对 |
 | 单人离线 | 独立游戏副本、离线档 40004 核验十种动作、选人、UI、95 张卡图与七星。七星的末敌提前击杀用例单独关闭处决，避免替代正常多段表现 |
-| 未覆盖项 | 处决按现有输入参与打包，原始镜头复剪与旧源清理单独处理。联机、右侧站位和实体音频设备仍需实测 |
+| Astra | 129 项输出、四段影片、主声和回星共两条 WAV、353 项游戏流一致。独立检查包含 68 次回星交还 |
+| Lord | 八版成片共 3,973 帧、三份 WAV、两份剪辑表和两项游戏导出一致。v156 五条母版与 59 项独立交互核对通过 |
+| 未覆盖项 | 真实联机、右侧站位和实体音频设备仍需实测 |
 
 ## 保留与清理
 
 - [0.2.67](../../dist/0.2.67/) 为本机普通包，[0.2.66](../../dist/0.2.66/) 供回退，[0.2.61](../../dist/0.2.61/) 对应工坊私密发布。各目录包含原始 ZIP 和 SHA256SUMS.txt，后者同时记录 ZIP 与包内三文件的摘要。
 - 旧包的清理范围见本机 [构建文件表](../../backups/0.2.67/old-builds.csv) 和 [旧测试副本中的 Mod](../../backups/0.2.67/test-mod-051.csv)。游戏安装目录和存档独立于这些路径。
-- 人物、特效、卡面和界面的历史素材、演示与旧实机记录见本机 [退役文件表](../../backups/0.2.67/phase2-retired.csv)。表中记录各文件原路径、摘要与可恢复的备份卷。处决共用路径由 project.execution-references 和处决清单保护。
+- 人物、特效、卡面和界面的历史素材、演示与旧实机记录见本机 [退役文件表](../../backups/0.2.67/phase2-retired.csv)。表中记录各文件原路径、摘要与可恢复的备份卷。处决的旧源与演示按 [处决退役表](../../backups/0.2.67/phase3-retired.csv) 逐项恢复。v156、依赖的历史对照片和播放器不在退役范围。
 - 迁移素材时，先将选定输入和共享依赖放入新的版本目录，更新脚本、清单和文档。使用独立目录重做并对照。涉及原画、音轨、镜头或合成时，还需验证相应制作流程，保留未验证的原件和指定的永久对照。

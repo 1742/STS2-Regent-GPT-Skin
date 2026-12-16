@@ -1,0 +1,126 @@
+{
+  "version": "0.2.67",
+  "groups": [
+    {
+      "id": "execution.astra.film",
+      "build": [
+        "assets/character/astra/rig/v041/idle/export/regent-study.*",
+        "assets/execution/astra/v015/scene/battle.png",
+        "assets/execution/astra/v015/scene/ruins.png",
+        "assets/execution/astra/v015/scene/collapse.png",
+        "assets/execution/astra/v015/entry/v005/lower.mp4",
+        "assets/execution/astra/v015/entry/v005/basalt.png",
+        "assets/execution/astra/v015/entry/v006/dive.mp4",
+        "assets/execution/astra/v015/film/v006/keys/evening.png",
+        "assets/execution/astra/v015/film/v006/keys/midnight.png",
+        "assets/execution/astra/v015/film/rgb/ledge.mkv",
+        "assets/execution/astra/v015/film/clean/ledge.mkv"
+      ],
+      "source": [
+        "assets/execution/astra/v015/scene/collapse-astra.png",
+        "assets/execution/astra/v015/entry/v005/rise.mp4",
+        "assets/execution/astra/v015/film/rgb/*.mkv",
+        "assets/execution/astra/v015/film/clean/*.mkv",
+        "assets/execution/astra/v015/film/v*/keys/*.png",
+        "assets/execution/astra/v015/film/cut/*.mp4",
+        "assets/execution/astra/v015/film/cut/cut.json",
+        "assets/execution/astra/v015/film/cut/timing.csv",
+        "assets/execution/astra/v015/film/cut/stills/*.png",
+        "assets/execution/astra/v015/film/v*/raw/*.api.json",
+        "assets/execution/astra/v015/film/v*/raw/*.log",
+        "assets/execution/astra/v015/film/v*/raw/*.mp4",
+        "assets/execution/astra/v015/entry/step.png",
+        "assets/execution/astra/v015/entry/sweep.png",
+        "design/character/astra/design.png"
+      ],
+      "tools": [
+        "tools/execution/astra/eclipse/**/*",
+        "tools/execution/astra/fl2va*",
+        "tools/game/execution.mjs",
+        "tools/rig/raster.mjs",
+        "tools/vfx/orrery-orb.mjs",
+        "tools/execution/astra/rebuild.py"
+      ],
+      "preview": [
+        "assets/execution/astra/v015/preview/acting.mp4"
+      ],
+      "notes": "九镜头用 rgb 与 clean 两套无损片，剥离 H3 缓存后能完整复剪。vNNN/keys 和 raw 保留原画出处与推理记录。"
+    },
+    {
+      "id": "execution.astra.impact",
+      "build": [
+        "assets/execution/astra/v015/impact/art/*.png",
+        "assets/execution/astra/v015/impact/direct/astra.mp4",
+        "assets/execution/astra/v015/film/cut/stills/iris.png",
+        "assets/execution/astra/v015/film/cut/stills/touch.png",
+        "assets/execution/astra/v015/film/cut/stills/dark.png",
+        "assets/execution/astra/v015/film/cut/stills/glance.png",
+        "assets/execution/astra/v015/film/cut/stills/hook.png"
+      ],
+      "source": [
+        "assets/execution/astra/v015/impact/direct/*",
+        "assets/execution/astra/v015/impact/return/*"
+      ],
+      "tools": [
+        "tools/execution/astra/impact/**/*",
+        "tools/execution/astra/rock-beetle.mjs"
+      ],
+      "preview": [
+        "assets/execution/astra/v015/preview/strike.mp4"
+      ],
+      "notes": "先从 284 帧母片合成 291 帧共享版，再从共用前 193 帧合成 294 帧直切版。游戏 F159–188 的动态敌影重画共享片段。"
+    },
+    {
+      "id": "execution.astra.settlement",
+      "build": [
+        "assets/execution/astra/v015/settlement/frames/*.jpg",
+        "assets/execution/astra/v015/settlement/foil.png",
+        "assets/execution/astra/v015/settlement/frame.png",
+        "tools/execution/settlement/panel.gd",
+        "tools/execution/settlement/gaze.gd",
+        "tools/execution/settlement/foil.gdshader"
+      ],
+      "source": [
+        "assets/execution/astra/v015/settlement/clean.mp4"
+      ],
+      "tools": [
+        "tools/execution/astra/settlement/*",
+        "tools/execution/settlement/*.gd",
+        "tools/execution/settlement/*.tscn",
+        "tools/execution/settlement/project.godot",
+        "tools/execution/settlement/README.md"
+      ],
+      "preview": [
+        "assets/execution/astra/v015/preview/demo.mp4"
+      ],
+      "notes": "以两层金属印刷纹理和 86 张 JPEG 交付。稳头底片接 32 帧入场与 54 帧循环，运行时控制眨眼。"
+    },
+    {
+      "id": "execution.astra.audio",
+      "build": [
+        "assets/execution/astra/v015/audio/sky.wav",
+        "assets/execution/astra/v015/audio/return.wav",
+        "tools/execution/settlement/echo/departure.gd",
+        "tools/execution/settlement/echo/fold.gdshader"
+      ],
+      "source": [
+        "assets/execution/astra/v015/audio/rewards.png"
+      ],
+      "tools": [
+        "tools/execution/astra/settlement/echo/chime.py",
+        "tools/execution/settlement/echo/*.gd",
+        "tools/execution/settlement/echo/*.gdshader",
+        "tools/execution/settlement/echo/*.tscn",
+        "tools/execution/settlement/echo/*.md",
+        "tools/execution/settlement/echo/prepare.py",
+        "tools/execution/settlement/echo/export.py",
+        "tools/execution/settlement/echo/verify.py"
+      ],
+      "preview": [
+        "assets/execution/astra/v015/preview/full.mp4"
+      ],
+      "notes": "48 kHz 双声道。sky.wav 是 Astra 主声，return.wav 为两套共用的回星声。"
+    }
+  ],
+  "streamSHA256": "b10e56761f4511b92da816696b51140ace19c63145b753c6308a32d4cd58d74d"
+}

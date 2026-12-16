@@ -1,9 +1,0 @@
-{
-  "images": [
-    "assets/character/execution/dawn/v268/keys/reach12.png",
-    "assets/character/execution/dawn/v288/keys/right13.png",
-    "assets/character/execution/dawn/v288/keys/right17.png"
-  ],
-  "prompt": "Surgical anime cleanup inpainting on image 1. Return image ONE untouched except for the bare hand on screen LEFT between x8–36%, y43–78%. Only change this hand. This anime cel is halfway between the posing of images two and three in a push-in. Use image 2 and 3 for hand anatomy and design consistency only. Image 1 has a malformed hand including a spurious stub under the palm. Draw a beautiful slender RIGHT HAND naturally between those two references. Back of the hand and all FIVE nails visible. From SCREEN LEFT to right, little finger reaching left slightly higher, ring, middle, index fingers dangling gracefully downward toward the camera, and then the plumper shorter thumb curving to screen lower left on the very right foreground edge of the hand, partly overlapping the pale gray cuff opening. The index fingertip and middle fingertip are the lowest of the five. Bring thumb slightly UP to align with the others. There must be a real green air gap between each adjacent pair of digits including index/thumb. No sixth digit or residual extra shape, no crossed digits. Natural foreshortening and angular anime cel shading, thin light rose contour. Preserve exact position of ivory cuff, black sleeve, right shoulder, hair, eyes, hair tassel, costume and body of frame ONE unchanged including its negative space, framing, pose and flat chrome green background. Single clean wide animation cel, no objects, no text or overlays.",
-  "output": "assets/character/execution/dawn/v288/keys/right15.png"
-}

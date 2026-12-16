@@ -1,0 +1,7 @@
+# offprint
+
+Built-in ImageGen · assets/execution/astra/v015/impact/art/offprint.png
+
+assets/execution/astra/v015/film/cut/stills/touch.png · assets/execution/astra/v015/impact/art/iris-print.png
+
+Original animation plate for our project, full bleed wide 16:9. Use the FIRST reference as strict layout and character drawing: reproduce this exact shot of Astra's profile on the left, hand reaching into the sun in the upper right, same sweet, serious gentle anime expression, same two horns, white hair, dark braided hairpins and tassel, elegant long purple sleeve and same perspective and finger anatomy. The SECOND image of her eye is ONLY the INK and SCREEN PRINT style reference. Keep the first shot composition and scale. Convert the shot to a beautiful four-ink stencil/screen printed art plate. Opaque luminous ivory paper, selected tightly controlled halftone fields and angular cutouts of intense blue-violet for sky and deep shadow, black ink for rich eyelashes and defining contours and a few slices of warm marigold yellow for the tiny sun and reflected highlights. Her eye is very clear, youthful and slender. Keep the fingers crisp, making a dark violet silhouette against the white paper sky and gold sun. No new text, graphics or logos. Avoid gradients, light effects or embellishments. The surface feels like a Japanese 1960s experimental print and modern flat cel animation. Precisely drawn, restrained. An actual single full frame flat artwork with no letters or borders.

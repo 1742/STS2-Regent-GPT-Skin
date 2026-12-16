@@ -19,7 +19,7 @@ var enlarged := false
 var reviewed := false
 var synthetic := false
 var pointer := Vector2.ZERO
-var folder := ProjectSettings.globalize_path("res://").path_join("../../../assets/character/execution/echo/v001/").simplify_path()+"/"
+var folder := ProjectSettings.globalize_path("res://").path_join("../../../assets/execution/astra/v015/audio/").simplify_path()+"/"
 
 func _ready():
 	reward.centered = false
@@ -34,7 +34,7 @@ func _ready():
 	move_child(picture,1)
 	panel.select(1)
 	panel.result = ["七星+","seven_stars",14,2,4,1]
-	for n in 208: lead.append(FileAccess.get_file_as_bytes(folder+"lead/%03d.jpg"%n))
+	for n in 208: lead.append(FileAccess.get_file_as_bytes(ProjectSettings.globalize_path("res://").path_join("../../../build/astra-echo/lead/%03d.jpg"%n).simplify_path()))
 	add_child(exit)
 	exit.setup(AudioStreamWAV.load_from_file(folder+"sky.wav"),AudioStreamWAV.load_from_file(folder+"return.wav"),EFFECT)
 	exit.finished.connect(done)

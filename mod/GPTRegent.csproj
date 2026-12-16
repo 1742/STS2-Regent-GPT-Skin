@@ -18,7 +18,7 @@
     <EmbeddedResource Include="../.godot/game-build/execution-media/lord.bin;../.godot/game-build/execution-media/dawn.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Execution/*.gd;Execution/*.gdshader;../tools/execution/settlement/panel.gd;../tools/execution/settlement/gaze.gd;../tools/execution/settlement/foil.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../tools/execution/settlement/echo/departure.gd;../tools/execution/settlement/echo/fold.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../assets/character/execution/echo/v001/sky.wav;../assets/character/execution/echo/v001/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../assets/execution/astra/v015/audio/sky.wav;../assets/execution/astra/v015/audio/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../assets/expressions/daily/v005/export/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <EmbeddedResource Include="../assets/expressions/hand/v003/export/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <EmbeddedResource Include="../assets/expressions/hp/v003/export/hp-*.png;../assets/expressions/hp/v003/export/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />

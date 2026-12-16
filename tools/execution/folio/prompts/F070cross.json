@@ -1,8 +1,0 @@
-{
-  "images": [
-    "assets/character/execution/dawn/v292/study/cross.png",
-    "assets/character/execution/dawn/v292/study/crossref.png"
-  ],
-  "prompt": "Localized costume continuity correction. The first image is a 16:9 production crop. Keep precisely the first image, sharp edges, colors and silhouettes. Redraw ONLY the two slim silver-white straps to make a single very clean X going across the dark tunic. Delete the stray disconnected short white stripe on the lower right of the X. Run the diagonal silver ribbon from the upper left through intersection to the right edge where it goes UNDER the ivory shoulder cape, one continuous elegant arc. Image 2 is the model sheet reference for how the narrow straps cross each other. Do not redraw anything else. Same solid green screen background and lighting and tight framing as 1.",
-  "output": "assets/character/execution/dawn/v292/raw/F070cross.png"
-}

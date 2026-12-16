@@ -2,8 +2,9 @@
 import subprocess,sys
 from pathlib import Path
 ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe'
-a=Path('assets/character/execution/echo/v001')
-tmp=Path('.godot/echo')
+a=Path('build/astra-echo')
+a.mkdir(parents=True,exist_ok=True)
+tmp=a
 def film(out,*args):
     if '--cases' in sys.argv and out!='cases.mp4': return
     subprocess.run([ff,'-loglevel','error','-xerror','-n',*args,'-c:v','libx264','-pix_fmt','yuv420p',
@@ -12,11 +13,6 @@ def label(text,x):
     return "drawtext=fontfile='C\\:/Windows/Fonts/msyh.ttc':text='"+text+"':fontcolor=0xffe3a9:fontsize=24:x="+str(x)+":y=13"
 for f in ['full','auto']:
     film(f+'.mp4','-i',tmp/(f+'.avi'))
-film('compare.mp4','-ss','12.87','-i','assets/game/0.2.64/astra.mp4','-i',tmp/'full.avi',
-     '-filter_complex',"[0:v]fps=24,trim=end_frame=84,setpts=PTS-STARTPTS,scale=832:468,setsar=1[l];"
-     "[1:v]trim=start_frame=304,setpts=PTS-STARTPTS,scale=832:468,setsar=1[r];"
-     "[l][r]hstack,pad=1664:520:0:52:0x110d20,"+label('0.2.64   /   实机淡出',28)+","+label('ASTRA   /   回星',860)+
-     "[v];[1:a]atrim=start=12.666666667,asetpts=PTS-STARTPTS[s]",'-map','[v]','-map','[s]')
 args=[]
 parts=[]
 for i,(name,head,title) in enumerate([('look',16,'01    悬停放大时点击'),('auto',492,'02    开场 22 秒自动退出'),('duck',3,'03    第二击时按 Esc')]):

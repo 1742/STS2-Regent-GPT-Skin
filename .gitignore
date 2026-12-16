@@ -22,6 +22,11 @@ design/character/*.jpg
 /design/expressions/**/*.jpg
 /design/expressions/**/*.mp4
 /design/expressions/**/*.gif
+/design/execution/**/*.mp4
+/design/execution/**/*.gif
+/design/execution/**/*.png
+/design/execution/**/*.jpg
+/design/execution/**/*.wav
 发布展示/*.jpg
 发布展示/战斗特效GIF
 
@@ -49,6 +54,6 @@ design/character/*.jpg
 /build/
 __pycache__/
 
-# Local in-game comparison captures linked from docs/09-game.md
+# Local in-game comparison captures linked from docs/development/game.md
 /docs/idle-*.png
 /docs/idle-*.mp4
