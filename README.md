@@ -25,7 +25,11 @@
 
 ## 开发者入口
 
-**Lord《碎星开天》v310 天幕投影修订，待审。** 用户已确定取消迎光特写。沿用 v309 的表演和拉远，横切前确定远景星轨方向，裂口附近保留局部偏折。[审片页](design/GPT-execution-firmament.html) · [完整有声片](assets/character/execution/dawn/v310/final/film.mp4) · [左 v309 右 v310](assets/character/execution/dawn/v310/compare.mp4) · [记录](docs/41-lord-corona.md#v310)
+**Lord《碎星开天》v313 海报式入场，两版待选。** A 星廊从掌心展开透视字带，B 落金以碎星斜切眼神版画。均接回 v312。[审片页](design/GPT-execution-broadside.html) · [A 五秒](assets/character/execution/dawn/v313/arcade.mp4) · [B 五秒](assets/character/execution/dawn/v313/aurum.mp4) · [制作记录](docs/41-lord-corona.md#v313)
+
+**Lord《碎星开天》v312 碎星引剑，待审。** 让战场白星穿过碎片，转暖后照出指尖、袖口和脸。新版从 F029 起复用选定版 v310 的 F019 至片尾。[审片页](design/GPT-execution-lodestar.html) · [1080P 有声片](assets/character/execution/dawn/v312/final/film.mp4) · [入场四秒](assets/character/execution/dawn/v312/entry.mp4) · [对照](assets/character/execution/dawn/v312/compare.mp4) · [记录](docs/41-lord-corona.md#v312)
+
+**Lord《碎星开天》v310 天幕投影修订，已选定为后续制作基础。** 用户已确定取消迎光特写。沿用 v309 的表演和拉远，横切前确定远景星轨方向，裂口附近保留局部偏折。[审片页](design/GPT-execution-firmament.html) · [完整有声片](assets/character/execution/dawn/v310/final/film.mp4) · [左 v309 右 v310](assets/character/execution/dawn/v310/compare.mp4) · [记录](docs/41-lord-corona.md#v310)
 
 **Lord《碎星开天》v309 缓慢拉远，待审。** 从横切停势到王城展开连续后退约 2.2 秒。人物表演和音轨不变。[审片页](design/GPT-execution-recede.html) · [有声片](assets/character/execution/dawn/v309/final/film.mp4) · [制作记录](docs/41-lord-corona.md#v309)
 

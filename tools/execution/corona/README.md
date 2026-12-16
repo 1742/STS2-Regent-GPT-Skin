@@ -106,3 +106,31 @@ Remove-Item Env:CORONA_OUT
 前两步分别生成 960×540 的投影验证和局部折射试片，正式复剪可省略。fixedsky.py 继承 Sail，在三段共同的 cloud 入口使用成片帧号，从旧轴 268 即 F170 读取六项投影参数。F106 起锁住投影，星点基础相位每帧前进 0.006 圈。Local.profile 仅在本版本编译的着色器中调整折射距离、中心保护、王城倾角和尺度。保留 v305 的双弧、左下尖端与暖光追赶。exposure.json 可核对逐格投影与星点相位。
 
 skycut.py 按 v309 的 H.264 关键帧边界替换 F092–195。要求两段编码参数、时间基、解码顺序兼容，检查不通过时不要强拼。复用 v309/edit.json 的镜头来源和帧序。check 解码检查画幅、帧数和时间戳，比对前后段画面、音频包和元数据。校验后中间片 sky-gop.mp4 可清理。原速、半速、并排片各 120 格，前两条在 24 和 12 fps 播放，均为无声预览。
+
+<a id="v312"></a>
+## v312 · 碎星引剑
+
+[审片页](../../../design/GPT-execution-lodestar.html) · [选片说明](../../../docs/41-lord-corona.md#v312)
+
+沿用上文 Python、OpenGL 及 FFmpeg 环境。从仓库根目录执行。需要 v310/final/film.mp4、v309/edit.json、v306/sound.wav、v304/actor.mkv 和 Gate.entry 原有的天空素材。只取透明母版前九格，使用 dawn/fracture.py 的 Shards 与 corona/lodestar.frag。三版共享时长和星光路径。camera 只做等比取景和位移，position 为成片归一化坐标。交接光池前先把取景烘入同一张透明图，以免袖口发生双像。
+
+```powershell
+$env:CORONA_OUT = 'assets/character/execution/dawn/v312-rebuild'
+if (Test-Path -LiteralPath $env:CORONA_OUT) { throw '请指定一个新目录' }
+& $py -B -X utf8 tools/execution/corona/lodestar.py
+& $py -B -X utf8 tools/execution/corona/lodestar.py check
+Remove-Item Env:CORONA_OUT
+```
+
+脚本输出两份 540P 有声试片、1080P 正片、四秒入场和并排、声音母带、edit.json、封面及分镜。拼片从 v310 F019 的关键帧接回，编码器参数或时间基不同会中止。check 校验解码帧、时间戳、来源标签、音频长度与 PCM 接点。匿名临时目录只用于片头和无声复剪，退出时清理。
+
+<a id="v313"></a>
+## v313 · 海报入场
+
+沿用 v312 环境、v304/actor.mkv、v001/art/vesper.png、v293/reference/alpha/F048.png、v312/final/film.mp4 和 v312/sound.wav。启动前将 CORONA_OUT 指向新空目录。执行 `& $py -B -X utf8 tools/execution/corona/broadside.py`，加 test 只做低清海报，check 只复核交付。字体为本机 timesbd.ttf 与 arialbd.ttf。
+
+broadside.frag 绘制两组印刷图形，breakprint.frag 处理碎裂和沿刃展开，接回 lodestar 的星光。arcade 和 aurum 子目录各放一份完整影片，根目录同名 MP4 是五秒有声片，compare.mp4 是从战场同步开始的静音对照。保留原片来源元数据。
+
+### v313 兼容放映
+
+两条完整片、两条五秒预览及并排片在本机 FFmpeg 严格软解与 D3D11VA 解码均通过。用户反馈编辑器与审片页均未能加载，原因未确认。沿用本节环境，从仓库根目录运行 `& $py -B -X utf8 tools/execution/corona/portable.py`。先准备 v312/entry.mp4 和 v313 原片，兼容稿在 v313/portable 下，已存在的转码文件直接复用。主审片页可切换 H.264 Main / AAC 和 VP9 / Opus。单文件 index.html 内嵌两版五秒预览，all.html 含六段，均使用原生控件，不需要跨目录读取。两张 GIF 仅供画面速览。内嵌视频和 JPEG 已离线提取解码，未在用户的 VS Code 中实测。
