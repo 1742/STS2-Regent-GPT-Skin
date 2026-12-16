@@ -25,7 +25,15 @@
 
 ## 开发者入口
 
-**Lord《碎星开天》第七轮 v292 设定图重绘实验，待选画风。** 以 v002 定造型与上色，v291 定姿势和镜头。只重绘触光、抬剑、展臂、横切四格，未制作新动画。[原画审片](design/GPT-execution-folio.html) · [设定与四稿](assets/character/execution/dawn/v292/sheet.jpg) · [眉眼对照](assets/character/execution/dawn/v292/faces.jpg) · [实验记录](docs/38-lord-folio.md) · [原图、提示词与重建](tools/execution/folio/README.md)
+**Lord《碎星开天》v298 七帧纯图试片，待审。** 即梦 Seedance 2.0 Mini，5 秒、720P，未使用参考视频或额外设定图。D 版横切节奏只写入提示词。[原片](assets/character/execution/dawn/v298/seedance-mini-images.mp4) · [与 v294 同速对照](assets/character/execution/dawn/v298/compare.mp4) · [试片记录](docs/39-lord-seven.md#v298)
+
+**Lord《碎星开天》v297 已按 D 版节奏重剪 v291 无光参考片。** 保留 v291 原片。已用七张绿底原画与新参考片核对即梦 2.5 报价，尚未生成。[5 秒动作参考](assets/character/execution/dawn/v297/acting-D.mp4) · [帧号与时间](assets/character/execution/dawn/v297/timing.json) · [剪辑记录](docs/39-lord-seven.md#v297)
+
+**Lord《碎星开天》v296 已选 D 版横切节奏。** 即梦 Seedance 2.0 Mini 试片经本地变速，横切从 500 毫秒缩至约 83 毫秒，转身与拉远保持原速。尚未接入游戏。[D 版完整试片](assets/character/execution/dawn/v296/D-083ms.mp4) · [B / C / D 对照](assets/character/execution/dawn/v296/compare.mp4) · [选版记录](docs/39-lord-seven.md#v296)
+
+**Lord《碎星开天》第八轮 v293 七帧原画，已用于 Mini 试片。** 沿用 v292 的 C / D / D / C，补画 F000 入场、F079 垂直俯拍和 F128 落锋悬停。设定、七张绿底与透明稿、原有无光视频和时间索引已整理在本机。[七帧审片与分镜](design/GPT-execution-seven.html) · [深底总览](assets/character/execution/dawn/v293/night.jpg) · [新旧三帧](assets/character/execution/dawn/v293/compare.jpg) · [本地参考](assets/character/execution/dawn/v293/reference/) · [作画记录](docs/39-lord-seven.md) · [重建与复核](tools/execution/seven/README.md)
+
+**Lord《碎星开天》第七轮 v292 设定图重绘实验，默认四稿沿用于第八轮。** 以 v002 定造型与上色，v291 定姿势和镜头。只重绘触光、抬剑、展臂、横切四格，未制作新动画。[原画审片](design/GPT-execution-folio.html) · [设定与四稿](assets/character/execution/dawn/v292/sheet.jpg) · [眉眼对照](assets/character/execution/dawn/v292/faces.jpg) · [实验记录](docs/38-lord-folio.md) · [原图、提示词与重建](tools/execution/folio/README.md)
 
 **Lord《碎星开天》第六轮 v291 肩臂与尾根修订，保留为动作基准。** 已选定的 v285 动作、摄影、取光和切口保持原来 129 格。沿用 v287 分段线色，重新画触光的右手至右肩、后腰裙褶与近身鳞片。无声，未接入游戏。[审片页](design/GPT-execution-contour.html) · [原速](assets/character/execution/dawn/v291/edit/film.mp4) · [无光人物](assets/character/execution/dawn/v291/edit/acting.mp4) · [错肩原画与修正稿](assets/character/execution/dawn/v291/gallery/shoulder.png) · [后裙对照](assets/character/execution/dawn/v291/gallery/fold.png) · [v285 同步半速](assets/character/execution/dawn/v291/half/sync.mp4) · [修订记录](docs/37-lord-contour.md) · [重建与清单](tools/execution/contour/README.md) · [v287 存档](design/GPT-execution-retouch.html)
 

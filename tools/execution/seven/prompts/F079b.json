@@ -1,0 +1,10 @@
+{
+  "images": [
+    "design/character/v002.png",
+    "assets/character/execution/dawn/v293/study/079.png",
+    "assets/character/execution/dawn/v292/plates/F112c.png",
+    "assets/character/execution/dawn/v292/plates/F070d.png"
+  ],
+  "prompt": "为图一的角色设定，画出图三与图四之间的那一格，要求与图一、三、四出自同一位画师。唯一的动作与构图依据是图二，100% 正上方朝下的垂直俯拍，摄影机正好越过人物的头顶。严格按图二保留所有坐标与裁切，完全看不到脸。微小发旋在画面中偏右上，双角隔着发旋，一支向画面左上方弯曲，一支向左下方弯曲，角根隐入发丛。双角表现成图一那种有小切面的弯角，灰紫与米白相间，浅色的尖端。保留两角之间只露出一个小尖耳的关系，其他饰物被遮住。长发的动势是画眼，从右侧顺着发旋卷起再甩向左上，强调近处凌空飘起的大束头发和底下柔和而深的紫灰色暗面之间的错层，几束发尾飞挑，节奏舒展。发束宽阔干净，形状要有优美的变化，层次概括，用面塑形，像图三的银丁香长发。底层是深灰紫裙面露出少许白色四芒星和暖白色翻折的裙摆。左臂在上缘被切，右臂向画面右下方展开，白袖口，精致纤巧的握剑手，紫色握柄、蜂蜜金镶边紫色四芒星护手，星形镂空的水晶剑，护手最下端保留一小点绿底余地，剑身被画面右缘切断。一切忠于图二的剪影。完全无黑色勾线、无多余发丝，极薄的色面与光洁阴影，空气感、清透、克制。 Single full-bleed horizontal 16:9 illustration, maximum detail and resolution. Solid perfectly uniform turquoise-green #14CC95 background edge to edge. No green influence or rim on the subject. No lettering, labels, multiple views, ground, cast shadow on backdrop, effects, sparkles, trails, motion blur or scene lighting.",
+  "output": "assets/character/execution/dawn/v293/raw/F079b.png"
+}
