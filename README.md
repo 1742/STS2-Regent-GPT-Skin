@@ -25,7 +25,21 @@
 
 ## 开发者入口
 
-**Lord《碎星开天》v302 即梦 Seedance 2.5 八图试片，待审。** 沿用 v301 的八张原画和无时间戳提示词，5 秒、720P，无视频参考。[2.5 原片](assets/character/execution/dawn/v302/seedance-2.5.mp4) · [Mini 与 2.5 原速对照](assets/character/execution/dawn/v302/compare.mp4) · [逐帧检查](assets/character/execution/dawn/v302/turn-review.jpg) · [试片记录](docs/40-lord-brace.md#v302)
+**Lord《碎星开天》v309 缓慢拉远，待审。** 从横切停势到王城展开连续后退约 2.2 秒。人物表演和音轨不变。[审片页](design/GPT-execution-recede.html) · [有声片](assets/character/execution/dawn/v309/final/film.mp4) · [制作记录](docs/41-lord-corona.md#v309)
+
+**Lord《碎星开天》v308 拉远修正，待审。** 修复 F147 人物跳向左下并放大、F151 回跳的问题。保留原表演和音轨。[审片页](design/GPT-execution-pullback.html) · [有声片](assets/character/execution/dawn/v308/final/film.mp4) · [制作记录](docs/41-lord-corona.md#v308)
+
+**Lord《碎星开天》v307 连续落剑，待审。** 横切后用本地 H3 补足 20 帧落剑，镜头随天裂持续拉远，直接进入命中。保持 v306 的 18.29 秒时长和原音轨。[审片页](design/GPT-execution-continuum.html) · [有声片](assets/character/execution/dawn/v307/final/film.mp4) · [左 v306，右 v307](assets/character/execution/dawn/v307/compare.mp4) · [制作记录](docs/41-lord-corona.md#v307)
+
+**Lord《碎星开天》v306 无迎光试剪，待选。** 横切后直接拉远，保留空洞扩张、王城和水面直到版画命中。全片 18.29 秒。[审片页](design/GPT-execution-outward.html) · [有声片](assets/character/execution/dawn/v306/final/film.mp4) · [左 v305，右 v306](assets/character/execution/dawn/v306/compare.mp4) · [制作记录](docs/41-lord-corona.md#v306)
+
+**Lord《碎星开天》v305 天裂修订，待审。** 空洞上下沿改为光滑弧线，金色王城沿左下尖端追上黑暗。沿用 v304 人物、顶栏、剪辑和音轨。[本机审片页](design/GPT-execution-sliver.html) · [完整有声版](assets/character/execution/dawn/v305/final/film.mp4) · [左 v304，右 v305](assets/character/execution/dawn/v305/compare.mp4) · [记录](docs/41-lord-corona.md#v305)
+
+**Lord《碎星开天》v304 顶栏修订，待审。** 起手左上角已清理，保留生成来源信息。横剑海报新增象牙白顶栏，双角和发丝在前。沿用 v303 剪辑和音轨。[本机审片页](design/GPT-execution-crown.html) · [完整有声版](assets/character/execution/dawn/v304/final/film.mp4) · [横剑海报](assets/character/execution/dawn/v304/poster.png) · [七秒循环](assets/character/execution/dawn/v304/stillwind.mp4) · [记录](docs/41-lord-corona.md#v304)
+
+**Lord《碎星开天》v303 完整有声后期，待审。** 1080P、24 fps、19.25 秒。保留 v302 的整段人物表演，重做取光、开天王城、声音与横剑海报。仅独立放映，未接入游戏。[本机审片页](design/GPT-execution-corona.html) · [有声成片](assets/character/execution/dawn/v303/final/film.mp4) · [横切及回眸半速](assets/character/execution/dawn/v303/slow.mp4) · [左 v225 右 v303](assets/character/execution/dawn/v303/compare.mp4) · [制作记录](docs/41-lord-corona.md)
+
+**Lord《碎星开天》起手已选 v302 即梦 Seedance 2.5 八图试片。** 沿用 v301 的八张原画和无时间戳提示词，5 秒、720P，无视频参考。取代此前的动作和横切变速候选。[2.5 原片](assets/character/execution/dawn/v302/seedance-2.5.mp4) · [Mini 与 2.5 原速对照](assets/character/execution/dawn/v302/compare.mp4) · [逐帧检查](assets/character/execution/dawn/v302/turn-review.jpg) · [试片记录](docs/40-lord-brace.md#v302)
 
 **Lord《碎星开天》v300 八图纯图试片，保留对照。** 即梦 Seedance 2.0 Mini，5 秒、720P，未使用视频参考。约 2.75 秒进入掠肩侧影，3.50 秒已到背面定势。[原片](assets/character/execution/dawn/v300/seedance-mini-images.mp4) · [七图与八图同速对照](assets/character/execution/dawn/v300/compare.mp4) · [逐帧检查](assets/character/execution/dawn/v300/turn-review.jpg) · [试片记录](docs/40-lord-brace.md#v300)
 
