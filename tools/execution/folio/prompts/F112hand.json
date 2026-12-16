@@ -1,0 +1,7 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v292/study/palm.png"
+  ],
+  "prompt": "Localized correction to the small extended hand ONLY. Keep the precise original placement and size of the cuff, sleeve, wrist, hair locks, background and framing. Redraw the girl's LEFT hand gracefully extended, seen from its back as it points down and left. Current hand appears to have four fingers. Give it FIVE clearly separated fingers: on the far left a small thumb extended to the left; then four relaxed long tapered fingers spread in a fan towards the lower left, index, longest middle, ring, shorter pinky nearest the right edge of hand. Four little wedges of green between the five visible distinct fingertips. Keep the hand small, poised and delicate. Same elegant near-lineless flat painted anime cel style, clean peach ivory planes with very light pink shadows and subtle nail shapes, NO dark lines or ink strokes. Keep the same solid green backdrop and exact 16:9 crop. No other changes.",
+  "output": "assets/character/execution/dawn/v292/raw/F112hand.png"
+}

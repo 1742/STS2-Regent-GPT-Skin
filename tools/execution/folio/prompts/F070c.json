@@ -1,0 +1,11 @@
+{
+  "images": [
+    "design/character/v002.png",
+    "assets/character/execution/dawn/v292/study/lift.png",
+    "assets/character/execution/dawn/v292/raw/F021c.png",
+    "assets/character/execution/dawn/v292/raw/F048d.png",
+    "assets/character/execution/dawn/v292/raw/F112b.png"
+  ],
+  "prompt": "Create the missing medium shot in this suite of nearly lineless illustrations. Match the ORIGINAL artist's model sheet 1 in every detail. Use the second picture ONLY for exact anatomy, arm pose, sword projection and 16:9 camera crop. Paint all of 2 from scratch with the beautifully understated broad interlocking colored shapes of 1. Images 3 and 4 are her face in the previous poses, 5 is her back in the following pose. Match these three companion shots particularly closely. Medium high angle, torso turning towards screen right, serene proud and focused gaze to the right, tiny vertical dark pupils high in pale lavender milky irises, ample clean eye whites and coral corners. Precise compact face from 1, extremely simple bangs. Hair is full, pearl grey tinged pale lilac, soft mauve undersides, airy, wind lifting it to both sides behind her, organize in long broad silky rolling ribbons like image 1, minimize stray wisps and highlights. Single head curl, two elegant lilac striped curved horns. Black plum tunic, a neat pale X across chest, offset diamond waist buckles, one warm white cape with the black four-loop knot on picture right and a tassel knot at the temple. Off-white flaring split skirt and tiny glimpse of the thigh band as shown, tail behind at bottom-left. Hold the lavender sword with her right hand raised at screen left, exact same placement as 2 but same honey-gold and violet star guard, crystalline facets and purple handle as 4. Other hand reaches out of frame to the right. No outlines, no gloss, no texture. One single full-bleed 16:9 landscape illustration, maximum resolution. Flat uniform solid turquoise green #14CC95 background edge to edge, no green light on figure. Neutral studio colors. No scenery, gradients in backdrop, effects, stars in the air, glow, motion blur, UI, letters, border or other views.",
+  "output": "assets/character/execution/dawn/v292/raw/F070c.png"
+}

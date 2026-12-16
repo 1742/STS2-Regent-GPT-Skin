@@ -1,0 +1,10 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v292/study/face.png",
+    "design/character/v002.png",
+    "assets/character/execution/dawn/v292/study/reach.png",
+    "assets/character/execution/dawn/v292/raw/F048d.png"
+  ],
+  "prompt": "Draw a new illustration to go with image 1, from its exact artist. Keep image 1's face IDENTICAL including the tilt, cheek width, delicate lids and soft angular bangs. Aim for the simplest possible broad color shapes, no outlines on any edge. Adapt her gaze slightly downward towards her own fingertips, quiet regal and focused. Image 2 is the master character sheet. The only shot to draw is image 3; keep that closeup composition exactly. Image 4 is another key in the series for consistency of color shapes and facial details. No props or weapons here. Wind carries silvery hair right. Cool grey lilac shadows, very few quiet angular highlights. Use a graceful clear white eye shape with a tiny coral corner, light lilac iris, very small vertical dark pupil nestled high near the upper lid. Tiny pale mouth. No ink lines apart from the upper lashes. Keep the gold-free ivory and charcoal interlocking four-lobed knot on her tassel and cape. Her own RIGHT hand reaches toward us with dramatic foreshortening. Five distinct, elegant tapered fingers with subtle nail planes, back of hand facing camera, little finger at far left while short separate thumb is at the right near her cuff. Keep the arm attachment EXACTLY from 3: black sleeve strongly foreshortened to HER RIGHT shoulder at screen left below her cheek. Triangle of green below it separating it from the chest. Unobstructed white cross straps on black costume and an ivory cape on the OTHER shoulder at screen right. One single full-bleed 16:9 landscape illustration, maximum resolution. Flat uniform solid turquoise green #14CC95 background edge to edge, no green light on figure. Neutral studio colors. No scenery, gradients in backdrop, effects, stars in the air, glow, motion blur, UI, letters, border or other views.",
+  "output": "assets/character/execution/dawn/v292/raw/F021c.png"
+}

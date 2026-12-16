@@ -1,0 +1,10 @@
+{
+  "images": [
+    "design/character/v002.png",
+    "assets/character/execution/dawn/v292/study/lift.png",
+    "assets/character/execution/dawn/v292/raw/F021a.png",
+    "assets/character/execution/dawn/v292/raw/F112b.png"
+  ],
+  "prompt": "请像图一的原作者在同一套设定里补画一张插图。图一是唯一的造型与画风依据，尤其是最右侧头像。图二仅仅是这张新画的分镜定位纸，严格保留图二的整个横屏镜头和构图，重画全部细节。极清透、轻盈克制、接近无勾线的平面色块绘画。认真复刻图一的淡淡的灰紫白发、飘带一样的整束头发、层次简明的薰衣草灰背光面、零星浅色切面，避免繁琐高光、渐变厚涂和细碎发丝。肤色白里透一点暖意。深灰紫的黑衣、乳白的披肩、发饰和肩头一大一小两枚象牙白和深紫交织的四瓣结纹。请严格画出设定中精灵少女的容貌。小脸，脸颊有少许稚气，微扬浅眉与舒展平静的上眼皮，漂亮而略显疏离的细长眼睛，睫毛尖细有力，白眼角，清透浅丁香灰紫虹膜，小小的深色竖瞳，不添加眼睛高光。鼻尖和小嘴只用一两笔极淡的桃红色。她天生高贵，既不压眉也不微笑。图三图四是同系列近景与背影，用于校准发型、服装色块和道具。图二的构图必须完整保留，人物正面动态半身，脸看向右侧画外，左手在画面右侧稍微出画，握剑的右手向左高举，剑刃向上出画。微微高机位，头顶一绺卷翘，双角向内，发量丰厚的长发分成几束飘逸的大波浪，像设定图一样在头两边随转身飘起。请让阴影疏朗，像设定图一样减少细碎亮片和发丝线条。胸前银白窄带是干净连续的X型，不要多画小短线，黑紫色衣料保留微妙冷暖色面。腰部大小两个方菱扣，后侧有一条白色带深色棘刺的龙尾在画面左下角露出。大块白色裙摆向右扬起，开叉处腿环在画面底部仅露出一点点。碎星是一柄淡紫水晶剑，紫心四芒星护手有清晰的蜂蜜金镶边，金紫相间，紫色握把，菱形淡紫尾饰，刃根深色四芒星镂空，刀身浅紫色切面和斜向断缝。与人同样的简练无勾线画法。 One single full-bleed 16:9 landscape illustration, maximum resolution. Flat uniform solid turquoise green #14CC95 background edge to edge, no green light on figure. Neutral studio colors. No scenery, gradients in backdrop, effects, stars in the air, glow, motion blur, UI, letters, border or other views.",
+  "output": "assets/character/execution/dawn/v292/raw/F070b.png"
+}

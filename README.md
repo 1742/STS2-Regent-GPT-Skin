@@ -25,7 +25,9 @@
 
 ## 开发者入口
 
-**Lord《碎星开天》第六轮 v291 肩臂与尾根修订，待审片。** 已选定的 v285 动作、摄影、取光和切口保持原来 129 格。沿用 v287 分段线色，重新画触光的右手至右肩、后腰裙褶与近身鳞片。无声，未接入游戏。[审片页](design/GPT-execution-contour.html) · [原速](assets/character/execution/dawn/v291/edit/film.mp4) · [无光人物](assets/character/execution/dawn/v291/edit/acting.mp4) · [错肩原画与修正稿](assets/character/execution/dawn/v291/gallery/shoulder.png) · [后裙对照](assets/character/execution/dawn/v291/gallery/fold.png) · [v285 同步半速](assets/character/execution/dawn/v291/half/sync.mp4) · [修订记录](docs/37-lord-contour.md) · [重建与清单](tools/execution/contour/README.md) · [v287 存档](design/GPT-execution-retouch.html)
+**Lord《碎星开天》第七轮 v292 设定图重绘实验，待选画风。** 以 v002 定造型与上色，v291 定姿势和镜头。只重绘触光、抬剑、展臂、横切四格，未制作新动画。[原画审片](design/GPT-execution-folio.html) · [设定与四稿](assets/character/execution/dawn/v292/sheet.jpg) · [眉眼对照](assets/character/execution/dawn/v292/faces.jpg) · [实验记录](docs/38-lord-folio.md) · [原图、提示词与重建](tools/execution/folio/README.md)
+
+**Lord《碎星开天》第六轮 v291 肩臂与尾根修订，保留为动作基准。** 已选定的 v285 动作、摄影、取光和切口保持原来 129 格。沿用 v287 分段线色，重新画触光的右手至右肩、后腰裙褶与近身鳞片。无声，未接入游戏。[审片页](design/GPT-execution-contour.html) · [原速](assets/character/execution/dawn/v291/edit/film.mp4) · [无光人物](assets/character/execution/dawn/v291/edit/acting.mp4) · [错肩原画与修正稿](assets/character/execution/dawn/v291/gallery/shoulder.png) · [后裙对照](assets/character/execution/dawn/v291/gallery/fold.png) · [v285 同步半速](assets/character/execution/dawn/v291/half/sync.mp4) · [修订记录](docs/37-lord-contour.md) · [重建与清单](tools/execution/contour/README.md) · [v287 存档](design/GPT-execution-retouch.html)
 
 **Lord《碎星开天》第五轮 v285 人物定稿送审。** 她从光里拔出碎星，晶体掠眼，摄影越过双角，横切后拉远至全身悬停。1920 × 1080，24 fps，5.375 秒，无声，止于第一道切口。未改游戏。[本地审片页](design/GPT-execution-aurora.html) · [原速](assets/character/execution/dawn/v285/edit/film.mp4) · [人物原片](assets/character/execution/dawn/v285/edit/acting.mp4) · [取光分层](assets/character/execution/dawn/v285/light/layers.mp4) · [越顶分解](assets/character/execution/dawn/v285/gallery/crown.jpg) · [取舍与对照片](docs/35-lord-aurora.md) · [复剪和资产清单](tools/execution/aurora/README.md)
 
