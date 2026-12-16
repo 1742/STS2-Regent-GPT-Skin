@@ -88,3 +88,21 @@ Remove-Item Env:CORONA_OUT
 ## v309 缓慢拉远
 
 沿用 v308 环境和 v307 的 drift 素材，音轨读取 v308/final/film.mp4。设置 CORONA_OUT 为新空目录，运行 `& $py -B tools/execution/corona/channel.py v309`。加 `check` 单独校验。recede.py 的 Sail.pose 使用成片帧号，线性缩放占 60%，等比例缩放占 40%。单独运行 recede.py 出两条极端曲线的对照片 travel.mp4，左为线性，右为等比例。
+
+## v310 天幕投影
+
+从仓库根目录运行。沿用 v309 环境，另需 v309/final/film.mp4 作为原始前后段和音轨。保留 v304/actor.mkv、v307 的 drift 素材、既有远景人物和天空绘景。使用上文的 $py 和原版 FFmpeg 编码环境。
+
+```powershell
+$env:CORONA_OUT = 'assets/character/execution/dawn/v310-rebuild'
+if (Test-Path -LiteralPath $env:CORONA_OUT) { throw '请指定一个新目录' }
+& $py -B tools/execution/corona/fixedsky.py
+& $py -B tools/execution/corona/fixedsky.py local
+& $py -B tools/execution/corona/skycut.py
+& $py -B tools/execution/corona/skycut.py check
+Remove-Item Env:CORONA_OUT
+```
+
+前两步分别生成 960×540 的投影验证和局部折射试片，正式复剪可省略。fixedsky.py 继承 Sail，在三段共同的 cloud 入口使用成片帧号，从旧轴 268 即 F170 读取六项投影参数。F106 起锁住投影，星点基础相位每帧前进 0.006 圈。Local.profile 仅在本版本编译的着色器中调整折射距离、中心保护、王城倾角和尺度。保留 v305 的双弧、左下尖端与暖光追赶。exposure.json 可核对逐格投影与星点相位。
+
+skycut.py 按 v309 的 H.264 关键帧边界替换 F092–195。要求两段编码参数、时间基、解码顺序兼容，检查不通过时不要强拼。复用 v309/edit.json 的镜头来源和帧序。check 解码检查画幅、帧数和时间戳，比对前后段画面、音频包和元数据。校验后中间片 sky-gop.mp4 可清理。原速、半速、并排片各 120 格，前两条在 24 和 12 fps 播放，均为无声预览。

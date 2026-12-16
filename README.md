@@ -25,6 +25,8 @@
 
 ## 开发者入口
 
+**Lord《碎星开天》v310 天幕投影修订，待审。** 用户已确定取消迎光特写。沿用 v309 的表演和拉远，横切前确定远景星轨方向，裂口附近保留局部偏折。[审片页](design/GPT-execution-firmament.html) · [完整有声片](assets/character/execution/dawn/v310/final/film.mp4) · [左 v309 右 v310](assets/character/execution/dawn/v310/compare.mp4) · [记录](docs/41-lord-corona.md#v310)
+
 **Lord《碎星开天》v309 缓慢拉远，待审。** 从横切停势到王城展开连续后退约 2.2 秒。人物表演和音轨不变。[审片页](design/GPT-execution-recede.html) · [有声片](assets/character/execution/dawn/v309/final/film.mp4) · [制作记录](docs/41-lord-corona.md#v309)
 
 **Lord《碎星开天》v308 拉远修正，待审。** 修复 F147 人物跳向左下并放大、F151 回跳的问题。保留原表演和音轨。[审片页](design/GPT-execution-pullback.html) · [有声片](assets/character/execution/dawn/v308/final/film.mp4) · [制作记录](docs/41-lord-corona.md#v308)
