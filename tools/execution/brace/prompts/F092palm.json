@@ -1,0 +1,8 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v299/study/palmA.png",
+    "assets/character/execution/dawn/v293/study/refhand.png"
+  ],
+  "prompt": "Repair image 1 only. Draw the open LEFT hand with precisely five gracefully separated slender digits, with green background clearly between each finger. Same gesture as image 2. The thumb extends toward screen left with FOUR long fingers fanning toward bottom left beneath it, index then middle then ring then short pinky, four separated and gently tapered. Palm toward camera. No stray or folded digit in between. Draw pale pink, airy lineless cel color shapes with just a hint of rose shadow, no nails, no realism. Keep exactly the same wrist position, scale, sleeve, cuff, colors and crop of reference 1. All five fingertips must be fully inside canvas. No hair. Retain uniform turquoise-green background and 16:9 composition of first image.",
+  "output": "assets/character/execution/dawn/v299/raw/F092palm.png"
+}

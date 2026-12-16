@@ -25,7 +25,13 @@
 
 ## 开发者入口
 
-**Lord《碎星开天》v298 七帧纯图试片，待审。** 即梦 Seedance 2.0 Mini，5 秒、720P，未使用参考视频或额外设定图。D 版横切节奏只写入提示词。[原片](assets/character/execution/dawn/v298/seedance-mini-images.mp4) · [与 v294 同速对照](assets/character/execution/dawn/v298/compare.mp4) · [试片记录](docs/39-lord-seven.md#v298)
+**Lord《碎星开天》v302 即梦 Seedance 2.5 八图试片，待审。** 沿用 v301 的八张原画和无时间戳提示词，5 秒、720P，无视频参考。[2.5 原片](assets/character/execution/dawn/v302/seedance-2.5.mp4) · [Mini 与 2.5 原速对照](assets/character/execution/dawn/v302/compare.mp4) · [逐帧检查](assets/character/execution/dawn/v302/turn-review.jpg) · [试片记录](docs/40-lord-brace.md#v302)
+
+**Lord《碎星开天》v300 八图纯图试片，保留对照。** 即梦 Seedance 2.0 Mini，5 秒、720P，未使用视频参考。约 2.75 秒进入掠肩侧影，3.50 秒已到背面定势。[原片](assets/character/execution/dawn/v300/seedance-mini-images.mp4) · [七图与八图同速对照](assets/character/execution/dawn/v300/compare.mp4) · [逐帧检查](assets/character/execution/dawn/v300/turn-review.jpg) · [试片记录](docs/40-lord-brace.md#v300)
+
+**Lord《碎星开天》v299 已选 F021 A 平伸与 F092 C 掠肩侧影。** 八图参考包与审片页已同步，保留其余候选。横切节奏沿用 v296 D 的约 83 毫秒。[本机审片页](design/GPT-execution-brace.html) · [八图联页](assets/character/execution/dawn/v299/night.jpg) · [选定素材](assets/character/execution/dawn/v299/reference/) · [制作记录](docs/40-lord-brace.md)
+
+**Lord《碎星开天》v298 七帧纯图试片，保留对照。** 即梦 Seedance 2.0 Mini，5 秒、720P，未使用参考视频或额外设定图。D 版横切节奏只写入提示词。[原片](assets/character/execution/dawn/v298/seedance-mini-images.mp4) · [与 v294 同速对照](assets/character/execution/dawn/v298/compare.mp4) · [试片记录](docs/39-lord-seven.md#v298)
 
 **Lord《碎星开天》v297 已按 D 版节奏重剪 v291 无光参考片。** 保留 v291 原片。已用七张绿底原画与新参考片核对即梦 2.5 报价，尚未生成。[5 秒动作参考](assets/character/execution/dawn/v297/acting-D.mp4) · [帧号与时间](assets/character/execution/dawn/v297/timing.json) · [剪辑记录](docs/39-lord-seven.md#v297)
 

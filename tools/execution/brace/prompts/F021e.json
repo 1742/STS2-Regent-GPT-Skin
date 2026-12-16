@@ -1,0 +1,9 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v299/raw/F021c.png",
+    "assets/character/execution/dawn/v299/raw/F021a.png",
+    "assets/character/execution/dawn/v293/reference/green/F021.png"
+  ],
+  "prompt": "Make a surgical correction to image 1. Preserve image 1's upper arm, raised elbow, shoulders, face, costume and composition EXACTLY. Redraw only the large hand from the cuff in image 1 so she gently reaches for something, NOT a claw, NO tension. Use the softness, elegance and proportions of the beautiful hand from image 2, but keep the foreshortened perspective of image 1. Relative to image 1, shorten the fingers slightly, make the hand about 15 percent smaller so there is comfortable green margin below fingers. The tops of the slender fingers are visible as they arch and gracefully curl down a little towards screen left like image 3. Thumb on screen right much closer to the index, relaxed and slightly tucked in, soft and rounded, no sharp bend. Five fingers in total. Little finger on screen left slightly raised. Keep a subtle pale pink nails detail. The bare wrist connects clearly to the dark inside of exactly the same cuff in 1. Color by shape, barely-there colored lines, no extra detail or shading. Do not change expression or tilt of head. Single full-bleed horizontal 16:9 illustration, maximum detail and resolution. Solid perfectly uniform turquoise-green #14CC95 background edge to edge. No green influence or rim on the subject. No lettering, labels, multiple views, ground, cast shadow on backdrop, effects, sparkles, trails, motion blur or scene lighting.",
+  "output": "assets/character/execution/dawn/v299/raw/F021e.png"
+}
