@@ -1,4 +1,5 @@
 param([switch]$Smoke,[switch]$ReuseSheets,
+    [string]$ExecutionPython='F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe',
     [string]$Game='F:\Steam\steamapps\common\Slay the Spire 2',
     [string]$Godot='F:\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64_console.exe')
 $ErrorActionPreference='Stop'
@@ -12,6 +13,8 @@ Push-Location $root
 try {
     node tools/game/execution.mjs --hd
     if($LASTEXITCODE){throw 'Execution export failed'}
+    & $ExecutionPython -B tools/game/lord.py
+    if($LASTEXITCODE){throw 'Lord execution export failed'}
 } finally { Pop-Location }
 dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
 if($LASTEXITCODE){throw 'Build failed'}

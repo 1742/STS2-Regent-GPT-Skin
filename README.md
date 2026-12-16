@@ -10,7 +10,7 @@
 
 - **两套可切换外观。** Astra 穿紫白礼装，在王城露台登场。Lord 穿黑白原装，在日蚀圣所登场。两套各有 10 种战斗主动作，以及对应的商店、篝火造型和遗物手势。
 - **18 组战斗特效。** 覆盖储君牌池全部 32 张攻击牌。代表演出包括白龙化身、七轨落星、月面射击、君王之剑的追踪群攻和虚空形态星翼。
-- **Astra 单人处决（本地测试版）。** 手动打出攻击牌，预计伤害达标且能结束战斗时，直接进入「执月遮幕」，临时屏蔽游戏音乐和战斗命中音。自动出牌、重复施放、被动和反伤不触发。悬停放大掌心卡牌，点击、按 Esc 或等待 22 秒退场。[带声实机，含快速闪白](assets/game/0.2.65/astra.mp4) · [触发条件与设置](docs/09-game.md#execution-066) · [回星实测](docs/09-game.md#execution-065)
+- **单人处决（本地测试版）。** 手动打出攻击牌，预计伤害达标且能结束战斗时，Astra 播放「执月遮幕」，Lord 播放「碎星开天」。自动出牌、重复施放、被动和反伤不触发。悬停放大结算卡图，点击或按 Esc 退场，也可以等待自动退场（Astra 22 秒，Lord 30 秒）。带声实机含快速闪白。[Lord](assets/game/0.2.67/lord.mp4) · [Astra](assets/game/0.2.65/astra.mp4) · [触发条件与设置](docs/09-game.md#execution-067)
 - **95 张新卡面与配套界面。** 包含储君池 91 张和衍生牌 4 张，以及香槟金牌框、头像、地图标记、能量与星辉计数器、结束回合按钮和三个牌堆。
 - **悬停彩蛋与双语文案。** 战斗中有四档血量表情，26 张手牌可触发表情。商店与篝火有八张日常插画。简体中文和英文均有角色文本与部分先古之民对白改写。
 
@@ -19,11 +19,19 @@
 1. 退出游戏，将普通安装包里的 `GPTRegent` 文件夹放进《杀戮尖塔 2》安装目录的 `mods/`。最终路径为 `mods/GPTRegent/`，其中包含 `GPTRegent.json`、`GPTRegent.dll` 和 `GPTRegent.pck`。
 2. 启动游戏，进入储君选人界面，在角色说明上方点击「外观」切换。首次默认 Astra，此后沿用上次选择。
 3. 可选装 RitsuLib，在「GPT 储君美化」设置页分别开关卡面、战斗悬停、商店与篝火悬停、战斗特效。四项默认开启，战斗特效开关在下一场战斗生效。[设置与实测](docs/09-game.md#settings-050)
-4. 在「Astra 单人处决」中选「从不」「按卡牌」或「执月遮幕」，并设置处决最低伤害。默认「按卡牌」，目前所有符合条件的牌都使用「执月遮幕」。最低伤害默认 0，按最后目标扣除格挡后的多段累计伤害计算，包含溢出。
+4. 在「单人处决」中选「从不」「跟随外观」「执月遮幕」或「碎星开天」。默认跟随外观，沿用旧版「按卡牌」的存档值。固定动画可跨外观播放。最低伤害默认 0，按最后目标扣除格挡后的多段累计伤害计算，包含溢出。
 
-本机已安装 **0.2.66** 普通包，用户试玩后未发现明显问题。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[版本与实测记录](docs/09-game.md) · [联机测试范围](docs/09-game.md#multiplayer)
+本机已安装 **0.2.67** 普通包，旧版 0.2.66 已备份。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[版本与实测记录](docs/09-game.md) · [联机测试范围](docs/09-game.md#multiplayer)
 
 ## 开发者入口
+
+**制作第三套处决先读 [43 · 从 Astra 和 Lord 学到的做法](docs/43-execution-workflow.md)。** 从战场到结算的分镜、[参考片](docs/43-execution-workflow.md#references)、[画风](docs/43-execution-workflow.md#art)、[Blender 双机位简模](docs/43-execution-workflow.md#layout)、[两套工作流与模型选择](docs/43-execution-workflow.md#films)、[实机验收](docs/43-execution-workflow.md#game) 和 [新对话起手稿](docs/43-execution-workflow.md#brief) 都在这里。
+
+**Lord《碎星开天》v332 已接入 0.2.67。** 实机以当场战斗画面铺纸，投射最后目标及其倒影，结算显示实际卡牌和伤害。[单人实测](docs/09-game.md#execution-067) · [审片](design/GPT-execution-lakeline.html) · [完整有声版](assets/character/execution/dawn/v332/final/film.mp4) · [F313 对照](assets/character/execution/dawn/v332/review/pair.png) · [记录](docs/41-lord-corona.md#v332)
+
+**Lord《碎星开天》v331 金光贯天，待审。** 斜光和水面反射持续增强，直接接入金白落柱。保留 v330。[本地审片](design/GPT-execution-crescendo.html) · [完整有声版](assets/character/execution/dawn/v331/final/film.mp4) · [左 v330 右 v331](assets/character/execution/dawn/v331/parallel.mp4) · [记录](docs/41-lord-corona.md#v331)
+
+**Lord《碎星开天》v330 裂口透光，待审。** 仅调整开天扩张时的斜向光束，保留 v329 的剪辑和原音轨。[本地审片](design/GPT-execution-transmission.html) · [完整有声版](assets/character/execution/dawn/v330/final/film.mp4) · [左旧右新](assets/character/execution/dawn/v330/parallel.mp4) · [记录](docs/41-lord-corona.md#v330)
 
 **Lord《碎星开天》v329 铺纸接回正片，待审。** 用户选定 v328，接回 v323 全片，1080P、24 fps、22.25 秒。开头为静态战场预演。[完整有声版](assets/character/execution/dawn/v329/final/film.mp4) · [入场抽帧](assets/character/execution/dawn/v329/entry.jpg) · [记录](docs/42-lord-imprint.md#v329)
 
@@ -101,7 +109,7 @@
 
 **Lord 处决《碎星开天》v156 为第二轮修订的独立对照基准，未接入游戏。** [本地放映室](design/GPT-execution-dawn-v156.html) · [处决片，含快速闪白](assets/character/execution/dawn/v156/print/film.mp4) · [短片《燕归》](assets/character/execution/dawn/v156/edit/short.mp4) · [Godot 交互预览](design/GPT-execution-dawn-v156.cmd) · [导演笔记和制作记录](docs/30-lord-daybreak.md) · [复剪流程](tools/execution/dawn/README.md) · [归档与空间记录](docs/31-lord-space.md) · [第二轮导演修订](docs/32-lord-rift.md)
 
-制作下一套处决时先看[从一只手到回星 · Astra 处决制作流程](docs/29-execution-workflow.md)，包含人物九镜头、命中与声音对位、掌心循环、回星退场和实机复测。
+复做 Astra 或查逐帧落点时看 [29 · 从一只手到回星](docs/29-execution-workflow.md)，包含人物九镜头、命中与声音对位、掌心循环、回星退场和实机复测。
 
 运行代码在 [`mod/`](mod/)，构建入口为 [`tools/game/build.ps1`](tools/game/build.ps1)。Windows 构建需要游戏目录、.NET 9 SDK、Godot 4.5.1 Mono 和本地制作素材。部分原画、拆件和预览保存在本地，克隆仓库后需按资产登记表恢复构建所需文件。[构建步骤](docs/09-game.md#重建当前版本) · [本地素材与恢复](docs/05-workflow.md) · [资产登记表](assets/catalog.json)
 

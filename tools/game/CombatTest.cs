@@ -87,6 +87,11 @@ internal static class CombatTest
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_OUTFIT")=="alternate"){
                 SkinSettings.Set("alternateOutfit",true);SkinSettings.Save();
             }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_OUTFIT")=="lord"){
+                SkinSettings.Set("alternateOutfit",false);SkinSettings.Save();
+            }
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_FORCE_DAYBREAK")=="1")
+                RitsuSettingsPage.SetExecution(SkinSettings.Daybreak,0);
             Shot("menu");
             GD.Print("[test] menu modal ",NModalContainer.Instance?.OpenModal?.GetType().Name);
             NModalContainer.Instance?.Clear();
@@ -641,6 +646,8 @@ internal static class CombatTest
                 await CreatureCmd.SetCurrentHp(victim,proof=="single"?7:10);
                 if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
                 int presentations=0;
+                bool lord=SkinSettings.LordFilm;
+                string filmName=lord?"LordExecution":"AstraExecution";
                 int hpAtStart=0;
                 Node? filmNode=null;
                 var draws=new List<(ulong Time,int Frame)>(4000);
@@ -649,7 +656,7 @@ internal static class CombatTest
                     draws.Add((Time.GetTicksUsec(),n));
                 }
                 void Seen(Node n){
-                    if(n.Name!="AstraExecution")return;
+                    if(n.Name!=filmName)return;
                     presentations++;hpAtStart=victim.CurrentHp;filmNode=n;
                     monitoring=true;
                     n.TreeExited+=()=>monitoring=false;
@@ -731,7 +738,7 @@ internal static class CombatTest
                 }else if(proof=="autoplay"){
                     await CardCmd.AutoPlay(new ThrowingPlayerChoiceContext(),finisher,null);
                 }else if(!finisher.TryManualPlay(targeted?victim:null))throw new Exception("Finisher rejected");
-                Node? Movie()=>tree.Root.GetNodeOrNull<Node>("AstraExecution");
+                Node? Movie()=>tree.Root.GetNodeOrNull<Node>(filmName);
                 if(proof is "below" or "never" or "autoplay" or "thorns"){
                     // Direct test commands bypass the action queue's normal end-of-action victory check.
                     if(proof is "autoplay" or "thorns")await CombatManager.Instance.CheckWinCondition();
@@ -759,7 +766,9 @@ internal static class CombatTest
                 if(!score.Playing || score.Bus!="SFX" || answer.Bus!="SFX")throw new Exception("Execution audio did not start on SFX");
                 GD.Print("[test] start hp=",hpAtStart," music during ",Volume());
                 if(hpAtStart!=(proof=="single"?1:10) || Volume()!=0)throw new Exception("Late film or audible BGM");
-                foreach(int f in proof=="impact"?new[]{184}:targeted?new[]{5,26,55}:new[]{3,9,16,31,80,126,159,165,169,174,182,191,201,209,248,265,308}){
+                foreach(int f in proof=="impact"?new[]{lord?326:184}:targeted?new[]{5,26,55}:lord?
+                    new[]{1,4,6,10,16,30,76,125,189,244,267,302,305,315,320,333,342,374,399,424,465,531}:
+                    new[]{3,9,16,31,80,126,159,165,169,174,182,191,201,209,248,265,308}){
                     for(int i=0;i<500&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
                         await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
                     if(Movie()==null)throw new Exception("Film ended at "+f);
@@ -780,13 +789,13 @@ internal static class CombatTest
                     tree.Root.PushInput(new InputEventKey{Keycode=Key.Escape,Pressed=false},true);
                 }else{
                     var view=tree.Root.GetVisibleRect().Size;
-                    tree.Root.PushInput(new InputEventMouseMotion{Position=view*new Vector2(.85f,.30f)},true);
+                    tree.Root.PushInput(new InputEventMouseMotion{Position=view*new Vector2(lord?.156f:.85f,.30f)},true);
                     await Wait(.45);if(!record && proof!="profile")Shot("inspect");
                     if(panel.Get("zoom").AsDouble()<.95)throw new Exception("Card did not enlarge");
                     if(score.Playing)throw new Exception("Score replayed on loop");
                     if(proof=="auto"){
                         for(int i=0;i<220 && Phase()<0;i++)await Wait(.05);
-                        if(show.Get("elapsed").AsDouble()<22)throw new Exception("Early timeout");
+                        if(show.Get("elapsed").AsDouble()<(lord?30:22))throw new Exception("Early timeout");
                     }else{
                         var click=panel.Get("center").AsVector2()*view/new Vector2(1280,720);
                         foreach(bool down in new[]{true,false})tree.Root.PushInput(new InputEventMouseButton{Position=click,ButtonIndex=MouseButton.Left,Pressed=down},true);

@@ -10,7 +10,7 @@ internal static class SkinSettings
     internal const string Art="cardArt", CombatHover="combatHover", RoomHover="roomHover", Effects="battleEffects";
     internal static readonly string[] Keys=[Art,CombatHover,RoomHover,Effects];
     internal const string ExecutionMode="executionMode", ExecutionDamage="executionDamage";
-    internal const string Never="never", ByCard="byCard", Eclipse="eclipse";
+    internal const string Never="never", ByCard="byCard", Eclipse="eclipse", Daybreak="daybreak";
     internal const int MaxDamageThreshold=500;
     private static JsonObject values=new();
     private static string file="";
@@ -20,9 +20,10 @@ internal static class SkinSettings
     internal static bool Enabled(string key)=>Read(key,true);
     internal static bool Alternate=>Enabled("alternateOutfit");
     internal static string Animation {
-        get=>Read(ExecutionMode,ByCard) switch {Never=>Never,Eclipse=>Eclipse,_=>ByCard};
+        get=>Read(ExecutionMode,ByCard) switch {Never=>Never,Eclipse=>Eclipse,Daybreak=>Daybreak,_=>ByCard};
         set=>values[ExecutionMode]=value;
     }
+    internal static bool LordFilm=>Animation==Daybreak || (Animation==ByCard && !Alternate);
     internal static int MinimumDamage {
         get=>Math.Clamp(Read(ExecutionDamage,0),0,MaxDamageThreshold);
         set=>values[ExecutionDamage]=Math.Clamp(value,0,MaxDamageThreshold);

@@ -142,3 +142,57 @@ v303 立体声母带在新 F121–129 等功率交叉淡化，接入原片提前
 - [B 落金](../assets/character/execution/dawn/v313/aurum/film.mp4) · [分镜](../assets/character/execution/dawn/v313/review/aurum-final.jpg)　沿黑金碎星排布斜带，在刃下加入 F048 眼神的套色网点。短金属掠音伴随剑锋推进，整张画面沿剑打开。比 v312 增加 9 帧，458 帧，19.08 秒。角色辨识度更强，标题停留较短。
 
 原速试放两版入场并试听。修正早期剑身镂空反向、退场纹理拉丝和战场小人被切断的问题。用干净星空接住海报，避免重复露出战场。战场人物取自 v312 首帧，未接实时战斗。星廊 F033 和落金 F028 起对应 v312 F019，后 430 帧解码一致。沿用 v312 混音并新增入场音效，无新音乐。
+
+<a id="v330"></a>
+## v330 · 裂口透光
+
+[审片页](../design/GPT-execution-transmission.html) · [正片](../assets/character/execution/dawn/v330/final/film.mp4) · [五秒选段](../assets/character/execution/dawn/v330/sky.mp4) · [左 v329 右 v330](../assets/character/execution/dawn/v330/parallel.mp4) · [对照图](../assets/character/execution/dawn/v330/review/parallel.jpg) · [校验](../assets/character/execution/dawn/v330/verified.json)
+
+用户认可 v329 整体，本轮候选只修改裂口扩张时的光。逐帧看原参考片 F180–279（30 fps），初开时的亮边很薄，斜光先越过一侧，随后较窄的光带穿过另一侧。临近落柱，宽光里仍有成片的暗隙。保留这种先后与方向差，未使用参考片画面或声音。
+
+### 从裂口看向王城
+
+v329 中 v310 的开天镜头顺延 95 帧。旧版 exposure.py 的 beam 为 0.22，redsky.frag 对径向纹理再次衰减，jet.glsl 的远距离透光要等 lift 在后段抬高才明显。直接加亮会先冲淡裂口里的云和塔。新稿在固定投影下，分别从落日与王城拱桥附近取光，用两层裂口的实际曲线判断哪些方向能见到光。沿视线采 16 层近似雾中散射，再走原有水面、人物和落柱流程。这里只模拟光路，未构建真实三维云层。
+
+- F212–231，右上方先透出一束擦过边缘的斜光，保留左下黑尖。
+- F232–252，右侧宽光向画外铺开，左侧窄光从人物发梢后方穿过。避开星轨中心，保留冷色深处。
+- F253–267，接近峰值时塔尖和云层的反差会变软。F262 后收光，F268 起完全交还原有释放。建议审片时重点比较 F253 和 F260 的王城可读性。
+
+本地试片 iris 的外溢太弱，sun 的峰值太白，采用 veil 的分束与收光。三条均为无声低清过程稿。原速看过局部对照与完整画面。正片 1920×1080、24 fps、534 帧、22.25 秒。按编码边界重制 F207–277，区间内未加光的帧可能有编码差别。其余 463 帧解码一致，原 AAC 音频包内容哈希一致。选段和并排均取 F194–313，保留 120 帧并单独编码片段声音。未调用生成模型，未接游戏。
+
+### 本地复剪
+
+沿用 [v310 环境](../tools/execution/corona/README.md#v310-天幕投影) 和分层素材，另需 v329/final/film.mp4。仓库根目录运行 [transmission.py](../tools/execution/corona/transmission.py)，仅在本次编译时加入 [transmission.glsl](../tools/execution/corona/transmission.glsl)。用成片帧号驱动光照，逐帧检查六项投影参数和星轨时钟。保留来源标签及原音轨。不要把输出指向旧片目录。
+
+```powershell
+$py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe'
+$env:CORONA_OUT = 'assets/character/execution/dawn/v330-rebuild'
+try {
+    if (Test-Path -LiteralPath $env:CORONA_OUT) { throw '请指定一个新目录' }
+    & $py -B -X utf8 tools/execution/corona/transmission.py finish
+} finally {
+    Remove-Item Env:CORONA_OUT
+}
+```
+
+将 finish 改为 test veil 可只出 1024 宽试片。已有成片和两条选段时，check 可重新校验并导出 12 张 PNG 和两张对照表。
+
+<a id="v331"></a>
+## v331 · 金光贯天
+
+[审片页](../design/GPT-execution-crescendo.html) · [完整有声片](../assets/character/execution/dawn/v331/final/film.mp4) · [开天](../assets/character/execution/dawn/v331/sky.mp4) · [左 v330 右 v331](../assets/character/execution/dawn/v331/parallel.mp4) · [关键帧](../assets/character/execution/dawn/v331/review/parallel.jpg)
+
+用户要求试做光束持续增强、取消转红的候选，保留 v330。F259 起让两侧透光向金白过渡，维持裂口内的散射，直到 F273 光柱爆发才由柱光接手。保留水面星点上升、光柱时机和冲击。原版 flare 的 burned 与 silence 会压暗转红，移除两项后，原本的黑色细缝在亮底上显得突兀，改用同路径金线。第一条试片的水面仍然变暗，最终也替换了 flood 的独立压暗，保留倒影纹理。原速并排看，蓄势连贯，代价是临爆发时王城细节更淡。
+
+复剪沿用 v330 环境和命令，将输出设为全新 v331-rebuild 目录，脚本改用 [crescendo.py](../tools/execution/corona/crescendo.py) finish。依赖 v330/final/film.mp4、transmission.py 和原始分层。test 只出 23 帧试片，check 重新验证。v331 局部编译私有的光学与水面着色器，不改共享文件。正片仅重编码 F255–277，前后 511 帧解码一致。534 帧，24 fps，22.25 秒，AAC 内容与来源标签未变。[校验](../assets/character/execution/dawn/v331/verified.json)
+
+<a id="v332"></a>
+## v332 · 水下倒影
+
+[审片](../design/GPT-execution-lakeline.html) · [全片](../assets/character/execution/dawn/v332/final/film.mp4) · [命中原速](../assets/character/execution/dawn/v332/impact.mp4) · [四分之一速并排](../assets/character/execution/dawn/v332/parallel.mp4) · [六张版画对照](../assets/character/execution/dawn/v332/review/proof.jpg)
+
+用户认可 v331 金光贯天，并在开天五秒选段末帧 F313 发现上下敌影均是正向。问题来自 dawn/shaders/afterimage.glsl 的 undertone。在水下采样敌人时仍按远离水面的方向读取从头到脚的纹理。新稿采用当地水线镜像坐标 height − q.y，再按原节拍让水纹扰动和分裂作用于倒影。眼睛靠近水线，背晶向下。后面斜切版画的 diptych 已经反向采样，未改动。
+
+沿用 v331 环境，设置 CORONA_OUT 为新目录，执行 [lakeline.py](../tools/execution/corona/lakeline.py) finish。test 只试印，check 复核成片。复用 Inks 21，先确认原始绘制与 v156 无损母版 F292–298 逐像素相同，在本版独立编译水下取样修正。后续导出实时版敌人映射时也需采用该修正，历史脚本和旧片均保留。
+
+修订六张版画，按原有停格排为 F310–319 十帧。因编码分组另包含 F320，已确认该帧原画不变。v331 其余 523 帧解码一致，AAC 音频包哈希一致。原速命中选段 F280–351，并排片 F304–327 取中央区域以 6 fps 放映，左旧右新。另按原范围重出开天选段，仍停在 F313。

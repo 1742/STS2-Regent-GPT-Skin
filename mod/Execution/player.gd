@@ -2,6 +2,8 @@ extends CanvasLayer
 
 const CODA := 208
 const FPS := 24
+var lord := false
+var poster_start := CODA
 var stream: Callable
 var panel
 var gaze
@@ -42,7 +44,11 @@ func request(f: int):
 	var frame := f if f<CODA+86 else CODA+32+(f-CODA-32)%54
 	var offset := frame+mini(27,frame)+clampi(frame-159,0,30)
 	var coords := PackedByteArray()
-	if frame<13 or (frame>=159 and frame<189): coords = stream.call(offset+1)
+	if lord:
+		offset = f if f < 420 else 420 + (f-420)%168
+		if f < 19: coords = stream.call(588+f)
+		elif f >= 302 and f < 344: coords = stream.call(607+f-302)
+	elif frame<13 or (frame>=159 and frame<189): coords = stream.call(offset+1)
 	var item := Frame.new()
 	queue[f] = item
 	item.task = WorkerThreadPool.add_task(item.decode.bind(stream.call(offset),coords))
@@ -61,7 +67,9 @@ func png(n: int, mipmaps := false) -> Image:
 	return im
 
 func prepare(read_frame: Callable, poster: GDScript, eye: GDScript, foil: String, project: String,
-		outro: GDScript, fold: String, main_wav: PackedByteArray, exit_wav: PackedByteArray) -> bool:
+		outro: GDScript, fold: String, main_wav: PackedByteArray, exit_wav: PackedByteArray, daybreak: bool) -> bool:
+	lord = daybreak
+	poster_start = 391 if lord else CODA
 	stream = read_frame
 	for i in AHEAD: request(i)
 	layer = 115
@@ -77,11 +85,14 @@ func prepare(read_frame: Callable, poster: GDScript, eye: GDScript, foil: String
 	panel.visible = false
 	var foil_shader := Shader.new()
 	foil_shader.code = foil
-	panel.setup(foil_shader,ImageTexture.create_from_image(png(351,true)),ImageTexture.create_from_image(png(352,true)))
-	var samples: Array[PackedByteArray] = []
-	samples.resize(55)
-	for n in [39,54]: samples[n] = stream.call(265+n)
-	gaze = eye.new(samples)
+	if lord:
+		panel.setup(foil_shader)
+	else:
+		panel.setup(foil_shader,ImageTexture.create_from_image(png(351,true)),ImageTexture.create_from_image(png(352,true)))
+		var samples: Array[PackedByteArray] = []
+		samples.resize(55)
+		for n in [39,54]: samples[n] = stream.call(265+n)
+		gaze = eye.new(samples)
 	projection.shader = Shader.new()
 	projection.shader.code = project
 	var song := AudioStreamWAV.load_from_buffer(main_wav)
@@ -173,14 +184,14 @@ func expose(f: int) -> bool:
 	WorkerThreadPool.wait_for_task_completion(item.task)
 	if not item.ok: return false
 	var im := item.art
-	if f >= CODA and panel.hold_eyes(f-CODA): gaze.apply(im)
+	if not lord and f >= CODA and panel.hold_eyes(f-CODA): gaze.apply(im)
 	if film == null:
 		film = ImageTexture.create_from_image(im)
 		picture.texture = film
 	else: film.update(im)
 	if item.plate != null:
 		var coords := item.plate
-		if mask == null:
+		if mask == null or mask.get_size() != Vector2(coords.get_size()):
 			mask = ImageTexture.create_from_image(coords)
 			projection.set_shader_parameter("plate",mask)
 		else: mask.update(coords)
@@ -211,7 +222,7 @@ func _process(dt):
 	resize()
 	# The first delta may include the time spent capturing the arena before frame 0.
 	elapsed += minf(dt,1./FPS) if current<12 else dt
-	if exiting or elapsed>=22.:
+	if exiting or elapsed >= (30.0 if lord else 22.0):
 		exiting = true
 		if departure.phase < 0.:
 			# Let the last quarter-second ring out after input and music return.
@@ -243,7 +254,7 @@ func _process(dt):
 		push_warning("[GPTRegent] bad execution frame ",f)
 		queue_free()
 		return
-	if f>=CODA:
+	if f>=poster_start:
 		panel.visible = true
-		panel.timer = elapsed-CODA/float(FPS)
+		panel.timer = elapsed-poster_start/float(FPS)
 		panel.advance(dt,transform.affine_inverse()*pointer)

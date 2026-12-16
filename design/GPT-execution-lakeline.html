@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碎星开天 · 水下倒影 v332</title>
+<style>
+:root{color-scheme:dark;--gold:#f9ce8d}body{background:#0c0b12;color:#f4eee5;margin:3vh auto 6vh;width:min(1480px,94%);font:15px/1.6 system-ui,sans-serif}header,nav,aside{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font:600 clamp(24px,3vw,40px) serif;margin:0}small,output{color:var(--gold);font:14px monospace;letter-spacing:.08em}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}nav{margin:16px 0}button{padding:.58em 1em;font:inherit;color:inherit;background:#1e1c2b;border:1px solid #38334b;border-radius:5px;cursor:pointer}button:hover{border-color:var(--gold)}button[aria-pressed=true]{color:#15101e;background:var(--gold)}video{display:block;width:100%;max-height:69vh;background:#05040a}aside{margin:12px 0 24px;color:#bbb5ca}output{margin-left:auto}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:16px}img{display:block;width:100%;aspect-ratio:16/9;margin-bottom:5px}section a{font-size:14px}h2{border-top:1px solid #302d3e;padding-top:1em;font-size:18px}h2 a{font-weight:400;font-size:14px;margin-left:15px}
+</style>
+<header><h1>碎星开天　<span style="color:#dabb95">水下倒影</span></h1><small>LORD　/　v332　·　24 FPS</small></header>
+<nav><button aria-pressed="true">命中原速</button><button>左 v331　右 v332 · ¼ 速</button><button>开天至 F313</button><button>新版全片</button><button>v331 全片</button></nav>
+<video controls playsinline preload="metadata" poster="../assets/character/execution/dawn/v332/review/F313.png" src="../assets/character/execution/dawn/v332/impact.mp4"></video>
+<aside><button id="repeat" aria-pressed="false">循环</button><a id="file">打开视频文件 ↗</a><output></output></aside>
+<h2>F313　<a href="../assets/character/execution/dawn/v332/review/F313.png">新版全幅 ↗</a><a href="../assets/character/execution/dawn/v332/review/proof.jpg">六张原画对照 ↗</a></h2>
+<a href="../assets/character/execution/dawn/v332/review/pair.png"><img alt="左 v331，右 v332" src="../assets/character/execution/dawn/v332/review/pair.png"></a>
+<script>
+const $=s=>document.querySelector(s),v=$('video'),root='../assets/character/execution/dawn/',dir=root+'v332/',buttons=[...document.querySelectorAll('nav button')];
+const clips=[dir+'impact.mp4',dir+'parallel.mp4',dir+'sky.mp4',dir+'final/film.mp4',root+'v331/final/film.mp4'];
+const starts=[280,304,194,0,0],ends=[351,327,313,533,533];
+let index=0;
+function current(){return Math.min(ends[index],Math.floor(v.currentTime*(index===1?6:24)+.0001)+starts[index])}
+function stamp(){$('output').textContent='F'+String(current()).padStart(3,'0')+'  /  '+starts[index]+'–'+ends[index]}
+$('#file').href=clips[0];v.ontimeupdate=stamp;stamp();
+buttons.forEach((b,i)=>b.onclick=()=>{
+ const playing=!v.paused && !v.ended;
+ buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ index=i;v.removeAttribute('poster');v.src=$('#file').href=clips[i];stamp();
+ if(playing)v.play();
+});
+$('#repeat').onclick=function(){v.loop=!v.loop;this.setAttribute('aria-pressed',v.loop)};
+</script></html>

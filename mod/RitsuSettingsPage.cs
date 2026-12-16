@@ -22,7 +22,7 @@ internal static class RitsuSettingsPage
                     .Concat(page.Sections.Select(s=>s.Title?.Resolve()))
                     .Concat(entries.SelectMany(e=>new[]{e.Label?.Resolve(),e.Description?.Resolve()}))
                     .Concat(choices.Options.Select(o=>o.Label.Resolve())).ToArray();
-                if(labels.Length!=19 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
+                if(labels.Length!=20 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
                     throw new InvalidOperationException("Incomplete settings localization: "+lang);
                 Godot.GD.Print("[test] ",lang," ",string.Join(" | ",labels));
             }
@@ -91,16 +91,17 @@ internal static class RitsuSettingsPage
                 }
             });
             page.AddSection("execution",section=>{
-                section.WithTitle(Text("Astra 单人处决","Astra solo finishers"));
+                section.WithTitle(Text("单人处决","Solo finishers"));
                 var mode=ModSettingsBindings.Callback(id,SkinSettings.ExecutionMode,
                     ()=>SkinSettings.Animation,v=>SkinSettings.Animation=v,save,SaveScope.Global);
                 section.AddChoice(SkinSettings.ExecutionMode,Text("处决动画","Finisher animation"),mode,
                     new ModSettingsChoiceOption<string>[]{
                         new(SkinSettings.Never,Text("从不","Never")),
-                        new(SkinSettings.ByCard,Text("按卡牌","By card")),
-                        new(SkinSettings.Eclipse,Text("执月遮幕","Lunar Veil"))
-                    },Text("开启战斗特效后，仅手动打出攻击牌结束战斗时触发。按卡牌目前均使用「执月遮幕」。",
-                        "Requires combat effects and a manually played attack that ends combat. By card currently uses Lunar Veil for every card."));
+                        new(SkinSettings.ByCard,Text("跟随外观","Match outfit")),
+                        new(SkinSettings.Eclipse,Text("执月遮幕","Lunar Veil")),
+                        new(SkinSettings.Daybreak,Text("碎星开天","Daybreak"))
+                    },Text("开启战斗特效后，手动打出攻击牌结束战斗时触发。跟随外观时，Astra 使用「执月遮幕」，Lord 使用「碎星开天」。",
+                        "Requires combat effects and a manually played lethal attack. Match outfit uses Lunar Veil for Astra and Daybreak for Lord."));
                 var minimum=ModSettingsBindings.Callback(id,SkinSettings.ExecutionDamage,
                     ()=>SkinSettings.MinimumDamage,v=>SkinSettings.MinimumDamage=v,save,SaveScope.Global);
                 section.AddIntSlider(SkinSettings.ExecutionDamage,Text("处决最低伤害","Minimum finisher damage"),

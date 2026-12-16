@@ -15,6 +15,7 @@
   </Target>
   <ItemGroup>
     <EmbeddedResource Include="../.godot/game-build/execution-media/astra.bin" LogicalName="GPTRegent.Execution.astra.bin" />
+    <EmbeddedResource Include="../.godot/game-build/execution-media/lord.bin;../.godot/game-build/execution-media/dawn.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Execution/*.gd;Execution/*.gdshader;../tools/execution/settlement/panel.gd;../tools/execution/settlement/gaze.gd;../tools/execution/settlement/foil.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../tools/execution/settlement/echo/departure.gd;../tools/execution/settlement/echo/fold.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../assets/character/execution/echo/v001/sky.wav;../assets/character/execution/echo/v001/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />

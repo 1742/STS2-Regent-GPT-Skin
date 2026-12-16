@@ -51,11 +51,15 @@ internal static class Execution
     // Fetch only the current frame's compressed bytes from the embedded movie.
     private sealed class Media : IDisposable
     {
-        private readonly Stream file=Open("astra.bin");
-        private readonly long[] offsets=new long[354];
-        internal Media(){
+        private readonly Stream file;
+        private readonly long[] offsets;
+        internal readonly bool Lord;
+        internal Media(bool lord){
+            Lord=lord;
+            file=Open(lord?"lord.bin":"astra.bin");
+            offsets=new long[1+(lord?649:353)];
             using var reader=new BinaryReader(file,System.Text.Encoding.UTF8,true);
-            offsets[0]=353*4;
+            offsets[0]=(offsets.Length-1)*4;
             for(int i=1;i<offsets.Length;i++)offsets[i]=offsets[i-1]+reader.ReadUInt32();
             if(offsets[^1]!=file.Length)throw new InvalidDataException("Execution index");
         }
@@ -123,7 +127,7 @@ internal static class Execution
     private static Media? preparedMedia;
     internal static void WarmUp(Creature owner,Node host){
         if(!CanForecast || SkinSettings.Animation==SkinSettings.Never ||
-           !SkinSettings.Alternate || !SkinSettings.Enabled(SkinSettings.Effects) ||
+           !SkinSettings.Enabled(SkinSettings.Effects) ||
            owner.CombatState?.Players.Count!=1 || RunManager.Instance.NetService.Type!=NetGameType.Singleplayer)return;
         Prepare();
         var queued=prepared;
@@ -132,15 +136,18 @@ internal static class Execution
 
     private static void Prepare(){
         try{
-            if(prepared!=null)return;
+            bool lord=SkinSettings.LordFilm;
+            if(prepared!=null && preparedMedia?.Lord==lord)return;
+            DiscardPrepared();
 #if COMBAT_TEST
             GD.Print("[test] prepare execution ",Time.GetTicksMsec());
 #endif
-            preparedMedia=new Media();
+            preparedMedia=new Media(lord);
             prepared=Script("player").Call("new").As<CanvasLayer>();
-            if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),Script("panel"),
-                Script("gaze"),Text("foil.gdshader"),Text("projection.gdshader"),
-                Script("departure"),Text("fold.gdshader"),Audio("sky"),Audio("return")).AsBool())
+            if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),Script(lord?"lord_panel":"panel"),
+                Script("gaze"),Text(lord?"lord_card.gdshader":"foil.gdshader"),
+                Text(lord?"lord_projection.gdshader":"projection.gdshader"),
+                Script("departure"),Text("fold.gdshader"),Audio(lord?"dawn":"sky"),Audio("return"),lord).AsBool())
                 throw new InvalidOperationException("Film preparation failed");
         }catch(Exception e){DiscardPrepared();GD.PushWarning("[GPTRegent] execution preparation "+e);}
     }
@@ -160,12 +167,11 @@ internal static class Execution
         try{
             var card=play.Card;
             var dealer=play.Player.Creature;
-            // Both ByCard and Eclipse use the same film until another card-specific cut exists.
             if(!CanForecast || play.IsAutoPlay || !play.IsFirstInSeries || SkinSettings.Animation==SkinSettings.Never ||
                card.Type!=CardType.Attack || play.Player.Character is not Regent ||
                card.Owner!=play.Player || dealer.CombatState is not {} state || state.Players.Count!=1 ||
                RunManager.Instance.NetService.Type!=NetGameType.Singleplayer ||
-               !SkinSettings.Alternate || !SkinSettings.Enabled(SkinSettings.Effects) ||
+               !SkinSettings.Enabled(SkinSettings.Effects) ||
                GodotObject.IsInstanceValid(layer) || state.RunState.CurrentRoom is not CombatRoom)return false;
             if(play.Target!=null && state.Enemies.Any(e=>e.IsAlive && e.IsPrimaryEnemy && e!=play.Target))return false;
             // These five start a cast/projectile before constructing their single-hit attack.
@@ -280,13 +286,13 @@ internal static class Execution
         if(layers.Count==0)return false;
         var card=play.Card;
         var stats=new Godot.Collections.Array{card.Title,"",0,0,0,state.RoundNumber};
-        if(prepared==null)Prepare();
+        Prepare();
         if(prepared is not {} player || preparedMedia is not {} media)return false;
         prepared=null;
         preparedMedia=null;
         layer=player;
         try{
-            player.Name="AstraExecution";
+            player.Name=media.Lord?"LordExecution":"AstraExecution";
             player.TreeExited+=()=>{
                 media.Dispose();
                 if(ReferenceEquals(layer,player))Reset();
@@ -307,7 +313,7 @@ internal static class Execution
             GD.Print("[test] execution ready ",Time.GetTicksMsec());
 #endif
             GD.Print($"[GPTRegent] execution forecast card={card.Title} target={last.Monster?.Id.Entry} hp={last.CurrentHp} hit={latestHit}");
-            tree.CreateTimer(26).Timeout+=()=>{if(ReferenceEquals(layer,player))Close();};
+            tree.CreateTimer(media.Lord?34:26).Timeout+=()=>{if(ReferenceEquals(layer,player))Close();};
             return true;
         }catch(Exception e){Close();GD.PushWarning("[GPTRegent] execution playback "+e);return false;}
     }
