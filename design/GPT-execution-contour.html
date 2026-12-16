@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>碎星开天 · Lord 作画审片 / v291</title>
+<style>
+:root{--ink:#0d0d16;--lift:#191927;--rule:#323145;--snow:#f6f1f5;--ash:#afafc2;--lilac:#c2bce9;--gold:#f7d08c;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--snow);font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif}
+body{background:radial-gradient(65% 420px at 19% -200px,#32314f67,transparent)}
+a,button{color:inherit;text-decoration:none;transition:color .12s,background-color .12s}
+button{font:inherit;border:0;background:transparent;cursor:pointer;padding:0}
+button:disabled{opacity:.3;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a:hover,button:hover{color:var(--gold)}
+svg{display:block;pointer-events:none}
+[hidden]{display:none!important}
+.wrap{--w:min(1232px,calc(100vw - 352px),max(712px,calc((100dvh - 285px)*16/9)));width:min(calc(var(--w) + 296px),calc(100% - 56px));margin:0 auto;padding:clamp(15px,2.9vh,36px) 0 22px}
+header,header nav,.brand,.ctrl,.speed,.counter,.meta,.links,.stills{display:flex;align-items:center}
+header{justify-content:space-between;gap:12px;margin-bottom:clamp(13px,2.3vh,24px)}
+.crest{width:43px;height:54px;color:var(--gold);margin-right:15px}
+h1{margin:0;font:600 clamp(27px,2.18vw,36px)/1.2 "Songti SC",SimSun,serif;letter-spacing:.12em}
+.byline{font:12px var(--mono);letter-spacing:.2em;color:var(--gold);margin:0 0 5px}
+.episode{border-left:1px solid var(--rule);padding:2px 0 2px 21px;margin-left:20px;font-size:14px;color:var(--ash);letter-spacing:.1em}
+header nav{gap:20px;color:var(--ash);font-size:13px}
+header nav a:after,.links a:after{content:" ↗";color:var(--lilac);font-size:12px}
+header nav a:first-child{color:var(--snow)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:start}
+article,aside{min-width:0}
+#player{background:#13131f;position:relative;isolation:isolate}
+#stage{width:100%;position:relative;display:grid;place-items:center;background:#06060e;aspect-ratio:16/9}
+#picture{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer}
+#player:fullscreen,#player.full{background:#05050b;display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;padding:0}
+#player.full{position:fixed;inset:0;z-index:30}
+#player:fullscreen #stage,#player.full #stage{flex:1;aspect-ratio:auto;min-height:0}
+#player:fullscreen .ctrl,#player.full .ctrl{padding:4px 24px 12px}
+#failure{position:relative;max-width:90%;font-size:16px;padding:20px 28px;background:#111120ea;color:var(--gold)}
+#bar{height:4px;position:relative;z-index:2;background:#36344b}
+#fill{position:absolute;inset:0 auto 0 0;background:var(--gold);width:0%}
+#seek{position:absolute;inset:-9px 0;cursor:pointer;width:100%;height:22px;appearance:none;-webkit-appearance:none;background:none;margin:0}
+#seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:11px;height:11px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 6px #0e081d99}
+#seek::-moz-range-thumb{border:0;width:11px;height:11px;transform:rotate(45deg);background:var(--gold);border-radius:0}
+.ctrl{min-height:58px;padding:4px 12px 2px;gap:4px;flex-wrap:wrap}
+.ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+.key{display:grid;place-items:center;width:36px;height:39px;border-radius:3px}
+.key:hover{background:#27253a}
+#toggle{color:var(--gold)}
+#toggle svg{fill:currentColor;stroke:none;width:25px;height:25px}
+#loop[aria-pressed=true]{color:var(--gold)}
+#loop[aria-pressed=false]{color:var(--ash)}
+.counter{gap:7px;padding:0 12px;color:var(--ash);font:14px var(--mono);font-variant-numeric:tabular-nums}
+#frame{color:var(--gold);font-size:16px}
+#clock{color:var(--ash);margin-left:9px}
+.spacer{flex:1}
+.speed{gap:1px;margin-right:8px}
+.speed button{color:var(--ash);border-radius:3px;padding:7px 10px;font:14px var(--mono)}
+.speed button[aria-pressed=true]{background:#302b36;color:var(--gold)}
+.speed button:hover{color:var(--gold)}
+#jump{margin-top:16px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.pose{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ash);text-align:left}
+.pose i{display:block;aspect-ratio:16/9;width:100%;background:url('../assets/character/execution/dawn/v291/gallery/ribbon.jpg') var(--x) center / 800% 100%;opacity:.68}
+.pose span{display:flex;justify-content:space-between;align-items:baseline;padding:0 3px;width:100%}
+.pose b{font:11px var(--mono);color:#9393a9}
+.pose[aria-current=true],.pose[aria-current=true] b{color:var(--gold)}
+.pose[aria-current=true] i,.pose:not(:disabled):hover i{box-shadow:inset 0 -2px var(--gold);opacity:1}
+.pose:disabled{opacity:.28}
+.meta{margin-top:18px;padding-top:14px;gap:14px;border-top:1px solid var(--rule);line-height:1.65}
+#title{font-weight:600;font-size:16px;margin:0;flex:none}
+#note{color:var(--ash);font-size:13px;margin:0}
+.tabs{display:flex;border-bottom:1px solid var(--rule)}
+.tabs button{flex:1;padding:5px 0 13px;font-size:14px;letter-spacing:.12em;color:var(--ash)}
+.tabs button[aria-pressed=true]{color:var(--gold);box-shadow:0 2px var(--gold)}
+#menu{margin-top:12px}
+.pick{display:grid;grid-template-columns:27px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:clamp(10px,1.53vh,17px) 11px 11px;border-bottom:1px solid #29283a}
+.pick[aria-pressed=true]{background:linear-gradient(105deg,#302637,#242135);box-shadow:inset 2px 0 var(--gold);color:var(--gold)}
+.pick:hover{background-color:var(--lift)}
+.pick em{font:15px var(--mono);color:#9694ab;text-align:center}
+.pick[aria-pressed=true] em{color:var(--gold)}
+.pick span{font-size:15px}
+.pick small{display:block;color:var(--ash);font-size:12px;margin-top:2px}
+.pick code{color:#908ea8;font:12px var(--mono)}
+#source{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 6px 12px;color:var(--lilac);font:13px var(--mono)}
+#source a{font:13px "Microsoft YaHei UI",sans-serif;color:var(--gold)}
+#keys{padding:14px 6px 0;font-size:12px;color:var(--ash);line-height:2.25}
+kbd{font:12px var(--mono);color:var(--snow);margin-right:6px;font-weight:400}
+#keys span{display:inline-block;margin-right:11px;white-space:nowrap}
+footer{margin-top:28px;border-top:1px solid var(--rule);padding-top:16px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer div{gap:14px;flex-wrap:wrap;color:var(--ash);font-size:13px}
+footer a{white-space:nowrap}
+footer span{color:var(--lilac)}
+.stills a{font:13px var(--mono)}
+#actors,#stills{width:100%}
+footer{row-gap:12px}#actors a:hover,#stills a:hover{color:var(--gold)}
+@media(max-height:820px) and (min-width:951px){
+.wrap{--w:min(1232px,calc(100vw - 352px),max(720px,calc((100dvh - 244px)*16/9)))}
+header{margin-bottom:14px}.pick{padding-block:9px}.pick small{margin-top:0}
+.ctrl{min-height:52px}.meta{margin-top:12px;padding-top:10px}#jump{margin-top:12px}
+#keys{padding-top:7px;line-height:1.95}
+}
+@media(max-width:1100px){
+.wrap{width:calc(100% - 40px)}
+main{grid-template-columns:minmax(0,1fr) 225px;gap:20px}.pick{gap:5px}.key{width:32px}
+.counter{padding:0 6px}#clock{display:none}.episode{padding-left:15px;margin-left:12px}
+}
+@media(max-width:950px){
+main{grid-template-columns:minmax(0,1fr);gap:22px}
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.pick{min-height:54px;padding:9px}.episode{display:none}
+}
+@media(max-width:690px){
+.wrap{width:calc(100% - 24px);padding-top:12px}
+header nav{gap:10px;font-size:12px}header nav a:nth-child(3),header nav a:nth-child(4),.byline{display:none}
+.crest{width:26px;height:36px;margin-right:8px}h1{font-size:23px}
+.meta{align-items:start;gap:6px;flex-direction:column}.ctrl{padding:3px 5px;gap:1px;min-height:50px}
+.key{width:29px}.ctrl svg{width:18px;height:18px}
+#jump{gap:3px}.pose span{justify-content:center;padding:0;font-size:11px}.pose b{display:none}
+.counter{padding:0 4px;gap:4px}#frame{font-size:13px}.counter small{display:none}
+.speed{margin:0}.speed button{font-size:12px;padding:7px 5px}
+.pick{grid-template-columns:18px 1fr;gap:7px;padding-inline:6px}.pick code{display:none}.pick span{font-size:14px}.pick small{font-size:11px}
+#player:fullscreen .ctrl,#player.full .ctrl{padding:5px}
+}
+@media(max-width:430px){.speed button{padding-inline:3px}#restart{display:none}.pick em{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg class="crest" viewBox="0 0 46 60" fill="none" aria-hidden="true">
+      <path d="M23 1L28 24 45 30 28 36 23 59 18 36 1 30 18 24Z" stroke="currentColor"/>
+      <path d="M23 8L26 26 40 30 26 34 23 52 20 34 6 30 20 26Z" fill="currentColor"/>
+      <path d="M22 30L10 15 17 28 30 31 36 45 25 32Z" fill="#10101b"/>
+      <path d="M1 46Q9 53 29 32T44 14" stroke="#c2bce9" stroke-width=".9"/>
+    </svg>
+    <div><div class="byline">LORD &nbsp; / &nbsp; 06</div><h1>碎星开天</h1></div>
+    <div class="episode">第六轮 · 肩线与尾根</div>
+  </div>
+  <nav aria-label="审片文件">
+    <a href="../assets/character/execution/dawn/v291/gallery/shoulder.png" target="_blank">肩线原画</a>
+    <a href="../assets/character/execution/dawn/v291/gallery/lines.png" target="_blank">原画线色</a>
+    <a href="../assets/character/execution/dawn/v291/edit/film.mp4" target="_blank">原速片</a>
+    <a href="../assets/character/execution/dawn/v291/half/sync.mp4" target="_blank">半速对照</a>
+  </nav>
+</header>
+<main>
+<article>
+  <section id="player" aria-label="播放器">
+    <div id="stage">
+      <video id="picture" aria-label="碎星开天" muted playsinline preload="auto"
+        poster="../assets/character/execution/dawn/v291/gallery/F000.png"></video>
+      <div role="alert" id="failure" hidden></div>
+    </div>
+    <div id="bar"><div id="fill"></div><input id="seek" aria-label="按总片帧号定位" type="range" value="0" min="0" max="128" step="1"></div>
+    <div class="ctrl">
+      <button class="key" id="toggle" aria-label="播放" title="播放或暂停 · 空格"><svg viewBox="0 0 24 24"><path id="playicon" d="M5 3L21 12 5 21Z"/></svg></button>
+      <button class="key" id="restart" title="回到片头 · Home" aria-label="回到片头"><svg viewBox="0 0 24 24"><path d="M3.5 10A8.5 8.5 0 1 1 5 17M3.5 4v6h6"/></svg></button>
+      <button class="key" id="prev" title="上一帧 · ←" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5L9 12l10 7Z"/></svg></button>
+      <button class="key" id="next" title="下一帧 · →" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7L5 19Z"/></svg></button>
+      <div class="counter"><output id="frame">F000</output><small id="end">/ 128</small><span id="clock"></span></div>
+      <div class="spacer"></div>
+      <div class="speed" role="group" aria-label="播放速度">
+        <button data-rate="0.25" aria-label="四分之一速">0.25×</button>
+        <button data-rate="0.5" aria-label="半速">0.5×</button>
+        <button data-rate="1" aria-label="原速" aria-pressed="true">1×</button>
+      </div>
+      <button class="key" id="loop" aria-label="循环播放" aria-pressed="true" title="循环播放 · L"><svg viewBox="0 0 24 24"><path d="M4 11V9q0-4 4-4h11m-3-3 3 3-3 3M20 13v2q0 4-4 4H5m3-3-3 3 3 3"/></svg></button>
+      <button class="key" id="expand" aria-label="全屏" title="全屏 · F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    </div>
+  </section>
+  <nav id="jump" aria-label="按动作定位"></nav>
+  <div class="meta"><h2 id="title">合成成片</h2><p id="note"></p></div>
+</article>
+<aside aria-label="影片目录">
+  <div class="tabs">
+    <button id="mainTab" aria-pressed="true">审片</button>
+    <button id="trialTab" aria-pressed="false">原版与试装</button>
+  </div>
+  <div id="menu"></div>
+  <div id="source"><span id="technical"></span><a id="direct" target="_blank">单独打开 ↗</a></div>
+  <div id="keys">
+    <span><kbd>空格</kbd>播放</span>
+    <span><kbd>← →</kbd>逐格</span>
+    <span><kbd>1–7</kbd>切片</span><br>
+    <span><kbd>Shift + ← →</kbd>跳六格</span>
+    <span><kbd>F</kbd>全屏</span>
+    <span><kbd>L</kbd>循环</span>
+    <span><kbd>Home / End</kbd>首尾</span>
+  </div>
+</aside>
+</main>
+<footer>
+  <div class="links"><span>逐格对照</span>
+    <a href="../assets/character/execution/dawn/v291/gallery/arm.png" target="_blank">右肩与手背</a>
+    <a href="../assets/character/execution/dawn/v291/gallery/fold.png" target="_blank">尾根与后裙</a>
+    <a href="../assets/character/execution/dawn/v291/gallery/cels.png" target="_blank">人物线色</a>
+    <a href="../assets/character/execution/dawn/v291/gallery/contact.jpg" target="_blank">动作分解</a>
+    <a href="../assets/character/execution/dawn/v291/gallery/light.jpg" target="_blank">触光</a>
+    <a href="../assets/character/execution/dawn/v291/gallery/cut.jpg" target="_blank">转背</a>
+  </div>
+  <div class="links"><span>本地慢放</span>
+    <a href="../assets/character/execution/dawn/v291/half/film.mp4" target="_blank">合成</a>
+    <a href="../assets/character/execution/dawn/v291/half/acting.mp4" target="_blank">无光人物</a>
+    <a href="../assets/character/execution/dawn/v291/half/hand.mp4" target="_blank">触光对照</a>
+    <a href="../assets/character/execution/dawn/v291/half/tail.mp4" target="_blank">尾根对照</a>
+  </div>
+  <div class="stills" id="stills"><span>合成原尺寸</span></div>
+  <div class="stills" id="actors"><span>无光原尺寸</span></div>
+</footer>
+<noscript>页面需要启用 JavaScript。也可以直接使用上方的原速与半速文件。</noscript>
+</div>
+<script>
+"use strict";
+const media=[["film","碎星开天 · v291","取光至悬停 · 原速","291/edit/film",0,128,"全长 5.375 秒，无声。按 3 查看同一格的无光人物，按 4 或 5 看局部对照。"],
+["sync","全片同步","左 v285 · 右 v291","291/compare/sync",0,128,"同一视频左右并排。两边共享 24 格时间轴，切换 0.5× 慢放时仍然逐格对齐。"],
+["acting","无光人物","v291 · 中性底","291/edit/acting",0,128,"不加场景、光隙、反光或运动曝光。按 7 切到 v287 的同一格，按 3 切回。"],
+["hand","触光 · 右臂","左 v287 · 右 v291","291/compare/hand",7,35,"沿拇指和袖口向上看。黑袖接在画面左侧的右肩，领口右侧的白披肩下是另一只手臂。"],
+["tail","转背 · 尾根","左 v287 · 右 v291","291/compare/tail",80,128,"后腰跟拍。留意转背时掠过尾巴的长发，再看 F112 至悬停时，裙褶和最靠近腰带的鳞片。"],
+["ink","描线与设色","左 v285 · 右 v291","291/compare/ink",0,128,"从无光底片取人物局部。F046–056 看睫线和虹膜，越顶时看发丝的颜色。"],
+["previous","无光人物 · 旧","v287 · 中性底","287/edit/acting",0,128,"上一版无光人物。按 3 回到新版，暂停时可以在同一帧反复切换。"],
+["old","第五轮 · v285","已选动作与摄影","285/edit/film",0,128,"第五轮原速合成。2 号同步片中也能找到这个版本。"],
+["clean","无光人物 · v285","第五轮底片","285/edit/acting",0,128,"第五轮拍摄完成时的原始无光人物。"],
+["six","第六轮 · v287","第一次修稿","287/edit/film",0,128,"第一次修稿。触光时袖管穿过胸前，上一版只修改拇指，肩部问题仍在。"],
+["rough","试装 · v290","发束收线前","290/edit/acting",0,128,"这次肩臂和尾根同片试装。看 F019 的鬓发与 F087、108 的发束边缘。"],
+["layers","取光分层","v285 · 特效来源","285/light/layers",0,65,"v285 的人物、光隙、受光、合成四层放映。新版沿用原取光设计与时序。"],
+["quarter","触光 · 四格","v288 · 肩线试装","288/proof/shoulder",0,39,"上排无光，下排合成。右边是新肩线的早期试装，F026 仍有一瞬提前露出的紫色。"],
+["train","后腰 · 四格","v289 · 尾根试装","289/proof/bend",80,128,"上排全景，下排跟拍腰带。右边为重画尾根与裙褶后的第一轮试装，保留旧版尾尖的甩出和回卷。"]];
+const poses=[[0,'入画'],[17,'触光'],[21,'肩线'],[28,'合指'],[48,'凝视'],[87,'转背'],[109,'掠发'],[128,'悬停']];
+const root='../assets/character/execution/dawn/v';
+const $=id=>document.getElementById(id);
+const fmt=n=>String(n).padStart(3,'0');
+const clips=media.map(([id,title,sub,file,first,last,note,fps=24])=>({
+  id,title,sub,url:root+file+'.mp4',first,last,note,fps
+}));
+let film=$('picture'),current=null,group=0,position=0,moving=false,speed=1,repeat=true;
+let prepared=false,trigger=0;
+const jumpButtons=[];
+function item(name,fn,title) {
+  const b=document.createElement('button');
+  b.className=name;
+  b.addEventListener('click',fn);
+  if(title)b.title=title;
+  return b;
+}
+function pressed(b,on){b.setAttribute('aria-pressed',String(on))}
+function browse(which){
+  group=which;
+  pressed($('mainTab'),!group);
+  pressed($('trialTab'),!!group);
+  $('menu').replaceChildren();
+  catalogue().forEach((clip,i)=>{
+    const button=item('pick',()=>load(clip),clip.note);
+    button.setAttribute('aria-label',clip.title);
+    button.innerHTML='<em>0'+(i+1)+'</em><span>'+clip.title+'<small>'+clip.sub+'</small></span><code>'+String(clip.last-clip.first+1)+' 格</code>';
+    pressed(button,clip===current);
+    $('menu').append(button);
+  });
+}
+function catalogue(){return clips.slice(7*group,7*group+7)}
+function ribbons(){
+  poses.forEach(([f,label],i)=>{
+    let b=item('pose',()=>{seek(f);present()},'F'+fmt(f)+' · '+label);
+    b.style.setProperty('--x',(100*i/7)+'%');
+    b.innerHTML='<i></i><span>'+label+'<b>'+fmt(f)+'</b></span>';
+    b.setAttribute('aria-label',label+' F'+fmt(f));
+    $('jump').append(b);jumpButtons.push(b);
+  });
+  for(const [id,prefix,frames] of [
+    ['stills','F',[0,17,19,21,28,30,48,102,112,128]],
+    ['actors','A',[17,19,21,27,30,34,87,89,102,109,112,128]]
+  ])for(const f of frames){
+    const a=document.createElement('a');
+    a.textContent='F'+fmt(f);
+    a.target='_blank';
+    a.href=root+'291/gallery/'+prefix+fmt(f)+'.png';
+    a.title=(id==='stills'?'合成':'无光')+' · '+a.textContent;
+    $(id).append(a);
+  }
+}
+function fits(f){return f>=current.first&&f<=current.last}
+function bounded(f){return Math.min(current.last,Math.max(current.first,Math.round(f)))}
+function show(f){
+  position=bounded(f);
+  $('seek').value=position;
+  $('fill').style.width=100*(position-current.first)/(current.last-current.first)+'%';
+  $('frame').textContent='F'+fmt(position);
+  $('clock').textContent=(position/24).toFixed(3)+' s';
+  let slot=-1;
+  poses.forEach(([at],i)=>{if(fits(at)&&position>=at)slot=i});
+  jumpButtons.forEach((b,i)=>b.setAttribute('aria-current',String(i===slot)));
+  $('prev').disabled=position===current.first;
+  $('next').disabled=position===current.last;
+}
+function transport(run){
+  moving=run;
+  $('playicon').setAttribute('d',run?'M5 4h5v16H5zM14 4h5v16h-5z':'M5 3L21 12 5 21Z');
+  $('toggle').setAttribute('aria-label',run?'暂停':'播放');
+}
+function tick(){
+  const reel=film;
+  if(!moving||!prepared||reel.seeking)return;
+  const f=current.first+Math.floor(reel.currentTime*current.fps+.00001);
+  if(position!==bounded(f))show(f);
+}
+function present(){
+  const player=$('player');
+  if(document.fullscreenElement||player.classList.contains('full'))return;
+  const box=player.getBoundingClientRect();
+  if(box.top<0||box.bottom>innerHeight)player.scrollIntoView({block:'nearest'});
+}
+function fire(){
+  if(!moving||!prepared)return;
+  const reel=film;
+  const token=++trigger;
+  reel.play().catch(err=>{
+    if(reel!==film||token!==trigger||err.name==='AbortError')return;
+    transport(false);
+    warn('播放失败。可以单独打开影片，或用本机 Edge、Chrome 查看。');
+  });
+}
+function run(){
+  present();
+  if(moving){tick();return seek(position)}
+  if(position===current.last||film.ended)seek(current.first);
+  transport(true);fire();
+}
+function pause(){
+  trigger++;
+  transport(false);
+  film.pause();
+}
+function seek(f){
+  pause();
+  show(f);
+  if(prepared)film.currentTime=(position-current.first+.12)/current.fps;
+}
+function setSpeed(n){
+  speed=n;
+  if(current)film.playbackRate=n*24/current.fps;
+  document.querySelectorAll('[data-rate]').forEach(b=>pressed(b,Number(b.dataset.rate)===n));
+}
+function warn(s){
+  $('failure').hidden=!s;
+  $('failure').textContent=s;
+}
+function load(clip,cue){
+  if(clip===current && cue===undefined){present();return}
+  const playAgain=moving;
+  if(current){tick();present()}
+  const before=position;
+  pause();
+  prepared=false;
+  current=clip;
+  const reel=document.createElement('video');
+  reel.id='picture';reel.muted=true;reel.loop=repeat;reel.preload='auto';reel.playsInline=true;
+  reel.setAttribute('aria-label',current.title);
+  if(clip.id==='film'&&before===0&&!cue)reel.poster=root+'291/gallery/F000.png';
+  film.replaceWith(reel);
+  film.removeAttribute('src');film.load();
+  film=reel;
+  $('seek').min=clip.first;$('seek').max=clip.last;
+  $('end').textContent='/ '+fmt(clip.last);
+  $('title').textContent=clip.title;
+  $('note').textContent=clip.note;
+  $('direct').href=clip.url;
+  $('technical').textContent='F'+fmt(current.first)+' – '+fmt(current.last);
+  jumpButtons.forEach((b,i)=>b.disabled=!fits(poses[i][0]));
+  show(cue??(fits(before)?before:clip.first));
+  warn('');
+  browse(+(clips.indexOf(clip)>=7));
+  transport(playAgain);
+  reel.addEventListener('loadedmetadata',()=>{
+    if(reel!==film)return;
+    prepared=true;
+    setSpeed(speed);
+    $('technical').textContent=reel.videoWidth+' × '+reel.videoHeight+'   /   '+clip.fps+'p';
+    if(position>clip.first)reel.currentTime=(position-clip.first+.12)/clip.fps;
+    fire();
+  });
+  reel.addEventListener('error',()=>{
+    if(reel!==film)return;
+    transport(false);
+    warn('请检查本地视频文件是否齐全，或用支持 H.264 的浏览器打开。');
+  });
+  reel.addEventListener('ended',()=>{
+    if(reel===film&&!repeat){transport(false);show(clip.last)}
+  });
+  reel.addEventListener('click',run);
+  reel.src=clip.url;
+  reel.load();
+}
+
+function looping(){
+  repeat=!repeat;
+  film.loop=repeat;
+  pressed($('loop'),repeat);
+}
+async function expand(){
+  if(document.fullscreenElement)return document.exitFullscreen();
+  const player=$('player');
+  if(player.classList.contains('full')){player.classList.remove('full');return}
+  try{await player.requestFullscreen()}catch{player.classList.add('full')}
+}
+$('mainTab').onclick=()=>browse(0);
+$('trialTab').onclick=()=>browse(1);
+$('loop').onclick=looping;
+$('toggle').onclick=run;
+$('expand').onclick=expand;
+$('prev').onclick=()=>seek(position-1);
+$('next').onclick=()=>seek(position+1);
+$('restart').onclick=()=>{
+  const resume=moving;
+  seek(current.first);
+  if(resume)run();
+};
+$('seek').oninput=e=>seek(Number(e.currentTarget.value));
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>setSpeed(Number(b.dataset.rate)));
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  const action={
+    ' ':run,'arrowleft':()=>seek(position-(e.shiftKey?6:1)),
+    'arrowright':()=>seek(position+(e.shiftKey?6:1)),
+    'home':()=>seek(current.first),'end':()=>seek(current.last),
+    'l':looping,'f':expand,'escape':()=>$('player').classList.remove('full')
+  };
+  if(k==='escape'&&document.fullscreenElement)return;
+  if(Number(k)>=1&&Number(k)<=7){
+    e.preventDefault();
+    if(!e.repeat)load(catalogue()[Number(k)-1]);
+  }else if(Object.hasOwn(action,k)){
+    e.preventDefault();
+    if(!e.repeat||k.startsWith('arrow'))action[k]();
+  }
+});
+function project(){
+  if(moving)tick();
+  requestAnimationFrame(project);
+}
+ribbons();
+const [key,mark]=location.hash.slice(1).split('@');
+load(clips.find(x=>x.id===key)||clips[0],/^\d+$/.test(mark)?Number(mark):undefined);
+requestAnimationFrame(project);
+</script>
+</body>
+</html>

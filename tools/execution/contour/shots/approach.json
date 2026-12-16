@@ -1,0 +1,18 @@
+{
+  "version": "v288",
+  "first": "v268/keys/reach4b",
+  "last": "v288/keys/shoulder21",
+  "frames": 22,
+  "seed": 8634542,
+  "prompt": "One smooth continuous dolly in, sweeping in along the outstretched arm toward her face. She extends her own RIGHT hand down toward the lens, the fingers curve downwards gracefully, one after another. Reaching hand is in the foreground on screen LEFT and extends forwards from the shoulder on the same side of the screen, clearly separated from her bodice by green. Her other arm floats behind her to screen right. The camera approaches her white cuff and her hand fills the lower left of the frame. We see the smooth BACK of her reaching hand from slightly above, wrist gently cocked, four long distinct spread fingers and a shorter thumb curled down near the cuff on screen right, all five fingertips visible. Her calm purple eyes quietly follow her fingers, gentle determination, no mouth movement. Long pale hair blows toward the right. Her cheek approaches her shoulder as she tilts her head. Cel shaded Japanese anime with fine outlines, two-tone flat colors, supple lines, precisely matching original character costume and design. Maintain solid emerald green background all the way to the four edges, no objects, no FX, no text.",
+  "guides": [
+    [
+      9,
+      "v288/keys/right13"
+    ],
+    [
+      15,
+      "v288/keys/right17"
+    ]
+  ]
+}

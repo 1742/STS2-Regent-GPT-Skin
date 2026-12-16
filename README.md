@@ -25,6 +25,8 @@
 
 ## 开发者入口
 
+**Lord《碎星开天》第六轮 v291 肩臂与尾根修订，待审片。** 已选定的 v285 动作、摄影、取光和切口保持原来 129 格。沿用 v287 分段线色，重新画触光的右手至右肩、后腰裙褶与近身鳞片。无声，未接入游戏。[审片页](design/GPT-execution-contour.html) · [原速](assets/character/execution/dawn/v291/edit/film.mp4) · [无光人物](assets/character/execution/dawn/v291/edit/acting.mp4) · [错肩原画与修正稿](assets/character/execution/dawn/v291/gallery/shoulder.png) · [后裙对照](assets/character/execution/dawn/v291/gallery/fold.png) · [v285 同步半速](assets/character/execution/dawn/v291/half/sync.mp4) · [修订记录](docs/37-lord-contour.md) · [重建与清单](tools/execution/contour/README.md) · [v287 存档](design/GPT-execution-retouch.html)
+
 **Lord《碎星开天》第五轮 v285 人物定稿送审。** 她从光里拔出碎星，晶体掠眼，摄影越过双角，横切后拉远至全身悬停。1920 × 1080，24 fps，5.375 秒，无声，止于第一道切口。未改游戏。[本地审片页](design/GPT-execution-aurora.html) · [原速](assets/character/execution/dawn/v285/edit/film.mp4) · [人物原片](assets/character/execution/dawn/v285/edit/acting.mp4) · [取光分层](assets/character/execution/dawn/v285/light/layers.mp4) · [越顶分解](assets/character/execution/dawn/v285/gallery/crown.jpg) · [取舍与对照片](docs/35-lord-aurora.md) · [复剪和资产清单](tools/execution/aurora/README.md)
 
 **Lord《碎星开天》第四轮 v258 已选《隙中》越顶与《落锋》收势，三案保留作对照。** [本地审片页](design/GPT-execution-unsheathe.html) · [A 横引](assets/character/execution/dawn/v258/edit/span.mp4) · [B 落锋](assets/character/execution/dawn/v258/edit/rain.mp4) · [C 隙中](assets/character/execution/dawn/v258/edit/inside.mp4) · [三案动作板](assets/character/execution/dawn/v258/compare/contact.jpg) · [导演笔记](docs/34-lord-unsheathe.md) · [预演和复剪](tools/execution/unsheathe/README.md)。仅拍到天幕初开，无声，未接入游戏。

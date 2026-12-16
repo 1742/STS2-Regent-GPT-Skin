@@ -1,0 +1,9 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v288/keys/right17.png",
+    "assets/character/execution/dawn/v288/keys/right15.png",
+    "assets/character/execution/dawn/v268/keys/reach14.png"
+  ],
+  "prompt": "Retake for a Japanese anime production still. Edit only the foreground RIGHT HAND of image ONE, all other pixels, the white cuff and the green background locked to image one. The hand is a full beat TOO LOW AND TOO LARGE. Lift it and arch it at the wrist. Fingertips are at the moment of first touching a high invisible horizontal surface. Make the hand a little more foreshortened and compact, airier, knuckles lifted toward upper left, gently bent like starting to play a soft arpeggio on an invisible piano. Shape must keep the exact anatomy of image 1 and 2. The leftmost little finger stays higher, ring a bit lower, middle and index barely touching the imaginary surface 3/4 down the picture. The angle from the cuff to the knuckles slopes UP toward the left. Shorter plump bent thumb gently pointed to lower LEFT on the far RIGHT side closest to the camera, in front of the cuff opening. Visible nails, beautiful five fingertips with green gaps, no crossing. Nothing ever sticks out of the underside of the hand. Use the fingertip LOCATIONS in reference 3 as if on a layout guide only (pinky at x9%,y57%, ring at x11%,y66%, middle x16%,y74%, index x23%,y76%, thumb x33%,y74%). Reference 3 is anatomically wrong, do NOT copy its drawing of the thumb behind the hand. Keep fingers graceful and clean, each distinct, delicate rose line art and clear cel shadows exactly as in image 1. No visible plane, no surface, no prop, no FX. Preserve all of image ONE's face, position of cuff, elbow, upper arm, torso, hair, mood, crop and composition, same solid uniform green background and 16:9 dimensions. A single frame.",
+  "output": "assets/character/execution/dawn/v288/keys/arch17.png"
+}

@@ -1,0 +1,14 @@
+{
+  "version": "v288",
+  "first": "v288/keys/right17",
+  "last": "v260/keys/catch",
+  "frames": 22,
+  "seed": 8634501,
+  "prompt": "Extreme foreshortening. Camera pushes in slightly following the long fingers of the girl's own RIGHT hand in the left foreground, then pulls back. She reaches down, looking steadily at her own hand. One uninterrupted gesture. The soft oval cuff of her extended RIGHT arm is seen end on, projecting from her shoulder on the LEFT of the picture, with green space beneath her right arm. Her other arm stays out to the right behind the white cape. Five distinct digits, backs of fingers to the camera, slender graceful fingertips dipping one after another. At screen right of this reaching hand its thumb curves downwards, a little apart from the other four fingers. She then closes her fingers naturally over a little violet handle rising horizontally from below. The pommel remains at the left, one gold and purple four point star guard at lower right. All fingers and her hand stay continuous. Natural wrist, sleeve foreshortening. Her head dips towards her fingertips. Flowing pale hair blows toward screen right, gentle quiet concentration, eyes remain open. Japanese clean flat hand-drawn cel animation, soft thin colored outlines and simple clear shadow shapes. Solid emerald green background throughout. No light or effects. No writing.",
+  "guides": [
+    [
+      6,
+      "v288/keys/shoulder21"
+    ]
+  ]
+}

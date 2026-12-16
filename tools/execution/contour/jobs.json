@@ -1,0 +1,26 @@
+[
+ {
+  "job": "approach",
+  "version": "v288",
+  "uuid": "695f7f7b-1e1f-45d7-bd3f-a9dc9efd8825",
+  "count": 22,
+  "elapsed": 116.48,
+  "png_bytes": 16618807
+ },
+ {
+  "job": "strand",
+  "version": "v288",
+  "uuid": "72504221-1f01-4083-bf9e-b53e9a492604",
+  "count": 39,
+  "elapsed": 153.13,
+  "png_bytes": 29647062
+ },
+ {
+  "job": "touch",
+  "version": "v288",
+  "uuid": "2f33ccd8-2ede-4c87-be2a-c42e82e163f8",
+  "count": 22,
+  "elapsed": 113.25,
+  "png_bytes": 17421766
+ }
+]

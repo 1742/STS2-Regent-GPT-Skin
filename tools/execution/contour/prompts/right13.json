@@ -1,0 +1,9 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v268/keys/reach10.png",
+    "assets/character/execution/dawn/v288/keys/right17.png",
+    "assets/character/execution/dawn/v288/keys/shoulder21.png"
+  ],
+  "prompt": "Single clean anime animation cel correction. Widescreen 16:9. The FIRST image is the edit target, preserve the EXACT pose, arm and white cuff positions, face, hair, costume and solid green matte of #1. Replace ONLY the reaching hand attached to that white cuff on the left of image in #1. Currently an obscured finger is missing and the fingertips point the wrong way. Image #2 and #3 are the ANATOMY AND STYLE guides from a few frames LATER. Paint the SAME right hand a few frames earlier, more delicate and slender, matching the existing scale of the hand in #1. She looks down as the back of her own right hand reaches gently toward us, very graceful arched fingers pointing slightly down with a lovely staggered rhythm. Five fingertips all visible and separated on green. From screen left to right: short little finger tilted up slightly, longer ring finger, the longest middle finger dipping farthest down, the graceful slightly bent index, the short thumb reaching down with one joint, separate on the far screen RIGHT by the cuff. A graceful open crescent of green between the thumb and index. Natural slender knuckles and small subtle fingernails. Delicate colored linework, soft rose cel shadows. NO other change. Keep that arm projecting from the shoulder on IMAGE LEFT. Her OTHER arm stretches to the RIGHT behind her cape, just like in #1. Absolutely no objects, effects or lettering.",
+  "output": "assets/character/execution/dawn/v288/keys/right13.png"
+}

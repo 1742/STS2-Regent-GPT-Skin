@@ -1,0 +1,9 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v288/guide/touch19.png",
+    "assets/character/execution/dawn/v288/keys/arch17.png",
+    "assets/character/execution/dawn/v288/keys/shoulder21.png"
+  ],
+  "prompt": "Edit FIRST image into a precisely cleaned production anime in-between. The moment in time EXACTLY between images 2 & 3. Keep the composition, face, head, hair, torso, both shoulders, negative space below the extended arm, cuff and green background of image 1. Give the hand only a slightly more lifted pose. It is currently too low on screen for this moment. The hand is her right hand reaching toward the viewer on screen LEFT, attached to the correct screen LEFT shoulder. Keep this construction. Lift and arch the slim hand at the wrist, as it reaches down to touch an unseen surface. Keep EXACT five-finger anatomy, front of visible thumb remains at screen RIGHT of this hand near the cuff. Raise the knuckles of the hand by a little. Raise the fingertips to halfway between the last two guides; target tips on screen left to right: pinky x7% y64%, ring x9% y76%, middle x13% y84%, index finger x20% y84%, plumper short gently bent thumb x30% y82%. Keep green gaps between each pair of the five digits. Fingernails visible. Beautiful clean thin pink local contour, unbroken, accurate shapes, crisp cel shading, matching the last two drawings. Keep all positions of the cuff, sleeve, shoulder, torso and face the SAME as in image 1. Refine the ends of hair to clean thin tapering shapes. A single landscape green screen anime cel, 16:9, no props, effects, extra lines, glow or text.",
+  "output": "assets/character/execution/dawn/v288/keys/arch19.png"
+}

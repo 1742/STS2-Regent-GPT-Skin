@@ -1,0 +1,8 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v268/keys/reach6.png",
+    "assets/character/execution/dawn/v288/keys/right13.png"
+  ],
+  "prompt": "Production Japanese anime genga correction on IMAGE 1. Return the first 16:9 full frame exactly as supplied, flat chroma green. Make a precision tiny inpaint ONLY on the outstretched bare hand at viewer LEFT x16–30%, y38–51%. This is her RIGHT HAND. In the first image there are only THREE long fingers and the thumb, an anatomy error. Carefully redraw that small hand with ALL FOUR LONG FINGERS separated, plus a short thumb. Five distinct clean outward silhouettes with real green air slits between each adjacent pair of fingertips, five fine pink nails. Use image 2 solely as an anatomical guide to the arrangement of fingers on this shot's PRECEDING smaller pose. The thumb is closest to the viewer and to the white cuff, on SCREEN RIGHT of this hand. The dainty pinky lifted slightly above all on SCREEN LEFT; ring then middle then index cascade gradually lower. Keep all fingertips between original hand extremes. The back of hand is visible, palm down, relaxed slender tapered bent fingers reaching down in midair, fine light rose lines, single flat pale pink cell shadow along undersides, one pale fingernail per fingertip. Preserve the wrist, cuff and sleeve of IMAGE 1 and do not change the pose or drift the hand location. Keep the image 1 face, hair, costume, crop, silhouette and solid seamless pure green background EXACTLY. No props, symbols or text. One animation frame only.",
+  "output": "assets/character/execution/dawn/v288/keys/right09.png"
+}
