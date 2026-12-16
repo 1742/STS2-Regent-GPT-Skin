@@ -1,0 +1,18 @@
+{
+  "version": "v278",
+  "first": "v273/keys/turn110",
+  "last": "v271/keys/fold116",
+  "frames": 22,
+  "seed": 8534096,
+  "prompt": "One shot. Extremely smooth continuous camera pullback to reveal the whole figure, very fast at first and slowing down. Locked straight rear view. The girl has finished her movement; she holds exactly the same final pose. A gust lifts her long pale hair in a broad weighty wave to screen LEFT. Her hair sweeps up from behind her hip and uncovers the left arm, then fans out in long strands above the arm, curling at the ends. Her flared white angular pleated skirt with the starry dark lining follows the hair. Hold her straight right arm reaching right with one slim lavender crystal sword completely still. Left hand remains low pointing down to left. Black ankle boots together. Shoulders square, upright, no head turn, no rotation. Only the camera pulls away and wind catches hair and skirt. Japanese 2D cel animation, fine ink contours, elegant curves, sharp flat shadows, no lighting effects, uniform flat green background to frame edges.",
+  "guides": [
+    [
+      9,
+      "v271/keys/fold112"
+    ],
+    [
+      15,
+      "v271/keys/fold114"
+    ]
+  ]
+}

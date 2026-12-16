@@ -1,0 +1,11 @@
+{
+  "name": "v279/lift107",
+  "references": [
+    ".godot/lord/aurora/look/gust26.png",
+    "assets/character/execution/dawn/v273/keys/flurry108.png"
+  ],
+  "prompt": "Single precise on-register in-between drawing for my original animation. INK the first image EXACTLY. The silhouettes and positions of image 1 are critical. Do NOT use the pose from the second image. Only take character details and polished ink style from image 2. Keep the exact shape and scale of the horned girl in the FIRST image, graceful flowing hair, two curled banded horns, small loop of hair, one woven ivory and black rosette with hanging silk tassel at the left ear. Left arm extended to lower left ending in a plain ivory cuff and graceful splayed empty hand, four fingers spread and thumb foreshortened behind. Match the foreshortening. Simple clean and elegant 2D Japanese cel animation ink lines with broad shapes of flat white and lavender for the hair. Crisp two-tone shadows. 16:9 one green screen cel, exactly the framing of image 1. Uniform SOLID emerald green background all the way to the edges. No tail; no light, no effects, no blur or speed lines. Trace the FIRST input's shapes and hair position for this exposure. Ear but no face is visible. Far arm reaches straight to screen right, exact same length as first image. Draw the white right cuff followed by a fist holding the handle, the gold-edged purple four-point star guard and VERY FORESHORTENED pale lilac narrow crystal as in image 1, pointed tip well inside frame at 87 percent frame width. Behind the guard a four-point star shaped hole and two clear diagonal gaps across the foreshortened crystal. No extra object. No buckle or ornament visible across the hair. The hair sweeps from top left dipping down in a beautiful extremely broad leftward arc with very tapered tips streaming diagonally up towards screen right. Keep the hair position and its EXACT length and beautiful crescent shape from FIRST image.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v279/keys/lift107.png"
+}

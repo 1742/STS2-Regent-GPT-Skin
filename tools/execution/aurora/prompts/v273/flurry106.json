@@ -1,0 +1,10 @@
+{
+  "name": "v273/flurry106",
+  "references": [
+    "assets/character/execution/dawn/v273/keys/turn106.png"
+  ],
+  "prompt": "Local ink & paint correction. Return this single full 16:9 animation cel TRACED EXACTLY at the very same coordinates with the very same green screen and fine thin linework, match every strand of hair and each tiny detail of her outfit and pose and prop pixel for pixel. ONE small cleanup only on lower back. Just above the bottom edge at x39%, y95%, there is a lilac horizontal stripe and little diamond erroneously on her flowing white hair. ELIMINATE that strap and diamond completely. Instead the pale lavender hair should be streaming in one beautiful continuous curve in front of her entire lower back. Add a thin wisp under that hair, hair goes far down past bottom of frame there, NO diamond, NO belt anywhere in image. Keep everything else absolutely identical. No change of green #00ca90 solid background. Keep same crop of the horns, arm length, right hand and prop.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v273/keys/flurry106.png"
+}

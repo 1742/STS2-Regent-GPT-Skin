@@ -25,7 +25,9 @@
 
 ## 开发者入口
 
-**Lord《碎星开天》第四轮已确定虚空拔剑，v258 三条动作试片等用户选镜。** [本地审片页](design/GPT-execution-unsheathe.html) · [A 横引](assets/character/execution/dawn/v258/edit/span.mp4) · [B 落锋](assets/character/execution/dawn/v258/edit/rain.mp4) · [C 隙中](assets/character/execution/dawn/v258/edit/inside.mp4) · [三案动作板](assets/character/execution/dawn/v258/compare/contact.jpg) · [导演笔记](docs/34-lord-unsheathe.md) · [预演和复剪](tools/execution/unsheathe/README.md)。仅拍到天幕初开，无声，未接入游戏。
+**Lord《碎星开天》第五轮 v285 人物定稿送审。** 她从光里拔出碎星，晶体掠眼，摄影越过双角，横切后拉远至全身悬停。1920 × 1080，24 fps，5.375 秒，无声，止于第一道切口。未改游戏。[本地审片页](design/GPT-execution-aurora.html) · [原速](assets/character/execution/dawn/v285/edit/film.mp4) · [人物原片](assets/character/execution/dawn/v285/edit/acting.mp4) · [取光分层](assets/character/execution/dawn/v285/light/layers.mp4) · [越顶分解](assets/character/execution/dawn/v285/gallery/crown.jpg) · [取舍与对照片](docs/35-lord-aurora.md) · [复剪和资产清单](tools/execution/aurora/README.md)
+
+**Lord《碎星开天》第四轮 v258 已选《隙中》越顶与《落锋》收势，三案保留作对照。** [本地审片页](design/GPT-execution-unsheathe.html) · [A 横引](assets/character/execution/dawn/v258/edit/span.mp4) · [B 落锋](assets/character/execution/dawn/v258/edit/rain.mp4) · [C 隙中](assets/character/execution/dawn/v258/edit/inside.mp4) · [三案动作板](assets/character/execution/dawn/v258/compare/contact.jpg) · [导演笔记](docs/34-lord-unsheathe.md) · [预演和复剪](tools/execution/unsheathe/README.md)。仅拍到天幕初开，无声，未接入游戏。
 
 **Lord《碎星开天》第三轮 v245 保留作动作对照。** [本地审片页](design/GPT-execution-gesture.html) · [A 簪星](assets/character/execution/dawn/v245/edit/pin.mp4) · [B 见礼](assets/character/execution/dawn/v245/edit/bow.mp4) · [C 倒悬](assets/character/execution/dawn/v245/edit/kite.mp4) · [与 v225 同速对照](assets/character/execution/dawn/v245/compare/four.mp4) · [导演选案与技术判断](docs/33-lord-gesture.md) · [三维预演和复剪](tools/execution/gesture/README.md)
 

@@ -1,0 +1,11 @@
+{
+  "name": "v278/fly115",
+  "references": [
+    ".godot/lord/aurora/look/current18.png",
+    "assets/character/execution/dawn/v271/keys/fold116.png"
+  ],
+  "prompt": "Produce one exact cleanup of a single 16:9 hand drawn anime exposure for my original animation. Trace IMAGE ONE exactly. Take ink/costume/color quality from image TWO only. Absolute matching position and framing of every shape, hand, shoulder, hair, hem and shoe to input 1 is most important. Use precise clean elegant thin ink strokes, two clear flat tone cel shadow blocks, sharp graphic ivory folds over dark lining with four pointed white stars and one thin silver orbital arc. No tail. Boot heels point down and touch the bottom edge. Fix her empty left hand at lower left: graceful splayed fingers, five total, pale cuff before the plain dark sleeve. Her right arm extends fully out screen right, hand holding the same purple and gold handle, four curled fingers closed around it with separate white cuff, gold-edged purple four pointed star guard, star hole and two angled seams in pale crystal blade. Keep the two black ivory spiral ornaments and small central diamond buckle from the second image. Everything in input one's pose, wind-swept hair, proportions and perspective. Don't change size or direction. Solid uniform emerald green background to frame edges. No lettering, no decorations or effects.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v278/keys/fly115.png"
+}

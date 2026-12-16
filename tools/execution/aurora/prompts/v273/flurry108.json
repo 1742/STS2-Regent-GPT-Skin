@@ -1,0 +1,10 @@
+{
+  "name": "v273/flurry108",
+  "references": [
+    "assets/character/execution/dawn/v273/keys/turn108.png"
+  ],
+  "prompt": "Local ink & paint correction. Return this single full 16:9 animation cel TRACED EXACTLY at the very same coordinates with the very same green screen and fine thin linework, match every strand of hair and each tiny detail of her outfit and pose and prop pixel for pixel. ONE small cleanup only on lower back. Exactly at x46%,y74% on her lower back is a narrow lilac horizontal band with a small white diamond floating just above the white hair. ERASE that narrow band and diamond. Just the black fabric of her leotard should go all the way down to where the flowing white lavender hair crosses her back. No belt anywhere in the image, no diamond on her back.  Keep everything else absolutely identical. No change of green #00ca90 solid background. Keep same crop of the horns, arm length, right hand and prop.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v273/keys/flurry108.png"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "v268/reach8b",
+  "references": [
+    "assets/character/execution/dawn/v268/keys/reach8.png",
+    "assets/character/execution/dawn/v268/keys/reach12.png"
+  ],
+  "prompt": "Only redraw the EMPTY outstretched hand on screen left of the first image. Restore FIVE graceful fingers poised elegantly and angled leftward and slightly downward like reference 2. The back of the hand is facing UP, the fingertips curving down, the palm hidden, thumb below tucked behind the little finger. Show the four fingertips from the back in a beautiful slightly spread silhouette with negative space. Short tapering nails, graceful slim fingers. Fix the double nail. Same placement and size as image 1. Do not change ANYTHING else. Return precisely image 1 in these respects: same 16:9 shot, same crop, same flat green background, character and background all on register, looking gently down and left with soft quiet calm focus, the opposite hand trailing off to the right against the cream billowing skirt. Clean and simple anime cel.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v268/keys/reach8b.png"
+}

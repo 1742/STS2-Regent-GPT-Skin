@@ -1,0 +1,10 @@
+{
+  "name": "v263/arc73b",
+  "references": [
+    "assets/character/execution/dawn/v263/keys/arc73.png"
+  ],
+  "prompt": "Localized cleanup of THIS EXACT 16:9 flat animation cel. Preserve every line, silhouette, color, flat green background and every crop exactly unchanged. One very tiny correction ONLY at the side of her head: there is a little messy extra black scribble knot immediately at the SIDE of her white hanging hair tassel near x=60%, y=48%. Paint this tiny middle scribble out and fill with the same plain clean ivory as the shoulder behind it. Keep the ONE real round black & ivory interlaced ornament on her temple, with its short clean hanging white tassel. Keep ONE single black interlaced emblem lower down on the cape at x=61%, y=61%. After cleanup there should be only TWO distinct round knots in the image, one on her hair and one on the cape, spaced apart by plain ivory fabric. Her beautiful closed eyes, horns, wide spread arms, both hands, sword, belt, split skirt and entire picture composition MUST NOT CHANGE. This is a single frame in a running film, exactly trace the silhouette and view. No other edit.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v263/keys/arc73b.png"
+}

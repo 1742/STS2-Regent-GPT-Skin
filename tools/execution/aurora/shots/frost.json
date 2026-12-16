@@ -1,0 +1,14 @@
+{
+  "version": "v265",
+  "first": "v260/keys/beckon",
+  "last": "v253/keys/take",
+  "frames": 39,
+  "seed": 8531882,
+  "prompt": "Her gaze follows her own fingertips. The camera glides smoothly around her reaching right hand to her full face, pulling back slightly. At ALL times see only the backs of her four reaching fingers and the polished tips of her nails. Her slender fingers are softly curved DOWN, they descend onto a little violet handle rising horizontally from the lower edge at screen LEFT. Palm always facing down. The fingertips flow naturally around the purple cylinder as her head tips down toward it, then close firmly into a fist. The pommel remains at the left, one brilliant four point gold and purple guard and lavender crystal at lower right. Her eyes lift towards us from behind the grip as her left arm opens out to the right. The forearm and cuff follow her grasp. Incredibly smooth flowing hair swirls off her shoulders. Do not rotate her palm to face us. Keep the back of her hand in the foreground the whole time. Her gentle steady purple eyes stay open, focused, quiet resolve, mouth closed, no talking or smile. Beautiful Japanese cel animation, flat colors, thin outlines, preserve her exact face, horns, ears, silvery trim and ivory and black dress. Long pale hair flies in distinct clean locks, fluttering in the breeze with cape and tassel, delayed secondary motion. Consistent solid emerald green background to all edges at all times. No shadow, no light effects, no text, one continuous camera move.",
+  "guides": [
+    [
+      17,
+      "v260/keys/catch"
+    ]
+  ]
+}

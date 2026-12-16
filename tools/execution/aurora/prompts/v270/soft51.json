@@ -1,0 +1,11 @@
+{
+  "name": "v270/soft51",
+  "references": [
+    "assets/character/execution/dawn/v270/keys/skim51.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "Retouch ONLY the expression in the first finished animation frame, 16:9. Make her look serene, soft, gentle, almost wistful, with relaxed, level eyebrows running horizontally behind bangs and lowered upper eyelashes as she looks ahead without moving. The second reference shows this mild expression, subtle lilac iris with narrow vertical slit pupil, gentle eyes. Do NOT change the pose in any way. Preserve EXACT same positions, angle and size, same perspective, same hand, forehead and sword line, retain full frame on solid chroma green. Her face needs to look soft and young with her quiet undisturbed composure. Only the expression on her face changes. No new details. Forbid scowling / drawn-in or downward turned brows or glare, no smile. Clean ink and flat cel color.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v270/keys/soft51.png"
+}

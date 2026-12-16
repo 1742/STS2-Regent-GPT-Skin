@@ -1,0 +1,11 @@
+{
+  "name": "v278/contact15",
+  "references": [
+    "assets/character/execution/dawn/v268/keys/reach12.png",
+    "assets/character/execution/dawn/v268/keys/reach14.png"
+  ],
+  "prompt": "Precise hand retake, one 16:9 cel of my original animation. Use FIRST image for the entire cel. Make ONE anatomical correction to that image. Correct the empty foreground hand on screen LEFT so its THUMB is tucked behind the four fingers as in the second image, completely hidden from us in this exact view. All four beautiful slender FINGERS fan out in the exact space of the existing hand. Graceful separated fingertips curve DOWN to point at the lower left corner of the frame, nails on top. Top/back of hand toward viewer. Her hidden thumb projects toward distant background behind her knuckles. Nothing sticks down in front of her cuff. No extra finger near wrist. Same hand size and placement as image one. Trace all else in image 1 EXACTLY. The hand is smaller than in image 2. Preserve face, design, expression, horn, hair, other arm, folds, exact framing and vibrant emerald green background right to the edges. Clean elegant Japanese animation ink and cel blocks. No text no light no effects.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v278/keys/contact15.png"
+}

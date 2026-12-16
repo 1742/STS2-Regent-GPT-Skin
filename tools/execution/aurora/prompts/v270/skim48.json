@@ -1,0 +1,12 @@
+{
+  "name": "v270/skim48",
+  "references": [
+    ".godot/lord/aurora/look/f48.png",
+    "assets/character/execution/dawn/v268/keys/sight.png",
+    "assets/character/execution/dawn/v268/keys/cross.png"
+  ],
+  "prompt": "Technical high-resolution cleanup for a frame of an original anime. TRACE THE FIRST IMAGE EXACTLY, line for line, pose and crop and shapes. Entire frame #1, same placement including camera, same perspective of the enormous crystal broad blade across the lower frame. The NEXT 2 illustrations are only the reference for the ink quality, palette, uniform and face of the same girl. Preserve position and angle of all the lines in the FIRST pose while inking cleanly. Deep black high collar with a silver diamond, silver crossing straps forming an X over black uniform, black knot embroidered on little ivory cape on the right side of the screen, black & ivory knot and a hanging ivory tassel in her hair seen at screen right. The high waist has thin silver filigree with tiny central diamond and a diagonal white belt with rhomboid buckle below, only where visible. Neatly defined wrist and four curved fingers of the foreground fist at screen left with thumb tucked behind and gripping the purple crystal handle, black sleeve, pale turned ivory cuff behind the graceful fist. Pointed ears. Put emphasis on the soft direct electric stillness of HER EYES with SLIM VERTICAL BLACK PUPILS inside the lavender irises, brows level and relaxed. Looking quietly straight ahead with perfect concentration, NO V shapes or frown or harsh brow or smile. Delicate simple anime girl proportions and flat TV cel colors, thin crisp clean contours, angular two-tone shadows on hair, subtle rose shadows on fingertips. Unaltered crop, NO zoom out. Match image ONE to the pixel. Sword blade at exactly lower neck level, mouth visible, huge in the foreground. Chisel tip of the other end of the purple grip on screen left, same star shaped purple gold guard and broad lavender-silver crystal blade with the small black four point star cutout. Background solid saturated emerald green #00ca90. No FX, no lighting changes, no letters.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v270/keys/skim48.png"
+}

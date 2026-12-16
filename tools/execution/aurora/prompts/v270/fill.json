@@ -1,0 +1,11 @@
+{
+  "name": "v270/fill",
+  "references": [
+    ".godot/lord/aurora/look/filigree20.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "Full frame 16:9 color cleanup of FIRST REFERENCE Japanese anime film exposure, precision registration. Trace it one for one, no adjustment to posing. Use second input only for costume and her CHARACTER. I need an exact match to razor thin fine violet black ink, clean compact two-tone cel flats, no effects. 1) The pearl white high short cape on screen right must have a tiny crisp circular woven black & white rope knot EMBLEM embroidered on her left shoulder, matching the motif on her screen right temple. 2) The thin silver piping of her high collared dark uniform forms a clean X across her chest. 3) Neaten the FORESHORTENED large hand in foreground at SCREEN LEFT. She closes her four visible fingers over the violet grip; her thumb closes under it. Maintain same positions and scale and broad lilac sword coming out of screen, gold and violet star and its adjacent four pointed star black cutout. Other empty hand far from us at right. 4) Aim for her SOFT quiet expression. Gentle and resolute, small closed mouth neither smile nor frown, dark vertical slit pupils in light lavender irises, horizontal level brows without tension. Relax the upper lash line a little. Looking straight at us. Slim silver white hair and lovely long thin tresses. Very important to keep the same framing and original scale exact, and same negative space, same angle, same green chroma key background without gradients. No other subjects, glow, typography or props. Output 16:9 exact same composition of first reference.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v270/keys/fill.png"
+}

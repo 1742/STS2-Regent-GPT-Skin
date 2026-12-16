@@ -1,0 +1,26 @@
+{
+  "version": "v279",
+  "first": "v273/keys/turn100",
+  "last": "v273/keys/turn110",
+  "frames": 39,
+  "seed": 8535226,
+  "prompt": "Professional hand-drawn Japanese 2D animation. Same locked camera behind her, rear half-body, smooth whirlwind of pale hair in the foreground. One decisive horizontal sweep across the distant sky. She stays upright facing AWAY, a sliver of her right cheek for only an instant. Shoulders turn a quarter turn with the right arm moving out towards screen right as her silver hair lags, blowing far to the RIGHT then down late and finally billowing all the way to the LEFT across her back. Her extended right arm with violet and gold prop is hidden at first IN FRONT of her body. A single short glimpse of the gold star near her right shoulder and we see it extend horizontally to the RIGHT. Left arm is low to screen left, her empty left fingers splayed outwards. Hair sweeps over it last. Hold the horns steady. Keep her silhouette upright, no spinning, no vertical movement or pause. Simple clean sharp cel-shaded elegant curves, preserve costume. No streaks, no effects, no particles. Uniform solid green screen to all edges.",
+  "guides": [
+    [
+      7,
+      "v273/keys/turn102"
+    ],
+    [
+      15,
+      "v273/keys/turn104"
+    ],
+    [
+      22,
+      "v273/keys/flurry106"
+    ],
+    [
+      30,
+      "v273/keys/flurry108"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "v279/pole",
+  "references": [
+    "assets/character/execution/dawn/v263/keys/arc77b.png",
+    "assets/character/execution/dawn/v263/keys/arc79c.png"
+  ],
+  "prompt": "Please draw ONE new missing anime animation IN-BETWEEN frame midway between these two drawings of my original character. Vertical OVERHEAD camera looks straight down at her crown, on a solid saturated emerald green frame. This is the decisive instant her outstretched arms point NEARLY VERTICALLY DOWN and UP on the SCREEN, not horizontal or diagonal. Imagine starting with the first image rotated COUNTERCLOCKWISE about 41 degrees around her head. Her black sleeved arm with the violet handle now points STRAIGHT DOWN the screen like a clock hand at SIX O'CLOCK: from beneath her hair near bottom of head through bottom edge at 52 percent of frame width. Hand and crystal are BEYOND LOWER CROP, only a straight dark sleeve and rim of white cuff here. Her other arm extends STRAIGHT UP toward 12 o'clock, white cuff just visible at TOP edge. Tight overhead composition, NO face visible. Look at her directly from above. Center her head slightly RIGHT of frame center and dead center vertically. Exactly two curved purple striped horns project from the top and bottom sides of her head. Elegant flowing white hair flares across the UPPER LEFT quadrant flowing out of frame, BETWEEN the directions in the references. Her flared ivory skirt with black underlayer and little silver stars is seen as a foreshortened disc of fabric underneath her head. Same size as the reference frames. Thin ink, precise clean flat cel colors. 16:9 landscape single animation image. No effects no text no cast shadow. Do NOT simply copy either image, an intermediate exposure between them.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v279/keys/pole.png"
+}

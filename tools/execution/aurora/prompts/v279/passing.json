@@ -1,0 +1,11 @@
+{
+  "name": "v279/passing",
+  "references": [
+    "assets/character/execution/dawn/v279/keys/south.png",
+    "assets/character/execution/dawn/v263/keys/arc79c.png"
+  ],
+  "prompt": "I need to redraw the first image of my original character from an even MORE OVERHEAD camera. One precise 16:9 anime exposure, no text. Imagine ONLY her CROWN and shoulders visible, as if the camera were directly above her. The second reference is just before the missing exposure. The POSE and VIEW I need are exactly halfway BETWEEN these two. The girl is looking away towards the upper right, body seen from above. Huge motion in the elegant long pale lavender hair. It streams to screen LEFT with tips arching UP at left frame edge. The top of her head is in front of the body and hides the entire back down to waist. Forehead pointed toward upper right. A pair of purple banded curling horns. Put the center of her crown at (54 percent width, 42 percent height) and have the TWO horns run diagonally from UPPER RIGHT to LOWER LEFT away from her head, one horn on top right one on bottom left. Absolutely NO VISIBLE FACE. Her ivory angular swirling skirt with pointed ivory panels and dark panels with white stars forms a foreshortened spiral BELOW her body, no legs visible. No visible belt. One black sleeved empty arm reaches toward 10:30 o'clock, cropped at the white cuff by the upper edge, and the other black sleeved arm holding a purple crystal star prop reaches toward the RIGHT and slightly DOWN towards FOUR o'clock, with the purple gold star guard at 79% width, 61% height, blade continuing out the right edge of frame at 46% height. The two arms make a diagonal extending from upper left to lower right. Trace her design from these references. Clean sharp Japanese cel animation, broad flat lavender-white hair with 2-tone shadows. Uniform flat emerald green background to all edges. One frame containing only the single girl. No effects no tail.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v279/keys/passing.png"
+}

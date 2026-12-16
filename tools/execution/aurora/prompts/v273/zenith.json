@@ -1,0 +1,11 @@
+{
+  "name": "v273/zenith",
+  "references": [
+    ".godot/lord/aurora/look/f82.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "Precise Japanese animated film cleanup. Trace the first image EXACTLY IN PLACE at this extreme bird's eye perspective with the same PLACEMENT and 16:9 framing. Her pose must be identical. Preserve this length of exposed white lavender locks in the wind curving from field center towards lower left on the green plate. Preserve positions and precise scale of the two arms, hair, ear, horns, waist, skirt and tiny star-shaped prop. The second image is ONLY identity details; trace 1 for absolutely everything related to pose and framing. Keep back to camera, NO face. Fix the small open hand upper left, five fingers and the closed fist on the purple handle at image right. Small gold-trimmed purple four pointed jewel where lilac crystal blade meets the handle, four-point star cutout in the white blade. Keep it extending straight out through top border, 85% across. Clean up small black woven circular musubi emblem over the pale cape on the left shoulder and the smaller one attached to the hair by her left ear. Black sleeves, bright ivory cuffs. Add a small silver outlined diamond centered just on lilac belt below her back. Dark inner skirt with two simple celestial stars. Clean delicate deep purple lines, simple flat cel color, very well defined graphic shape. No effects or scenery. No tail, on separate cel. Same flat key green background as first image. Please preserve registration. No lettering.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v273/keys/zenith.png"
+}

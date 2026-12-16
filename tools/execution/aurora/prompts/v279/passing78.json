@@ -1,0 +1,11 @@
+{
+  "name": "v279/passing78",
+  "references": [
+    "assets/character/execution/dawn/v279/keys/pole.png",
+    "assets/character/execution/dawn/v263/keys/arc77b.png"
+  ],
+  "prompt": "Precision retake of image ONE for an animated short. Keep the perfectly VERTICAL up-down arms of image ONE. Their straight black sleeves are cropped on the top and bottom edges. Camera looks straight DOWN onto the crown of her head, her entire face is obscured by the tilt. Make the first input's swirling shapes natural and dynamic like the second frame. There must NOT be a black flower in the middle of her FACE. HIDE that ornament (it is underneath her upper horn in this view). Pointed tips of the ears barely visible between hair. Two curled and curved STRIPED lilac horns as shown in image 1, one above, one below her crown. Take the long pale ivory hair and stream it much higher, flowing diagonally UP and LEFT across the TOP LEFT quadrant, nearly ALL locks leave the frame through the TOP EDGE. Let the mass of the hair taper in a few clean elegant separate locks as reference 2. Her foreshortened flaring ivory skirt beneath her is like an ANGULAR flutter of sharp-edged white fabric with distinct dark underskirt, white four-point stars, deep lilac facets, broken-up diagonal folds like ref 2. NOT round like a ball. Keep the exact scale and position of the first reference but let her sleeves slant a bit (top toward upper right, bottom toward lower left). Loose white sleeve cuff partly cut off at BOTTOM edge like image 1. 16:9 widescreen original Japanese animation drawing, flat two tone colors, very thin crisp outline, clean graphic inked shapes, pure emerald green flat background to edges. No extra items, no tail, no lighting, no text.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v279/keys/passing78.png"
+}

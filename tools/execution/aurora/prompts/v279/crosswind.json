@@ -1,0 +1,11 @@
+{
+  "name": "v279/crosswind",
+  "references": [
+    "assets/character/execution/dawn/v266/keys/spread.png",
+    "design/character/v002.png"
+  ],
+  "prompt": "Precise on-register cleanup of an anime cel, my original character. Image 1 is the original animation drawing, keep and TRACE its exact pose, crop, facial shape and ALL proportions. Model sheet image 2 only for costume, NOT for positioning. The task is to correct the thin silver piping over the high-necked black bodice and the line on her lower face. On the black blouse there are TWO thin uninterrupted silver seams crossing over the bust to form a simple clean X, just like the bust in the reference sheet. One line starts at the right point of the shoulder mantle. No extra lines, no little triangle or diamond at the crossing. Keep the separate diamond ornaments on the collar and at the waist. Make her closed mouth readable, a slight, very small, thin dusky line. Her eyes calm, focused and gently serious; no smile, no frown, no raised eyebrows. Correct thin vertical pupils, keep her distant gaze. Other shapes, foreground hand, raised crystal, wrists, elbows, hair and flowing cloth MUST remain in precisely the same positions as image 1, no reframing. Dark thin sharp elegant ink lines, simple clear cream black and pale lavender cel blocks. No effect. Solid emerald green background right to the edges, 16:9 animation cel, no text.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v279/keys/crosswind.png"
+}

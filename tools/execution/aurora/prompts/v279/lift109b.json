@@ -1,0 +1,10 @@
+{
+  "name": "v279/lift109b",
+  "references": [
+    "assets/character/execution/dawn/v279/keys/lift109.png"
+  ],
+  "prompt": "My single animation cel needs a small hand correction. Trace the input image exactly (100% registration, no zoom). ONLY correct her empty LEFT hand partly visible behind the hair near the LOWER LEFT CORNER. Show the back of a delicate graceful feminine hand with the wrist hidden behind the hair and four natural slender fingers fanning towards bottom left. A small foreshortened thumb on its far side. Draw elegant slim fingers with negative spaces between tips. The tip of a thin strand of hair occludes the hand a little. No cut-off or fused fingers. The visible fingers and bottom edge must be separated by green. The knot emblem on the shoulder below her hair should be half hidden UNDER the hair. No changes to the rest of the image, leave all of the hair's arcs, pose, horns, colors, right hand and the violet crystal unchanged. As in original keep the exact 16:9 crop. Professional Japanese animation cel with thin crisp outlines, no effects, solid flat emerald green background.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v279/keys/lift109b.png"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "v278/fly111",
+  "references": [
+    ".godot/lord/aurora/look/current2.png",
+    "assets/character/execution/dawn/v273/keys/turn110.png"
+  ],
+  "prompt": "This is an in-between cel cleanup for my original animation. TRACE image ONE exactly at 16:9. Only the first image for pose placement and crop. Match the elegant sharpness and clean line of reference TWO. Clean the blurred hand and align the right arm to hold one purple slender handle, 4 bent fingers curved around it. The right arm is fully stretched to SCREEN RIGHT and a single gold-edged violet four-point star guard follows the closed hand like image 2. Pale thin lavender crystal blade continues off the right edge, four point star hole and straight diagonal split. Keep the hair exactly at the first reference's height with distinct long curved tapering tips curling across the left arm. Restore that left wrist in a simple white cuff BEHIND the turning hair. Only the fingertips of the empty left hand visible near lower left under the hair. Five fingers. No smudges. Correct woven spiral ivory and black hair ornament, a smaller matching knot on the one shoulder cape and silver diamond buckle at lower back, one pale loop ahoge, two striped lilac horns, preserve exact proportions and the size and position of the girl from the FIRST image. Flat crisp Japanese anime cel blocks on pure solid emerald green edge to edge. No tail, no effects, no gradient, no title. Sharp elegant selective ivory linework.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v278/keys/fly111.png"
+}

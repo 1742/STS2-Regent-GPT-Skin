@@ -1,0 +1,11 @@
+{
+  "name": "v278/fly113",
+  "references": [
+    ".godot/lord/aurora/look/current10.png",
+    "assets/character/execution/dawn/v271/keys/fold112.png"
+  ],
+  "prompt": "Re-ink a SINGLE 16:9 green background frame of my original cel animation exactly matching the FIRST input image, which is a registration sheet. Second input is a neighboring frame only for the quality and costume. Retain ALL of the first's positions. Precision tracing. Especially keep the graceful long strands of pale hair lifting in the wind to left, high above the left arm but the very tips still just cover the fingers, the highest peak of the hair at the height of her ears. Crisp thin outlines like professional anime. Restore her empty left hand with slender delicate splayed fingers and lowered white cuff to screen left. Keep the two upcurving striped horns with loop of hair, the small black and cream spiral flower ornament twice (left ear and small mantle) and the silver diamond on the narrow belt. Right arm fully straight reaching screen right, the right hand in a fist wrapped firmly around a single violet handle with gold end near the white cuff and one four-point gold-rimmed violet star guard followed by a four point star hole and slim pale lilac crystal blade going off screen with two precise diagonal splits. Cuff and hand clearly separate. Boots not yet in frame. Preserve layered black and white skirt edges, folds and pale four pointed star in the inner skirt. One simple silver orbital curve following the folds of dark fabric. Clean sharp premium Japanese 2D animation drawing. Simple hard-edged cel shadows. Original uninterrupted unshaded flat emerald green background. No tail, extra pieces, light or effects.",
+  "transparent_background": false,
+  "mode": "Built-in ImageGen",
+  "output": "assets/character/execution/dawn/v278/keys/fly113.png"
+}
