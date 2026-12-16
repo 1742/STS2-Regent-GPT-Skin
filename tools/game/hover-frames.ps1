@@ -1,12 +1,13 @@
+$ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
-$root="$PSScriptRoot/../../assets/character/expressions/cards"
-mkdir "$root/game" -Force|Out-Null
+$root="$PSScriptRoot/../../assets/expressions/hand/v003"
+New-Item -ItemType Directory -Path "$root/export" -Force | Out-Null
 function c($hex){[Drawing.ColorTranslator]::FromHtml("#$hex")}
 function pen($hex,$w){[Drawing.Pen]::new((c $hex),$w)}
 function brush($hex){[Drawing.SolidBrush]::new((c $hex))}
 function poly([int[]]$v){for($j=0;$j -lt $v.Length;$j+=2){[Drawing.Point]::new($v[$j],$v[($j+1)])}}
 function star($x,$y,$r,$col){$g.TranslateTransform($x,$y);$g.ScaleTransform($r,$r);$g.FillPolygon((brush $col),[Drawing.Point[]](poly 0,-10,2,-2,7,0,2,2,0,10,-2,2,-7,0,-2,-2));$g.ResetTransform()}
-foreach($file in Get-ChildItem "$root/v00[123]/*.png" | Where-Object BaseName -ne overview){
+foreach($file in Get-ChildItem "$root/source/*.png"){
 $name=$file.BaseName
 $src=[Drawing.Image]::FromFile($file.FullName)
 $t=switch($name){starry{'BBAAFF'} divine{'FFF4BA'} dark{'AE61FF'} default{'FFD58A'}}
@@ -24,5 +25,5 @@ star 52 343 3 $t;star 84 352 1 'FFF4CF';star 468 352 1 'FFE2AB';star 228 48 1 'F
 foreach($q in @(@(124,97,1),@(130,139,0.45),@(153,83,0.5),@(99,206,0.7))){star $q[0] $q[1] $q[2] 'FFE9B3'}
 $g.FillEllipse((brush '14132C'),615,19,82,82)
 
-$m.Save("$root/game/$name.png");$g.Dispose();$m.Dispose();$src.Dispose()
+$m.Save("$root/export/$name.png");$g.Dispose();$m.Dispose();$src.Dispose()
 }

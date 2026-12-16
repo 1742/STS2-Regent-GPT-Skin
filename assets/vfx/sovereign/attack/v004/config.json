@@ -1,0 +1,18 @@
+{
+  "effect": "vfx.sovereign.attack.v004",
+  "inputs": [],
+  "tools": [
+    "mod/Blades.cs",
+    "tools/game/blade-frames.mjs",
+    "tools/vfx/sovereign/aoe.js",
+    "tools/vfx/blade-attack.mjs",
+    "tools/vfx/sovereign/float.js",
+    "tools/vfx/sovereign/growth.js",
+    "tools/vfx/sovereign/orbit.js",
+    "tools/vfx/shared/impact.js",
+    "tools/vfx/celestial/rift.js"
+  ],
+  "preview": [
+    "design/vfx/sovereign/attack/rift.mp4"
+  ]
+}

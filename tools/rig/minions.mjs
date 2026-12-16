@@ -1,10 +1,11 @@
+import {character,rigBase,motionDir} from '../rig/paths.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {orb} from '../vfx/orrery-orb.mjs';
 const alternateHigh=process.argv.includes('--v048');
 const alternate=alternateHigh||process.argv.includes('--v047');
 const [mode,...args]=process.argv.slice(2).filter(arg=>arg!=='--v047'&&arg!=='--v048');
-const {S,C,loadImage,Path2D,renderer,root,base,sk,idle,bone,texture}=await import(alternate?'./tune-rig.mjs':'./open-arm-rig.mjs');
+const {S,C,loadImage,Path2D,renderer,base,sk,idle,bone,texture}=await import(alternate?'./tune-rig.mjs':'./open-arm-rig.mjs');
 if(alternate)assert.equal(mode,alternateHigh?'high':'snap');
 assert(['snap','wave','point','high'].includes(mode));
 const high=mode==='high',snap=mode==='snap',point=high||mode==='point';
@@ -14,13 +15,13 @@ fs.mkdirSync(tmp,{recursive:true});
 async function pointTexture(path){
  const atlas=await texture(path),ctx=atlas.getContext('2d');
  // The forward reach exposes the waist. Keep the full repaired bodice.
- const repaired=await loadImage(root+'v027/export/regent-study.png');
+ const repaired=await loadImage(rigBase(motionDir(false,'death'))+'.png');
  ctx.drawImage(repaired,155,890,258,450,155,890,258,450);
  return atlas;
 }
 const {raster}=await renderer(base,sk,C,point&&!alternateHigh?pointTexture:texture,.5,true,[1240,1632,648,1572]);
 const c=C(640,816),g=c.getContext('2d'),pi=Math.PI;
-const hands=snap?await Promise.all(['pinch','release'].map(n=>loadImage(root+'v007/parts/'+n+'.png'))):[];
+const hands=snap?await Promise.all(['pinch','release'].map(n=>loadImage(character+'shared/command/v007/parts/'+n+'.png'))):[];
 const xy=n=>[344+bone(n).worldX/2,786-bone(n).worldY/2];
 function curve(t,...k){
  for(let i=2;i<k.length;i+=2)if(t<k[i]){

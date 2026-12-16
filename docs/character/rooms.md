@@ -1,0 +1,34 @@
+# 房间姿势与遗物手势
+
+[人物制作手册](README.md) · [房间与手势演示](../../design/character/index.html#rooms) · [房间构建](../../tools/game/rooms.ps1) · [游戏接入](../../mod/RoomSkin.cs)
+
+房间沿用游戏原来的直接子节点和多人布局。按房间名、父节点类型及角色识别储君，换入当前外观的骨架，按原横向缩放符号处理镜像。重复加入场景时检查 `gpt_room` 标记，避免二次绑定。交互框、投票、购买和回合结算仍交给游戏。
+
+## 商店
+
+[双外观演示](../../design/character/rooms/merchant.mp4) · [托肘姿势](../../assets/character/lord/merchant/v002/source/thinking.png) · [生成器](../../tools/game/shop.mjs)
+
+使用托肘抚颏站姿，手中没有星象仪。取各自战斗待机骨架与死亡补画，另绘弯曲手臂。Astra 的抚颏侧沿用金边紫袖、流苏与白色宽袖口，托肘侧的袖口开口按水平前臂重绘。保持两套 `relaxed_loop` 相同，24 秒内轻抚下颏两次。商店结束游戏时 `die` 短暂停顿后淡出。
+
+运行时绑定 `NMerchantCharacter` 下的 `SpineSprite`，缩放 0.324，位置为零。Lord 由构建脚本直接生成。Astra 读 [v004 导出](../../assets/character/astra/merchant/v004/export/)，改图后按顺序重建并检查同步动作。
+
+```powershell
+node tools/game/shop.mjs --merchant-v004
+node tools/rig/compare-merchant.mjs
+```
+
+## 篝火
+
+[双外观演示](../../design/character/rooms/rest-site.mp4) · [Lord 原稿](../../assets/character/lord/rest-site/v001/source/rest.png) · [Astra 原稿](../../assets/character/astra/rest-site/v002/source/rest.png) · [动画生成器](../../tools/game/rest.mjs)
+
+两套共用坐在岩石上伸手取暖的姿势。眨眼贴图按各自眼形制作，呼吸、发梢与手部共用 8 秒循环。绑定 `NRestSiteCharacter` 下的 `SpineSprite2`，缩放 0.9，偏移 (±18,182)。按幕选择 `overgrowth_loop`、`hive_loop`、`glory_loop`，分别用黄绿、金黄、青蓝火光。保留 `_tracks/light_on` 与 `_tracks/light_off`，行动结束时火光须消失。
+
+执行 `node tools/rig/compare-rest.mjs` 生成两套图集、同步预览并更新 Astra 导出。进入实际房间后检查左右站位、坐姿与地面接触、点击区域、气泡和行动耗尽的变暗效果。
+
+## 手势
+
+[Lord](../../design/character/lord/hands.png) · [Astra](../../design/character/astra/hands.png)
+
+四种手势的资源键为 `point`、`rock`、`paper` 和 `scissors`。Lord 的 [手部原图](../../assets/character/lord/hands/v003/source/source.png) 由 [hands-v003.mjs](../../tools/game/hands-v003.mjs) 做腕部定位，拼接象牙白翻袖、紫袖与结徽。单独执行脚本会更新 Lord 定稿导出和预览，打包时直接写入临时目录。Astra 的 [v004 四张成品](../../assets/character/astra/hands/v004/export/) 是独立输入，需保留。
+
+`RoomSkin.cs` 只替换储君手部纹理的读取，按本机外观切换。离线节点检查覆盖指向、抓取和猜拳。真实联机仍需验证多名储君同时出现、双方外观不同、前后排切换时的手部归属。

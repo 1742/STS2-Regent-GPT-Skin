@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const req=createRequire(import.meta.url),{createCanvas}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const out=process.argv[2],scale=.875,w=1792,h=1120,c=createCanvas(w,h),g=c.getContext('2d');
-const draw=req('../vfx/meteor-v010.js')(g,null,null,req('../vfx/orbit-v008.js').orbitGeometry,
- ctx=>req('../vfx/crystal-v016.js')(ctx,true,req('../vfx/crush-v019.js')),
- {clock:t=>t,illuminate:req('../vfx/light-v015.js')},true);
+const draw=req('../vfx/meteor/meteor.js')(g,null,null,req('../vfx/meteor/orbit.js').orbitGeometry,
+ ctx=>req('../vfx/meteor/crystal.js')(ctx,true,req('../vfx/meteor/shatter.js')),
+ {clock:t=>t,illuminate:req('../vfx/meteor/light.js')},true);
 const lines=[];
 let bytes=0;
 for(const far of [false,true]){

@@ -8,7 +8,7 @@ const tmp=alternate?'.godot/v046-awaken/':'.godot/v032-awaken/';
 fs.mkdirSync(tmp,{recursive:true});
 const {raster}=await renderer(base,sk,C,texture,.5,true,[1580,1780,790,1620]);
 const W=1280,H=960,c=C(W,H),g=c.getContext('2d'),wc=C(W,H),wg=wc.getContext('2d');
-const palm=await loadImage(root+(alternate?'v041':'v021')+'/parts/far_hand.png');
+const palm=await loadImage(root+'parts/far_hand.png');
 const tau=2*Math.PI,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,u)=>a+(b-a)*u;
 function ease(x){x=clamp(x);return x*x*(3-2*x)}
 function curve(t,...k){

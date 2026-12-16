@@ -2,14 +2,13 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
-import './landing-study.js';
-import {puppet,joints as blend,original} from './landing-motion.mjs';
+import './dragon/arena.js';
+import {puppet,joints as blend,original} from './dragon/motion.mjs';
 const req=createRequire(import.meta.url),{createCanvas,loadImage,Path2D}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const version=['v011','v010','v009','v008','v006','v005'].find(v=>process.argv.includes('--'+v)) || 'v004';
-const lowCrouch=version==='v005'||version==='v006',keys=lowCrouch?JSON.parse(fs.readFileSync('tools/vfx/landing-v005.json')):original;
+const lowCrouch=false,keys=original;
 const joints=(a,b,q)=>blend(a,b,q,0,keys);
-const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe',dir='assets/vfx/crash-landing/'+version+'/';
-const [bg,human]=await Promise.all(['arena','poses'].map(n=>loadImage('assets/vfx/strike/v007/'+n+'.png')));
+const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe',dir='build/vfx/crash-landing/';
+const [bg,human]=await Promise.all(['arena','poses'].map(n=>loadImage('assets/vfx/shared/arena/v001/export/'+n+'.png')));
 const alternate=process.argv.includes('--alternate');
 let casterPoses=human;
 if(alternate){
@@ -20,14 +19,14 @@ if(alternate){
   poses.drawImage(frame,i%10*352,Math.floor(i/10)*450,352,450);
  }
 }
-const fissures=version==='v011',varied=fissures||version==='v010',crystals=varied||version==='v009',sourceDir=crystals?dir+'../v008/':dir;
-fs.mkdirSync(dir,{recursive:true});
-const dragon=await Promise.all((version!=='v004'?['source/03.png','source/04.png','source/06.png']:['../v003/source/03.png','../v003/source/04.png','source/06.png']).map(async(f,i)=>puppet(createCanvas,await loadImage(sourceDir+f),i,keys)));
+const fissures=true,varied=true,crystals=true;
+const sourceDir='assets/vfx/crash-landing/v011/source/';
+const dragon=await Promise.all(['03.png','04.png','06.png'].map(async(f,i)=>puppet(createCanvas,await loadImage(sourceDir+f),i,keys)));
 const c=createCanvas(1280,720),g=c.getContext('2d'),cl=x=>Math.min(1,Math.max(0,x)),r=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-cl(x))**3,S=x=>cl(x)**2*(3-2*cl(x)),rand=i=>(Math.sin(i*31.17+2)*43758.5%1+1)%1;
 function at(x,y,a,o,f){if(o<=0)return;g.save();g.translate(x,y);g.rotate(a);g.globalAlpha*=cl(o);f();g.restore()}
 function path(p){g.beginPath();for(const [x,y] of p)g.lineTo(x,y);g.closePath()}
 function fill(p,k){path(p);g.fillStyle=k;g.fill()}
-const {cloud,ground}=req('./paint-v011.js')({g,at,fill,r,out,rand});
+const {cloud,ground}=req('./meteor/paint.js')({g,at,fill,r,out,rand});
 // Use the same wide facets, fracture and bouncing caps as the single meteor.
 // Local y=32 is the ground seam. Keep the inner fans low between the two feet.
 // The right fan in local space faces the centre for both mirrored contacts.
@@ -37,7 +36,7 @@ function fanAt(x,y,angle,opacity,draw){
  g.save();g.translate(0,32);g.scale(.64,.52);g.translate(0,-32);
  at(x,y,angle,opacity,draw);g.restore()
 }
-const crystalBurst=crystals && req('./crystal-v016.js')({g,at:fanAt,fill,r,out,rand},true,req('./crush-v019.js')).crystalBurst;
+const crystalBurst=crystals && req('./meteor/crystal.js')({g,at:fanAt,fill,r,out,rand},true,req('./meteor/shatter.js')).crystalBurst;
 // Local negative X points away from the space between the feet.
 // Root, height, lean, width, rise delay, travel multiplier, fracture age.
 // Stagger the breaks independently while both ground seams strike together.
@@ -59,10 +58,10 @@ const profiles=[
   [101,48,69,17,46,1.06,105]
  ]
 ];
-const sprays=varied && profiles.map((contactPlates,i)=>req('./crystal-v016.js')({
+const sprays=varied && profiles.map((contactPlates,i)=>req('./meteor/crystal.js')({
  g,at:fanAt,fill,r,out,contactPlates,chipReach:i?1.19:.88,
  rand:n=>rand(n+137+i*311)
-},true,req('./crush-v019.js')).crystalBurst);
+},true,req('./meteor/shatter.js')).crystalBurst);
 function footCrystals(u,x,side){
  if(u<0||u>810)return;
  const sy=side<0 ? .86 : .78;
@@ -259,33 +258,15 @@ if(game>=0){
  fs.writeFileSync(dest+(alternate?'/caster.tsv':'/landing.tsv'),rows.join('\n')+'\n');
  process.exit(0)
 }
-if(version!=='v004'){frame(535);fs.writeFileSync(dir+'low.png',c.toBuffer('image/png'))}
-if(crystals){
- for(const ms of (fissures?[300,400,600,800,1200,1400,1600]:[300,350,400,483,600,800])){
-  frame(ms);fs.writeFileSync(dir+ms+'.png',c.toBuffer('image/png'))
- }
-}
-if(version==='v006'){
- const prev=await loadImage(dir+'../v005/low.png');
- const pair=createCanvas(1080,864),ctx=pair.getContext('2d');
- for(const [i,img] of [prev,c].entries())ctx.drawImage(img,200,54,1080,432,0,i*432,1080,432);
- fs.writeFileSync(dir+'compare.png',pair.toBuffer('image/png'));
-}
+fs.mkdirSync(dir,{recursive:true});
 if(process.argv.includes('--stills')){
  const sheet=createCanvas(1200,1440),s=sheet.getContext('2d');
  [0,245,300,411,450,535,820,890,915,984,1090,1430].forEach((t,i)=>{frame(t);s.drawImage(c,0,50,1280,512,i%2*600,Math.floor(i/2)*240,600,240)});
- fs.writeFileSync('.godot/landing-check.jpg',sheet.toBuffer('image/jpeg'));
+ fs.writeFileSync(dir+'check.jpg',sheet.toBuffer('image/jpeg'));
 }else{
  const enc=spawn(ff,['-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','60','-i','pipe:0','-an','-vcodec','libx264','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart',dir+'preview.mp4'],{stdio:['pipe','ignore','inherit']});
  const done=once(enc,'close');
  for(let i=0;i<156;i++){frame((i-18)*1000/60);if(!enc.stdin.write(Buffer.from(c.data())))await once(enc.stdin,'drain')}
  enc.stdin.end();if((await done)[0])throw Error('video encode');
  if(spawnSync(ff,['-loglevel','error','-y','-i',dir+'preview.mp4','-filter_complex','crop=1240:488:20:52,setpts=2*PTS,fps=30,scale=806:-2,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer','-loop','0',dir+'preview.gif'],{stdio:'inherit'}).status)throw Error('GIF encode')
- if(crystals){
-  // Synchronize by video time, including the identical 300 ms lead-in.
-  const crop=fissures?'crop=896:234:384:304':'crop=816:332:464:170';
-  const view='[0:v]'+crop+'[a];[1:v]'+crop+'[b];[a][b]vstack,setpts=2*PTS,fps=30,scale=680:-2,split[c][d];[c]palettegen=stats_mode=diff[p];[d][p]paletteuse=dither=bayer';
-  const clip=f=>['-ss','0.45','-t',fissures?'1.8':'1.05','-i',f];
-  if(spawnSync(ff,['-loglevel','error','-y',...clip(dir+(fissures?'../v010/preview.mp4':varied?'../v009/preview.mp4':'../v008/preview.mp4')),...clip(dir+'preview.mp4'),'-filter_complex',view,'-loop','0',dir+'compare.gif'],{stdio:'inherit'}).status)throw Error('comparison encode')
- }
 }

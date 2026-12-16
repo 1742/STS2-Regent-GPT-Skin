@@ -11,6 +11,8 @@ $project="$work/modern"
 New-Item -ItemType Directory -Force $out,"$project/gpt_regent" | Out-Null
 Push-Location $root
 try {
+    & $ExecutionPython -B tools/cards/export.py
+    if($LASTEXITCODE){throw 'Card art export failed'}
     node tools/game/execution.mjs --hd
     if($LASTEXITCODE){throw 'Execution export failed'}
     & $ExecutionPython -B tools/game/lord.py
@@ -78,7 +80,7 @@ if($LASTEXITCODE){throw 'Alternate battle rig failed'}
 foreach($pair in @('merchant/v004:shop','rest-site/v002:rest')){
     $src,$room=$pair.Split(':')
     New-Item -ItemType Directory -Force "$alt/$room" | Out-Null
-    Copy-Item "$root/assets/character/$src/export/$room.*" "$alt/$room"
+    Copy-Item "$root/assets/character/astra/$src/export/$room.*" "$alt/$room"
 }
 Push-Location $root
 try {
@@ -87,19 +89,19 @@ try {
     node tools/vfx/landing-preview.mjs --v011 --game $alt --alternate
     if($LASTEXITCODE){throw 'Alternate caster frames failed'}
 } finally { Pop-Location }
+node "$PSScriptRoot/select-animated.cjs" "$project"
+if($LASTEXITCODE){throw 'Character select export failed'}
 & "$PSScriptRoot/rooms.ps1" -Project $project -Godot $Godot
 # Keep the original Regent resource paths so the native top bar and map load the skin.
-$ui="$root/design/ui/v001/selected"
+$ui="$root/assets/ui/map-avatar/v001/export"
 New-Item -ItemType Directory -Force "$project/images/ui/top_panel","$project/images/packed/map/icons" | Out-Null
 Copy-Item "$ui/character_icon_regent.png","$ui/character_icon_regent_outline.png" "$project/images/ui/top_panel"
 Copy-Item "$ui/map_marker_regent.png" "$project/images/packed/map/icons"
-node "$PSScriptRoot/select-animated.cjs" "$project"
-if($LASTEXITCODE){throw 'Character select export failed'}
 $inline="$project/gpt_regent/inline"
 New-Item -ItemType Directory -Force $inline | Out-Null
-Copy-Item "$root/design/ui/inline/v001/energy.png","$root/design/ui/inline/v001/star.png" $inline
+Copy-Item "$root/assets/ui/inline/v001/export/energy.png","$root/assets/ui/inline/v001/export/star.png" $inline
 & $Godot --headless --path $project --import
 if($LASTEXITCODE){throw 'Import failed'}
-$result=& $Godot --headless --path $project --quit-after 3 --script pack.gd -- "$out/GPTRegent.pck"
+$result=& $Godot --headless --path $project --log-file "$work/pack.log" --quit-after 3 --script pack.gd -- "$out/GPTRegent.pck"
 if($LASTEXITCODE -or !($result -match 'GPTRegent packed')){throw 'Pack failed'}
 Get-ChildItem $out

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>储君 · 人物与动作</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171725;color:#f2edf7;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1120px,92%);margin:3rem auto 6rem}a{color:#ebc992;text-underline-offset:.25em}
+header,nav,.row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #51485d;padding-bottom:1rem}
+header span,small{font:600 .82rem/1.7 system-ui;letter-spacing:.14em;color:#d0b48d}nav a{text-decoration:none;padding:.35rem .5rem}
+h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:500;letter-spacing:.09em;line-height:1.4}h1{font-size:clamp(1.65rem,4vw,2.4rem);margin:.8rem 0 .3rem}
+h2{font-size:1.5rem;margin:3.7rem 0 1rem;border-top:1px solid #51485d;padding-top:1rem}
+p,figcaption{color:#cbc2d7;margin:.4rem 0 1rem}figcaption{font-size:.93rem;margin:.5rem 0 0}
+.stage{display:grid;grid-template-columns:1fr minmax(15rem,30%);gap:1.3rem;margin:1.8rem 0}
+.screen{background:#262636;aspect-ratio:1.45;display:grid;align-content:center;border-radius:8px;overflow:hidden}
+img,video{display:block;width:100%;height:auto;border-radius:7px}.screen video{height:100%;max-height:53vh;object-fit:contain}
+.actions,.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.grid{gap:1.5rem}figure{margin:0}
+button,select{font:inherit;color:inherit;background:#29293e;border:1px solid #51485d;border-radius:6px;cursor:pointer;padding:.55rem}
+button:hover,select:hover{border-color:#dfbd90}button[aria-pressed=true]{background:#f0d299;color:#27202d;border-color:#f0d299}
+#motion{font-size:1.3rem;margin:.6rem 0}.row{justify-content:space-between;margin-top:.9rem;font-size:.9rem}
+.compact img{height:16rem;object-fit:contain;background:#29293e}
+@media(max-width:800px){main{margin-top:1.3rem}.stage,.grid{grid-template-columns:1fr}.actions{grid-template-columns:repeat(5,1fr)}button{font-size:.9rem;padding:.5rem 0}.screen{aspect-ratio:auto}.screen video{height:auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main>
+  <header><span>GPT REGENT　 /　 CHARACTERS</span><nav>
+    <a href="#battle">战斗</a><a href="#outfits">服装</a><a href="#rooms">房间与手势</a><a href="#shared">白龙与星象仪</a>
+  </nav></header>
+  <h1 id="battle">储君 · 人物与动作</h1>
+  <p>画面左侧为黑白原装 Lord，右侧为紫白礼装 Astra。可按方向键切换动作。</p>
+  <section class="stage">
+    <div><div class="screen"><video id="player" src="astra/idle.mp4" muted playsinline controls loop preload="metadata"></video></div>
+      <div class="row"><a id="solo" href="lord/idle.gif">查看 Lord 单人原片</a>
+      <label>速度 <select id="speed"><option value=".25">¼ ×</option><option value=".5">½ ×</option><option value="1" selected>原速</option></select></label></div>
+    </div>
+    <div><div class="actions" aria-label="动作选择"></div><div aria-live="polite"><div id="motion"></div><p id="note"></p></div></div>
+  </section>
+  <h2 id="outfits">服装与战斗母稿</h2>
+  <div class="grid">
+    <figure><a href="astra/design.png"><img loading="lazy" src="astra/design.png" alt="紫白礼装设定"></a><figcaption>Astra · 紫白礼装　<a href="../../assets/character/astra/battle/v017/source/idle.png">战斗原画</a></figcaption></figure>
+    <figure><a href="lord/design.png"><img loading="lazy" src="lord/design.png" alt="黑白原装设定"></a><figcaption>Lord · 黑白原装　<a href="../../assets/character/lord/battle/v016/source/idle.png">战斗原画</a></figcaption></figure>
+  </div>
+  <h2 id="rooms">商店、篝火与遗物手势</h2>
+  <div class="grid">
+    <figure><video controls muted playsinline loop preload="metadata" src="rooms/merchant.mp4"></video><figcaption>商店 · 托肘抚颏</figcaption></figure>
+    <figure><video controls muted playsinline loop preload="metadata" src="rooms/rest-site.mp4"></video><figcaption>篝火 · 坐姿取暖</figcaption></figure>
+    <figure><img loading="lazy" src="lord/hands.png" alt="黑白装手势"><figcaption>Lord · 指向与猜拳</figcaption></figure>
+    <figure><img loading="lazy" src="astra/hands.png" alt="紫白装手势"><figcaption>Astra · 指向与猜拳</figcaption></figure>
+  </div>
+  <h2 id="shared">白龙与掌心星象仪</h2>
+  <div class="grid compact">
+    <figure><a href="../../assets/character/shared/dragon/v012/source/white-dragon.png"><img loading="lazy" src="../../assets/character/shared/dragon/v012/source/white-dragon.png" alt="白龙定稿"></a><figcaption>白龙 · 点击查看设定原图</figcaption></figure>
+    <figure><img loading="lazy" src="orrery/detail.gif" alt="星象仪八环运动"><figcaption>八环 · 两主六辅　<a href="orrery/idle.gif">查看掌心比例</a></figcaption></figure>
+  </div>
+  <h2>制作资料</h2>
+  <nav><a href="../../docs/character/README.md">人物制作手册</a><a href="references/expression.png">《望月星逸》神态参考</a><a href="references/inspiration.jpg">形象参考</a></nav>
+</main>
+<script>
+const actions=[
+ ['idle','待机','托掌观星','观察脚底和开衩，呼吸、衣摆、长发和尾巴应自然错开。'],
+ ['hurt','受击','尾摆回弹','胸肩先退，尾尖随后甩出。完全格挡时不触发。'],
+ ['death','死亡','悬浮消散','双脚离地后衣发下垂，星环先解体，人物化作光尘。'],
+ ['attack','攻击','握掌碎星','空闲手收紧时星核收束。单体、群体和多段共用一次动作。'],
+ ['guard','防御','翻掌立盾','手腕外翻，掌面朝前。留意白袖边与五指的分离。'],
+ ['skill','技能','双手调星','双手围合后打开，让掌心与星象仪中心对齐。'],
+ ['power','能力','展臂觉醒','双臂展开时检查肩、腰与腋下补画。虚空形态另有无翼序列。'],
+ ['command','号令','响指召令','手抬至肩侧后由捏合换为弹开。另一只手继续托星。'],
+ ['dispatch','仆从','前指遣使','食指抬至胸前，袖口让开指尖轮廓，三个仆从动作共用。'],
+ ['sweep','君王之剑','收臂拂袖','并指随手臂向低处拂出，短暂缩短前臂投影。']
+];
+const player=document.querySelector('#player'),speed=document.querySelector('#speed');
+const panel=document.querySelector('.actions');
+function show(index){
+ const [id,label,title,note]=actions[index];
+ if(!player.src.endsWith('/'+id+'.mp4'))player.src='astra/'+id+'.mp4';
+ document.querySelector('#solo').href='lord/'+id+(index<2?'.gif':'.mp4');
+ document.querySelector('#motion').textContent=title;
+ document.querySelector('#note').textContent=note;
+ [...panel.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ player.defaultPlaybackRate=player.playbackRate=Number(speed.value);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)player.play().catch(()=>{});
+}
+actions.forEach(([,label],i)=>{
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>show(i);
+ b.onkeydown=event=>{
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[event.key];
+  if(!step)return;
+  event.preventDefault();
+  const next=panel.children[(i+step+actions.length)%actions.length];next.focus();next.click();
+ };
+ panel.appendChild(b);
+});
+speed.onchange=()=>player.defaultPlaybackRate=player.playbackRate=Number(speed.value);
+show(0);
+</script>
+</html>

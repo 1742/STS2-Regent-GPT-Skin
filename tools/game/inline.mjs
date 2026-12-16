@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {createCanvas}=require('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const paint=require('../../design/ui/counters/v002/draw.js');
-const out=new URL('../../design/ui/inline/v001/',import.meta.url);
+const paint=require('./celestial-ui.cjs');
+const out=new URL('../../assets/ui/inline/v001/export/',import.meta.url);
+fs.mkdirSync(out,{recursive:true});
 const preview=createCanvas(440,180),p=preview.getContext('2d');
 p.fillStyle='#3c3541';p.fillRect(0,0,440,180);
 for(const [i,name] of ['energy','star'].entries()){
@@ -27,4 +28,6 @@ for(const [i,name] of ['energy','star'].entries()){
  fs.writeFileSync(new URL(name+'.png',out),icon.toBuffer('image/png'));
  p.drawImage(tile,20+i*220,30,120,120);p.drawImage(icon,166+i*220,78);
 }
-fs.writeFileSync(new URL('preview.png',out),preview.toBuffer('image/png'));
+const design=new URL('../../design/ui/',import.meta.url);
+fs.mkdirSync(design,{recursive:true});
+fs.writeFileSync(new URL('inline.png',design),preview.toBuffer('image/png'));

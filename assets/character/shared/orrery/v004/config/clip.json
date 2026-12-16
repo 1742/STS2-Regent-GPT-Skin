@@ -1,0 +1,11 @@
+{
+  "start": 0,
+  "count": 480,
+  "fps": 20,
+  "anchor": [
+    84,
+    84
+  ],
+  "rings": 8,
+  "primary": 2
+}

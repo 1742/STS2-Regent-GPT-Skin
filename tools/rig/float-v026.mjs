@@ -1,3 +1,4 @@
+import {rigBase,rigDir,motionDir} from '../rig/paths.mjs';
 // Scheme C. Sample the selected idle and hurt, then key the release in bone space.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -8,8 +9,8 @@ import {orb} from '../vfx/orrery-orb.mjs';
 import {prepare} from './float-parts.mjs';
 const {createCanvas:C,loadImage}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const regalia=process.argv.includes('--v042');
-const repair=process.argv.includes('--v027'),version=regalia?'v042':repair?'v027':'v026';
-const base='assets/character/rig/'+(regalia?'v041':'v023')+'/export/regent-study',tmp='.godot/'+version+'-death/',out=process.env.GPT_FRAME_DIR||'assets/character/rig/'+version+'/';
+const repair=true,version=regalia?'v042':'v027';
+const base=rigBase(rigDir(regalia)),tmp='.godot/'+version+'-death/',out=process.env.GPT_FRAME_DIR||motionDir(regalia,'death');
 for(const p of [tmp,out+'preview',out+'export'])fs.mkdirSync(p,{recursive:true});
 const read=e=>fs.readFileSync(base+'.'+e,'utf8'),json=JSON.parse(read('json'));
 const fixed=out+'export/regent-study';

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const req=createRequire(import.meta.url),{createCanvas}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const dir=process.argv[2],c=createCanvas(1024,896),g=c.getContext('2d');
-const fx=req('../vfx/pulse-v001.js')(g,null,null,createCanvas,true),rows=[];
+const fx=req('../vfx/celestial/pulse.js')(g,null,null,createCanvas,true),rows=[];
 function frame(id,paint){
  g.save();g.translate(512,448);paint();g.restore();
  const rgba=c.data();let l=c.width,r=-1,t=c.height,b=-1;
@@ -29,7 +29,7 @@ frame(600,()=>{g.rotate(-.36);fx.ray('#fffdf4',0,0,238,6);fx.ray('#fffdf4',0,0,6
 frame(601,()=>fx.glow(0,0,382,102,'#ffebc4',.34));
 frame(602,()=>{g.rotate(-.36);fx.glow(0,0,89,19,'#ffdb84',.5);fx.ray('#fffdf4',0,0,72,2);fx.ray('#fffdf4',0,0,2,13)});
 // One sweep of the magnetic axis, sampled at three jet intensities.
-const pulsar=req('../vfx/pulse-v001.js')(g,null,null,createCanvas,true,req('../vfx/radiate-v001.js'));
+const pulsar=req('../vfx/celestial/pulse.js')(g,null,null,createCanvas,true,req('../vfx/celestial/pulsar.js'));
 for(let level=0;level<3;level++)for(let i=0;i<40;i++)
  frame(700+level*40+i,()=>pulsar.sun(i*2*Math.PI/(40*.0067),96,1,level/2));
 fs.writeFileSync(dir+'/pulse.tsv',rows.join('\n')+'\n');

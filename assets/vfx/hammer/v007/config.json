@@ -1,0 +1,18 @@
+{
+  "effect": "vfx.hammer.v007",
+  "inputs": [
+    "assets/vfx/hammer/v007/source/concepts.png"
+  ],
+  "tools": [
+    "mod/Hammer.cs",
+    "tools/game/hammer.mjs",
+    "tools/vfx/hammer/strike.js",
+    "tools/vfx/hammer/stone.js",
+    "tools/vfx/hammer/swing.js",
+    "tools/vfx/shared/impact.js"
+  ],
+  "preview": [
+    "design/vfx/hammer/near.mp4",
+    "design/vfx/hammer/far.mp4"
+  ]
+}

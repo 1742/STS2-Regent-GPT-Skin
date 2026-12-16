@@ -1,0 +1,10 @@
+{
+  "renderer": "minions snap --v047",
+  "start": 30,
+  "count": 57,
+  "fps": 50,
+  "anchor": [
+    344,
+    784
+  ]
+}

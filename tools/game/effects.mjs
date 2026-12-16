@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
-import {effects} from '../vfx/effects.mjs';
+import {effects} from '../vfx/shared/guard.mjs';
 const {createCanvas}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const out=process.argv[2];
 // 60 Hz transparent layers in preview units. Only the trajectory depends on

@@ -1,0 +1,20 @@
+{
+  "effect": "vfx.crash-landing.v011",
+  "inputs": [
+    "assets/vfx/crash-landing/v011/source/03.png",
+    "assets/vfx/crash-landing/v011/source/04.png",
+    "assets/vfx/crash-landing/v011/source/06.png"
+  ],
+  "tools": [
+    "mod/Landing.cs",
+    "tools/vfx/meteor/shatter.js",
+    "tools/vfx/meteor/crystal.js",
+    "tools/vfx/dragon/motion.mjs",
+    "tools/vfx/landing-preview.mjs",
+    "tools/vfx/dragon/arena.js",
+    "tools/vfx/meteor/paint.js"
+  ],
+  "preview": [
+    "design/vfx/crash-landing/preview.mp4"
+  ]
+}

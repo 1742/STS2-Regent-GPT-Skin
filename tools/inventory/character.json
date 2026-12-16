@@ -1,0 +1,426 @@
+{
+  "version": "0.2.67",
+  "groups": [
+    {
+      "id": "character.shared",
+      "build": [
+        ".godot/rig-analysis/package.json",
+        ".godot/rig-analysis/package-lock.json",
+        ".godot/rig-analysis/node_modules/**/*"
+      ],
+      "source": [
+        "design/character/references/expression.png",
+        "design/character/references/inspiration.jpg"
+      ],
+      "tools": [
+        "mod/BattleEffects.cs",
+        "mod/Motions.cs",
+        "mod/Skin.cs",
+        "tools/game/atlas.mjs",
+        "tools/game/build.ps1",
+        "tools/game/motions.mjs",
+        "tools/game/pack.gd",
+        "tools/game/rooms.ps1",
+        "tools/rig/crush-hand.mjs",
+        "tools/rig/mesh.mjs",
+        "tools/rig/open-arm-rig.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/regalia-sleeve.mjs",
+        "tools/rig/tune-rig.mjs",
+        "tools/rig/paths.mjs",
+        "tools/rig/claude-idle.mjs",
+        "tools/rig/rebuild.py"
+      ],
+      "preview": [
+        "design/character/index.html"
+      ],
+      "notes": "两套动作、房间和特效使用公共工具。Node 依赖装在 .godot/rig-analysis，需保留到迁出或验证重装。首次完整重建不能启用 -ReuseSheets，Astra 迫降在 motions.mjs 之后读刚生成的 40 到 65 号攻击帧。"
+    },
+    {
+      "id": "character.lord.battle",
+      "build": [
+        "assets/character/lord/rig/v023/idle/export/regent-study.json",
+        "assets/character/lord/rig/v023/idle/export/regent-study.atlas",
+        "assets/character/lord/rig/v023/idle/export/regent-study.png",
+        "assets/character/lord/rig/v023/export/regent-study.json",
+        "assets/character/lord/rig/v023/export/regent-study.atlas",
+        "assets/character/lord/rig/v023/export/regent-study.png",
+        "assets/character/lord/motions/death/v027/export/regent-study.json",
+        "assets/character/lord/motions/death/v027/export/regent-study.atlas",
+        "assets/character/lord/motions/death/v027/export/regent-study.png",
+        "assets/character/lord/rig/v023/export/regent-study.spine-json",
+        "assets/character/lord/rig/v023/parts/*.png",
+        "assets/character/lord/rig/v023/idle/parts/far_hand.png",
+        "assets/character/lord/motions/death/v027/config/clip.json"
+      ],
+      "source": [
+        "design/character/lord/design.png",
+        "assets/character/lord/battle/v016/source/idle.png",
+        "assets/character/lord/rig/v023/idle/parts/*.png",
+        "assets/character/lord/rig/v023/idle/export/regent-study.*",
+        "assets/character/lord/motions/death/v027/parts/*.png",
+        "assets/character/lord/motions/death/v027/export/regent-study.spine-json"
+      ],
+      "tools": [
+        "tools/rig/build-v017.mjs",
+        "tools/rig/death-v026.mjs",
+        "tools/rig/float-parts.mjs",
+        "tools/rig/float-regalia.mjs",
+        "tools/rig/float-v026.mjs",
+        "tools/rig/hurt-v022.mjs",
+        "tools/rig/mesh.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/v019.mjs",
+        "tools/rig/v040.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/lord/idle.gif",
+        "design/character/lord/hurt.gif",
+        "design/character/lord/death.mp4"
+      ],
+      "selected": {
+        "battle": "v016",
+        "idle": "v021",
+        "hurt": "v023",
+        "death": "v027"
+      },
+      "notes": "v023 同时包含待机和受击。v021 和 v027 提供其他动作、商店使用的骨骼和补画。"
+    },
+    {
+      "id": "character.astra.battle",
+      "build": [
+        "assets/character/astra/rig/v041/export/regent-study.json",
+        "assets/character/astra/rig/v041/export/regent-study.atlas",
+        "assets/character/astra/rig/v041/export/regent-study.png",
+        "assets/character/astra/motions/death/v042/export/regent-study.json",
+        "assets/character/astra/motions/death/v042/export/regent-study.atlas",
+        "assets/character/astra/motions/death/v042/export/regent-study.png",
+        "assets/character/astra/rig/v041/export/regent-study.spine-json",
+        "assets/character/astra/rig/v041/parts/*.png",
+        "assets/character/astra/motions/death/v042/config/clip.json"
+      ],
+      "source": [
+        "design/character/astra/design.png",
+        "assets/character/astra/battle/v017/source/idle.png",
+        "assets/character/astra/rig/v041/idle/parts/*.png",
+        "assets/character/astra/rig/v041/idle/export/regent-study.*",
+        "assets/character/astra/motions/death/v042/parts/*.png",
+        "assets/character/astra/motions/death/v042/export/regent-study.spine-json"
+      ],
+      "tools": [
+        "tools/rig/build-v017.mjs",
+        "tools/rig/death-v026.mjs",
+        "tools/rig/float-parts.mjs",
+        "tools/rig/float-regalia.mjs",
+        "tools/rig/float-v026.mjs",
+        "tools/rig/hurt-v041.mjs",
+        "tools/rig/mesh.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/v019.mjs",
+        "tools/rig/v040.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/astra/idle.mp4",
+        "design/character/astra/hurt.mp4",
+        "design/character/astra/death.mp4"
+      ],
+      "selected": {
+        "battle": "v017",
+        "idle": "v040",
+        "hurt": "v041",
+        "death": "v042"
+      },
+      "notes": "v041 的受击曲线来自 v023，v042 补画用于施放、仆从与商店。v040 也供 Astra 处决导出使用。"
+    },
+    {
+      "id": "character.motion.attack",
+      "build": [
+        "assets/character/lord/motions/attack/v028/config/clip.json",
+        "assets/character/astra/motions/attack/v043/config/clip.json"
+      ],
+      "source": [
+        "assets/character/astra/motions/attack/v043/export/*.zip"
+      ],
+      "tools": [
+        "tools/rig/crush-hand.mjs",
+        "tools/rig/crush-v028.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/regalia-sleeve.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/lord/attack.mp4",
+        "design/character/astra/attack.mp4"
+      ],
+      "selected": {
+        "lord": "v028",
+        "astra": "v043"
+      },
+      "notes": "动作从骨架和脚本生成，预览视频不参与打包。"
+    },
+    {
+      "id": "character.motion.guard",
+      "build": [
+        "assets/character/lord/motions/guard/v029/config/clip.json",
+        "assets/character/astra/motions/guard/v044/config/clip.json"
+      ],
+      "source": [
+        "assets/character/astra/motions/guard/v044/export/*.zip"
+      ],
+      "tools": [
+        "tools/rig/guard-hand-v030.mjs",
+        "tools/rig/guard-v029.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/regalia-sleeve.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/lord/guard.mp4",
+        "design/character/astra/guard.mp4"
+      ],
+      "selected": {
+        "lord": "v029",
+        "astra": "v044"
+      },
+      "notes": "动作从骨架和脚本生成，预览视频不参与打包。"
+    },
+    {
+      "id": "character.motion.skill",
+      "build": [
+        "assets/character/lord/motions/skill/v031/config/clip.json",
+        "assets/character/astra/motions/skill/v045/config/clip.json"
+      ],
+      "source": [
+        "assets/character/astra/motions/skill/v045/export/*.zip"
+      ],
+      "tools": [
+        "tools/rig/raster.mjs",
+        "tools/rig/regalia-sleeve.mjs",
+        "tools/rig/tune-rig.mjs",
+        "tools/rig/tune-v031.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/lord/skill.mp4",
+        "design/character/astra/skill.mp4"
+      ],
+      "selected": {
+        "lord": "v031",
+        "astra": "v045"
+      },
+      "notes": "动作从骨架和脚本生成，预览视频不参与打包。"
+    },
+    {
+      "id": "character.motion.power",
+      "build": [
+        "assets/character/lord/motions/power/v032/config/clip.json",
+        "assets/character/astra/motions/power/v046/config/clip.json"
+      ],
+      "source": [
+        "assets/character/astra/motions/power/v046/export/*.zip"
+      ],
+      "tools": [
+        "tools/rig/awaken-v032.mjs",
+        "tools/rig/open-arm-rig.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/regalia-sleeve.mjs",
+        "tools/rig/tune-rig.mjs",
+        "tools/rig/wings-v032.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/lord/power.mp4",
+        "design/character/astra/power.mp4"
+      ],
+      "selected": {
+        "lord": "v032",
+        "astra": "v046"
+      },
+      "notes": "有翼和无翼两套序列都由同一脚本生成。"
+    },
+    {
+      "id": "character.motion.command",
+      "build": [
+        "assets/character/shared/command/v007/parts/pinch.png",
+        "assets/character/shared/command/v007/parts/release.png",
+        "assets/character/lord/motions/command/v033/config/clip.json",
+        "assets/character/astra/motions/command/v047/config/clip.json"
+      ],
+      "source": [
+        "assets/character/astra/motions/command/v047/export/*.zip"
+      ],
+      "tools": [
+        "tools/rig/minions.mjs",
+        "tools/rig/open-arm-rig.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/regalia-sleeve.mjs",
+        "tools/rig/tune-rig.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/lord/command.mp4",
+        "design/character/astra/command.mp4"
+      ],
+      "selected": {
+        "lord": "v033",
+        "astra": "v047"
+      },
+      "notes": "两套响指共用 v007 手型，minions.mjs 使用 snap 参数。"
+    },
+    {
+      "id": "character.motion.dispatch",
+      "build": [
+        "assets/character/lord/motions/dispatch/v036/config/clip.json",
+        "assets/character/astra/motions/dispatch/v048/config/clip.json"
+      ],
+      "source": [
+        "assets/character/astra/motions/dispatch/v048/export/*.zip"
+      ],
+      "tools": [
+        "tools/rig/minions.mjs",
+        "tools/rig/open-arm-rig.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/regalia-sleeve.mjs",
+        "tools/rig/tune-rig.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/lord/dispatch.mp4",
+        "design/character/astra/dispatch.mp4"
+      ],
+      "selected": {
+        "lord": "v036",
+        "astra": "v048"
+      },
+      "notes": "minions.mjs 使用 high 参数。"
+    },
+    {
+      "id": "character.motion.sweep",
+      "build": [
+        "assets/character/lord/motions/sweep/v039/config/clip.json",
+        "assets/character/astra/motions/sweep/v049/config/clip.json"
+      ],
+      "source": [
+        "assets/character/astra/motions/sweep/v049/export/*.zip"
+      ],
+      "tools": [
+        "tools/rig/open-arm-rig.mjs",
+        "tools/rig/raster.mjs",
+        "tools/rig/regalia-sleeve.mjs",
+        "tools/rig/sweep-v037.mjs",
+        "tools/rig/tune-rig.mjs",
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/lord/sweep.mp4",
+        "design/character/astra/sweep.mp4"
+      ],
+      "selected": {
+        "lord": "v039",
+        "astra": "v049"
+      },
+      "notes": "两套均使用 --straight。"
+    },
+    {
+      "id": "character.orrery.v004",
+      "build": [
+        "assets/character/shared/orrery/v004/config/clip.json"
+      ],
+      "source": [],
+      "tools": [
+        "tools/vfx/orrery-orb.mjs"
+      ],
+      "preview": [
+        "design/character/orrery/idle.gif",
+        "design/character/orrery/detail.gif"
+      ],
+      "notes": "两套外观共享八环星象仪。动画使用八环两主六辅，每秒 20 帧，共 480 帧。"
+    },
+    {
+      "id": "character.merchant",
+      "build": [
+        "assets/character/astra/merchant/v004/export/shop.*"
+      ],
+      "source": [
+        "assets/character/lord/merchant/v002/source/thinking.png"
+      ],
+      "tools": [
+        "mod/RoomSkin.cs",
+        "tools/game/shop.mjs",
+        "tools/rig/compare-merchant.mjs"
+      ],
+      "preview": [
+        "design/character/rooms/merchant.mp4"
+      ],
+      "selected": {
+        "lord": "v002",
+        "astra": "v004"
+      },
+      "notes": "Lord 由骨架直接生成。Astra 从 v041 拆件及 v042 补画生成，制作参数 --merchant-v004。"
+    },
+    {
+      "id": "character.rest-site",
+      "build": [
+        "assets/character/lord/rest-site/v001/source/rest.png",
+        "assets/character/astra/rest-site/v002/export/rest.*"
+      ],
+      "source": [
+        "assets/character/astra/rest-site/v002/source/rest.png"
+      ],
+      "tools": [
+        "mod/RoomSkin.cs",
+        "tools/game/rest.mjs",
+        "tools/rig/compare-rest.mjs"
+      ],
+      "preview": [
+        "design/character/rooms/rest-site.mp4"
+      ],
+      "selected": {
+        "lord": "v001",
+        "astra": "v002"
+      }
+    },
+    {
+      "id": "character.hands",
+      "build": [
+        "assets/character/lord/hands/v003/source/source.png",
+        "assets/character/astra/hands/v004/export/point.png",
+        "assets/character/astra/hands/v004/export/paper.png",
+        "assets/character/astra/hands/v004/export/rock.png",
+        "assets/character/astra/hands/v004/export/scissors.png"
+      ],
+      "source": [
+        "assets/character/lord/hands/v003/export/point.png",
+        "assets/character/lord/hands/v003/export/paper.png",
+        "assets/character/lord/hands/v003/export/rock.png",
+        "assets/character/lord/hands/v003/export/scissors.png"
+      ],
+      "tools": [
+        "mod/RoomSkin.cs",
+        "tools/game/hands-v003.mjs",
+        "tools/vector/knot.path"
+      ],
+      "preview": [
+        "design/character/lord/hands.png",
+        "design/character/astra/hands.png"
+      ],
+      "selected": {
+        "lord": "v003",
+        "astra": "v004"
+      },
+      "notes": "v003 使用原画和结徽导出四张手势。v004 是独立手绘成品，须保留四张透明图。"
+    },
+    {
+      "id": "character.dragon.v012",
+      "build": [],
+      "source": [
+        "assets/character/shared/dragon/v012/source/white-dragon.png"
+      ],
+      "tools": [],
+      "preview": []
+    }
+  ],
+  "notes": "人物两套定稿与共享资产。build 为打包所需，本地制作源和可再次生成的导出另记在 source，代表性演示按 preview 分组。"
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两座王城 · GPT 储君</title>
+<link rel="stylesheet" href="../ui/gallery.css">
+<style></style>
+</head><body><main>
+<nav><a href="../index.html">储君 · 设计总览</a><a href="../select/index.html" aria-current="page">选人</a><a href="../ui/index.html">界面</a><a href="../expressions/index.html">悬停</a><a href="../../docs/select/README.md">制作手册 ↗</a></nav>
+<h1>两座王城</h1><p>切换场景，观察远景、人物动作和外观过场。</p>
+<div class="controls">
+<button aria-pressed="true" data-src="transition">外观切换</button>
+<button aria-pressed="false" data-src="select">Astra · 王城露台</button>
+<button aria-pressed="false" data-src="sanctuary">Lord · 日蚀圣所</button>
+</div>
+<figure><video controls muted loop playsinline preload="auto" src="transition.mp4"></video>
+<figcaption id="caption">实机过场　深靛色淡出 0.20 秒，淡入 0.32 秒。点击视频可播放。</figcaption></figure>
+<h2>原画与分层</h2>
+<div class="grid">
+<figure><a href="../../assets/select/astra/v021/source/astra-terrace.png"><img alt="王城露台原画" src="../../assets/select/astra/v021/source/astra-terrace.png"></a><figcaption>王城露台 · 扶栏手固定，发尾和袖口随风。</figcaption></figure>
+<figure><a href="parts-preview.png"><img alt="日蚀圣所八图层与静止拼合" src="parts-preview.png"></a><figcaption>日蚀圣所 · 两束长发和后裙分别遮挡身体与尾巴。</figcaption></figure>
+</div>
+<script>
+const film=document.querySelector('video'), caption=document.querySelector('#caption');
+const tips={transition:caption.textContent,select:'实机选人　灯火沿街转弯，掠月的薄云与夜灯错时出现。',sanctuary:'场景预览　六秒一次悬浮，倒影沿水线衰减。'};
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b===button);
+ film.src=button.dataset.src+'.mp4';
+ caption.textContent=tips[button.dataset.src];
+ film.play().catch(()=>{});
+};
+</script>
+</main></body></html>

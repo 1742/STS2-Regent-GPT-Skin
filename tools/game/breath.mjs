@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const req=createRequire(import.meta.url),{createCanvas,loadImage}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const dir=process.argv[2],src='assets/vfx/dragon-breath/v001/',scale=.75;
+const dir=process.argv[2],src='assets/vfx/dragon-breath/v007/parts/',scale=.75;
 const c=createCanvas(1200,864),g=c.getContext('2d'),rows=[];
-const draw=req('../vfx/dragon-breath-v001.js')(g,null,null,await loadImage(src+'dragon.png'),await loadImage(src+'fire.png'),createCanvas,
- (ctx,img)=>req('../vfx/dragon-breath-v002.js')(ctx,img,true),1.95,ctx=>req('../vfx/dragon-breath-v006.js')(ctx,true));
+const draw=req('../vfx/dragon/breath.js')(g,null,null,await loadImage(src+'dragon.png'),await loadImage(src+'fire.png'),createCanvas,
+ (ctx,img)=>req('../vfx/dragon/neck.js')(ctx,img,true),1.95,ctx=>req('../vfx/dragon/embers.js')(ctx,true));
 // Only transparent battle layers. Leave the live caster, scene lighting and HUD to the game.
 for(const far of [false,true])for(const layer of ['field','flash','caster']){
  if(far&&layer==='caster')continue;

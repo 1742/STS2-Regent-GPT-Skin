@@ -1,0 +1,10 @@
+{
+  "renderer": "minions high --v048",
+  "start": 30,
+  "count": 40,
+  "fps": 50,
+  "anchor": [
+    344,
+    784
+  ]
+}

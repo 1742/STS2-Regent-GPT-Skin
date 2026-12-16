@@ -1,3 +1,4 @@
+import {rigDir} from '../rig/paths.mjs';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {drawHand} from '../rig/crush-hand.mjs';
@@ -7,10 +8,10 @@ const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)(root+'/.god
 const alternate=process.argv.includes('--alternate');
 const folder=alternate?'gpt_regent/alternate':'gpt_regent';
 fs.mkdirSync(project+'/'+folder,{recursive:true});
-const rig=root+'/assets/character/rig/'+(alternate?'v041':'v023')+'/';
+const rig=root+'/'+rigDir(alternate);
 const data=JSON.parse(fs.readFileSync(rig+'export/regent-study.spine-json','utf8'));
 const {idle_loop,hurt}=data.animations;
-if(!idle_loop||!hurt)throw Error('Expected v023');
+if(!idle_loop||!hurt)throw Error('Expected idle_loop and hurt');
 data.bones.push({name:'orb_anchor',parent:'far_hand',x:60,y:38});
 for(const [name,channels] of Object.entries(hurt.bones)){
     const rest=idle_loop.bones[name]??={};

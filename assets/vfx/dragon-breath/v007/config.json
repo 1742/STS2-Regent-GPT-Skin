@@ -1,0 +1,20 @@
+{
+  "effect": "vfx.dragon-breath.v007",
+  "inputs": [
+    "assets/vfx/dragon-breath/v007/parts/dragon.png",
+    "assets/vfx/dragon-breath/v007/parts/fire.png"
+  ],
+  "tools": [
+    "mod/Breath.cs",
+    "tools/game/breath.mjs",
+    "tools/vfx/meteor/crystal.js",
+    "tools/vfx/dragon/breath.js",
+    "tools/vfx/dragon/neck.js",
+    "tools/vfx/dragon/embers.js",
+    "tools/vfx/meteor/paint.js"
+  ],
+  "preview": [
+    "design/vfx/dragon-breath/near.mp4",
+    "design/vfx/dragon-breath/far.mp4"
+  ]
+}

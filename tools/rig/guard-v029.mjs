@@ -1,3 +1,4 @@
+import {actionRig,rigBase} from '../rig/paths.mjs';
 import {fitSleeve} from './regalia-sleeve.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -9,7 +10,7 @@ import {paintGuardHand} from './guard-hand-v030.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const refined=process.argv.includes('--v030');
 const alternate=process.argv.includes('--v044');
-const base='assets/character/rig/'+(alternate?'v041':'v021')+'/export/regent-study';
+const base=rigBase(actionRig(alternate));
 const tmp=alternate?'.godot/v044-guard/':refined?'.godot/v030-guard/':'.godot/v029-guard/';
 fs.mkdirSync(tmp,{recursive:true});
 const atlas=new S.TextureAtlas(fs.readFileSync(base+'.atlas','utf8'));

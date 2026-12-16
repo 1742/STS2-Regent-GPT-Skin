@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const req=createRequire(import.meta.url),{createCanvas,loadImage}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const dir=process.argv[2],rows=[],c=createCanvas(1152,1024),g=c.getContext('2d');
-const {moon,beam,contact,glow,glint}=req('../vfx/lunar-v001.js')(g,null,null,null,true,true);
+const {moon,beam,contact,glow,glint}=req('../vfx/celestial/lunar.js')(g,null,null,null,true,true);
 function save(id,paint,x=448,y=512){
  g.resetTransform();g.clearRect(0,0,c.width,c.height);g.save();g.translate(x,y);paint();g.restore();
  const data=c.data();let l=c.width,r=-1,t=c.height,b=-1;
@@ -32,6 +32,6 @@ for(let j=0;j<3;j++)for(let i=0;i<25;i++)
 save(300,()=>glow(0,0,160,160,'#ffffff',1));
 save(301,()=>{glow(0,0,40,40,'#dbc6ff',1);glint(0,0,10,'#ffdc92')});
 // Idle silhouette for the floor projection once the live attack pose returns to Spine.
-const poses=await loadImage('assets/vfx/strike/v007/poses.png');
+const poses=await loadImage('assets/vfx/shared/arena/v001/export/poses.png');
 save(302,()=>g.drawImage(poses,0,0,352,450,-84,-217,176,225));
 fs.writeFileSync(dir+'/lunar.tsv',rows.join('\n')+'\n');

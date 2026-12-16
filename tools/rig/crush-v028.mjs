@@ -1,3 +1,4 @@
+import {actionRig,rigBase} from '../rig/paths.mjs';
 import {fitSleeve} from './regalia-sleeve.mjs';
 import {drawHand} from './crush-hand.mjs';
 import fs from 'node:fs';
@@ -8,7 +9,7 @@ import {renderer} from './raster.mjs';
 import {orb} from '../vfx/orrery-orb.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const alternate=process.argv.includes('--v043');
-const base='assets/character/rig/'+(alternate?'v041':'v021')+'/export/regent-study',tmp=alternate?'.godot/v043-crush/':'.godot/v028-crush/';
+const base=rigBase(actionRig(alternate)),tmp=alternate?'.godot/v043-crush/':'.godot/v028-crush/';
 fs.mkdirSync(tmp,{recursive:true});
 const atlas=new S.TextureAtlas(fs.readFileSync(base+'.atlas','utf8'));
 const data=new S.SkeletonJson(new S.AtlasAttachmentLoader(atlas)).readSkeletonData(JSON.parse(fs.readFileSync(base+'.json')));

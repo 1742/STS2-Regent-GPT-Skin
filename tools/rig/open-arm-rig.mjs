@@ -1,10 +1,11 @@
+import {actionRig,rigBase,motionDir} from '../rig/paths.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import * as S from '../../.godot/rig-analysis/node_modules/@esotericsoftware/spine-core/dist/index.js';
 import {renderer} from './raster.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const root='assets/character/rig/',base=root+'v021/export/regent-study',rep=root+'v027/export/regent-study';
+const root=actionRig(false),base=rigBase(root),rep=rigBase(motionDir(false,'death'));
 
 // Use the repaired bodice and exposed side hair from the same illustration.
 const json=JSON.parse(fs.readFileSync(base+'.json'));

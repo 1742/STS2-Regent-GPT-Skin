@@ -1,0 +1,10 @@
+{
+  "renderer": "guard-v029 --v044",
+  "start": 40,
+  "count": 64,
+  "fps": 50,
+  "anchor": [
+    344,
+    784
+  ]
+}

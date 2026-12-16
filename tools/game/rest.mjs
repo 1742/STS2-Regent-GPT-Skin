@@ -3,11 +3,11 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {mesh} from '../rig/mesh.mjs';
 const root=path.resolve(process.argv[2]||'.'),project=process.argv[3]||root+'/.godot/game-build/modern';
-const version=process.argv.includes('--v002')?'v002':'v001';
+const version=process.argv.includes('--v002')?'astra/rest-site/v002':'lord/rest-site/v001';
 const out=project+'/gpt_regent/rest/';
 fs.mkdirSync(out,{recursive:true});
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const src=await loadImage(root+'/assets/character/rest-site/'+version+'/rest.png');
+const src=await loadImage(root+'/assets/character/'+version+'/source/rest.png');
 const W=src.width,H=src.height,S=W/600;
 const sheet=createCanvas(2*W+48,H+184),ctx=sheet.getContext('2d');
 ctx.drawImage(src,8,8);
@@ -28,7 +28,7 @@ ctx.putImageData(base,8,8);ctx.putImageData(light,W+32,8);
 ctx.save();ctx.translate(8,H+32);ctx.scale(3,3);
 const fill=(d,c)=>{ctx.fillStyle=c;ctx.fill(new Path2D(d))};
 // Closed lids follow the cheek contours, leaving the bangs and brows exposed.
-if(version==='v002'){
+if(version.startsWith('astra/')){
  fill('M15 13 Q31 19 48 28 L48 32 Q39 39 30 33 Q20 27 15 13Z','#f7cebb');
  fill('M56 34 Q64 32 72 37 L69 41 Q62 46 56 43Z','#e9baa9');
  fill('M16 21 Q30 32 46 32 Q32 36 21 27Z','#422b41');

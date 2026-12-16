@@ -1,0 +1,15 @@
+{
+  "gpt_regent/alternate/select.png": "6870812709c9455c70471be257bd8e69cf9655b00b7cb6de1ab53f9880e25923",
+  "gpt_regent/select/body.png": "aece43bf16ff5a59e4176c39e4c5666ce50eef6fb6fc08959e407f367287b095",
+  "gpt_regent/select/hair_left.png": "41e2b353664a3f56b5d19153c5efbbe10c10af7922ff97046291a9591a7d9e54",
+  "gpt_regent/select/hair_right.png": "5ffa1b36d7e10086383bf32f5226ccd3820c86c51dd5fb96ed4d5b6741b5bce2",
+  "gpt_regent/select/legs.png": "e2eba730423a8359c44ee571d1afee8ce8722dad68b2cd31d5daf79d1672d478",
+  "gpt_regent/select/lining.png": "05d8d46b7faf1998c8b8ea89cf0d278d9bd3f6340e4ba82021506bd3cf9fa566",
+  "gpt_regent/select/plate.png": "69c535089aec2958786ed64bbc6743b2e0ee93617c1765a53f20b915e1fa274c",
+  "gpt_regent/select/skirt_left.png": "384617bcbc03817f378034ddb2a3d88b3c9e16ed986a4d3b861d9e60fb334152",
+  "gpt_regent/select/skirt_right.png": "c763bc2bde1c426c3eac48f4201666bb97f985e1f4d63752d8f6e93d7610cf85",
+  "gpt_regent/select/tail.png": "58fed314a3792fbb2f71a95c750ff0d2950dbc6d6c7f4d19656c19c26f360bfd",
+  "images/packed/character_select/char_select_regent.png": "8f920ad91a5ae43107115f6568ba706ebb5b6c0164e135b05451e8cea26e57d8",
+  "images/packed/character_select/char_select_regent_locked.png": "7cdf88c846f7778003fd2f6113b1e3e0babfe04afafa3dd161433a7db6da01e2",
+  "scenes/screens/char_select/char_select_bg_regent.tscn": "34782917ad0e3475dd079b137d52755ad7774e3a6a3129f7a61c64f8790fe97c"
+}

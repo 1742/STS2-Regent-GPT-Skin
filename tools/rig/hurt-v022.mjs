@@ -1,3 +1,4 @@
+import {idleDir,rigDir} from '../rig/paths.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -5,9 +6,9 @@ import * as S from '../../.godot/rig-analysis/node_modules/@esotericsoftware/spi
 import {renderer} from './raster.mjs';
 import {orb} from '../vfx/orrery-orb.mjs';
 const {createCanvas:C,loadImage}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const wide=process.argv.includes('--v023'),version=wide?'v023':'v022';
-const src='assets/character/rig/v021/',dst='assets/character/rig/'+version+'/',tmp='.godot/'+version+'-hurt/';
-for(const d of [dst+'export',dst+'preview',tmp])fs.mkdirSync(d,{recursive:true});
+const wide=true,version='v023';
+const src=idleDir(false),dst=rigDir(false),tmp='.godot/'+version+'-hurt/';
+for(const d of [dst+'export',tmp])fs.mkdirSync(d,{recursive:true});
 fs.cpSync(src+'parts',dst+'parts',{recursive:true,filter:p=>!p.endsWith('.import')});
 const base=dst+'export/regent-study',old=src+'export/regent-study';
 for(const ext of ['.png','.atlas'])fs.copyFileSync(old+ext,base+ext);
@@ -45,6 +46,7 @@ for(const n of ['left_panel','right_panel'])rot(n,[drag,1.8]);
 for(const n of ['left_tip','right_tip'])rot(n,[drag,2.2]);
 json.animations.hurt={bones,slots:{lids:{attachment:[{time:.02,name:'half'},{time:.04,name:'closed'},{time:.14,name:'half'},{time:.22,name:null}]}}};
 for(const ext of ['.json','.spine-json'])fs.writeFileSync(base+ext,JSON.stringify(json));
+if(process.argv.includes('--export-only'))process.exit(0);
 const atlas=new S.TextureAtlas(fs.readFileSync(base+'.atlas','utf8'));
 const data=new S.SkeletonJson(new S.AtlasAttachmentLoader(atlas)).readSkeletonData(json);
 const sk=new S.Skeleton(data),idle=data.findAnimation('idle_loop'),hurt=data.findAnimation('hurt');
@@ -72,14 +74,6 @@ sg.imageSmoothingQuality='high';
 // spans the complete 24-second idle and orrery cycle at 25 fps.
 for(let i=0;i<1200;i+=i<150?1:2){
  const t=8+i/50,age=(i%150-50)/50;
- // Outside the impact the v022 frames are identical.
- if(wide&&(age<=0||age>=.44)){
-  const names=[...(i<150?[i+'.png']:[]),...(i%2===0?['small-'+i/2+'.png']:[])];
-  if(names.every(n=>fs.existsSync('.godot/v022-hurt/'+n))){
-   for(const n of names)fs.copyFileSync('.godot/v022-hurt/'+n,tmp+n);
-   continue;
-  }
- }
  pose(t-.09,age-.09);
  const [x,y]=palm(),cy=y+scale*(-34+1.35*Math.sin(t*Math.PI/2));
  pose(t,age);assert.deepEqual(feet(),fixed);

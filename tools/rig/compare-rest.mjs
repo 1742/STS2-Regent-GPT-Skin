@@ -9,7 +9,7 @@ import {renderer} from './raster.mjs';
 const require=createRequire(import.meta.url);
 const {createCanvas:C,loadImage}=require('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const ff=require.resolve('../../.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe');
-const dir='assets/character/rest-site/v002',preview=dir+'/preview';
+const dir='assets/character/astra/rest-site/v002',preview='design/character/rooms';
 const original='.godot/rest-v001-reference',alternate='.godot/rest-v002-preview';
 for(const [folder,flags] of [[original,[]],[alternate,['--v002']]]){
  assert.equal(spawnSync(process.execPath,['tools/game/rest.mjs','.',folder,...flags],{stdio:'inherit'}).status,0);
@@ -29,7 +29,7 @@ for(const folder of [original+'/gpt_regent/rest',dir+'/export']){
 }
 assert.deepEqual(rigs[0].json.animations,rigs[1].json.animations);
 const w=480,h=624,canvas=C(2*w,h+40),g=canvas.getContext('2d');
-const out=preview+'/compare.mp4',fps=20;
+const out=preview+'/rest-site.mp4',fps=20;
 const proc=spawn(ff,['-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','960x664',
  '-framerate',String(fps),'-i','pipe:0','-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',out],{stdio:['pipe','inherit','inherit']});
 const done=once(proc,'close');
@@ -48,5 +48,5 @@ for(let i=0;i<8*fps;i++){
  if(!proc.stdin.write(Buffer.from(g.getImageData(0,0,canvas.width,canvas.height).data.buffer)))await once(proc.stdin,'drain');
 }
 proc.stdin.end();assert.equal((await done)[0],0);
-const encoded=spawnSync(ff,['-loglevel','error','-y','-i',out,'-filter_complex','fps=12.5,scale=600:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer','-loop','0',preview+'/compare.gif'],{stdio:'inherit'});
+const encoded=spawnSync(ff,['-loglevel','error','-y','-i',out,'-filter_complex','fps=12.5,scale=600:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer','-loop','0',preview+'/rest-site.gif'],{stdio:'inherit'});
 assert.equal(encoded.status,0);

@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const req=createRequire(import.meta.url),{createCanvas,loadImage}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const {brokenStone,starSunder}=req('../vfx/hammer-v005.js'),motion=req('../vfx/hammer-v006.js');
-const parts=brokenStone(await loadImage('assets/vfx/hammer/design/v003/concepts.png'),createCanvas,true);
+const {brokenStone,starSunder}=req('../vfx/hammer/stone.js'),motion=req('../vfx/hammer/swing.js');
+const parts=brokenStone(await loadImage('assets/vfx/hammer/v007/source/concepts.png'),createCanvas,true);
 const dir=process.argv[2],scale=.8,c=createCanvas(1120,672),g=c.getContext('2d'),rows=[];
-const fx=req('../vfx/hammer-v001.js')(g,null,null,createCanvas,ctx=>starSunder(ctx,parts,p=>motion(p,true),true));
+const fx=req('../vfx/hammer/strike.js')(g,null,null,createCanvas,ctx=>starSunder(ctx,parts,p=>motion(p,true),true));
 // Extra margins preserve rising fragments and the far side of the ground wave.
 g.scale(scale,scale);g.translate(0,80);
 function save(id,x,y){

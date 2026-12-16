@@ -1,0 +1,12 @@
+{
+  "effect": "vfx.lunar.v003",
+  "inputs": [],
+  "tools": [
+    "mod/Lunar.cs",
+    "tools/game/lunar.mjs",
+    "tools/vfx/celestial/lunar.js"
+  ],
+  "preview": [
+    "design/vfx/lunar/ring.mp4"
+  ]
+}

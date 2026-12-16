@@ -8,22 +8,46 @@ references
 design/*.png
 design/character/*.png
 design/character/*.jpg
+/design/character/**/*.png
+/design/character/**/*.jpg
+/design/character/**/*.mp4
+/design/character/**/*.gif
+/design/vfx/**/*.mp4
+/design/vfx/**/*.gif
+/design/vfx/**/*.png
+/design/vfx/**/*.jpg
+/design/cards/**/*.jpg
+/design/cards/**/*.png
+/design/expressions/**/*.png
+/design/expressions/**/*.jpg
+/design/expressions/**/*.mp4
+/design/expressions/**/*.gif
 发布展示/*.jpg
 发布展示/战斗特效GIF
 
 # Local research viewer embeds third-party reference textures.
-/design/rig-study.html
+/design/character/rig-study.html
 
-# Keep production assets local. Track only the manifest and Godot exclusion.
-/assets/*
+# Keep binary assets local, including files at newly introduced paths.
+/assets/**
+!/assets/**/
 !/assets/.gdignore
 !/assets/catalog.json
+!/assets/select/*/*/export/parts.json
+!/assets/select/*/*/export/*.gdshader
+!/assets/select/*/*/export/*.gdshaderinc
+!/assets/vfx/**/config.json
+!/assets/character/**/config/clip.json
 
 # Local .NET build outputs
 /mod/bin/
 /mod/obj/
 /bridge/bin/
 /bridge/obj/
+/backups/
+/dist/
+/build/
+__pycache__/
 
 # Local in-game comparison captures linked from docs/09-game.md
 /docs/idle-*.png

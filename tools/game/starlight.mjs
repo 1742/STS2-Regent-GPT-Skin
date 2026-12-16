@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const req=createRequire(import.meta.url),{createCanvas}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const dir=process.argv[2],c=createCanvas(1280,720),g=c.getContext('2d');
-const fx=req('../vfx/starlight-v001.js')(g,null,null,createCanvas,ctx=>req('../vfx/starlight-v002.js')(ctx,true,true,true));
+const fx=req('../vfx/celestial/starlight.js')(g,null,null,createCanvas,ctx=>req('../vfx/celestial/projectile.js')(ctx,true,true,true));
 const frames=[],path=[];
 function save(id,x,y){
  const rgba=c.data();let l=c.width,r=-1,t=c.height,b=-1;

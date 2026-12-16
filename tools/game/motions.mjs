@@ -1,3 +1,4 @@
+import {character,motionDir} from '../rig/paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -7,21 +8,18 @@ const {createCanvas:C,loadImage}=createRequire(import.meta.url)('../../.godot/ri
 const alternate=process.argv.includes('--alternate');
 const out=process.argv[2],root='.godot/game-build/'+(alternate?'alternate-frames/':'motion-frames/');
 fs.mkdirSync(out,{recursive:true});
-// Name, renderer, first frame, count, fps and ground anchor in preview pixels.
-const clips=[
- ['death','death-v026 --v027',18,162,30,442,972],
- ['power','awaken-v032',40,99,50,684,878],
- ['attack','crush-v028',40,69,50],['guard','guard-v029',40,64,50],
- ['skill','tune-v031',40,69,50],['command','minions snap',30,57,50],
- ['dispatch','minions high',30,40,50],['sweep','sweep-v037 --straight',28,45,50],
- ['orb',null,0,480,20,84,84],
- ['powerBody','awaken-v032 --body-only',40,99,50,684,878]
-];
-const versions={death:'v042',attack:'v043',guard:'v044',skill:'v045',power:'v046',powerBody:'v046',command:'v047',dispatch:'v048',sweep:'v049'};
-if(alternate){
- clips.splice(clips.findIndex(c=>c[0]==='orb'),1);
- for(const clip of clips)clip[1]+=' --'+versions[clip[0]];
-}
+// Preserve sheet order across builds. The no-wing pass uses the power timing.
+const config=dir=>JSON.parse(fs.readFileSync(dir+'config/clip.json','utf8'));
+const names=['death','power','attack','guard','skill','command','dispatch','sweep'];
+const sphere=config(character+'shared/orrery/v004/');
+if(!alternate)names.push('orb');
+names.push('powerBody');
+const clips=names.map(name=>{
+ const bare=name==='powerBody';
+ const clip=name==='orb'?sphere:config(motionDir(alternate,bare?'power':name));
+ const command=clip.renderer?clip.renderer+(bare?' --body-only':''):null;
+ return [name,command,clip.start,clip.count,clip.fps,...clip.anchor];
+});
 const file=(name,i)=>root+name+'/'+(name==='death'?'f':'')+i+'.png';
 async function render([name,command,start,count]){
  const dir=root+name+'/';fs.mkdirSync(dir,{recursive:true});
@@ -29,7 +27,7 @@ async function render([name,command,start,count]){
  if(process.argv.includes('--reuse')&&ids.every(i=>fs.existsSync(file(name,i))))return;
  if(!command){
   const c=C(168,168),g=c.getContext('2d');
-  for(const i of ids){g.clearRect(0,0,168,168);g.drawImage(orb(8+i/20,8,2),0,0,168,168);
+  for(const i of ids){g.clearRect(0,0,168,168);g.drawImage(orb(8+i/sphere.fps,sphere.rings,sphere.primary),0,0,168,168);
    fs.writeFileSync(file(name,i),c.toBuffer('image/png'));}
   return;
  }

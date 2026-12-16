@@ -1,0 +1,14 @@
+{
+  "effect": "vfx.rift.v001",
+  "inputs": [],
+  "tools": [
+    "mod/Rift.cs",
+    "tools/game/rift.mjs",
+    "tools/vfx/shared/impact.js",
+    "tools/vfx/celestial/rift.js"
+  ],
+  "preview": [
+    "design/vfx/rift/near.mp4",
+    "design/vfx/rift/far.mp4"
+  ]
+}

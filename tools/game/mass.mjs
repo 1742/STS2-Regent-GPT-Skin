@@ -18,8 +18,8 @@ function save(id,paint,x=448,y=512){
  fs.writeFileSync(dir+'/'+file,tile.toBuffer('image/png'));
  rows.push([0,id,file,l-x,t-y,1,0,tile.width,tile.height].join('\t'));
 }
-const base='assets/vfx/strike/v007/';
-const draw=req('../vfx/supermassive-v001.js')(g,await loadImage(base+'arena.png'),await loadImage(base+'poses.png'),createCanvas,req('../vfx/supermassive-v003.js'));
+const base='assets/vfx/shared/arena/v001/export/';
+const draw=req('../vfx/mass/scene.js')(g,await loadImage(base+'arena.png'),await loadImage(base+'poses.png'),createCanvas,req('../vfx/mass/collapse.js'));
 for(let i=1;i<=71;i++){
  const ms=i*20,rise=1-(1-Math.min(1,Math.max(0,(ms-14)/374)))**3;
  const y=408-(45+(81+68*Math.sqrt(10/24))*.47)*rise;

@@ -4,10 +4,10 @@ import {createRequire} from 'node:module';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const out='assets/vfx/minion/v001/',ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe';
+const out='build/vfx/minion/',ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe';
 fs.mkdirSync(out,{recursive:true});
 const game=process.argv[2]==="--game";
-const bg=game?null:await loadImage('assets/vfx/strike/v007/arena.png'),poses=game?[]:await Promise.all(Array.from({length:40},(_,i)=>loadImage('.godot/game-build/motion-frames/dispatch/'+(30+i)+'.png')));
+const bg=game?null:await loadImage('assets/vfx/shared/arena/v001/export/arena.png'),poses=game?[]:await Promise.all(Array.from({length:40},(_,i)=>loadImage('.godot/game-build/motion-frames/dispatch/'+(30+i)+'.png')));
 const c=createCanvas(1280,720),g=c.getContext('2d'),pi=Math.PI,cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p,ink='#211c38';
 function at(x,y,a,k,fn){if(k<=0)return;g.save();g.translate(x,y);g.rotate(a);g.globalAlpha*=cl(k);fn();g.restore()}
 function path(d,col,edge,w=2){const p=new Path2D(d);g.fillStyle=col;g.fill(p);if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke(p)}return p}
@@ -97,8 +97,8 @@ if(game){
   rows.push([0,i,file,0,0,.5,0,size,size].join('\t'));
  }
  fs.writeFileSync(dir+'/dot.tsv',rows.join('\n')+'\n');
-}else for(const blue of [false,true]){
- const name=blue?'beret':'star';
+}else{
+ const blue=false,name='star';
  const enc=spawn(ff,['-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','60','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',out+name+'.mp4'],{stdio:['pipe','inherit','inherit']});
  const done=once(enc,'close');
  for(const dive of [false,true])for(let i=-18;i<(dive?102:66);i++){

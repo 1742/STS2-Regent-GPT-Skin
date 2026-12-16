@@ -1,0 +1,256 @@
+{
+  "version": "0.2.67",
+  "groups": [
+    {
+      "id": "select.lord",
+      "build": [
+        "assets/select/lord/v014/export/**/*"
+      ],
+      "source": [
+        "assets/select/lord/v014/source/*.png"
+      ],
+      "tools": [
+        "tools/game/select-layers.cjs",
+        "tools/game/select-parts.cjs"
+      ],
+      "preview": [
+        "design/select/sanctuary.mp4",
+        "design/select/sanctuary.gif",
+        "design/select/parts-preview.png"
+      ],
+      "note": "日蚀圣所沿用 v008 空景、v009 A 人物、v010 八件坐标及 v014 悬浮参数。"
+    },
+    {
+      "id": "select.astra",
+      "build": [
+        "assets/select/astra/v021/export/*"
+      ],
+      "source": [
+        "assets/select/astra/v021/source/astra-terrace.png"
+      ],
+      "tools": [],
+      "preview": [
+        "design/select/select.gif",
+        "design/select/select.mp4",
+        "design/select/transition.mp4",
+        "design/select/transition.gif"
+      ],
+      "note": "王城露台包含 v020 拆层和 v021 夜灯、薄云。"
+    },
+    {
+      "id": "select.portrait",
+      "build": [
+        "assets/select/portrait/v002/export/copper.png",
+        "assets/select/portrait/v002/source/portrait.png"
+      ],
+      "source": [
+        "assets/select/portrait/v002/source/palette.png",
+        "assets/select/portrait/v002/source/copper-source.png"
+      ],
+      "tools": [
+        "tools/game/select-portrait.cjs"
+      ],
+      "preview": [],
+      "note": "铜橙头像与锁定轮廓共用 v001 A 的绿底原图。"
+    },
+    {
+      "id": "select.shared",
+      "build": [],
+      "source": [],
+      "tools": [
+        "tools/game/select-animated.cjs",
+        "mod/AppearanceSelect.cs"
+      ],
+      "preview": [
+        "design/select/index.html"
+      ]
+    },
+    {
+      "id": "ui.map-avatar",
+      "build": [
+        "assets/ui/map-avatar/v001/export/*.png"
+      ],
+      "source": [
+        "assets/ui/map-avatar/v001/source/concepts.png"
+      ],
+      "tools": [],
+      "preview": [
+        "design/ui/map-avatar.png"
+      ],
+      "note": "头像 C，地图标记 B。保留三张选定导出。"
+    },
+    {
+      "id": "ui.counters-costs-inline",
+      "build": [
+        "assets/ui/counters/v012/export/game.png",
+        "assets/ui/costs/v003/export/sol.png",
+        "assets/ui/costs/v003/export/luna.png",
+        "assets/ui/inline/v001/export/energy.png",
+        "assets/ui/inline/v001/export/star.png"
+      ],
+      "source": [],
+      "tools": [
+        "tools/game/celestial-ui.cjs",
+        "tools/game/counters.mjs",
+        "tools/game/card-costs.mjs",
+        "tools/game/inline.mjs",
+        "mod/Counters.cs",
+        "mod/CardFrames.cs",
+        "mod/InlineIcons.cs"
+      ],
+      "preview": [
+        "design/ui/inline.png",
+        "design/ui/index.html"
+      ],
+      "note": "计数器、费用和正文小图标共用六瓣星环画法。香槟金牌框使用运行时着色器。"
+    },
+    {
+      "id": "ui.piles",
+      "build": [
+        "assets/ui/piles/v005/export/*.png"
+      ],
+      "source": [
+        "assets/ui/piles/v005/source/battle.png"
+      ],
+      "tools": [
+        "tools/game/piles.mjs",
+        "mod/CombatHud.cs"
+      ],
+      "preview": [
+        "design/ui/battle.png",
+        "design/ui/piles.png"
+      ],
+      "note": "输出八张游戏图。战场底图仅供预览。"
+    },
+    {
+      "id": "expressions.hp",
+      "build": [
+        "assets/expressions/hp/v003/export/*.png"
+      ],
+      "source": [
+        "assets/expressions/hp/v003/source/*.png"
+      ],
+      "tools": [
+        "tools/game/hp-frames.ps1",
+        "mod/HoverFace.cs"
+      ],
+      "preview": [
+        "design/expressions/battle.gif",
+        "design/expressions/detail.png"
+      ],
+      "note": "v002 合图生成四档血量与旋转星系，hand.png 仅供预览。"
+    },
+    {
+      "id": "expressions.hand",
+      "build": [
+        "assets/expressions/hand/v003/export/*.png"
+      ],
+      "source": [
+        "assets/expressions/hand/v003/source/*.png"
+      ],
+      "tools": [
+        "tools/game/hover-frames.ps1",
+        "mod/HoverFace.cs"
+      ],
+      "preview": [
+        "design/expressions/index.html"
+      ],
+      "origins": {
+        "command": "v001",
+        "disdain": "v001",
+        "panic": "v001",
+        "smug": "v001",
+        "joy": "v002",
+        "ponder": "v002",
+        "serene": "v002",
+        "starry": "v002",
+        "dark": "v003",
+        "divine": "v003"
+      },
+      "mapping": {
+        "SovereignBlade": "hp-1",
+        "SeekingEdge": "hp-1",
+        "Tyranny": "disdain",
+        "MonarchsGaze": "disdain",
+        "RoyalGamble": "smug",
+        "Arsenal": "smug",
+        "Charge": "command",
+        "SevenStars": "command",
+        "MeteorShower": "command",
+        "Guards": "panic",
+        "CrashLanding": "panic",
+        "SwordSage": "serene",
+        "TheSmith": "serene",
+        "Monologue": "serene",
+        "DecisionsDecisions": "ponder",
+        "BundleOfJoy": "joy",
+        "BigBang": "starry",
+        "Royalties": "starry",
+        "Radiate": "starry",
+        "Stardust": "starry",
+        "VoidForm": "divine",
+        "TheSealedThrone": "divine",
+        "Genesis": "divine",
+        "LunarBlast": "dark",
+        "DyingStar": "dark",
+        "Supermassive": "dark"
+      }
+    },
+    {
+      "id": "expressions.daily",
+      "build": [
+        "assets/expressions/daily/v005/export/*.png"
+      ],
+      "source": [
+        "assets/expressions/daily/v005/source/*.png"
+      ],
+      "tools": [
+        "tools/game/daily-frames.ps1",
+        "mod/DailyHover.cs"
+      ],
+      "preview": [],
+      "origins": {
+        "mini": "v005",
+        "reasoning": "v002",
+        "context": "v003",
+        "limit-5h": "v003",
+        "cared": "v004",
+        "overworked": "v004",
+        "pelican": "v001",
+        "defense": "v001"
+      }
+    },
+    {
+      "id": "interface.build",
+      "build": [],
+      "source": [],
+      "tools": [
+        "tools/game/build.ps1",
+        "tools/game/pack.gd",
+        "mod/GPTRegent.csproj",
+        "mod/RitsuSettingsPage.cs",
+        "mod/SkinSettings.cs",
+        "tools/inventory/verify-ui.py",
+        "tools/inventory/select-sha256.json"
+      ],
+      "preview": [
+        "design/ui/gallery.css"
+      ]
+    },
+    {
+      "id": "interface.node",
+      "build": [],
+      "source": [],
+      "tools": [
+        ".godot/rig-analysis/package.json",
+        ".godot/rig-analysis/package-lock.json",
+        ".godot/rig-analysis/node_modules/@napi-rs/canvas/**/*",
+        ".godot/rig-analysis/node_modules/@napi-rs/canvas-win32-x64-msvc/**/*",
+        ".godot/rig-analysis/node_modules/gifenc/**/*",
+        ".godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/**/*"
+      ],
+      "preview": [],
+      "note": "选人、界面绘图和拆件使用 Canvas 和 Windows 原生模块。保留共用的 GIF 和 FFmpeg 本机依赖。"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+:root{color-scheme:dark;--gold:#f2d399;--ink:#111324;--line:#35384f;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:var(--ink);color:#f9f5ed}
+*{box-sizing:border-box}
+body{width:min(92%,1500px);margin:40px auto 72px}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+nav,section,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+nav a:first-child{margin-right:auto}
+header p,small,output{color:#b7bed5}
+h1{font:500 clamp(35px,4vw,56px)/1.25 "STZhongsong","SimSun",serif;letter-spacing:.08em;margin:36px 0 0}
+button,select,input{font:inherit;padding:8px 14px;border:1px solid #555972;border-radius:7px;background:#1e2236;color:inherit}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+input{flex:1 0 190px;min-width:0}
+section{padding:14px 0;border-block:1px solid var(--line);background:var(--ink)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:24px 18px;margin-top:24px}
+main img{aspect-ratio:4/3;object-fit:contain;width:100%;display:block;border-radius:5px;margin-bottom:10px;background:#1c2033}
+.framed img{aspect-ratio:480/606}
+strong{color:white;font-weight:550}
+small{display:block}
+dialog{background:var(--ink);color:inherit;border:1px solid #63627b;border-radius:12px;padding:24px;width:min(1160px,96vw)}
+dialog::backdrop{background:#050613e8}
+form{float:right}
+h2{font-size:18px;font-weight:500;margin:8px 0 22px;overflow-wrap:anywhere}
+figure{display:grid;grid-template-columns:1.68fr 1fr;align-items:center;gap:12px;margin:0}
+figure img{width:100%;max-height:65vh;object-fit:contain}
+footer{margin-top:20px;justify-content:space-between}
+@media(max-width:620px){body{margin-top:20px}nav,footer{font-size:14px;gap:8px}figure{display:block}figure img{max-height:32vh}dialog{padding:12px}h2{font-size:15px}footer button{padding:6px 8px}select,button,input{font-size:14px}}

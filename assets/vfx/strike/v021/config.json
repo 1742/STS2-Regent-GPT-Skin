@@ -1,0 +1,18 @@
+{
+  "effect": "vfx.strike.v021",
+  "inputs": [],
+  "tools": [
+    "mod/Meteor.cs",
+    "tools/game/meteor.mjs",
+    "tools/vfx/meteor/shatter.js",
+    "tools/vfx/meteor/crystal.js",
+    "tools/vfx/meteor/light.js",
+    "tools/vfx/meteor/meteor.js",
+    "tools/vfx/meteor/orbit.js",
+    "tools/vfx/meteor/paint.js"
+  ],
+  "preview": [
+    "design/vfx/strike/near.mp4",
+    "design/vfx/strike/far.mp4"
+  ]
+}

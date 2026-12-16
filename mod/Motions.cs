@@ -7,7 +7,7 @@ namespace GPTRegent;
 
 internal sealed class Motions
 {
-    // Explicit overrides match docs/10-card-motion.md, including generated cards.
+    // Explicit overrides match docs/vfx/mapping.md, including generated cards.
     internal static string? Select(CardModel card) => card.GetType().Name switch
     {
         "SovereignBlade"=>"sweep",

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日月与星辉 · GPT 储君</title>
+<link rel="stylesheet" href="../ui/gallery.css">
+<style>.dials{margin-top:24px}.pair,.vortex,.controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.pair img{width:34%}.vortex{display:grid;aspect-ratio:848/382}
+.vortex img{grid-area:1/1;max-width:160px;width:100%}.vortex .spin{animation-duration:18s}
+canvas{display:block;width:100%}input{font:inherit;width:4.4em;background:#101222;color:#fff;border:1px solid #555364;border-radius:5px;padding:4px}
+.controls{padding:0 10px}button{font-size:.9rem}</style>
+</head><body><main>
+<nav><a href="../index.html">储君 · 设计总览</a><a href="../select/index.html">选人</a><a href="../ui/index.html" aria-current="page">界面</a><a href="../expressions/index.html">悬停</a><a href="../../docs/ui/README.md">制作手册 ↗</a></nav>
+<h1>日月与星辉</h1><p>调整能量和星辉数字，查看计数器动画、空值和角标在小尺寸下的区别。</p>
+<div class="grid dials">
+<div class="media">
+<canvas id="dial" width="750" height="420" aria-label="六瓣星环计数器"></canvas>
+<div class="controls">
+<label>能量 <input id="energy" type="number" min="0" max="99" value="3"></label>
+<label>星辉 <input id="stars" type="number" min="0" max="999" value="12"></label>
+<button id="pause">暂停动画</button>
+</div>
+</div>
+<figure>
+<div class="media">
+<div class="pair"><img src="../../assets/ui/costs/v003/export/sol.png" alt="太阳"><img src="../../assets/ui/costs/v003/export/luna.png" alt="月亮"></div>
+<img src="inline.png" alt="正文图标放大与原尺寸对照">
+</div>
+<figcaption>牌面左上使用 Sol 和 Luna。正文使用 24 像素的小图标。</figcaption>
+</figure></div>
+<h2>结束回合与三个牌堆</h2>
+<div class="grid">
+<figure><a href="battle.png"><img src="piles.png" alt="结束回合、抽牌堆、弃牌堆与消耗堆"></a><figcaption>点击查看 720p 布局预览。</figcaption></figure>
+<figure><div class="vortex media"><img class="spin" alt="旋涡" src="../../assets/ui/piles/v005/export/ring.png"><img alt="落入旋涡的卡牌" src="../../assets/ui/piles/v005/export/cards.png"></div><figcaption>消耗堆的外环顺时针旋转，卡片保持静止。</figcaption></figure>
+</div>
+<h2>顶栏头像与地图标记</h2><img src="map-avatar.png" alt="头像和地图标记定稿">
+<script>
+const canvas=document.querySelector('#dial'),ctx=canvas.getContext('2d'),atlas=new Image();
+const energy=document.querySelector('#energy'),stars=document.querySelector('#stars'),button=document.querySelector('#pause');
+let time=0,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(){
+ if(!atlas.naturalWidth)return;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.translate(426,175);ctx.scale(2.8,2.8);
+ function tile(n,r=0){
+  const s=n>=16?18:96;
+  ctx.save();ctx.rotate(r);
+  ctx.drawImage(atlas,(n%16)*128,Math.floor(n/16)*128,128,128,-s/2,-s/2,s,s);
+  ctx.restore();
+ }
+ function dial(small,v){
+  ctx.save();
+  if(small){ctx.translate(-42,36);ctx.scale(.7,.7)}
+  const angle=Math.PI*2*time/(small?-8:12);
+  if(!v)ctx.filter='brightness(55%)';
+  tile(10);tile(small?1:0,angle);tile(small?7:6);tile(small?9:8,angle);
+  if(!small){
+   ctx.save();ctx.rotate(angle);ctx.translate(0,-32);tile(16+Math.floor(time*128/12)%128);ctx.restore();
+  }
+  ctx.restore();
+  function count(value,x,y,size,color){
+   ctx.font='bold '+size+'px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.strokeStyle='#241d37';ctx.lineWidth=3;ctx.strokeText(value,x,y);ctx.fillStyle=color;ctx.fillText(value,x,y);
+  }
+  if(small)count(v,-42,35,v>=100?15:21,v?'#effbff':'#ff9996');
+  else{count(v,-5,-2,v>=10?21:31,v?'#ffda88':'#ff9996');count('/3',13,3,14,'#fffafa')}
+ }
+ dial(false,Math.max(0,Math.min(99,Math.floor(+energy.value||0))));
+ dial(true,Math.max(0,Math.min(999,Math.floor(+stars.value||0))));
+}
+function tick(now){
+ if(paused)return;
+ if(last)time=(time+(now-last)/1000)%24;
+ last=now;paint();requestAnimationFrame(tick);
+}
+function sync(){
+ document.querySelector('.spin').style.animationPlayState=paused?'paused':'running';
+ button.textContent=paused?'继续动画':'暂停动画';
+}
+button.onclick=()=>{paused=!paused;sync();last=0;if(!paused)requestAnimationFrame(tick)};
+energy.oninput=stars.oninput=paint;
+atlas.onload=()=>{paint();sync();if(!paused)requestAnimationFrame(tick)};
+atlas.src='../../assets/ui/counters/v012/export/game.png';
+</script>
+</main></body></html>

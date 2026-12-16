@@ -3,19 +3,15 @@ import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 const req=createRequire(import.meta.url),{createCanvas:C,loadImage}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const legacy=process.argv.includes('--v001'),cut=!legacy&&!process.argv.includes('--plain');
-const fine=cut&&!process.argv.includes('--v002');
-const silver=fine&&!process.argv.includes('--v003');
+const legacy=false,cut=true,fine=true,silver=true,firstArea=false,areaVersion='v003';
 const aoe=process.argv.includes('--aoe');
-const firstArea=process.argv.includes('--aoe-v001');
-const areaVersion=firstArea?'v001':process.argv.includes('--aoe-v002')?'v002':'v003';
-const root='assets/vfx/sovereign/',dir=root+'orbit/v001/',out=aoe?root+'aoe/'+areaVersion+'/':root+'attack/'+(legacy?'v001/':silver?'v004/':fine?'v003/':'v002/');
-fs.mkdirSync(out,{recursive:true});
+const dir='assets/vfx/sovereign/orbit/v002/source/',out='build/vfx/sovereign/'+(aoe?'aoe/':'attack/');
+if(!process.argv.includes('--game'))fs.mkdirSync(out,{recursive:true});
 const list=(n,f)=>Array.from({length:n},(_,i)=>f(i));
-const [bg,small,large,idle,...frames]=process.argv.includes('--game')?[null,null,await loadImage(dir+'sprite-large.png'),null]:await Promise.all(['assets/vfx/strike/v007/arena.png',dir+'sprite.png',dir+'sprite-large.png',dir+'idle0.png',...list(45,i=>'.godot/game-build/motion-frames/sweep/'+(28+i)+'.png')].map(x=>loadImage(x)));
-const c=C(1280,720),g=c.getContext('2d'),orbit=req('./blade-float.js')(g,bg,small,[idle]);
-const rift=cut&&!process.argv.includes('--game')?req('./rift-v001.js')(g,bg,null,C,true):null;
-const tex=req('./blade-growth.js')(C,bg,small,large,[idle])(g).project(1.6);
+const [bg,small,large,idle,...frames]=process.argv.includes('--game')?[null,null,await loadImage(dir+'sprite-large.png'),null]:await Promise.all(['assets/vfx/shared/arena/v001/export/arena.png',dir+'sprite.png',dir+'sprite-large.png',dir+'idle0.png',...list(45,i=>'.godot/game-build/motion-frames/sweep/'+(28+i)+'.png')].map(x=>loadImage(x)));
+const c=C(1280,720),g=c.getContext('2d'),orbit=req('./sovereign/float.js')(g,bg,small,[idle]);
+const rift=cut&&!process.argv.includes('--game')?req('./celestial/rift.js')(g,bg,null,C,true):null;
+const tex=req('./sovereign/growth.js')(C,bg,small,large,[idle])(g).project(1.6);
 const sat=x=>Math.max(0,Math.min(1,x)),s=x=>sat(x)**2*(3-2*sat(x)),lerp=(a,b,u)=>a+(b-a)*u;
 const W='#fffffc',L='#d2b5ff',P='#9260db',G='#fff2d9',X=803,Y=406;
 function poly(p,col,h=g){h.beginPath();for(const [x,y] of p)h.lineTo(x,y);h.closePath();h.fillStyle=col;h.fill()}
@@ -177,12 +173,12 @@ function draw(clock,n){
  g.restore()
 }
 const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe';
-const area=aoe?req('./blade-aoe.js')({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,shard,s,sat,list,firstArea,contact:areaVersion==='v002'}):null;
+const area=aoe?req('./sovereign/aoe.js')({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,shard,s,sat,list,firstArea,contact:areaVersion==='v002'}):null;
 const name=aoe?'dimension':legacy?'attack':cut?'rift':'plain';
 if(process.argv.includes('--game')){
  const {writer}=await import('../game/blade-frames.mjs');
  const dir=process.argv.at(-1),save=writer(dir,C,c,false);
- const art=req('./blade-aoe.js')({C,g,at,poly,glow,star,s,sat,artOnly:true});
+ const art=req('./sovereign/aoe.js')({C,g,at,poly,glow,star,s,sat,artOnly:true});
  for(let i=0;i<=56;i++)save(500+i,0,0,()=>art.draw(.2+i/60));
  save(600,0,0,()=>g.drawImage(art.veil,0,0));
  for(let i=0;i<=43;i++)save(300+i,0,0,()=>impact(i/60,1),X,Y);

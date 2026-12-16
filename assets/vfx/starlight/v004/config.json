@@ -1,0 +1,16 @@
+{
+  "effect": "vfx.starlight.v004",
+  "inputs": [],
+  "tools": [
+    "mod/Starlight.cs",
+    "tools/game/starlight.mjs",
+    "tools/vfx/shared/impact.js",
+    "tools/vfx/celestial/starlight.js",
+    "tools/vfx/celestial/projectile.js"
+  ],
+  "preview": [
+    "design/vfx/starlight/single.mp4",
+    "design/vfx/starlight/triple.mp4",
+    "design/vfx/starlight/quad.mp4"
+  ]
+}

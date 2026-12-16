@@ -1,0 +1,12 @@
+{
+  "effect": "vfx.guard.v004",
+  "inputs": [],
+  "tools": [
+    "mod/BattleEffects.cs",
+    "tools/game/effects.mjs",
+    "tools/vfx/shared/guard.mjs"
+  ],
+  "preview": [
+    "design/vfx/guard/guard.mp4"
+  ]
+}

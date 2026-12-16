@@ -6,20 +6,26 @@ try {
         node "tools/game/$name.mjs" $PWD.Path $Project
         if($LASTEXITCODE){throw "Failed to export $name"}
     }
-    $dest="$Project/gpt_regent/hands"
-    New-Item -ItemType Directory -Force $dest | Out-Null
-    foreach($name in 'point','rock','paper','scissors'){
-        Copy-Item "assets/character/hands/v003/$name.png" "$dest/$name.sheet"
-    }
     $alternate="$Project/gpt_regent/alternate/hands"
     New-Item -ItemType Directory -Force $alternate | Out-Null
     foreach($name in 'point','rock','paper','scissors'){
-        Copy-Item "assets/character/hands/v004/$name.png" "$alternate/$name.sheet"
+        Copy-Item "assets/character/astra/hands/v004/export/$name.png" "$alternate/$name.sheet"
     }
     & $Godot --headless --path $Project --import
     if($LASTEXITCODE){throw 'Texture import failed'}
-    foreach($name in 'regent-study','shop/shop','rest/rest','alternate/regent-study','alternate/shop/shop','alternate/rest/rest'){
+    # Preserve the original Godot IDs from the incremental release, including the terrace atlas.
+    $legacyIds=@{
+        'regent-study'='cmeqw1skngpka'
+        'shop/shop'='bvsqvq8ujhfre'
+        'rest/rest'='4ux4x3t7m1v5'
+        'alternate/select'='q47ctt643ify'
+    }
+    foreach($name in 'regent-study','shop/shop','rest/rest','alternate/regent-study','alternate/shop/shop','alternate/rest/rest','alternate/select'){
         $file="$Project/gpt_regent/$name.png.import"
-        [IO.File]::WriteAllText($file,[IO.File]::ReadAllText($file).Replace('mipmaps/generate=false','mipmaps/generate=true'))
+        $settings=[IO.File]::ReadAllText($file).Replace('mipmaps/generate=false','mipmaps/generate=true')
+        if($legacyIds.ContainsKey($name)){
+            $settings=$settings -replace 'uid="uid://[^"]+"',('uid="uid://'+$legacyIds[$name]+'"')
+        }
+        [IO.File]::WriteAllText($file,$settings)
     }
 } finally {Pop-Location}

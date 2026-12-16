@@ -2,15 +2,15 @@
 const fs=require('fs'),path=require('path');
 const {createCanvas,loadImage}=require('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 async function main(project){
- const design=path.resolve(__dirname,'../../design/select');
+ const design=path.resolve(__dirname,'../../assets/select');
  const icons=path.join(project,'images/packed/character_select');
  const scenes=path.join(project,'scenes/screens/char_select');
  for(const dir of [icons,scenes,path.join(project,'gpt_regent')])fs.mkdirSync(dir,{recursive:true});
 
  const target=path.join(project,'gpt_regent/select');
  fs.mkdirSync(target,{recursive:true});
- const {names,shader:originalShader}=require(design+'/background/v012/layers.cjs')(target,'v014');
- const terrace=path.join(design,'background/v020');
+ const {names,shader:originalShader}=require('./select-layers.cjs')(target);
+ const terrace=path.join(design,'astra/v021/export');
  const [plate,actor]=await Promise.all(['terrace.png','astra.png'].map(file=>loadImage(path.join(terrace,file))));
  const atlas=createCanvas(plate.width*2,plate.height);
  const ctx=atlas.getContext('2d');
@@ -20,7 +20,7 @@ async function main(project){
  fs.mkdirSync(alternate,{recursive:true});
  fs.writeFileSync(path.join(alternate,'select.png'),atlas.toBuffer('image/png'));
  const terraceShader=fs.readFileSync(path.join(terrace,'terrace.gdshaderinc'),'utf8');
- const nightShader=fs.readFileSync(path.join(design,'background/v021/night.gdshaderinc'),'utf8');
+ const nightShader=fs.readFileSync(path.join(terrace,'night.gdshaderinc'),'utf8');
  const shader=originalShader
    .replace('void fragment()',terraceShader+'\n'+nightShader+'\nvoid fragment()')
    .replace('vec2 size=vec2(1672.,941.),p=uv*size;',`if(alternate){
@@ -40,9 +40,9 @@ async function main(project){
    'anchor_right = 1','anchor_bottom = 1','offset_left = -512','offset_top = -256',
    'offset_right = 512','offset_bottom = 256','mouse_filter = 2'];
  fs.writeFileSync(path.join(scenes,'char_select_bg_regent.tscn'),scene.join('\n'));
- fs.copyFileSync(design+'/portrait/v002/copper.png',path.join(icons,'char_select_regent.png'));
+ fs.copyFileSync(design+'/portrait/v002/export/copper.png',path.join(icons,'char_select_regent.png'));
  // The original green plate provides a clean silhouette, including gaps in the hair.
- const a=await loadImage(design+'/portrait/v001/A-source.png');
+ const a=await loadImage(design+'/portrait/v002/source/portrait.png');
  const g=createCanvas(a.width,a.height).getContext('2d');g.drawImage(a,0,0);
  const im=g.getImageData(0,0,a.width,a.height),p=im.data;
  for(let i=0;i<p.length;i+=4){

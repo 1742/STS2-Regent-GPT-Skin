@@ -1,0 +1,910 @@
+{
+  "version": "0.2.67",
+  "groups": [
+    {
+      "id": "cards",
+      "build": [
+        "assets/cards/game/*.small.webp",
+        "assets/cards/game/*.big.webp"
+      ],
+      "tools": [
+        "tools/cards/export.py",
+        "tools/cards/catalog.py",
+        "tools/cards/gallery.py",
+        "tools/cards/frames.py",
+        "mod/Portraits.cs"
+      ],
+      "preview": [
+        "design/cards/index.html",
+        "design/cards/gallery.js",
+        "design/cards/gallery.css",
+        "design/cards/overview.jpg",
+        "design/cards/frames/*.jpg",
+        "design/cards/frames/hand.png"
+      ],
+      "notes": "原画按下方 cards 的 source 选取，导出集中在 game，供 DLL 和处决预览共用。inset 为详情图上边距，单位为像素。"
+    }
+  ],
+  "cards": [
+    {
+      "id": "strike_regent",
+      "name": "打击",
+      "theme": "基础动作",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/basic/strike_regent/v001/source/art.png",
+      "frame": "strike.jpg"
+    },
+    {
+      "id": "defend_regent",
+      "name": "防御",
+      "theme": "基础动作",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/basic/defend_regent/v001/source/art.png",
+      "frame": "defend.jpg"
+    },
+    {
+      "id": "begone",
+      "name": "下去！",
+      "theme": "号令与 Dots",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/commands/begone/v001/source/art.png",
+      "inset": 45,
+      "frame": "begone.jpg"
+    },
+    {
+      "id": "charge",
+      "name": "冲锋！！",
+      "theme": "号令与 Dots",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/commands/charge/v001/source/art.png",
+      "frame": "charge.jpg"
+    },
+    {
+      "id": "guards",
+      "name": "护驾！！！",
+      "theme": "号令与 Dots",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/commands/guards/v001/source/art.png",
+      "frame": "guards.jpg"
+    },
+    {
+      "id": "minion_strike",
+      "name": "仆从打击",
+      "theme": "号令与 Dots",
+      "scope": "衍生",
+      "version": "v001",
+      "source": "assets/cards/commands/minion_strike/v001/source/art.png",
+      "frame": "minionstrike.jpg"
+    },
+    {
+      "id": "minion_dive_bomb",
+      "name": "仆从俯冲",
+      "theme": "号令与 Dots",
+      "scope": "衍生",
+      "version": "v001",
+      "source": "assets/cards/commands/minion_dive_bomb/v001/source/art.png",
+      "frame": "miniondivebomb.jpg"
+    },
+    {
+      "id": "minion_sacrifice",
+      "name": "仆从捐躯",
+      "theme": "号令与 Dots",
+      "scope": "衍生",
+      "version": "v001",
+      "source": "assets/cards/commands/minion_sacrifice/v001/source/art.png",
+      "frame": "minionsacrifice.jpg"
+    },
+    {
+      "id": "falling_star",
+      "name": "陨星",
+      "theme": "落星与重力",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/gravity/falling_star/v001/source/art.png",
+      "frame": "fallingstar.jpg"
+    },
+    {
+      "id": "comet",
+      "name": "彗星",
+      "theme": "落星与重力",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/gravity/comet/v001/source/art.png",
+      "frame": "comet.jpg"
+    },
+    {
+      "id": "collision_course",
+      "name": "碰撞轨迹",
+      "theme": "落星与重力",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/gravity/collision_course/v001/source/art.png",
+      "frame": "collisioncourse.jpg"
+    },
+    {
+      "id": "bombardment",
+      "name": "轰击",
+      "theme": "落星与重力",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/gravity/bombardment/v001/source/art.png",
+      "frame": "bombardment.jpg"
+    },
+    {
+      "id": "meteor_shower",
+      "name": "流星雨",
+      "theme": "落星与重力",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/gravity/meteor_shower/v001/source/art.png",
+      "ancient": true,
+      "frame": "meteorshower.jpg"
+    },
+    {
+      "id": "seven_stars",
+      "name": "七星",
+      "theme": "落星与重力",
+      "scope": "池内",
+      "version": "v003",
+      "source": "assets/cards/gravity/seven_stars/v003/source/art.png",
+      "frame": "sevenstars.jpg"
+    },
+    {
+      "id": "supermassive",
+      "name": "超质量体",
+      "theme": "落星与重力",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/gravity/supermassive/v001/source/art.png",
+      "frame": "supermassive.jpg"
+    },
+    {
+      "id": "shining_strike",
+      "name": "明耀打击",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/shining_strike/v001/source/art.png",
+      "inset": 30,
+      "frame": "shiningstrike.jpg"
+    },
+    {
+      "id": "solar_strike",
+      "name": "太阳打击",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/solar_strike/v001/source/art.png",
+      "inset": 34,
+      "frame": "solarstrike.jpg"
+    },
+    {
+      "id": "guiding_star",
+      "name": "引导之星",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/guiding_star/v001/source/art.png",
+      "frame": "guidingstar.jpg"
+    },
+    {
+      "id": "make_it_so",
+      "name": "如此甚好",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/make_it_so/v001/source/art.png",
+      "frame": "makeitso.jpg"
+    },
+    {
+      "id": "celestial_might",
+      "name": "天穹之力",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/celestial_might/v001/source/art.png",
+      "frame": "celestialmight.jpg"
+    },
+    {
+      "id": "photon_cut",
+      "name": "光子切割",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/photon_cut/v001/source/art.png",
+      "frame": "photoncut.jpg"
+    },
+    {
+      "id": "gamma_blast",
+      "name": "伽马爆破",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/gamma_blast/v001/source/art.png",
+      "frame": "gammablast.jpg"
+    },
+    {
+      "id": "crescent_spear",
+      "name": "新月长矛",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/crescent_spear/v001/source/art.png",
+      "frame": "crescentspear.jpg"
+    },
+    {
+      "id": "heavenly_drill",
+      "name": "天际钻头",
+      "theme": "星光与切割",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/starlight/heavenly_drill/v001/source/art.png",
+      "frame": "heavenlydrill.jpg"
+    },
+    {
+      "id": "astral_pulse",
+      "name": "星界脉冲",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/astral_pulse/v001/source/art.png",
+      "frame": "astralpulse.jpg"
+    },
+    {
+      "id": "dying_star",
+      "name": "星灭",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/dying_star/v001/source/art.png",
+      "frame": "dyingstar.jpg"
+    },
+    {
+      "id": "lunar_blast",
+      "name": "月面射击",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/lunar_blast/v001/source/art.png",
+      "frame": "lunarblast.jpg"
+    },
+    {
+      "id": "radiate",
+      "name": "辐射",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/radiate/v001/source/art.png",
+      "frame": "radiate.jpg"
+    },
+    {
+      "id": "stardust",
+      "name": "星尘",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v002",
+      "source": "assets/cards/deepspace/stardust/v002/source/art.png",
+      "frame": "stardust.jpg"
+    },
+    {
+      "id": "black_hole",
+      "name": "黑洞",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/black_hole/v001/source/art.png",
+      "frame": "blackhole.jpg"
+    },
+    {
+      "id": "quasar",
+      "name": "类星体",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/quasar/v001/source/art.png",
+      "frame": "quasar.jpg"
+    },
+    {
+      "id": "big_bang",
+      "name": "大爆炸",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/big_bang/v001/source/art.png",
+      "frame": "bigbang.jpg"
+    },
+    {
+      "id": "genesis",
+      "name": "创世纪",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/genesis/v001/source/art.png",
+      "frame": "genesis.jpg"
+    },
+    {
+      "id": "pillar_of_creation",
+      "name": "创世之柱",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/pillar_of_creation/v001/source/art.png",
+      "frame": "pillarofcreation.jpg"
+    },
+    {
+      "id": "pale_blue_dot",
+      "name": "暗淡蓝点",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/pale_blue_dot/v001/source/art.png",
+      "frame": "palebluedot.jpg"
+    },
+    {
+      "id": "void_form",
+      "name": "虚空形态",
+      "theme": "恒星与深空",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/deepspace/void_form/v001/source/art.png",
+      "frame": "voidform.jpg"
+    },
+    {
+      "id": "crash_landing",
+      "name": "迫降",
+      "theme": "白龙与王者",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/dragon/crash_landing/v001/source/art.png",
+      "frame": "crashlanding.jpg"
+    },
+    {
+      "id": "crush_under",
+      "name": "下砸",
+      "theme": "白龙与王者",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/dragon/crush_under/v001/source/art.png",
+      "frame": "crushunder.jpg"
+    },
+    {
+      "id": "knockout_blow",
+      "name": "决胜一击",
+      "theme": "白龙与王者",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/dragon/knockout_blow/v001/source/art.png",
+      "frame": "knockoutblow.jpg"
+    },
+    {
+      "id": "kingly_punch",
+      "name": "王者之拳",
+      "theme": "白龙与王者",
+      "scope": "池内",
+      "version": "v002",
+      "source": "assets/cards/dragon/kingly_punch/v002/source/art.png",
+      "frame": "kinglypunch.jpg"
+    },
+    {
+      "id": "kingly_kick",
+      "name": "王者之踢",
+      "theme": "白龙与王者",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/dragon/kingly_kick/v001/source/art.png",
+      "inset": 50,
+      "frame": "kinglykick.jpg"
+    },
+    {
+      "id": "hegemony",
+      "name": "霸权",
+      "theme": "白龙与王者",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/dragon/hegemony/v001/source/art.png",
+      "frame": "hegemony.jpg"
+    },
+    {
+      "id": "devastate",
+      "name": "葬送",
+      "theme": "白龙与王者",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/dragon/devastate/v001/source/art.png",
+      "frame": "devastate.jpg"
+    },
+    {
+      "id": "beat_into_shape",
+      "name": "锻打成型",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/beat_into_shape/v001/source/art.png",
+      "frame": "beatintoshape.jpg"
+    },
+    {
+      "id": "wrought_in_war",
+      "name": "战火铸就",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/wrought_in_war/v001/source/art.png",
+      "inset": 42,
+      "frame": "wroughtinwar.jpg"
+    },
+    {
+      "id": "heirloom_hammer",
+      "name": "传承之锤",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/heirloom_hammer/v001/source/art.png",
+      "frame": "heirloomhammer.jpg"
+    },
+    {
+      "id": "bulwark",
+      "name": "铸墙",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/bulwark/v001/source/art.png",
+      "frame": "bulwark.jpg"
+    },
+    {
+      "id": "refine_blade",
+      "name": "淬炼刀刃",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/refine_blade/v001/source/art.png",
+      "frame": "refineblade.jpg"
+    },
+    {
+      "id": "the_smith",
+      "name": "铸剑者",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/the_smith/v001/source/art.png",
+      "inset": 46,
+      "frame": "thesmith.jpg"
+    },
+    {
+      "id": "spoils_of_battle",
+      "name": "战利品",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/spoils_of_battle/v001/source/art.png",
+      "inset": 45,
+      "frame": "spoilsofbattle.jpg"
+    },
+    {
+      "id": "summon_forth",
+      "name": "征召上前",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/summon_forth/v001/source/art.png",
+      "frame": "summonforth.jpg"
+    },
+    {
+      "id": "conqueror",
+      "name": "征服者",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/conqueror/v001/source/art.png",
+      "inset": 28,
+      "frame": "conqueror.jpg"
+    },
+    {
+      "id": "furnace",
+      "name": "熔炉",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/furnace/v001/source/art.png",
+      "frame": "furnace.jpg"
+    },
+    {
+      "id": "hammer_time",
+      "name": "锤子时间",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/hammer_time/v001/source/art.png",
+      "inset": 72,
+      "frame": "hammertime.jpg"
+    },
+    {
+      "id": "parry",
+      "name": "招架",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/parry/v001/source/art.png",
+      "frame": "parry.jpg"
+    },
+    {
+      "id": "seeking_edge",
+      "name": "追踪之刃",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/seeking_edge/v001/source/art.png",
+      "frame": "seekingedge.jpg"
+    },
+    {
+      "id": "sword_sage",
+      "name": "剑圣",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/forge/sword_sage/v001/source/art.png",
+      "frame": "swordsage.jpg"
+    },
+    {
+      "id": "arsenal",
+      "name": "武器库",
+      "theme": "碎星与锻造",
+      "scope": "池内",
+      "version": "v002",
+      "source": "assets/cards/forge/arsenal/v002/source/art.png",
+      "frame": "arsenal.jpg"
+    },
+    {
+      "id": "sovereign_blade",
+      "name": "君王之剑",
+      "theme": "碎星与锻造",
+      "scope": "衍生",
+      "version": "v001",
+      "source": "assets/cards/forge/sovereign_blade/v001/source/art.png",
+      "frame": "sovereignblade.jpg"
+    },
+    {
+      "id": "cloak_of_stars",
+      "name": "群星斗篷",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v003",
+      "source": "assets/cards/guard/cloak_of_stars/v003/source/art.png",
+      "frame": "cloakofstars.jpg"
+    },
+    {
+      "id": "cosmic_indifference",
+      "name": "宇宙冷漠",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/cosmic_indifference/v001/source/art.png",
+      "frame": "cosmicindifference.jpg"
+    },
+    {
+      "id": "gather_light",
+      "name": "收集光辉",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/gather_light/v001/source/art.png",
+      "frame": "gatherlight.jpg"
+    },
+    {
+      "id": "glitterstream",
+      "name": "流光溢彩",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/glitterstream/v001/source/art.png",
+      "frame": "glitterstream.jpg"
+    },
+    {
+      "id": "i_am_invincible",
+      "name": "所向无敌",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/i_am_invincible/v001/source/art.png",
+      "frame": "iaminvincible.jpg"
+    },
+    {
+      "id": "manifest_authority",
+      "name": "君权自授",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/manifest_authority/v001/source/art.png",
+      "inset": 32,
+      "frame": "manifestauthority.jpg"
+    },
+    {
+      "id": "particle_wall",
+      "name": "粒子墙",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/particle_wall/v001/source/art.png",
+      "frame": "particlewall.jpg"
+    },
+    {
+      "id": "patter",
+      "name": "星星点点",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v003",
+      "source": "assets/cards/guard/patter/v003/source/art.png",
+      "frame": "patter.jpg"
+    },
+    {
+      "id": "reflect",
+      "name": "倒映",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/reflect/v001/source/art.png",
+      "frame": "reflect.jpg"
+    },
+    {
+      "id": "child_of_the_stars",
+      "name": "群星之子",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/child_of_the_stars/v001/source/art.png",
+      "inset": 40,
+      "frame": "childofthestars.jpg"
+    },
+    {
+      "id": "neutron_aegis",
+      "name": "中子护盾",
+      "theme": "护身与回响",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/guard/neutron_aegis/v001/source/art.png",
+      "frame": "neutronaegis.jpg"
+    },
+    {
+      "id": "alignment",
+      "name": "星位序列",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/alignment/v001/source/art.png",
+      "inset": 32,
+      "frame": "alignment.jpg"
+    },
+    {
+      "id": "convergence",
+      "name": "汇流",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/convergence/v001/source/art.png",
+      "frame": "convergence.jpg"
+    },
+    {
+      "id": "glimmer",
+      "name": "微光",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/glimmer/v001/source/art.png",
+      "frame": "glimmer.jpg"
+    },
+    {
+      "id": "glow",
+      "name": "辉光",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/glow/v001/source/art.png",
+      "inset": 34,
+      "frame": "glow.jpg"
+    },
+    {
+      "id": "hidden_cache",
+      "name": "隐秘藏品",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/hidden_cache/v001/source/art.png",
+      "frame": "hiddencache.jpg"
+    },
+    {
+      "id": "prophesize",
+      "name": "预言",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/prophesize/v001/source/art.png",
+      "frame": "prophesize.jpg"
+    },
+    {
+      "id": "orbit",
+      "name": "环绕轨道",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/orbit/v001/source/art.png",
+      "frame": "orbit.jpg"
+    },
+    {
+      "id": "terraforming",
+      "name": "地形改造",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/terraforming/v001/source/art.png",
+      "frame": "terraforming.jpg"
+    },
+    {
+      "id": "spectrum_shift",
+      "name": "光谱偏移",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/observation/spectrum_shift/v001/source/art.png",
+      "frame": "spectrumshift.jpg"
+    },
+    {
+      "id": "bundle_of_joy",
+      "name": "新生之喜",
+      "theme": "星辉与观测",
+      "scope": "池内",
+      "version": "v005",
+      "source": "assets/cards/observation/bundle_of_joy/v005/source/art.png",
+      "inset": 75,
+      "frame": "bundleofjoy.jpg"
+    },
+    {
+      "id": "decisions_decisions",
+      "name": "抉择，抉择",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/decisions_decisions/v001/source/art.png",
+      "frame": "decisionsdecisions.jpg"
+    },
+    {
+      "id": "foregone_conclusion",
+      "name": "既定事项",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/foregone_conclusion/v001/source/art.png",
+      "inset": 57,
+      "frame": "foregoneconclusion.jpg"
+    },
+    {
+      "id": "know_thy_place",
+      "name": "何人僭越",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/know_thy_place/v001/source/art.png",
+      "inset": 39,
+      "frame": "knowthyplace.jpg"
+    },
+    {
+      "id": "monologue",
+      "name": "独白",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/monologue/v001/source/art.png",
+      "inset": 48,
+      "frame": "monologue.jpg"
+    },
+    {
+      "id": "resonance",
+      "name": "共鸣",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/resonance/v001/source/art.png",
+      "frame": "resonance.jpg"
+    },
+    {
+      "id": "royal_gamble",
+      "name": "胜券在王",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/royal_gamble/v001/source/art.png",
+      "inset": 34,
+      "frame": "royalgamble.jpg"
+    },
+    {
+      "id": "venerate",
+      "name": "崇拜",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/venerate/v001/source/art.png",
+      "frame": "venerate.jpg"
+    },
+    {
+      "id": "monarchs_gaze",
+      "name": "王之凝视",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/monarchs_gaze/v001/source/art.png",
+      "frame": "monarchsgaze.jpg"
+    },
+    {
+      "id": "royalties",
+      "name": "王国资产",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/royalties/v001/source/art.png",
+      "inset": 32,
+      "frame": "royalties.jpg"
+    },
+    {
+      "id": "the_sealed_throne",
+      "name": "封印王座",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v002",
+      "source": "assets/cards/court/the_sealed_throne/v002/source/art.png",
+      "ancient": true,
+      "frame": "thesealedthrone.jpg"
+    },
+    {
+      "id": "tyranny",
+      "name": "暴政",
+      "theme": "王庭与抉择",
+      "scope": "池内",
+      "version": "v001",
+      "source": "assets/cards/court/tyranny/v001/source/art.png",
+      "inset": 35,
+      "frame": "tyranny.jpg"
+    },
+    {
+      "id": "constellation",
+      "name": "群星荟萃",
+      "theme": "同行",
+      "scope": "池内",
+      "version": "v002",
+      "source": "assets/cards/companions/constellation/v002/source/art.png",
+      "frame": "constellation.jpg"
+    },
+    {
+      "id": "largesse",
+      "name": "慷慨捐助",
+      "theme": "同行",
+      "scope": "池内",
+      "version": "v003",
+      "source": "assets/cards/companions/largesse/v003/source/art.png",
+      "inset": 36,
+      "frame": "largesse.jpg"
+    },
+    {
+      "id": "plot",
+      "name": "筹划",
+      "theme": "同行",
+      "scope": "池内",
+      "version": "v003",
+      "source": "assets/cards/companions/plot/v003/source/art.png",
+      "inset": 38,
+      "frame": "plot.jpg"
+    },
+    {
+      "id": "tutor",
+      "name": "指导",
+      "theme": "同行",
+      "scope": "池内",
+      "version": "v002",
+      "source": "assets/cards/companions/tutor/v002/source/art.png",
+      "inset": 40,
+      "frame": "tutor.jpg"
+    }
+  ]
+}

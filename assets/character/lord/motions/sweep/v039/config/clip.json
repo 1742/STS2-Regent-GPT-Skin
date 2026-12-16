@@ -1,0 +1,10 @@
+{
+  "renderer": "sweep-v037 --straight",
+  "start": 28,
+  "count": 45,
+  "fps": 50,
+  "anchor": [
+    344,
+    784
+  ]
+}

@@ -1,3 +1,4 @@
+import {actionRig,rigBase,motionDir} from '../rig/paths.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -6,7 +7,7 @@ import {renderer} from './raster.mjs';
 import {fitSleeve} from './regalia-sleeve.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const alternate=['--v045','--v046','--v047','--v048','--v049','--merchant-v003','--merchant-v004'].some(flag=>process.argv.includes(flag));
-const root='assets/character/rig/',base=root+(alternate?'v041':'v021')+'/export/regent-study',rep=root+(alternate?'v042':'v027')+'/export/regent-study';
+const root=actionRig(alternate),base=rigBase(root),rep=rigBase(motionDir(alternate,'death'));
 // Use the repaired bodice and exposed side hair from the same illustration.
 const json=JSON.parse(fs.readFileSync(base+'.json'));
 const repair=JSON.parse(fs.readFileSync(rep+'.json'));

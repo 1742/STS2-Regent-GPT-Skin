@@ -1,0 +1,431 @@
+{
+  "version": "0.2.67",
+  "groups": [
+    {
+      "id": "vfx.shared",
+      "build": [
+        "assets/vfx/shared/arena/v001/export/arena.png",
+        "assets/vfx/shared/arena/v001/export/poses.png"
+      ],
+      "source": [
+        "assets/vfx/shared/arena/v001/source/idle.png"
+      ],
+      "tools": [
+        "mod/CometEffect.cs",
+        "mod/CrushEffect.cs",
+        "mod/DyingStarEffect.cs",
+        "tools/vfx/shared/arena.mjs",
+        "tools/vfx/preview.mjs"
+      ],
+      "preview": [
+        "design/vfx/index.html"
+      ],
+      "notes": "共享场地与动作图供迫降、超质量体、月面射击与演示使用。重做时需要实机截图和 Lord 的 69 帧攻击。"
+    },
+    {
+      "id": "vfx.sovereign.shared",
+      "build": [
+        "assets/vfx/sovereign/orbit/v002/source/sprite-large.png"
+      ],
+      "source": [
+        "assets/vfx/sovereign/design/v002/shattered-star.png",
+        "assets/vfx/sovereign/orbit/v002/source/sprite.png",
+        "assets/vfx/sovereign/orbit/v002/source/idle*.png"
+      ],
+      "tools": [
+        "mod/Blades.cs",
+        "tools/vfx/sovereign/sprites.mjs",
+        "tools/vfx/sovereign/preview.mjs",
+        "tools/vfx/orrery-orb.mjs",
+        "tools/rig/raster.mjs"
+      ],
+      "preview": [
+        "design/vfx/sovereign/orbit/growth.mp4"
+      ],
+      "selected": {
+        "design": "v002",
+        "orbit": "v002"
+      },
+      "notes": "游戏内先运行 blade-forge 创建索引，再运行 blade-attack 追加单体与群攻帧。"
+    },
+    {
+      "id": "vfx.strike.v021",
+      "build": [],
+      "source": [
+        "assets/vfx/strike/v021/config.json"
+      ],
+      "tools": [
+        "mod/Meteor.cs",
+        "tools/game/meteor.mjs",
+        "tools/vfx/meteor/shatter.js",
+        "tools/vfx/meteor/crystal.js",
+        "tools/vfx/meteor/light.js",
+        "tools/vfx/meteor/meteor.js",
+        "tools/vfx/meteor/orbit.js",
+        "tools/vfx/meteor/paint.js"
+      ],
+      "preview": [
+        "design/vfx/strike/near.mp4",
+        "design/vfx/strike/far.mp4"
+      ]
+    },
+    {
+      "id": "vfx.guard.v004",
+      "build": [],
+      "source": [
+        "assets/vfx/guard/v004/config.json"
+      ],
+      "tools": [
+        "mod/BattleEffects.cs",
+        "tools/game/effects.mjs",
+        "tools/vfx/shared/guard.mjs"
+      ],
+      "preview": [
+        "design/vfx/guard/guard.mp4"
+      ]
+    },
+    {
+      "id": "vfx.meteor-shower.v002",
+      "build": [],
+      "source": [
+        "assets/vfx/meteor-shower/v002/config.json"
+      ],
+      "tools": [
+        "mod/Shower.cs",
+        "tools/vfx/meteor/crystal.js",
+        "tools/vfx/meteor-shower-v001.mjs",
+        "tools/vfx/meteor/orbit.js",
+        "tools/vfx/meteor/paint.js",
+        "tools/vfx/meteor/shower.mjs"
+      ],
+      "preview": [
+        "design/vfx/meteor-shower/preview.mp4"
+      ]
+    },
+    {
+      "id": "vfx.starlight.v004",
+      "build": [],
+      "source": [
+        "assets/vfx/starlight/v004/config.json"
+      ],
+      "tools": [
+        "mod/Starlight.cs",
+        "tools/game/starlight.mjs",
+        "tools/vfx/shared/impact.js",
+        "tools/vfx/celestial/starlight.js",
+        "tools/vfx/celestial/projectile.js"
+      ],
+      "preview": [
+        "design/vfx/starlight/single.mp4",
+        "design/vfx/starlight/triple.mp4",
+        "design/vfx/starlight/quad.mp4"
+      ]
+    },
+    {
+      "id": "vfx.rift.v001",
+      "build": [],
+      "source": [
+        "assets/vfx/rift/v001/config.json"
+      ],
+      "tools": [
+        "mod/Rift.cs",
+        "tools/game/rift.mjs",
+        "tools/vfx/shared/impact.js",
+        "tools/vfx/celestial/rift.js"
+      ],
+      "preview": [
+        "design/vfx/rift/near.mp4",
+        "design/vfx/rift/far.mp4"
+      ]
+    },
+    {
+      "id": "vfx.pulse.v003",
+      "build": [],
+      "source": [
+        "assets/vfx/pulse/v003/config.json"
+      ],
+      "tools": [
+        "mod/Pulse.cs",
+        "tools/game/pulse.mjs",
+        "tools/vfx/shared/impact.js",
+        "tools/vfx/celestial/pulse.js",
+        "tools/vfx/celestial/pulsar.js"
+      ],
+      "preview": [
+        "design/vfx/pulse/single.mp4",
+        "design/vfx/pulse/double.mp4"
+      ]
+    },
+    {
+      "id": "vfx.radiate.v001",
+      "build": [],
+      "source": [
+        "assets/vfx/radiate/v001/config.json"
+      ],
+      "tools": [
+        "mod/Pulse.cs",
+        "tools/game/pulse.mjs",
+        "tools/vfx/shared/impact.js",
+        "tools/vfx/celestial/pulse.js",
+        "tools/vfx/celestial/pulsar.js"
+      ],
+      "preview": [
+        "design/vfx/radiate/four.mp4"
+      ]
+    },
+    {
+      "id": "vfx.hammer.v007",
+      "build": [
+        "assets/vfx/hammer/v007/source/concepts.png"
+      ],
+      "source": [
+        "assets/vfx/hammer/v007/source/prompt.txt",
+        "assets/vfx/hammer/v007/config.json"
+      ],
+      "tools": [
+        "mod/Hammer.cs",
+        "tools/game/hammer.mjs",
+        "tools/vfx/hammer/strike.js",
+        "tools/vfx/hammer/stone.js",
+        "tools/vfx/hammer/swing.js",
+        "tools/vfx/shared/impact.js"
+      ],
+      "preview": [
+        "design/vfx/hammer/near.mp4",
+        "design/vfx/hammer/far.mp4"
+      ]
+    },
+    {
+      "id": "vfx.lance.v007",
+      "build": [],
+      "source": [
+        "assets/vfx/lance/v007/source/B.png",
+        "assets/vfx/lance/v007/source/body.png",
+        "assets/vfx/lance/v007/source/spiral.png",
+        "assets/vfx/lance/v007/config.json"
+      ],
+      "tools": [
+        "mod/Lance.cs",
+        "tools/game/lance.mjs",
+        "tools/vfx/shared/impact.js",
+        "tools/vfx/lance/concept.mjs",
+        "tools/vfx/lance/mesh.cjs",
+        "tools/vfx/lance/burst.js",
+        "tools/vfx/lance/wake.js",
+        "tools/vfx/celestial/starlight.js",
+        "tools/vfx/lance/spin.js"
+      ],
+      "preview": [
+        "design/vfx/lance/single.mp4",
+        "design/vfx/lance/eight.mp4"
+      ]
+    },
+    {
+      "id": "vfx.dragon-breath.v007",
+      "build": [
+        "assets/vfx/dragon-breath/v007/parts/dragon.png",
+        "assets/vfx/dragon-breath/v007/parts/fire.png"
+      ],
+      "source": [
+        "assets/vfx/dragon-breath/v007/source/profile.png",
+        "assets/vfx/dragon-breath/v007/source/breath.png",
+        "assets/vfx/dragon-breath/v007/config.json"
+      ],
+      "tools": [
+        "mod/Breath.cs",
+        "tools/game/breath.mjs",
+        "tools/vfx/meteor/crystal.js",
+        "tools/vfx/dragon/breath.js",
+        "tools/vfx/dragon/neck.js",
+        "tools/vfx/dragon/embers.js",
+        "tools/vfx/meteor/paint.js"
+      ],
+      "preview": [
+        "design/vfx/dragon-breath/near.mp4",
+        "design/vfx/dragon-breath/far.mp4"
+      ]
+    },
+    {
+      "id": "vfx.crash-landing.v011",
+      "build": [
+        "assets/vfx/crash-landing/v011/source/03.png",
+        "assets/vfx/crash-landing/v011/source/04.png",
+        "assets/vfx/crash-landing/v011/source/06.png"
+      ],
+      "source": [
+        "assets/vfx/crash-landing/v011/config.json"
+      ],
+      "tools": [
+        "mod/Landing.cs",
+        "tools/vfx/meteor/shatter.js",
+        "tools/vfx/meteor/crystal.js",
+        "tools/vfx/dragon/motion.mjs",
+        "tools/vfx/landing-preview.mjs",
+        "tools/vfx/dragon/arena.js",
+        "tools/vfx/meteor/paint.js"
+      ],
+      "preview": [
+        "design/vfx/crash-landing/preview.mp4"
+      ],
+      "notes": "三张龙身分别用于俯冲、落地与回弹，配合实时复归。"
+    },
+    {
+      "id": "vfx.sovereign.forge.v002",
+      "build": [],
+      "source": [
+        "assets/vfx/sovereign/forge/v002/config.json"
+      ],
+      "tools": [
+        "mod/Blades.cs",
+        "tools/game/blade-frames.mjs",
+        "tools/vfx/sovereign/float.js",
+        "tools/vfx/blade-forge.mjs",
+        "tools/vfx/sovereign/growth.js",
+        "tools/vfx/sovereign/orbit.js"
+      ],
+      "preview": [
+        "design/vfx/sovereign/forge/forge.mp4"
+      ]
+    },
+    {
+      "id": "vfx.sovereign.attack.v004",
+      "build": [],
+      "source": [
+        "assets/vfx/sovereign/attack/v004/config.json"
+      ],
+      "tools": [
+        "mod/Blades.cs",
+        "tools/game/blade-frames.mjs",
+        "tools/vfx/sovereign/aoe.js",
+        "tools/vfx/blade-attack.mjs",
+        "tools/vfx/sovereign/float.js",
+        "tools/vfx/sovereign/growth.js",
+        "tools/vfx/sovereign/orbit.js",
+        "tools/vfx/shared/impact.js",
+        "tools/vfx/celestial/rift.js"
+      ],
+      "preview": [
+        "design/vfx/sovereign/attack/rift.mp4"
+      ]
+    },
+    {
+      "id": "vfx.sovereign.aoe.v003",
+      "build": [],
+      "source": [
+        "assets/vfx/sovereign/aoe/v003/config.json"
+      ],
+      "tools": [
+        "mod/Blades.cs",
+        "tools/game/blade-frames.mjs",
+        "tools/vfx/sovereign/aoe.js",
+        "tools/vfx/blade-attack.mjs",
+        "tools/vfx/sovereign/float.js",
+        "tools/vfx/sovereign/growth.js",
+        "tools/vfx/sovereign/orbit.js",
+        "tools/vfx/shared/impact.js",
+        "tools/vfx/celestial/rift.js"
+      ],
+      "preview": [
+        "design/vfx/sovereign/aoe/dimension.mp4"
+      ]
+    },
+    {
+      "id": "vfx.seven-stars.v006",
+      "build": [],
+      "source": [
+        "assets/vfx/seven-stars/v006/config.json"
+      ],
+      "tools": [
+        "mod/Seven.cs",
+        "tools/vfx/meteor/shatter.js",
+        "tools/vfx/meteor/crystal.js",
+        "tools/vfx/meteor/light.js",
+        "tools/vfx/meteor/meteor.js",
+        "tools/vfx/meteor/paint.js",
+        "tools/vfx/seven-stars-v001.mjs"
+      ],
+      "preview": [
+        "design/vfx/seven-stars/combat.mp4"
+      ]
+    },
+    {
+      "id": "vfx.lunar.v003",
+      "build": [],
+      "source": [
+        "assets/vfx/lunar/v003/config.json"
+      ],
+      "tools": [
+        "mod/Lunar.cs",
+        "tools/game/lunar.mjs",
+        "tools/vfx/celestial/lunar.js"
+      ],
+      "preview": [
+        "design/vfx/lunar/ring.mp4"
+      ],
+      "notes": "采用 A 贯穿月环。"
+    },
+    {
+      "id": "vfx.stardust.v001",
+      "build": [],
+      "source": [
+        "assets/vfx/stardust/v001/config.json"
+      ],
+      "tools": [
+        "mod/Dust.cs",
+        "tools/vfx/celestial/stardust.js",
+        "tools/vfx/celestial/stardust.mjs"
+      ],
+      "preview": [
+        "design/vfx/stardust/six.mp4"
+      ],
+      "notes": "游戏使用实时握拳和共用星体，另保留独立演示程序。"
+    },
+    {
+      "id": "vfx.supermassive.v003",
+      "build": [],
+      "source": [
+        "assets/vfx/supermassive/v003/config.json"
+      ],
+      "tools": [
+        "mod/Mass.cs",
+        "tools/game/mass.mjs",
+        "tools/vfx/mass/scene.js",
+        "tools/vfx/mass/rocks.js",
+        "tools/vfx/mass/collapse.js"
+      ],
+      "preview": [
+        "design/vfx/supermassive/10.mp4"
+      ]
+    },
+    {
+      "id": "vfx.void.v001",
+      "build": [],
+      "source": [
+        "assets/vfx/void/v001/config.json"
+      ],
+      "tools": [
+        "mod/VoidWings.cs",
+        "tools/game/void.mjs",
+        "tools/rig/wings-v032.mjs",
+        "tools/vfx/shared/wings.js"
+      ],
+      "preview": [
+        "design/vfx/void/cycle.mp4"
+      ]
+    },
+    {
+      "id": "vfx.minion.v001",
+      "build": [],
+      "source": [
+        "assets/vfx/minion/v001/config.json"
+      ],
+      "tools": [
+        "mod/Dot.cs",
+        "tools/vfx/minion-v001.mjs"
+      ],
+      "preview": [
+        "design/vfx/minion/star.mp4"
+      ]
+    }
+  ]
+}

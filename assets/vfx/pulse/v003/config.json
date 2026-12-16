@@ -1,0 +1,15 @@
+{
+  "effect": "vfx.pulse.v003",
+  "inputs": [],
+  "tools": [
+    "mod/Pulse.cs",
+    "tools/game/pulse.mjs",
+    "tools/vfx/shared/impact.js",
+    "tools/vfx/celestial/pulse.js",
+    "tools/vfx/celestial/pulsar.js"
+  ],
+  "preview": [
+    "design/vfx/pulse/single.mp4",
+    "design/vfx/pulse/double.mp4"
+  ]
+}

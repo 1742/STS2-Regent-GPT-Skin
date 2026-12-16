@@ -2,11 +2,11 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const req=createRequire(import.meta.url),{createCanvas}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 
-const render=req('../vfx/lance-spin.cjs'),dir=process.argv[2],scale=1;
+const render=req('../vfx/lance/mesh.cjs'),dir=process.argv[2],scale=1;
 const c=createCanvas(1600,900),g=c.getContext('2d'),rows=[];
-const tools=req('../vfx/starlight-v001.js')(g,null,null,createCanvas,t=>t);
+const tools=req('../vfx/celestial/starlight.js')(g,null,null,createCanvas,t=>t);
 const {T,arc,cream,gold,bloom,at,poly,lilac,rand}=tools;
-const {burst}=req('../vfx/lance-v001.js')(tools,null,1,null,true,null,true,true,true,true);
+const {burst}=req('../vfx/lance/burst.js')(tools,null,1,null,true,null,true,true,true,true);
 function save(id,x,y){
  const rgba=c.data();let l=c.width,r=-1,t=c.height,b=-1;
  for(let j=0,k=3;j<c.height;j++)for(let i=0;i<c.width;i++,k+=4){
@@ -25,7 +25,7 @@ function save(id,x,y){
 for(let i=0;i<48;i++){
  const a=T*i/48,img=render(createCanvas,a);
  g.translate(1000,450);
- req('../vfx/lance-wake.js')(tools,()=>g.drawImage(img,-366,-46,370,92),false,true)((a+2.6)%T,.25,a,1);
+ req('../vfx/lance/wake.js')(tools,()=>g.drawImage(img,-366,-46,370,92),false,true)((a+2.6)%T,.25,a,1);
  save(i,1000,450);
  g.translate(800,450);
  bloom(0,0,65,70,gold,.47);

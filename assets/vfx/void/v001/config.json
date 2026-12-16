@@ -1,0 +1,13 @@
+{
+  "effect": "vfx.void.v001",
+  "inputs": [],
+  "tools": [
+    "mod/VoidWings.cs",
+    "tools/game/void.mjs",
+    "tools/rig/wings-v032.mjs",
+    "tools/vfx/shared/wings.js"
+  ],
+  "preview": [
+    "design/vfx/void/cycle.mp4"
+  ]
+}

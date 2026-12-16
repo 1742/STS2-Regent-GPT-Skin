@@ -51,7 +51,7 @@ async function show(){
  if(m===3)add(out,'pre',r.slots.map((v,i)=>[i,v.name,v.bone,v.initial||'空'].join('　')).filter((v,i)=>!hide(r.slots[i].name)&&match(v)).join('\n'));
 }
 for(const id of ['rig','mode','q','simple'])$(id).oninput=()=>show().catch(e=>out.textContent=e.message);
-if(rigs)show().catch(e=>out.textContent=e.message);else out.textContent='请运行 node tools/inspect-rigs.mjs 生成 design/rig-study.html';
+if(rigs)show().catch(e=>out.textContent=e.message);else out.textContent='请运行 node tools/inspect-rigs.mjs 生成 design/character/rig-study.html';
 </script></html>
 
 

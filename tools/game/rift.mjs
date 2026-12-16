@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const req=createRequire(import.meta.url),{createCanvas}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const dir=process.argv[2],c=createCanvas(1600,512),g=c.getContext('2d');
-const fx=req('../vfx/rift-v001.js')(g,null,null,createCanvas),rows=[];
+const fx=req('../vfx/celestial/rift.js')(g,null,null,createCanvas),rows=[];
 function save(hand,id,x,y){
  const rgba=c.data();let l=c.width,r=-1,t=c.height,b=-1;
  for(let j=0,k=3;j<c.height;j++)for(let i=0;i<c.width;i++,k+=4){

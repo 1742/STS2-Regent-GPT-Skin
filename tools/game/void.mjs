@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {wing} from '../rig/wings-v032.mjs';
 const req=createRequire(import.meta.url),{createCanvas:C}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const out=process.argv[2]+'/',c=C(400,216),g=c.getContext('2d'),bake={};
-const render=req('../vfx/void-v001.js')(g,C,wing,null,null,{},false,bake);
+const render=req('../vfx/shared/wings.js')(g,C,wing,null,null,{},false,bake);
 const page=C(2000,1944),ctx=page.getContext('2d'),rows=[];
 let n=0;
 function flush(){fs.writeFileSync(out+'wing'+Math.floor((n-1)/45)+'.sheet',page.toBuffer('image/png'));ctx.clearRect(0,0,2000,1944)}

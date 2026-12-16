@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计总览 · GPT 储君美化</title>
+<style>
+:root{color-scheme:dark;--gold:#efcf98;--ink:#fbf6ed;--soft:#b4bad4}
+body{margin:0 auto;padding:clamp(20px,5vw,80px);max-width:1180px;background:radial-gradient(ellipse at 85% 0%,#252544,transparent 65%),#10111e;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header,footer,section{display:flex;gap:1em;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{color:var(--soft);font-size:14px}
+header strong,small{font:600 13px/1.4 Georgia,serif;color:var(--gold);letter-spacing:.14em}
+h1,h2{font-family:"Noto Serif SC","Songti SC",STSong,serif;letter-spacing:.05em;margin:0}
+h1{font-size:clamp(32px,5vw,58px);margin:.15em 0 .55em}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:36px 26px}
+img,video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#202337;border-radius:9px}
+article:first-child img{object-position:center 24%}
+article:hover :is(img,video){outline:1px solid var(--gold)}
+section{margin-top:14px}section>a{font-size:14px;color:var(--gold)}
+h2{font-size:23px}small{margin-right:12px}
+p{margin:.35em 0 0;color:var(--soft);font-size:15px}
+footer{margin-top:44px;border-top:1px solid #ffffff24;padding-top:20px}
+</style>
+<header><strong>✦　GPT REGENT　 /　0.2.67</strong><a href="../README.md">项目说明 ↗</a></header>
+<h1>储君美化 · 设计总览</h1>
+<main>
+<article>
+<a href="character/index.html" aria-label="查看人物演示"><img src="character/astra/design.png" alt=""></a>
+<section><h2><a href="character/index.html"><small>01</small>人物</a></h2><a href="../docs/character/README.md">制作手册 ↗</a></section>
+<p>两套服装的动作、房间造型与手势</p></article>
+<article>
+<a href="vfx/index.html" aria-label="查看战斗特效演示"><video src="vfx/seven-stars/combat.mp4#t=0.8" preload="metadata" muted playsinline></video></a>
+<section><h2><a href="vfx/index.html"><small>02</small>战斗特效</a></h2><a href="../docs/vfx/README.md">制作手册 ↗</a></section>
+<p>从单次命中到连续施放，逐组看节奏</p></article>
+<article>
+<a href="cards/index.html" aria-label="查看卡面演示"><img src="../assets/cards/gravity/seven_stars/v003/source/art.png" alt=""></a>
+<section><h2><a href="cards/index.html"><small>03</small>卡面</a></h2><a href="../docs/cards/README.md">制作手册 ↗</a></section>
+<p>查找 95 张插画，对照原画与实机套框</p></article>
+<article>
+<a href="select/index.html" aria-label="查看选人演示"><video src="select/transition.mp4#t=0.8" preload="metadata" muted playsinline></video></a>
+<section><h2><a href="select/index.html"><small>04</small>选人</a></h2><a href="../docs/select/README.md">制作手册 ↗</a></section>
+<p>王城露台与日蚀圣所的分层和过场</p></article>
+<article>
+<a href="ui/index.html" aria-label="查看战斗界面演示"><img src="ui/battle.png" alt=""></a>
+<section><h2><a href="ui/index.html"><small>05</small>战斗界面</a></h2><a href="../docs/ui/README.md">制作手册 ↗</a></section>
+<p>头像、牌框、计数器与牌堆</p></article>
+<article>
+<a href="expressions/index.html" aria-label="查看悬停插画演示"><img src="expressions/detail.png" alt=""></a>
+<section><h2><a href="expressions/index.html"><small>06</small>悬停插画</a></h2><a href="../docs/expressions/README.md">制作手册 ↗</a></section>
+<p>血量、手牌与房间中的日常表情</p></article>
+</main>
+<footer><a href="../docs/development/assets.md">资产清单与恢复</a><a href="../docs/09-game.md">游戏接入与回归</a><a href="../docs/43-execution-workflow.md">处决制作专题 ↗</a></footer>
+</html>

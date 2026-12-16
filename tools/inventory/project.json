@@ -1,0 +1,113 @@
+{
+  "version": "0.2.67",
+  "groups": [
+    {
+      "id": "project.runtime",
+      "build": [
+        "mod/*.cs",
+        "mod/Execution/*",
+        "mod/GPTRegent.csproj",
+        "mod/GPTRegent.json"
+      ],
+      "tools": [
+        "tools/game/build.ps1",
+        "tools/game/rooms.ps1",
+        "tools/game/pack.gd",
+        "tools/game/CombatTest.cs",
+        "tools/game/smoke.ps1"
+      ],
+      "source": [
+        "project.godot",
+        "icon.svg"
+      ],
+      "preview": [
+        "assets/game/0.2.67/lord.mp4",
+        "assets/game/0.2.65/astra.mp4"
+      ]
+    },
+    {
+      "id": "project.publication",
+      "preview": [
+        "发布展示/*.jpg",
+        "发布展示/战斗特效GIF/*.gif"
+      ],
+      "source": [
+        "发布展示/*.md",
+        "发布展示/*.txt"
+      ]
+    },
+    {
+      "id": "localization.characters",
+      "build": [
+        "mod/localization/eng/characters.json",
+        "mod/localization/zhs/characters.json"
+      ],
+      "source": [],
+      "tools": [],
+      "preview": [],
+      "entriesPerLanguage": 16
+    },
+    {
+      "id": "localization.ancients",
+      "build": [
+        "mod/localization/eng/ancients.json",
+        "mod/localization/zhs/ancients.json"
+      ],
+      "source": [],
+      "tools": [],
+      "preview": [],
+      "entriesPerLanguage": 22
+    },
+    {
+      "id": "project.manuals",
+      "source": [
+        "README.md",
+        "AGENTS.md",
+        ".gitignore",
+        "assets/catalog.json",
+        "assets/.gdignore",
+        "tools/game/.gdignore",
+        "docs/03-claude-reference.md",
+        "docs/05-workflow.md",
+        "docs/06-project-layout.md",
+        "docs/09-game.md",
+        "docs/21-character-text.md",
+        "docs/development/*.md",
+        "docs/character/*.md",
+        "docs/vfx/*.md",
+        "docs/cards/*.md",
+        "docs/select/*.md",
+        "docs/ui/*.md",
+        "docs/expressions/*.md"
+      ],
+      "tools": [
+        "tools/inventory/check.py",
+        "tools/inventory/compare.ps1",
+        "tools/inventory/restore.py",
+        "tools/inspect-rigs.mjs",
+        "tools/rig-view.html",
+        "tools/game/encode.mjs",
+        "tools/game/highlights.py",
+        "tools/game/select-study.mjs"
+      ],
+      "preview": [
+        "design/index.html",
+        "design/expressions/size-check.png"
+      ]
+    },
+    {
+      "id": "project.execution-references",
+      "source": [
+        "assets/character/battle/v016/source/idle.png",
+        "assets/character/battle/v017/source/idle.png",
+        "assets/character/dragon/design/v012/white-dragon.png",
+        "assets/character/expressions/cards/game/divine.png",
+        "assets/cards/forge/v001/sovereign_blade.png",
+        "design/character/GPT-望月星逸.png",
+        "design/select/background/v020/terrace.png",
+        "assets/vfx/sovereign/design/v002/shattered-star.png"
+      ],
+      "notes": "处决脚本、提示词及设定引用。与 execution.json 合并核对，处决迁移前保留原路径。"
+    }
+  ]
+}

@@ -42,6 +42,7 @@ for(let i=0;i<=153;i++){
 console.log('154 poses verified. Mesh sign changes:',[...flips]);
 assert.equal(flips.size,0);
 for(const ext of ['json','spine-json'])fs.writeFileSync(out+'export/regent-study.'+ext,JSON.stringify(json));
+if(process.argv.includes('--export-only'))process.exit(0);
 if(process.argv.includes('--check'))process.exit(0);
 
 const c=C(W,H),g=c.getContext('2d'),dust=[],bits=[];

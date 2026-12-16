@@ -1,0 +1,19 @@
+{
+  "effect": "vfx.lance.v007",
+  "inputs": [],
+  "tools": [
+    "mod/Lance.cs",
+    "tools/game/lance.mjs",
+    "tools/vfx/shared/impact.js",
+    "tools/vfx/lance/concept.mjs",
+    "tools/vfx/lance/mesh.cjs",
+    "tools/vfx/lance/burst.js",
+    "tools/vfx/lance/wake.js",
+    "tools/vfx/celestial/starlight.js",
+    "tools/vfx/lance/spin.js"
+  ],
+  "preview": [
+    "design/vfx/lance/single.mp4",
+    "design/vfx/lance/eight.mp4"
+  ]
+}

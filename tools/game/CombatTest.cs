@@ -1272,6 +1272,8 @@ internal static class CombatTest
                     return;
                 }
                 if(sevenTest){
+                    // The lethal cast must exercise ordinary hit cleanup, without a finisher.
+                    SkinSettings.Animation=SkinSettings.Never;
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var foes=combat.HittableEnemies.ToArray();
                     foreach(var foe in foes){await CreatureCmd.SetMaxHp(foe,200);await CreatureCmd.SetCurrentHp(foe,200);}

@@ -1,0 +1,16 @@
+{
+  "effect": "vfx.seven-stars.v006",
+  "inputs": [],
+  "tools": [
+    "mod/Seven.cs",
+    "tools/vfx/meteor/shatter.js",
+    "tools/vfx/meteor/crystal.js",
+    "tools/vfx/meteor/light.js",
+    "tools/vfx/meteor/meteor.js",
+    "tools/vfx/meteor/paint.js",
+    "tools/vfx/seven-stars-v001.mjs"
+  ],
+  "preview": [
+    "design/vfx/seven-stars/combat.mp4"
+  ]
+}

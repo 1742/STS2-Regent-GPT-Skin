@@ -1,0 +1,12 @@
+{
+  "effect": "vfx.stardust.v001",
+  "inputs": [],
+  "tools": [
+    "mod/Dust.cs",
+    "tools/vfx/celestial/stardust.js",
+    "tools/vfx/celestial/stardust.mjs"
+  ],
+  "preview": [
+    "design/vfx/stardust/six.mp4"
+  ]
+}

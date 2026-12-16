@@ -5,9 +5,8 @@ import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 const req=createRequire(import.meta.url),{createCanvas,loadImage}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe';
-const game=process.argv.indexOf('--game'),shortFinish=game>=0||process.argv.includes('--v006');
-const chain=shortFinish||process.argv.includes('--v005'),linger=chain||process.argv.includes('--v004'),largeImpact=linger||process.argv.includes('--v003'),compact=largeImpact||process.argv.includes('--v002');
-const out='assets/vfx/seven-stars/'+(shortFinish?'v006':chain?'v005':linger?'v004':largeImpact?'v003':compact?'v002':'v001')+'/',base='assets/vfx/strike/v007/';
+const game=process.argv.indexOf('--game'),shortFinish=true,chain=true,linger=true,largeImpact=true,compact=true;
+const out='build/vfx/seven-stars/',base='assets/vfx/shared/arena/v001/export/';
 if(game<0)fs.mkdirSync(out,{recursive:true});
 const bg=game<0&&await loadImage(base+'arena.png'),poses=game<0&&await loadImage(base+'poses.png');
 const c=game<0?createCanvas(1280,720):createCanvas(2048,1152),g=c.getContext('2d'),tau=2*Math.PI,C=Math.cos,S=Math.sin;
@@ -48,7 +47,7 @@ function release(i,root,dx,j,rand){
  }};
 }
 function impactArt(ctx,i){
- const crystal=req('./crystal-v016.js'),crush=req('./crush-v019.js');
+ const crystal=req('./meteor/crystal.js'),crush=req('./meteor/shatter.js');
  if(!largeImpact)return crystal(ctx,true,crush);
  const {rand,out:ease}=ctx;
  // Pivot on the ground seam. The incoming body, wake and collapsing rock keep
@@ -92,9 +91,9 @@ function orbit([x,y,deg,q,size],i){
  const offset=compact?0:point(entry)[1]-20*size;
  const local={x:x/size,y:(y-offset)/size,a:a/size,end:0,
   point:t=>{const [x,y]=point(end+t*speed);return [x/size,(y-offset)/size]},tangent:t=>tangent(end+t*speed)};
- const draw=req('./meteor-v010.js')(g,null,null,()=>local,
+ const draw=req('./meteor/meteor.js')(g,null,null,()=>local,
   ctx=>impactArt(ctx,i),
-  {clock:t=>t,illuminate:req('./light-v015.js')},true);
+  {clock:t=>t,illuminate:req('./meteor/light.js')},true);
  return {x,y,angle,a,b,end,point,tangent,size,draw,entry,offset,hit:470+205*i};
 }
 const paths=[

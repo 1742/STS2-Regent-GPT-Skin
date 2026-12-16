@@ -5,10 +5,10 @@ import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 const req=createRequire(import.meta.url),{createCanvas,loadImage}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe';
-const game=process.argv.indexOf('--game'),field=game>=0||process.argv.includes('--v002'),out='assets/vfx/meteor-shower/'+(field?'v002':'v001')+'/',base='assets/vfx/strike/v007/';
+const game=process.argv.indexOf('--game'),field=true,out='build/vfx/meteor-shower/',base='assets/vfx/shared/arena/v001/export/';
 if(game<0)fs.mkdirSync(out,{recursive:true});
 const bg=game<0&&await loadImage(base+'arena.png'),poses=game<0&&await loadImage(base+'poses.png');
-const c=createCanvas(1280,720),g=c.getContext('2d'),o=req('./orbit-v008.js').orbitGeometry(true,true);
+const c=createCanvas(1280,720),g=c.getContext('2d'),o=req('./meteor/orbit.js').orbitGeometry(true,true);
 const r=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),ease=p=>1-(1-r(p,0,1))**3;
 const rand=i=>{let x=Math.sin(i*41.19+5.7)*7391;return x-Math.floor(x)};
 const ink='#252339',slate='#514f75',blue='#5385ce',ice='#99efff',white='#ecffff';
@@ -19,7 +19,7 @@ function path(pts){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo
 function fill(pts,color){path(pts);g.fillStyle=palette[color]||color;g.fill()}
 function star(l,w,color){fill([[0,-l],[w,-w],[l,0],[w,w],[0,l],[-w,w],[-l,0],[-w,-w]],color)}
 function glow(x,y,w,h,color,p){at(x,y,0,p,()=>{g.scale(w,h);g.globalCompositeOperation='screen';const f=g.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,color);f.addColorStop(1,color+'00');g.fillStyle=f;g.fillRect(-1,-1,2,2)})}
-const art=req('./crystal-v016.js')({g:cool,at,fill,star,r,out:ease,rand},true);
+const art=req('./meteor/crystal.js')({g:cool,at,fill,star,r,out:ease,rand},true);
 // Restore the two enemy silhouettes over the backlight in this flattened arena.
 const targets=[
  [814,444,[[42,149],[48,139],[54,138],[59,130],[58,113],[72,101],[87,106],[93,91],[109,83],[141,101],[146,115],[139,150],[148,153],[147,168],[142,157],[103,158],[103,166],[94,164],[86,179],[85,161],[70,162],[53,167]]],
@@ -83,7 +83,7 @@ function draw(wall){
  for(const [x,y] of targets){g.save();g.beginPath();g.roundRect(x-71,y+16,142,11,5);g.rect(x-19,y+12,38,19);g.clip();g.drawImage(bg,0,0);g.restore()}
  g.restore()
 }
-const render=field?(await import("./shower-field.mjs")).shower({g,bg,poses,targets,at,path,fill,star,glow,tail,art,r,ease,rand,ink,slate,blue,ice,white}):draw;
+const render=field?(await import("./meteor/shower.mjs")).shower({g,bg,poses,targets,at,path,fill,star,glow,tail,art,r,ease,rand,ink,slate,blue,ice,white}):draw;
 if(game>=0){
  const dest=process.argv[game+1],rows=[],scale=.8;
  // The common origin is the enemy formation's horizontal center and floor.
@@ -111,9 +111,3 @@ for(let i=-18;i<(field?120:90);i++){render(i*1000/60);if(!enc.stdin.write(c.data
 enc.stdin.end();if((await done)[0])throw Error('video');
 for(const t of field?[206,317,473,611,751,940]:[215,280,401,530]){render(t);fs.writeFileSync(out+t+'.png',c.toBuffer('image/png'))}
 if(spawnSync(ff,['-loglevel','error','-y','-i',out+'preview.mp4','-filter_complex','crop=1100:480:160:55,setpts=2*PTS,fps=30,scale=770:-2,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer','-loop','0',out+'preview.gif'],{stdio:'inherit'}).status)throw Error('gif');
-if(field&&fs.existsSync(out+'../v001/preview.mp4')){
- const compare=spawnSync(ff,['-loglevel','error','-y','-i',out+'preview.mp4','-i',out+'../v001/preview.mp4','-filter_complex',
-  '[0:v]crop=1100:480:160:54[a];[1:v]crop=1100:480:160:54[b];[a][b]vstack=inputs=2',
-  '-vcodec','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',out+'compare.mp4'],{stdio:'inherit'});
- if(compare.status)throw Error('comparison')
-}

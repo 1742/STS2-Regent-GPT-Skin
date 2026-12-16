@@ -1,14 +1,15 @@
+$ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
-$root="$PSScriptRoot/../../assets/character/expressions/daily"
-mkdir "$root/game" -Force|Out-Null
+$root="$PSScriptRoot/../../assets/expressions/daily/v005"
+New-Item -ItemType Directory -Path "$root/export" -Force | Out-Null
 function c($hex){[Drawing.ColorTranslator]::FromHtml("#$hex")}
 function pen($hex,$w){[Drawing.Pen]::new((c $hex),$w)}
 function brush($hex){[Drawing.SolidBrush]::new((c $hex))}
 function poly([int[]]$v){for($j=0;$j -lt $v.Length;$j+=2){[Drawing.Point]::new($v[$j],$v[($j+1)])}}
 function star($x,$y,$r,$col){$g.TranslateTransform($x,$y);$g.ScaleTransform($r,$r);$g.FillPolygon((brush $col),[Drawing.Point[]](poly 0,-10,2,-2,7,0,2,2,0,10,-2,2,-7,0,-2,-2));$g.ResetTransform()}
-foreach($id in 'v005/mini','v002/reasoning','v003/context','v003/limit-5h','v004/cared','v004/overworked','v001/pelican','v001/defense'){
-$name=$id.Split('/')[1]
-$src=[Drawing.Image]::FromFile("$root/$id.png")
+foreach($file in Get-ChildItem "$root/source/*.png"){
+$name=$file.BaseName
+$src=[Drawing.Image]::FromFile($file.FullName)
 $m=[Drawing.Bitmap]::new(800,560)
 $g=[Drawing.Graphics]::FromImage($m)
 $g.SmoothingMode='AntiAlias'
@@ -33,6 +34,6 @@ $g.DrawLine((pen 'FFD58A' 2),30,488,52,245)
 $g.DrawLine((pen 'F5D597' 2),238,37,735,37)
 star 39 512 3 'FFD58A';star 73 523 1 'FFF4CF';star 554 523 1 'FFE2AB';star 225 37 1 'FFE2AB'
 $g.FillEllipse((brush '14132C'),714,5,86,86)
-$m.Save("$root/game/daily-$name.png")
+$m.Save("$root/export/daily-$name.png")
 $g.Dispose();$m.Dispose();$src.Dispose()
 }

@@ -31,5 +31,5 @@ for(const [id,r] of Object.entries(rigs)){
  r.image='data:image/'+(c?'webp':'png')+';base64,'+bytes.toString('base64');
 }
 const html=read('tools/rig-view.html','utf8').replace('/*DATA*/null',()=>JSON.stringify(rigs).replaceAll('<','\\u003c'));
-fs.writeFileSync('design/rig-study.html',html);
+fs.writeFileSync('design/character/rig-study.html',html);
 
