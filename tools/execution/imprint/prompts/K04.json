@@ -1,0 +1,11 @@
+{
+  "images": [
+    "design/character/v002.png",
+    "assets/character/execution/dawn/v314/raw/K03A.png",
+    "assets/character/execution/dawn/v299/reference/green/F021.png",
+    "assets/character/execution/dawn/v299/reference/green/F070.png"
+  ],
+  "prompt": "Create ONE new animation key drawing, 16:9 landscape on totally flat #14cc95 green. Ref 1 is absolute for face, colors, and delicate near-lineless cel style. Draw the IN-BETWEEN pose halfway from the relaxed hovering girl of ref 2 into the reach closeup ref 3. Ref 4 only for clothing. CHANGE framing to MEDIUM shot with hips and diamond belt visible at bottom, full head horns included near top. Girl shifted toward screen RIGHT. Her eyes are JUST beginning to part, narrow slivers of palest violet iris gazing down-left, chin gently lowered. Waves of great soft silver white locks blow towards screen right, one small front wisp drifts beside her cheek. White mantle and knot with hanging tassel on screen RIGHT same as model. The ACTION: gently lifting her own anatomical RIGHT hand at screen LEFT as if about to touch a pool of water. That black sleeve comes from the shoulder WITHOUT the cape on screen LEFT. Upper arm slopes down-left from shoulder to a clearly bent elbow at the waist, forearm reaching left and slightly UP and forward, wide flared ivory cuff, delicate slightly foreshortened wrist. Back of hand visible with palm facing DOWN, graceful loose fingers curving down toward bottom left in perspective like ref 3, thumb nearest us at bottom right of hand. Keep a clear margin to left of hand. Hand held level with lower ribs, empty green space below fingertips for later effects. Resting left arm hangs low beside hip at screen right. A quietly commanding and beautiful moment in movement. Match refs, including crossed white piping, diamond clasp, pale skin, soft near lineless flat cel tones in large blocks, subtle colored edges, broad undulating hair locks, no hard black outline. NO weapon, props, effects, lights, text or background detail, only flat green screen. No hand touching frame edge.",
+  "output": "assets/character/execution/dawn/v314/raw/K04.png",
+  "transparent_background": false
+}

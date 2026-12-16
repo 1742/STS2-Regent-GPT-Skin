@@ -1,0 +1,10 @@
+{
+  "images": [
+    "assets/character/execution/dawn/v314/raw/K01B.png",
+    "assets/character/execution/dawn/v314/raw/K03B.png",
+    "assets/vfx/sovereign/design/v002/shattered-star.png"
+  ],
+  "prompt": "One full bleed horizontal 16:9 cinematic key art. Design a daring optical transition from image 1 to image 2. At this exact instant the large FOUR-POINTED STAR HOLE in the upright blade of the black and ivory woodcut has opened like a negative paper cutout, an enormous four point star shaped WINDOW onto real cobalt blue space. Zoom in so the paper star has LEFT AND RIGHT tips just off the edge and reaches top and bottom. Preserve in CORNERS the outer black and ivory graphic waves of the hair, fragments of horns, gold foil edges of the vertical sword, and engraving from image 1 printed on ivory PAPER. NO face in the print anymore. Paper edges turned up, bright gold on reverse. The two slant seam breaks of the sword are pulling apart. TWO massive detached wedges of printed ivory and gold sword blade with faceted lilac reverse turn out of the picture towards us at the lower corners like a set piece. Against the deep midnight star field in the central opening there is JUST ONE SMALL full-color figure of the hovering girl from ref 2 in that exact pose in left profile, closed eyes, hair streaming far right, long split white gown, dark boots, striped horns, dragon tail, quiet lowered arms. Whole body about 46% height. All hands empty. Clear layers, strong perspective and beautiful negative shapes. Restrained graphic film still, exquisite anime cel design. Keep the night sky simple, delicate dusting of stars only. No generic explosion, no confetti, no text or borders, no glowing outlines, no typography, no green. No other figures, no giant faces.",
+  "output": "assets/character/execution/dawn/v314/raw/K02B.png",
+  "transparent_background": false
+}

@@ -22,6 +22,11 @@ def graph(record):
     if length < 5 or (length - 5) % 17:
         raise ValueError(f"H3 requires 17k+5 frames, got {length}")
     g['8']['inputs'].update(length=length,prompt=record['prompt'])
+    if 'resolution' in record:
+        width, height = record['resolution']
+        if min(width, height) <= 0 or width % 32 or height % 32:
+            raise ValueError('H3 needs positive multiples of 32 for both dimensions')
+        g['8']['inputs'].update(width=width, height=height)
     g['12']['inputs']['noise_seed'] = record.get('seed',30261)
     prev = ['8',0]
     paths = []

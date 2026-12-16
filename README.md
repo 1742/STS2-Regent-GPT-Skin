@@ -25,6 +25,36 @@
 
 ## 开发者入口
 
+**Lord《碎星开天》v329 铺纸接回正片，待审。** 用户选定 v328，接回 v323 全片，1080P、24 fps、22.25 秒。开头为静态战场预演。[完整有声版](assets/character/execution/dawn/v329/final/film.mp4) · [入场抽帧](assets/character/execution/dawn/v329/entry.jpg) · [记录](docs/42-lord-imprint.md#v329)
+
+**Lord《碎星开天》v328 铺纸，用户已选定。** 沿用 v327 B 的落墨，纸色直接扫过储君。[有声试片](assets/character/execution/dawn/v328/entry.mp4) · [左 v327 B 右 v328](assets/character/execution/dawn/v328/compare.mp4) · [记录](docs/42-lord-imprint.md#v328)
+
+**Lord《碎星开天》v327 铺纸落墨，用户偏好 B 的画法。** [A 斜刷飞白](assets/character/execution/dawn/v327/A.mp4) · [B 留出战场人物](assets/character/execution/dawn/v327/B.mp4) · [并排原速和半速](assets/character/execution/dawn/v327/compare.mp4) · [记录](docs/42-lord-imprint.md#v327)
+
+**Lord《碎星开天》v326 版画叠入战场，待审。** 版画提前四帧浮现，战斗人物随原片扫光消隐。[有声试片](assets/character/execution/dawn/v326/entry.mp4) · [半速](assets/character/execution/dawn/v326/slow.mp4) · [记录](docs/42-lord-imprint.md#v326)
+
+**Lord《碎星开天》v325 王命预警，转场试样。** 在 v323 前试加半秒朱红令旗和两声金属预警。[有声试片](assets/character/execution/dawn/v325/entry.mp4) · [先 v324 B 后 v325](assets/character/execution/dawn/v325/compare.mp4) · [记录](docs/42-lord-imprint.md#v325)
+
+**Lord《碎星开天》v324 战场到版画，转场试样。** 用户认可 v323 动画。本轮仅用静态战场预演两种铺版方式。[A 收星](assets/character/execution/dawn/v324/A-entry.mp4) · [B 横印](assets/character/execution/dawn/v324/B-entry.mp4) · [记录](docs/42-lord-imprint.md#v324)
+
+**Lord《碎星开天》v323 入场紧凑版。** 从破画到触光由 5.25 秒缩到 3.75 秒，保留 v322。[有声开头](assets/character/execution/dawn/v323/entry.mp4) · [左 v322 右 v323](assets/character/execution/dawn/v323/compare.mp4) · [完整有声版](assets/character/execution/dawn/v323/final/film.mp4) · [剪辑记录](docs/42-lord-imprint.md#v323)
+
+**Lord《碎星开天》v322 刃下王城接回正片，待审。** 新入场从破画到触光共 5.25 秒，暂配音效，沿用原片后 420 帧。[完整有声版](assets/character/execution/dawn/v322/final/film.mp4) · [开头 7.5 秒](assets/character/execution/dawn/v322/entry.mp4) · [接点记录](docs/42-lord-imprint.md#v322)
+
+**Lord《碎星开天》v321 抬手引剑，待审。** 本机 MiniMax H3 从 K03 A 到 K04，前接 v319 和 v320。[三段连播](assets/character/execution/dawn/v321/joined.mp4) · [独立试片](assets/character/execution/dawn/v321/raw/starcall321.mp4) · [手部](assets/character/execution/dawn/v321/hand.jpg) · [记录](docs/42-lord-imprint.md#v321)
+
+**Lord《碎星开天》v320 穿过版画。** 本机 MiniMax H3 从 K02 到 K03 A，未修脸。前接用户选定的 v319。[连播](assets/character/execution/dawn/v320/joined.mp4) · [独立试片](assets/character/execution/dawn/v320/raw/throughprint.mp4) · [原速与半速](assets/character/execution/dawn/v320/review.mp4) · [记录](docs/42-lord-imprint.md#v320)
+
+**Lord《碎星开天》v319 破画连剪，用户已选定。** 比 v318 剪辑版再短 5 帧，保留远景面部修订。[选定版](assets/character/execution/dawn/v319/cut.mp4) · [左 v318 右 v319](assets/character/execution/dawn/v319/compare.mp4) · [剪辑记录](docs/42-lord-imprint.md#v319)
+
+**Lord《碎星开天》v318 金箔破画，留作对照。** 新增断口中间帧，本机 H3 生成一条。另存缩短停顿、补回远景面部的剪辑版。[剪辑版](assets/character/execution/dawn/v318/cut.mp4) · [原速](assets/character/execution/dawn/v318/reveal.mp4) · [左 v317 右 v318](assets/character/execution/dawn/v318/compare.mp4) · [中间帧](assets/character/execution/dawn/v318/keys/rupture.png) · [记录](docs/42-lord-imprint.md#v318)
+
+**Lord《碎星开天》v317 刃下王城，高分辨率破画对照。** MiniMax H3 从 K02 合拢后倒放，另做一条用 K02 补回远景脸部细节的对照，均未接入正片。[补脸版](assets/character/execution/dawn/v317/detail.mp4) · [模型倒放](assets/character/execution/dawn/v317/unfold.mp4) · [三版脸部](assets/character/execution/dawn/v317/detail.jpg) · [记录](docs/42-lord-imprint.md#v317)
+
+**Lord《碎星开天》v316 刃下王城，远景变形留作对照。** 本机 MiniMax H3 从 K01A 到 K02，39 帧，无声。仅预览，未接入原片。[原速与半速](assets/character/execution/dawn/v316/review.mp4) · [原片](assets/character/execution/dawn/v316/raw/goldleaf.mp4) · [破画逐帧](assets/character/execution/dawn/v316/break.jpg) · [制作记录](docs/42-lord-imprint.md#v316)
+
+**Lord《碎星开天》v314 版画铸剑，用户偏好 A。** A 刃下王城、B 剑作冠冕各有一组版画、破画和悬停原画，共用抬手修订稿。建议在 v312 F029 接回原表演。v310 开天至结算沿用已选版。[审片页](design/GPT-execution-imprint.html) · [内嵌预览](assets/character/execution/dawn/v314/index.html) · [A 九格](assets/character/execution/dawn/v314/review/routeA.jpg) · [B 九格](assets/character/execution/dawn/v314/review/routeB.jpg) · [制作记录](docs/42-lord-imprint.md)
+
 **Lord《碎星开天》v313 海报式入场，两版待选。** A 星廊从掌心展开透视字带，B 落金以碎星斜切眼神版画。均接回 v312。[审片页](design/GPT-execution-broadside.html) · [A 五秒](assets/character/execution/dawn/v313/arcade.mp4) · [B 五秒](assets/character/execution/dawn/v313/aurum.mp4) · [制作记录](docs/41-lord-corona.md#v313)
 
 **Lord《碎星开天》v312 碎星引剑，待审。** 让战场白星穿过碎片，转暖后照出指尖、袖口和脸。新版从 F029 起复用选定版 v310 的 F019 至片尾。[审片页](design/GPT-execution-lodestar.html) · [1080P 有声片](assets/character/execution/dawn/v312/final/film.mp4) · [入场四秒](assets/character/execution/dawn/v312/entry.mp4) · [对照](assets/character/execution/dawn/v312/compare.mp4) · [记录](docs/41-lord-corona.md#v312)
