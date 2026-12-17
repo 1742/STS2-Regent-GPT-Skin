@@ -27,6 +27,19 @@ internal sealed partial class Actor {
         float Get(int j)=>Mix(Mix(a[j],b[j],t-(int)t),Mix(c[j],d[j],t-(int)t),Settle);
         for(int n=0;n<bones.Length;n++)bones[n]=new(){offset=new(Get(3*n),Get(3*n+1)),rotation=Get(3*n+2)};
         Lid=(int)(Settle<.5f?a:c)[^1];
+        if(Phase=="recoil"){
+            // The real v041 hurt track is also running on the hidden Spine
+            // node. Join it in place instead of snapping both arms to rest.
+            var sample=rig.hurtFrames[Math.Min(rig.hurtFrames.Length-1,(int)MathF.Round(Age*120))];
+            var w=Q(Age,0,.034f);
+            for(int j=0;j<rig.channels.Length;j++){
+                var ch=rig.channels[j];ref var b0=ref bones[ch/3];
+                if(ch%3==0)b0.offset.X=Mix(b0.offset.X,sample[j],w);
+                else if(ch%3==1)b0.offset.Y=Mix(b0.offset.Y,sample[j],w);
+                else b0.rotation=Mix(b0.rotation,sample[j],w);
+            }
+            Lid=(int)sample[^1];
+        }
     }
     void Solve(){
         Idle();
@@ -85,6 +98,7 @@ internal sealed partial class Actor {
             }
             b.axis=Polar(b.rotation*Rad);
         }
+        if(Round>=8&&Id is 68 or 72)GuideIndex();
     }
     void Paint(string name,float opacity=1){
         if(opacity<=.001f)return;
@@ -117,14 +131,14 @@ internal sealed partial class Actor {
         string Part(string name)=>open?name+"_open":name;
         Paint("tail_base");Paint(Part("lining"));Paint("right_panel");Paint(Part("left_panel"));
         Paint("far_leg");Paint("near_leg");Paint("far_boot");Paint("near_boot");
-        Paint("side_hair");Paint("tail");Paint(Part("hair"));
+        Paint("side_hair");Paint("tail");Paint(open&&Round>=8?"fall":Part("hair"));
         if(open){Paint("elbow_back");Paint("upper_back");Paint("sleeve_turn");}
         else Paint("under_sleeve");
-        if(Round>=3&&open)Paint(latest?"bridge":"collar");
-        Paint(Part("bodice"));if(!open)Paint("far_upper");
+        if(Round>=3&&open)Paint(Round>=8?"yoke":latest?"bridge":"collar");
+        Paint(open&&Round>=8?"lapel":Part("bodice"));if(!open)Paint("far_upper");
         if(open&&Round>=3)Drape("wrap",55,80,Point("far_elbow"),J("far_elbow").rotation,1,0,0);
         else Paint("far_sleeve");
-        Paint("far_cuff");
+        Paint(open&&Round>=8?"cuff":"far_cuff");
         Paint(Round>=3?FarFingers():Pulse>.27f?sheet.FarHand:"far_hand");
         Paint("cape");
         if(Round>=2&&open)Near();

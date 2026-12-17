@@ -105,6 +105,12 @@ internal sealed partial class Actor {
                 Pulse=pulseFrom*(1-Q(t,0,latest?.54f:.74f));Settle=Mix(settleFrom,1,Q(t,0,.82f));
                 pose=AimPose(t)+inertia;
                 break;
+            case "recoil":
+                Ready=readyFrom*(1-Q(t,.01f,.91f));Pulse=pulseFrom*(1-Q(t,.055f,.88f));
+                Settle=settleFrom*(1-Q(t,.32f,1.16f));
+                pose=from+Ripple(from,t,.111f,0,.02f)*(-1)+inertia*.6f;
+                if(t>1.23f)Phase="idle";
+                break;
             case "cancel":
                 Ready=readyFrom*(1-Q(t,.05f,1.05f));Pulse=pulseFrom*(1-Q(t,0,.75f));
                 Settle=settleFrom*(1-Q(t,.21f,1.18f));

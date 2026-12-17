@@ -36,6 +36,7 @@ internal sealed partial class Actor {
         if(Round<2)return;
         float fade=Round<7?1:Phase switch{
             "cancel"=>1-Q(Age/Duration,.65f,1.17f),
+            "recoil"=>1-Q(Age/Duration,.61f,1.16f),
             "fire"=>1-Q(Age,.81f,1.075f),
             "idle"=>0,
             _=>1

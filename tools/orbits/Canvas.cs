@@ -23,6 +23,8 @@ internal sealed class Rig {
     public int[] parents {get;set;}=[];
     public float[][] native {get;set;}=[];
     public float[][] study {get;set;}=[];
+    public int[] channels {get;set;}=[];
+    public float[][] hurtFrames {get;set;}=[];
     public Dictionary<string,Geometry> parts {get;set;}=new();
     internal Dictionary<string,int> Indices=new();
     internal Color4[] atlas=[];

@@ -15,7 +15,7 @@ internal sealed partial class Actor {
         }
         float a=Phase=="fire"?Age:0;
         float t=Ready,hold=Q(t,.40f,1);
-        float check=Bump(Age%7.6f,2.35f,2.96f,3.84f)*hold;
+        float check=Bump(HeldAge%7.6f,2.35f,2.96f,3.84f)*hold;
         float depart=Q(a,0,.139f),end=1-Q(a,.086f,.165f);
         float reform=Q(a,.488f,.923f);
         float show=Phase=="fire"?end+reform:1-Pulse;
@@ -28,9 +28,10 @@ internal sealed partial class Actor {
             propSize=resize;
         }
         float suspend=.5f+.5f*Sin(time*2.07f);
-        V pivot=Point("far_hand",119,-46);
+        V pivot=Id==68?Suspension:Point("far_hand",119,-46);
+        if(Round>=8&&Id==68)tip=NearIndex;
         V focus=Id switch {
-            68=>pivot+new V(16*Sin(time*2.67f),-194-14*suspend),
+            68=>Counterweight,
             69=>far+new V(-10,165),
             70=>Point("head",0,373),
             72=>far+new V(45,187),
@@ -129,25 +130,26 @@ internal sealed partial class Actor {
             if(Id==65)Arc((p+q)*.5f,(q-p)*.5f,new V(0,156),PI-.05f,-.78f,4,Gold,emphasis*.66f);
         }
         if(Id==68){
-            V rail=V.Lerp(pivot,pivot+new V(0,-21),check);
+            V rail=Round>=8?pivot:V.Lerp(pivot,pivot+new V(0,-21),check);
             float thread=emphasis*(1-Q(a,.018f,.082f));
+            float brush=Round>=8?Q(t,.73f,.98f)*(1-Q(V.Distance(tip,c),165,246))*(1-Q(a,.005f,.057f)):emphasis;
             canvas.Line(rail,c,5.2f,Gold,thread);
             canvas.Star(rail,19,0,thread);
-            canvas.Star(tip,21,PI/2,emphasis);
+            canvas.Star(tip,21,PI/2,brush);
             if(Round>=7){
-                float q=Age%7.6f;
+                float q=HeldAge%7.6f;
                 float slip=Bump(q,1.94f,2.65f,3.23f);
                 float flick=Bump(q,2.83f,3.08f,3.49f);
                 float az=-2.44f-1.54f*Q(q,2.68f,3.46f);
                 V anchor=c+new V(Cos(az)*106,Sin(az)*63);
                 V outlier=V.Lerp(anchor,tip+new V(18,13),slip);
-                canvas.Line(anchor,outlier,4,Lilac,slip*emphasis*.82f);
-                canvas.Star(outlier,23+17*flick,PI/2,emphasis*Bump(q,1.84f,2.37f,3.56f));
+                canvas.Line(anchor,outlier,4,Lilac,slip*brush*.82f);
+                canvas.Star(outlier,23+17*flick,PI/2,brush*Bump(q,1.84f,2.37f,3.56f));
                 canvas.Star(c,(46+19*flick)*star,PI/2,flick*emphasis);
             }
             canvas.Dot(V.Lerp(rail,c,.42f+.23f*check),7,Light,thread);
             V mid=(tip+c)*.5f;
-            Arc(mid,c-mid,new V(0,-35),PI,2.82f,4,Gold,.83f*thread);
+            Arc(mid,c-mid,new V(0,-35),PI,2.82f,4,Gold,.83f*thread*(Round>=8?brush:1));
         }
         if(Id==67){
             canvas.Line(pivot,c,4.3f,Gold,emphasis);

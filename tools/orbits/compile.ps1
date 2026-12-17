@@ -27,6 +27,8 @@ try{
         Set-Content "$w/mod/Motions.cs" $m -NoNewline
         $b=Get-Content -Raw "$w/.seed/BattleEffects.cs"
         $b=$b.Replace('motions.Aim(owner,(float)layer.GetProcessDeltaTime())','motions.Aim(owner,(float)layer.GetProcessDeltaTime(),Rate,hurting)')
+        $b=$b -replace 'motions\.Clear\(\);(\s+const string clip="hurt")','motions.Impact();$1'
+        if(!$b.Contains('motions.Impact()')){throw 'Hurt handoff missing'}
         Set-Content "$w/mod/BattleEffects.cs" $b -NoNewline
         # The original meteor, impact, shadow, sky and deadlines remain intact.
         # Tame only the duplicate additive pass on very light fabric.

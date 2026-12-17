@@ -155,6 +155,83 @@ paint('joint',1690,3650,150,258,75,54,'near_upper',f=>{
  f('#55476f','M-32 68L33 67L39 154Q22 199 -39 165Z');
 });
 grid('joint',10,14);
+// R8. Duplicate only the regions that need occlusion paint. Keep the original
+// regions addressable by earlier shots, including the exact idle silhouette.
+const sourceArt=await loadImage(path+'.png');
+function patch(src,dst,x,y,fn){
+ const p=parts[src], u=p.uv.filter((_,i)=>!(i%2)),v=p.uv.filter((_,i)=>i%2);
+ const l=Math.min(...u),t=Math.min(...v),w=Math.max(...u)-l,h=Math.max(...v)-t;
+ for(const [key,other] of Object.entries(parts)){
+  const a=other.uv.filter((_,i)=>!(i%2)),b=other.uv.filter((_,i)=>i%2);
+  assert(Math.max(...a)+1<x||Math.max(...b)+1<y||Math.min(...a)>x+w+1||Math.min(...b)>y+h+1,key);
+ }
+ g.save();g.translate(x,y);g.beginPath();g.rect(0,0,w,h);g.clip();g.clearRect(0,0,w,h);
+ g.drawImage(sourceArt,l,t,w,h,0,0,w,h);
+ fn((c,d)=>{g.fillStyle=c;g.fill(new Path2D(d))},d=>{
+  g.save();g.globalCompositeOperation='destination-out';g.fill(new Path2D(d));g.restore();
+ });
+ g.restore();
+ parts[dst]={...p,uv:p.uv.map((q,i)=>q+(i%2?y-t:x-l))};
+}
+patch('hair_open','fall',1292,1166,(f,cut)=>{
+ // Clean the old arm-shaped matte, then continue the curved strands underneath.
+ cut('M496 23H594V169L484 126Z');
+ f('#b6a1c6','M470 40Q439 220 352 357Q312 429 228 492C332 372 346 278 359 205C372 149 444 139 470 40Z');
+ f('#9b87b4','M468 73Q437 223 339 342Q369 275 381 202C399 163 446 143 468 73Z');
+ f('#aa98c2','M462 96C448 188 393 273 359 307Q375 262 387 207Z');
+ f('#c5aed4','M467 76C453 211 422 326 269 456C389 331 426 245 467 76Z');
+ f('#e4d1f0','M467 76Q439 210 387 273C423 213 438 154 467 76Z');
+ f('#b29fc4','M411 152C382 239 355 317 269 396C337 311 358 237 366 194Q380 166 411 152Z');
+ f('#c8b5d8','M402 163C369 257 346 297 300 356Q354 275 365 210Q374 184 402 163Z');
+ f('#a790b9','M256 445Q265 418 304 358Q288 411 260 445Z');
+ f('#baa2c9','M249 456Q291 407 332 333Q306 406 223 491Z');
+ f('#b49dc4','M343 177Q443 129 456 65Q401 177 331 192Z');
+ f('#e4d5f0','M331 175Q402 159 445 88Q416 161 325 188Z');
+ f('#c9b6d9','M342 183Q394 163 414 142Q385 177 342 186Z');
+});
+patch('bodice_open','lapel',1746,2,(f,cut)=>{
+ cut('M36 55H77V93Q70 108 58 124H36Z');
+ f('#ffdbce','M58 126Q62 111 79 110L92 113L85 150L63 174Z');
+ f('#f1b8ad','M58 125Q65 109 81 109L93 114L92 118Q71 111 58 125Z');
+ f('#5c4f82','M63 111Q71 95 80 86L97 94L96 110Q76 106 63 111Z');
+ f('#e2b695','M64 110Q73 106 95 109L94 114Q76 109 62 114Z');
+ f('#fff1c9','M65 110Q73 107 95 110L95 112Q80 108 64 112Z');
+});
+patch('far_cuff','cuff',1746,465,(f,cut)=>{
+ cut('M82 23L89 0H126V39L117 58L91 64Z');
+ f('#ae90b7','M72 50Q82 1 93 5Q111 8 119 56L121 83L91 75Z');
+ f('#93739b','M78 43Q88 10 94 11L105 30L88 50Z');
+ f('#ffeefb','M50 50L87 10Q99 1 101 18Q96 8 91 20L86 59Z');
+ f('#e4cde9','M86 59Q86 20 91 19Q95 12 101 18Q90 1 84 21L78 47Z');
+});
+patch('head','intent',930,1221,(f,cut)=>cut('M269 251H298V299H269Z'));
+parts.intent=quad(930,1221,299,300,-181,276,'head');
+grid('intent',92,88);
+paint('yoke',930,1523,200,306,142,75,'chest',f=>{
+ f('#523f6f','M-87 4L-23 -21L-32 159Q-36 176 -39 148L-49 74Z');
+ f('#e7abaa','M-109 2Q-102 -41 -41 -50L-26 8L-71 58L-101 23Z');
+ f('#ffdbce','M-108 2Q-102 -40 -41 -49L-33 7L-71 44L-101 20Z');
+ f('#f7bfaf','M-58 27L-47 84L-72 49Z');
+ f('#ffebd8','M-93 -26Q-76 -40 -47 -46L-64 -40Z');
+});
+// The measuring fingers stay together. Use a single bent finger in the
+// thinking pose so that a V-sign never appears beside the face.
+paint('think',1142,661,190,144,26,72,'near_hand',f=>{
+ f('#c78383','M-20 -16L28 -18Q49 -31 84 -24L127 -30Q143 -30 138 -21L86 -6L94 2L88 16Q89 28 76 31L54 35Q42 37 25 20L-19 17Z');
+ f('#efb0aa','M-19 -15L27 -14L79 -13L92 2L85 17Q82 28 71 30L51 33L31 19L-17 15Z');
+ f('#ffded1','M-19 -16L25 -17Q41 -30 78 -22L127 -29Q137 -30 138 -24L82 -9L59 -6L82 1Q92 10 79 12L49 8Q36 20 29 18L-18 15Z');
+ f('#ffd7cb','M46 15L60 10L81 14Q87 22 74 22L60 19L51 24Z M55 26L65 22L78 25Q70 32 57 30Z');
+ f('#df989a','M35 18Q41 5 62 -7Q51 6 35 18Z M70 -14L80 -21L86 -20Z');
+ f('#fff1db','M113 -24L130 -27L133 -25L119 -22Z');
+});
+paint('seal',1334,661,190,144,26,72,'far_hand',f=>{
+ f('#c17881','M-20 -14L22 -20Q34 -32 64 -21L139 3Q154 7 148 14L124 12Q143 18 139 24L82 17Q86 30 70 32Q59 44 43 33L21 13L-18 17Z');
+ f('#edada8','M-19 -14L33 -18L76 1L133 17Q140 19 138 23L75 13L69 27Q60 40 47 32L20 11L-17 15Z');
+ f('#ffddd1','M-19 -15L20 -18Q34 -29 61 -20L140 5Q150 7 148 12L76 1L61 2L77 13Q78 23 67 21L37 6L22 12L-19 15Z');
+ f('#ffcdbf','M41 15Q62 30 70 23L69 28L52 31Z');
+ f('#ffefdc','M21 -18Q40 -31 76 -13L45 -19Z M124 3L144 7L142 9Z');
+ f('#df9998','M42 9L51 16L65 23Z M86 6L105 10L99 10Z');
+});
 // Sample Spine itself so curved timelines and partial weights survive the conversion.
 function sample(track){
  const json={...source,animations:{idle:track}};
@@ -167,7 +244,28 @@ function sample(track){
  }
  return frames;
 }
-const rig={names:setup.map(b=>b.name),parents:setup.map(b=>setup.findIndex(p=>p.name===b.parent)),parts,
+// Sample the same local channels that track 2 overrides on hit. Index lists
+// exclude channels that should keep following the live idle loop.
+const channels=[],recoil=[];
+const hurt=live.animations.hurt;
+for(const [name,curves] of Object.entries(hurt.bones)){
+ const i=setup.findIndex(b=>b.name===name);assert(i>=0);
+ for(const [curve,field,base,off] of [['rotate','value','rotation',2],['translate','x','x',0],['translate','y','y',1]]){
+  if(!curves[curve])continue;
+  assert(curves[curve].every(p=>!p.curve));
+  channels.push(3*i+off);recoil.push({keys:curves[curve],v:field,rest:setup[i][base]||0});
+ }
+}
+const hurtFrames=Array.from({length:55},(_,i)=>{
+ const sec=i/120;
+ const row=recoil.map(({keys,v,rest})=>{
+  const a=keys.findLast(p=>p.time<=sec),b=keys.find(p=>p.time>sec);
+  return rest+(b?a[v]+(b[v]-a[v])*(sec-a.time)/(b.time-a.time):a[v]);
+ });
+ const eye=hurt.slots.lids.attachment.findLast(p=>p.time<=sec)?.name;
+ return [...row,eye==='closed'?2:eye==='half'?1:0];
+});
+const rig={names:setup.map(b=>b.name),parents:setup.map(b=>setup.findIndex(p=>p.name===b.parent)),parts,channels,hurtFrames,
  native:sample(live.animations.idle_loop),study:sample(source.animations.idle_loop)};
 fs.writeFileSync(out+'rig.json',JSON.stringify(rig));
 fs.writeFileSync(out+'atlas.rgba',g.getImageData(0,0,2048,4096).data);

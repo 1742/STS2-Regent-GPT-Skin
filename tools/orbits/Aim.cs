@@ -59,8 +59,20 @@ internal sealed partial class Motions {
                      new Vector2(0,-32.53f+1.29f*MathF.Sin(clock*MathF.PI/2));
         GD.Print("[orbit] return ",actor.Phase," time=",actor.Time);
     }
+    internal void Impact(){
+        if(!live||actor==null||actor.Round<8||actor.Phase=="recoil"){Clear();return;}
+        selected=null;dragging=null;queued=0;
+        GD.Print("[orbit] recoil from ",actor.Phase," at ",actor.Age);
+        actor.Recoil();
+    }
     internal void Aim(Creature owner,float dt,float rate,bool hurt){
-        if(actor==null||current!=null||!owner.IsAlive||hurt)return;
+        if(actor==null||current!=null||!owner.IsAlive)return;
+        if(live&&actor.Phase=="recoil"){
+            actor.Tick(dt);
+            if(actor.Phase=="idle")ResetAim();else Present();
+            return;
+        }
+        if(hurt)return;
         var hand=NCombatRoom.Instance?.Ui?.Hand;
         var play=hand?.InCardPlay==true?hand.GetChildren().OfType<NCardPlay>().FirstOrDefault(n=>!n.IsQueuedForDeletion()):null;
         if(play!=null && play!=dragging && play.Holder?.CardNode?.Model is StrikeRegent card && card.Owner.Creature==owner){

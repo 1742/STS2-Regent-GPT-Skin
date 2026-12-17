@@ -50,6 +50,8 @@ internal sealed partial class Actor {
     Key from,pose,velocity,entry;
     float readyFrom,pulseFrom,settleFrom;
     internal float Stars;
+    float thinking;
+    float HeldAge=>Round>=8?thinking:Age;
     internal V HomeBias;
     static float Sat(float t)=>Math.Clamp(t,0,1);
     static float Smooth(float x){x=Sat(x);return x*x*(3-2*x);}
@@ -64,8 +66,10 @@ internal sealed partial class Actor {
     }
     internal void Aim()=>Enter("aim");
     internal void Cancel()=>Enter("cancel");
+    internal void Recoil()=>Enter("recoil");
     internal void Fire(){release=Orb;takeSize=propSize;Prep=Ready;Enter("fire");}
     internal void Reset(float clock){
+        thinking=0;
         propSize=takeSize=1;Orb=release=default;Time=Stars=clock;HomeBias=default;Phase="idle";Age=Ready=Pulse=Settle=Prep=0;
         from=entry=pose=velocity=default;
         ClearLag();
@@ -73,6 +77,7 @@ internal sealed partial class Actor {
     float Duration=>Phase switch{
         "aim"=>sheet.Up*(1-.45f*readyFrom)*(latest?1-.245f*pulseFrom:1),
         "cancel"=>(latest?.172f:.20f)+(latest?.192f:.24f)*readyFrom,
+        "recoil"=>.219f,
         "fire"=>sheet.Down,
         _=>1
     };
@@ -82,6 +87,7 @@ internal sealed partial class Actor {
     }
     void Advance(float dt){
         Age+=dt;Time+=dt;Stars+=dt;
+        if(Phase=="aim")thinking=Age;
         float t=Age/Duration;
         Key prev=pose;
         if(Round>=2)Perform(dt,t);

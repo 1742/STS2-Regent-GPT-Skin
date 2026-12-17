@@ -23,7 +23,7 @@ foreach(string arg in args.Skip(5)){
     for(int frame=0;frame<stop;frame++){
         if(frame>0)actor.Tick(1f/fps);
         if(cues.TryGetValue(frame,out string? cue)){
-            if(cue=="a")actor.Aim();if(cue=="f")actor.Fire();if(cue=="c")actor.Cancel();
+            if(cue=="a")actor.Aim();if(cue=="f")actor.Fire();if(cue=="c")actor.Cancel();if(cue=="h")actor.Recoil();
         }
         if(test=="keys"&&frame!=0&&frame!=fps&&frame!=fps+(int)(fps*.20f))continue;
         actor.Draw();stream.Write(canvas.Finish());

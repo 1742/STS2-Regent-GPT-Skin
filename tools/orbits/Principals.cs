@@ -23,6 +23,9 @@ internal sealed partial class Actor {
     int Family=>Id switch{63=>61,64=>57,65=>58,66=>62,67=>59,_=>Id};
     string FarFingers(){
         if(polish){
+            if(Round>=8&&Id==69&&Pulse>.065f)return Pulse switch{
+                <.15f=>"grip1",<.24f=>"grip2",<.34f=>"grip3",<.48f=>"grip4",<.61f=>"grip5",<.71f=>"grip6",<.81f=>"grip7",_=>"seal"
+            };
             if(Id==68){
                 if(Pulse>.15f)return "decree";
                 if(Ready>.53f)return "pinch";
@@ -47,13 +50,14 @@ internal sealed partial class Actor {
         return "far_hand";
     }
     string NearFingers(){
+        if(Round>=8&&Id==72&&Pulse<.26f)return "think";
         if(polish&&Id==68)return Pulse>.31f?"quill":sheet.NearHand;
         if(latest&&Id==68&&Pulse>.29f)return "thread";
         if(Pulse>.21f&&Id is 64 or 66 or 67)return "unfurl";
         return sheet.NearHand;
     }
     void Look(){
-        var mesh=rig.parts["focus"];
+        var mesh=rig.parts[Round>=8?"intent":"focus"];
         var head=J("head");
         float watch=Phase=="aim"?Bump(Age,.05f,.34f,.69f)+Bump(Age%7.6f,2.44f,2.84f,3.37f):0;
         float lookUp=(Id is 67 or 68?-2:Id is 65 or 70?3:1.3f)*watch;
@@ -64,7 +68,16 @@ internal sealed partial class Actor {
             float r=Q(y,224,228)*(1-Q(y,239,245))*Q(x,232,237)*(1-Q(x,249,254));
             float iris=f+.69f*r;
             float smile=Q(x,205,215)*(1-Q(x,217,223))*Q(y,261,265)*(1-Q(y,269,275));
-            mesh.P[j]=canvas.Map(head.Point(x-181+iris*focus,276-y+iris*lookUp+smile*watch*1.8f));
+            if(Round>=8){
+                // The near corner lifts first. Leave the original jaw and lips intact.
+                float pleased=Id==68?Bump(HeldAge%7.6f,2.77f,3.27f,4.17f):0;
+                if(Phase!="aim")pleased*=1-Q(Age,0,.18f);
+                float corner=Q(x,207,215)*(1-Q(x,216,222))*Q(y,261,266)*(1-Q(y,270,275));
+                float brow=Q(x,163,177)*(1-Q(x,201,214))*Q(y,181,190)*(1-Q(y,196,203));
+                float cheek=Q(x,201,210)*(1-Q(x,226,237))*Q(y,251,262)*(1-Q(y,271,280));
+                mesh.P[j]=canvas.Map(head.Point(x-181+iris*focus-1.3f*corner*pleased,
+                    276-y+iris*lookUp+corner*(.9f*watch+2.3f*pleased)+brow*watch*1.4f+cheek*pleased));
+            }else mesh.P[j]=canvas.Map(head.Point(x-181+iris*focus,276-y+iris*lookUp+smile*watch*1.8f));
         }
         canvas.Render(mesh,1);
     }
