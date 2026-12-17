@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {mesh} from '../rig/mesh.mjs';
+import {liftTail} from '../rig/hurt-tail.mjs';
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const out='build/lord-orbits/',base='assets/character/lord/',src=base+'rig/v023/',fix=base+'motions/death/v027/';
 const read=p=>JSON.parse(fs.readFileSync(p)),load=p=>read(p+'export/regent-study.json');
@@ -54,6 +55,7 @@ const prior=rest(d.bones),B=rest(step.bones);
 for(const b of d.bones)if(!/_(leg|foot)$/.test(b.name))assert.deepEqual(B[b.name],prior[b.name]);
 d.bones=step.bones;
 d.animations={hurt:step.animations.hurt,idle_loop:load('assets/character/astra/rig/v050/').animations.idle_loop};
+liftTail(d);
 const idle=d.animations.idle_loop.bones;
 for(const [kind,keys] of Object.entries(idle.hip)){
  const torso=idle.spine[kind]??[];

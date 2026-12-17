@@ -1,6 +1,7 @@
 // Standalone Spine study. All coordinates for drawing are relative to the
 // lower-body crop of Astra v017 (270,586), with the positive y axis down.
 import fs from 'node:fs';
+import {liftTail} from './hurt-tail.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
@@ -171,15 +172,44 @@ panel.g.drawImage(original,878,5,261,805,0,0,261,805);
 ctx.clearRect(878,5,261,805);ctx.drawImage(panel.c,878,5);
 save(root+'/parts/right_panel.png',panel.c);
 const tailBase=C(196,230);
-tailBase.getContext('2d').drawImage(await loadImage('assets/character/astra/motions/death/v042/parts/tail_base.png'),0,0);
+if(flat){
+ // Continue the two facets through the cutout hidden by the resting skirt.
+ // Draw in tail tile coordinates, with overlap under both cut edges.
+ const g=tailBase.getContext('2d');
+ g.translate(-163,7);
+ g.fillStyle='#b29fbb';
+ g.fill(new Path2D('M168 169L168 129L245 42L247 0L302 19L329 48Q302 136 238 197L192 203L168 182Z'));
+ g.fillStyle='#d9c9dc';
+ g.fill(new Path2D('M168 169L168 129L269 29L284 37L246 106L174 184L168 181Z'));
+ g.fillStyle='#a994b3';
+ g.fill(new Path2D('M230 77L260 82L278 66L260 85L230 80Z'));
+ const tile=art(313,556,0,0);
+ tile.g.drawImage(original,5,918,313,556,0,0,313,556);
+ tile.g.globalCompositeOperation='destination-out';
+ tile.fill('#fff','M247 179L263 180L256 225L222 222Z');
+ ctx.clearRect(5,918,313,556);ctx.drawImage(tile.c,5,918);
+ save(root+'/parts/tail.png',tile.c);
+}else tailBase.getContext('2d').drawImage(await loadImage('assets/character/astra/motions/death/v042/parts/tail_base.png'),0,0);
 const bridge=add('tail_base',tailBase,setup.tail1[1]-104,setup.tail1[2]-64,1390,1660,()=>({tail1:1}),'tail1');
+// A fragment of the resting tail is baked into the skirt. Remove it from
+// both copies so the moving scales are the only tail visible on recoil.
+let skirt=original;
+if(flat){
+ const left=art(388,903,0,0);
+ left.g.drawImage(original,5,5,388,903,0,0,388,903);
+ left.g.globalCompositeOperation='destination-out';
+ left.fill('#fff','M0 278H169L190 308L125 440L118 462H0Z');
+ ctx.clearRect(5,5,388,903);ctx.drawImage(left.c,5,5);
+ save(root+'/parts/left_panel.png',left.c);
+ skirt=tex;
+}
 const first=d.slots.splice(0,7),slots=Object.fromEntries(first.map(a=>[a.name,a]));
 if(oldStep)d.slots.unshift(bridge,slots.lining,slots.near_leg,slots.near_boot,flounce,slots.far_leg,slots.far_boot,apron,slots.right_panel,slots.left_panel);
 else{
  // Only the upper flap crosses the calf. The hanging train always passes behind the shoe.
  const flap=art(388,684,-80,15);
  flap.g.clip(new Path2D('M-80 15H308V605L124 689L-80 665Z'));
- flap.g.drawImage(original,5,5,388,903,-80,15,388,903);
+ flap.g.drawImage(skirt,5,5,388,903,-80,15,388,903);
  const upper=add('upper_flap',flap.c,-80,15,1610,1660,folds,'hip');
  d.slots.unshift(bridge,slots.lining,slots.left_panel,slots.near_leg,flounce,slots.far_leg,slots.far_boot,apron,slots.right_panel,upper,slots.near_boot);
 }
@@ -252,9 +282,11 @@ if(flat){
  delete idle.bones.hip;
  for(const n of Object.keys(idle.bones))if(index(n)<0)delete idle.bones[n];
  d.animations.idle_loop=idle;
+ liftTail(d);
 }
 for(const ext of ['json','spine-json'])fs.writeFileSync(base+'.'+ext,JSON.stringify(d));
 for(const name of Object.values(parts).flatMap(Object.keys)){
+ if(flat&&(name==='tail'||name==='left_panel'))continue;
  const path=root+'/parts/'+name+'.png';
  if(!['lining','right_panel','near_leg','far_leg','upper_flap','tail_base','apron','flounce'].includes(name))fs.copyFileSync(rigDir+'/parts/'+name+'.png',path);
 }
@@ -274,6 +306,11 @@ const checkMeshes=['near_leg','far_leg','lining','left_panel','right_panel','flo
 });
 for(let i=0;i<targets.length;i++){
  pose(i/200);
+ if(flat){
+  const root=bone('tail1');
+  assert(root.parent===bone('hip')&&Math.hypot(root.x-root.data.x,root.y-root.data.y)<.01,
+   'Astra tail root drift at frame '+i);
+ }
  for(const {slot,a,v} of checkMeshes){
   a.computeWorldVertices(slot,0,v.length,v,0,2);
   const t=a.triangles;

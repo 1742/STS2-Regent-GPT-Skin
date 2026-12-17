@@ -14,8 +14,8 @@ internal sealed partial class Actor {
     bool Dragon=>Id is 73 or 74 or 75 or 76;
     // Keep the seal choreography independent of the nine-segment tail.
     bool CompactSeal=>Round>=22 && Id==69;
-    bool RaisedTail=>Id is 75 or 76 || CompactSeal;
-    bool ArticulatedTail=>Dragon || CompactSeal;
+    bool RaisedTail=>Id is 75 or 76;
+    bool ArticulatedTail=>Dragon;
     float upperPitch,forePitch;
     void FoldDepth(Key p){
         // Across the chest the far forearm passes towards camera. The
@@ -69,7 +69,7 @@ internal sealed partial class Actor {
             var dir=Polar(a+tangent[k],delta.Length());
             // Foreshorten the outward arc as the tail passes behind her.
             dir.X*=1-.18f*Pow(Sin(PI*drive),2);
-            if((Id==76||CompactSeal)&&Round>=16)dir.X*=1-.085f*Q(drive,.23f,.78f);
+            if(Id==76&&Round>=16)dir.X*=1-.085f*Q(drive,.23f,.78f);
             coil[k+1]=coil[k]+dir;
         }
         for(int k=0;k<10;k++)axes[k]=Polar((tangent[MaxI(0,k-1)]+tangent[MinI(8,k)])*.5f);

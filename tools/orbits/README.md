@@ -8,6 +8,14 @@
 
 ## 通用攻击复测
 
+Astra C 的裙片和上层折边共用去掉静止尾鳞的底图。尾根补片与尾身按同一组关节计算权重，避免后撤回落时错开。[尾根接缝局部慢放](../../references/lord-orbits/tail/seam.mp4)。
+
+Astra C 的尾根固定在骨盆上，后撤时由后面三节分摊透视缩短。导出时逐帧检查尾根相对骨盆的位移。[Astra 后撤慢放对照](../../references/lord-orbits/tail/anchor.mp4)。
+
+受击期间把尾巴移到裙衬之后，0.79 秒恢复待机层级。尾鳞按到各关节的距离平滑分配权重，新增的尾尖关节跟随尾身延迟回落。[两套受击慢放，左修前右修后](../../references/lord-orbits/tail/compare.mp4) · [实机攻击和受击](../../references/lord-orbits/tail/live.mp4)。
+
+Lord 和 Astra C 的 v069 瞄准、落掌和取消都保留低垂的尾巴，随身体自然摆动。受击后撤时共用 `tools/rig/hurt-tail.mjs` 的抬尾曲线，尾尖稍迟回落，0.82 秒内回到待机。完全格挡沿用原有判定。两套依次运行 `./tools/orbits/flat.ps1` 和 `./tools/orbits/flat.ps1 -Lord`，再用 `python tools/orbits/preview.py attack hurt` 更新展示。
+
 Lord 的攻击和拨轮共用出牌拆件。左上臂补到肩关节，画在衣身和肩披后方。裙腰、开衩和大腿上端跟随骨盆，向下逐渐过渡到裙摆和腿部。运行 `node tools/orbits/export.mjs --lord` 后用 `python tools/orbits/preview.py attack skill` 更新展示。[半速对照，左修前右修后](../../references/lord-orbits/fit/compare.mp4) · [隔离实机](../../references/lord-orbits/fit/live.mp4)。
 
 Astra C 左肩后的发束保留在 `fall` 网格上。只裁掉原来的肩饰残边，发根跟随头颈，发尾沿用头发的滞后运动，举手时由袖子自然遮挡。[半速对照](../../references/astra-orbits/lock/compare.mp4) · [隔离实机](../../references/astra-orbits/lock/live.mp4)。
