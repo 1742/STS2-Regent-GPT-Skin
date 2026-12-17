@@ -25,6 +25,14 @@
 
 ## 开发者入口
 
+**Astra 普通打击正在试选。** [五列同步对照与实时 Spine 试演](references/astra-strike/index.html) · [原速和慢放](references/astra-strike/compare.mp4)。握掌坠星 v053、挥臂落星 v054、引星敕令 v055 共用 [v050 骨架上的三条攻击轨道](assets/character/astra/motions/attack/spine-v053-v055/export/)。浏览器试演时按 F 在当前重心出手。三套均未接入场景特效、实机结算和连续出牌。0.2.67 的打击仍用 v043。
+
+从仓库根目录运行 `node tools/rig/attack-review.mjs --build` 重建试演。单独运行 `node tools/rig/attack-study.mjs` 仅生成三条动作和手型图集。五列对照另读本机 `references/astra-claude-motion/` 下的 Claude 待机与打击采样。对照和浏览器页面仅保存在 `references/astra-strike/`，不随 Mod 发布。
+
+**Astra 后续动作以方案 B 自然版 v050 为待机基准。** 灵动 v051、舒展 v052 留作幅度对照。[五列同步对照](references/astra-idle-b/index.html) 和 [24 秒原片](references/astra-idle-b/idle.mp4) 仅供本机研究。v050 尚未接入游戏，0.2.67 仍使用 v040 待机和 v041 受击。特殊待机留待后续制作。
+
+在仓库根目录依次运行 `node tools/rig/idle-b.mjs`、`node tools/rig/idle-b-preview.mjs`、`node tools/rig/idle-b-review.mjs` 可重建三档骨架、渲染并合成对照。输出到 `assets/character/astra/rig/v050` 至 `v052`，中间帧在 `.godot/idle-b/`，含 Claude 的对照只写入 `references/`。最后一步需要本机 Claude 待机采样或研究样本。接入时还需核验出牌和受击衔接。
+
 打开 [分类演示总览](design/index.html) 可查看各类定稿与实机样例。重建从 [资产清单与恢复手册](docs/development/assets.md) 开始。正式制作文件主要保存在本机，Git 中的 [选版与校验工具](tools/inventory/) 负责定位和核对。先恢复依赖，再用 [构建脚本](tools/game/build.ps1) 在独立目录打包。游戏逻辑和本地化见 [mod](mod/)。
 
 | 制作类别 | 设计与制作方法 | 资产清单 |

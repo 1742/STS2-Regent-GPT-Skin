@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra 基础待机 · 方案 B</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101520;color:#eef1fd;font:15px/1.65 "Microsoft YaHei",sans-serif}
+main{margin:24px auto;width:min(96%,1720px)}header,nav,section,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,section{justify-content:space-between}h1{font-weight:500;font-size:24px;margin:0}small,p,footer{color:#b7c0d2}
+button,select{font:inherit;border:1px solid #424d61;padding:5px 14px;border-radius:7px;background:#202839;color:#e3e8fc;cursor:pointer}
+button:hover,.active{color:#191f2c;background:#cbbcff}nav{margin:16px 0}
+#screen{overflow:auto;background:#141a27;border-radius:9px}canvas{display:block;width:100%;margin:auto}
+#scrub{width:100%;margin:16px 0;accent-color:#cbbcff;cursor:pointer}output{font:15px monospace}
+a{color:#ccbeff;text-decoration:none}footer{border-top:1px solid #354051;font-size:13px;padding:12px 0}
+label{display:flex;align-items:center;gap:5px}#error{color:#ffc299}
+@media(max-width:720px){body{font-size:13px}button,select{padding:4px 7px}canvas{min-width:880px}h1{font-size:19px}}
+</style>
+<main>
+<header><h1>Astra　基础待机 · 方案 B</h1><small>五列同步　/　24 秒循环　/　25 fps</small></header>
+<nav><button class="active" data-mode="all">五列全身</button><button data-mode="game">游戏尺寸</button><button data-mode="upper">肩颈与托掌</button><button data-mode="lower">裙摆与落脚</button><button data-mode="pair">双人放大</button>
+<div class="tools" id="pair" style="display:none"><select id="left" aria-label="左栏"></select><select id="right" aria-label="右栏"></select></div>
+<label><input type="checkbox" id="guide">位置参考线</label></nav>
+<div id="screen"><canvas width="2600" height="744" id="view"></canvas></div>
+<video id="source" muted loop playsinline preload="auto" hidden src="idle.mp4"></video>
+<input type="range" min="0" max="599" step="1" value="0" id="scrub" aria-label="视频帧">
+<section><div class="tools"><button id="play">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><select aria-label="速度" id="rate"><option value="1">原速</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select><output id="clock"></output></div>
+<div class="tools"><small>换重心</small><button data-frame="0">0.00 s</button><button data-frame="68">2.72 s</button><button data-frame="297">11.88 s</button><button data-frame="380">15.20 s</button></div></section>
+<p id="error" hidden>浏览器无法播放本地影片，请打开下方五列原片。</p>
+<p>建议先看髋部和肩线，再看发梢、袖口与尾尖怎样跟随。新三档使用相同的节奏。现版取自 v041 的 v040 待机曲线，Claude 使用本地 8 秒基础待机，连续播放三轮。</p>
+<footer>空格播放或暂停，左右键逐帧。游戏尺寸按人物站高约 300 像素展示，窄屏可横向滚动。仅供本机研究。　<a href="idle.mp4">五列原片</a>　<a href="game-size.mp4">小尺寸原片</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('source'),cv=$('view'),ctx=cv.getContext('2d');
+const names=['现版 Astra','Claude','自然 v050','灵动 v051','舒展 v052'];
+for(const id of ['left','right'])names.forEach((n,i)=>$(id).add(new Option(n,i)));
+$('left').value=1;$('right').value=3;
+let mode='all',last=-1;
+function draw(){
+ if(v.readyState<2)return;
+ const columns=mode==='pair'?[+$('left').value,+$('right').value]:[0,1,2,3,4];
+ const [x,y,w,h]=mode==='upper'?[108,8,350,328]:mode==='lower'?[32,268,434,392]:[0,0,520,660];
+ const width=w*columns.length,height=h+84;
+ if(cv.width!==width||cv.height!==height){cv.width=width;cv.height=height}
+ cv.style.width=mode==='game'?'1320px':mode==='pair'?'min(100%,1040px)':'100%';
+ cv.style.minWidth=mode==='pair'?'0':'';
+ for(const [j,i] of columns.entries()){
+  const headerH=84*w/520;
+  ctx.fillStyle='#141a27';ctx.fillRect(j*w,0,w,84);
+  ctx.drawImage(v,520*i,0,520,84,j*w,84-headerH,w,headerH);
+  ctx.drawImage(v,520*i+x,84+y,w,h,j*w,84,w,h);
+  if($('guide').checked){
+   ctx.fillStyle='#dfe7ff60';ctx.fillRect(j*w+(i===1?282:280)-x,84,1,h);
+   for(const yy of [120,273,627])if(yy>=y&&yy<y+h)ctx.fillRect(j*w,84+yy-y,w,1);
+  }
+ }
+ last=Math.min(599,Math.floor(v.currentTime*25+.001));
+ $('scrub').value=last;$('clock').textContent=(last/25).toFixed(2)+' / 24.00 s';
+}
+function step(frame){v.pause();v.currentTime=(Math.max(0,Math.min(frame,599))+.01)/25}
+function toggle(){if(v.paused)v.play().catch(()=>{});else v.pause()}
+$('play').onclick=toggle;$('prev').onclick=()=>step(last-1);$('next').onclick=()=>step(last+1);
+$('scrub').oninput=e=>step(+e.target.value);$('rate').onchange=e=>v.playbackRate=+e.target.value;
+for(const name of ['left','right','guide'])$(name).onchange=draw;
+for(const el of document.querySelectorAll('[data-frame]'))el.onclick=()=>step(+el.dataset.frame);
+for(const el of document.querySelectorAll('[data-mode]'))el.onclick=()=>{
+ mode=el.dataset.mode;
+ for(const btn of document.querySelectorAll('[data-mode]'))btn.classList.toggle('active',btn===el);
+ $('pair').style.display=mode==='pair'?'flex':'none';draw()
+};
+v.onplay=()=>$('play').textContent='暂停';v.onpause=()=>$('play').textContent='播放';
+v.onloadeddata=draw;v.onseeked=draw;v.onerror=()=>$('error').hidden=false;
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;
+ if([' ','ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();if(e.key===' ')toggle();else step(last+(e.key==='ArrowRight'?1:-1))}
+};
+function update(){if(!v.seeking&&Math.floor(v.currentTime*25+.001)!==last)draw();requestAnimationFrame(update)}
+v.play().catch(draw);update();
+</script></html>

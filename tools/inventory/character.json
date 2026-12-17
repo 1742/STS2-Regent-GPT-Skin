@@ -413,6 +413,43 @@
       "notes": "v003 使用原画和结徽导出四张手势。v004 是独立手绘成品，须保留四张透明图。"
     },
     {
+      "id": "character.astra.idle-study-b",
+      "build": [],
+      "source": [
+        "tools/rig/idle-b.mjs",
+        "tools/rig/idle-b-preview.mjs",
+        "tools/rig/idle-b-review.mjs",
+        "tools/rig/idle-b-review.html",
+        "assets/character/astra/rig/v050/study.json",
+        "assets/character/astra/rig/v051/study.json",
+        "assets/character/astra/rig/v052/study.json",
+        "assets/character/astra/rig/v050/export/regent-study.*",
+        "assets/character/astra/rig/v051/export/regent-study.*",
+        "assets/character/astra/rig/v052/export/regent-study.*"
+      ],
+      "tools": [],
+      "preview": [],
+      "references": ["references/astra-idle-b/index.html"],
+      "selected": {"idle": "v050"},
+      "notes": "用户选定自然版 v050 作为后续动作的待机基准。三档从 v041 骨架和 v042 补画生成，v051 与 v052 留作幅度对照。0.2.67 游戏选版仍由 character.astra.battle 指定。"
+    },
+    {
+      "id": "character.astra.attack-study",
+      "build": [],
+      "source": [
+        "tools/rig/attack-study.mjs",
+        "tools/rig/attack-player.mjs",
+        "tools/rig/attack-view.mjs",
+        "tools/rig/attack-review.mjs",
+        "tools/rig/attack-review.html",
+        "assets/character/astra/motions/attack/spine-v053-v055/export/regent-study.*"
+      ],
+      "tools": [],
+      "preview": [],
+      "references": ["references/astra-strike/index.html", "references/astra-claude-motion/"],
+      "notes": "以自然版 v050 的 idle_loop 为底，按当前出手时间叠加 v053、v054 或 v055。手型使用附件，星象仪读取 orb_anchor、star_control 和 star_lift。待选原型不替换 v043。"
+    },
+    {
       "id": "character.dragon.v012",
       "build": [],
       "source": [

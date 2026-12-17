@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 普通打击试演</title>
+<style>
+*{box-sizing:border-box}body{background:#101520;color:#f3f2ff;font:15px/1.6 "Microsoft YaHei",sans-serif;margin:0}
+main{width:min(96%,1730px);margin:22px auto}header,nav,section,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,section{justify-content:space-between}h1{font-weight:500;font-size:24px;margin:0}small,footer{color:#b4c2d7}
+nav{margin:14px 0}button,select{font:inherit;color:#ecf0ff;border:1px solid #404965;background:#202839;border-radius:7px;padding:6px 14px;cursor:pointer}
+button.active,button:hover,#fire{background:#cfbefc;color:#191831}button:disabled{opacity:.5;cursor:default}a{color:#cbb9ff;text-decoration:none}
+#stage{overflow:auto;border-radius:10px;background:#141a27}canvas{display:block;width:100%;margin:auto}
+#scrub{width:100%;margin:15px 0;accent-color:#cfbefc;cursor:pointer}output{font:15px monospace}
+footer{font-size:13px;border-top:1px solid #354051;padding:12px 0;margin-top:16px}
+[hidden]{display:none!important}#status{font-size:14px;color:#becce1}b{color:#e2d8ff}label{cursor:pointer}
+@media(max-width:760px){h1{font-size:20px}body{font-size:13px}button,select{padding:5px 8px}}
+</style>
+<main>
+<header><h1>Astra　普通打击试演</h1><small>v050 自然待机　/　无场景特效　/　本机研究</small></header>
+<nav>
+<button data-mode="all" class="active">五列同步</button><button data-mode="upper">上半身</button><button data-mode="pair">双人放大</button>
+<button data-mode="live">实时 Spine 试演</button>
+<div class="row" hidden id="picks"><select id="left" aria-label="左栏"></select><select id="right" aria-label="右栏"></select></div>
+<label><input type="checkbox" id="guides">位置参考线</label>
+</nav>
+<div id="stage"><canvas id="view" width="2600" height="760"></canvas></div>
+<video id="film" hidden src="cycle.mp4" preload="auto" muted playsinline loop></video>
+<input id="scrub" aria-label="对照帧" type="range" min="0" max="119" step="1" value="0">
+<section>
+<div class="row">
+<button id="fire" hidden>同时出手　F</button><button id="play">暂停</button>
+<button id="prev">上一帧</button><button id="next">下一帧</button>
+<select id="rate" aria-label="播放速度"><option value="1">原速</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option><option value="0.1">0.1×</option></select>
+<output id="clock"></output></div>
+<div id="marks" class="row"><small>出手后</small><button data-ms="0">0 ms</button><button data-ms="160">160 ms</button><button data-ms="300">300 ms</button><button data-ms="460">460 ms</button><button data-ms="780">780 ms</button></div>
+<div class="row" hidden id="positions"><button data-at="2.72">重心向前</button><button data-at="11.87">重心向后</button><label><input type="checkbox" id="auto">循环出手</label></div>
+</section>
+<p id="status"></p>
+<footer>空格暂停，左右键逐帧。现版取 v043 正常游戏速度的握掌序列，Claude 取 0.9.9.3 的 strike_fool 主轨。新三套从相同的 v050 待机起手。只保留掌心星象仪、手部碎星或书本，未接入场景陨石与游戏结算。　
+<a href="compare.mp4">原速与慢放</a>　<a href="cycle.mp4">50 fps 单轮</a></footer>
+</main>
+<script src="../../.godot/rig-analysis/node_modules/@esotericsoftware/spine-core/dist/iife/spine-core.min.js"></script>
+<script src="study.js"></script>
+<script>
+const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),film=$('film');
+const names=['现版 Astra','Claude','握掌坠星 v053','挥臂落星 v054','引星敕令 v055'];
+for(const id of ['left','right'])names.forEach((s,i)=>$(id).add(new Option(s,i)));
+$('left').value=1;$('right').value=2;
+let mode='all',frame=-1,playing=true,clock=8.3,attack=-1,last=0,renderer=null;
+const isLive=()=>mode==='live';
+function resize(width,height){
+ if(cv.width!==width||cv.height!==height){cv.width=width;cv.height=height}
+ cv.style.maxWidth=isLive()?'1270px':mode==='pair'?'1040px':'100%';
+ cv.style.minWidth=mode==='pair'?'0':isLive()?'680px':'970px';
+}
+function guide(x,w,y,h){
+ if(!$('guides').checked)return;
+ g.fillStyle='#e6eeff55';g.fillRect(x+w/2,y,1,h);
+ for(const v of [147,244,645])if(v<h)g.fillRect(x,y+v,w,1)
+}
+function showFilm(){
+ if(isLive()||film.readyState<2)return;
+ const ids=mode==='pair'?[+$('left').value,+$('right').value]:[0,1,2,3,4];
+ const [x,y,w,h]=mode==='upper'?[50,40,466,384]:[0,0,520,680];
+ resize(w*ids.length,h+80);
+ ids.forEach((n,i)=>{
+  const u=w*i;
+  g.drawImage(film,n*520+(520-w)/2,0,w,80,u,0,w,80);
+  g.drawImage(film,n*520+x,80+y,w,h,u,80,w,h);
+  guide(u,w,80-y,h+y);
+ });
+ frame=Math.min(119,Math.floor(film.currentTime*50+.001));
+ $('scrub').value=frame;$('clock').textContent=(frame*20-500)+' ms';
+}
+function createRenderer(img){
+ const target=document.createElement('canvas');target.width=1560;target.height=680;
+ const gl=target.getContext('webgl',{alpha:false,antialias:true});
+ if(!gl)throw Error('浏览器未启用 WebGL，仍可查看五列同步影片。');
+ const program=gl.createProgram();
+ function shader(type,src){
+  const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(program,s);
+ }
+ shader(gl.VERTEX_SHADER,'attribute vec4 vert; varying vec2 uv; void main(){gl_Position=vec4(vert.xy,0.,1.);uv=vert.zw;}');
+ shader(gl.FRAGMENT_SHADER,'precision highp float; varying vec2 uv;uniform sampler2D tex;void main(){gl_FragColor=texture2D(tex,uv);}');
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+ for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
+ for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ const attr=gl.getAttribLocation(program,'vert');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,4,gl.FLOAT,false,16,0);
+ const S=spine,atlas=new S.TextureAtlas(model.atlas),data=new S.SkeletonJson(new S.AtlasAttachmentLoader(atlas)).readSkeletonData(model.json);
+ const rigs=[0,1,2].map(()=>new S.Skeleton(data)),quad=[0,1,2,2,3,0];
+ const positions=new Float32Array(50000),packed=new Float32Array(1500000);
+ let cached=-1,star;
+ return (t,ms)=>{
+  gl.clearColor(32/255,38/255,52/255,1);gl.clear(gl.COLOR_BUFFER_BIT);
+  let pos=0;
+  const anchors=rigs.map((sk,i)=>{
+   const p=attackPose(S,sk,'v05'+(i+3),t,ms);
+   for(const slot of sk.drawOrder){
+    const a=slot.getAttachment();if(!a)continue;
+    if(a.worldVerticesLength)a.computeWorldVertices(slot,0,a.worldVerticesLength,positions,0,2);
+    else a.computeWorldVertices(slot,positions,0,2);
+    const tri=a.triangles||quad;
+    for(let j=0;j<tri.length;j++){
+     const n=tri[j]*2;
+     packed[pos++]=(i*520+260+positions[n]*.38)/780-1;
+     packed[pos++]=1-(643-positions[n+1]*.38)/340;
+     packed[pos++]=a.uvs[n];packed[pos++]=a.uvs[n+1];
+    }
+   }
+   return p;
+  });
+  if(pos>packed.length)throw Error('网格超出缓冲区');
+  gl.bufferData(gl.ARRAY_BUFFER,packed.subarray(0,pos),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,pos/4);
+  resize(1560,760);
+  g.fillStyle='#141a27';g.fillRect(0,0,1560,80);
+  g.drawImage(target,0,80);
+  const tick=Math.floor(t*20);if(cached!==tick){star=orb(tick/20,8,2);cached=tick}
+  anchors.forEach((p,i)=>{
+   const x=520*i+260+p.x*.38,y=80+643-p.y*.38,r=p.size*168*.38;
+   if(r>0)g.drawImage(star,x-r,y-r,2*r,2*r);
+   g.textAlign='center';g.font='30px Microsoft YaHei';g.fillStyle=['#b7decf','#cbbcff','#f2cbdf'][i];
+   g.fillText(names[i+2],520*i+260,51);g.fillRect(520*i+32,76,456,4);
+   guide(i*520,520,80,680);
+  });
+ };
+}
+function drawLive(){
+ if(!renderer||!isLive())return;
+ renderer(clock,attack);$('clock').textContent='待机 '+clock.toFixed(2)+' s　'+(attack<0||attack>=1220?'就绪':Math.round(attack)+' ms');
+ $('fire').disabled=attack>=0&&attack<1220;
+}
+function run(on){
+ playing=on;$('play').textContent=on?'暂停':'播放';
+ if(!isLive()){if(on)film.play().catch(()=>run(false));else film.pause()}
+}
+function fire(){if(!renderer||!isLive()||$('fire').disabled)return;attack=0;run(true);drawLive()}
+function move(ms){
+ run(false);
+ if(!isLive()){film.currentTime=Math.max(0,Math.min(119,Math.round((ms+500)/20)))/50+.0001;return}
+ const dt=ms;clock=(clock+24+dt/1000)%24;if(attack>=0)attack=Math.max(0,attack+dt);drawLive()
+}
+let loading=false;
+function liveLoad(){
+ if(renderer||loading)return;
+ loading=true;const img=new Image();
+ img.onload=()=>{try{renderer=createRenderer(img);drawLive()}catch(e){$('status').textContent=e.message}finally{loading=false}};
+ img.src=model.png;
+}
+function modeSet(m){
+ mode=m;const live=isLive();
+ for(const b of document.querySelectorAll('[data-mode]'))b.classList.toggle('active',b.dataset.mode===m);
+ $('picks').hidden=m!=='pair';$('scrub').hidden=$('marks').hidden=live;
+ $('fire').hidden=$('positions').hidden=!live;
+ $('status').textContent=live?'三套动作直接由浏览器的 Spine 骨架计算。按 F 或点击同时出手，可在任意待机阶段触发。':'拖动进度条或点击毫秒数定格。切换到实时 Spine 试演，可在不同重心下触发三套动作。';
+ if(live){film.pause();attack=-1;run(true);liveLoad();drawLive()}
+ else{showFilm();run(playing)}
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>modeSet(b.dataset.mode);
+for(const b of document.querySelectorAll('[data-ms]'))b.onclick=()=>move(+b.dataset.ms);
+for(const b of document.querySelectorAll('[data-at]'))b.onclick=()=>{clock=+b.dataset.at;attack=-1;drawLive();fire()};
+$('fire').onclick=fire;$('play').onclick=()=>run(!playing);
+function step(d){move(isLive()?20*d:(frame+d)*20-500)}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('rate').onchange=()=>film.playbackRate=+$('rate').value;
+$('scrub').oninput=e=>move(+e.target.value*20-500);
+for(const id of ['guides','left','right'])$(id).onchange=()=>isLive()?drawLive():showFilm();
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(['ArrowLeft','ArrowRight',' ','f','F'].includes(e.key)){
+  e.preventDefault();if(e.key===' ')run(!playing);else if(e.key.toLowerCase()==='f')fire();else step(e.key==='ArrowRight'?1:-1)
+ }
+};
+film.onloadeddata=film.onseeked=showFilm;
+film.onerror=()=>$('status').textContent='请在本地浏览器中打开对照页，或点击下方影片。';
+function tick(now){
+ if(isLive()&&playing&&renderer){
+  const dt=Math.min(80,now-last)*+$('rate').value;clock=(clock+dt/1000)%24;
+  if(attack>=0)attack+=dt;
+  if($('auto').checked&&(attack<0||attack>=2200))attack=0;
+  drawLive();
+ }else if(!isLive()&&!film.seeking&&frame!==Math.floor(film.currentTime*50+.001))showFilm();
+ last=now;requestAnimationFrame(tick)
+}
+modeSet('all');requestAnimationFrame(tick);
+</script></html>
