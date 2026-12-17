@@ -58,6 +58,33 @@ async function build(){
   fs.mkdirSync(dir,{recursive:true})
   fs.writeFileSync(path.join(dir,key+'.png'),render(input).toBuffer('image/png'))
  }
+ await rooms()
+}
+async function rooms(){
+ // Frame the taller illustrations without stretching them. Reflect only the
+ // narrow margins at the slanted ends when the subject needs extra clearance.
+ const shots={
+  mini:['v005',52,8,590], 'limit-5h':['v005',65,40,578],
+  pelican:['v005',55,17,590], defense:['v005',45,-4,574],
+  moon:['v009',45,32,630], coin:['v009',82,-15,552],
+  meteor:['v009',45,48,630], marshmallow:['v009',45,24,630]
+ }
+ const out=path.join(root,'daily/v010/export')
+ fs.mkdirSync(out,{recursive:true})
+ for(const [id,[version,x,y,w]] of Object.entries(shots)){
+  const img=await loadImage(path.join(root,'daily',version,'source',id+'.png'))
+  const plate=createCanvas(720,400),g=plate.getContext('2d')
+  g.imageSmoothingQuality='high'
+  for(const [edge,sign] of [[x,1],[x,-1],[x+2*w,-1]]){
+   g.save();g.translate(edge,y);g.scale(sign,1)
+   g.drawImage(img,0,0,w,w*img.height/img.width)
+   g.restore()
+  }
+  const canvas=createCanvas(720,400),ctx=canvas.getContext('2d')
+  ctx.lineJoin='round'
+  draw(ctx,keys.length,plate,[0,0,720,400],[0,0,720,400])
+  fs.writeFileSync(path.join(out,'daily-'+id+'.png'),canvas.toBuffer('image/png'))
+ }
 }
 module.exports={draw,inputs,render,keys,root}
 if(require.main===module)build().catch(e=>{console.error(e);process.exitCode=1})

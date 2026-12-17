@@ -31,7 +31,7 @@
 
 [人物定稿清单](tools/inventory/character.json) · [动作与分派](docs/character/motion.md) · [素材重建与隔离测试](tools/orbits/README.md) · [商店与篝火](docs/character/rooms.md)。人物定稿用于展示与隔离测试，普通发布包仍为 0.2.67。
 
-**商店与篝火已接入四张 v009 日常插画。** 与四张 v005 梗图共用轮播，离线档 40004 已在两处各验证八张。[实机截图](design/expressions/daily/in-game.png) · [悬停预览](design/expressions/daily/index.html) · [八张总览](design/expressions/daily/meme-pool.png) · [四版画风对照](design/expressions/daily/four-styles.png)
+**商店、篝火与战斗共用 A2 框和气泡动画。** 悬停角色 200 毫秒后，插画从左下四芒星展开，移开后淡出。房间内轮播四张 v009 日常插画和四张 v005 梗图。[实机截图](design/expressions/daily/a2-live.png) · [八张插画与入场预览](design/expressions/daily/index.html)
 
 **战斗悬停已接入 C 版气泡入场。** A2 框从左下角展开，换牌直接切图，移开后淡出。[思量、得意、开心](design/expressions/index.html#hand)换用现版画风新稿，其余 11 张沿用原画。[隔离实机](references/hover-bubble/live.mp4) · [四分之一速](references/hover-bubble/slow.mp4) · [制作与验证](docs/expressions/README.md)。发布包未变。
 

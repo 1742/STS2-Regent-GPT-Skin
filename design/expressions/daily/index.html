@@ -4,8 +4,14 @@
 *{box-sizing:border-box}body{background:#141522;color:#f6e9d2;font:16px "Microsoft YaHei",sans-serif;max-width:1260px;margin:0 auto;padding:2vw}
 h1{font-size:26px;font-weight:500}p,small{color:#bab9cf}main{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{font:inherit;color:inherit;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer;padding:6px 0 12px}button[aria-pressed=true]{border-color:#d5ab62;background:#26263b}
 figure{margin:0;position:relative}img{display:block;width:100%}.spin{position:absolute;top:-2.143%;right:-2.125%;width:15%;animation:rotate 8s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}
+.spin.a2{top:0;right:.5556%;width:16.6667%}
+@media(prefers-reduced-motion:no-preference){
+ #preview.pop{transform-origin:7.2222% 85.75%;animation:pop 180ms linear,appear 90ms cubic-bezier(.333,1,.667,1)}
+ @keyframes pop{0%{transform:scale(.81);animation-timing-function:cubic-bezier(.333,1,.667,1)}68%{transform:scale(1.03);animation-timing-function:cubic-bezier(.333,.667,.667,1)}100%{transform:scale(1)}}
+ @keyframes appear{from{opacity:0}to{opacity:1}}
+}
 section{display:flex;align-items:center;justify-content:center;gap:5%;background:radial-gradient(ellipse,#37364d,#1c1c30);margin:18px 0;border-radius:12px;padding:12px}
-section figure{width:min(58vw,620px)}section.normal figure{width:min(55vw,280px)}a{color:#f3d392}section button{display:block;padding:8px 12px;background:#484363;margin-top:20px}h2{font-weight:500}
+section figure{width:min(58vw,620px)}section.normal figure{width:min(55vw,252px)}a{color:#f3d392}section button{display:block;padding:8px 12px;background:#484363;margin-top:20px}h2{font-weight:500}
 @media(max-width:760px){main{grid-template-columns:1fr 1fr}section{flex-direction:column}section figure{width:92vw}section button{display:inline-block;margin:4px}h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
@@ -18,7 +24,7 @@ section figure{width:min(58vw,620px)}section.normal figure{width:min(55vw,280px)
 <main></main>
 <script>
 const root='../../../assets/expressions/',ids=['moon','coin','meteor','marshmallow','mini','limit-5h','pelican','defense'],names=['这枚好看吗？','最后一枚金币','快看，流星！','第一串给你','降智小龙娘','五小时限制','鹈鹕','防御龙']
-const el=id=>document.getElementById(id),dir=i=>root+'daily/'+(i<4?variant:'v005')+'/',images=i=>'<img alt="'+names[i]+'" src="'+dir(i)+'export/daily-'+ids[i]+'.png"><img class="spin" alt="" src="'+root+'hp/v003/export/galaxy.png">'
+const el=id=>document.getElementById(id),dir=i=>root+'daily/'+(i<4?variant:'v005')+'/',currentFrame=i=>i>=4||variant==='v009',images=i=>'<img alt="'+names[i]+'" src="'+(currentFrame(i)?root+'daily/v010/':dir(i))+'export/daily-'+ids[i]+'.png"><img class="spin'+(currentFrame(i)?' a2':'')+'" alt="" src="'+root+'hp/v003/export/galaxy.png">'
 let current=0,variant=el('variant').value
 const buttons=ids.map((id,i)=>{
  const b=document.createElement('button')
@@ -30,7 +36,10 @@ const buttons=ids.map((id,i)=>{
 function show(i){
  current=i
  el('variant').disabled=i>=4
- el('preview').innerHTML=images(i)
+ const preview=el('preview')
+ preview.classList.remove('pop')
+ preview.innerHTML=images(i)
+ if(currentFrame(i)){void preview.offsetWidth;preview.classList.add('pop')}
  el('title').textContent=names[i]
  el('place').textContent=i<4?(i<2?'商店':'篝火')+' · '+(i%2?'Lord':'Astra'):'保留插画'
  el('source').href=dir(i)+'source/'+ids[i]+'.png'

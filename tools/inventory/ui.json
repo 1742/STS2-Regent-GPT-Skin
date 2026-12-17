@@ -203,11 +203,7 @@
     {
       "id": "expressions.daily",
       "build": [
-        "assets/expressions/daily/v005/export/daily-mini.png",
-        "assets/expressions/daily/v005/export/daily-limit-5h.png",
-        "assets/expressions/daily/v005/export/daily-pelican.png",
-        "assets/expressions/daily/v005/export/daily-defense.png",
-        "assets/expressions/daily/v009/export/*.png"
+        "assets/expressions/daily/v010/export/daily-*.png"
       ],
       "source": [
         "assets/expressions/daily/v005/source/mini.png",
@@ -217,12 +213,12 @@
         "assets/expressions/daily/v009/source/*.png"
       ],
       "tools": [
-        "tools/game/daily-frames.ps1",
+        "tools/game/a2.cjs",
         "mod/DailyHover.cs"
       ],
       "preview": [
         "design/expressions/daily/index.html",
-        "design/expressions/daily/in-game.png"
+        "design/expressions/daily/a2-live.png"
       ],
       "origins": {
         "mini": "v005",

@@ -33,42 +33,23 @@ internal static class DailyHover
         var hit=rest?.Hitbox??new Control{Name="DailyHit",MouseFilter=Control.MouseFilterEnum.Pass,
             Position=new Vector2(-130,-480),Size=new Vector2(240,480)};
         if(rest==null)actor.AddChild(hit);
-        var panel=new Sprite2D{Name="DailyHover",TopLevel=true,Visible=false,ZIndex=35,
-            TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps};
-        var orbit=new Sprite2D{Name="Orbit",Position=new Vector2(357,-232)};
-        panel.AddChild(orbit);
-        ulong enter=0,leave=0;
+        var bubble=new HoverFace.Bubble("DailyHover",35);
+        var panel=bubble.Face;
         void Tick()
         {
-            var now=Time.GetTicksMsec();
             bool blocked=!SkinSettings.Enabled(SkinSettings.RoomHover) || !actor.IsVisibleInTree() || Input.IsMouseButtonPressed(MouseButton.Left)
                 || (rest==null && NMerchantRoom.Instance?.Inventory?.IsOpen!=false);
-            if(blocked){enter=leave=0;panel.Hide();return;}
+            if(blocked){bubble.Reset();return;}
             var hovered=view.GuiGetHoveredControl();
-            if(hovered==hit || (hovered!=null && hit.IsAncestorOf(hovered))){
-                leave=0;
-                if(enter==0)enter=now;
-                if(!panel.Visible && now-enter>=200){
-                    panel.Texture=HoverFace.Texture(Pick());
-                    orbit.Texture??=HoverFace.Texture("galaxy");
-                    panel.Show();
-                }
-            }else{
-                enter=0;
-                if(leave==0)leave=now;
-                if(now-leave>=120)panel.Hide();
-            }
-            if(!panel.Visible)return;
+            bool over=hovered==hit || (hovered!=null && hit.IsAncestorOf(hovered));
+            if(bubble.Ready(over?"room":null) && !panel.Visible)bubble.Show(Pick());
+            if(!bubble.Animate())return;
             var size=view.GetVisibleRect().Size;
             float s=Math.Min(size.X/1280,size.Y/720);
             var anchor=hit.GetGlobalTransformWithCanvas()*(hit.Size*.5f);
             float side=anchor.X>size.X*.58f?-1:1;
             var center=anchor+new Vector2(side*(rest==null?218:365),rest==null?-112:24)*s;
-            float frame=s*HoverFace.FrameScale;
-            center.X=Math.Clamp(center.X,215*frame,size.X-215*frame);
-            center.Y=Math.Clamp(center.Y,54*s+150*frame,size.Y-150*frame);
-            panel.GlobalTransform=panel.GetCanvasTransform().AffineInverse()*new Transform2D(0,Vector2.One*(frame*.5f),0,center);
-            orbit.Rotation=(now%8000)*MathF.Tau/8000;
+            bubble.Place(center,size,s,HoverFace.FrameScale,54,clampBottom:true);
         }
         // Reparenting the merchant takes the same panel out of the tree and back in.
         panel.TreeEntered+=()=>{
@@ -78,8 +59,7 @@ internal static class DailyHover
         };
         panel.TreeExiting+=()=>{
             tree.ProcessFrame-=Tick;
-            enter=leave=0;
-            panel.Hide();
+            bubble.Reset();
         };
         actor.AddChild(panel);
     }

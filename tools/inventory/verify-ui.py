@@ -48,11 +48,7 @@ def verify(work):
     for name in ('select-portrait.cjs', 'select-parts.cjs', 'counters.mjs',
                  'card-costs.mjs', 'inline.mjs', 'piles.mjs'):
         subprocess.run(['node', 'tools/game/' + name], cwd=work, check=True)
-    for name in ('daily', 'hp'):
-        subprocess.run(['pwsh', '-NoProfile', '-File', f'tools/game/{name}-frames.ps1'],
-                       cwd=work, check=True)
-    subprocess.run(['pwsh', '-NoProfile', '-File', 'tools/game/daily-frames.ps1',
-                    '-Version', 'v009'], cwd=work, check=True)
+    subprocess.run(['pwsh', '-NoProfile', '-File', 'tools/game/hp-frames.ps1'], cwd=work, check=True)
     subprocess.run(['node', 'tools/game/a2.cjs'], cwd=work, check=True)
     subprocess.run(['node', 'tools/game/select-animated.cjs', 'scene'], cwd=work, check=True)
     scene = work / 'scene'
