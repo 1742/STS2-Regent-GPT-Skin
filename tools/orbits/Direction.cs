@@ -49,6 +49,8 @@ internal sealed partial class Actor {
     internal float Time,Age,Ready,Pulse,Settle,Prep;
     Key from,pose,velocity,entry;
     float readyFrom,pulseFrom,settleFrom;
+    internal float Stars;
+    internal V HomeBias;
     static float Sat(float t)=>Math.Clamp(t,0,1);
     static float Smooth(float x){x=Sat(x);return x*x*(3-2*x);}
     static float Q(float x,float a,float b)=>Smooth((x-a)/(b-a));
@@ -62,15 +64,15 @@ internal sealed partial class Actor {
     }
     internal void Aim()=>Enter("aim");
     internal void Cancel()=>Enter("cancel");
-    internal void Fire(){release=Orb;Prep=Ready;Enter("fire");}
+    internal void Fire(){release=Orb;takeSize=propSize;Prep=Ready;Enter("fire");}
     internal void Reset(float clock){
-        Orb=release=default;Time=clock;Phase="idle";Age=Ready=Pulse=Settle=Prep=0;
+        propSize=takeSize=1;Orb=release=default;Time=Stars=clock;HomeBias=default;Phase="idle";Age=Ready=Pulse=Settle=Prep=0;
         from=entry=pose=velocity=default;
         ClearLag();
     }
     float Duration=>Phase switch{
-        "aim"=>sheet.Up*(1-.45f*readyFrom),
-        "cancel"=>.20f+.24f*readyFrom,
+        "aim"=>sheet.Up*(1-.45f*readyFrom)*(latest?1-.245f*pulseFrom:1),
+        "cancel"=>(latest?.172f:.20f)+(latest?.192f:.24f)*readyFrom,
         "fire"=>sheet.Down,
         _=>1
     };
@@ -79,7 +81,7 @@ internal sealed partial class Actor {
         return from*(1-w)+target*w+entry*(Duration*Sat(t)*Pow(1-Sat(t),3)*.54f);
     }
     void Advance(float dt){
-        Age+=dt;Time+=dt;
+        Age+=dt;Time+=dt;Stars+=dt;
         float t=Age/Duration;
         Key prev=pose;
         if(Round>=2)Perform(dt,t);

@@ -41,6 +41,7 @@ internal sealed partial class Actor {
             62=>new Key{Fore=5*check,Palm=9*check,Gaze=3*check},
             _=>default
         };
+        if(latest)return PrepareNext(t,check,turn,breath,thrum);
         var end=sheet.Prepare+hold;
         float intake=Bump(t,0,.175f,.49f)*(1-readyFrom);
         float arc=Bump(t,.105f,.48f,.98f)*(1-readyFrom);
@@ -60,6 +61,7 @@ internal sealed partial class Actor {
     }
     Key Cast(float t){
         float a=Age;
+        if(latest)return ReleaseNext(t);
         var target=sheet.Strike;
         // The fastest taps get a distinct short delivery; never force an elbow
         // all the way from relaxed to drawn in the first few release frames.
@@ -100,7 +102,7 @@ internal sealed partial class Actor {
         switch(Phase){
             case "aim":
                 Ready=Mix(readyFrom,1,Q(t,.055f,1.08f));
-                Pulse=pulseFrom*(1-Q(t,0,.74f));Settle=Mix(settleFrom,1,Q(t,0,.82f));
+                Pulse=pulseFrom*(1-Q(t,0,latest?.54f:.74f));Settle=Mix(settleFrom,1,Q(t,0,.82f));
                 pose=AimPose(t)+inertia;
                 break;
             case "cancel":

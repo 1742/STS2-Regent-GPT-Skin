@@ -14,6 +14,7 @@ internal sealed partial class Motions {
     StrikeRegent? selected;
     float queued;
     bool live;
+    internal bool SoftRim=>DisplayStrike&&actor!.Round>=6;
     bool DisplayStrike=>live&&actor?.Phase=="fire";
     void LoadAim(){
         if(!SkinSettings.Alternate)return;
@@ -27,6 +28,10 @@ internal sealed partial class Motions {
         if(live)return;
         var track=State.Call("get_current",0).AsGodotObject();
         actor!.Reset(track.Call("get_track_time").AsSingle()%24);
+        if(actor.Round>=6){
+            actor.Stars=8+clock;actor.Draw();
+            actor.HomeBias=new System.Numerics.Vector2(orb.Position.X,-orb.Position.Y)/.205f-actor.Orb;
+        }
         actor.Draw();live=true;
         body.Hide();orb.Hide();
     }
@@ -77,6 +82,7 @@ internal sealed partial class Motions {
         }
         actor.Tick(dt*(actor.Phase=="fire"?rate:1));
         if(actor.Phase=="idle"){ResetAim();return;}
+        if(actor.Round>=6)actor.Stars=8+clock;
         Present();
     }
     internal void Commit(StrikeRegent card){

@@ -14,7 +14,7 @@ internal sealed partial class Actor {
     internal V Point(string name,float x=0,float y=0)=>J(name).Point(x,y);
     internal Actor(Rig rig,int id,int round,Canvas canvas){
         this.rig=rig;this.canvas=canvas;bones=new Joint[rig.names.Length];Id=id;Round=round;
-        sheet=Round>=3?Final(id):Round>=2?Phrase(id):Block(id);Reset(8.8f);
+        sheet=Round>=3?Revision(id):Round>=2?Phrase(id):Block(id);Reset(8.8f);
     }
     void Apply(string n,float r,float x=0,float y=0){
         ref Joint b=ref J(n);b.rotation+=r;b.offset+=new V(x,y);
@@ -47,6 +47,18 @@ internal sealed partial class Actor {
         Apply("hair1",-p.Gaze*.7f);Apply("hair2",-p.Gaze*.22f);
         Apply("tail1",p.Tail*.29f);Apply("tail2",p.Tail*.81f);Apply("tail3",p.Tail*1.17f);Apply("tail4",p.Tail*1.44f);
         Apply("far_drape",-.26f*p.Fore);Apply("near_drape",-.20f*p.Bend);
+        if(Round>=7){
+            // A bent arm can pass in front of the ribs, but it should not pop
+            // through a straight elbow on its way up. Distribute the correction
+            // by segment length. The hand keeps its own world-space pitch.
+            float bend=93.53f+J("far_elbow").rotation;
+            if(bend<15){
+                float add=bend<=-1 ? 7-bend : (15-bend)*(15-bend)/32;
+                Apply("far_upper",-.448f*add);
+                Apply("far_elbow",add);
+                Apply("far_hand",-.552f*add);
+            }
+        }
         Lag();
         if(Round>=3){
             Apply("near_upper",0,p.Turn*.31f+6*Settle,-2*Settle);
@@ -56,12 +68,13 @@ internal sealed partial class Actor {
             float cross=Q(p.Bend,24,86)*(1-Q(p.Bend,92,141));
             J("near_hand").offset*=1-.135f*cross;
             float rise=p.Lift/86;
-            Apply("near_foot",-11*rise,3*rise,-14*rise);
-            Apply("far_foot",-16*rise,0,-8*rise);
+            Apply("near_foot",-11*rise,3*rise,(latest?-5:-14)*rise);
+            Apply("far_foot",-16*rise,0,(latest?-4:-8)*rise);
             Apply("left_tip",-4*rise);Apply("right_tip",5*rise);
             Apply("skirt",2*rise,0,-12*rise);
             Apply("near_elbow",0,0,-4*rise);
             if(Phase=="fire"&&Age<.33f)Lid=0;
+            if(latest&&Phase=="aim"&&Age<.7f&&Age>.1f)Lid=0;
         }
         for(int n=0;n<bones.Length;n++){
             ref Joint b=ref bones[n];int parent=rig.parents[n];
@@ -107,7 +120,7 @@ internal sealed partial class Actor {
         Paint("side_hair");Paint("tail");Paint(Part("hair"));
         if(open){Paint("elbow_back");Paint("upper_back");Paint("sleeve_turn");}
         else Paint("under_sleeve");
-        if(Round>=3&&open)Paint("collar");
+        if(Round>=3&&open)Paint(latest?"bridge":"collar");
         Paint(Part("bodice"));if(!open)Paint("far_upper");
         if(open&&Round>=3)Drape("wrap",55,80,Point("far_elbow"),J("far_elbow").rotation,1,0,0);
         else Paint("far_sleeve");

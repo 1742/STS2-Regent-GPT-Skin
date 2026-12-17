@@ -28,7 +28,14 @@ try{
         $b=Get-Content -Raw "$w/.seed/BattleEffects.cs"
         $b=$b.Replace('motions.Aim(owner,(float)layer.GetProcessDeltaTime())','motions.Aim(owner,(float)layer.GetProcessDeltaTime(),Rate,hurting)')
         Set-Content "$w/mod/BattleEffects.cs" $b -NoNewline
-        Get-ChildItem tools/orbits/*.cs | Where-Object Name -NotIn 'Exercise.cs','Program.cs' | Copy-Item -Destination "$w/mod"
+        # The original meteor, impact, shadow, sky and deadlines remain intact.
+        # Tame only the duplicate additive pass on very light fabric.
+        $meteor=Get-Content -Raw mod/Meteor.cs
+        $rim='.29f*(.36f*travel+.64f*flash)'
+        if(!$meteor.Contains($rim)){throw 'Meteor rim changed'}
+        $meteor=$meteor.Replace($rim,'(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash)')
+        Set-Content "$w/mod/Meteor.cs" $meteor -NoNewline
+        Get-ChildItem tools/orbits/*.cs | Where-Object Name -NotIn 'Exercise.cs','Program.cs','Audit.cs' | Copy-Item -Destination "$w/mod"
     }
     if(!(Test-Path "$test/GPTRegent/GPTRegent.pck")){
         Expand-Archive dist/0.2.67/GPTRegent-0.2.67.zip $test

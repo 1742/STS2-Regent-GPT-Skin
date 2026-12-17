@@ -11,6 +11,7 @@ var clock=Stopwatch.StartNew();
 using var stream=Console.OpenStandardOutput();
 foreach(string arg in args.Skip(5)){
     var actor=new Actor(rig,int.Parse(arg),round,canvas);
+    if(test=="audit"){actor.Audit("references/astra-orbits/r"+round+"/audit");continue;}
     var schedule=test switch {
         "block"=>"0.30:a 1.4:f 2.65:x",
         "audition"=>"0.35:a 1.97:f 3.25:a 3.5:c 4.13:a 5.12:c 6.02:a 6.10:f 7.30:x",

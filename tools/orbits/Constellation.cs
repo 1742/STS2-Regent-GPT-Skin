@@ -3,10 +3,16 @@ using static System.MathF;
 namespace AstraStudy;
 internal sealed partial class Actor {
     V release;
+    float takeSize=1,propSize=1;
+    static float RoundAngle(int j)=>j switch{4 or 5=>1,6 or 7=>2,_=>0};
     void Constellation(){
         V home=Point("far_hand",60,38)+new V(0,159-6*Sin(Time*PI*.5f));
         V tip=Point("near_hand",113,9),far=Point("far_hand",99,22);
-        float time=Time,cycle=PI*time/12;
+        float time=Time,cycle=PI*(polish?Stars:time)/12;
+        if(polish){
+            home.Y+=6*Sin(Time*PI*.5f)+6*Sin(Stars*PI*.5f);
+            home+=HomeBias*(1-Q(Age,0,.143f))*(Phase=="aim"&&settleFrom==0?1:0);
+        }
         float a=Phase=="fire"?Age:0;
         float t=Ready,hold=Q(t,.40f,1);
         float check=Bump(Age%7.6f,2.35f,2.96f,3.84f)*hold;
@@ -14,9 +20,21 @@ internal sealed partial class Actor {
         float reform=Q(a,.488f,.923f);
         float show=Phase=="fire"?end+reform:1-Pulse;
         float resize=Phase=="fire"?1-Q(a,.046f,.164f)+reform:1-Pulse;
+        if(latest){
+            if(Phase=="fire"){
+                resize*=Mix(takeSize,1,Q(a,0,.072f));
+                show*=Mix(Min(1,takeSize*1.75f),1,Q(a,0,.066f));
+            }
+            propSize=resize;
+        }
         float suspend=.5f+.5f*Sin(time*2.07f);
         V pivot=Point("far_hand",119,-46);
         V focus=Id switch {
+            68=>pivot+new V(16*Sin(time*2.67f),-194-14*suspend),
+            69=>far+new V(-10,165),
+            70=>Point("head",0,373),
+            72=>far+new V(45,187),
+            71=>far+new V(67,179),
             63=>far+new V(-7,146),
             64=>far+new V(82,23),
             65=>Point("head",0,365),
@@ -25,11 +43,18 @@ internal sealed partial class Actor {
             _=>home
         };
         V c=V.Lerp(home,focus,t);
+        if(Id==70)c+=new V(143,101)*Sin(t*PI);
+        if(Id==68)c+=new V(132,-47)*Sin(t*PI);
         if(Id==65)c+=new V(139,106)*Sin(t*PI);
         if(Id==67)c+=new V(121,-36)*Sin(t*PI);
         float u=.25f*depart+.75f*depart*depart;
         if(a>0&&a<.17f&&release!=default){
             c=release+(Id switch{
+                68=>new V((201-57*Prep)*depart,(-47-289*Prep)*u),
+                69=>new V(177*depart,-(83+182*Prep)*u),
+                70=>new V(261*depart,-(67+49*Prep)*u),
+                72=>new V(190*depart,185*u),
+                71=>new V(169*depart,176*u),
                 63=>new V(178*depart,-258*u),
                 64=>new V(254*depart,114*u),
                 65=>new V(240*depart,-112*u),
@@ -40,9 +65,43 @@ internal sealed partial class Actor {
         }
         Orb=c;if(show<.003f)return;
         float fan=Id==66?t:0;
-        float size=resize*(1+hold*(Id==64?.45f:Id==65?.03f:Id==67?-.18f:.04f));
+        float size=resize*(1+hold*(Id==68?-.058f:Id==64?.45f:Id==65?.03f:Id==67?-.18f:.04f));
         float star=resize*(1+hold*(Id==67?.16f:0));
         float emphasis=show*hold;
+        if(Id==72){
+            // She holds her thought at the lower lip. No luminous line crosses the face.
+            V center=new(-35,955);
+            float roll=.27f+.075f*Sin(time*1.6f)+.64f*depart;
+            V major=Polar(roll,542),minor=Polar(roll+PI/2,107);
+            float start=2.5f;
+            Arc(center,major,minor,start,4.53f,5.2f,Gold,emphasis*.92f,88);
+            if(Round>=7){
+                // Fade each half into the hidden side. Keep the mouth and eyes clear.
+                for(int j=0;j<12;j++){
+                    float x=j*.044f;
+                    Arc(center,major,minor,start-x,-.044f,4,Gold,emphasis*(1-j/12f)*.76f,1);
+                    Arc(center,major,minor,start+4.53f+x,.044f,4,Gold,emphasis*(1-j/12f)*.76f,1);
+                }
+            }
+            for(int j=0;j<8;j++){
+                float phase=2.67f+((j+time*.76f)%8)*.53f;
+                var point=center+major*Cos(phase)+minor*Sin(phase);
+                canvas.Star(point,j%3==0?24:13,PI/2,emphasis*Sin((phase-2.67f)/4.24f*PI));
+            }
+        }
+        if(Id==71){
+            V mid=(c+tip)*.5f;
+            var x=c-mid;var y=new V(-x.Y*.22f,x.X*.22f);
+            Arc(mid,x,y,0,PI,5,Gold,emphasis);
+            canvas.Star(tip,24,0,emphasis);
+            V ax=Polar(.29f,523),by=Polar(.29f+PI/2,109);
+            Arc(new V(-36,952),ax,by,2.61f,4.41f,5,Gold,emphasis*.87f,76);
+            for(int j=0;j<6;j++){
+                float phase=3.1f+((j+time*.54f)%6)*.58f;
+                var point=new V(-36,952)+ax*Cos(phase)+by*Sin(phase);
+                canvas.Star(point,19,0,emphasis*Sin((phase-3.1f)/3.48f*PI));
+            }
+        }
         if(Id==64){
             // A single oblique orbital plane crosses the face of the instrument.
             // Its two ends are defined by the near pinch and a tangent in the sky.
@@ -59,15 +118,36 @@ internal sealed partial class Actor {
             canvas.Star(tip,24,PI/2,emphasis);
             canvas.Star(middle+x,25,PI/2,emphasis);
         }
-        if(Id==65){
+        if(Id is 65 or 70){
             V p=tip+new V(5,106+22*suspend),q=far+new V(0,106-16*suspend);
             for(int k=0;k<2;k++){
                 var at=k==0?p:q;
                 canvas.Star(at,36,PI/2,emphasis);
                 Orbit(at,60,1.28f,k==0?-.42f:.42f,time*1.9f,0,emphasis,.79f);
             }
-            Arc((p+q)*.5f,(q-p)*.5f,new V(0,156),.05f,.78f,4,Gold,emphasis*.66f);
-            Arc((p+q)*.5f,(q-p)*.5f,new V(0,156),PI-.05f,-.78f,4,Gold,emphasis*.66f);
+            if(Id==65)Arc((p+q)*.5f,(q-p)*.5f,new V(0,156),.05f,.78f,4,Gold,emphasis*.66f);
+            if(Id==65)Arc((p+q)*.5f,(q-p)*.5f,new V(0,156),PI-.05f,-.78f,4,Gold,emphasis*.66f);
+        }
+        if(Id==68){
+            V rail=V.Lerp(pivot,pivot+new V(0,-21),check);
+            float thread=emphasis*(1-Q(a,.018f,.082f));
+            canvas.Line(rail,c,5.2f,Gold,thread);
+            canvas.Star(rail,19,0,thread);
+            canvas.Star(tip,21,PI/2,emphasis);
+            if(Round>=7){
+                float q=Age%7.6f;
+                float slip=Bump(q,1.94f,2.65f,3.23f);
+                float flick=Bump(q,2.83f,3.08f,3.49f);
+                float az=-2.44f-1.54f*Q(q,2.68f,3.46f);
+                V anchor=c+new V(Cos(az)*106,Sin(az)*63);
+                V outlier=V.Lerp(anchor,tip+new V(18,13),slip);
+                canvas.Line(anchor,outlier,4,Lilac,slip*emphasis*.82f);
+                canvas.Star(outlier,23+17*flick,PI/2,emphasis*Bump(q,1.84f,2.37f,3.56f));
+                canvas.Star(c,(46+19*flick)*star,PI/2,flick*emphasis);
+            }
+            canvas.Dot(V.Lerp(rail,c,.42f+.23f*check),7,Light,thread);
+            V mid=(tip+c)*.5f;
+            Arc(mid,c-mid,new V(0,-35),PI,2.82f,4,Gold,.83f*thread);
         }
         if(Id==67){
             canvas.Line(pivot,c,4.3f,Gold,emphasis);
@@ -83,7 +163,23 @@ internal sealed partial class Actor {
             float spin=(j%2==0?1:-1)*(2+j%4)*cycle+v;
             float r=(j==0?116:j==1?94:87-20*Sin(j*7))*size;
             V center=c;
+            if(polish){
+                if(j==1)spin=-3*cycle+2;
+                if(j==2){angle=1.52f+.62f*Sin(3*cycle+1);tilt=1.21f+.61f*Sin(3*cycle+4);spin=4*cycle+4;r=70*size;}
+                if(j>2){
+                    int index=j-3;
+                    float phi=(index+1)*2.399963f,rate=2+index%3;
+                    angle=phi+.46f*Sin(rate*cycle+phi);
+                    tilt=1.08f+.56f*Cos(rate*cycle-phi);
+                    spin=(index%2==0?1:-1)*(2+index%4)*cycle+phi;
+                    r=(index switch{0=>105,1=>82,2=>61,3=>111,_=>88})*size;
+                }
+                angle-=RoundAngle(j)*PI*2;
+                if(Id==68&&a>0)hold=Max(hold,Prep*(1-Q(a,.045f,.169f)));
+                if(Id==69&&a>0)hold=Max(hold,Prep*(1-Q(a,.062f,.17f)));
+            }else if(latest)angle=MathF.IEEERemainder(angle,2*PI);
             switch(Id){
+                case 69:
                 case 63:
                     center+=new V(-6,18)*(j-3.5f)*t;
                     angle=Mix(angle,.27f+.14f*Sin(time*1.42f+v)*(1-check),hold);
@@ -92,6 +188,7 @@ internal sealed partial class Actor {
                 case 64:
                     angle=Mix(angle,.88f+.3f*Sin(j*2.6f+time),hold);
                     tilt=Mix(tilt,1f+Sin(v+time)*.40f,hold);break;
+                case 70:
                 case 65:
                     center+=new V(0,3*(j-4)*hold);
                     angle=Mix(angle,.15f*Sin(time+v),hold);
@@ -104,9 +201,11 @@ internal sealed partial class Actor {
                     r=Mix(r,136*resize,hold);
                     canvas.Star(center+Polar(q,r),j%3==0?21:14,PI/2,emphasis);
                     break;
+                case 68:
                 case 67:
                     angle=Mix(angle,.32f+.22f*Sin(j+time),hold);
                     tilt=Mix(tilt,j%2==0?1.22f:.73f,hold);
+                    if(Id==68)r*=1+.14f*check;
                     break;
             }
             Orbit(center,r,tilt,angle,spin,j,show,.69f+.31f*resize);

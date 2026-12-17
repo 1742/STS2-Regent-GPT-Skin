@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('B','63','64','65','66','67')][string]$Id,[ValidateRange(3,8)][int]$Round=3)
+param([Parameter(Mandatory=$true)][ValidateSet('B','63','64','65','66','67','68','69','70','71','72')][string]$Id,[ValidateRange(3,8)][int]$Round=3)
 $ErrorActionPreference='Stop'
 Push-Location "$PSScriptRoot/../.."
 $previous=@{}

@@ -30,8 +30,9 @@ internal sealed partial class Actor {
         V start=Point("near_upper"),joint=Point("near_elbow"),wrist=Point("near_hand");
         var upper=J("near_upper").rotation-9.34f;
         var fore=J("near_elbow").rotation-16.1f;
-        float swing=trail[5].value,bead=trail[6].value;
-        Drape("shoulder",75,54,start,upper,1,0,0);
+        float ease=Round>=7?Q(Settle,0,.14f):1;
+        float swing=trail[5].value*ease,bead=trail[6].value*ease;
+        Drape(latest?"joint":"shoulder",75,54,start,upper,1,0,0);
         Drape("silk",145,35,joint,fore,(joint-wrist).Length()/201,1.04f,swing*.50f);
         float flap=Round>=3?upper*.91f+swing*.21f:upper*.84f+swing*.28f;
         Drape("mantle",126,13,start,flap,1,.65f,swing*.39f);

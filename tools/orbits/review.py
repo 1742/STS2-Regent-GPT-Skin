@@ -9,6 +9,8 @@ exe=work/"bin/bin/Orbits/release/Orbits.exe"
 ff=Path(".godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe")
 names=dict(enumerate("星弈 引弦 天衡 拨轮 尾令 垂印 星扇".split(),56))
 names.update(enumerate("叠轨垂印 切线摘星 悬天落律 折扇定音 一线悬星".split(),63))
+names.update(enumerate("悬丝裁星 叠轨敕落 天倾一线 周天逆拨".split(),68))
+names[72]="静听星落"
 bg=(25,29,47)
 def label(im,xy,txt,size=20,color='#ffe6ab',anchor="mm"):
     ImageDraw.Draw(im).text(xy,txt,font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',size),fill=color,anchor=anchor)
@@ -70,7 +72,9 @@ def movie(r,ids,test,fps,w,h,duration):
             proc.stdin.write(im.tobytes())
     assert proc.returncode==0
 if __name__=="__main__":
-    r=int(sys.argv[1]);ids=list(map(int,sys.argv[3:])) or list(names)
+    r=int(sys.argv[1])
+    defaults={1:list(range(56,63)),2:[57,58,59,61,62],3:list(range(63,68)),5:[68,69,70,71]}
+    ids=list(map(int,sys.argv[3:])) or defaults.get(r,[68,69,70,72])
     if sys.argv[2]=="keys":keys(r,ids)
     if sys.argv[2]=="block":movie(r,ids,"block",40,236,278,2.65)
     if sys.argv[2]=="audition":movie(r,ids,"audition",60,306,360,7.30)

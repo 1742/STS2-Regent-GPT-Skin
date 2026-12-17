@@ -141,6 +141,20 @@ paint('pinch',1260,3650,186,162,25,72,'far_hand',f=>{
 // A finer eye mesh steers both irises without turning the crown or redrawing the face.
 parts.focus=quad(714,918,299,300,-181,276,'head');
 grid('focus',88,84);
+// A single common skin edge at the shoulder, including the new extreme reach.
+paint('bridge',1450,3650,230,308,160,80,'chest',f=>{
+ f('#523f6f','M-85 20L-17 -12L-32 180Q-37 189 -47 172L-63 85Z');
+ f('#e9acaa','M-103 -13Q-93 -45 -17 -34L-35 5L-69 55L-101 28Z');
+ f('#ffdbce','M-103 -13Q-93 -45 -17 -34L-39 6L-70 43L-101 23Z');
+ f('#ffead7','M-83 -31L-53 -34L-75 -28Z');
+});
+paint('joint',1690,3650,150,258,75,54,'near_upper',f=>{
+ f('#e7b2ac','M-36 10C-41 -48 34 -63 36 -7Q37 11 30 64L27 107L-34 105Z');
+ f('#ffdbce','M-34 12C-39 -44 34 -61 35 -7Q37 11 28 68L-31 77Z');
+ f('#ffe9d8','M-33 12Q-28 -29 7 -31Q-21 -23 -33 12Z');
+ f('#55476f','M-32 68L33 67L39 154Q22 199 -39 165Z');
+});
+grid('joint',10,14);
 // Sample Spine itself so curved timelines and partial weights survive the conversion.
 function sample(track){
  const json={...source,animations:{idle:track}};

@@ -58,15 +58,15 @@ def render(out,meta,full):
     encode(inputs+['-filter_complex',f'hstack=inputs={count}:shortest=1'],out/'sync.mp4')
     encode(['-i',out/'sync.mp4','-vf',r'select=between(n\,172\,250)+between(n\,531\,627)+between(n\,678\,750)+between(n\,841\,1015),setpts=4*N/(60*TB),fps=60'],out/'slow.mp4')
     rows=[(-538,"待机"),(-327,"抬手"),(-21,"持姿"),(6,"+100 ms"),(11,"+183 ms"),(17,"+283 ms"),(38,"+633 ms")]
-    keys=Image.new('RGB',(100+count*267,60+len(rows)*251),'#181c2f')
+    keys=Image.new('RGB',(100+count*267,60+len(rows)*262),'#181c2f')
     for j,(tag,src,f) in enumerate(tabs):
         x=102+j*267
         label(keys,(x+131,31),tag,21)
         for k,(dt,txt) in enumerate(rows):
-            y=k*251+58
+            y=k*262+58
             if j==0:label(keys,(50,y+125),txt,15)
             img=Image.open(src/f'f{f+dt:05d}.jpg')
-            keys.paste(img.crop((177,235,441,484)),(x,y))
+            keys.paste(img.crop((177,235,441,495)),(x,y))
     keys.save(out/'keys.jpg',quality=96,subsampling=0)
 
 if __name__=='__main__':

@@ -34,7 +34,13 @@ internal sealed partial class Actor {
     }
     void Lag(){
         if(Round<2)return;
-        float S(int i)=>trail[i].value;
+        float fade=Round<7?1:Phase switch{
+            "cancel"=>1-Q(Age/Duration,.65f,1.17f),
+            "fire"=>1-Q(Age,.81f,1.075f),
+            "idle"=>0,
+            _=>1
+        };
+        float S(int i)=>trail[i].value*fade;
         Apply("hair1",S(0));Apply("hair2",S(1));Apply("hair3",S(2));Apply("hair4",S(3));Apply("curl",S(3)*.7f);
         Apply("lock",S(0)*1.22f);Apply("cape",S(4)*.27f);Apply("far_drape",S(4)*.6f);
         Apply("skirt",S(7)*.48f);Apply("hem",S(8)*.6f);

@@ -22,12 +22,33 @@ internal sealed partial class Actor {
     };
     int Family=>Id switch{63=>61,64=>57,65=>58,66=>62,67=>59,_=>Id};
     string FarFingers(){
+        if(polish){
+            if(Id==68){
+                if(Pulse>.15f)return "decree";
+                if(Ready>.53f)return "pinch";
+                if(Ready>.38f)return "decree";
+                if(Ready>.22f)return "edge";
+            }
+            if(Id==69&&Pulse>.04f)return $"grip{1+(int)(6.8f*Q(Pulse,.06f,.88f))}";
+            if(Id==70&&Pulse>.10f)return Pulse<.38f?"edge":"decree";
+            if(Id==72&&Pulse>.14f)return Pulse>.66f?"edge":"far_hand";
+            return "far_hand";
+        }
+        if(latest){
+            if(Id==68&&Ready>.45f&&Pulse<.17f)return "pinch";
+            if(Id==69&&Pulse>.65f)return "grip5";
+            if(Id==70&&Pulse>.6f)return "grip7";
+            if(Pulse>.17f)return sheet.FarHand;
+            return "far_hand";
+        }
         if(Pulse>.18f)return sheet.FarHand;
         if(Ready>.54f&&Id==67)return "pinch";
         if(Ready>.58f&&Id==66)return "grip4";
         return "far_hand";
     }
     string NearFingers(){
+        if(polish&&Id==68)return Pulse>.31f?"quill":sheet.NearHand;
+        if(latest&&Id==68&&Pulse>.29f)return "thread";
         if(Pulse>.21f&&Id is 64 or 66 or 67)return "unfurl";
         return sheet.NearHand;
     }
@@ -35,7 +56,7 @@ internal sealed partial class Actor {
         var mesh=rig.parts["focus"];
         var head=J("head");
         float watch=Phase=="aim"?Bump(Age,.05f,.34f,.69f)+Bump(Age%7.6f,2.44f,2.84f,3.37f):0;
-        float lookUp=(Id==67?-2:Id==65?3:1.3f)*watch;
+        float lookUp=(Id is 67 or 68?-2:Id is 65 or 70?3:1.3f)*watch;
         float focus=1.75f*Settle+1.25f*Pulse-1.5f*watch;
         for(int j=0;j<mesh.P.Length;j++){
             float x=mesh.v[2*j],y=mesh.v[2*j+1];
