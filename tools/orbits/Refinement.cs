@@ -65,12 +65,17 @@ internal sealed partial class Actor {
                 Gaze=-2*catchIt+3*fix,Arm=1.8f*catchIt,Fore=1.6f*catchIt,
                 Near=-5*catchIt+3*fix,Back=-1.3f*catchIt,Turn=-12*catchIt};
         }
+        if(CompactSeal){
+            aim.Near*=.39f;aim.Bend*=.27f;aim.Fingers*=.42f;
+            path.Near*=.4f;path.Bend*=.4f;
+        }
         float stagger=Id==68?.26f:Id==71?-.24f:.02f;
         var k=from+Ripple(aim+from*(-1),t,.14f,stagger,.06f);
         float breatheIn=Bump(t,0,.16f,.45f)*(1-readyFrom);
         k+=new Key{X=-.14f*aim.X,Y=-6,Ribs=-1.5f,Gaze=-1,Arm=-3,Fore=-5}*breatheIn;
         k+=path*reach;
         k+=new Key{Arm=3,Fore=3,Palm=4,Bend=-3,Ribs=1,Gaze=1.4f,Y=4}*Bump(t,.70f,.99f,1.39f);
+        if(CompactSeal)k.Roll=Mix(from.Roll,.96f,Q(t,.07f,1.29f))+.03f*turn;
         return k;
     }
     Key ReleaseNext(float t){
@@ -89,6 +94,9 @@ internal sealed partial class Actor {
             if(Id==68)aim+=new Key{Near=-7,Bend=13,Arm=-2,Fore=2,Gaze=-1.2f};
             if(Id==69)aim+=new Key{Palm=-14,Fore=-6,Bend=9};
             if(Id==70)aim+=new Key{Arm=-5,Palm=-8,Bend=-6};
+        }
+        if(CompactSeal){
+            aim.Near*=.45f;aim.Bend*=.38f;aim.Fingers*=.45f;
         }
         float near=Id switch{68=>-.22f,69=>.46f,70=>.67f,_=>0};
         Key p=from+Ripple(aim+from*(-1),t*1.31f,.276f,near,.38f);
@@ -114,6 +122,8 @@ internal sealed partial class Actor {
         p+=Ripple(aim,(a-.263f)/.49f,.19f,.23f,1.8f)*(-1);
         p+=new Key{Arm=-7,Fore=-7,Palm=-8,Near=5,Bend=7,Gaze=-2.8f}*Bump(a,.29f,.492f,.838f);
         p+=new Key{X=-7,Y=3,Arm=-2,Fore=6,Palm=5,Near=3,Bend=5}*Bump(a,.58f,.785f,.991f);
+        if(CompactSeal)p.Roll=from.Roll*(1-Q(a,.12f,.63f))
+            +.28f*(1-weight)*(1-from.Roll)*Bump(a,.01f,.145f,.49f);
         return p;
     }
 }

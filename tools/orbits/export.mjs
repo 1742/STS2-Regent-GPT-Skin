@@ -5,13 +5,30 @@ import {createRequire} from 'node:module';
 import * as S from '../../.godot/rig-analysis/node_modules/@esotericsoftware/spine-core/dist/index.js';
 import assert from 'node:assert/strict';
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const path='assets/character/astra/motions/attack/spine-v053-v055/export/regent-study',out='build/astra-orbits/';
+const flat=process.argv.includes('--flat');
+const path='assets/character/astra/motions/attack/spine-v053-v055/export/regent-study',out=flat?'build/astra-c/':'build/astra-orbits/';
 fs.mkdirSync(out,{recursive:true});
 const source=JSON.parse(fs.readFileSync(path+'.json','utf8'));
 const live=JSON.parse(fs.readFileSync('assets/character/astra/rig/v041/export/regent-study.json','utf8'));
 const setup=source.bones, atlas=fs.readFileSync(path+'.atlas','utf8');
 const parts={}, tex=createCanvas(2048,4096), g=tex.getContext('2d');
 g.drawImage(await loadImage(path+'.png'),0,0);
+if(flat){
+ const cut=out+'cut/export/regent-study';
+ const layout=fs.readFileSync(cut+'.atlas','utf8').replaceAll('\r','');
+ assert(atlas.replaceAll('\r','').includes(layout.slice(layout.indexOf('left_panel')).trim()));
+ const img=await loadImage(cut+'.png');
+ g.clearRect(0,0,img.width,img.height);g.drawImage(img,0,0);
+ // Keep the arm-away inpaint behind the new front tiles.
+ for(const name of ['hair','bodice','left_panel','lining']){
+  const bounds=n=>atlas.split('\n'+n+'\nbounds:')[1].split('\n')[0].split(',').map(Number);
+  const [x,y,w,h]=bounds(name),[u,v]=bounds(name+'_open');
+  const old=g.getImageData(u,v,w,h),tile=g.getImageData(x,y,w,h);
+  for(let i=0;i<tile.data.length;i+=4)if(tile.data[i+3]&&old.data[i+3])old.data.set(tile.data.subarray(i,i+4),i);
+  g.putImageData(old,u,v);
+ }
+ live.animations.idle_loop=JSON.parse(fs.readFileSync('build/astra-hurt/flat/export/regent-study.json')).animations.idle_loop;
+}
 for(const s of source.slots){
  for(const [key,part] of Object.entries(source.skins[0].attachments[s.name])){
   const [x,y,w,h]=atlas.split('\n'+key+'\nbounds:')[1].split('\n')[0].split(',').map(Number);
@@ -53,6 +70,41 @@ paint('unfurl',380,3640,196,146,23,77,'near_hand',f=>{
  f('#f2b4ae','M-15 -16L31 -15L70 -24L145 -25Q157 -24 154 -20L84 -7L141 -2Q148 -1 145 3L71 2L118 21Q125 27 114 25L59 11L36 18L-14 14Z');
  f('#ffded2','M-14 -18L25 -19Q42 -27 65 -27L135 -47Q144 -48 139 -44L82 -19L68 -9L95 -5Q102 0 91 3L65 3L38 19L-14 14Z');
  f('#efa9a4','M29 -1L55 -18L70 -17L53 -12Z');
+});
+// Dorsal view. Keep unfurl's four fingertip positions, tuck the thumb behind the index.
+paint('inward',1846,3640,196,146,23,77,'near_hand',f=>{
+ f('#b87882','M14 -16Q30 -34 51 -39L81 -57Q94 -59 88 -49L64 -29L44 -17Z');
+ f('#f5b9ae','M18 -16Q33 -33 51 -37L81 -55Q91 -57 86 -50L64 -31L44 -17Z');
+ f('#bc7780','M-15 -18L20 -19Q46 -32 69 -30L131 -48Q148 -51 139 -42L88 -21L148 -26Q162 -25 153 -18L91 -7L140 -3Q154 -1 145 5L83 6L119 20Q126 29 113 27L67 16L43 21L-14 16Z');
+ f('#f4b6b0','M-14 -16L29 -17L72 -24L149 -24Q157 -24 152 -20L76 -6L141 -1Q150 0 144 3L72 4L118 21Q125 28 113 25L65 14L42 19L-14 14Z');
+ f('#ffded2','M-14 -18L20 -19Q45 -30 69 -28L134 -47Q144 -48 138 -44L76 -20L74 -17L148 -24Q154 -23 150 -22L74 -9L71 -5L140 -1L137 1L69 1L65 4L114 21L65 10L42 18L-14 14Z');
+ f('#efafa9','M31 9L65 -2L60 2Z M30 0L70 -15L65 -11Z M33 -9L65 -24L59 -19Z');
+ f('#fff3e8','M128 -44L138 -46L135 -43L128 -41Z M142 -23L152 -23L149 -20L142 -20Z M134 0L144 0L142 2L134 2Z M110 20L119 23L116 24L110 22Z');
+});
+// Three-quarter back of the hand. The far thumb peeks past the index base.
+paint('inwardSlim',800,3976,192,108,23,58,'near_hand',f=>{
+ f('#c68689','M22 -14Q36 -26 49 -28L76 -37Q86 -38 81 -30Q77 -25 59 -19L46 -12Z');
+ f('#f4b7af','M24 -14Q37 -25 50 -26L78 -36Q82 -35 79 -31L54 -19Z');
+ f('#bd7b80','M-15 -18Q12 -15 26 -19Q45 -24 66 -23L99 -26L129 -27Q138 -26 134 -21Q132 -18 124 -17L91 -12L139 -11Q148 -10 143 -5Q140 -2 129 -2L99 -1L129 2Q139 4 134 8Q130 11 122 10L82 7L108 15Q116 19 111 22Q108 24 101 22L65 15Q53 16 38 15L-15 16Z');
+ f('#efafa8','M-14 -16L31 -15L73 -17L127 -24L126 -18L77 -11L139 -10Q147 -8 140 -5L77 -2L130 4Q137 6 131 8L119 8L68 4L108 17Q115 21 106 21L64 13L-14 14Z');
+ f('#ffdfd3','M-15 -18Q12 -15 26 -19Q46 -23 66 -21L99 -24L130 -25Q136 -24 131 -21L100 -17L72 -14L70 -11L104 -10L139 -9Q143 -8 139 -7L100 -6L72 -5L66 -3L98 1L129 4L124 6L94 4L67 1L60 3L102 17L65 10Q46 14 28 12L-14 14Z');
+ f('#f5c1b7','M-14 9Q17 12 38 7L61 5L51 11L-14 15Z M54 -12L68 -16L64 -13Z');
+ f('#fff1e4','M121 -24L131 -24L129 -22L121 -21Z M131 -9L141 -9L138 -7L131 -7Z');
+});
+// Thumb-side profile. Ring and little finger recede behind the middle finger.
+paint('inwardProfile',996,4000,180,88,22,46,'near_hand',f=>{
+ f('#b97780','M38 0L73 1L111 13Q118 18 110 19L73 12L38 13Z');
+ f('#edaaa4','M44 1L75 4L112 16L105 17L60 9Z');
+ f('#bf7980','M35 -6L83 -4L129 5Q138 9 130 12L91 9L53 10Z');
+ f('#f7bfb5','M44 -4L82 -3L130 7Q135 9 129 10L95 7L57 7Z');
+ f('#bb747b','M-15 -18Q15 -13 31 -17Q51 -20 70 -15L109 -9L140 -4Q149 0 141 4L104 3L72 6Q47 12 24 11L-15 16Z');
+ f('#f3b2a8','M-14 -16L52 -15L98 -9L140 -2Q146 0 140 2L104 1L72 4Q44 10 24 9L-14 14Z');
+ f('#ffdfd3','M-15 -18Q16 -13 29 -17L62 -14L72 -7L96 -5L120 -2L104 0L73 0Q47 8 25 8L-15 14Z');
+ f('#c78182','M45 -15Q61 -23 76 -21L105 -19L131 -15Q139 -12 132 -8L103 -8L73 -7L56 -4Z');
+ f('#ffdbcc','M43 -15Q60 -22 76 -19L104 -17L130 -14Q136 -12 131 -10L104 -10L77 -10L61 -6L45 -5Z');
+ f('#e69e96','M19 -12Q38 -23 53 -19L77 -11Q87 -6 78 -3Q71 -1 59 -7L46 -6L32 0Z');
+ f('#ffe1d4','M12 -14Q33 -22 50 -18L77 -10Q83 -7 77 -5Q69 -4 58 -10L41 -7L25 2L12 1Z');
+ f('#fff0e2','M65 -11L76 -9L78 -7L70 -7Z');
 });
 paint('decree',586,3640,196,146,24,77,'far_hand',f=>{
  f('#c37b86','M-18 -18L25 -18Q50 -31 79 -19L141 5Q156 12 145 15L112 8L132 17Q145 26 131 25L104 18L113 25Q117 31 106 30L70 16L79 30Q79 37 68 34L37 14L-17 19Z');
@@ -157,7 +209,34 @@ paint('joint',1690,3650,150,258,75,54,'near_upper',f=>{
 grid('joint',10,14);
 // R8. Duplicate only the regions that need occlusion paint. Keep the original
 // regions addressable by earlier shots, including the exact idle silhouette.
-const sourceArt=await loadImage(path+'.png');
+const sourceArt=await loadImage(flat?tex.toBuffer('image/png'):path+'.png');
+// v017 wrist pivot (38,-2). Keep the painted thumb and knuckles in their
+// native orientation so the open pose can share the resting hand's axis.
+paint('extended',1260,3912,102,178,64,-2,'near_hand',f=>{
+ g.translate(-38,2);
+ g.save();g.translate(0,60);g.scale(1,.93);g.translate(0,-60);
+ f('#c48689','M6 56L15 65L5 94L-6 118Q-11 125 -14 121Q-15 119 -12 111L-5 84Z');
+ f('#efb7b1','M5 61L10 67L2 94L-7 116Q-12 124 -13 119L-3 85Z');
+ f('#ffdcd2','M4 62L7 70L-2 96L-11 117L-6 99Z');
+ f('#d99c96','M6 61L22 68L12 103L3 134Q0 144 -5 143Q-8 141 -6 132L-1 101Z');
+ f('#f5bfb6','M7 63L18 68L10 104L1 135Q-3 143 -5 140L1 101Z');
+ f('#ffdcd4','M7 67L12 72L5 105L-4 136L2 101Z');
+ f('#cf908d','M11 63L27 70L21 111L12 148Q10 155 5 154Q2 152 3 143L7 108Z');
+ f('#f3b9b1','M12 64L25 71L19 111L11 146Q9 154 5 152L5 141L9 108Z');
+ f('#ffded6','M13 66L22 72L15 111L7 148L6 137L10 109Z');
+ f('#fff0e6','M6 140Q9 135 11 139L9 149L6 152Z');
+ f('#d29392','M13 56L31 64L28 104L23 135Q22 144 17 145Q13 144 14 134L16 106L14 83Z');
+ f('#f5bfb7','M14 56L30 64L26 106L22 133Q21 143 17 143L15 139L18 105L15 79Z');
+ f('#ffded7','M14 55L29 64L25 102L20 130L16 138L18 106L16 85Z');
+ f('#fff1e9','M16 133Q19 126 21 131L19 140L16 143Z');
+ g.restore();
+ g.save();
+ g.clip(new Path2D('M0 0H64V104H39L39 60Q32 72 28 74L17 84L13 70L10 76L2 65H0Z'));
+ g.drawImage(sourceArt,251,1484,64,136,0,0,64,136);
+ g.restore();
+ f('#f5bfb7','M3 60L10 66L5 79L3 74L-2 84Z');
+ f('#fcd8d2','M4 58L18 55L24 71L18 82L13 68L9 77L7 69L3 73Z');
+});
 function patch(src,dst,x,y,fn){
  const p=parts[src], u=p.uv.filter((_,i)=>!(i%2)),v=p.uv.filter((_,i)=>i%2);
  const l=Math.min(...u),t=Math.min(...v),w=Math.max(...u)-l,h=Math.max(...v)-t;

@@ -101,7 +101,7 @@ internal sealed partial class Actor {
             b.axis=Polar(b.rotation*Rad);
         }
         if(Round>=8&&Id is 68 or 72)GuideIndex();
-        if(Dragon)TailPose();
+        if(ArticulatedTail)TailPose();
         if(Round>=16&&Id==76)Calibrate();
     }
     void Paint(string name,float opacity=1){
@@ -114,12 +114,12 @@ internal sealed partial class Actor {
                 ref Joint b=ref bones[(int)z[i++]];
                 point+=b.Point(z[i],z[i+1])*z[i+2];i+=3;
             }
-            if(name=="tail"&&Dragon)point=TailPoint(new V(mesh.uv[j*2],mesh.uv[j*2+1]),point);
+            if(name=="tail"&&ArticulatedTail)point=TailPoint(new V(mesh.uv[j*2],mesh.uv[j*2+1]),point);
             if(name=="plates")point=TailPoint(new V(mesh.uv[j*2]-387,mesh.uv[j*2+1]-667),point);
             if(Id==75&&name=="cuff")point=Tuck(point,false);
             mesh.P[j]=canvas.Map(point);
         }
-        canvas.Render(mesh,opacity,Round>=10&&name is "plates" or "tail",Round>=12&&Id is 75 or 76&&name=="left_panel_open");
+        canvas.Render(mesh,opacity,Round>=10&&name is "plates" or "tail",Round>=12&&RaisedTail&&name=="left_panel_open");
     }
     internal void Draw(bool props=true){
         Solve();canvas.Clear();
@@ -136,19 +136,22 @@ internal sealed partial class Actor {
     }
     void Body(bool open){
         string Part(string name)=>open?name+"_open":name;
-        bool rearTail=Id is 75 or 76&&Round>=12&&open;
+        bool rearTail=RaisedTail&&Round>=12&&open;
         Paint("tail_base");
         if(rearTail)Paint("plates");
         Paint(Part("lining"));Paint("right_panel");Paint(Part("left_panel"));
         Paint("far_leg");Paint("near_leg");Paint("far_boot");Paint("near_boot");
         Paint("side_hair");
-        if(!Dragon||!open&&Id is 75 or 76)Paint("tail");
+        if(!ArticulatedTail||!open&&RaisedTail)Paint("tail");
         Paint(open&&Round>=8?"fall":Part("hair"));
-        if(Dragon&&!rearTail&&(open||Id is not (75 or 76)))Paint(open&&Round>=10?"plates":"tail");
-        if(open){Paint("elbow_back");Paint("upper_back");Paint("sleeve_turn");}
+        if(ArticulatedTail&&!rearTail&&(open||!RaisedTail))Paint(open&&Round>=10?"plates":"tail");
+        // The tucked elbow keeps the original epaulette and tassel under the crossing arm.
+        bool replaceSleeve=open && Id!=80;
+        if(replaceSleeve){Paint("elbow_back");Paint("upper_back");Paint("sleeve_turn");}
         else Paint("under_sleeve");
         if(Round>=3&&open)Paint(Round>=8?"yoke":latest?"bridge":"collar");
-        Paint(open&&Round>=8?"lapel":Part("bodice"));if(!open)Paint("far_upper");
+        Paint(open&&Round>=8?"lapel":Part("bodice"));
+        if(!replaceSleeve)Paint("far_upper");
         if(open&&Id==75&&pose.Fore>45){
             var mix=Q(pose.Fore,59,70);
             if(mix<1){

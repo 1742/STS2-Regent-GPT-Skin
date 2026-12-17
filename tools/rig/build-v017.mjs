@@ -5,15 +5,16 @@ import {mesh,pack} from './mesh.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 import * as original from './v019.mjs';
 import * as regalia from './v040.mjs';
-const hurtFit=process.argv.includes('--v041');
+const flat=process.argv.includes('--flat');
+const hurtFit=flat||process.argv.includes('--v041');
 const alternate=hurtFit||process.argv.includes('--v040');
 const portrait=alternate?regalia:original;
 // Both approved outfits use the 24-second idle and matching skirt mesh.
-const D=(hurtFit?rigDir(true):idleDir(alternate)).slice(0,-1),W=1024,H=1536,N=W*H;
+const D=flat?'build/astra-c/cut':(hurtFit?rigDir(true):idleDir(alternate)).slice(0,-1),W=1024,H=1536,N=W*H;
 for(const dir of ['parts','export'])fs.mkdirSync(D+'/'+dir,{recursive:true});
 const save=(p,c)=>fs.writeFileSync(D+'/'+p+'.png',c.toBuffer('image/png'));
 const c=C(W,H),g=c.getContext('2d');
-g.drawImage(await loadImage(outfit(alternate)+'battle/'+(alternate?'v017':'v016')+'/source/idle.png'),0,0);
+g.drawImage(await loadImage(flat?'references/style-lineup/astra/C.png':outfit(alternate)+'battle/'+(alternate?'v017':'v016')+'/source/idle.png'),0,0);
 const src=g.getImageData(0,0,W,H).data,owner=new Int16Array(N).fill(-1);
 const B={},bones=[];
 function bone(n,p,x,y){
@@ -57,6 +58,17 @@ const rows=[
 ];
 {
  for(const row of rows)row[2]=portrait.contours[row[0]];
+ if(flat){
+  const paths={
+   head:'M193 0H370V155L330 150 310 167 270 153 214 136Z',
+   near_hand:'M189 398Q202 398 205 407L210 424L206 449L202 451L207 465L184 452L178 428Z',
+   near_cuff:'M195 316L229 298 250 304L249 330 255 372 223 387 220 418 204 412 164 394Z',
+   cape:'M325 191Q347 192 354 210L367 225 363 239 329 218Z',
+   near_leg:'M205 629L234 626 229 675 209 678Z',
+   far_leg:'M274 455L304 414 321 461 310 550 302 670 281 669 270 593 279 538Z'
+  };
+  for(const row of rows)if(paths[row[0]])row[2]=paths[row[0]];
+ }
  if(hurtFit){
   // Keep the outer bell of the sleeve with the wrist on the wider recoil.
   rows.find(r=>r[0]==='far_cuff')[2]='M376 280L401 256 424 273 427 325 411 351 404 380 374 401 369 355 357 331Z';
@@ -145,6 +157,9 @@ function weights(name,b,x,y){
  return {[b]:1};
 }
 const pieces=[],skin={},slots=[];
+// The action atlases use fixed UV slots. Fit the newly traced tiles to the
+// original two-pixel gutters, never allowing a crop to spill into another slot.
+const template=flat?JSON.parse(fs.readFileSync(rigDir(true)+'export/regent-study.json')):null;
 function add(name,b,canvas,x,y,slot=name){
  const p={name,c:canvas,x,y,w:canvas.width,h:canvas.height,spacing:['left_panel','right_panel','lining'].includes(slot)?16:38,weights:(u,v)=>weights(slot,b,u/2,v/2)};
  pieces.push(p);save('parts/'+name,canvas);
@@ -175,6 +190,21 @@ for(let i=rows.length-1;i>=0;i--){
  }
  if(r<l)throw Error(name);
  l-=2;t-=2;const tile=C(r-l+3,f-t+3);tile.getContext('2d').putImageData(im,-l,-t);
+ if(flat){
+  const a=template.skins[0].attachments[name][name],v=a.vertices;
+  const [,bx,by]=B[template.bones[v[1]].name];
+  const x=Math.round(bx+v[2]),y=Math.round(by-v[3]),w=a.width,h=a.height;
+  const fitted=C(w,h),fg=fitted.getContext('2d');
+  const axis=(u,z,origin,size)=>{
+   const start=Math.max(u-origin,0),end=Math.min(u+z-origin,size);
+   return [start,end-start];
+  };
+  const [dx,dw]=axis(l,tile.width,x,w),[dy,dh]=axis(t,tile.height,y,h);
+  fg.drawImage(tile,dx,dy,dw,dh);
+  add(name,b,fitted,x,y);slots.push({name,bone:b,attachment:name});
+  if(name==='head'){portrait.lids(C,add,Path2D);slots.push({name:'lids',bone:'head'});}
+  continue;
+ }
  add(name,b,tile,l,t);slots.push({name,bone:b,attachment:name});
  if(name==='head'){
   portrait.lids(C,add,Path2D);
@@ -230,6 +260,7 @@ for(const t of [1.85,5.35,5.75])for(const [dt,name] of [[0,'half'],[.05,'closed'
  }
 }
 const data={skeleton:{spine:'4.2.43',images:'../parts/',x:-600,y:-12,width:W,height:H},bones,slots,skins:[{name:'default',attachments:skin}],animations:{idle_loop:{bones:tracks,slots:{lids:{attachment}}}}};
+if(flat)data.animations.hurt=template.animations.hurt;
 if(alternate)bones.push({name:'orb_anchor',parent:'far_hand',x:60,y:38});
 for(const ext of ['json','spine-json'])fs.writeFileSync(D+'/export/regent-study.'+ext,JSON.stringify(data));
 console.log(bones.length,slots.length,pieces.length);

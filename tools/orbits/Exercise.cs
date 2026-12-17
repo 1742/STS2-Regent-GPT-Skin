@@ -91,6 +91,47 @@
                     }
                     if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
                     await Frames(32);
+                    if(System.Environment.GetEnvironmentVariable("GPT_ORBIT_STRESS")=="3"){
+                        bool flatTest=System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1";
+                        if(flatTest){
+                            await Frames(75);CheckIdle();
+                            var hpBefore=hero.CurrentHp;
+                            await Damage(2);await Frames(84);CheckIdle();
+                            if(hero.CurrentHp!=hpBefore-2||!BattleEffects.Events.Any(e=>e.Name=="hurt"))throw new Exception("C hurt");
+                            GD.Print("[study] C hurt passed");
+                        }
+                        if(!hand.Cards.OfType<Venerate>().Any())await Add<Venerate>();
+                        await Frames(30);
+                        foreach(bool cancelSkill in new[]{true,false}){
+                            var holder=ui.ActiveHolders.First(h=>h.CardNode?.Model is Venerate v&&hand.Cards.Contains(v));
+                            var skill=(Venerate)holder.CardNode!.Model!;
+                            var pos=holder.Hitbox.GetGlobalTransformWithCanvas()*(holder.Hitbox.Size*.5f);
+                            var dest=new Vector2(884,325);
+                            testZone=false;MoveTo(pos);await Frames(3);
+                            Click(pos,true);await Frames(1);
+                            if(!ui.InCardPlay)ui.Call("StartCardPlay",holder,false);
+                            testZone=true;MoveTo(dest);await Frames(cancelSkill?35:78);
+                            if(!action.Visible||action.GetMeta("clip").AsString()!="aim")throw new Exception("Skill pickup");
+                            if(cancelSkill){Click(dest,true,MouseButton.Right);Click(dest,false,MouseButton.Right);}
+                            Click(dest,false);await Frames(10);
+                            if(!action.Visible||action.GetMeta("clip").AsString()!=(cancelSkill?"cancel":"skill"))
+                                throw new Exception("Skill transition");
+                            await Frames(88);CheckIdle();
+                            if(hand.Cards.Contains(skill)!=cancelSkill)throw new Exception("Skill payment");
+                            GD.Print("[study] skill passed cancel=",cancelSkill);
+                        }
+                        await Drag("after skill",false,45);
+                        await Frames(105);CheckIdle();
+                        if(initial-near.CurrentHp!=6)throw new Exception("Strike after skill");
+                        if(flatTest){
+                            GD.Print("[study] C skill to strike passed");
+                            return;
+                        }
+                        await Play<DefendRegent>();
+                        if(hero.Block!=5)throw new Exception("Guard after skill");
+                        GD.Print("[study] skill to strike and guard passed");
+                        return;
+                    }
                     if(System.Environment.GetEnvironmentVariable("GPT_ORBIT_STRESS")=="2"){
                         int energy=player.PlayerCombatState!.Energy,stock=hand.Cards.Count;
                         await Drag("survey",false,388);

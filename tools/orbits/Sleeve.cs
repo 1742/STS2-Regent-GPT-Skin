@@ -46,6 +46,9 @@ internal sealed partial class Actor {
         Drape("mantle",126,13,start,flap,1,.65f,swing*.39f);
         Drape("drop",39,19,start+Polar((flap-83)*Rad,72),bead,1,0,-swing*.13f);
         ref Joint hand=ref J("near_hand");
+        // The relaxed v017 hand shows the back of the right hand, thumb towards the skirt.
+        if(CompactSeal && Round==23){Paint("near_hand");return;}
+        if(CompactSeal && Round>=27){Paint(Settle>.19f?"extended":"near_hand");return;}
         if(Settle>(Round>=3?.19f:.34f)){
             hand.axis=Polar((hand.rotation-97)*Rad);
             Paint(Round>=3?NearFingers():sheet.NearHand);

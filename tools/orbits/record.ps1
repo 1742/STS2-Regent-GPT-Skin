@@ -1,9 +1,9 @@
-param([Parameter(Mandatory=$true)][ValidateSet('B','63','64','65','66','67','68','69','70','71','72','73','74','75','76')][string]$Id,[ValidateRange(3,21)][int]$Round=3,[switch]$Burst,[switch]$Sustain)
+param([Parameter(Mandatory=$true)][ValidateSet('B','63','64','65','66','67','68','69','70','71','72','73','74','75','76')][string]$Id,[ValidateRange(3,27)][int]$Round=3,[switch]$Burst,[switch]$Sustain,[switch]$Skill,[switch]$Flat)
 $ErrorActionPreference='Stop'
 Push-Location "$PSScriptRoot/../.."
 $previous=@{}
-if($Burst -and $Sustain){throw "Select one exercise"}
-$mode=if($Sustain){2}elseif($Burst){1}else{0}
+if(($Burst -and $Sustain) -or ($Skill -and ($Burst -or $Sustain))){throw "Select one exercise"}
+$mode=if($Skill){3}elseif($Sustain){2}elseif($Burst){1}else{0}
 try{
     $game=(Resolve-Path build/grip-live/game).Path
     foreach($dir in @('build','build/grip-live','build/grip-live/game','build/grip-live/game/mods','build/grip-live/game/mods/GPTRegent')){
@@ -12,6 +12,7 @@ try{
     if(Get-ChildItem "$game/mods" -File -Force -Recurse){throw 'Expected a clean clone'}
     $work=if($Id -eq 'B'){'build/orbits-baseline'}else{'build/orbits-live'}
     $envs=@{GPT_REGENT_METEOR='1';GPT_REGENT_OUTFIT='alternate';GPT_ORBITS=$Id;GPT_AIM_STYLE='high';GPT_ROUND="$Round";GPT_ORBIT_STRESS="$mode"}
+    $envs["GPT_FLAT"]=if($Flat){"1"}else{"0"}
     foreach($key in $envs.Keys){
         $previous[$key]=[Environment]::GetEnvironmentVariable($key)
         [Environment]::SetEnvironmentVariable($key,$envs[$key])
@@ -23,7 +24,7 @@ try{
     $run=$printed[0]
     if($printed -is [string]){$run=$printed}
     if(!(Test-Path "$run/events.txt")){throw 'No capture log'}
-    $label=if($Sustain){"r$Round-sustain $Id"}elseif($Burst){"r$Round-burst $Id"}else{"r$Round $Id"}
+    $label=if($Flat){"C80 r$Round $Id"}elseif($Skill){"r$Round-skill80 $Id"}elseif($Sustain){"r$Round-sustain $Id"}elseif($Burst){"r$Round-burst $Id"}else{"r$Round $Id"}
     Set-Content "$run/study.txt" $label
     Select-String -Path "$run/game.log" -Pattern '\[study\]|\[orbit\]|meteor passed' | ForEach-Object Line
 }finally{

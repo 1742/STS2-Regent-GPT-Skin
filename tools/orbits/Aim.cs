@@ -5,16 +5,17 @@ using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using AstraStudy;
+using MegaCrit.Sts2.Core.Models;
 namespace GPTRegent;
 internal sealed partial class Motions {
     static Rig? artwork;
-    Actor? actor;
+    Actor? actor,strikeActor,skillActor;
     ImageTexture? frame;
     NCardPlay? dragging;
-    StrikeRegent? selected;
+    CardModel? selected;
     // The action queue can start an older strike after the next drag has
     // already begun. Match by instance. Card type or target would collide.
-    readonly HashSet<StrikeRegent> illustrated=new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
+    readonly HashSet<CardModel> illustrated=new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
     float queued;
     NCreature? followed;
     void WatchHover(){
@@ -32,16 +33,20 @@ internal sealed partial class Motions {
     }
     bool live;
     internal bool SoftRim=>DisplayStrike&&actor!.Round>=6;
-    bool DisplayStrike=>live&&actor?.Phase=="fire";
+    bool DisplayStrike=>live&&actor==strikeActor&&actor?.Phase=="fire";
     void LoadAim(){
         if(!SkinSettings.Alternate)return;
         int id=int.Parse(System.Environment.GetEnvironmentVariable("GPT_ORBITS")!);
-        artwork??=Rig.Load(Path.GetFullPath("../../astra-orbits"));
+        artwork??=Rig.Load(Path.GetFullPath(System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1"?"../../astra-c":"../../astra-orbits"));
         int round=int.Parse(System.Environment.GetEnvironmentVariable("GPT_ROUND")??"3");
-        actor=new Actor(artwork,id,round,new AstraStudy.Canvas(artwork,592,664,664f/1980));
+        var canvas=new AstraStudy.Canvas(artwork,592,664,664f/1980);
+        actor=strikeActor=new Actor(artwork,id,round,canvas);
+        skillActor=new Actor(artwork,80,1,canvas);
         GD.Print("[orbit] v0",id," / ",round);
     }
-    void Begin(){
+    void Begin(CardModel card){
+        var next=card is StrikeRegent?strikeActor:skillActor;
+        if(actor!=next){ResetAim();actor=next;}
         if(live)return;
         var track=State.Call("get_current",0).AsGodotObject();
         actor!.Reset(track.Call("get_track_time").AsSingle()%24);
@@ -62,7 +67,7 @@ internal sealed partial class Motions {
         action.Scale=Vector2.One*(.205f/c.Scale);
         action.Offset=new Vector2(-c.Origin.X,-c.Origin.Y);
         action.SetMeta("frame",Mathf.RoundToInt(actor.Age*60));
-        action.SetMeta("clip",actor.Phase=="fire"?"strike":actor.Phase);
+        action.SetMeta("clip",actor.Phase=="fire"?(actor==skillActor?"skill":"strike"):actor.Phase);
         action.Show();orb.Hide();body.Hide();
     }
     void ResetAim(){
@@ -77,7 +82,7 @@ internal sealed partial class Motions {
         GD.Print("[orbit] return ",actor.Phase," time=",actor.Time);
     }
     internal void Impact(){
-        if(!live||actor==null||actor.Round<8||actor.Phase=="recoil"){Clear();return;}
+        if(!live||actor==null||(actor!=skillActor&&actor.Round<8)||actor.Phase=="recoil"){Clear();return;}
         selected=null;dragging=null;queued=0;
         GD.Print("[orbit] recoil from ",actor.Phase," at ",actor.Age);
         actor.Recoil();
@@ -92,8 +97,9 @@ internal sealed partial class Motions {
         if(hurt)return;
         var hand=NCombatRoom.Instance?.Ui?.Hand;
         var play=hand?.InCardPlay==true?hand.GetChildren().OfType<NCardPlay>().FirstOrDefault(n=>!n.IsQueuedForDeletion()):null;
-        if(play!=null && play!=dragging && play.Holder?.CardNode?.Model is StrikeRegent card && card.Owner.Creature==owner){
-            Begin();
+        if(play!=null && play!=dragging && play.Holder?.CardNode?.Model is CardModel card &&
+           card.Owner.Creature==owner && (card is StrikeRegent || Select(card)=="skill")){
+            Begin(card);
             GD.Print("[orbit] aim from ",actor.Phase," at ",actor.Age);
             illustrated.Remove(card);
             dragging=play;selected=card;queued=0;followed=null;
@@ -102,10 +108,10 @@ internal sealed partial class Motions {
                 if(dragging!=play)return;
                 dragging=null;queued=ok?.7f:0;
                 GD.Print("[orbit] finished ",ok," at ",actor.Age," ready=",actor.Ready);
-                if(ok&&actor.Round>=13&&live&&ReferenceEquals(selected,card)){
+                if(ok&&(actor==skillActor||actor.Round>=13)&&live&&ReferenceEquals(selected,card)){
                     illustrated.Add(card);
                     GD.Print("[orbit] queued visual frame=",Engine.GetProcessFrames()," pending=",illustrated.Count);
-                    ReleaseStrike(card);
+                    ReleaseCard(card);
                 }
             };
         }
@@ -122,17 +128,17 @@ internal sealed partial class Motions {
         if(actor.Round>=6)actor.Stars=8+clock;
         Present();
     }
-    internal void Commit(StrikeRegent card){
+    internal void Commit(CardModel card){
         if(illustrated.Remove(card)){
             GD.Print("[orbit] queued start frame=",Engine.GetProcessFrames()," pending=",illustrated.Count);
             return;
         }
-        ReleaseStrike(card);
+        ReleaseCard(card);
     }
-    void ReleaseStrike(StrikeRegent card){
-        if(actor==null){Play("attack",true);return;}
+    void ReleaseCard(CardModel card){
+        if(actor==null){Play(Select(card)!,card is StrikeRegent);return;}
         if(current!=null)Clear();
-        Begin();
+        Begin(card);
         GD.Print("[orbit] fire from ",actor.Phase," at ",actor.Age," ready=",actor.Ready," same=",selected==card);
         actor.Fire();
         if(selected==card){selected=null;dragging=null;queued=0;}

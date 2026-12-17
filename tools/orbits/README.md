@@ -1,8 +1,56 @@
 # Astra 普通打击动作研究
 
+## C 版拆件试验
+
+在仓库根目录运行 `./tools/orbits/flat.ps1`。以 `references/style-lineup/astra/C.png` 重切可见部件，沿用 v041 的纹理布局，复用眼睑、抬臂遮挡区补画、动作手型及屈膝后撤的腿部补画。常规待机沿用 v050，骨盆摆动移到脊柱。基础件位于 `build/astra-c/cut/parts`，加入腿和裙褶后的拆件位于 `build/astra-hurt/flat/parts`。待机和受击读取独立的 flat.pck，出牌读取同一次拆件导出的 rig.json 和 atlas.rgba。
+
+运行 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill -Flat` 在隔离副本使用离线档 40004。检查 game.log 中的 C Spine mounted、C hurt passed、两次 skill passed、C skill to strike passed 和 meteor passed。首次录制共 750 帧，60 fps。防御、死亡和处决不在本次测试内。
+
+## 原版动作研究
+
 起点为 5ab61b4。用户决定保留 v017 和玩法时序，把拖牌时间交给表演。B「举星敕落」是比较基准。下文的选留是制作建议。试演与本机录像都不进入发布包。
 
-## 推荐与看片
+## 技能牌 · 拨轮
+
+用户已选定 v080。隔离测试 DLL 在 Astra 手动出牌且原有映射为 skill 时启用，保留单独的防御、号令等分支。导出骨架后运行 `./tools/orbits/compile.ps1` 和 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill`。离线档 40004 脚本验证崇拜拖起取消、再次拖起打出、打击扣 6 血和防御得 5 格挡。[755 帧实机录像](../../references/astra-orbits/skill/trim/live.mp4)。真人拖牌、联机及不同动作连续排队仍待验证。
+
+v080 在抬手和回位时沿用 v017 左上臂的 under_sleeve 和 far_upper，流苏随袖移动，右臂从前方经过时自然遮住。运行 `./tools/orbits/skill.ps1 -Trim` 生成[近景对照](../../references/astra-orbits/skill/trim/trim.png)与[同步视频](../../references/astra-orbits/skill/trim/compare.mp4)。与 v079 关节采样一致，已通过 459 例切换和 975 例帧率测试。
+
+v079 收回托星侧上臂，持牌采样时左肘在画面上的有向弯曲角从 −13.79° 调为 46.64°，保留右手和旋转节奏。运行 `./tools/orbits/skill.ps1 -Elbow` 生成[同步对照](../../references/astra-orbits/skill/elbow/compare.mp4)。演员 1 号轮次、79 号动作已通过 459 例切换和 975 例帧率测试。
+
+v078 持牌时胸部前倾从 10° 减至 6°，髋部前移从 39 减到 28 个原画像素。右手用 205 ms 沿左缘下拨，八环随手加速，松手后继续转动，取消无加速。编译后运行 `./tools/orbits/skill.ps1 -Spin` 生成[同步对照](../../references/astra-orbits/skill/spin/compare.mp4)。沿用下方测试参数，将 77 改为 78。已通过 459 例切换和 975 例帧率测试。
+
+用户选中第 1 轮 v059 的 [59-1.png](../../references/astra-orbits/r1/59-1.png)。v077 沿用首轮骨架和预备动作，出牌后用 235 ms 拨动八环，保留托星手，随后回位。此释放为试案。按下文重新导出编译后运行 `./tools/orbits/skill.ps1`，输出[双列对照](../../references/astra-orbits/skill/compare.mp4)和[技能单列](../../references/astra-orbits/skill/77.mp4)。测试参数为 `1 audit 60 550 620 77` 和 `1 rates 60 550 620 77`。尚未接入游戏。
+
+## 第 27 轮 · 原画伸指
+
+用户选定此版作为普通打击。v069 的 extended 沿用第 23 轮 near_hand 的腕轴，裁取 v017 掌根、虎口和拇指，接上伸直的四指。按第 24 轮步骤重新导出并编译，运行 `./tools/orbits/palm.ps1 -Round 27` 生成[第 26、27 轮离线对照](../../references/astra-orbits/r27/palm.mp4)。
+
+## 第 26 轮 · 右手侧面
+
+v069 使用 inwardProfile，从拇指侧看伸直的右手，后两指部分遮挡。按第 24 轮步骤重新导出并编译，运行 `./tools/orbits/palm.ps1 -Round 26` 生成[第 25、26 轮离线对照](../../references/astra-orbits/r26/palm.mp4)。
+
+## 第 25 轮 · 重绘右手
+
+v069 使用 inwardSlim，侧露手背，拇指收在食指根部后方。按第 24 轮步骤重新导出并编译，运行 `./tools/orbits/palm.ps1 -Round 25` 生成[第 24、25 轮离线对照](../../references/astra-orbits/r25/palm.mp4)。
+
+## 第 24 轮 · 伸指，掌心朝内
+
+v069 展指时使用 inward 手背图，沿用 unfurl 的腕部锚点和四指指尖位置，拇指靠裙摆。第 22、24 轮的 69-joints.csv 摘要一致。运行 `node tools/orbits/export.mjs` 后重新编译演员，用 `./tools/orbits/palm.ps1 -Round 24` 生成[离线对照](../../references/astra-orbits/r24/palm.mp4)。
+
+## 第 23 轮 · 右手掌心朝内
+
+v069 右臂伸直时沿用 v017 的 near_hand，手背朝外。第 22、23 轮的 69-joints.csv 摘要一致。按复现手册编译演员后用 PowerShell 7.4 以上运行 `./tools/orbits/palm.ps1 -Round 23` 生成[手部对照](../../references/astra-orbits/r23/palm.mp4)。本轮为人物离线试演，实机录像仍为第 22 轮。
+
+## 第 22 轮 · 叠轨敕落
+
+用户选中 v069 的出手方向，希望右手少外摆，龙尾上翘。第 22 轮沿用 69 号及原有八环，保留第 21 轮原件。近臂收至裙侧，尾部借用星环观测的九节曲线和遮挡，确认后 120 ms 开始回落，630 ms 收完。托星手和腰胸的关节采样与上轮一致。
+
+[原版与修改版同步实机](../../references/astra-orbits/r22/compare.mp4) · [局部摘录](../../references/astra-orbits/r22/compare.gif) · [全景](../../references/astra-orbits/r22/69.mp4) · [慢放](../../references/astra-orbits/r22/69-slow.mp4) · [四连打](../../references/astra-orbits/r22/rush-69.mp4)
+
+按[复现手册](reproduce.md)准备环境并编译演员，运行 `22 audit 60 592 664 69` 和 `22 rates 60 592 664 69`。本轮分别核验 459 和 975 例。执行 tools/orbits/compile.ps1 后运行 `./tools/orbits/record.ps1 -Id 69 -Round 22`，再加 `-Burst` 运行一次。离线档 40004 的脚本输入测试通过，常规 1418 帧，连打 565 帧。使用 `python -B tools/orbits/seal.py` 读取两轮本机原始录制生成对照。尚未验证真人输入与联机。
+
+## 第 21 轮推荐与看片
 
 **优先做 v076「星环观测」。** 想象她在面前立起一个本来只有自己能看见的天体模型。玩家选敌，她也透过环心度量对方。等她看明白了，腰侧的手不离开，另一手两指轻轻压下，竖环就在指尖下翻平，星落、尾随。这个动作让计算、裁决和龙的特征在同一拍里成立。它也有代价，极短拖牌时来不及立环。若更重视双手的小戏，选 v068「悬丝裁星」。若最重视不用举手就能驭星的从容，选 v075「垂眸裁星」。
 

@@ -25,6 +25,20 @@
 
 ## 开发者入口
 
+**Astra 画风 C 版已完成首轮拆件与隔离实机测试。** [战斗录像](references/astra-hurt/flat/live.mp4) · [关键帧](references/astra-hurt/flat/poses.png) · [原版与 C 版受击对照](references/astra-hurt/flat/compare.mp4)。已验证常规待机、屈膝后撤、技能瞄准取消与拨轮、打击「叠轨敕落」。[复测方法](tools/orbits/README.md#c-版拆件试验)。正式资产仍用 v017。
+
+**Lord 后续沿用 Astra 已选定的动作。** [常规待机、普通打击、通用技能与受击方案](docs/character/motion.md#lord-后续动作计划)已记录，暂不改动 Lord 资产或接入游戏。
+
+**Astra 受击已选定「屈膝后撤」小腿与裙褶修正版。** [选定骨架及拆件](assets/character/astra/rig/hurt-step/) · [小腿与裙褶交接慢放](references/astra-hurt/calf/calf.gif) · [全身对照](references/astra-hurt/calf/compare.mp4) · [前版脚踝慢放](references/astra-hurt/hem/ankle.gif) · [双腿骨骼检查](references/astra-hurt/calf/bones.png)。基于 v041 补齐遮挡区，双腿分髋、膝、踝，前后裙褶独立驱动。右脚约 210 ms 落地，470 ms 开始收步，820 ms 回稳。拖地裙片留在鞋后，上层裙褶遮住小腿。运行 `node tools/rig/hurt-legs.mjs` 生成独立 Spine 骨架与图集到 `build/astra-hurt/calf/export`，加 `--shoe` 复现鞋口版，加 `--old-hem` 复现[上版](references/astra-hurt/legs/compare.mp4)。对照帧缺失时需本机 Claude 研究样本。导出回读后检查 165 个采样点的脚踝位置和网格方向。仅离线试演，未接入游戏。
+
+**Astra 受击早期对照。** [现版、Claude 与重心后移版同步对照](references/astra-hurt/compare.mp4)。用本机研究样本运行 `node tools/rig/hurt-review.mjs` 复现。保持 v041 待机底稿，试案 120 ms 到达后仰峰值，260 ms 睁眼，680 ms 尾尖回稳。仅作离线比较，未替换游戏资产。
+
+**Astra 普通打击已选定第 27 轮「叠轨敕落」。** 右臂收近、翘尾，保留 v017 的掌根和拇指，四指伸直。[全身与右手近景对照](references/astra-orbits/r27/palm.mp4)。
+
+**Astra 通用技能已选定 v080「拨轮」。** 沿用 v059 持牌方向，减小前倾、收回左肘并保留流苏，出牌拨动八环快速旋转。隔离测试版将手动通用技能接到 v080，普通打击用第 27 轮。离线档 40004 已用脚本验证崇拜取消及打出、打击和防御。[实机录像](references/astra-orbits/skill/trim/live.mp4) · [动作近景](references/astra-orbits/skill/trim/80.mp4)。正式包未变。
+
+**Astra 普通打击 · 第 22 轮。** 用户偏好 v069「叠轨敕落」，本轮收拢角色右臂、抬起龙尾，保留托印与压腕。[前后对照](references/astra-orbits/r22/compare.mp4) · [实机全景](references/astra-orbits/r22/69.mp4) · [四连打](references/astra-orbits/r22/rush-69.mp4) · [复现](tools/orbits/README.md)。以下推荐保留作历史记录，发布包未变。
+
 **Astra 普通打击 · 第 21 轮试映。** [34 秒精选](references/astra-orbits/r21/cut.mp4) · [本机试映页](references/astra-orbits/index.html) · [试验记录与复现](tools/orbits/README.md) · [B 与六案实机](references/astra-orbits/r21/sync.mp4) · [长瞄换敌](references/astra-orbits/r21/sustain.mp4) · [人物交互试演](references/astra-orbits/r21/stage/AstraStage.exe)。独立研究 v056–076，保留 v017。建议首选 v076「星环观测」，并保留 v068「悬丝裁星」、v075「垂眸裁星」两种表演方向。离线档 40004 的脚本测试已完成，尚未定稿，普通包 0.2.67 仍用原动作。
 
 **Astra 普通打击瞄准幅度试选。** [三列同步实机](references/astra-grip/reach.mp4) · [局部循环](references/astra-grip/reach.gif) · [A 舒臂引星全景](references/astra-grip/reach-1.mp4) · [B 举星敕落全景](references/astra-grip/reach-2.mp4)。A 用 360 ms 前移展臂，B 用 400 ms 后移高举，取消最多 320 ms，完整瞄准后约 132 ms 握紧。两版沿用 v017、v041 的待机轨和 v053–v055 的抬臂补画。隔离测试沿用下述四项操作，均通过，正式包未变。

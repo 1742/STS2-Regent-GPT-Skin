@@ -16,7 +16,7 @@ internal sealed partial class Actor {
             Solve();
             foreach(var b in bones)if(!float.IsFinite(b.center.X+b.center.Y+b.rotation))throw new Exception("Non-finite rig");
             float drift=Math.Max(V.Distance(anchor,Point("near_foot")),V.Distance(new V(4,162),Point("far_foot")))*px;
-            if(Dragon)minEdge=Math.Min(minEdge,canvas.Map(tailTip).X);
+            if(ArticulatedTail)minEdge=Math.Min(minEdge,canvas.Map(tailTip).X);
             maxBend=Math.Max(maxBend,Flexion());
             minBend=Math.Min(minBend,Flexion());
             if(Id!=70)maxBoot=Math.Max(drift,maxBoot);
@@ -34,7 +34,7 @@ internal sealed partial class Actor {
         for(int f=0;f<1600;f++){
             if(f==18)Aim();if(f==1458)Fire();
             Check();
-            var x=Point("far_hand");var y=Point("near_hand");var head=Point("head");var tail=Dragon?tailTip:Point("tail4");
+            var x=Point("far_hand");var y=Point("near_hand");var head=Point("head");var tail=ArticulatedTail?tailTip:Point("tail4");
             var p=pose;
             log.WriteLine(FormattableString.Invariant($"{f},{Phase},{Age:F5},{Ready:F5},{Settle:F5},{Pulse:F5},{p.X:F3},{p.Y:F3},{p.Hip:F3},{p.Back:F3},{p.Ribs:F3},{p.Gaze:F3},{p.Arm:F3},{p.Fore:F3},{p.Palm:F3},{p.Near:F3},{p.Bend:F3},{p.Fingers:F3},{p.Turn:F3},{p.Lift:F3},{p.Tail:F3},{x.X:F2},{x.Y:F2},{y.X:F2},{y.Y:F2},{head.X:F2},{head.Y:F2},{tail.X:F2},{tail.Y:F2},{Angle("far"):F2},{Angle("near"):F2},{Flexion():F2},{p.Roll:F4}"));
             Tick(dt);
@@ -68,7 +68,7 @@ internal sealed partial class Actor {
         if(samples!=459||maxBoot>.002f||Round>=7&&maxReturn>.01f)throw new Exception("Contact or return drift");
         var summary=FormattableString.Invariant($"v0{Id} cases={samples} planted-drift={maxBoot:F3} first-cancel={maxCancel:F3} first-fire={maxFire:F3} peak-wrist={maxArm:F3} peak-head={maxHead:F3} residual={maxReturn:F3}");
         summary+=FormattableString.Invariant($" flexion3D={minBend:F2}..{maxBend:F2}");
-        if(Dragon)summary+=FormattableString.Invariant($" min-tail-x={minEdge:F2}");
+        if(ArticulatedTail)summary+=FormattableString.Invariant($" min-tail-x={minEdge:F2}");
         Console.WriteLine(summary);
         File.WriteAllText(Path.Combine(folder,Id+"-summary.txt"),summary);
     }
@@ -88,7 +88,7 @@ internal sealed partial class Actor {
             void One(){
                 Tick(dt*(Phase=="fire"?speed:1));Solve();
                 foreach(var b in bones)if(!float.IsFinite(b.center.X+b.center.Y+b.rotation))throw new Exception("Joint");
-                if(Dragon)edge=Math.Min(edge,canvas.Map(tailTip).X);
+                if(ArticulatedTail)edge=Math.Min(edge,canvas.Map(tailTip).X);
             }
             void Wait(int m){
                 int frames=(int)MathF.Round(m*fps/1000f);
@@ -116,7 +116,7 @@ internal sealed partial class Actor {
             while(Phase!="idle"&&back<fps*2){One();back++;}
             if(Phase!="idle"||edge<0)throw new Exception($"Recovery or tail {Id}, {ms}, {step}, {edge}");
             n++;
-            log.WriteLine(FormattableString.Invariant($"{fps},{speed},{ms},{step},{back*dt*1000:F2},{(Dragon?edge:-1):F3}"));
+            log.WriteLine(FormattableString.Invariant($"{fps},{speed},{ms},{step},{back*dt*1000:F2},{(ArticulatedTail?edge:-1):F3}"));
         }
         Console.WriteLine($"v0{Id} {n} frame-rate tests");
     }

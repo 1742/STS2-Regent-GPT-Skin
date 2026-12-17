@@ -14,6 +14,21 @@ try{
         Copy-Item "$w/mod/Motions.cs","$w/mod/BattleEffects.cs","$w/tools/game/CombatTest.cs" -Destination "$w/.seed"
     }
     $combat=Get-Content -Raw "$w/.seed/CombatTest.cs"
+    if(!$Baseline){
+        if(!(Test-Path "$w/.seed/Skin.cs")){Copy-Item "$w/mod/Skin.cs" "$w/.seed"}
+        $skin=Get-Content -Raw "$w/.seed/Skin.cs"
+        $atlas='        var atlas = ClassDB.Instantiate("SpineAtlasResource").AsGodotObject();'
+        if(!$skin.Contains($atlas)){throw 'Skin loader changed'}
+        $mount=@'
+        if(path=="res://gpt_regent/alternate/regent-study" && System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1"){
+            var pack=System.IO.Path.GetFullPath("../../astra-c/flat.pck").Replace('\\','/');
+            if(!ProjectSettings.LoadResourcePack(pack))throw new InvalidOperationException(pack);
+            path="res://astra_c/regent-study";
+            GD.Print("[study] C Spine mounted");
+        }
+'@
+        Set-Content "$w/mod/Skin.cs" $skin.Replace($atlas,$mount+[Environment]::NewLine+$atlas) -NoNewline
+    }
     $needle='                await PlayerCmd.GainEnergy(20,player);'
     if(!$combat.Contains($needle)){throw "CombatTest entry changed"}
     $exercise=Get-Content -Raw tools/orbits/Exercise.cs
@@ -29,6 +44,9 @@ try{
         $b=$b.Replace('motions.Aim(owner,(float)layer.GetProcessDeltaTime())','motions.Aim(owner,(float)layer.GetProcessDeltaTime(),Rate,hurting)')
         $b=$b -replace 'motions\.Clear\(\);(\s+const string clip="hurt")','motions.Impact();$1'
         if(!$b.Contains('motions.Impact()')){throw 'Hurt handoff missing'}
+        $route='if(card is StrikeRegent regent && SkinSettings.Alternate && !play.CardPlay.IsAutoPlay)motions.Commit(regent);'
+        if(!$b.Contains($route)){throw 'Manual card route changed'}
+        $b=$b.Replace($route,'if((card is StrikeRegent || clip=="skill") && SkinSettings.Alternate && !play.CardPlay.IsAutoPlay)motions.Commit(card);')
         Set-Content "$w/mod/BattleEffects.cs" $b -NoNewline
         # The original meteor, impact, shadow, sky and deadlines remain intact.
         # Tame only the duplicate additive pass on very light fabric.

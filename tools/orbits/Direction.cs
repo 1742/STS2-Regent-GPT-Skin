@@ -20,6 +20,15 @@ internal record struct Key(
 internal record Score(Key Prepare,Key Strike,string NearHand,string FarHand,float Up,float Down);
 internal sealed partial class Actor {
     static Score Block(int id)=>id switch {
+        // Skill study: retain the first wheel's exact pickup and hold.
+        77=>Block(59) with {Strike=new(48,-12,-4,-8,-12,-7,54,-51,-17,49,117,116,-31),Down=.235f},
+        80=>Block(79),
+        79=>Block(78) with {
+            Prepare=Block(78).Prepare with {Arm=18,Fore=-29,Palm=-17},
+            Strike=Block(78).Strike with {Arm=18,Fore=-29,Palm=-17}},
+        78=>Block(59) with {
+            Prepare=new(28,-15,-2,-4,-6,-5,49,-59,-26,38,140,150,-28),
+            Strike=new(33,-13,-2,-5,-7,-6,50,-58,-26,33,125,119,-29),Down=.205f},
         // The near forefinger at the chin, the star over a low open hand.
         56=>new(new(-31,1,2,4,6,-9,18,-16,-8,8,156,161,-10),
                 new(38,-14,-2,-6,-9,-5,65,-29,-23,41,110,100,18),"quill","decree",.53f,.179f),
@@ -50,6 +59,7 @@ internal sealed partial class Actor {
     Key from,pose,velocity,entry;
     float readyFrom,pulseFrom,settleFrom;
     internal float Stars;
+    float wheelAngle,wheelSpeed;
     float rejoin,refillFrom=1;
     float thinking;
     float HeldAge=>Round>=8?thinking:Age;
@@ -76,6 +86,7 @@ internal sealed partial class Actor {
     internal void Recoil()=>Enter("recoil");
     internal void Fire(){release=Orb;takeSize=propSize;Prep=Ready;Enter("fire");}
     internal void Reset(float clock){
+        wheelAngle=wheelSpeed=0;
         rejoin=refillFrom=1;thinking=0;
         propSize=takeSize=1;Orb=release=default;Time=Stars=clock;HomeBias=default;Phase="idle";Age=Ready=Pulse=Settle=Prep=0;
         from=entry=pose=velocity=default;
@@ -97,7 +108,7 @@ internal sealed partial class Actor {
         if(Phase=="aim")thinking=Age;
         float t=Age/Duration;
         Key prev=pose;
-        if(Round>=2)Perform(dt,t);
+        if(Round>=2 || Phase=="recoil")Perform(dt,t);
         else switch(Phase){
             case "aim":
                 Ready=Mix(readyFrom,1,Smooth(t));Pulse=pulseFrom*(1-Q(t,0,.55f));
@@ -111,6 +122,15 @@ internal sealed partial class Actor {
                 if(t>=1)Phase="idle";
                 break;
             case "fire":
+                if(Id==77 || SpinningWheel){
+                    float ease=Q(Age,SpinningWheel?.39f:.30f,.91f);
+                    Ready=Mix(readyFrom,1,Smooth(t))*(1-ease);
+                    Pulse=Mix(pulseFrom,1,Smooth(t))*(1-ease);
+                    Settle=Mix(settleFrom,1,Q(t,0,.8f))*(1-ease);
+                    pose=Tween(sheet.Strike,t)*(1-ease);
+                    if(Age>=.91f)Phase="idle";
+                    break;
+                }
                 float recover=Q(Age,.28f,.91f);
                 Ready=readyFrom*(1-Q(t,0,1));
                 Pulse=Mix(pulseFrom,1,Smooth(t))*(1-recover);
@@ -118,6 +138,12 @@ internal sealed partial class Actor {
                 pose=Tween(sheet.Strike,t)*(1-recover);
                 if(Age>=1.05f)Phase="idle";
                 break;
+        }
+        if(SpinningWheel){
+            // Integrate independently of the hand so a new grab cannot rewind the wheel.
+            float drive=Phase=="fire"?Bump(Age,.055f,.14f,.215f):0;
+            wheelSpeed=Min(27,wheelSpeed*Exp(-dt*(Age<.45f?1.45f:6f))+drive*412*dt);
+            wheelAngle=(wheelAngle+wheelSpeed*dt)%(2*PI);
         }
         velocity=(pose+prev*(-1))*(1/dt);
         StepLag(dt);Track(dt);

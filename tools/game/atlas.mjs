@@ -6,13 +6,13 @@ import {pack} from '../rig/mesh.mjs';
 const [root,project]=process.argv.slice(2);
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const alternate=process.argv.includes('--alternate');
-const folder=alternate?'gpt_regent/alternate':'gpt_regent';
+const folder=alternate&&process.argv.includes('--flat')?'astra_c':alternate?'gpt_regent/alternate':'gpt_regent';
 fs.mkdirSync(project+'/'+folder,{recursive:true});
-const rig=root+'/'+rigDir(alternate);
+const rig=root+'/'+(alternate&&process.argv.includes('--flat')?'build/astra-hurt/flat/':rigDir(alternate));
 const data=JSON.parse(fs.readFileSync(rig+'export/regent-study.spine-json','utf8'));
 const {idle_loop,hurt}=data.animations;
 if(!idle_loop||!hurt)throw Error('Expected idle_loop and hurt');
-data.bones.push({name:'orb_anchor',parent:'far_hand',x:60,y:38});
+if(!data.bones.some(b=>b.name==='orb_anchor'))data.bones.push({name:'orb_anchor',parent:'far_hand',x:60,y:38});
 for(const [name,channels] of Object.entries(hurt.bones)){
     const rest=idle_loop.bones[name]??={};
     for(const key of Object.keys(channels))

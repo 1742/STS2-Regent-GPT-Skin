@@ -55,6 +55,9 @@ internal sealed partial class Actor {
         return "far_hand";
     }
     string NearFingers(){
+        if(CompactSeal && Round>=26)return "inwardProfile";
+        if(CompactSeal && Round>=25)return "inwardSlim";
+        if(CompactSeal && Round>=24)return "inward";
         if(Id==74&&Round>=10)return "unfurl";
         if(Round>=8&&Id==72&&Pulse<.26f)return "think";
         if(polish&&Id==68)return Pulse>.31f?"quill":sheet.NearHand;
