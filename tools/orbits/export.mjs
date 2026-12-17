@@ -232,6 +232,34 @@ paint('seal',1334,661,190,144,26,72,'far_hand',f=>{
  f('#ffefdc','M21 -18Q40 -31 76 -13L45 -19Z M124 3L144 7L142 9Z');
  f('#df9998','M42 9L51 16L65 23Z M86 6L105 10L99 10Z');
 });
+// R10. The tail base used to be cut away behind the skirt. Continue the
+// existing plates towards the root, leaving the edges of all four fins intact.
+patch('tail','plates',392,1585,(f,cut)=>{
+ cut('M282 0H313V49L272 11Z');
+ f('#ac90b9','M278 7Q230 45 186 115L134 220L181 249L293 163L311 92Z');
+ f('#d9c2e5','M279 11L189 115L160 180L238 197L299 137L308 84Z');
+ f('#edd7f2','M272 23L182 118L160 169L206 189L275 115Z');
+ f('#c8afd5','M278 50L266 118L199 188L238 197L299 137L308 84Z');
+ f('#ac8ebc','M186 110L263 118L294 91L264 122L181 114Z M166 182L241 193L236 199Z');
+});
+// Far silk drapes down from the folded forearm instead of turning inside out.
+paint('fold',1133,1822,282,250,84,78,'far_elbow',f=>{
+ f('#423356','M-34 15Q-41 -40 23 -43L136 -30L172 24L60 106L-22 141Z');
+ f('#776594','M-30 1Q-34 -37 23 -41L108 -34L58 92L-18 137Z');
+ f('#c8abd1','M-16 -14Q52 -56 148 -26L157 28L72 57L51 97L-10 131L14 40Z');
+ f('#e7cfeb','M-15 -14Q49 -54 140 -24L157 22L64 47L6 113L17 37Z');
+ f('#fff1f9','M3 -17Q39 -52 140 -24L149 -2L84 28L43 75L56 24L30 3Z M51 -6L111 2L77 15Z');
+ f('#bf9fc5','M50 77L92 31L75 67L24 104Z M-2 -20L41 -9L27 4L47 41L21 23Z');
+ f('#e4bc8f','M-26 -26Q-2 -42 18 -39Q39 -14 9 49L-15 134L-23 142L-1 34Q9 -27 -26 -26Z');
+ f('#fff1cc','M-25 -26Q-7 -39 19 -38C41 -10 -4 71 -20 136L-7 66Q23 -28 -25 -26Z');
+});
+grid('fold',16,14);
+paint('resting',1527,661,190,144,27,72,'near_hand',f=>{
+ f('#bf8687','M-14 -16L23 -17Q36 -11 54 -22L88 -44Q102 -48 97 -40L81 -27L138 -31Q149 -31 144 -24L120 -17L151 -19Q161 -17 152 -12L124 -6L138 -6Q153 -4 145 2L109 5L125 9Q135 15 125 17L66 17L35 15L-13 18Z');
+ f('#f3b2ad','M-16 -13L64 -18L151 -18Q163 -16 145 -11L97 -4L141 -5Q152 -2 145 0L93 4L124 10Q132 14 126 16L57 14L32 11L-14 16Z');
+ f('#ffded0','M-14 -16L21 -17Q39 -12 62 -26L90 -44Q100 -45 96 -39L78 -24L133 -30Q148 -31 144 -25L88 -16L141 -17L81 -7Q52 10 31 11L-13 15Z');
+ f('#f1b5ae','M37 -6L61 -22L77 -26L62 -15Z');
+});
 // Sample Spine itself so curved timelines and partial weights survive the conversion.
 function sample(track){
  const json={...source,animations:{idle:track}};

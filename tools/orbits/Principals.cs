@@ -22,6 +22,9 @@ internal sealed partial class Actor {
     };
     int Family=>Id switch{63=>61,64=>57,65=>58,66=>62,67=>59,_=>Id};
     string FarFingers(){
+        if(Id==75)return pose.Fore>42?"edge":Pulse>.2f?"decree":"far_hand";
+        if(Id==73)return Pulse>.25f?"decree":"far_hand";
+        if(Id==74)return Ready>.24f||Pulse>.2f?"edge":"far_hand";
         if(polish){
             if(Round>=8&&Id==69&&Pulse>.065f)return Pulse switch{
                 <.15f=>"grip1",<.24f=>"grip2",<.34f=>"grip3",<.48f=>"grip4",<.61f=>"grip5",<.71f=>"grip6",<.81f=>"grip7",_=>"seal"
@@ -50,6 +53,7 @@ internal sealed partial class Actor {
         return "far_hand";
     }
     string NearFingers(){
+        if(Id==74&&Round>=10)return "unfurl";
         if(Round>=8&&Id==72&&Pulse<.26f)return "think";
         if(polish&&Id==68)return Pulse>.31f?"quill":sheet.NearHand;
         if(latest&&Id==68&&Pulse>.29f)return "thread";

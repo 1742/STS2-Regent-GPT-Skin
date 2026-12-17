@@ -28,7 +28,7 @@ internal sealed class Stage : Form {
         };
         KeyDown+=(_,e)=>{
             switch(e.KeyCode){
-                case Keys.D0:case Keys.D1:case Keys.D2:case Keys.D3:case Keys.D4:studio.Single=e.KeyCode-Keys.D1;break;
+                case Keys.D0:case Keys.D1:case Keys.D2:case Keys.D3:case Keys.D4:case Keys.D5:studio.Single=e.KeyCode-Keys.D1;break;
                 case Keys.S:studio.Slow=!studio.Slow;break;
                 case Keys.Space:
                     if(!studio.Down){Advance();keyboard=true;studio.Grab();}
@@ -74,9 +74,10 @@ internal sealed class Stage : Form {
         s.Grab();Wait(5);s.LetGo(true);Wait(10);Frame("fast");
         Wait(10);s.Grab();Wait(13);s.LetGo(true);Wait(15);s.Grab();Wait(12);s.LetGo(false);Wait(59);
         Require(s.Current.Phase=="idle"&&!s.Down);
-        s.Reset();Require(s.Toggle(new Point((int)s.Toggles[5].X+10,27))&&s.Slow);
+        s.Reset();Require(s.Toggle(new Point((int)s.Toggles[6].X+10,27))&&s.Slow);
+        s.Single=4;s.Grab();Wait(54);Frame("tail");s.LetGo(false);Wait(48);
         s.Single=-1;s.Grab();Wait(147);s.LetGo(true);Wait(9);Frame("release");
         Wait(70);Require(s.Current.Phase=="idle");
-        File.WriteAllText(Path.Combine(dest,"passed.txt"),"Four lanes, single, partial cancel, regrab, quick, chain, slow and idle passed.");
+        File.WriteAllText(Path.Combine(dest,"passed.txt"),"Five lanes, single, partial cancel, regrab, quick, chain, slow and idle passed.");
     }
 }

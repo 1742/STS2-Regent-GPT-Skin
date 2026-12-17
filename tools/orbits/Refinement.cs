@@ -4,6 +4,12 @@ using V=System.Numerics.Vector2;
 namespace AstraStudy;
 internal sealed partial class Actor {
     static Score Revision(int id)=>id switch{
+        75=>new(new(-24,7,2,4,5,7,13,149,162,-26,115,105,-24),
+                new(26,-15,-2,-6,-9,-6,8,138,151,-35,106,98,-19),"resting","edge",.565f,.152f),
+        73=>new(new(-15,3,1,4,8,4,98,26,13,-69,-64,-60,33),
+                new(57,-22,-2,-6,-13,-8,42,-46,-28,-46,-8,-26,4),"unfurl","decree",.636f,.163f),
+        74=>new(new(-33,7,3,6,8,8,27,130,155,-19,119,100,-31),
+                new(36,-18,-3,-9,-12,-12,29,123,150,-23,118,98,-23),"quill","edge",.597f,.173f),
         68=>new(new(-28,1,2,4,6,-3,130,14,-1,53,122,116,-21),
                 new(48,-18,-2,-8,-12,-5,68,-33,-6,-15,78,108,30),"quill","decree",.512f,.157f),
         69=>new(new(-43,4,3,6,10,3,124,33,18,-54,-25,-2,17),
@@ -19,6 +25,7 @@ internal sealed partial class Actor {
     bool polish=>Round>=6;
     bool latest=>Id>=68;
     Key PrepareNext(float t,float check,float turn,float breath,float sweep){
+        if(Dragon)return DragonAim(t,check,turn,breath,sweep);
         float q=Age%7.6f;
         // Look at the offending bead, nudge it back into place, look up again.
         float answer=Bump(q,2.86f,3.23f,3.84f);
@@ -64,6 +71,7 @@ internal sealed partial class Actor {
         return k;
     }
     Key ReleaseNext(float t){
+        if(Dragon)return DragonCast(t);
         float a=Age;
         Key quick=Id switch{
             68=>new(44,-12,-2,-7,-10,-4,54,-29,-14,-28,39,61,22),

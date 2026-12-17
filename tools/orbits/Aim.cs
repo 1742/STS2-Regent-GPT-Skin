@@ -12,6 +12,9 @@ internal sealed partial class Motions {
     ImageTexture? frame;
     NCardPlay? dragging;
     StrikeRegent? selected;
+    // The action queue can start an older strike after the next drag has
+    // already begun. Match by instance. Card type or target would collide.
+    readonly HashSet<StrikeRegent> illustrated=new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
     float queued;
     bool live;
     internal bool SoftRim=>DisplayStrike&&actor!.Round>=6;
@@ -78,11 +81,17 @@ internal sealed partial class Motions {
         if(play!=null && play!=dragging && play.Holder?.CardNode?.Model is StrikeRegent card && card.Owner.Creature==owner){
             Begin();
             GD.Print("[orbit] aim from ",actor.Phase," at ",actor.Age);
+            illustrated.Remove(card);
             dragging=play;selected=card;queued=0;actor.Aim();
             play.Finished+=ok=>{
                 if(dragging!=play)return;
                 dragging=null;queued=ok?.7f:0;
                 GD.Print("[orbit] finished ",ok," at ",actor.Age," ready=",actor.Ready);
+                if(ok&&actor.Round>=13&&live&&ReferenceEquals(selected,card)){
+                    illustrated.Add(card);
+                    GD.Print("[orbit] queued visual frame=",Engine.GetProcessFrames()," pending=",illustrated.Count);
+                    ReleaseStrike(card);
+                }
             };
         }
         if(!live)return;
@@ -98,6 +107,13 @@ internal sealed partial class Motions {
         Present();
     }
     internal void Commit(StrikeRegent card){
+        if(illustrated.Remove(card)){
+            GD.Print("[orbit] queued start frame=",Engine.GetProcessFrames()," pending=",illustrated.Count);
+            return;
+        }
+        ReleaseStrike(card);
+    }
+    void ReleaseStrike(StrikeRegent card){
         if(actor==null){Play("attack",true);return;}
         if(current!=null)Clear();
         Begin();

@@ -22,8 +22,12 @@ internal sealed partial class Actor {
         float resize=Phase=="fire"?1-Q(a,.046f,.164f)+reform:1-Pulse;
         if(latest){
             if(Phase=="fire"){
-                resize*=Mix(takeSize,1,Q(a,0,.072f));
+                resize*=Round>=14?Mix(takeSize,1,.14f*Q(a,0,.05f)):Mix(takeSize,1,Q(a,0,.072f));
                 show*=Mix(Min(1,takeSize*1.75f),1,Q(a,0,.066f));
+            }
+            else if(Round>=14&&Phase is "aim" or "cancel"){
+                resize=Math.Clamp(resize+(rejoin-refillFrom)*(1-Q(Age,0,.12f)),0,1);
+                show=Min(show,resize*1.65f);
             }
             propSize=resize;
         }
@@ -31,6 +35,9 @@ internal sealed partial class Actor {
         V pivot=Id==68?Suspension:Point("far_hand",119,-46);
         if(Round>=8&&Id==68)tip=NearIndex;
         V focus=Id switch {
+            73=>far+new V(36,153),
+            74=>Point("head",376,40),
+            75=>Point("head",351,44)+new V(12*Sin(Time*1.3f),18*Sin(Time*1.8f)),
             68=>Counterweight,
             69=>far+new V(-10,165),
             70=>Point("head",0,373),
@@ -46,11 +53,22 @@ internal sealed partial class Actor {
         V c=V.Lerp(home,focus,t);
         if(Id==70)c+=new V(143,101)*Sin(t*PI);
         if(Id==68)c+=new V(132,-47)*Sin(t*PI);
+        if(Id==74)c+=new V(332,120)*Sin(t*PI);
+        if(Id==75)c+=new V(163,30)*Sin(t*PI);
+        if(Id==75&&Round>=14){
+            // Folded-arm re-grabs pass close to the cheek. Keep the new
+            // centre outside the face without pushing the held planet away.
+            float gap=Point("head").X+240-c.X;
+            c.X+=.5f*(gap+Sqrt(gap*gap+16*16));
+        }
         if(Id==65)c+=new V(139,106)*Sin(t*PI);
         if(Id==67)c+=new V(121,-36)*Sin(t*PI);
         float u=.25f*depart+.75f*depart*depart;
         if(a>0&&a<.17f&&release!=default){
             c=release+(Id switch{
+                73=>new V(209*depart,-300*u),
+                74=>new V(80*depart,-491*u),
+                75=>new V(147*depart,-435*u),
                 68=>new V((201-57*Prep)*depart,(-47-289*Prep)*u),
                 69=>new V(177*depart,-(83+182*Prep)*u),
                 70=>new V(261*depart,-(67+49*Prep)*u),
@@ -69,6 +87,30 @@ internal sealed partial class Actor {
         float size=resize*(1+hold*(Id==68?-.058f:Id==64?.45f:Id==65?.03f:Id==67?-.18f:.04f));
         float star=resize*(1+hold*(Id==67?.16f:0));
         float emphasis=show*hold;
+        if(Dragon){
+            V spark=tailTip+new V(-3,35);
+            float knot=emphasis*Q(pose.Roll,.52f,.96f);
+            canvas.Star(spark,45,PI/2,knot);
+            Orbit(spark,67,1.21f,-.36f,time*2,0,knot,.76f);
+            if(Id==73){
+                V fingers=Point("near_hand",125,1);
+                canvas.Line(spark,fingers,5,Gold,knot*(1-Q(V.Distance(spark,fingers),87,189)));
+            }
+            if(Id==74){
+                float k=.58f*emphasis;
+                for(int j=0;j<4;j++){
+                    var p=c+new V(0,-142-38*j);
+                    canvas.Dot(p,(4-j)*2.3f,Gold,k);
+                }
+            }
+            if(Id==75){
+                // A single beat travels down the axis of the small hanging planet.
+                var offset=8*Sin(Time*2.3f);
+                canvas.Line(c-new V(0,99),c-new V(0,172+offset),3.5f,Gold,.73f*emphasis);
+                canvas.Star(c-new V(0,175+offset),15,PI/2,emphasis);
+                canvas.Dot(c-new V(0,219+offset),5,Light,emphasis);
+            }
+        }
         if(Id==72){
             // She holds her thought at the lower lip. No luminous line crosses the face.
             V center=new(-35,955);
@@ -181,6 +223,11 @@ internal sealed partial class Actor {
                 if(Id==69&&a>0)hold=Max(hold,Prep*(1-Q(a,.062f,.17f)));
             }else if(latest)angle=MathF.IEEERemainder(angle,2*PI);
             switch(Id){
+                case 75:
+                    angle=Mix(angle,j==0?.1f:.52f*Sin(v+time*.62f),hold*.56f);
+                    tilt=Mix(tilt,j%2==0?1.25f:.59f,hold*.76f);
+                    r*=1+.22f*hold;
+                    break;
                 case 69:
                 case 63:
                     center+=new V(-6,18)*(j-3.5f)*t;

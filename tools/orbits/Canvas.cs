@@ -65,7 +65,7 @@ internal sealed class Canvas {
     }
     internal void Clear()=>Array.Clear(dest);
     internal V Map(V p)=>new(Origin.X+Scale*p.X-.5f,Origin.Y-Scale*p.Y-.5f);
-    internal void Render(Geometry g,float opacity){
+    internal void Render(Geometry g,float opacity,bool overlap=false,bool trim=false){
         ++slot;
         var tri=g.tri;
         for(int i=0;i<tri.Length;i+=3){
@@ -85,7 +85,6 @@ internal sealed class Canvas {
                     float h=x-A.X,u=h*e.Y-f*e.X,v=d.X*f-d.Y*h;
                     if(u*mult<-.00001f||v*mult<-.00001f||(u+v)*mult>1.00001f)continue;
                     int p=y*W+x;if(seen[p]==slot)continue;
-                    seen[p]=slot;
                     var texel=uv+u*du+v*dv;
                     int tx=(int)texel.X,ty=(int)texel.Y;
                     int idx=ty*2048+tx;
@@ -94,6 +93,15 @@ internal sealed class Canvas {
                     var top=Color4.Lerp(src[idx],src[idx+1],fx);
                     var bottom=Color4.Lerp(src[idx+2048],src[idx+2049],fx);
                     var col=Color4.Lerp(top,bottom,fy)*opacity;
+                    if(trim){
+                        // The old tail is painted into the dress between two
+                        // triangular folds on the v053 atlas. Expose the new
+                        // plate beneath without modifying the original region.
+                        var row=texel.Y-2715;
+                        if(row is >296 and <467)
+                            col*=Math.Clamp((texel.X-5-197+.526f*(row-314))*.58f+.65f,0,1);
+                    }
+                    if(!overlap||col.W>.025f)seen[p]=slot;
                     dest[p]=col+dest[p]*(1-col.W);
                 }
             }

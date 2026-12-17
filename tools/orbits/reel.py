@@ -10,7 +10,7 @@ def run_dir(id,round_no):
     roots=sorted(Path('build').glob('orbits-*/.godot/game-build/run-*/study.txt'))
     return next(p.parent for p in reversed(roots) if p.read_text().strip()==label)
 
-def inspect(p):
+def inspect(p,burst=False):
     events=(p/'events.txt').read_text()
     log=(p/'game.log').read_text(encoding='utf-8-sig')
     times=list(csv.DictReader(open(p/'motions.csv',encoding='utf-8-sig')))
@@ -20,12 +20,27 @@ def inspect(p):
         clips.append([i,name,n]);i+=n
     assert len(times)==len(list(p.glob('f?????.jpg')))==i
     assert all(abs(float(row['time'])-i/60)<.0001 for i,row in enumerate(times))
-    assert all(s in log for s in ['[study] cancel passed early','[study] cancel passed held','[study] hurt passed','[study] tap HP 22 -> 16','[study] long HP 47 -> 41','[study] chain passed HP 47 -> 29 / 22 -> 10','[study] guard passed contacts=5','[test] meteor passed'])
+    if burst:
+        assert all(s in log for s in ['[study] cancel passed retract','[study] cancel passed again','[study] cancel passed hover','[study] retarget hover A-B-A','[study] rush passed hp=29 / 10 cost=4 cards=4 contacts=5','[test] meteor passed'])
+    else:
+        assert all(s in log for s in ['[study] cancel passed early','[study] cancel passed held','[study] hurt passed','[study] tap HP 22 -> 16','[study] long HP 47 -> 41','[study] chain passed HP 47 -> 29 / 22 -> 10','[study] guard passed contacts=5','[test] meteor passed'])
+    # Record pre-room worker pool errors and shutdown diagnostics separately.
+    # A test can succeed with those present. Fail on any combat-period errors.
+    pre,combat=log.split('[test] entering monster room',1)
+    combat,exitlog=combat.split('[test] meteor passed',1)
+    errors=r'^(?:ERROR:|SCRIPT ERROR:|SHADER ERROR:).*'
+    assert not re.search(errors,combat,re.M), re.findall(errors,combat,re.M)
+    diag=dict(beforeRoom=re.findall(errors,pre,re.M),
+              testMediaMissing='Missing execution media: astra.bin' in log,
+              afterTest=re.findall(r'^(?:ERROR:|WARNING:).*',exitlog,re.M))
+    assert all(s=='ERROR: Invalid Task ID' for s in diag['beforeRoom']),diag['beforeRoom']
     hits=[round(float(s)*1000,2) for s in re.findall(r'hit .*?lead=([\d.]+)',events)]
     touch=[round(float(s)*1000,2) for s in re.findall(r'meteor contact .*?age=([\d.]+)',events)]
     assert len(hits)==len(touch)==5
     main=next(i for i,name,n in clips if name in ('attack','strike'))
-    return dict(folder=p.as_posix(),frames=i,commit=main,phases=clips,callbacksMs=hits,contactsMs=touch,
+    assert i==(565 if burst else 1418)
+    assert main==(213 if burst else 606)
+    return dict(folder=p.as_posix(),frames=i,commit=main,phases=clips,callbacksMs=hits,contactsMs=touch,diagnostics=diag,
                 checks=[l for l in log.splitlines() if l.startswith(('[orbit]','[study]','[aim]'))])
 
 def encode(args,out,crf=14):
@@ -58,15 +73,15 @@ def render(out,meta,full):
     encode(inputs+['-filter_complex',f'hstack=inputs={count}:shortest=1'],out/'sync.mp4')
     encode(['-i',out/'sync.mp4','-vf',r'select=between(n\,172\,250)+between(n\,531\,627)+between(n\,678\,750)+between(n\,841\,1015),setpts=4*N/(60*TB),fps=60'],out/'slow.mp4')
     rows=[(-538,"待机"),(-327,"抬手"),(-21,"持姿"),(6,"+100 ms"),(11,"+183 ms"),(17,"+283 ms"),(38,"+633 ms")]
-    keys=Image.new('RGB',(100+count*267,60+len(rows)*262),'#181c2f')
+    keys=Image.new('RGB',(100+count*282,60+len(rows)*282),'#181c2f')
     for j,(tag,src,f) in enumerate(tabs):
-        x=102+j*267
-        label(keys,(x+131,31),tag,21)
+        x=102+j*282
+        label(keys,(x+139,31),tag,21)
         for k,(dt,txt) in enumerate(rows):
-            y=k*262+58
-            if j==0:label(keys,(50,y+125),txt,15)
+            y=k*282+58
+            if j==0:label(keys,(50,y+138),txt,15)
             img=Image.open(src/f'f{f+dt:05d}.jpg')
-            keys.paste(img.crop((177,235,441,495)),(x,y))
+            keys.paste(img.crop((168,215,448,495)),(x,y))
     keys.save(out/'keys.jpg',quality=96,subsampling=0)
 
 if __name__=='__main__':

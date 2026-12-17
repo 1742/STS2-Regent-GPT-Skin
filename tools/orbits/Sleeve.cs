@@ -2,7 +2,7 @@ using static System.MathF;
 using V=System.Numerics.Vector2;
 namespace AstraStudy;
 internal sealed partial class Actor {
-    void Drape(string part,int px,int py,V start,float angle,float length,float gravity,float drag){
+    void Drape(string part,int px,int py,V start,float angle,float length,float gravity,float drag,float opacity=1){
         var mesh=rig.parts[part];
         V across=Polar(angle*Rad),along=new(across.Y,-across.X);
         float side=across.Y;
@@ -22,9 +22,10 @@ internal sealed partial class Actor {
                 fall=spill*.47f+.18f*Abs(side)*reach*Abs(x);
                 if(side<-.1f)billow-=reach*side*20;
             }
-            mesh.P[j]=canvas.Map(start+across*(x+billow)+along*(length*y)-new V(.23f*fall*side,fall));
+            var point=start+across*(x+billow)+along*(length*y)-new V(.23f*fall*side,fall);
+            mesh.P[j]=canvas.Map(Id==75&&part=="wrap"?Tuck(point,false):point);
         }
-        canvas.Render(mesh,1);
+        canvas.Render(mesh,opacity);
     }
     void Near(){
         V start=Point("near_upper"),joint=Point("near_elbow"),wrist=Point("near_hand");

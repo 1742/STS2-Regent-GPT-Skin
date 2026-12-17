@@ -19,10 +19,12 @@
                         if(orb.Position.DistanceTo(point+new Vector2(0,-32.53f))>5)throw new Exception("Detached orrery");
                     }
                     int count=0;
-                    async Task Drag(string tag,bool cancel,int frames,bool second=false,bool interrupt=false){
+                    async Task Drag(string tag,bool cancel,int frames,bool second=false,bool interrupt=false,int settle=42,bool switchTarget=false){
                         var victim=second?far:near;
-                        var card=hand.Cards.OfType<StrikeRegent>().First();
-                        var holder=ui.ActiveHolders.First(h=>h.CardNode?.Model==card);
+                        // A queued play can still be in the model hand, after
+                        // its visual holder has already left the hand UI.
+                        var holder=ui.ActiveHolders.First(h=>h.CardNode?.Model is StrikeRegent s&&hand.Cards.Contains(s));
+                        var card=(StrikeRegent)holder.CardNode!.Model!;
                         var pos=holder.Hitbox.GetGlobalTransformWithCanvas()*(holder.Hitbox.Size*.5f);
                         var target=room.GetCreatureNode(victim)!;
                         var aim=target.GetGlobalTransformWithCanvas().Origin-new Vector2(0,85);
@@ -40,6 +42,15 @@
                         HarmonyLib.AccessTools.Field(arrow.GetType(),"_followMouse").SetValue(arrow,false);
                         arrow.UpdateDrawingTo(aim);
                         GD.Print("[study] arrow ",tag," target=",aim," frame=",Engine.GetProcessFrames());
+                        if(switchTarget){
+                            await Frames(18);
+                            var alternate=room.GetCreatureNode(second?near:far)!;
+                            var pos2=alternate.GetGlobalTransformWithCanvas().Origin-new Vector2(0,85);
+                            MoveTo(pos2);manager.OnNodeHovered(alternate);arrow.UpdateDrawingTo(pos2);
+                            await Frames(20);
+                            MoveTo(aim);manager.OnNodeHovered(target);arrow.UpdateDrawingTo(aim);
+                            GD.Print("[study] retarget ",tag," A-B-A");
+                        }
                         await Frames(frames);
                         if(interrupt){
                             int hp=hero.CurrentHp;
@@ -50,7 +61,7 @@
                         GD.Print("[study] release ",tag," frame=",Engine.GetProcessFrames());
                         if(cancel){
                             Click(aim,true,MouseButton.Right);Click(aim,false,MouseButton.Right);Click(aim,false);
-                            await Frames(42);CheckIdle();
+                            await Frames(settle);if(settle>=42)CheckIdle();
                             if(!hand.Cards.Contains(card)||before!=victim.CurrentHp||hand.Cards.Count!=stock||
                                 player.PlayerCombatState!.Energy!=energy||ui.InCardPlay)throw new Exception("Cancellation "+tag);
                             GD.Print("[study] cancel passed ",tag," energy=",energy," hand=",stock," hp=",before);
@@ -58,6 +69,29 @@
                     }
                     if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
                     await Frames(32);
+                    if(System.Environment.GetEnvironmentVariable("GPT_ORBIT_STRESS")=="1"){
+                        await Drag("retract",true,16,settle:3);
+                        await Drag("again",true,8,true,settle:2);
+                        await Drag("hover",true,32,settle:3,switchTarget:true);
+                        await Drag("rescue",false,9);
+                        await Frames(96);CheckIdle();
+                        if(initial-near.CurrentHp!=6||other!=far.CurrentHp)throw new Exception("Re-grab damage");
+                        for(int i=0;i<4;i++)await Add<StrikeRegent>();
+                        await Frames(36);
+                        int energy=player.PlayerCombatState!.Energy,stock=hand.Cards.Count;
+                        await Drag("zip1",false,48,true);
+                        await Frames(4);await Drag("zip2",false,1);
+                        await Frames(5);await Drag("zip3",false,4,true);
+                        await Frames(6);await Drag("zip4",false,8);
+                        await Frames(112);CheckIdle();
+                        if(initial-near.CurrentHp!=18||other-far.CurrentHp!=12||stock-hand.Cards.Count!=4||
+                           energy-player.PlayerCombatState!.Energy!=4||
+                           BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=5||
+                           BattleEffects.Events.Count(e=>e.Name.StartsWith("hit "))!=5)
+                            throw new Exception("Rapid input, spent cards, energy or effect count");
+                        GD.Print("[study] rush passed hp=",near.CurrentHp," / ",far.CurrentHp," cost=4 cards=4 contacts=5");
+                        return;
+                    }
                     await Drag("early",true,9);
                     await Drag("held",true,63);
                     await Drag("long",false,355);

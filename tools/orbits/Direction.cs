@@ -50,6 +50,7 @@ internal sealed partial class Actor {
     Key from,pose,velocity,entry;
     float readyFrom,pulseFrom,settleFrom;
     internal float Stars;
+    float rejoin,refillFrom=1;
     float thinking;
     float HeldAge=>Round>=8?thinking:Age;
     internal V HomeBias;
@@ -61,6 +62,12 @@ internal sealed partial class Actor {
     const float Rad=PI/180;
     static float SinD(float a)=>Sin(a*Rad);
     void Enter(string next){
+        if(Round>=14&&next is "aim" or "cancel"){
+            // Keep a partial refill if the previous cast was interrupted.
+            // A new grab creates its own star, never moves the falling one.
+            rejoin=Phase=="fire"&&Age<.17f?0:propSize;
+            refillFrom=1-Pulse;
+        }
         from=pose;entry=velocity;readyFrom=Ready;pulseFrom=Pulse;settleFrom=Settle;
         Phase=next;Age=0;
     }
@@ -69,7 +76,7 @@ internal sealed partial class Actor {
     internal void Recoil()=>Enter("recoil");
     internal void Fire(){release=Orb;takeSize=propSize;Prep=Ready;Enter("fire");}
     internal void Reset(float clock){
-        thinking=0;
+        rejoin=refillFrom=1;thinking=0;
         propSize=takeSize=1;Orb=release=default;Time=Stars=clock;HomeBias=default;Phase="idle";Age=Ready=Pulse=Settle=Prep=0;
         from=entry=pose=velocity=default;
         ClearLag();

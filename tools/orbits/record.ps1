@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('B','63','64','65','66','67','68','69','70','71','72')][string]$Id,[ValidateRange(3,8)][int]$Round=3)
+param([Parameter(Mandatory=$true)][ValidateSet('B','63','64','65','66','67','68','69','70','71','72','73','74','75')][string]$Id,[ValidateRange(3,14)][int]$Round=3,[switch]$Burst)
 $ErrorActionPreference='Stop'
 Push-Location "$PSScriptRoot/../.."
 $previous=@{}
@@ -9,7 +9,7 @@ try{
     }
     if(Get-ChildItem "$game/mods" -File -Force -Recurse){throw 'Expected a clean clone'}
     $work=if($Id -eq 'B'){'build/orbits-baseline'}else{'build/orbits-live'}
-    $envs=@{GPT_REGENT_METEOR='1';GPT_REGENT_OUTFIT='alternate';GPT_ORBITS=$Id;GPT_AIM_STYLE='high';GPT_ROUND="$Round"}
+    $envs=@{GPT_REGENT_METEOR='1';GPT_REGENT_OUTFIT='alternate';GPT_ORBITS=$Id;GPT_AIM_STYLE='high';GPT_ROUND="$Round";GPT_ORBIT_STRESS="$([int]$Burst.IsPresent)"}
     foreach($key in $envs.Keys){
         $previous[$key]=[Environment]::GetEnvironmentVariable($key)
         [Environment]::SetEnvironmentVariable($key,$envs[$key])
@@ -21,7 +21,8 @@ try{
     $run=$printed[0]
     if($printed -is [string]){$run=$printed}
     if(!(Test-Path "$run/events.txt")){throw 'No capture log'}
-    Set-Content "$run/study.txt" "r$Round $Id"
+    $label=if($Burst){"r$Round-burst $Id"}else{"r$Round $Id"}
+    Set-Content "$run/study.txt" $label
     Select-String -Path "$run/game.log" -Pattern '\[study\]|\[orbit\]|meteor passed' | ForEach-Object Line
 }finally{
     foreach($key in $previous.Keys){[Environment]::SetEnvironmentVariable($key,$previous[$key])}

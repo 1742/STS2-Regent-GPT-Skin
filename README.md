@@ -25,7 +25,7 @@
 
 ## 开发者入口
 
-**Astra 普通打击 · 瞄准与释放探索。** [试验记录与复现](tools/orbits/README.md) · [第一轮剪影](references/astra-orbits/r1/keys.png) · [七列动态草案](references/astra-orbits/r1/block.mp4) · [B 与四版实机](references/astra-orbits/r8/sync.mp4) · [人物交互试演](references/astra-orbits/preview/AstraStage.exe)。v056–072 是独立研究，沿用 v017 人物，原 B 保留作基准。0.2.67 和工坊未变。
+**Astra 普通打击 · 瞄准与释放探索。** [试验记录与复现](tools/orbits/README.md) · [七种起势](references/astra-orbits/r1/keys.png) · [第十四轮人物](references/astra-orbits/r14/duet.mp4) · [B 与五版实机](references/astra-orbits/r14/sync.mp4) · [连续输入](references/astra-orbits/r14/rush.mp4) · [人物交互试演](references/astra-orbits/r14/stage/AstraStage.exe)。独立试验 v056–075，沿用 v017。首选 v068 悬丝裁星，另留 v075 垂眸裁星作龙尾主导的方向。0.2.67 和工坊未变。
 
 **Astra 普通打击瞄准幅度试选。** [三列同步实机](references/astra-grip/reach.mp4) · [局部循环](references/astra-grip/reach.gif) · [A 舒臂引星全景](references/astra-grip/reach-1.mp4) · [B 举星敕落全景](references/astra-grip/reach-2.mp4)。A 用 360 ms 前移展臂，B 用 400 ms 后移高举，取消最多 320 ms，完整瞄准后约 132 ms 握紧。两版沿用 v017、v041 的待机轨和 v053–v055 的抬臂补画。隔离测试沿用下述四项操作，均通过，正式包未变。
 
