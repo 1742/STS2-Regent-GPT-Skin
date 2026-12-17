@@ -8,6 +8,8 @@
 
 ## 通用攻击复测
 
+Lord 的攻击和拨轮共用出牌拆件。左上臂补到肩关节，画在衣身和肩披后方。裙腰、开衩和大腿上端跟随骨盆，向下逐渐过渡到裙摆和腿部。运行 `node tools/orbits/export.mjs --lord` 后用 `python tools/orbits/preview.py attack skill` 更新展示。[半速对照，左修前右修后](../../references/lord-orbits/fit/compare.mp4) · [隔离实机](../../references/lord-orbits/fit/live.mp4)。
+
 Astra C 左肩后的发束保留在 `fall` 网格上。只裁掉原来的肩饰残边，发根跟随头颈，发尾沿用头发的滞后运动，举手时由袖子自然遮挡。[半速对照](../../references/astra-orbits/lock/compare.mp4) · [隔离实机](../../references/astra-orbits/lock/live.mp4)。
 
 Astra C 的 v069 第 27 轮沿用待机右臂的紫袖、白袖口、金边与流苏。肩头用上臂补画垫底，紫袖上缘随上臂转动，下缘逐渐过渡到肘部绑定。托星手的袖布与尾根补画对齐 C 版配色。[待机、修前、修后](../../references/astra-orbits/sleeve/detail.png) · [半速对照](../../references/astra-orbits/sleeve/compare.mp4)。已有 C 版拆件时运行 `node tools/orbits/export.mjs --flat` 更新图集和骨架标记，再运行 `python tools/orbits/preview.py attack` 更新展示页。

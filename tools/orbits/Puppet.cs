@@ -162,8 +162,8 @@ internal sealed partial class Actor {
         Paint("far_leg");Paint("near_leg");Paint("far_boot");Paint("near_boot");
         Paint("under_hair");
         if(!raised)Paint("tail");
-        Paint("hair");Paint("side_lock");Paint("bodice");
-        Paint("far_upper");Paint("far_sleeve");Paint("far_cuff");
+        Paint("hair");Paint("side_lock");Paint("far_upper");
+        Paint("bodice");Paint("far_sleeve");Paint("far_cuff");
         Paint(FarFingers());Paint("cape");
         Paint("near_upper");Paint("near_sleeve");Paint("near_cuff");
         if(CompactSeal)Paint(Settle>.19f?"extended":"near_hand");

@@ -98,10 +98,40 @@ fs.writeFileSync(out+'export/regent-study.spine-json',JSON.stringify(d));
 export function install(parts,bones,quad){
  for(const [name,{x,y,w,h,bone,a}] of Object.entries(tiles)){
   const t=y+4096;
+  // Keep the belt, slit and thigh together until the fabric clears the hip.
+  if(['lining','left_panel','right_panel','far_leg'].includes(name)){
+   const v=a.vertices,[,bx,by]=Object.values(prior)[v[1]];
+   const m=mesh({x:bx+v[2],y:by-v[3],w,h,spacing:28,weights:(_,py)=>{
+    const depth=py-prior.hip[2];
+    if(name==='far_leg'){
+     const leg=smooth((depth-165)/300);
+     return {hip:1-leg,far_leg:leg};
+    }
+    const drop=smooth((depth-155)/335);
+    return {hip:1-drop,skirt:drop*.25,hem:drop*.75};
+   }},prior);
+   parts[name]={uv:m.uvs.map((u,i)=>i%2?t+u*h:x+u*w),tri:m.triangles,v:m.vertices};
+   continue;
+  }
   parts[name]=a.type==='region'?quad(x,t,w,h,a.x-w/2,a.y+h/2,bone):
    {uv:a.uvs.map((u,i)=>i%2?t+u*h:x+u*w),tri:a.triangles,v:a.vertices};
  }
  for(const [i,b] of repair.bones.entries())assert.equal(bones[i].name,b.name);
- return g.getImageData(0,0,2048,tex.height).data;
+ // The resting arm was cut around the mantle. Give it a complete shoulder
+ // and overlap the elbow through the full rotation of the casting arm.
+ const sheet=createCanvas(2048,tex.height+256),c=sheet.getContext('2d');
+ c.drawImage(tex,0,0);
+ // Detached highlight from the resting hair crosses the near sleeve on recoil.
+ c.clearRect(tiles.lock.x,tiles.lock.y+160,26,60);
+ const waist=tiles.bodice;
+ c.save();c.translate(waist.x,waist.y);c.globalCompositeOperation='destination-out';
+ c.fill(new Path2D('M215 302H258V350H232Z'));c.restore();
+ c.translate(54,tex.height+52);
+ c.fillStyle='#372a40';
+ c.fill(new Path2D('M-33 11C-48 -34 19 -52 34 -9L81 146C94 183 36 200 23 166Z'));
+ c.fillStyle='#302539';
+ c.fill(new Path2D('M-33 11L23 166Q30 186 51 185Q26 168 -33 11'));
+ parts.far_upper=quad(4,tex.height+4100,150,248,-50,48,'far_upper');
+ return c.getImageData(0,0,2048,sheet.height).data;
 }
 export const loop=d.animations.idle_loop;
