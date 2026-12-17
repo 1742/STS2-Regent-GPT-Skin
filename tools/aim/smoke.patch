@@ -1,0 +1,123 @@
+diff --git a/mod/BattleEffects.cs b/mod/BattleEffects.cs
+index 667a2ac..842ed43 100644
+--- a/mod/BattleEffects.cs
++++ b/mod/BattleEffects.cs
+@@ -163 +163 @@ internal sealed partial class BattleEffects
+-                            if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
++                            if(card is StrikeRegent regent && SkinSettings.Alternate && !play.CardPlay.IsAutoPlay)motions.Commit(regent);else if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
+@@ -507 +507 @@ internal sealed partial class BattleEffects
+-        bool hadEffects=playing.Count!=0;
++        if(death==null && effectsEnabled)motions.Aim(owner,(float)layer.GetProcessDeltaTime());bool hadEffects=playing.Count!=0;
+diff --git a/mod/Motions.cs b/mod/Motions.cs
+index 715fa13..a97e961 100644
+--- a/mod/Motions.cs
++++ b/mod/Motions.cs
+@@ -8 +8 @@ namespace GPTRegent;
+-internal sealed class Motions
++internal sealed partial class Motions
+@@ -87 +87 @@ internal sealed class Motions
+-        Load();this.body=body;
++        Load();LoadAim();this.body=body;
+@@ -150 +150 @@ internal sealed class Motions
+-        current=null;action.Hide();body.Show();orb.Show();
++        ResetAim();current=null;action.Hide();body.Show();orb.Show();
+@@ -153 +153 @@ internal sealed class Motions
+-        ResetGrip();drillHold=volleyHold=0;continuous=shower;
++        ResetAim();ResetGrip();drillHold=volleyHold=0;continuous=shower;
+@@ -181 +181 @@ internal sealed class Motions
+-            if(time>=Duration(current)){
++            if(firing && age<1.2f){Fire(StrikeClock(age*1000));return;}if(firing||time>=Duration(current)){
+@@ -203 +203 @@ internal sealed class Motions
+-        ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
++        ResetAim();ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
+diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
+index 7f2e9e0..ed435a3 100644
+--- a/tools/game/CombatTest.cs
++++ b/tools/game/CombatTest.cs
+@@ -36,0 +37,9 @@ internal static class CombatTest
++    static bool testZone;
++    static bool PlayZone(ref bool __result){__result=testZone;return false;}
++    static bool CancelZone(ref bool __result){__result=false;return false;}
++    static void MockMouseZone(){
++        var h=new HarmonyLib.Harmony("gpt.test.aim");
++        var c=typeof(MegaCrit.Sts2.Core.Nodes.Combat.NMouseCardPlay);
++        h.Patch(HarmonyLib.AccessTools.Method(c,"IsCardInPlayZone"),prefix:new HarmonyLib.HarmonyMethod(typeof(CombatTest),nameof(PlayZone)));
++        h.Patch(HarmonyLib.AccessTools.Method(c,"IsCardInCancelZone"),prefix:new HarmonyLib.HarmonyMethod(typeof(CombatTest),nameof(CancelZone)));
++    }
+@@ -88 +97 @@ internal static class CombatTest
+-                SkinSettings.Set("alternateOutfit",true);SkinSettings.Save();
++                SkinSettings.Set("alternateOutfit",true);
+@@ -865 +874 @@ internal static class CombatTest
+-            var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
++            if(meteorTest)MockMouseZone();var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
+@@ -872 +881,27 @@ internal static class CombatTest
+-                if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
++                                if(meteorTest)await Wait(.55);
++                if(meteorTest && card is StrikeRegent && victim!=null){
++                    var room=MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!;
++                    var ui=room.Ui.Hand;
++                    var view=ui.GetViewport();
++                    void MoveTo(Vector2 p){view.PushInput(new InputEventMouseMotion{Position=p,GlobalPosition=p},true);}
++                    void Click(Vector2 p,bool down,MouseButton button=MouseButton.Left)=>view.PushInput(new InputEventMouseButton{Position=p,GlobalPosition=p,ButtonIndex=button,Pressed=down},true);
++                    async Task Drag(bool cancel,bool early=false){
++                        var holder=ui.ActiveHolders.First(h=>h.CardNode?.Model==card);
++                        var pos=holder.Hitbox.GetGlobalTransformWithCanvas()*(holder.Hitbox.Size*.5f);
++                        var aim=room.GetCreatureNode(victim)!.GetGlobalTransformWithCanvas().Origin-new Vector2(0,85);
++                        GD.Print("[test] drag ",pos," to ",aim);
++                        testZone=false;MoveTo(pos);await Wait(.15);
++                        Click(pos,true);await Wait(.035);
++                        if(!ui.InCardPlay)ui.Call("StartCardPlay",holder,false);
++                        testZone=true;MoveTo(aim-new Vector2(0,140));await Wait(.035);MoveTo(aim);await Wait(.035);GD.Print("[test] aiming ",view.GetMousePosition()," active=",MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager.Instance.IsInSelection);MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager.Instance.OnNodeHovered(room.GetCreatureNode(victim)!);
++                        if(!MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager.Instance.IsInSelection)throw new Exception("No targeting");var arrow=MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager.Instance.GetNode<MegaCrit.Sts2.Core.Nodes.Combat.NTargetingArrow>("TargetingArrow");HarmonyLib.AccessTools.Field(arrow.GetType(),"_followMouse").SetValue(arrow,false);arrow.UpdateDrawingTo(aim);await Wait(early?.015:cancel?.75:other?.045:3.20);
++                        if(cancel){
++                            Click(aim,true,MouseButton.Right);Click(aim,false,MouseButton.Right);
++                            Click(aim,false);await Wait(.7);
++                            if(!body.Visible||!orb.Visible||action.Visible||!hand.Cards.Contains(card)||prior!=victim.CurrentHp)throw new Exception("Cancel failed");
++                            GD.Print("[test] cancel passed");
++                        }else Click(aim,false);
++                    }
++                    if(!other){await Drag(true,true);await Drag(true);}
++                    await Drag(false);
++                }else if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
+@@ -1819 +1854 @@ internal static class CombatTest
+-                if(t<frame/40.0)continue;
++                t=frame/60.0;
+diff --git a/tools/game/smoke.ps1 b/tools/game/smoke.ps1
+index bdcc07e..926eff5 100644
+--- a/tools/game/smoke.ps1
++++ b/tools/game/smoke.ps1
+@@ -21 +21 @@ try{
+- $proc=Start-Process -FilePath "$Game/SlayTheSpire2.exe" -WorkingDirectory $Game -WindowStyle Hidden -ArgumentList @('--force-steam=off','--clientId=40004','--windowed','--resolution','1280x720','--audio-driver','Dummy','--log-file',('"'+$cap+'\game.log"')) -PassThru
++ $proc=Start-Process -FilePath "$Game/SlayTheSpire2.exe" -WorkingDirectory $Game -WindowStyle Hidden -ArgumentList @('--force-steam=off','--clientId=40004','--fixed-fps','60','--windowed','--resolution','1280x720','--audio-driver','Dummy','--log-file',('"'+$cap+'\game.log"')) -PassThru
+diff --git a/mod/GPTRegent.csproj b/mod/GPTRegent.csproj
+index 66a1311..4c59eea 100644
+--- a/mod/GPTRegent.csproj
++++ b/mod/GPTRegent.csproj
+@@ -17,10 +17,8 @@
+-    <EmbeddedResource Include="../.godot/game-build/execution-media/astra.bin" LogicalName="GPTRegent.Execution.astra.bin" />
+-    <EmbeddedResource Include="../.godot/game-build/execution-media/lord.bin;../.godot/game-build/execution-media/dawn.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+-    <EmbeddedResource Include="Execution/*.gd;Execution/*.gdshader;../tools/execution/settlement/panel.gd;../tools/execution/settlement/gaze.gd;../tools/execution/settlement/foil.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+-    <EmbeddedResource Include="../tools/execution/settlement/echo/departure.gd;../tools/execution/settlement/echo/fold.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+-    <EmbeddedResource Include="../assets/execution/astra/v015/audio/sky.wav;../assets/execution/astra/v015/audio/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+-    <EmbeddedResource Include="../assets/expressions/daily/v005/export/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+-    <EmbeddedResource Include="../assets/expressions/hand/v003/export/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+-    <EmbeddedResource Include="../assets/expressions/hp/v003/export/hp-*.png;../assets/expressions/hp/v003/export/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+-    <PortraitSmall Include="../assets/cards/game/*.small.webp" />
+-    <PortraitBig Include="../assets/cards/game/*.big.webp" />
++    <EmbeddedResource Include="Execution/*.gd;Execution/*.gdshader;../../../tools/execution/settlement/panel.gd;../../../tools/execution/settlement/gaze.gd;../../../tools/execution/settlement/foil.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
++    <EmbeddedResource Include="../../../tools/execution/settlement/echo/departure.gd;../../../tools/execution/settlement/echo/fold.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
++    <EmbeddedResource Include="../../../assets/execution/astra/v015/audio/sky.wav;../../../assets/execution/astra/v015/audio/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
++    <EmbeddedResource Include="../../../assets/expressions/daily/v005/export/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
++    <EmbeddedResource Include="../../../assets/expressions/hand/v003/export/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
++    <EmbeddedResource Include="../../../assets/expressions/hp/v003/export/hp-*.png;../../../assets/expressions/hp/v003/export/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
++    <PortraitSmall Include="../../../assets/cards/game/*.small.webp" />
++    <PortraitBig Include="../../../assets/cards/game/*.big.webp" />
+@@ -28,4 +26,4 @@
+-    <EmbeddedResource Include="../assets/ui/piles/v005/export/*.png" LogicalName="GPTRegent.Piles.%(Filename).png" />
+-    <EmbeddedResource Include="../assets/ui/costs/v003/export/sol.png" LogicalName="GPTRegent.sol.png" />
+-    <EmbeddedResource Include="../assets/ui/costs/v003/export/luna.png" LogicalName="GPTRegent.luna.png" />
+-    <EmbeddedResource Include="../assets/ui/counters/v012/export/game.png" LogicalName="GPTRegent.Counters.png" />
++    <EmbeddedResource Include="../../../assets/ui/piles/v005/export/*.png" LogicalName="GPTRegent.Piles.%(Filename).png" />
++    <EmbeddedResource Include="../../../assets/ui/costs/v003/export/sol.png" LogicalName="GPTRegent.sol.png" />
++    <EmbeddedResource Include="../../../assets/ui/costs/v003/export/luna.png" LogicalName="GPTRegent.luna.png" />
++    <EmbeddedResource Include="../../../assets/ui/counters/v012/export/game.png" LogicalName="GPTRegent.Counters.png" />

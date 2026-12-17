@@ -25,6 +25,16 @@
 
 ## 开发者入口
 
+**Astra 普通打击瞄准幅度试选。** [三列同步实机](references/astra-grip/reach.mp4) · [局部循环](references/astra-grip/reach.gif) · [A 舒臂引星全景](references/astra-grip/reach-1.mp4) · [B 举星敕落全景](references/astra-grip/reach-2.mp4)。A 用 360 ms 前移展臂，B 用 400 ms 后移高举，取消最多 320 ms，完整瞄准后约 132 ms 握紧。两版沿用 v017、v041 的待机轨和 v053–v055 的抬臂补画。隔离测试沿用下述四项操作，均通过，正式包未变。
+
+[制作脚本、测试补丁和复测步骤](tools/aim/README.md)。B 为本轮推荐对照，尚未定稿。以下按时间倒序保留此前试演。
+
+**Astra 普通打击试演改为瞄准时抬手。** [四段离线实机](references/astra-grip/aim.mp4) · [取消与出牌局部](references/astra-grip/aim.gif)。v017 立绘，约 320 ms 抬手，完整瞄准后约 135 ms 握紧，取消最多 280 ms 收手。隔离目录 build/aim-live，游戏副本沿用 build/grip-live/game。离线档 40004、固定 60 帧，测试脚本模拟鼠标进区和目标悬停。半抬取消、完全抬手取消、长瞄准、快速出牌均通过。仅试验手动打击，未验证真人操作、手柄、连续排队或联机。未修改正式包。
+
+**Astra 握掌碎星减速实机试演。** [近敌 180 ms、远敌 230 ms 原速与六倍慢放](references/astra-grip/live.mp4) · [同步局部](references/astra-grip/live.gif)。隔离副本 build/grip-live 使用离线档 40004、固定 60 帧步进。两次普通打击均扣 6 点并回到待机，伤害回调约 167 ms，陨星接触约 283 ms。两版仅在隔离测试 DLL 中替换人物帧和时序，未改变结算。测试 DLL 未嵌入处决媒体，不作发布用途。此前三列对照中的右列约 120 ms 握紧。
+
+**Astra 普通打击回到 v017 立绘上试握掌碎星。** [战斗尺寸原速](references/astra-grip/battle.gif) · [三列原速与慢放](references/astra-grip/compare.mp4) · [手部关键帧](references/astra-grip/hands.png)。从左到右为 v043 快速打击、仅调整取帧、调整取帧并前送手掌与拆开碎环。用 `node references/astra-grip/study.mjs` 在本机复现。仅比较人物，约 116 毫秒起飞与 270 毫秒命中为时间参照，尚未接入陨星、实机和连打。
+
 **Astra 普通打击正在试选。** [五列同步对照与实时 Spine 试演](references/astra-strike/index.html) · [原速和慢放](references/astra-strike/compare.mp4)。握掌坠星 v053、挥臂落星 v054、引星敕令 v055 共用 [v050 骨架上的三条攻击轨道](assets/character/astra/motions/attack/spine-v053-v055/export/)。浏览器试演时按 F 在当前重心出手。三套均未接入场景特效、实机结算和连续出牌。0.2.67 的打击仍用 v043。
 
 从仓库根目录运行 `node tools/rig/attack-review.mjs --build` 重建试演。单独运行 `node tools/rig/attack-study.mjs` 仅生成三条动作和手型图集。五列对照另读本机 `references/astra-claude-motion/` 下的 Claude 待机与打击采样。对照和浏览器页面仅保存在 `references/astra-strike/`，不随 Mod 发布。
