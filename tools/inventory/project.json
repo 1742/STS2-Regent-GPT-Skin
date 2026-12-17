@@ -18,10 +18,11 @@
       ],
       "source": [
         "project.godot",
-        "icon.svg"
+        "icon.svg",
+        "assets/game/0.2.67/lord.mp4"
       ],
       "preview": [
-        "assets/game/0.2.67/lord.mp4",
+        "assets/execution/lord/v333/final/film.mp4",
         "assets/game/0.2.65/astra.mp4"
       ]
     },

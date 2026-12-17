@@ -28,7 +28,8 @@
         "assets/execution/lord/v332/waterprint.frag"
       ],
       "preview": [
-        "assets/game/0.2.67/lord.mp4",
+        "assets/execution/lord/v333/final/film.mp4",
+        "assets/execution/lord/v333/column.mp4",
         "assets/execution/lord/v332/review/*"
       ],
       "notes": "当前游戏导出用 mounts 在隔离目录还原合成器的相对路径。原始镜头与分轨复剪另用 lord-cut.json，不读此前整片与中间混音。"

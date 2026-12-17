@@ -1,6 +1,6 @@
 # Lord《碎星开天》复剪与导出
 
-[定稿目录](../../assets/execution/lord/v332/) · [复剪清单](../../tools/inventory/lord-cut.json) · [游戏清单](../../tools/inventory/lord.json) · [复剪入口](../../tools/execution/lord/rebuild.py) · [比对基准](../../tools/execution/lord/baseline.json)
+[当前展示](../../design/execution/index.html#lord) · [普通包制作目录](../../assets/execution/lord/v332/) · [复剪清单](../../tools/inventory/lord-cut.json) · [游戏清单](../../tools/inventory/lord.json) · [复剪入口](../../tools/execution/lord/rebuild.py) · [比对基准](../../tools/execution/lord/baseline.json)
 
 ## 复剪范围
 
@@ -27,6 +27,12 @@ if ($LASTEXITCODE) { throw '请查看失败的复剪步骤' }
 工作目录为 `build/lord-verify/`。成功时写入 `verified.json`，片源在 `project/assets/character/execution/dawn/`，游戏输出在 `project/.godot/game-build/execution-media/`。对留存工作区再次核对使用 `python -B tools/execution/lord/rebuild.py lord-verify --check`。入口以独立进程切换版本和输出根目录，勿在原始素材目录直接执行引擎模块。
 
 本机核验环境为 Python 3.13.12、PyAV 19.0.2、OpenCV 5.0.0、NumPy 2.5.4、SciPy 1.18.1、Pillow 13.0.0，imageio-ffmpeg 提供 FFmpeg 7.1。替换字体、显卡驱动或编码器可能改变结果。若校验失败，先保留差异文件，核对工具与输入，避免直接重写基准。
+
+## v333 白柱
+
+展示文件放在 [v333 目录](../../assets/execution/lord/v333/)，完整影片沿用 `final/film.mp4` 路径，选段由 `sky.mp4` 复制为 `column.mp4`。在仓库根目录运行 `& $py -B -X utf8 tools/execution/lord/column.py lord-v333`。再次运行时换一个未用过的工作区名。输出在 `build/lord-v333/project/assets/character/execution/dawn/v333/`，其中 `sky.mp4` 是五秒片段，`parallel.mp4` 左旧右新，`final/film.mp4` 是完整试剪。游戏媒体另存于 `build/lord-v333/game/.godot/game-build/execution-media/`。
+
+只改隔离副本里的三个着色器。flare 让天幕和裂口沿原坐标取样，lash 去掉径向推移与拖影，price 将水波折射限制在水线下方。原有裂口星轨、光照和镜头震动保留。F255–277 沿用 Zenith，F278–290 接回 Local。其余 498 帧和 AAC 与 v332 一致。尚未实机验证。
 
 ## 画面怎样连接
 

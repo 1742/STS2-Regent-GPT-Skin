@@ -1,6 +1,6 @@
 // Keep edit frames, real-time capture frames and the v156 reference timeline separate.
 const astra = '../../assets/execution/astra/v015/';
-const lord = '../../assets/execution/lord/v332/';
+const lord = '../../assets/execution/lord/v333/';
 const archive = '../../assets/character/execution/dawn/v156/';
 const game = '../../assets/game/';
 const live = '按实机录像帧计，包含出牌前画面。请切换到剪辑版定位源片帧。';
@@ -16,10 +16,10 @@ const library = {
     { title:'回星', label:'带声预演', path:astra+'preview/full.mp4', frames:388, note:'示意敌人、示例牌和奖励截图。用于试听落印与退场两拍。',beats:[[0,'开场'],[119,'牵幕'],[171,'第一击'],[183,'第二击'],[208,'回身'],[240,'第一次循环']] }
   ],
   lord: [
-    { title:'碎星开天', label:'剪辑版', path:lord+'final/film.mp4', frames:534, offset:8,
-      note:'v332 有声审片。章节点按剪辑版编号，游戏去掉头 8 格，F310 对应游戏 F302。F428 后只示范 106 格，游戏独立生成完整 168 格循环。',
+    { title:'碎星开天', label:'剪辑版 v333', path:lord+'final/film.mp4', frames:534, offset:8,
+      note:'白柱落下时星轨保持原有走向，水波折射只作用于水面。章节点按剪辑版编号，游戏去掉头 8 格，F310 对应游戏 F302。F428 后只示范 106 格，游戏独立生成完整 168 格循环。',
       beats:[[0,'静态片头'],[8,'铺纸落墨'],[24,'金箔破画'],[46,'悬停推近'],[75,'抬手'],[95,'触光'],[114,'绕行取剑'],[212,'后退与斜光'],[226,'落剑'],[246,'远景展开'],[273,'白柱落下'],[291,'套印'],[310,'水下倒影'],[352,'回眸段'],[399,'结算'],[428,'循环']] },
-    { title:'碎星开天', label:'带声实机', path:game+'0.2.67/lord.mp4', frames:1603, fps:60, note:live },
+    { title:'碎星开天 · 白柱落下', label:'白柱选段', path:lord+'column.mp4', frames:120, note:'对应完整剪辑 F194–313。下方帧号从选段起点算起。', beats:[[0,'引剑'],[32,'落剑'],[52,'远景展开'],[79,'白柱落下'],[97,'套印']] },
     { title:'越顶与绕背', label:'无光表演', path:'lord/acting.mp4', frames:121, note:'查看主体表演的局部帧。跟踪目光、手与道具，观察发梢扫过时怎样进入左肩侧影。' }
   ],
   archive: [
