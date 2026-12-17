@@ -125,31 +125,35 @@
     {
       "id": "expressions.hp",
       "build": [
-        "assets/expressions/hp/v003/export/*.png"
+          "assets/expressions/hp/v004/export/hp-*.png",
+          "assets/expressions/hp/v003/export/galaxy.png"
       ],
       "source": [
         "assets/expressions/hp/v003/source/*.png"
       ],
       "tools": [
         "tools/game/hp-frames.ps1",
+          "tools/game/a2.cjs",
         "mod/HoverFace.cs"
       ],
       "preview": [
         "design/expressions/battle.gif",
         "design/expressions/detail.png"
       ],
-      "note": "v002 合图生成四档血量与旋转星系，hand.png 仅供预览。"
+        "note": "v004 只更新 A2 框，沿用四档血量原画与 v003 旋转星系。"
     },
     {
       "id": "expressions.hand",
       "build": [
-        "assets/expressions/hand/v003/export/*.png"
+          "assets/expressions/hand/v004/export/*.png"
       ],
       "source": [
-        "assets/expressions/hand/v003/source/*.png"
+          "assets/expressions/hand/v003/source/*.png",
+          "assets/expressions/hand/v004/source/trio.png"
       ],
       "tools": [
         "tools/game/hover-frames.ps1",
+          "tools/game/a2.cjs",
         "mod/HoverFace.cs"
       ],
       "preview": [
@@ -159,9 +163,9 @@
         "command": "v001",
         "disdain": "v001",
         "panic": "v001",
-        "smug": "v001",
-        "joy": "v002",
-        "ponder": "v002",
+          "smug": "v004",
+          "joy": "v004",
+          "ponder": "v004",
         "serene": "v002",
         "starry": "v002",
         "dark": "v003",
@@ -199,25 +203,36 @@
     {
       "id": "expressions.daily",
       "build": [
-        "assets/expressions/daily/v005/export/*.png"
+        "assets/expressions/daily/v005/export/daily-mini.png",
+        "assets/expressions/daily/v005/export/daily-limit-5h.png",
+        "assets/expressions/daily/v005/export/daily-pelican.png",
+        "assets/expressions/daily/v005/export/daily-defense.png",
+        "assets/expressions/daily/v009/export/*.png"
       ],
       "source": [
-        "assets/expressions/daily/v005/source/*.png"
+        "assets/expressions/daily/v005/source/mini.png",
+        "assets/expressions/daily/v005/source/limit-5h.png",
+        "assets/expressions/daily/v005/source/pelican.png",
+        "assets/expressions/daily/v005/source/defense.png",
+        "assets/expressions/daily/v009/source/*.png"
       ],
       "tools": [
         "tools/game/daily-frames.ps1",
         "mod/DailyHover.cs"
       ],
-      "preview": [],
+      "preview": [
+        "design/expressions/daily/index.html",
+        "design/expressions/daily/in-game.png"
+      ],
       "origins": {
         "mini": "v005",
-        "reasoning": "v002",
-        "context": "v003",
-        "limit-5h": "v003",
-        "cared": "v004",
-        "overworked": "v004",
+        "moon": "v009",
+        "coin": "v009",
+        "meteor": "v009",
+        "marshmallow": "v009",
         "pelican": "v001",
-        "defense": "v001"
+        "defense": "v001",
+        "limit-5h": "v003"
       }
     },
     {

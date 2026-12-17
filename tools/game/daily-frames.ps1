@@ -1,6 +1,7 @@
+param([ValidateSet('v005','v006','v007','v008','v009')][string]$Version='v005')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
-$root="$PSScriptRoot/../../assets/expressions/daily/v005"
+$root="$PSScriptRoot/../../assets/expressions/daily/$Version"
 New-Item -ItemType Directory -Path "$root/export" -Force | Out-Null
 function c($hex){[Drawing.ColorTranslator]::FromHtml("#$hex")}
 function pen($hex,$w){[Drawing.Pen]::new((c $hex),$w)}

@@ -6,7 +6,7 @@ namespace GPTRegent;
 
 internal static class DailyHover
 {
-    private static readonly string[] pictures={"mini","reasoning","context","limit-5h","cared","overworked","pelican","defense"};
+    private static readonly string[] pictures={"mini","moon","coin","limit-5h","meteor","marshmallow","pelican","defense"};
     private static readonly Random rng=new();
     private static int remaining;
     private static string? last;

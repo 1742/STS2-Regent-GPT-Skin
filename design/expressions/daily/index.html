@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>储君 · 商店与篝火日常插画</title>
+<style>
+*{box-sizing:border-box}body{background:#141522;color:#f6e9d2;font:16px "Microsoft YaHei",sans-serif;max-width:1260px;margin:0 auto;padding:2vw}
+h1{font-size:26px;font-weight:500}p,small{color:#bab9cf}main{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{font:inherit;color:inherit;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer;padding:6px 0 12px}button[aria-pressed=true]{border-color:#d5ab62;background:#26263b}
+figure{margin:0;position:relative}img{display:block;width:100%}.spin{position:absolute;top:-2.143%;right:-2.125%;width:15%;animation:rotate 8s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}
+section{display:flex;align-items:center;justify-content:center;gap:5%;background:radial-gradient(ellipse,#37364d,#1c1c30);margin:18px 0;border-radius:12px;padding:12px}
+section figure{width:min(58vw,620px)}section.normal figure{width:min(55vw,280px)}a{color:#f3d392}section button{display:block;padding:8px 12px;background:#484363;margin-top:20px}h2{font-weight:500}
+@media(max-width:760px){main{grid-template-columns:1fr 1fr}section{flex-direction:column}section figure{width:92vw}section button{display:inline-block;margin:4px}h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+<h1>商店与篝火　/　日常插画</h1>
+<p>悬停或点击下方缩略图切换，方向键可逐张查看。商店与篝火共用八张插画，两套外观均可触发。</p>
+<section><figure id="preview"></figure><div><small id="place"></small><h2 id="title"></h2><a id="source" target="_blank">查看原画 ↗</a>
+<p><select id="variant" aria-label="画风" style="padding:9px;font:inherit;color:inherit;background:#35334b;border-radius:7px">
+<option value="v009">v009 · 已选用</option><option value="v008">v008 · 平涂人物与环境光</option><option value="v007">v007 · 立绘平涂</option><option value="v006">v006 · 原试稿</option>
+</select></p><button id="scale">按 720p 悬停尺寸查看</button></div></section>
+<main></main>
+<script>
+const root='../../../assets/expressions/',ids=['moon','coin','meteor','marshmallow','mini','limit-5h','pelican','defense'],names=['这枚好看吗？','最后一枚金币','快看，流星！','第一串给你','降智小龙娘','五小时限制','鹈鹕','防御龙']
+const el=id=>document.getElementById(id),dir=i=>root+'daily/'+(i<4?variant:'v005')+'/',images=i=>'<img alt="'+names[i]+'" src="'+dir(i)+'export/daily-'+ids[i]+'.png"><img class="spin" alt="" src="'+root+'hp/v003/export/galaxy.png">'
+let current=0,variant=el('variant').value
+const buttons=ids.map((id,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<figure>'+images(i)+'</figure>'+names[i]
+ b.onmouseenter=b.onclick=b.onfocus=()=>show(i)
+ document.querySelector('main').append(b)
+ return b
+})
+function show(i){
+ current=i
+ el('variant').disabled=i>=4
+ el('preview').innerHTML=images(i)
+ el('title').textContent=names[i]
+ el('place').textContent=i<4?(i<2?'商店':'篝火')+' · '+(i%2?'Lord':'Astra'):'保留插画'
+ el('source').href=dir(i)+'source/'+ids[i]+'.png'
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+}
+el('scale').onclick=()=>el('scale').textContent=document.querySelector('section').classList.toggle('normal')?'放大查看':'按 720p 悬停尺寸查看'
+window.onkeydown=e=>{if(e.target!==el('variant')&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))buttons[(current+(e.key==='ArrowRight'?1:7))%8].focus()}
+el('variant').onchange=()=>{
+ variant=el('variant').value
+ buttons.slice(0,4).forEach((b,i)=>b.querySelector('figure').innerHTML=images(i))
+ show(current)
+}
+show(0)
+</script></html>

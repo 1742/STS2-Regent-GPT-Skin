@@ -19,9 +19,11 @@
     <EmbeddedResource Include="Execution/*.gd;Execution/*.gdshader;../tools/execution/settlement/panel.gd;../tools/execution/settlement/gaze.gd;../tools/execution/settlement/foil.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../tools/execution/settlement/echo/departure.gd;../tools/execution/settlement/echo/fold.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../assets/execution/astra/v015/audio/sky.wav;../assets/execution/astra/v015/audio/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../assets/expressions/daily/v005/export/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
-    <EmbeddedResource Include="../assets/expressions/hand/v003/export/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
-    <EmbeddedResource Include="../assets/expressions/hp/v003/export/hp-*.png;../assets/expressions/hp/v003/export/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <DailyV005 Include="mini;limit-5h;pelican;defense" />
+    <EmbeddedResource Include="@(DailyV005->'../assets/expressions/daily/v005/export/daily-%(Identity).png')" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <EmbeddedResource Include="../assets/expressions/daily/v009/export/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <EmbeddedResource Include="../assets/expressions/hand/v004/export/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <EmbeddedResource Include="../assets/expressions/hp/v004/export/hp-*.png;../assets/expressions/hp/v003/export/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <PortraitSmall Include="../assets/cards/game/*.small.webp" />
     <PortraitBig Include="../assets/cards/game/*.big.webp" />
     <EmbeddedResource Include="@(PortraitSmall);@(PortraitBig)" LogicalName="GPTRegent.Art.%(Filename).webp" />

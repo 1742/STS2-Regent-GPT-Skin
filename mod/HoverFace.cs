@@ -57,15 +57,20 @@ internal static class HoverFace
         var orbit=new Sprite2D {Name="Orbit",Position=new Vector2(296,-140)};
         hero.AddChild(face);
         face.AddChild(orbit);
-        ulong entered=0,left=0;
+        // Sprite coordinates relative to the centre of the 720 x 400 frame.
+        var pivot=new Vector2(52-360,343-200);
+        double now=0,entered=0,opened=0;
+        float opacity=0;
+        bool showingHero=false;
         string? pending=null;
         void Tick()
         {
-            var now=Time.GetTicksMsec();
+            double dt=face.GetProcessDeltaTime()*1000;
+            now+=dt;
             var hp=hero.Entity.CurrentHp;
             var max=hero.Entity.MaxHp;
             if(!SkinSettings.Enabled(SkinSettings.CombatHover) || hp<=0 || max<=0 || !hero.IsVisibleInTree() || Input.IsMouseButtonPressed(MouseButton.Left)){
-                pending=null;left=0;face.Hide();return;
+                pending=null;face.Hide();return;
             }
             var hit=hero.Hitbox;
             var hovered=view.GuiGetHoveredControl();
@@ -73,31 +78,43 @@ internal static class HoverFace
             string? card=over?null:HandFace(hovered,hero);
             string? target=over?"self":card;
             if(target!=pending){pending=target;entered=now;}
-            orbit.Rotation=(now%8000)*MathF.Tau/8000;
-            if(target==null){
-                if(!face.Visible)return;
-                if(left==0)left=now;
-                if(now-left>=120)face.Hide();
-                return;
+            bool swapCard=card!=null && face.Visible && !showingHero;
+            if(target!=null && (swapCard || now-entered>=(over?200:100))){
+                int next=hp*4>=max*3?0:hp*4>=max*2?1:hp*4>=max?2:3;
+                string key=card??("hp-"+next);
+                if(face.Texture?.ResourceName!=key){
+                    face.Texture=Texture(key);
+                    orbit.Texture??=Texture("galaxy");
+                }
+                if(!face.Visible || showingHero!=over){
+                    opened=now;
+                    opacity=1;
+                }
+                showingHero=over;
+                face.Show();
             }
-            left=0;
-            if(now-entered<(over?200UL:100UL))return;
-            int next=hp*4>=max*3?0:hp*4>=max*2?1:hp*4>=max?2:3;
-            string key=card??("hp-"+next);
-            if(face.Texture?.ResourceName!=key){
-                face.Texture=Texture(key);
-                orbit.Texture??=Texture("galaxy");
-            }
+            if(!face.Visible)return;
+            // Bridge small gaps between cards. Re-entry reverses an unfinished fade.
+            opacity=target==null
+                ? 1-Math.Clamp((float)(now-entered-120)/80,0,1)
+                : Math.Min(1,opacity+(float)dt/80);
+            if(opacity<=0){face.Hide();return;}
+            float t=Math.Min(1,(float)(now-opened)/180);
+            float pop=t<.68f ? 1.03f-.22f*MathF.Pow(1-t/.68f,3)
+                             : 1+.03f*MathF.Pow((1-t)/.32f,2);
+            face.Modulate=new Color(1,1,1,opacity*(1-MathF.Pow(Math.Max(0,1-2*t),3)));
+            orbit.Rotation=(float)(now%8000)*MathF.Tau/8000;
             var size=view.GetVisibleRect().Size;
             float scale=Math.Min(size.X/1280f,size.Y/720f);
             var feet=hero.Visuals.GetGlobalTransformWithCanvas().Origin;
-            float zoom=FrameScale*(over?1f:1.35f);
-            var center=feet+(over?new Vector2(-12,-286):new Vector2(218,-246))*scale;
-            float half=180*scale*zoom;
+            float zoom=FrameScale*(showingHero?1f:1.35f);
+            var center=feet+(showingHero?new Vector2(-12,-286):new Vector2(218,-246))*scale;
+            float unit=scale*.5f*zoom;
+            center+=pivot*((1-pop)*unit);
+            float half=180*scale*zoom*pop;
             center.X=Math.Clamp(center.X,half,size.X-half);
-            center.Y=Math.Max(center.Y,(65+100*zoom)*scale);
-            face.GlobalTransform=face.GetCanvasTransform().AffineInverse()*new Transform2D(0,Vector2.One*(scale*.5f*zoom),0,center);
-            face.Show();
+            center.Y=Math.Max(center.Y,(65+100*zoom*pop)*scale);
+            face.GlobalTransform=face.GetCanvasTransform().AffineInverse()*new Transform2D(0,Vector2.One*(unit*pop),0,center);
         }
         tree.ProcessFrame+=Tick;
         face.TreeExiting+=()=>tree.ProcessFrame-=Tick;

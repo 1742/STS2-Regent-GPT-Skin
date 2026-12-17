@@ -25,6 +25,10 @@
 
 ## 开发者入口
 
+**商店与篝火已接入四张 v009 日常插画。** 与四张 v005 梗图共用轮播，离线档 40004 已在两处各验证八张。[实机截图](design/expressions/daily/in-game.png) · [悬停预览](design/expressions/daily/index.html) · [八张总览](design/expressions/daily/meme-pool.png) · [四版画风对照](design/expressions/daily/four-styles.png)
+
+**战斗悬停已接入 C 版气泡入场。** A2 框从左下角展开，换牌直接切图，移开后淡出。[思量、得意、开心](design/expressions/index.html#hand)换用现版画风新稿，其余 11 张沿用原画。[隔离实机](references/hover-bubble/live.mp4) · [四分之一速](references/hover-bubble/slow.mp4) · [制作与验证](docs/expressions/README.md)。发布包未变。
+
 **Astra 商店 v005 和篝火 v003 已对齐 C 版画风。** [原版与新版对照](references/rooms-c/lineup.png) · [房间动作和重建方法](docs/character/rooms.md)。两处已接入构建脚本并通过隔离房间测试，现有发布包未变。
 
 **Astra 画风 C 版已完成首轮拆件与隔离实机测试。** [战斗录像](references/astra-hurt/flat/live.mp4) · [关键帧](references/astra-hurt/flat/poses.png) · [原版与 C 版受击对照](references/astra-hurt/flat/compare.mp4)。已验证常规待机、屈膝后撤、技能瞄准取消与拨轮、打击「叠轨敕落」。[复测方法](tools/orbits/README.md#c-版拆件试验)。正式资产仍用 v017。

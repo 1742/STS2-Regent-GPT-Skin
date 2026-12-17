@@ -456,6 +456,59 @@ internal static class CombatTest
             var body=layer.GetNode<Node2D>("Body");
             var action=layer.GetNode<Sprite2D>("Action");
             var orb=layer.GetNode<Sprite2D>("Orrery");
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_BUBBLE")=="1"){
+                var panel=(Sprite2D)tree.Root.FindChild("RegentHover",true,false)!;
+                var view=panel.GetViewport();
+                var away=new Vector2(15,100);
+                var cursor=away;
+                void Push()=>view.PushInput(new InputEventMouseMotion{Position=cursor,GlobalPosition=cursor},true);
+                tree.ProcessFrame+=Push;
+                var handTypes=new[]{typeof(DecisionsDecisions),typeof(Arsenal),typeof(BundleOfJoy)};
+                await CardPileCmd.RemoveFromCombat(player.PlayerCombatState!.Hand.Cards.ToList());
+                foreach(var type in handTypes)
+                    await CardPileCmd.Add(combat.CreateCard(ModelDb.GetById<CardModel>(ModelDb.GetId(type)),player),PileType.Hand);
+                await Wait(1);
+                var points=handTypes.Select(type=>{
+                    var box=tree.Root.FindChildren("*","",true,false)
+                        .OfType<MegaCrit.Sts2.Core.Nodes.Cards.Holders.NHandCardHolder>()
+                        .First(h=>h.IsVisibleInTree() && h.CardModel?.GetType()==type).Hitbox;
+                    var point=box.GetGlobalTransformWithCanvas()*(box.Size*.5f);
+                    point.Y=view.GetVisibleRect().Size.Y*.94f;
+                    return point;
+                }).ToArray();
+                var portrait=body.GetGlobalTransformWithCanvas().Origin-new Vector2(0,view.GetVisibleRect().Size.Y*.13f);
+                int bubbleFrame=0;
+                using(var trace=new StreamWriter(Path.Combine(path,"bubble.tsv"))){
+                    async Task Hold(Vector2 at,int count,string expected,bool continuous=false){
+                        cursor=at;Push();
+                        for(int tick=0;tick<count;tick++){
+                            await tree.ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+                            using var pic=tree.Root.GetTexture().GetImage();
+                            if(pic.SaveJpg(Path.Combine(path,$"bubble-{bubbleFrame:D4}.jpg"),.96f)!=Error.Ok)throw new IOException("bubble capture");
+                            var scale=panel.GetGlobalTransformWithCanvas().X.Length();
+                            string shown=panel.Visible?panel.Texture.ResourceName:"hidden";
+                            trace.WriteLine(FormattableString.Invariant($"{bubbleFrame++}\t{shown}\t{scale}\t{panel.Modulate.A}\t{at.X}\t{at.Y}"));
+                            if(continuous && (!panel.Visible || panel.Modulate.A<.999f))throw new Exception("Bubble interrupted");
+                        }
+                        if((panel.Visible?panel.Texture.ResourceName:"hidden")!=expected)throw new Exception("Bubble expected "+expected+" at "+at+" over "+view.GuiGetHoveredControl()?.GetPath());
+                    }
+                    await Hold(away,24,"hidden");
+                    await Hold(points[0],75,"ponder");
+                    await Hold(points[1],60,"smug",true);
+                    await Hold(points[2],60,"joy",true);
+                    await Hold(away,32,"hidden");
+                    await Hold(points[1],53,"smug");
+                    await Hold(points[0],12,"ponder",true);
+                    await Hold(points[1],12,"smug",true);
+                    await Hold(points[2],28,"joy",true);
+                    await Hold(away,30,"hidden");
+                    await Hold(portrait,84,"hp-0");
+                    await Hold(away,32,"hidden");
+                }
+                tree.ProcessFrame-=Push;
+                GD.Print("[test] bubble passed ",bubbleFrame);
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_CARD_HOVER")=="1"){
                 var face=(Sprite2D)tree.Root.FindChild("RegentHover",true,false)!;
                 var view=face.GetViewport();
