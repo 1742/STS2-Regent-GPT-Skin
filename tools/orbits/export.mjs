@@ -60,6 +60,60 @@ paint('decree',586,3640,196,146,24,77,'far_hand',f=>{
  f('#ffded2','M-17 -18L32 -19Q54 -30 80 -17L144 6Q152 10 146 13L80 -3Q74 3 55 4L37 11L-17 15Z');
  f('#ffe9de','M36 -17L60 -21L104 -5L68 -14Z');
 });
+// Wide, two-layer formal sleeve. Neutral drafts hang vertically. Bend and
+// gravity are evaluated separately from the painted axes at playback time.
+paint('shoulder',8,3800,150,258,75,54,'near_upper',f=>{
+ f('#d19895','M-36 10C-41 -48 34 -63 36 -7Q37 11 30 64L27 107L-34 105Z');
+ f('#efb7ad','M-35 10C-39 -40 22 -57 33 -11L29 88L-30 91Z');
+ f('#ffdbce','M-34 14C-36 -25 2 -55 25 -23Q39 -9 29 24L23 73H-23Z');
+ f('#ffe5d6','M-33 12Q-28 -29 7 -31Q-21 -23 -33 12Z');
+ f('#4b3e6b','M-32 68L33 67L39 154Q22 199 -39 165Z');
+});
+paint('mantle',170,3800,256,290,126,13,'near_upper',f=>{
+ f('#392d56','M-41 58Q-8 65 36 54Q59 99 82 156Q87 182 92 198Q27 211 -54 254Q-81 257 -105 235Q-54 145 -41 58Z');
+ f('#493b6d','M-39 62Q2 68 34 57Q69 114 91 194Q58 187 7 204Q-65 227 -106 236Q-64 137 -39 62Z');
+ f('#584d89','M-38 72Q-17 82 14 74L41 190Q-19 200 -105 236Q-57 135 -38 72Z');
+ f('#7169a3','M-38 75L-23 86Q-40 149 -91 217Q-70 163 -38 75Z M-7 92L17 191L-38 208Q-2 131 -7 92Z');
+ f('#3f3363','M-40 131L-2 85L-20 123L-47 140Z M16 79L43 177L32 112Z M37 65Q68 133 79 186L48 149Z');
+ f('#c39480','M-104 230Q19 162 91 190L93 201Q34 174 -107 239Z M-40 56Q-8 67 37 55L39 67Q-3 78 -42 67Z');
+ f('#ffe6bd','M-103 230Q12 169 90 190L91 197Q25 175 -106 237Z M-40 57Q-2 67 36 56L37 62Q-4 72 -41 64Z');
+ f('#fff4d8','M-74 218Q-19 187 30 185L-30 201Z M-22 62L17 62L-11 67Z');
+ f('#ad806b','M-61 113Q-15 105 10 67Q13 91 -62 122Z M7 76L45 111L48 121Q18 104 7 76Z');
+ f('#ffe7bb','M-61 111Q-22 102 11 67Q-4 99 -62 118Z M8 70L46 108L48 115Q16 94 8 70Z');
+ f('#402f59','M-41 106L-36 113L-39 114Z M-24 96L-19 104L-20 106Z M27 95L32 91L33 93Z');
+});
+paint('silk',440,3800,264,286,145,35,'near_elbow',f=>{
+ f('#9d84aa','M-46 2Q-24 -35 34 -16L78 142Q83 152 48 171Q77 220 39 229L-60 218Q-90 208 -112 166Z');
+ f('#c3a8ca','M-47 0L34 -15L76 144Q60 164 22 171L55 211Q51 228 23 227L-66 215Q-97 197 -111 166Z');
+ f('#a18eb4','M-70 196Q-12 176 52 214Q60 228 31 228Q-41 231 -70 196Z');
+ f('#ecdaf0','M-44 -12L26 -17L46 73L77 145Q44 159 7 160L53 216Q-17 188 -77 203L-111 166Z');
+ f('#cfb5da','M-53 8L-17 -19L-52 110L-23 129L-110 166Z M-71 158L10 142L45 208L-31 163Z M34 17L77 145L48 142L16 62Z');
+ f('#fff2fc','M4 -11L24 -14L35 65L69 144Q29 135 -25 132Q-11 104 4 -11Z M-109 165L-22 133L8 151Z M-48 160L-18 150L48 211Q-18 186 -76 202Z');
+ f('#e4cbe7','M15 51Q17 83 30 137L7 134Z M-24 159L-7 187L-59 200Z');
+ f('#b096bd','M-31 134Q15 131 74 145Q38 142 -31 134Z');
+});
+paint('drop',712,3800,78,198,39,19,'near_upper',f=>{
+ f('#513861','M-4 0H4V51H-4Z');
+ f('#a27669','M-12 18L0 1L12 18L0 37Z M-9 45L10 45L15 59L-14 59Z');
+ f('#ffdfa6','M-10 16L0 2L10 18L0 32Z M-9 45L10 45L12 52H-10Z');
+ f('#aa80d8','M0 6L6 19L0 27L-6 19Z');
+ f('#ab90b9','M-11 56H12Q11 102 25 150Q-3 141 -21 149Z');
+ f('#e9cfec','M-10 54H10L18 144L-21 149Z');
+ f('#fff4ff','M-6 54H7L11 136L-15 143Z');
+ f('#e8d6f1','M-2 81L4 140L-6 141Z');
+});
+// Regular grids for the cloth. Coordinates are canonical art pixels, not joints.
+function grid(name,cols,rows){
+ const p=parts[name],u=p.uv,[x,y,X,, ,Y]=u;
+ p.uv=[];p.tri=[];p.v=[];
+ for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+  p.uv.push(x+i/cols*(X-x),y+j/rows*(Y-y));
+  p.v.push(i/cols*(X-x),j/rows*(Y-y));
+  const a=j*(cols+1)+i,b=a+cols+1;
+  if(i<cols&&j<rows)p.tri.push(a,b,a+1,b,b+1,a+1);
+ }
+}
+for(const part of ['mantle','silk','shoulder','drop'])grid(part,10,14);
 // Sample Spine itself so curved timelines and partial weights survive the conversion.
 function sample(track){
  const json={...source,animations:{idle:track}};

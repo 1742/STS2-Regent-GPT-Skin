@@ -14,7 +14,7 @@ internal sealed partial class Actor {
     internal V Point(string name,float x=0,float y=0)=>J(name).Point(x,y);
     internal Actor(Rig rig,int id,int round,Canvas canvas){
         this.rig=rig;this.canvas=canvas;bones=new Joint[rig.names.Length];Id=id;Round=round;
-        sheet=Block(id);Reset(8.8f);
+        sheet=Round>=2?Phrase(id):Block(id);Reset(8.8f);
     }
     void Apply(string n,float r,float x=0,float y=0){
         ref Joint b=ref J(n);b.rotation+=r;b.offset+=new V(x,y);
@@ -85,6 +85,8 @@ internal sealed partial class Actor {
         Paint("far_sleeve");Paint("far_cuff");
         Paint(Pulse>.27f?sheet.FarHand:"far_hand");
         Paint("cape");
+        if(Round>=2&&open)Near();
+        else{
         if(open)Paint("sleeve_back");
         Paint(Part("near_upper"));Paint("near_sleeve");Paint("near_cuff");
         if(Settle>.37f){
@@ -92,10 +94,9 @@ internal sealed partial class Actor {
             h.axis=Polar((h.rotation-97)*Rad);
             Paint(sheet.NearHand);
         }else Paint("near_hand");
+        }
         Paint("head");if(Lid>0)Paint(Lid==1?"half":"closed");Paint("lock");
-        if(props)Instrument();
+        if(props){if(Round==1)Instrument();else Sky();}
     }
-    void ClearLag(){}
-    void StepLag(float dt){}
-    void Lag(){}
+
 }

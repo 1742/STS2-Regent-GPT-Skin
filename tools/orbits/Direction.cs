@@ -82,7 +82,8 @@ internal sealed partial class Actor {
         Age+=dt;Time+=dt;
         float t=Age/Duration;
         Key prev=pose;
-        switch(Phase){
+        if(Round>=2)Perform(dt,t);
+        else switch(Phase){
             case "aim":
                 Ready=Mix(readyFrom,1,Smooth(t));Pulse=pulseFrom*(1-Q(t,0,.55f));
                 Settle=Mix(settleFrom,1,Q(t,0,.85f));
