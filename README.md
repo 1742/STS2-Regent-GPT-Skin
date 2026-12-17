@@ -25,6 +25,8 @@
 
 ## 开发者入口
 
+**Astra 商店 v005 和篝火 v003 已对齐 C 版画风。** [原版与新版对照](references/rooms-c/lineup.png) · [房间动作和重建方法](docs/character/rooms.md)。两处已接入构建脚本并通过隔离房间测试，现有发布包未变。
+
 **Astra 画风 C 版已完成首轮拆件与隔离实机测试。** [战斗录像](references/astra-hurt/flat/live.mp4) · [关键帧](references/astra-hurt/flat/poses.png) · [原版与 C 版受击对照](references/astra-hurt/flat/compare.mp4)。已验证常规待机、屈膝后撤、技能瞄准取消与拨轮、打击「叠轨敕落」。[复测方法](tools/orbits/README.md#c-版拆件试验)。正式资产仍用 v017。
 
 **Lord 已选定本轮实机测试的自然待机、屈膝后撤、拨轮和叠轨敕落。** [实机录像](references/lord-orbits/live.mp4) · [左侧 Astra C、右侧 Lord 同步对照](references/lord-orbits/pair.mp4) · [动作与复测方法](docs/character/motion.md#lord-动作适配)。沿用黑白原装，重绑双腿和斜裙片。正式包未变。

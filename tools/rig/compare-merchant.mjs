@@ -11,7 +11,7 @@ const {createCanvas:C,loadImage}=require('../../.godot/rig-analysis/node_modules
 const ff=require.resolve('../../.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe');
 const original='.godot/merchant-v002-reference';
 assert.equal(spawnSync(process.execPath,['tools/game/shop.mjs','.',original],{stdio:'inherit'}).status,0);
-const version='v004';
+const version='v005';
 const dir='assets/character/astra/merchant/'+version,preview='design/character/rooms';
 fs.mkdirSync(preview,{recursive:true});
 const rigs=[];

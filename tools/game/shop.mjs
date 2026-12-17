@@ -1,15 +1,28 @@
 import {rigDir} from '../rig/paths.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const revised=process.argv.includes('--merchant-v004');
+const flat=process.argv.includes('--merchant-v005');
+const revised=flat||process.argv.includes('--merchant-v004');
 const alternate=revised;
 const rig=await import(alternate?'../rig/tune-rig.mjs':'../rig/open-arm-rig.mjs');
 const {S,C,Path2D,json,rep,base,texture,sk,idle,bone}=rig;
-const dir=alternate?'assets/character/astra/merchant/v004/export/':(process.argv[3]??'.godot/game-build/modern')+'/gpt_regent/shop/';
+const dir=flat?'assets/character/astra/merchant/v005/export/':alternate?'assets/character/astra/merchant/v004/export/':(process.argv[3]??'.godot/game-build/modern')+'/gpt_regent/shop/';
 fs.mkdirSync(dir,{recursive:true});
-const cloth=await texture(base+'.png'),row=cloth.height+10,armHeight=alternate?416:360;
+const art=flat?'build/astra-c/cut/export/regent-study':base;
+if(flat)assert.equal(fs.readFileSync(art+'.atlas','utf8').trim(),fs.readFileSync(base+'.atlas','utf8').replaceAll('\r','').trim());
+const cloth=await texture(art+'.png'),row=cloth.height+10,armHeight=alternate?416:360;
 const out=dir+'shop',page=C(2048,row+armHeight),g=page.getContext('2d');
 g.drawImage(cloth,0,0);
+if(flat){
+ // The folded arms uncover the edge of the gold braid baked into the back lock.
+ g.save();g.translate(1149,5);
+ g.globalCompositeOperation='source-atop';
+ g.fillStyle='#ad97be';
+ g.fill(new Path2D('M386 152Q358 224 296 315Q242 414 223 491Q283 438 338 343L424 175Z'));
+ g.fillStyle='#b7a1c5';
+ g.fill(new Path2D('M399 151Q385 225 355 267Q312 349 267 446Q335 357 384 269L419 153Z'));
+ g.restore();
+}
 let atlas=(rig.layout??fs.readFileSync(rep+'.atlas','utf8')).trim().replace('regent-study.png','shop.png').replace(/^size:.*$/m,'size:2048,'+page.height)+'\n';
 idle.apply(sk,-1,9.4,true,[],1,S.MixBlend.replace,S.MixDirection.mixIn);
 sk.updateWorldTransform(S.Physics.update);
@@ -36,7 +49,7 @@ json.animations={relaxed_loop:loop,die:{slots:Object.fromEntries(json.slots.map(
 g.translate(10-520,row-360);g.scale(2,2);
 const draw=(color,d)=>{g.fillStyle=color;g.fill(new Path2D(d))};
 const dark='#392b43',shade='#291e34',ivory='#f9e9dc',lav='#bca6c0',skin='#ffdcd2',rose='#e7afa9';
-const material=revised?await Promise.all(['near_sleeve','far_cuff'].map(n=>rig.loadImage(rigDir(true)+'parts/'+n+'.png'))):null;
+const material=revised?await Promise.all(['near_sleeve','far_cuff'].map(n=>rig.loadImage((flat?'build/astra-c/cut/':rigDir(true))+'parts/'+n+'.png'))):null;
 function mantle(x,y,w,h,mirror=false){
  g.save();g.translate(x+(mirror?w:0),y);g.scale((mirror?-1:1)*w/172,h/221);
  g.clip(new Path2D('M8 173Q36 110 66 59L90 20Q112 18 133 12L142 10 136 28Q153 76 166 128L165 142Q151 136 135 137L130 153 114 153 111 138Q66 139 8 178Z'));

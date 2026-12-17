@@ -16,8 +16,9 @@ STEPS = (
     'rig/hurt-v041.mjs',
     'rig/death-v026.mjs --v027 --export-only',
     'rig/death-v026.mjs --v042 --export-only',
-    'game/shop.mjs --merchant-v004',
-    'game/rest.mjs . rest-work --v002',
+    'rig/build-v017.mjs --flat --merchant-v005',
+    'game/shop.mjs --merchant-v005',
+    'game/rest.mjs . rest-work --v003',
     'game/hands-v003.mjs . hands-work',
 )
 
@@ -47,9 +48,9 @@ def exports():
             path = SOURCE / actor / 'motions/death' / death / 'export' / ('regent-study.' + ext)
             yield path, path
     for ext in ('png', 'atlas', 'spine-json'):
-        shop = SOURCE / 'astra/merchant/v004/export' / ('shop.' + ext)
+        shop = SOURCE / 'astra/merchant/v005/export' / ('shop.' + ext)
         yield shop, shop
-        yield (SOURCE / 'astra/rest-site/v002/export' / ('rest.' + ext),
+        yield (SOURCE / 'astra/rest-site/v003/export' / ('rest.' + ext),
                Path('rest-work/gpt_regent/rest') / ('rest.' + ext))
     for name in ('point', 'rock', 'paper', 'scissors'):
         yield (SOURCE / 'lord/hands/v003/export' / (name + '.png'),

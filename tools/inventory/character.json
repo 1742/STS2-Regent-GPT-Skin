@@ -341,10 +341,11 @@
     {
       "id": "character.merchant",
       "build": [
-        "assets/character/astra/merchant/v004/export/shop.*"
+        "assets/character/astra/merchant/v005/export/shop.*"
       ],
       "source": [
-        "assets/character/lord/merchant/v002/source/thinking.png"
+        "assets/character/lord/merchant/v002/source/thinking.png",
+        "assets/character/astra/merchant/v005/source/idle.png"
       ],
       "tools": [
         "mod/RoomSkin.cs",
@@ -356,18 +357,18 @@
       ],
       "selected": {
         "lord": "v002",
-        "astra": "v004"
+        "astra": "v005"
       },
-      "notes": "Lord 由骨架直接生成。Astra 从 v041 拆件及 v042 补画生成，制作参数 --merchant-v004。"
+      "notes": "Lord 由骨架直接生成。Astra 用 C 版拆件、v041 骨架及 v042 补画，制作参数 --merchant-v005。"
     },
     {
       "id": "character.rest-site",
       "build": [
         "assets/character/lord/rest-site/v001/source/rest.png",
-        "assets/character/astra/rest-site/v002/export/rest.*"
+        "assets/character/astra/rest-site/v003/export/rest.*"
       ],
       "source": [
-        "assets/character/astra/rest-site/v002/source/rest.png"
+        "assets/character/astra/rest-site/v003/source/rest.png"
       ],
       "tools": [
         "mod/RoomSkin.cs",
@@ -379,7 +380,7 @@
       ],
       "selected": {
         "lord": "v001",
-        "astra": "v002"
+        "astra": "v003"
       }
     },
     {

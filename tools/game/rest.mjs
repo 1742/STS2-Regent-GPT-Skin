@@ -3,15 +3,35 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {mesh} from '../rig/mesh.mjs';
 const root=path.resolve(process.argv[2]||'.'),project=process.argv[3]||root+'/.godot/game-build/modern';
-const version=process.argv.includes('--v002')?'astra/rest-site/v002':'lord/rest-site/v001';
+const flat=process.argv.includes('--v003');
+const version=flat?'astra/rest-site/v003':process.argv.includes('--v002')?'astra/rest-site/v002':'lord/rest-site/v001';
 const out=project+'/gpt_regent/rest/';
 fs.mkdirSync(out,{recursive:true});
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)(root+'/.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const src=await loadImage(root+'/assets/character/'+version+'/source/rest.png');
-const W=src.width,H=src.height,S=W/600;
+const W=flat?1111:src.width,H=flat?1416:src.height,S=W/600;
 const sheet=createCanvas(2*W+48,H+184),ctx=sheet.getContext('2d');
-ctx.drawImage(src,8,8);
+// Fit the new portrait to the original seat, hand and ground anchors.
+if(flat)ctx.drawImage(src,14,14,1050,1400);
+else ctx.drawImage(src,8,8);
 const base=ctx.getImageData(8,8,W,H),light=ctx.createImageData(W,H);
+if(flat){
+ // Only the continuous seated silhouette belongs on the breathing mesh.
+ const seen=new Uint8Array(W*H),queue=new Int32Array(W*H);
+ let n=0;
+ function add(i){
+  if(!seen[i]&&base.data[i*4+3]>10){seen[i]=1;queue[n++]=i;}
+ }
+ add(600*W+550);
+ for(let j=0;j<n;j++){
+  const i=queue[j];
+  add(i-W);add(i+W);
+  if(i%W)add(i-1);
+  if(i%W<W-1)add(i+1);
+ }
+ if(n<W*H*.3)throw Error('Rest silhouette is disconnected');
+ for(let i=0;i<seen.length;i++)if(!seen[i])base.data[4*i+3]=0;
+}
 const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
 for(let i=0;i<base.data.length;i+=4){
  const x=i/4%W/S,y=Math.floor(i/4/W)/S;
@@ -19,7 +39,7 @@ for(let i=0;i<base.data.length;i+=4){
  // Neutralize painted amber spill. Keep the underlying skin and silk values.
  const facing=smooth((x-230)/230),warm=smooth((r-b-10)/63);
  const mask=facing*(.17+.83*warm)*(.55+.45*Math.exp(-((y-375)**2)/62000));
- const strength=warm*facing*smooth((r-228)/26)*smooth((g-152)/64);
+ const strength=flat?0:warm*facing*smooth((r-228)/26)*smooth((g-152)/64);
  base.data[i]=r*(1-.17*strength);base.data[i+1]=g*(1-.065*strength);
  base.data[i+2]=b+(r-b)*.46*strength;
  light.data.set([255,255,255,Math.round(a*mask*.24)],i);
@@ -28,7 +48,12 @@ ctx.putImageData(base,8,8);ctx.putImageData(light,W+32,8);
 ctx.save();ctx.translate(8,H+32);ctx.scale(3,3);
 const fill=(d,c)=>{ctx.fillStyle=c;ctx.fill(new Path2D(d))};
 // Closed lids follow the cheek contours, leaving the bangs and brows exposed.
-if(version.startsWith('astra/')){
+if(flat){
+ fill('M7 11Q34 16 44 30L43 38Q19 43 7 11Z','#ffdbcb');
+ fill('M48 35Q57 28 67 33L61 43Q51 46 48 35Z','#f6cdbd');
+ fill('M10 21Q24 33 42 33Q26 38 10 21Z','#38273f');
+ fill('M50 40Q57 41 64 36Q60 43 50 40Z','#38273f');
+}else if(version.startsWith('astra/')){
  fill('M15 13 Q31 19 48 28 L48 32 Q39 39 30 33 Q20 27 15 13Z','#f7cebb');
  fill('M56 34 Q64 32 72 37 L69 41 Q62 46 56 43Z','#e9baa9');
  fill('M16 21 Q30 32 46 32 Q32 36 21 27Z','#422b41');

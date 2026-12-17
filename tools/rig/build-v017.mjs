@@ -14,7 +14,7 @@ const D=flat?'build/astra-c/cut':(hurtFit?rigDir(true):idleDir(alternate)).slice
 for(const dir of ['parts','export'])fs.mkdirSync(D+'/'+dir,{recursive:true});
 const save=(p,c)=>fs.writeFileSync(D+'/'+p+'.png',c.toBuffer('image/png'));
 const c=C(W,H),g=c.getContext('2d');
-g.drawImage(await loadImage(flat?'references/style-lineup/astra/C.png':outfit(alternate)+'battle/'+(alternate?'v017':'v016')+'/source/idle.png'),0,0);
+g.drawImage(await loadImage(flat?(process.argv.includes('--merchant-v005')?'assets/character/astra/merchant/v005/source/idle.png':'references/style-lineup/astra/C.png'):outfit(alternate)+'battle/'+(alternate?'v017':'v016')+'/source/idle.png'),0,0);
 const src=g.getImageData(0,0,W,H).data,owner=new Int16Array(N).fill(-1);
 const B={},bones=[];
 function bone(n,p,x,y){

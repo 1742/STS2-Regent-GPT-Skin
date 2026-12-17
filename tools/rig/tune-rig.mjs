@@ -6,7 +6,7 @@ import * as S from '../../.godot/rig-analysis/node_modules/@esotericsoftware/spi
 import {renderer} from './raster.mjs';
 import {fitSleeve} from './regalia-sleeve.mjs';
 const {createCanvas:C,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const alternate=['--v045','--v046','--v047','--v048','--v049','--merchant-v003','--merchant-v004'].some(flag=>process.argv.includes(flag));
+const alternate=['--v045','--v046','--v047','--v048','--v049','--merchant-v003','--merchant-v004','--merchant-v005'].some(flag=>process.argv.includes(flag));
 const root=actionRig(alternate),base=rigBase(root),rep=rigBase(motionDir(alternate,'death'));
 // Use the repaired bodice and exposed side hair from the same illustration.
 const json=JSON.parse(fs.readFileSync(base+'.json'));

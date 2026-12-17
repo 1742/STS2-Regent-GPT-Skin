@@ -9,9 +9,9 @@ import {renderer} from './raster.mjs';
 const require=createRequire(import.meta.url);
 const {createCanvas:C,loadImage}=require('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const ff=require.resolve('../../.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe');
-const dir='assets/character/astra/rest-site/v002',preview='design/character/rooms';
-const original='.godot/rest-v001-reference',alternate='.godot/rest-v002-preview';
-for(const [folder,flags] of [[original,[]],[alternate,['--v002']]]){
+const dir='assets/character/astra/rest-site/v003',preview='design/character/rooms';
+const original='.godot/rest-v001-reference',alternate='.godot/rest-v003-preview';
+for(const [folder,flags] of [[original,[]],[alternate,['--v003']]]){
  assert.equal(spawnSync(process.execPath,['tools/game/rest.mjs','.',folder,...flags],{stdio:'inherit'}).status,0);
 }
 fs.mkdirSync(preview,{recursive:true});
@@ -42,7 +42,7 @@ for(let i=0;i<8*fps;i++){
   sk.updateWorldTransform(S.Physics.update);
   g.drawImage(raster(),w*j,40);
   g.textAlign='center';g.font='17px Microsoft YaHei';g.fillStyle='#fae9df';
-  g.fillText(j?'第二套 · 篝火 v002':'黑白装 · 篝火 v001',w*(j+.5),28);
+  g.fillText(j?'第二套 · 篝火 v003':'黑白装 · 篝火 v001',w*(j+.5),28);
  }
 
  if(!proc.stdin.write(Buffer.from(g.getImageData(0,0,canvas.width,canvas.height).data.buffer)))await once(proc.stdin,'drain');

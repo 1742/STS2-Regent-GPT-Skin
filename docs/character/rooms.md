@@ -6,20 +6,23 @@
 
 ## 商店
 
+Astra 商店 v005 使用 [C 版底图](../../assets/character/astra/merchant/v005/source/idle.png) 和 v041 的纹理布局，保留 v042 的遮挡区补画。托腮露出的发丝和袖口已适配。篝火 v003 单独重绘坐姿并匹配眼睑，火光由房间控制。[两处新旧对照](../../references/rooms-c/lineup.png)。
+
 [双外观演示](../../design/character/rooms/merchant.mp4) · [托肘姿势](../../assets/character/lord/merchant/v002/source/thinking.png) · [生成器](../../tools/game/shop.mjs)
 
 使用托肘抚颏站姿，手中没有星象仪。取各自战斗待机骨架与死亡补画，另绘弯曲手臂。Astra 的抚颏侧沿用金边紫袖、流苏与白色宽袖口，托肘侧的袖口开口按水平前臂重绘。保持两套 `relaxed_loop` 相同，24 秒内轻抚下颏两次。商店结束游戏时 `die` 短暂停顿后淡出。
 
-运行时绑定 `NMerchantCharacter` 下的 `SpineSprite`，缩放 0.324，位置为零。Lord 由构建脚本直接生成。Astra 读 [v004 导出](../../assets/character/astra/merchant/v004/export/)，改图后按顺序重建并检查同步动作。
+运行时绑定 `NMerchantCharacter` 下的 `SpineSprite`，缩放 0.324，位置为零。Lord 由构建脚本直接生成。Astra 读 [v005 导出](../../assets/character/astra/merchant/v005/export/)，改图后按顺序重建并检查同步动作。
 
 ```powershell
-node tools/game/shop.mjs --merchant-v004
+node tools/rig/build-v017.mjs --flat --merchant-v005
+node tools/game/shop.mjs --merchant-v005
 node tools/rig/compare-merchant.mjs
 ```
 
 ## 篝火
 
-[双外观演示](../../design/character/rooms/rest-site.mp4) · [Lord 原稿](../../assets/character/lord/rest-site/v001/source/rest.png) · [Astra 原稿](../../assets/character/astra/rest-site/v002/source/rest.png) · [动画生成器](../../tools/game/rest.mjs)
+[双外观演示](../../design/character/rooms/rest-site.mp4) · [Lord 原稿](../../assets/character/lord/rest-site/v001/source/rest.png) · [Astra 原稿](../../assets/character/astra/rest-site/v003/source/rest.png) · [动画生成器](../../tools/game/rest.mjs)
 
 两套共用坐在岩石上伸手取暖的姿势。眨眼贴图按各自眼形制作，呼吸、发梢与手部共用 8 秒循环。绑定 `NRestSiteCharacter` 下的 `SpineSprite2`，缩放 0.9，偏移 (±18,182)。按幕选择 `overgrowth_loop`、`hive_loop`、`glory_loop`，分别用黄绿、金黄、青蓝火光。保留 `_tracks/light_on` 与 `_tracks/light_off`，行动结束时火光须消失。
 

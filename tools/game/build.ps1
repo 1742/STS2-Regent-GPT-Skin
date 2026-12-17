@@ -77,7 +77,7 @@ if(!$ReuseSheets -or !(Select-String -Path "$project/gpt_regent/motion.tsv" -Pat
 $alt="$project/gpt_regent/alternate"
 node "$PSScriptRoot/atlas.mjs" $root $project --alternate
 if($LASTEXITCODE){throw 'Alternate battle rig failed'}
-foreach($pair in @('merchant/v004:shop','rest-site/v002:rest')){
+foreach($pair in @('merchant/v005:shop','rest-site/v003:rest')){
     $src,$room=$pair.Split(':')
     New-Item -ItemType Directory -Force "$alt/$room" | Out-Null
     Copy-Item "$root/assets/character/astra/$src/export/$room.*" "$alt/$room"
