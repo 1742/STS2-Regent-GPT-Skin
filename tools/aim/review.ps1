@@ -1,9 +1,9 @@
-param([string]$Forward,[string]$High)
+param([string]$Forward,[string]$High,[Parameter(Mandatory)][string]$Baseline)
 $ErrorActionPreference='Stop'
 $ff=(Resolve-Path '.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe').Path
 $folder=(Resolve-Path 'build/reach-live').Path
 $names='上一版   托星','A   舒臂引星','B   举星敕落'
-$runs=(Resolve-Path 'build/aim-live/.godot/game-build/run-20261217-145735').Path,(Resolve-Path $Forward).Path,(Resolve-Path $High).Path
+$runs=(Resolve-Path $Baseline).Path,(Resolve-Path $Forward).Path,(Resolve-Path $High).Path
 Push-Location (New-Item -ItemType Directory -Force references/astra-grip).FullName
 try{
 $font="fontfile='C\:/Windows/Fonts/msyh.ttc':fontcolor=0xffecc2:fontsize=23"

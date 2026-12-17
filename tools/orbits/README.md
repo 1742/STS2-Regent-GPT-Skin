@@ -1,245 +1,26 @@
-# Astra 普通打击动作研究
+# 储君战斗动作
 
-## 两套待机
+[动作选择](../../docs/character/motion.md) · [高清展示](../../design/character/index.html) · [人物清单](../inventory/character.json) · [重建与隔离验证](reproduce.md)
 
-`tools/rig/idle-stance.mjs` 沿用 v050 的 24 秒呼吸周期，把重心转移分给骨盆和大腿，膝盖以下逐渐减弱。前后裙褶分别滞后 0.3 秒和 0.5 秒。大腿图层与支撑脚的骨骼分开，受击仍使用原有的后撤轨迹。重建两套隔离包后运行 `python tools/orbits/preview.py idle hurt attack skill` 更新展示。[下半身同步对照](../../references/lord-orbits/stance/compare.mp4)。
+## 定稿素材
 
-## C 版拆件试验
+每套外观使用 `assets/character/<astra 或 lord>/` 下的文件。镜头与动作时序由两套共用。
 
-在仓库根目录运行 `./tools/orbits/flat.ps1`。以 `references/style-lineup/astra/C.png` 重切可见部件，沿用 v041 的纹理布局，复用眼睑、抬臂遮挡区补画、动作手型及屈膝后撤的腿部补画。常规待机沿用 v050，骨盆摆动移到脊柱。基础件位于 `build/astra-c/cut/parts`，加入腿和裙褶后的拆件位于 `build/astra-hurt/flat/parts`。待机和受击读取独立的 flat.pck，出牌读取同一次拆件导出的 rig.json 和 atlas.rgba。
+| 目录 | 用途 |
+| --- | --- |
+| `rig/current/parts/` | 待机与受击的透明拆件 |
+| `rig/current/source/` | 绑定、网格、待机与受击时间轴 |
+| `rig/current/export/` | 配套 Spine 骨架、图集描述与纹理，整组使用 |
+| `motions/orbits/` | 攻击与技能共用的 `rig.json.gz` 和 `atlas.rgba.gz`，独立 gzip 无损压缩。动作程序与手型分派在本目录。 |
 
-运行 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill -Flat` 在隔离副本使用离线档 40004。检查 game.log 中的 C Spine mounted、C hurt passed、两次 skill passed、C skill to strike passed 和 meteor passed。首次录制共 750 帧，60 fps。防御、死亡和处决不在本次测试内。
+Astra C 战斗底图见 [style-c](../../assets/character/astra/battle/style-c/source/idle.png)。Astra v041 提供拆件布局，v050 提供呼吸与风摆，`rig/hurt-step` 提供受击轨和腿部骨架。`motions/attack/spine-v053-v055` 是两套出牌所需的手型、网格及图集输入。Lord 使用自身 v023 关节与 v027 补画。
 
-## 通用攻击复测
+## 通用攻击
 
-Astra C 的裙片和上层折边共用去掉静止尾鳞的底图。尾根补片与尾身按同一组关节计算权重，避免后撤回落时错开。[尾根接缝局部慢放](../../references/lord-orbits/tail/seam.mp4)。
-
-Astra C 的尾根固定在骨盆上，后撤时由后面三节分摊透视缩短。导出时逐帧检查尾根相对骨盆的位移。[Astra 后撤慢放对照](../../references/lord-orbits/tail/anchor.mp4)。
-
-受击期间把尾巴移到裙衬之后，0.79 秒恢复待机层级。尾鳞按到各关节的距离平滑分配权重，新增的尾尖关节跟随尾身延迟回落。[两套受击慢放，左修前右修后](../../references/lord-orbits/tail/compare.mp4) · [实机攻击和受击](../../references/lord-orbits/tail/live.mp4)。
-
-Lord 和 Astra C 的 v069 瞄准、落掌和取消都保留低垂的尾巴，随身体自然摆动。受击后撤时共用 `tools/rig/hurt-tail.mjs` 的抬尾曲线，尾尖稍迟回落，0.82 秒内回到待机。完全格挡沿用原有判定。两套依次运行 `./tools/orbits/flat.ps1` 和 `./tools/orbits/flat.ps1 -Lord`，再用 `python tools/orbits/preview.py attack hurt` 更新展示。
-
-Lord 的攻击和拨轮共用出牌拆件。左上臂补到肩关节，画在衣身和肩披后方。裙腰、开衩和大腿上端跟随骨盆，向下逐渐过渡到裙摆和腿部。运行 `node tools/orbits/export.mjs --lord` 后用 `python tools/orbits/preview.py attack skill` 更新展示。[半速对照，左修前右修后](../../references/lord-orbits/fit/compare.mp4) · [隔离实机](../../references/lord-orbits/fit/live.mp4)。
-
-Astra C 左肩后的发束保留在 `fall` 网格上。只裁掉原来的肩饰残边，发根跟随头颈，发尾沿用头发的滞后运动，举手时由袖子自然遮挡。[半速对照](../../references/astra-orbits/lock/compare.mp4) · [隔离实机](../../references/astra-orbits/lock/live.mp4)。
-
-Astra C 的 v069 第 27 轮沿用待机右臂的紫袖、白袖口、金边与流苏。肩头用上臂补画垫底，紫袖上缘随上臂转动，下缘逐渐过渡到肘部绑定。托星手的袖布与尾根补画对齐 C 版配色。[待机、修前、修后](../../references/astra-orbits/sleeve/detail.png) · [半速对照](../../references/astra-orbits/sleeve/compare.mp4)。已有 C 版拆件时运行 `node tools/orbits/export.mjs --flat` 更新图集和骨架标记，再运行 `python tools/orbits/preview.py attack` 更新展示页。
-
-用户选择用 v069 第 27 轮「叠轨敕落」替换「握掌碎星」的整个动作位，保留一次落掌、自然收手。测试演员按 `Motions.Select(card) == "attack"` 分派，手动瞄准和出牌共用选取规则。彗星在飞弹回调接续，白龙接管时清除人物动作。关闭特效时仍走通用攻击分派。自动出牌直接施放。发布包未更新。
-
-准备两套拆件后运行 `./tools/orbits/compile.ps1`。在隔离副本、离线档 40004 下，运行 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Multi -Flat` 录 Astra C，将 `-Flat` 换成 `-Lord` 录 Lord。用录制目录的 `motions.csv` 核对每张牌只有一次 strike，60 fps 下持续 65 帧。用 `game.log` 核对辐射八波双目标各 24，星尘八星总计 40，天际钻头四能量八段总计 64，天穹之力三段总计 18。前三张牌自第四段命中时人物已回到待机，逐段反馈继续。未覆盖自动出牌、特效关闭、零段、提前击杀、白龙、彗星或多人。
-
-历史试案仅供对照。录制时设置环境变量 `GPT_MULTI_PRESS=1` 可复现辐射、星尘、天际钻头逐次压腕，其余卡不受影响。将默认版和压腕版两个 Astra 录制目录依次传给 `python tools/orbits/multi.py` 可重做前三张的[对照录像](../../references/astra-orbits/multi/compare.mp4)。左上为选定的单次落掌，左下为未采用的压腕版。
-
-## 原版动作研究
-
-起点为 5ab61b4。用户决定保留 v017 和玩法时序，把拖牌时间交给表演。B「举星敕落」是比较基准。下文的选留是制作建议。试演与本机录像都不进入发布包。
+`Motions.Select(card) == "attack"` 使用 v069「叠轨敕落」，参数 `Id=69, Round=27`。多段和群攻只落掌一次，命中特效独立播放。白龙形态与彗星回调遵循专属分派。[Lord 多段实机](../../design/character/current/multi-lord.mp4) · [Astra C 多段实机](../../design/character/current/multi-astra.mp4)
 
 ## 技能牌 · 拨轮
 
-用户已选定 v080 替换整个通用技能动作位。两套测试外观都在检查特效开关前按 `Motions.Select(card) == "skill"` 分派。手动持牌时架环，取消时收回，自动出牌直接拨轮。自动出牌可能在本帧动画更新后触发，待机图等到演员贴图可以显示时才隐藏。
+`Motions.Select(card) == "skill"` 使用 v080「拨轮」，在战斗特效开关前分派。手动持牌架环，松手拨动，取消回位。自动出牌直接拨动。连续拖牌从当前姿势过渡，保留星环转速。防御、号令等仍走独立动作。[手动与自动](../../design/character/current/wheel.mp4) · [连续出牌](../../design/character/current/chain.mp4)
 
-导出两套骨架后运行 `./tools/orbits/compile.ps1`。在离线档 40004 上用 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill -Flat` 测 Astra C，将 `-Flat` 换成 `-Lord` 测 Lord。用默认开启的战斗特效测一次，再在录制进程中设置 `GPT_ORBIT_NO_FX=1` 强制关闭这一场的特效，保留玩家设置。用崇拜验证拖牌取消、打出、自动出牌得星和回位，随后验证打击，Lord 还验证防御。按开启 Astra、开启 Lord、关闭 Astra、关闭 Lord 的顺序将四个录制目录传给 `python tools/orbits/wheel.py`，检查日志和角色是否有空帧，导出[四组同步录像](../../references/astra-orbits/skill/wheel.mp4)。真人拖牌、联机及不同动作连续排队仍待验证。
-
-v080 在抬手和回位时沿用 v017 左上臂的 under_sleeve 和 far_upper，流苏随袖移动，右臂从前方经过时自然遮住。运行 `./tools/orbits/skill.ps1 -Trim` 生成[近景对照](../../references/astra-orbits/skill/trim/trim.png)与[同步视频](../../references/astra-orbits/skill/trim/compare.mp4)。与 v079 关节采样一致，已通过 459 例切换和 975 例帧率测试。
-
-v079 收回托星侧上臂，持牌采样时左肘在画面上的有向弯曲角从 −13.79° 调为 46.64°，保留右手和旋转节奏。运行 `./tools/orbits/skill.ps1 -Elbow` 生成[同步对照](../../references/astra-orbits/skill/elbow/compare.mp4)。演员 1 号轮次、79 号动作已通过 459 例切换和 975 例帧率测试。
-
-v078 持牌时胸部前倾从 10° 减至 6°，髋部前移从 39 减到 28 个原画像素。右手用 205 ms 沿左缘下拨，八环随手加速，松手后继续转动，取消无加速。编译后运行 `./tools/orbits/skill.ps1 -Spin` 生成[同步对照](../../references/astra-orbits/skill/spin/compare.mp4)。沿用下方测试参数，将 77 改为 78。已通过 459 例切换和 975 例帧率测试。
-
-用户选中第 1 轮 v059 的 [59-1.png](../../references/astra-orbits/r1/59-1.png)。v077 沿用首轮骨架和预备动作，出牌后用 235 ms 拨动八环，保留托星手，随后回位。此释放为试案。按下文重新导出编译后运行 `./tools/orbits/skill.ps1`，输出[双列对照](../../references/astra-orbits/skill/compare.mp4)和[技能单列](../../references/astra-orbits/skill/77.mp4)。测试参数为 `1 audit 60 550 620 77` 和 `1 rates 60 550 620 77`。尚未接入游戏。
-
-## 第 27 轮 · 原画伸指
-
-用户选定此版作为普通打击。v069 的 extended 沿用第 23 轮 near_hand 的腕轴，裁取 v017 掌根、虎口和拇指，接上伸直的四指。按第 24 轮步骤重新导出并编译，运行 `./tools/orbits/palm.ps1 -Round 27` 生成[第 26、27 轮离线对照](../../references/astra-orbits/r27/palm.mp4)。
-
-## 第 26 轮 · 右手侧面
-
-v069 使用 inwardProfile，从拇指侧看伸直的右手，后两指部分遮挡。按第 24 轮步骤重新导出并编译，运行 `./tools/orbits/palm.ps1 -Round 26` 生成[第 25、26 轮离线对照](../../references/astra-orbits/r26/palm.mp4)。
-
-## 第 25 轮 · 重绘右手
-
-v069 使用 inwardSlim，侧露手背，拇指收在食指根部后方。按第 24 轮步骤重新导出并编译，运行 `./tools/orbits/palm.ps1 -Round 25` 生成[第 24、25 轮离线对照](../../references/astra-orbits/r25/palm.mp4)。
-
-## 第 24 轮 · 伸指，掌心朝内
-
-v069 展指时使用 inward 手背图，沿用 unfurl 的腕部锚点和四指指尖位置，拇指靠裙摆。第 22、24 轮的 69-joints.csv 摘要一致。运行 `node tools/orbits/export.mjs` 后重新编译演员，用 `./tools/orbits/palm.ps1 -Round 24` 生成[离线对照](../../references/astra-orbits/r24/palm.mp4)。
-
-## 第 23 轮 · 右手掌心朝内
-
-v069 右臂伸直时沿用 v017 的 near_hand，手背朝外。第 22、23 轮的 69-joints.csv 摘要一致。按复现手册编译演员后用 PowerShell 7.4 以上运行 `./tools/orbits/palm.ps1 -Round 23` 生成[手部对照](../../references/astra-orbits/r23/palm.mp4)。本轮为人物离线试演，实机录像仍为第 22 轮。
-
-## 第 22 轮 · 叠轨敕落
-
-用户选中 v069 的出手方向，希望右手少外摆，龙尾上翘。第 22 轮沿用 69 号及原有八环，保留第 21 轮原件。近臂收至裙侧，尾部借用星环观测的九节曲线和遮挡，确认后 120 ms 开始回落，630 ms 收完。托星手和腰胸的关节采样与上轮一致。
-
-[原版与修改版同步实机](../../references/astra-orbits/r22/compare.mp4) · [局部摘录](../../references/astra-orbits/r22/compare.gif) · [全景](../../references/astra-orbits/r22/69.mp4) · [慢放](../../references/astra-orbits/r22/69-slow.mp4) · [四连打](../../references/astra-orbits/r22/rush-69.mp4)
-
-按[复现手册](reproduce.md)准备环境并编译演员，运行 `22 audit 60 592 664 69` 和 `22 rates 60 592 664 69`。本轮分别核验 459 和 975 例。执行 tools/orbits/compile.ps1 后运行 `./tools/orbits/record.ps1 -Id 69 -Round 22`，再加 `-Burst` 运行一次。离线档 40004 的脚本输入测试通过，常规 1418 帧，连打 565 帧。使用 `python -B tools/orbits/seal.py` 读取两轮本机原始录制生成对照。尚未验证真人输入与联机。
-
-## 第 21 轮推荐与看片
-
-**优先做 v076「星环观测」。** 想象她在面前立起一个本来只有自己能看见的天体模型。玩家选敌，她也透过环心度量对方。等她看明白了，腰侧的手不离开，另一手两指轻轻压下，竖环就在指尖下翻平，星落、尾随。这个动作让计算、裁决和龙的特征在同一拍里成立。它也有代价，极短拖牌时来不及立环。若更重视双手的小戏，选 v068「悬丝裁星」。若最重视不用举手就能驭星的从容，选 v075「垂眸裁星」。
-
-[本机试映页](../../references/astra-orbits/index.html) · [34 秒导演剪辑](../../references/astra-orbits/r21/cut.mp4) · [三案近景](../../references/astra-orbits/r21/trio.mp4) · [九项评价和早期淘汰理由](../../references/astra-orbits/r21/decisions.html) · [重建步骤](reproduce.md) · [试映资料包](../../references/astra-orbits-review.zip)
-
-[实机四窗](../../references/astra-orbits/r21/quad.mp4) 左上 B、右上悬丝、左下垂眸、右下观测。[同尺度七列](../../references/astra-orbits/r21/sync.mp4) 去掉了全景前 45 帧。切换全景与七列时试映页自动换算时间。[关键帧](../../references/astra-orbits/r21/keys.jpg) 以各自确认帧为零点。[无光剪影](../../references/astra-orbits/r21/keys.png) 另外去掉手中的道具。所有成片素材及工作目录都是本机文件，克隆 Git 后需要按恢复说明另取。
-
-| 保留动作 | 全景原速 | ¼ 速选段 | 取消再拿与四连打 | 24 秒换敌 |
-|---|---|---|---|---|
-| B 举星敕落 | [原速](../../references/astra-orbits/r21/B.mp4) | [慢放](../../references/astra-orbits/r21/B-slow.mp4) | — | — |
-| v076 星环观测 | [原速](../../references/astra-orbits/r21/76.mp4) | [慢放](../../references/astra-orbits/r21/76-slow.mp4) | [四连打](../../references/astra-orbits/r21/rush-76.mp4) | [换敌](../../references/astra-orbits/r21/sustain-76.mp4) |
-| v068 悬丝裁星 | [原速](../../references/astra-orbits/r21/68.mp4) | [慢放](../../references/astra-orbits/r21/68-slow.mp4) | [四连打](../../references/astra-orbits/r21/rush-68.mp4) | [换敌](../../references/astra-orbits/r21/sustain-68.mp4) |
-| v075 垂眸裁星 | [原速](../../references/astra-orbits/r21/75.mp4) | [慢放](../../references/astra-orbits/r21/75-slow.mp4) | [四连打](../../references/astra-orbits/r21/rush-75.mp4) | [换敌](../../references/astra-orbits/r21/sustain-75.mp4) |
-| v069 叠轨敕落 | [原速](../../references/astra-orbits/r21/69.mp4) | [慢放](../../references/astra-orbits/r21/69-slow.mp4) | [四连打](../../references/astra-orbits/r21/rush-69.mp4) | — |
-| v070 天倾一线 | [原速](../../references/astra-orbits/r21/70.mp4) | [慢放](../../references/astra-orbits/r21/70-slow.mp4) | [四连打](../../references/astra-orbits/r21/rush-70.mp4) | — |
-| v072 静听星落 | [原速](../../references/astra-orbits/r21/72.mp4) | [慢放](../../references/astra-orbits/r21/72-slow.mp4) | [四连打](../../references/astra-orbits/r21/rush-72.mp4) | — |
-
-[本机交互试演器](../../references/astra-orbits/r21/stage/AstraStage.exe) 要与同目录的数据一起使用。Windows、.NET 10 桌面运行时。鼠标左键或空格按住，松开出手，右键或 Esc 取消。← → 选择近远，↑ ↓ 试高低，1–6 单看，0 回六列，S 慢放，R 复位。高低两处是假设的观察位置。时间刻度来自普通速度下无排队的实机，画面只渲染角色。
-
-## 第一轮 · 身体轮廓
-
-[关键姿势和无星光剪影](../../references/astra-orbits/r1/keys.png) · [同步草案](../../references/astra-orbits/r1/block.mp4)。上两行是保持与出手，下两行去掉道具。0.30 s 拿牌，1.40 s 确认，40 fps。先统一起停曲线来筛构图，先不加战场、发梢跟随和手指转折。
-
-| 编号 | 想表达的意图 | 回看结果 |
-|---|---|---|
-| v056 星弈 | 近手支颏，考察一颗小星，把它落在远手托起的无形棋盘上 | 看得出思索，但在 1.55 s 双腕重叠，像调星技能。留作性格参考 |
-| v057 引弦 | 从星环抽出一条弦，肩胛往后拉，放手时星核沿切线走 | 准备姿势方向明确。近臂折得太紧，弦像实物弓，释放退回头发里 |
-| v058 天衡 | 双手托住无形两端，脚跟离地，撤掉支撑，天空下坠 | 缩小后仍容易认出。整条裙子一起上升，头顶星体与手缺少因果 |
-| v059 拨轮 | 两手一高一低拨动同一大环，交换上下缘 | 1.48 s 手交叉。转轮的意思比人物更快被看见，值得重排前后景 |
-| v060 尾令 | 交臂，尾尖接过星仪，低头示意它弹走 | 尾尖绕到裙子里面，星核穿过腹部。身体幅度小，弯尾还暴露了网格折叠。淘汰 |
-| v061 垂印 | 星环叠成掌上官印，躯干下沉，横向压住落点 | 最接近 B，双臂平衡感明确。按下后两腕都耷拉，需处理松紧 |
-| v062 星扇 | 八环解开成放射的扇骨，以合扇下令 | 星仪和扇子挤在一起，像两件道具。尝试只用原来的八环形成扇面 |
-
-通病是白色内袖会翻到肘部上方、上臂露出旧遮挡边，几个释放共用相似的垂腕。第二轮重点是检查真实关节走向、袖下垂坠和出手差异。
-
-## 本机复现
-
-从仓库根运行，Python 路径见[资产手册](../../docs/development/assets.md)。用 .NET 10 做离线试演。首轮只读 v041、v050 派生的 v053–055 骨架和已有本机依赖。输出在 build/astra-orbits 和 references/astra-orbits。原工作目录已含样片时先另存。
-
-```powershell
-node tools/orbits/export.mjs
-dotnet build tools/orbits/Orbits.csproj --artifacts-path build/astra-orbits/bin -c Release
-& $py -B tools/orbits/review.py 1 keys
-& $py -B tools/orbits/review.py 1 block
-```
-
-资产校验在本轮开始时报告 2,987 项中的 README.md 已变更。没有重记校验基线。
-
-## 第二轮 · 双袖和连续动作
-
-[五列原速](../../references/astra-orbits/r2/audition.mp4) · [定姿](../../references/astra-orbits/r2/keys.png)。同一根时间轴在 0.35 s 拿起，1.97 s 确认，3.25 s 拿起，3.50 s 中途取消，4.13 s 再瞄，5.12 s 完整取消，6.02 s 拿起，6.10 s 短拖确认。60 fps 按最近帧采样。复现时将第一轮的后两条替换成 `2 keys 57 58 59 61 62` 和 `2 audition 57 58 59 61 62`。
-
-把近手的紫色外袖、内袖、上臂和流苏分开。双臂从当前角度接续，腰先转，前臂和腕后到。加入发尾、袖口、尾巴、裙摆的阻尼跟随。短拖无需先补到最高处。以下是离线回看判断。
-
-- 引弦弓形易认，但似乎承诺了一支横飞的箭。2.07 s 近手从胸口急转到身后，指向不符合陨星。拨轮右侧放大后，指尖没有碰到刻度，2.07 s 两手相撞，随后向上指和陨星下落相反。下一步提取两者的测量和校准意图。
-- 天衡展开明显，但头顶的球太靠近画面上缘，抬脚主要靠整身平移。垂印在 2.12 s 有很清晰的斜势，可用作 B 直接升级的备选。两者张臂后肩头与领口之间露出发色，袖子顶部有硬折。
-- 星扇收敛到单一扇面后很有辨识度，手中仍像拿一把装饰品，腰胸动作还不够。五版释放都有同一种向斜上缩走的星核，和手中的力不够连贯。
-- 短取消和 80 ms 出手均走完。5.38 s 整袖折回的位置能看见换件，之后要检查衣服、手型和星核切换。此轮尚无实机结论。
-
-## 第三轮 · 重排施法与取舍
-
-[无光剪影与定姿](../../references/astra-orbits/r3/keys.png) · [五列试演](../../references/astra-orbits/r3/audition.mp4)。复现时选 `3 keys 63 64 65 66 67` 和 `3 audition 63 64 65 66 67`。增加肩下补画、瞳孔和嘴角网格，星核从确认瞬间的位置分离，拒绝整齐划一地向右上飞走。
-
-| 编号 | 回看的决定 |
-|---|---|
-| v063 叠轨垂印 | 从 v061 改斜压手型，把原八个环上下错开，腰胸送出去，手掌和腕依次停住。与 B 直接同场比 |
-| v064 切线摘星 | 合并 v057 与 v059 的测量意图。在 1.95 s 曲线比弓弦更像天体模型，但食指靠近胸针，2.10 s 向外抛星，仍然提示横飞。暂止 |
-| v065 悬天落律 | v058 的抬脚拆分左右鞋跟，头顶星仪展平，双手多出两颗配重。占空最大，带入实机看它会不会压过高级牌 |
-| v066 折扇定音 | v062 的八根扇骨已清晰。2.08 s 折扇一瞬几乎不可见，肩以下和垂印太相似，仍偏道具表演。暂止 |
-| v067 一线悬星 | 全新。远手把引力悬起，近手到环缘量一次。上手松指后，近手撤掉支撑。2.05–2.13 s 看得到坠落，准备期人物意图很明确。进实机 |
-
-## 第四轮 · 原陨星实机
-
-[四列实机](../../references/astra-orbits/r4/sync.mp4) · [四倍慢放](../../references/astra-orbits/r4/slow.mp4) · [证据和源目录](../../references/astra-orbits/r4/proof.json)。同一窗口、同一个鼠标脚本、固定 60 Hz。原始每组 1,418 帧。记录游戏时钟，视频按步进回放，机器上的采集耗时不能当作帧率。第 606 帧第一次确认，B 与三版各五次伤害的特效计时均为 150 ms，接触 283.33 ms。旧 167 ms 样本来自另一段操作。没有改伤害处理和特效时钟。
-
-- 实测近敌 47 → 41，远敌 22 → 16。三连打后近敌 29，远敌 10。早退和完全取消手牌仍为 5、能量 23、近敌血量 47。受击取消后手牌 5、能量 18、近敌血量 29，自己损失 2，接防御获 5 盾。
-- B 的五次确认进度为 1、0.208、1、0、0。三连打中后两张接手时，B 还在播放上次动作，按零进度补抬手。新动作在上一发后 333 ms 两次接走余势。三次提交间隔分别约 550 和 717 ms。受击发生时 B 的原伤害和受击事件正确，画面重新拾取瞄准。新控制器让受击优先。
-- 近景中出现双肩轮廓、连打时星盘突然增大、陨星照亮脸和白裙过度。悬星静帧胜过 B，松手后的躯干势差还不足。下一版要重排撤手和落星的位置并减少人物叠光。
-
-## 第五轮 · 四条路径
-
-[四列定姿](../../references/astra-orbits/r5/keys.png) · [动态试演](../../references/astra-orbits/r5/audition.mp4)。新编号单独保存。保持 v017 的角、脸、衣装和身材。初步分出四种表演。
-
-- v068 悬丝裁星延续 v067。上手指尖悬一根引力线，下手探入环的下缘。身体先后坐，看清后交给前手裁断。这版双手和星核相对位置比上一轮更容易读懂。释放前后需要有更明确的手型变化。
-- v069 叠轨敕落延续 v063。托印、分层、合指、压腕。选敌时把胸和空闲臂也打开。出手很清楚，迅速从高处转到平直，仍容易读成递拳。
-- v070 天倾一线延续 v065。一手一枚小星，大星盘悬在角上方，双足先后脱离地面。肩臂像天平，确认后撤去一端。轮廓最强。连看几次感觉这份仪式有些贵重。
-- v071 周天逆拨从 v056 的思考出发，俯看手中星象，反手把一层轨道拨过身体。近手与星核的连线穿过脸前，像从嘴发光。删去该线，保留沉思与反向提腕。
-
-## 第六轮 · 原速战斗复看
-
-[四列试演](../../references/astra-orbits/r6/audition.mp4) · [五列实机](../../references/astra-orbits/r6/sync.mp4) · [慢放](../../references/astra-orbits/r6/slow.mp4) · [操作记录](../../references/astra-orbits/r6/proof.json)。
-
-v072 静听星落接替 v071。把左侧轮廓留给长发和缓慢旋转的椭圆，手指停在下颌前方。另一只手挑起天体。脸清楚了，出手的方向与陨星落下的方向相反，气质优先。v068 分段变换松掌与捻指，近臂在出手时收回胸前。v069 改为七级收指。v070 脚尖错开，远腕直接引向下方。
-
-仅在试验 DLL 的这些动作释放期，把陨星照到人物上的额外叠光系数从 0.29 收到 0.135。陨星本体、战场、影子、接触时刻、敌方效果沿用原作。人物回到待机前，恢复原有八环的半径、速度和相位。逐帧复看连打时，星仪会从微光重新长出。复测发现动作内部先行结束，头发、裙摆和尾巴还在跟随，返回时不同关节对同相位待机的最大偏移约 2.42–4.49 个战场像素。
-
-## 第七轮 · 持姿和换手
-
-[定姿](../../references/astra-orbits/r7/keys.png) · [四列试演](../../references/astra-orbits/r7/audition.mp4) · [关节采样](../../references/astra-orbits/r7/audit/)。
-
-- 远臂经过直线时共同调整上臂与前臂，留最少约 7° 的弯度，手掌保持独立方向。按取消与释放的实际余时衰减跟随。四版分别在 153 个时刻检查取消、直接出手和连打后取消，共 1,836 个用例。返回时骨骼中心的最大偏移均小于 0.01 px。这只检查相同相位下的几何，不能证明贴图无缝。
-- 悬星在瞄准约 2 s 后有一粒星珠偏离轨道。她扫一眼，近手一拨，星珠回到上方。两次较短的拖牌里看不到这段动作。补了静听躯后星轨两端的淡出。
-- 实机回看时悬星下手在持姿中会与轨道重叠。高分辨率复查还看见肩头残边、发片阶梯和远袖口露角。保留该轮供下一次近景校对。
-
-## 第八轮 · 指尖、受击与可操作试演
-
-[人物与剪影](../../references/astra-orbits/r8/keys.png) · [原速试演](../../references/astra-orbits/r8/audition.mp4) · [本地交互版](../../references/astra-orbits/preview/AstraStage.exe)。
-
-- v068 将悬点移到远手的食指。近手用两段定长骨骼解出腕部位置，让指尖沿着下弧校准，避免呼吸时手指钻入星盘。中段出现过一根从腰部拉出的细线，现改成接近才亮、落星先断。眼睛向下看一次，拨正星珠时嘴角稍抬。
-- v069 由收指改成收紧后以并指压印，突出发号施令。v070 保留左右脚尖和双手的错时。v072 另画一根弯曲的食指，追随下颌的相对位置。四版共用新补的发束、领肩和远袖内衬。
-- 第七轮挨打的一帧里，双手直接出现在待机位。第八轮沿用原版受击事件与 v041 受击曲线，当前手势向真实受击轨过渡约 270 ms。长瞄、快拖、近远切换和中断的操作脚本未改。
-
-交互版需要 Windows 和 .NET 10 桌面运行时。左键或空格按住瞄准、松开出牌，右键或 Esc 取消。1–4 单看，0 四列，S 切换 ¼ 倍速，R 复位。可以在收势和取消中立刻重按。底部只标实机时间，伤害、陨星和战斗界面请看实机片。试演器无网络、存档或游戏加载逻辑。
-
-## 第九至十一轮 · 重新考虑龙尾
-
-[第九轮剪影](../../references/astra-orbits/r9/keys.png) · [初试](../../references/astra-orbits/r9/audition.mp4) · [重画尾根和翻袖](../../references/astra-orbits/r10/audition.mp4) · [与 v068 同步](../../references/astra-orbits/r11/audition.mp4)。
-
-v060 失败后，沿原来的鳞片中心重新布置九段弧线。各段按切线转动，向外经过身体后方时缩短水平投影，根部先发力，尾尖后到。补齐原先藏在裙后的鳞片。v073「尾星相扣」向后伸手等尾尖递上小星，前手放下主星。近手、流苏和小星落在同一个小区域，读不出谁先发力。剪影和天倾也近，停止。
-
-v074「抱臂星判」把施法权交给尾巴。第一版的远袖翻了面，尾尖还被透明三角片裁断，补画后解决。v075「垂眸裁星」让上臂贴近肋部，空闲手放松搭上另一侧衣袖。龙尾托起小星，远侧的星盘脱掌停在视线尽头。确认时双臂继续收着，先压目光，腰胸前送，小星与尾尖顺势落下。这个停住双手的动作让人看出施法毫不费力。
-
-## 第十二至十四轮 · 交臂、抢拍和连打
-
-[第十二轮实机](../../references/astra-orbits/r12/sync.mp4) · [排队修正实机](../../references/astra-orbits/r13/rush.mp4) · [第十三轮密集输入](../../references/astra-orbits/r13/overlap.mp4) · [第十四轮同拍](../../references/astra-orbits/r14/overlap.mp4)。
-
-- 第十二轮把尾巴放到裙后，从前裙片遮去原图残留的半块鳞片。起手翻袖时先把布收到肘边，前后片换面时不再同时展开。第十三轮给远臂加向镜头方向的深度，交臂时手腕先从胸前通过。第十四轮把重拿时星盘推离脸颊，短拖也有一小记扫尾。
-- 新测试先短按取消，接着改目标，再在近、远、近之间移动并取消，最后立刻拿起打击。四连打中的第二张牌已进队列，手牌模型里仍可查到它，画面上却已离手。最初脚本按模型顺序取牌，在第三张时抛出异常。换成读取界面上实际仍在手里的持牌节点。保留失败记录 `build/orbits-live/.godot/game-build/run-20261217-163539`。
-- 再试时，v068 的伤害与能量完全正确，第二张和第三张的实际出牌事件却占用了下一张的瞄准。原始记录 `run-20261217-163721` 出现两次 `same=False`。第十三轮起用牌实例匹配。游戏承认排队时先从当前姿势释放，相应出牌事件后到时只跳过这次已经播过的人物动作。仍由真实出牌事件产生陨星、命中和结算。旧版直接出牌事件优先时也只演一次。
-- 快连回看中，尚未恢复完整的星环在脱手后又长大，第三张的星盘突然从半径很小的光点扩到整圈。第十四轮按松手时的大小出手，新一轮从微光重新形成。上一颗星不会被拖回掌心。
-
-[第十四轮实机六列](../../references/astra-orbits/r14/sync.mp4) · [两案近景](../../references/astra-orbits/r14/duet.mp4) · [五列密集出牌](../../references/astra-orbits/r14/rush.mp4) · [原始验证摘要](../../references/astra-orbits/r14/rush.json)。五套同脚本密集出牌均通过，连续提交间隔为 12、16、21 帧。后三张分别在游戏接受后 11、18、20 帧才真正启动。人物确认时已出手，陨星按游戏出牌事件启动，最后一次从松手到视觉接触约 617 ms。每张均仅有一次出手、一次伤害、一次接触，且命中之前瞄准的那个敌人。测试没有改动队列。近看 v075 尾尖扫落时有几颗杂点，竖起星仪的几套动作在松手后又趋向相似。下一步保留本轮，为瞄准改目标单做观察动作。
-
-## 第十五至十七轮 · 把瞄准交给角色
-
-[第十五轮](../../references/astra-orbits/r15/audition.mp4) · [十六轮实机切换目标](../../references/astra-orbits/r16/rush-76.mp4) · [改从上缘接触](../../references/astra-orbits/r17/audition.mp4)
-
-第十四轮回看后，v068 的校准、v075 的威严各有优点。但垂眸的短打来不及交臂，悬丝、叠轨和天倾又都有向前伸掌的瞬间。另起 v076，让一手停在腰侧，尾尖与举起的手形成斜线，用原八环构成竖直的观测仪。第十五轮的环心高于她的视线，更像手镜。
-
-- 自第十五轮起，试验控制器只读游戏已经判定的悬停目标，不跟随玩家乱移的光标。眼睛先看过去，头颈约迟两三帧，再让轮盘对准。远近两只敌人测得眼部参考点到碰撞框中心的向量为 (754.23, 134.89)、(1069.23, 161.89)，游戏画布向下为正。仰俯角相差仅约 1.53°，所以还用距离改变掌心到眼睛的水平间距。
-- 十六轮从环底托起，臂和环心都下降，持姿自然，但按下去时空里少了一段手。第十七轮改接近左上缘，两指按压更清楚。首次把角色、环和目标联起来后出现了新问题，某些方向的掌心与前臂在投影上形成超过 100° 的夹角。
-- v075 尾尖下曾出现一排点。贴图本身的下两行是透明的，但纹理插值会读到边界外一行。补画时把四周再空出 1 像素，并核对导出的 69 个部件，原图未动。第十四轮的历史视频和导出程序在 bc6e264 保留。
-
-## 第十八至二十一轮 · 星环落下的四帧
-
-[放缓手腕](../../references/astra-orbits/r18/audition.mp4) · [手腕与视线三版](../../references/astra-orbits/r21/sight.mp4) · [投影对照](../../references/astra-orbits/r21/sight.png) · [第二十轮](../../references/astra-orbits/r20/audition.mp4) · [最后六列](../../references/astra-orbits/r21/audition.mp4)
-
-第十八轮拉长指尖离环的过渡。第十九轮把前臂和两指作为有夹角的两段来算可达位置，分配到肩、肘和腕。实测近远方向加两组模拟高度，在第 65–533 帧间，手与前臂的投影夹角最大值从约 106° 降到 48°。录像里的数字是骨架投影值。改变朝向后仍保持两段手臂长度。第十七轮的 459 个切换用例最大单帧腕部移动 16.66 px，第二十一轮约 12.74 px。
-
-逐帧看第十九轮，星盘自己先掉，手追在后面。第二十轮按星环的投影椭圆重新计算接触点，已经立起的环在确认后前四帧跟着两指转平，第五帧附近脱开。第二十一轮保持已经压平的角度到星光消失，并把竖起的前臂外袖尖角藏回内袖后。短拖直接从当前手腕和星盘大小出手，保留一记短扫尾。
-
-## 实测与判断
-
-[常规七组](../../references/astra-orbits/r21/proof.json) · [快速排队](../../references/astra-orbits/r21/rush.json) · [长瞄三组](../../references/astra-orbits/r21/sustain.json) · [影片与用例复核](../../references/astra-orbits/r21/verified.json) · [轮廓测量](../../references/astra-orbits/r21/audit/raster.json)
-
-- 本机游戏 0.115.0，隔离副本，40004，关闭 Steam 和声音，固定 60 Hz 步进。基准 B 是本轮用同一套扩展脚本重录的原方案，其他各轮比较沿用这次 B，不重复计数。16 组共 68 次陨星接触和 42 次取消。普通攻击每次扣 6。脚本推送鼠标事件，必要时直接进入游戏的拿牌状态，设置悬停对象与原生箭头。真实出牌、队列、伤害和陨星均由游戏和原特效执行。
-- 常规片长 1,418 帧。第 77 和 135 帧开始的两次拖牌，分别保持 13 和 67 帧再取消。第 247 帧开始长瞄，第 606 帧确认。第 737 帧开始 5 帧快拖。第 920、953、996 帧连打，最后在瞄准中受击、回位并防御。七组血量和能量一致。中断的先后顺序与第四轮相同。
-- [六列四连打](../../references/astra-orbits/r21/rush.mp4) 的三次取消分别在 6、5、6 帧后切回拿牌。紧接的四连打中，后三张实际出牌比画面晚 11、18、20 帧。用牌实例关联，六案均未出现重复动作或串牌。伤害与接触的 150 和 283.33 ms 为从实际出牌起的计时。排队时距松手会更久，后续不应靠拖慢伤害解决。
-- [三列换敌](../../references/astra-orbits/r21/sustain.mp4) 共 2,199 帧。第一次拿起 1,444 帧，依次近敌、远敌、移开 30 帧、回远敌、回近敌。第 1,521 帧打出，近敌 47 → 41。第二次拿起 470 帧后取消，能量 22、手牌 5、远敌 22 血。长看能发现 v068 的校准每 7.6 秒出现一次。v076 也有周期性的观察和呼吸，但主动作还会跟玩家的选择变化。
-- 每套测试 153 个时刻下的取消、直出、连打再取消，共 459 次。另测 30、60、90、120、144 Hz，释放倍率 1、1.55、2.4，13 种持牌时长和 5 种打断序列，共 975 次。六套合计 8,604 次。测试关节连续、有限值、回位，触地测试排除有意悬空的 v070。每套还在 384 × 424 下查 768 帧透明边界。v075 持续动作最左非透明像素距边 11 px。592 宽下尾尖骨骼点最小横坐标约 26.83 px，两个数字对应不同分辨率和检测对象。
-- 无道具持姿到出手的轮廓差异按遮罩异或除以并集计算。v076 约 34.3%，v068 约 29.9%，v075 约 28.8%，v070 约 39.7%。面积会受尾巴和裙摆影响。v070 幅度很足，连续用显得过于隆重。v069 下压最干净但气质与 B 接近。v072 手指思索的意味清楚，发力方向却和落星相反。不能把六版一概视为胜过 B。
-- 首轮到最终的方案排名是导演判断。正式制作建议保留 v076 的近远联动、压环四帧和短拖分支。先以原生骨架、几何和 GPU 替换试验用 CPU 光栅器，测帧时间、显存和加载。额外叠光系数仅触及试验版人物，原陨星被场中央卡牌遮挡的问题仍在。真人操作、手柄、联机、右侧站位及处决衔接都没有在这批录像中验证。
-
-实机日志的进房前部分有 7 条 `Invalid Task ID`，战斗测试区间没有引擎错误。退出时有 RID、ObjectDB 和资源清理告警，对照 B 也有。测试包没有带处决文件，启动有相关提示。记录和诊断已分开列入各组 JSON。研究脚本没有改正式 mod、游戏资源、0.2.67 普通包、回退包或工坊。
+展示与隔离测试不改动普通发布包。未覆盖真实联机、右侧站位和所有异种卡牌的连续排队。

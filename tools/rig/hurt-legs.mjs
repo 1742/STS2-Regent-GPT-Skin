@@ -15,11 +15,13 @@ const oldStep=process.argv.includes('--old-hem'),calf=!oldStep&&!process.argv.in
 const flat=process.argv.includes('--flat'),variant=flat?'flat':oldStep?'legs':calf?'calf':'hem';
 const rigDir=flat?'build/astra-c/cut':'assets/character/astra/rig/v041';
 const src=rigDir+'/export/regent-study',root='build/astra-hurt/'+variant,out='references/astra-hurt/'+variant,base=root+'/export/regent-study';
-if(!oldStep&&!fs.existsSync('build/astra-hurt/legs/50.png'))execFileSync(process.execPath,['tools/rig/hurt-legs.mjs','--old-hem']);
-if(calf&&!fs.existsSync('build/astra-hurt/hem/50.png'))execFileSync(process.execPath,['tools/rig/hurt-legs.mjs','--shoe']);
-if(flat&&!fs.existsSync('build/astra-hurt/calf/50.png'))execFileSync(process.execPath,['tools/rig/hurt-legs.mjs']);
-for(const dir of [root+'/export',root+'/parts',out])fs.mkdirSync(dir,{recursive:true});
-if(!fs.existsSync('build/astra-hurt/step/50.png'))execFileSync(process.execPath,['tools/rig/hurt-review.mjs','--step']);
+if(!flat){
+ if(!oldStep&&!fs.existsSync('build/astra-hurt/legs/50.png'))execFileSync(process.execPath,['tools/rig/hurt-legs.mjs','--old-hem']);
+ if(calf&&!fs.existsSync('build/astra-hurt/hem/50.png'))execFileSync(process.execPath,['tools/rig/hurt-legs.mjs','--shoe']);
+ if(!fs.existsSync('build/astra-hurt/step/50.png'))execFileSync(process.execPath,['tools/rig/hurt-review.mjs','--step']);
+ fs.mkdirSync(out,{recursive:true});
+}
+for(const dir of [root+'/export',root+'/parts'])fs.mkdirSync(dir,{recursive:true});
 const json=p=>JSON.parse(fs.readFileSync(p)),save=(p,c)=>fs.writeFileSync(p,c.toBuffer('image/png'));
 const d=json(src+'.json'),bones=d.bones,parts=d.skins[0].attachments;
 const tex=C(2048,2536),ctx=tex.getContext('2d'),original=await loadImage(src+'.png');
@@ -217,7 +219,7 @@ else{
 save(base+'.png',tex);fs.writeFileSync(base+'.atlas',atlas+'\n');
 
 // Bake a two-link IK solution into standard Spine keys, keeping both link lengths fixed.
-const hurt=json('build/astra-hurt/step/hurt.json'),motion=hurt.bones;
+const hurt=json(flat?'assets/character/astra/rig/hurt-step/source/hurt.json':'build/astra-hurt/step/hurt.json'),motion=hurt.bones;
 const vec=(a,b)=>[b[0]-a[0],b[1]-a[1]],len=p=>Math.hypot(...p),angle=p=>Math.atan2(-p[1],p[0]);
 const rad=180/Math.PI;
 const curve=(t,keys)=>{
@@ -316,6 +318,7 @@ for(let i=0;i<targets.length;i++){
  }
 }
 console.log('Ankle error',drift);assert(drift<.01);
+if(flat)process.exit(0);
 GlobalFonts.registerFromPath('C:/Windows/Fonts/msyh.ttc','Ya');
 const frames=C(768,500),g=frames.getContext('2d');
 const check=C(1080,460),cg=check.getContext('2d');

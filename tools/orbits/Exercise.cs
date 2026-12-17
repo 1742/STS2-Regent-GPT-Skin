@@ -153,6 +153,42 @@
                     }
                     if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
                     await Frames(32);
+                    if(System.Environment.GetEnvironmentVariable("GPT_WHEEL_CHAIN")=="1"){
+                        NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                        foreach(bool auto in new[]{false,true}){
+                            while(hand.Cards.OfType<Venerate>().Count()<3){
+                                int stock=hand.Cards.Count;
+                                await Add<Venerate>();
+                                if(hand.Cards.Count<=stock)throw new Exception("No room for skill chain");
+                            }
+                            await Frames(36);CheckIdle();
+                            var chain=hand.Cards.OfType<Venerate>().Take(3).ToArray();
+                            int before=player.PlayerCombatState!.Stars;
+                            for(int n=0;n<chain.Length;n++){
+                                var model=chain[n];
+                                if(auto){
+                                    GD.Print("[study] auto wheel ",n," frame=",Engine.GetProcessFrames());
+                                    await CardCmd.AutoPlay(new ThrowingPlayerChoiceContext(),model,null);
+                                }else{
+                                    var holder=ui.ActiveHolders.First(h=>h.CardNode?.Model==model);
+                                    var pos=holder.Hitbox.GetGlobalTransformWithCanvas()*(holder.Hitbox.Size*.5f);
+                                    var dest=new Vector2(884,325);
+                                    testZone=false;MoveTo(pos);await Frames(3);
+                                    Click(pos,true);await Frames(1);
+                                    if(!ui.InCardPlay)ui.Call("StartCardPlay",holder,false);
+                                    testZone=true;MoveTo(dest);await Frames(n==0?39:10);
+                                    if(!action.Visible||action.GetMeta("clip").AsString()!="aim")throw new Exception("Chain pickup "+n);
+                                    GD.Print("[study] manual wheel ",n," frame=",Engine.GetProcessFrames());
+                                    Click(dest,false);await Frames(n==0?18:9);
+                                }
+                            }
+                            await Frames(105);CheckIdle();
+                            int gain=player.PlayerCombatState.Stars-before;
+                            GD.Print("[study] wheel chain auto=",auto," gain=",gain);
+                            if(chain.Any(card=>hand.Cards.Contains(card))||gain<=0)throw new Exception("Chain payment");
+                        }
+                        return;
+                    }
                     if(System.Environment.GetEnvironmentVariable("GPT_ORBIT_STRESS")=="3"){
                         bool lordTest=System.Environment.GetEnvironmentVariable("GPT_LORD_STUDY")=="1";
                         bool flatTest=lordTest||System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1";

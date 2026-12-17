@@ -4,11 +4,12 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 from PIL import Image
 from imageio_ffmpeg import get_ffmpeg_exe
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT / "build/character-hd/frames"
+WORK = ROOT / "build/character-hd"
 ACTIONS = ("power", "death", "guard", "command", "dispatch", "sweep")
 INVENTORY = json.loads((ROOT / "tools/inventory/character.json").read_text(encoding="utf8"))
 LABELS = ("drawtext=fontfile='C\\:/Windows/Fonts/msyh.ttc':text=Lord:fontsize=23:fontcolor=white:x=360-tw/2:y=14,"
@@ -23,9 +24,9 @@ def config(outfit, action):
 
 
 def export(job):
-    action, outfit = job
+    action, outfit, frames = job
     script, *args = config(outfit, action)["renderer"].split()
-    folder = WORK / action / outfit
+    folder = frames / action / outfit
     folder.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, GPT_FRAME_DIR=folder.as_posix()+"/",
                GPT_PREVIEW_C="1" if outfit=="astra" else "0")
@@ -48,7 +49,7 @@ def framing(action, i):
     return scale, x, y
 
 
-def compose(action):
+def compose(action, frames):
     outfits = ("lord", "astra")
     left, right = [config(o, action) for o in outfits]
     if (left["anchor"], left["fps"]) != (right["anchor"], right["fps"]):
@@ -56,7 +57,7 @@ def compose(action):
     ax, ay = left["anchor"]
     prefix = "f" if action == "death" else ""
     count = dict(death=180, power=200, guard=150, command=150, dispatch=100, sweep=100)[action]
-    target = WORK.parent / (action+".mp4")
+    target = WORK / (action+".mp4")
     command = [get_ffmpeg_exe(), "-loglevel", "error", "-y", "-f", "rawvideo",
                "-pix_fmt", "rgb24", "-s", "1440x864", "-framerate", str(left["fps"]),
                "-i", "-", "-vf", LABELS, "-c:v", "libx264", "-crf", "14",
@@ -66,7 +67,7 @@ def compose(action):
             scale, x, y = framing(action, i)
             frame = Image.new("RGB", (1440,864), "#333d41")
             for j, outfit in enumerate(outfits):
-                with Image.open(WORK / action / outfit / f"{prefix}{i}.png") as img:
+                with Image.open(frames / action / outfit / f"{prefix}{i}.png") as img:
                     box = img.getbbox()
                     if not box:
                         if action != "death":
@@ -87,12 +88,15 @@ def compose(action):
 
 
 def render_cycles(actions):
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs = {a: [pool.submit(export, (a,o)) for o in ("lord","astra")] for a in actions}
+    if not actions:
+        return
+    WORK.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=WORK) as folder, ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = {a: [pool.submit(export, (a, o, Path(folder))) for o in ("lord","astra")] for a in actions}
         for a, pair in jobs.items():
             for job in pair:
                 job.result()
-            compose(a)
+            compose(a, Path(folder))
 
 
 if __name__ == "__main__":

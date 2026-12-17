@@ -67,11 +67,11 @@ selected = sys.argv[1:] or [*clips, *ACTIONS]
 unknown = set(selected).difference(clips, ACTIONS)
 if unknown:
     raise SystemExit(f"Unknown actions: {unknown}")
+subprocess.run(["node","tools/orbits/current.mjs"],check=True)
 if any(a in selected for a in ("attack","skill")):
     subprocess.run(["dotnet","build","tools/orbits/Orbits.csproj","-c","Release","--artifacts-path",work],check=True)
 with ThreadPoolExecutor(max_workers=2) as pool:
     list(pool.map(render, [a for a in selected if a in clips]))
 render_cycles([a for a in ACTIONS if a in selected])
 if not sys.argv[1:]:
-    shutil.copyfile("references/rooms-c/paired.mp4", out / "rooms.mp4")
-    shutil.copyfile("references/style-lineup/astra/C.png", out / "astra.png")
+    shutil.copyfile("assets/character/astra/battle/style-c/source/idle.png", out / "astra.png")

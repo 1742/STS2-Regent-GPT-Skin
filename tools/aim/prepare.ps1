@@ -11,4 +11,12 @@ try {
     Copy-Item -LiteralPath tools/aim/Aim.cs -Destination "$dest/mod"
     git apply --unidiff-zero --directory=$dest tools/aim/smoke.patch
     if($LASTEXITCODE){throw "Patch failed in $dest"}
+    # Share current art and settlement scripts, but omit execution movies in the test DLL.
+    $project="$dest/mod/GPTRegent.csproj"
+    $xml=(Get-Content $project | Where-Object {$_ -notmatch 'game-build/execution-media/'}) -join "`n"
+    Set-Content $project ($xml.Replace('../assets/','../../../assets/').Replace('../tools/execution/','../../../tools/execution/'))
+    $launcher="$dest/tools/game/smoke.ps1"
+    $text=Get-Content -Raw $launcher
+    $text=$text.Replace("if(`$env:GPT_REGENT_BUBBLE -eq '1')","if(`$env:GPT_REGENT_METEOR -eq '1' -or `$env:GPT_REGENT_BUBBLE -eq '1')")
+    Set-Content $launcher $text -NoNewline
 } finally { Pop-Location }

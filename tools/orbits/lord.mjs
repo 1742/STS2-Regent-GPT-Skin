@@ -7,7 +7,7 @@ import {idleStance} from '../rig/idle-stance.mjs';
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const out='build/lord-orbits/',base='assets/character/lord/',src=base+'rig/v023/',fix=base+'motions/death/v027/';
 const read=p=>JSON.parse(fs.readFileSync(p)),load=p=>read(p+'export/regent-study.json');
-const d=load(src),repair=load(fix),step=load('build/astra-hurt/calf/');
+const d=load(src),repair=load(fix),step=load('assets/character/astra/rig/hurt-step/');
 const A=d.skins[0].attachments;
 for(const [name,before] of [['tail_root','lining'],['under_hair','tail'],['side_lock','bodice'],['fold','left_panel']]){
  d.slots.splice(d.slots.findIndex(s=>s.name===before),0,repair.slots.find(s=>s.name===name));

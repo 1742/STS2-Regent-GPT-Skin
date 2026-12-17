@@ -8,10 +8,6 @@ try{
     $project="$dest/project"
     $godot='F:/Godot_v4.5.1-stable_mono_win64/Godot_v4.5.1-stable_mono_win64_console.exe'
     if($Lord -and !$PackOnly){
-        if(!(Test-Path build/astra-hurt/calf/export/regent-study.json)){
-            node tools/rig/hurt-legs.mjs
-            if($LASTEXITCODE){throw 'Hurt bake failed'}
-        }
         node tools/orbits/export.mjs --lord
         if($LASTEXITCODE){throw 'Lord export failed'}
     }elseif(!$PackOnly){

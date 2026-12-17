@@ -18,7 +18,7 @@ ctx.drawImage(backing,0,0);ctx.clearRect(0,0,front.width,front.height);ctx.drawI
 fitSleeve(ctx,base,Path2D);
 const texture=tex.toBuffer('image/png');
 const parse=json=>new S.Skeleton(new S.SkeletonJson(new S.AtlasAttachmentLoader(atlas)).readSkeletonData(json));
-const presets={v050:.70,v051:1,v052:1.34};
+const presets=process.argv.includes('--variants')?{v050:.70,v051:1,v052:1.34}:{v050:.70};
 const TAU=2*Math.PI,round=x=>+x.toFixed(5);
 const ease=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
 

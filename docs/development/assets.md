@@ -6,6 +6,8 @@
 
 ## 找到制作资产
 
+人物清单的 `character.current` 组保存 [Lord 与 Astra C 动作定稿](../../tools/orbits/README.md)。两套分别使用各自的 `rig/current` 和 `motions/orbits`。归档时同时保存本机素材与 [展示目录](../../design/character/current/)，Git 源码不能替代这两项。运行 `node tools/orbits/current.mjs --check` 可从原始输入重建并比对定稿。0.2.67 普通包仍按各自的 `battle` 组取材。
+
 | 清单 | 制作内容 | 重新制作时要留意的输入 |
 | --- | --- | --- |
 | [人物](../../tools/inventory/character.json) | [双套人物、动作、房间与手势](../character/README.md) | 外观各自保存战斗、绑定和动作版本。星象仪、白龙和手型在 shared。手势仍读取 tools/vector/knot.path |
