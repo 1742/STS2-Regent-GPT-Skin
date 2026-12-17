@@ -8,6 +8,7 @@ dest=Path("references/astra-orbits")
 exe=work/"bin/bin/Orbits/release/Orbits.exe"
 ff=Path(".godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe")
 names=dict(enumerate("星弈 引弦 天衡 拨轮 尾令 垂印 星扇".split(),56))
+names.update(enumerate("叠轨垂印 切线摘星 悬天落律 折扇定音 一线悬星".split(),63))
 bg=(25,29,47)
 def label(im,xy,txt,size=20,color='#ffe6ab',anchor="mm"):
     ImageDraw.Draw(im).text(xy,txt,font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',size),fill=color,anchor=anchor)

@@ -1,0 +1,29 @@
+param([Parameter(Mandatory=$true)][ValidateSet('B','63','64','65','66','67')][string]$Id,[ValidateRange(3,8)][int]$Round=3)
+$ErrorActionPreference='Stop'
+Push-Location "$PSScriptRoot/../.."
+$previous=@{}
+try{
+    $game=(Resolve-Path build/grip-live/game).Path
+    foreach($dir in @('build','build/grip-live','build/grip-live/game','build/grip-live/game/mods','build/grip-live/game/mods/GPTRegent')){
+        if((Get-Item -LiteralPath $dir -ErrorAction SilentlyContinue).LinkType){throw "Use an isolated copy without junctions"}
+    }
+    if(Get-ChildItem "$game/mods" -File -Force -Recurse){throw 'Expected a clean clone'}
+    $work=if($Id -eq 'B'){'build/orbits-baseline'}else{'build/orbits-live'}
+    $envs=@{GPT_REGENT_METEOR='1';GPT_REGENT_OUTFIT='alternate';GPT_ORBITS=$Id;GPT_AIM_STYLE='high';GPT_ROUND="$Round"}
+    foreach($key in $envs.Keys){
+        $previous[$key]=[Environment]::GetEnvironmentVariable($key)
+        [Environment]::SetEnvironmentVariable($key,$envs[$key])
+    }
+    $launcher="$work/tools/game/smoke.ps1"
+    $argsText=Get-Content $launcher -Raw
+    if(!$argsText.Contains('--clientId=40004') -or !$argsText.Contains('--force-steam=off') -or !$argsText.Contains("'--fixed-fps','60'")){throw 'Offline options missing'}
+    & $launcher -Game $game | Tee-Object -Variable printed
+    $run=$printed[0]
+    if($printed -is [string]){$run=$printed}
+    if(!(Test-Path "$run/events.txt")){throw 'No capture log'}
+    Set-Content "$run/study.txt" "r$Round $Id"
+    Select-String -Path "$run/game.log" -Pattern '\[study\]|\[orbit\]|meteor passed' | ForEach-Object Line
+}finally{
+    foreach($key in $previous.Keys){[Environment]::SetEnvironmentVariable($key,$previous[$key])}
+    Pop-Location
+}

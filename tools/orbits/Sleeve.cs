@@ -12,6 +12,16 @@ internal sealed partial class Actor {
             float edge=Max(0,-x*side);
             float fall=gravity*edge*(.5f+.5f*reach);
             float billow=drag*reach;
+            if(Round>=3&&part=="silk"){
+                x*=.92f;
+                float up=Max(x*side,0);
+                float spill=Max(-x*side,0);
+                // The side against the arm folds up. Gravity takes the other
+                // edge even when the wrist is inverted.
+                x*=1-.61f*Q(up,0,83)*Abs(side);
+                fall=spill*.47f+.18f*Abs(side)*reach*Abs(x);
+                if(side<-.1f)billow-=reach*side*20;
+            }
             mesh.P[j]=canvas.Map(start+across*(x+billow)+along*(length*y)-new V(.23f*fall*side,fall));
         }
         canvas.Render(mesh,1);
@@ -23,13 +33,13 @@ internal sealed partial class Actor {
         float swing=trail[5].value,bead=trail[6].value;
         Drape("shoulder",75,54,start,upper,1,0,0);
         Drape("silk",145,35,joint,fore,(joint-wrist).Length()/201,1.04f,swing*.50f);
-        float flap=upper*.84f+swing*.28f;
+        float flap=Round>=3?upper*.91f+swing*.21f:upper*.84f+swing*.28f;
         Drape("mantle",126,13,start,flap,1,.65f,swing*.39f);
         Drape("drop",39,19,start+Polar((flap-83)*Rad,72),bead,1,0,-swing*.13f);
         ref Joint hand=ref J("near_hand");
-        if(Settle>.34f){
+        if(Settle>(Round>=3?.19f:.34f)){
             hand.axis=Polar((hand.rotation-97)*Rad);
-            Paint(sheet.NearHand);
+            Paint(Round>=3?NearFingers():sheet.NearHand);
         }else Paint("near_hand");
     }
 }

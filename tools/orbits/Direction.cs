@@ -62,9 +62,9 @@ internal sealed partial class Actor {
     }
     internal void Aim()=>Enter("aim");
     internal void Cancel()=>Enter("cancel");
-    internal void Fire(){Prep=Ready;Enter("fire");}
+    internal void Fire(){release=Orb;Prep=Ready;Enter("fire");}
     internal void Reset(float clock){
-        Time=clock;Phase="idle";Age=Ready=Pulse=Settle=Prep=0;
+        Orb=release=default;Time=clock;Phase="idle";Age=Ready=Pulse=Settle=Prep=0;
         from=entry=pose=velocity=default;
         ClearLag();
     }

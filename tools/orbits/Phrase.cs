@@ -33,7 +33,7 @@ internal sealed partial class Actor {
         float check=Bump(a%7.6f,2.35f,2.96f,3.84f)+.58f*Bump(a%7.6f,5.5f,5.92f,6.46f);
         Key hold=new(8*turn,5*breath,turn,-turn,breath,-2.5f*check+breath,
             3*breath,2*turn+3*check,3*turn+2*check,-3*thrum,3*turn,3*thrum,3*turn,0,1.6f*thrum);
-        hold+=Id switch {
+        hold+=Family switch {
             57=>new Key{Near=-4*check,Bend=7*check,Fingers=9*check,Fore=2*check},
             58=>new Key{Lift=16*thrum,Arm=4*turn,Near=4*turn,Tail=2*turn,Fore=5*check},
             59=>new Key{Bend=-10*check,Fingers=-8*check,Arm=7*check,Gaze=-3*check},
@@ -46,7 +46,7 @@ internal sealed partial class Actor {
         float arc=Bump(t,.105f,.48f,.98f)*(1-readyFrom);
         float floatOver=Bump(t,.72f,.975f,1.42f);
         var shift=new Key{X=-.17f*end.X,Y=-8,Back=-1.7f,Ribs=-2.1f,Gaze=-2,Arm=-5,Fore=-8,Palm=-8}*intake;
-        shift+= (Id switch{
+        shift+= (Family switch{
             57=>new Key{Near=35,Bend=36,Fingers=20,Arm=-17,Fore=-9,Gaze=-4,Turn=-28},
             58=>new Key{Near=-7,Bend=12,Fingers=11,Arm=3,Fore=20,Palm=13,Gaze=4,Lift=-20},
             59=>new Key{Near=-22,Bend=18,Fingers=8,Arm=-13,Fore=13},
@@ -55,6 +55,7 @@ internal sealed partial class Actor {
             _=>default
         })*arc;
         shift+=new Key{Arm=3,Fore=5,Palm=4,Bend=-5,Ribs=1,Gaze=2,Y=5}*floatOver;
+        if(Id==67)shift+=new Key{Near=14,Bend=-12,Arm=13,Fore=-19,Gaze=6}*arc;
         return from+Ripple(end+from*(-1),t,.135f,Id==57?-.52f:.1f,.12f)+shift;
     }
     Key Cast(float t){
@@ -62,7 +63,7 @@ internal sealed partial class Actor {
         var target=sheet.Strike;
         // The fastest taps get a distinct short delivery; never force an elbow
         // all the way from relaxed to drawn in the first few release frames.
-        var tap=Id switch{
+        var tap=Family switch{
             57=>new Key{Arm=60,Fore=-11,Palm=7,Near=-39,Bend=-12,Fingers=3},
             58=>new Key{Arm=42,Fore=-48,Palm=-38,Near=-48,Bend=-21,Fingers=-9},
             59=>new Key{Arm=72,Fore=16,Palm=5,Near=19,Bend=54,Fingers=61},
@@ -78,7 +79,7 @@ internal sealed partial class Actor {
         float rest=Bump(a,.28f,.50f,.87f);
         p+=new Key{Ribs=-2,Y=-3,Gaze=-1.6f,Fore=-6,Palm=-10,Near=-3,Fingers=-8}*coast;
         p+=new Key{Palm=14,Fore=8,Bend=13,Gaze=3.5f}*snap;
-        p+=(Id switch{
+        p+=(Family switch{
             57=>new Key{Near=-15,Bend=-10,Fingers=-28,Arm=3,Fore=-8},
             58=>new Key{Near=-7,Bend=-14,Arm=14,Lift=10,Palm=15},
             59=>new Key{Turn=-25,Near=23,Bend=9,Arm=25,Fore=-24},
@@ -86,6 +87,7 @@ internal sealed partial class Actor {
             62=>new Key{Arm=11,Fore=22,Palm=20},
             _=>default
         })*(snap*Prep);
+        if(Id==67)p+=new Key{Arm=-27,Fore=1,Near=14,Bend=-11,Palm=-24}*(snap*Prep);
         var back=Ripple(target,(a-.252f)/.537f,.203f,.2f,1.26f);
         p+=back*(-1);
         p+=new Key{X=-9,Y=2,Arm=-3,Fore=7,Palm=5,Near=4,Bend=6}*Bump(a,.61f,.817f,1.014f);

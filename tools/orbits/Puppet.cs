@@ -14,7 +14,7 @@ internal sealed partial class Actor {
     internal V Point(string name,float x=0,float y=0)=>J(name).Point(x,y);
     internal Actor(Rig rig,int id,int round,Canvas canvas){
         this.rig=rig;this.canvas=canvas;bones=new Joint[rig.names.Length];Id=id;Round=round;
-        sheet=Round>=2?Phrase(id):Block(id);Reset(8.8f);
+        sheet=Round>=3?Final(id):Round>=2?Phrase(id):Block(id);Reset(8.8f);
     }
     void Apply(string n,float r,float x=0,float y=0){
         ref Joint b=ref J(n);b.rotation+=r;b.offset+=new V(x,y);
@@ -48,6 +48,21 @@ internal sealed partial class Actor {
         Apply("tail1",p.Tail*.29f);Apply("tail2",p.Tail*.81f);Apply("tail3",p.Tail*1.17f);Apply("tail4",p.Tail*1.44f);
         Apply("far_drape",-.26f*p.Fore);Apply("near_drape",-.20f*p.Bend);
         Lag();
+        if(Round>=3){
+            Apply("near_upper",0,p.Turn*.31f+6*Settle,-2*Settle);
+            Apply("far_upper",0,-p.Turn*.3f-4*Settle);
+            // In profile the lifted forearm travels in depth before the open
+            // hand clears the ribs. Shorten its projection during this turn.
+            float cross=Q(p.Bend,24,86)*(1-Q(p.Bend,92,141));
+            J("near_hand").offset*=1-.135f*cross;
+            float rise=p.Lift/86;
+            Apply("near_foot",-11*rise,3*rise,-14*rise);
+            Apply("far_foot",-16*rise,0,-8*rise);
+            Apply("left_tip",-4*rise);Apply("right_tip",5*rise);
+            Apply("skirt",2*rise,0,-12*rise);
+            Apply("near_elbow",0,0,-4*rise);
+            if(Phase=="fire"&&Age<.33f)Lid=0;
+        }
         for(int n=0;n<bones.Length;n++){
             ref Joint b=ref bones[n];int parent=rig.parents[n];
             if(parent<0)b.center=b.offset;
@@ -74,16 +89,30 @@ internal sealed partial class Actor {
     }
     internal void Draw(bool props=true){
         Solve();canvas.Clear();
-        bool open=Settle>.03f;
+        if(Round>=3){
+            float fade=Q(Settle,0,.22f);
+            if(fade<1){Body(false);if(fade>0){canvas.SaveLayer();canvas.Clear();}}
+            if(fade>0){Body(true);if(fade<1)canvas.Cross(fade);}
+        }else Body(Settle>.03f);
+        if(props){
+            if(Round==1)Instrument();
+            else if(Round==2)Sky();
+            else Constellation();
+        }
+    }
+    void Body(bool open){
         string Part(string name)=>open?name+"_open":name;
         Paint("tail_base");Paint(Part("lining"));Paint("right_panel");Paint(Part("left_panel"));
         Paint("far_leg");Paint("near_leg");Paint("far_boot");Paint("near_boot");
         Paint("side_hair");Paint("tail");Paint(Part("hair"));
         if(open){Paint("elbow_back");Paint("upper_back");Paint("sleeve_turn");}
         else Paint("under_sleeve");
+        if(Round>=3&&open)Paint("collar");
         Paint(Part("bodice"));if(!open)Paint("far_upper");
-        Paint("far_sleeve");Paint("far_cuff");
-        Paint(Pulse>.27f?sheet.FarHand:"far_hand");
+        if(open&&Round>=3)Drape("wrap",55,80,Point("far_elbow"),J("far_elbow").rotation,1,0,0);
+        else Paint("far_sleeve");
+        Paint("far_cuff");
+        Paint(Round>=3?FarFingers():Pulse>.27f?sheet.FarHand:"far_hand");
         Paint("cape");
         if(Round>=2&&open)Near();
         else{
@@ -95,8 +124,8 @@ internal sealed partial class Actor {
             Paint(sheet.NearHand);
         }else Paint("near_hand");
         }
-        Paint("head");if(Lid>0)Paint(Lid==1?"half":"closed");Paint("lock");
-        if(props){if(Round==1)Instrument();else Sky();}
+        if(Round>=3&&open)Look();else Paint("head");
+        if(Lid>0)Paint(Lid==1?"half":"closed");Paint("lock");
     }
 
 }

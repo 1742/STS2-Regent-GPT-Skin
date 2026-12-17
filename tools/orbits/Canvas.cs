@@ -53,6 +53,14 @@ internal sealed class Canvas {
         this.rig=rig; W=w;H=h; Scale=scale;Origin=new(w*.51f,h-112*scale);
         dest=new Color4[w*h];seen=new int[w*h];Output=new byte[w*h*4];
     }
+    Color4[]? previous;
+    internal void SaveLayer(){
+        previous??=new Color4[dest.Length];
+        Array.Copy(dest,previous,dest.Length);
+    }
+    internal void Cross(float t){
+        for(int j=0;j<dest.Length;j++)dest[j]=Color4.Lerp(previous![j],dest[j],t);
+    }
     internal void Clear()=>Array.Clear(dest);
     internal V Map(V p)=>new(Origin.X+Scale*p.X-.5f,Origin.Y-Scale*p.Y-.5f);
     internal void Render(Geometry g,float opacity){

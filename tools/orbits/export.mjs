@@ -114,6 +114,33 @@ function grid(name,cols,rows){
  }
 }
 for(const part of ['mantle','silk','shoulder','drop'])grid(part,10,14);
+// Extra underpaint for the spread collar, bare shoulder and oblique far cuff.
+paint('collar',822,3670,232,300,172,67,'chest',f=>{
+ f('#524475','M-105 11Q-58 -49 -18 -30L-2 60L-23 209Q-40 213 -53 176L-60 101L-98 40Z');
+ f('#da9f9c','M-131 -9Q-109 -50 -17 -36L-26 -9L-66 46L-110 39Z');
+ f('#ffdacf','M-130 -8Q-109 -48 -14 -33L-22 -15L-65 36Q-113 43 -130 14Z');
+ f('#ffe4d3','M-103 -32Q-90 -36 -53 -33L-111 -23Z');
+ f('#554474','M-107 41Q-74 39 -51 11L-61 73L-96 56Z');
+ f('#ffdfa9','M-88 49L-58 19L-67 38Z');
+});
+paint('wrap',1060,3660,194,260,55,80,'far_elbow',f=>{
+ f('#423661','M-41 1Q-27 -47 21 -38L118 -74L130 -15L49 95L69 168Q22 137 -2 76Z');
+ f('#62538a','M-38 0Q-17 -39 18 -33L117 -70L81 5L48 93L66 159L-3 60Z');
+ f('#73649c','M-29 -7Q-19 -28 32 -31L1 6Z M20 19L64 -28L40 76Z');
+ f('#e4c3a1','M80 -59L92 -64Q31 42 43 74L34 65Q40 7 80 -59Z');
+ f('#fff1cc','M81 -60L88 -63Q33 34 39 63L34 64Q40 3 81 -60Z');
+});
+grid('wrap',10,13);
+paint('pinch',1260,3650,186,162,25,72,'far_hand',f=>{
+ f('#c47e85','M-18 -13L34 -21Q48 -25 83 -6L132 27Q154 45 132 45L83 23Q86 41 104 54L110 66Q104 75 93 67L54 44L30 16L-19 20Z');
+ f('#ffdccd','M-19 -15L40 -22Q69 -20 96 5L137 32Q151 44 133 42L78 15Q77 33 104 56L108 67L97 66L46 33L23 13L-19 18Z');
+ f('#ecafa9','M37 2Q71 26 85 15L111 32L83 24L95 46Q55 37 37 2Z');
+ f('#ffded3','M39 -3Q70 19 85 14L120 38Q118 47 108 44L72 28Z');
+ f('#fff1d9','M33 -16Q45 -23 70 -12L51 -13Z');
+});
+// A finer eye mesh steers both irises without turning the crown or redrawing the face.
+parts.focus=quad(714,918,299,300,-181,276,'head');
+grid('focus',88,84);
 // Sample Spine itself so curved timelines and partial weights survive the conversion.
 function sample(track){
  const json={...source,animations:{idle:track}};
