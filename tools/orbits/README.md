@@ -6,13 +6,23 @@
 
 运行 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill -Flat` 在隔离副本使用离线档 40004。检查 game.log 中的 C Spine mounted、C hurt passed、两次 skill passed、C skill to strike passed 和 meteor passed。首次录制共 750 帧，60 fps。防御、死亡和处决不在本次测试内。
 
+## 通用攻击复测
+
+用户选择用 v069 第 27 轮「叠轨敕落」替换「握掌碎星」的整个动作位，保留一次落掌、自然收手。测试演员按 `Motions.Select(card) == "attack"` 分派，手动瞄准和出牌共用选取规则。彗星在飞弹回调接续，白龙接管时清除人物动作。关闭特效时仍走通用攻击分派。自动出牌直接施放。发布包未更新。
+
+准备两套拆件后运行 `./tools/orbits/compile.ps1`。在隔离副本、离线档 40004 下，运行 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Multi -Flat` 录 Astra C，将 `-Flat` 换成 `-Lord` 录 Lord。用录制目录的 `motions.csv` 核对每张牌只有一次 strike，60 fps 下持续 65 帧。用 `game.log` 核对辐射八波双目标各 24，星尘八星总计 40，天际钻头四能量八段总计 64，天穹之力三段总计 18。前三张牌自第四段命中时人物已回到待机，逐段反馈继续。未覆盖自动出牌、特效关闭、零段、提前击杀、白龙、彗星或多人。
+
+历史试案仅供对照。录制时设置环境变量 `GPT_MULTI_PRESS=1` 可复现辐射、星尘、天际钻头逐次压腕，其余卡不受影响。将默认版和压腕版两个 Astra 录制目录依次传给 `python tools/orbits/multi.py` 可重做前三张的[对照录像](../../references/astra-orbits/multi/compare.mp4)。左上为选定的单次落掌，左下为未采用的压腕版。
+
 ## 原版动作研究
 
 起点为 5ab61b4。用户决定保留 v017 和玩法时序，把拖牌时间交给表演。B「举星敕落」是比较基准。下文的选留是制作建议。试演与本机录像都不进入发布包。
 
 ## 技能牌 · 拨轮
 
-用户已选定 v080。隔离测试 DLL 在 Astra 手动出牌且原有映射为 skill 时启用，保留单独的防御、号令等分支。导出骨架后运行 `./tools/orbits/compile.ps1` 和 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill`。离线档 40004 脚本验证崇拜拖起取消、再次拖起打出、打击扣 6 血和防御得 5 格挡。[755 帧实机录像](../../references/astra-orbits/skill/trim/live.mp4)。真人拖牌、联机及不同动作连续排队仍待验证。
+用户已选定 v080 替换整个通用技能动作位。两套测试外观都在检查特效开关前按 `Motions.Select(card) == "skill"` 分派。手动持牌时架环，取消时收回，自动出牌直接拨轮。自动出牌可能在本帧动画更新后触发，待机图等到演员贴图可以显示时才隐藏。
+
+导出两套骨架后运行 `./tools/orbits/compile.ps1`。在离线档 40004 上用 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill -Flat` 测 Astra C，将 `-Flat` 换成 `-Lord` 测 Lord。用默认开启的战斗特效测一次，再在录制进程中设置 `GPT_ORBIT_NO_FX=1` 强制关闭这一场的特效，保留玩家设置。用崇拜验证拖牌取消、打出、自动出牌得星和回位，随后验证打击，Lord 还验证防御。按开启 Astra、开启 Lord、关闭 Astra、关闭 Lord 的顺序将四个录制目录传给 `python tools/orbits/wheel.py`，检查日志和角色是否有空帧，导出[四组同步录像](../../references/astra-orbits/skill/wheel.mp4)。真人拖牌、联机及不同动作连续排队仍待验证。
 
 v080 在抬手和回位时沿用 v017 左上臂的 under_sleeve 和 far_upper，流苏随袖移动，右臂从前方经过时自然遮住。运行 `./tools/orbits/skill.ps1 -Trim` 生成[近景对照](../../references/astra-orbits/skill/trim/trim.png)与[同步视频](../../references/astra-orbits/skill/trim/compare.mp4)。与 v079 关节采样一致，已通过 459 例切换和 975 例帧率测试。
 

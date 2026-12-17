@@ -45,8 +45,23 @@ internal sealed partial class Motions {
         skillActor=new Actor(artwork,80,1,canvas);
         GD.Print("[orbit] v0",id," / ",round);
     }
+    // Follow the shared motion mapping, including generated cards and TheBomb.
+    // Dragon transformations take over at the attack event, not during drag.
+    static bool StudyStrike(CardModel card)=>Select(card)=="attack";
+    static bool DragonCard(CardModel card)=>card is Hegemony or Devastate or
+        CrashLanding or CrushUnder or KnockoutBlow or KinglyPunch or KinglyKick;
+    internal bool HasActor=>strikeActor!=null;
+    CardModel? volley;
+    internal void Contact<T>() where T:CardModel {
+        if(DisplayStrike && volley is T)strikeActor!.VolleyContact();
+    }
+    internal void FinishVolley(CardModel card){
+        if(!ReferenceEquals(volley,card))return;
+        volley=null;
+        strikeActor?.EndVolley();
+    }
     void Begin(CardModel card){
-        var next=card is StrikeRegent?strikeActor:skillActor;
+        var next=StudyStrike(card)?strikeActor:skillActor;
         if(actor!=next){ResetAim();actor=next;}
         if(live)return;
         var track=State.Call("get_current",0).AsGodotObject();
@@ -55,8 +70,9 @@ internal sealed partial class Motions {
             actor.Stars=8+clock;actor.Draw();
             actor.HomeBias=new System.Numerics.Vector2(orb.Position.X,-orb.Position.Y)/.205f-actor.Orb;
         }
+        // An automatic play may arrive after this frame's Aim tick.
+        // Present switches both sprites once the actor texture is ready.
         actor.Draw();live=true;
-        body.Hide();orb.Hide();
     }
     void Present(){
         actor!.Draw();
@@ -68,10 +84,12 @@ internal sealed partial class Motions {
         action.Scale=Vector2.One*(.205f/c.Scale);
         action.Offset=new Vector2(-c.Origin.X,-c.Origin.Y);
         action.SetMeta("frame",Mathf.RoundToInt(actor.Age*60));
+        action.SetMeta("orbit_actor",actor.Id);
         action.SetMeta("clip",actor.Phase=="fire"?(actor==skillActor?"skill":"strike"):actor.Phase);
         action.Show();orb.Hide();body.Hide();
     }
     void ResetAim(){
+        volley=null;
         selected=null;dragging=null;queued=0;
         if(!live)return;
         live=false;
@@ -88,7 +106,7 @@ internal sealed partial class Motions {
         GD.Print("[orbit] recoil from ",actor.Phase," at ",actor.Age);
         actor.Recoil();
     }
-    internal void Aim(Creature owner,float dt,float rate,bool hurt){
+    internal void Aim(Creature owner,float dt,float rate,bool hurt,bool effects){
         if(actor==null||current!=null||!owner.IsAlive)return;
         if(live&&actor.Phase=="recoil"){
             actor.Tick(dt);
@@ -99,7 +117,8 @@ internal sealed partial class Motions {
         var hand=NCombatRoom.Instance?.Ui?.Hand;
         var play=hand?.InCardPlay==true?hand.GetChildren().OfType<NCardPlay>().FirstOrDefault(n=>!n.IsQueuedForDeletion()):null;
         if(play!=null && play!=dragging && play.Holder?.CardNode?.Model is CardModel card &&
-           card.Owner.Creature==owner && (card is StrikeRegent || Select(card)=="skill")){
+           card.Owner.Creature==owner && ((StudyStrike(card) && !(effects && DragonCard(card))) ||
+                                        Select(card)=="skill")){
             Begin(card);
             GD.Print("[orbit] aim from ",actor.Phase," at ",actor.Age);
             illustrated.Remove(card);
@@ -142,6 +161,8 @@ internal sealed partial class Motions {
         Begin(card);
         GD.Print("[orbit] fire from ",actor.Phase," at ",actor.Age," ready=",actor.Ready," same=",selected==card);
         actor.Fire();
+        volley=System.Environment.GetEnvironmentVariable("GPT_MULTI_PRESS")=="1" &&
+            card is Stardust or HeavenlyDrill or Radiate ? card : null;
         if(selected==card){selected=null;dragging=null;queued=0;}
     }
 }

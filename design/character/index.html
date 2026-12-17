@@ -12,7 +12,8 @@ h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:500;letter-spacing:.09em
 h2{font-size:1.5rem;margin:3.7rem 0 1rem;border-top:1px solid #51485d;padding-top:1rem}
 p,figcaption{color:#cbc2d7;margin:.4rem 0 1rem}figcaption{font-size:.93rem;margin:.5rem 0 0}
 .stage{display:grid;grid-template-columns:1fr minmax(15rem,30%);gap:1.3rem;margin:1.8rem 0}
-.screen{background:#262636;aspect-ratio:1.45;display:grid;align-content:center;border-radius:8px;overflow:hidden}
+.screen{background:#262636;aspect-ratio:1.65;display:flex;align-items:center;border-radius:8px;overflow:hidden}
+#edition{letter-spacing:.05em}
 img,video{display:block;width:100%;height:auto;border-radius:7px}.screen video{height:100%;max-height:53vh;object-fit:contain}
 .actions,.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.grid{gap:1.5rem}figure{margin:0}
 button,select{font:inherit;color:inherit;background:#29293e;border:1px solid #51485d;border-radius:6px;cursor:pointer;padding:.55rem}
@@ -20,6 +21,7 @@ button:hover,select:hover{border-color:#dfbd90}button[aria-pressed=true]{backgro
 #motion{font-size:1.3rem;margin:.6rem 0}.row{justify-content:space-between;margin-top:.9rem;font-size:.9rem}
 .compact img{height:16rem;object-fit:contain;background:#29293e}
 @media(max-width:800px){main{margin-top:1.3rem}.stage,.grid{grid-template-columns:1fr}.actions{grid-template-columns:repeat(5,1fr)}button{font-size:.9rem;padding:.5rem 0}.screen{aspect-ratio:auto}.screen video{height:auto}}
+@media(max-width:600px){.actions{grid-template-columns:repeat(3,1fr)}.row{gap:.5rem}#edition{width:100%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 <main>
@@ -27,23 +29,29 @@ button:hover,select:hover{border-color:#dfbd90}button[aria-pressed=true]{backgro
     <a href="#battle">战斗</a><a href="#outfits">服装</a><a href="#rooms">房间与手势</a><a href="#shared">白龙与星象仪</a>
   </nav></header>
   <h1 id="battle">储君 · 人物与动作</h1>
-  <p>画面左侧为黑白原装 Lord，右侧为紫白礼装 Astra。可按方向键切换动作。</p>
+  <p>左侧为黑白原装 Lord，右侧为紫白礼装 Astra。可按方向键切换动作。</p>
   <section class="stage">
-    <div><div class="screen"><video id="player" src="astra/idle.mp4" muted playsinline controls loop preload="metadata"></video></div>
-      <div class="row"><a id="solo" href="lord/idle.gif">查看 Lord 单人原片</a>
+    <div><div class="screen"><video id="player" src="current/idle.mp4" muted playsinline controls loop preload="metadata"></video></div>
+      <div class="row"><small id="edition"></small>
+      <button id="compare" type="button">查看 0.2.67</button>
       <label>速度 <select id="speed"><option value=".25">¼ ×</option><option value=".5">½ ×</option><option value="1" selected>原速</option></select></label></div>
     </div>
-    <div><div class="actions" aria-label="动作选择"></div><div aria-live="polite"><div id="motion"></div><p id="note"></p></div></div>
+    <div><div class="actions" aria-label="动作选择"></div><div aria-live="polite"><div id="motion"></div><p id="note"></p></div>
+      <a id="solo" hidden>查看 Lord 单人原片</a>
+      <a id="multi" href="../../references/astra-orbits/multi/single.mp4" hidden>多段攻击 · 单次落掌实机</a>
+      <a id="wheel" href="../../references/astra-orbits/skill/wheel.mp4" hidden>拨轮 · 手动与自动出牌实机</a>
+    </div>
   </section>
   <h2 id="outfits">服装与战斗母稿</h2>
   <div class="grid">
-    <figure><a href="astra/design.png"><img loading="lazy" src="astra/design.png" alt="紫白礼装设定"></a><figcaption>Astra · 紫白礼装　<a href="../../assets/character/astra/battle/v017/source/idle.png">战斗原画</a></figcaption></figure>
+    <figure><a href="astra/design.png"><img loading="lazy" src="astra/design.png" alt="紫白礼装设定"></a><figcaption>Astra · 紫白礼装　<a href="current/astra.png">C 版战斗原画</a> · <a href="../../assets/character/astra/battle/v017/source/idle.png">发布版 v017</a></figcaption></figure>
     <figure><a href="lord/design.png"><img loading="lazy" src="lord/design.png" alt="黑白原装设定"></a><figcaption>Lord · 黑白原装　<a href="../../assets/character/lord/battle/v016/source/idle.png">战斗原画</a></figcaption></figure>
   </div>
   <h2 id="rooms">商店、篝火与遗物手势</h2>
+  <figure style="max-width:762px;margin:0 auto 1.5rem"><video controls muted playsinline loop preload="metadata" src="current/rooms.mp4"></video><figcaption>Astra C 版 · 左为商店 v005，右为篝火 v003</figcaption></figure>
   <div class="grid">
-    <figure><video controls muted playsinline loop preload="metadata" src="rooms/merchant.mp4"></video><figcaption>商店 · 托肘抚颏</figcaption></figure>
-    <figure><video controls muted playsinline loop preload="metadata" src="rooms/rest-site.mp4"></video><figcaption>篝火 · 坐姿取暖</figcaption></figure>
+    <figure><video controls muted playsinline loop preload="metadata" src="rooms/merchant.mp4"></video><figcaption>0.2.67 商店 · 托肘抚颏</figcaption></figure>
+    <figure><video controls muted playsinline loop preload="metadata" src="rooms/rest-site.mp4"></video><figcaption>0.2.67 篝火 · 坐姿取暖</figcaption></figure>
     <figure><img loading="lazy" src="lord/hands.png" alt="黑白装手势"><figcaption>Lord · 指向与猜拳</figcaption></figure>
     <figure><img loading="lazy" src="astra/hands.png" alt="紫白装手势"><figcaption>Astra · 指向与猜拳</figcaption></figure>
   </div>
@@ -68,12 +76,27 @@ const actions=[
  ['dispatch','仆从','前指遣使','食指抬至胸前，袖口让开指尖轮廓，三个仆从动作共用。'],
  ['sweep','君王之剑','收臂拂袖','并指随手臂向低处拂出，短暂缩短前臂投影。']
 ];
+const current={
+ idle:['自然待机 · v050','观察呼吸时重心的起伏，以及长发、裙摆和尾尖的节奏。'],
+ hurt:['屈膝后撤','左脚支撑，右脚后撤承重，再收步回稳。留意小腿与裙褶的交接。完全格挡时不触发。'],
+ attack:['叠轨敕落 · v069','通用攻击。瞄准时托起星环，出牌时压腕落掌。群体和多段攻击只落掌一次，收手后命中特效继续。'],
+ skill:['拨轮 · v080','手动持牌时双手架环，出牌时右手拨动星象仪。自动出牌直接拨轮，关闭战斗特效时仍播放。']
+};
 const player=document.querySelector('#player'),speed=document.querySelector('#speed');
+const compare=document.querySelector('#compare'),solo=document.querySelector('#solo');
 const panel=document.querySelector('.actions');
-function show(index){
- const [id,label,title,note]=actions[index];
- if(!player.src.endsWith('/'+id+'.mp4'))player.src='astra/'+id+'.mp4';
- document.querySelector('#solo').href='lord/'+id+(index<2?'.gif':'.mp4');
+function show(index,updated=true){
+ const [id,,oldTitle,oldNote]=actions[index];
+ const [title,note]=updated && current[id]?current[id]:[oldTitle,oldNote];
+ const src=(updated?'current/':'astra/')+id+'.mp4';
+ if(player.getAttribute('src')!==src)player.src=src;
+ document.querySelector('#edition').textContent=updated?'Lord × Astra C':'发布版 · 0.2.67';
+ compare.textContent=updated?'查看 0.2.67':'返回当前动作';
+ compare.onclick=()=>show(index,!updated);
+ solo.hidden=updated;
+ document.querySelector('#multi').hidden=!updated || id!=='attack';
+ document.querySelector('#wheel').hidden=!updated || id!=='skill';
+ solo.href='lord/'+id+(index<2?'.gif':'.mp4');
  document.querySelector('#motion').textContent=title;
  document.querySelector('#note').textContent=note;
  [...panel.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));

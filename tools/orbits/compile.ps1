@@ -47,13 +47,40 @@ try{
         $m=$m.Replace('StrikePose=>!liveGrip','StrikePose=>DisplayStrike||!liveGrip')
         Set-Content "$w/mod/Motions.cs" $m -NoNewline
         $b=Get-Content -Raw "$w/.seed/BattleEffects.cs"
-        $b=$b.Replace('motions.Aim(owner,(float)layer.GetProcessDeltaTime())','motions.Aim(owner,(float)layer.GetProcessDeltaTime(),Rate,hurting)')
+        $b=$b.Replace('if(death==null && effectsEnabled)motions.Aim(owner,(float)layer.GetProcessDeltaTime())','if(death==null)motions.Aim(owner,(float)layer.GetProcessDeltaTime(),Rate,hurting,effectsEnabled)')
         $b=$b -replace 'motions\.Clear\(\);(\s+const string clip="hurt")','motions.Impact();$1'
         if(!$b.Contains('motions.Impact()')){throw 'Hurt handoff missing'}
         $route='if(card is StrikeRegent regent && SkinSettings.Alternate && !play.CardPlay.IsAutoPlay)motions.Commit(regent);'
         if(!$b.Contains($route)){throw 'Manual card route changed'}
-        $b=$b.Replace($route,'if((card is StrikeRegent || clip=="skill") && (SkinSettings.Alternate || System.Environment.GetEnvironmentVariable("GPT_LORD_STUDY")=="1") && !play.CardPlay.IsAutoPlay)motions.Commit(card);')
+        $b=$b.Replace($route,'if(motions.HasActor && !dragon && clip=="attack" && (card is not Comet || !cometPatched || !Strike.Ready))motions.Commit(card);')
+        $plain='if(!effectsEnabled){motions.Play(clip,false);return;}'
+        if(!$b.Contains($plain)){throw 'Effects branch changed'}
+        # Route all generic skills before the effects switch, including automatic plays.
+        $b=$b.Replace($plain,'if(motions.HasActor && clip=="skill"){motions.Commit(card);Trace("wheel "+card.GetType().Name+" auto="+play.CardPlay.IsAutoPlay+" effects="+effectsEnabled);return;}
+                            if(!effectsEnabled){if(motions.HasActor && clip=="attack")motions.Commit(card);else motions.Play(clip,false);return;}')
+        $b=$b.Replace('bool effectsEnabled=SkinSettings.Enabled(SkinSettings.Effects);','bool effectsEnabled=System.Environment.GetEnvironmentVariable("GPT_ORBIT_NO_FX")!="1" && SkinSettings.Enabled(SkinSettings.Effects);')
+        # Comet starts on its missile callback. Commit consumes any already
+        # illustrated manual release and still works for an automatic play.
+        $comet=Get-Content -Raw mod/CometEffect.cs
+        $launch='host.motions.Play("attack",true);'
+        if(!$comet.Contains($launch)){throw 'Comet launch changed'}
+        Set-Content "$w/mod/CometEffect.cs" $comet.Replace($launch,'if(host.motions.HasActor)host.motions.Commit(play.Card);else '+$launch) -NoNewline
+        $finish='if(latest is CardPlayFinishedEntry finished)Execution.Finished(finished.CardPlay);'
+        if(!$b.Contains($finish)){throw 'Card finish hook changed'}
+        $b=$b.Replace($finish,'if(latest is CardPlayFinishedEntry finished){motions.FinishVolley(finished.CardPlay.Card);Execution.Finished(finished.CardPlay);}')
         Set-Content "$w/mod/BattleEffects.cs" $b -NoNewline
+        # Mirror the real VFX contact, once per wave even with multiple targets.
+        foreach($fx in 'Dust','Pulse','Lance'){
+            if(!(Test-Path "$w/.seed/$fx.cs")){Copy-Item "$w/mod/$fx.cs" "$w/.seed"}
+            $source=Get-Content "$w/.seed/$fx.cs" -Raw
+            $hook,$card=switch($fx){
+                Dust {'Trace($"dust contact {number}");';'Stardust'}
+                Pulse {'Trace($"pulse impact {launched} age={age}");';'Radiate'}
+                Lance {'Trace($"lance hit {hits}/{count} age={age} depth={depth}");';'HeavenlyDrill'}
+            }
+            if(!$source.Contains($hook)){throw "$fx contact hook changed"}
+            Set-Content "$w/mod/$fx.cs" $source.Replace($hook,"{host.motions.Contact<MegaCrit.Sts2.Core.Models.Cards.$card>();$hook}") -NoNewline
+        }
         # The original meteor, impact, shadow, sky and deadlines remain intact.
         # Tame only the duplicate additive pass on very light fabric.
         $meteor=Get-Content -Raw mod/Meteor.cs

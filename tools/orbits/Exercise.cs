@@ -18,6 +18,68 @@
                         var point=new Vector2(anchor.Call("get_world_x").AsSingle(),-Math.Abs(anchor.Call("get_world_y").AsSingle()))*.205f;
                         if(orb.Position.DistanceTo(point+new Vector2(0,-32.53f))>5)throw new Exception("Detached orrery");
                     }
+                    if(System.Environment.GetEnvironmentVariable("GPT_ORBIT_STRESS")=="4"){
+                        NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                        foreach(var foe in victims){
+                            await CreatureCmd.SetMaxHp(foe,500);await CreatureCmd.SetCurrentHp(foe,500);
+                        }
+                        async Task Multi<T>(string contact,int expected=0,int damage=0) where T:CardModel {
+                            await Add<T>();
+                            var card=hand.Cards.OfType<T>().Single();
+                            if(card is CelestialMight){
+                                expected=card.DynamicVars.HitCount.IntValue;
+                                damage=expected*card.DynamicVars.Damage.IntValue;
+                            }
+                            if(card is Radiate){
+                                var hits=(MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar)card.DynamicVars["CalculatedHits"];
+                                int gain=expected-(int)hits.Calculate(null);
+                                if(gain>0)await PlayerCmd.GainStars(gain,player);
+                            }
+                            await Frames(35);
+                            var holder=ui.ActiveHolders.First(h=>h.CardNode?.Model==card);
+                            var pos=holder.Hitbox.GetGlobalTransformWithCanvas()*(holder.Hitbox.Size*.5f);
+                            var target=room.GetCreatureNode(near)!;
+                            bool targeted=card is HeavenlyDrill or CelestialMight;
+                            var dest=targeted?target.GetGlobalTransformWithCanvas().Origin-new Vector2(0,85):new Vector2(884,325);
+                            int hp=victims.Sum(v=>v.CurrentHp),startEvent=BattleEffects.Events.Count;
+                            testZone=false;MoveTo(pos);await Frames(3);Click(pos,true);await Frames(1);
+                            if(!ui.InCardPlay)ui.Call("StartCardPlay",holder,false);
+                            testZone=true;MoveTo(dest-new Vector2(0,140));await Frames(2);MoveTo(dest);await Frames(3);
+                            if(targeted){
+                                var manager=MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager.Instance;
+                                manager.OnNodeHovered(target);
+                                var arrow=manager.GetNode<MegaCrit.Sts2.Core.Nodes.Combat.NTargetingArrow>("TargetingArrow");
+                                HarmonyLib.AccessTools.Field(arrow.GetType(),"_followMouse").SetValue(arrow,false);
+                                arrow.UpdateDrawingTo(dest);
+                            }
+                            await Frames(42);
+                            if(!action.Visible||action.GetMeta("clip").AsString()!="aim")throw new Exception("No aim "+typeof(T).Name);
+                            GD.Print("[study] release ",typeof(T).Name," frame=",Engine.GetProcessFrames());
+                            Click(dest,false);
+                            int seen=0;
+                            for(int f=0;f<480 && seen<expected;f++){
+                                await Frames(1);
+                                int now=BattleEffects.Events.Skip(startEvent).Count(e=>e.Name.StartsWith(contact));
+                                if(now!=seen)GD.Print("[study] ",typeof(T).Name," hit=",now," +",f+1," pose=",action.Visible?action.GetMeta("clip").AsString():"idle");
+                                seen=now;
+                            }
+                            await Frames(92);CheckIdle();
+                            int loss=hp-victims.Sum(v=>v.CurrentHp);
+                            seen=BattleEffects.Events.Skip(startEvent).Count(e=>e.Name.StartsWith(contact));
+                            GD.Print("[study] ",typeof(T).Name," contacts=",seen," damage=",loss);
+                            if(seen!=expected||loss!=damage||hand.Cards.Contains(card))throw new Exception("Multi mismatch "+typeof(T).Name);
+                        }
+                        await Multi<Radiate>("pulse impact",8,24*victims.Length);
+                        await PlayerCmd.SetStars(8,player);
+                        await Multi<Stardust>("dust contact",8,40);
+                        await PlayerCmd.SetEnergy(4,player);
+                        await Multi<HeavenlyDrill>("lance hit ",8,64);
+                        await PlayerCmd.SetEnergy(4,player);
+                        await PlayerCmd.SetStars(8,player);
+                        await Multi<CelestialMight>("star contact ");
+                        GD.Print("[study] multi passed");
+                        return;
+                    }
                     int count=0;
                     async Task Drag(string tag,bool cancel,int frames,bool second=false,bool interrupt=false,int settle=42,bool switchTarget=false){
                         var victim=second?far:near;
@@ -117,10 +179,25 @@
                             Click(dest,false);await Frames(10);
                             if(!action.Visible||action.GetMeta("clip").AsString()!=(cancelSkill?"cancel":"skill"))
                                 throw new Exception("Skill transition");
+                            if(action.GetMeta("orbit_actor").AsInt32()!=80)throw new Exception("Wrong skill actor");
                             await Frames(88);CheckIdle();
                             if(hand.Cards.Contains(skill)!=cancelSkill)throw new Exception("Skill payment");
                             GD.Print("[study] skill passed cancel=",cancelSkill);
                         }
+                        await Add<Venerate>();await Frames(30);
+                        var automatic=hand.Cards.OfType<Venerate>().First();
+                        int starsBefore=player.PlayerCombatState!.Stars;
+                        var autoCast=CardCmd.AutoPlay(new ThrowingPlayerChoiceContext(),automatic,null);
+                        int wheelFrames=0;
+                        for(int i=0;i<100;i++){
+                            await Frames(1);
+                            if(action.Visible && action.GetMeta("clip").AsString()=="skill" &&
+                               action.GetMeta("orbit_actor").AsInt32()==80)wheelFrames++;
+                        }
+                        await autoCast;CheckIdle();
+                        if(wheelFrames<50||wheelFrames>56||hand.Cards.Contains(automatic)||
+                           player.PlayerCombatState.Stars<=starsBefore)throw new Exception("Automatic wheel "+wheelFrames);
+                        GD.Print("[study] auto wheel passed frames=",wheelFrames);
                         await Drag("after skill",false,45);
                         await Frames(105);CheckIdle();
                         if(initial-near.CurrentHp!=6)throw new Exception("Strike after skill");

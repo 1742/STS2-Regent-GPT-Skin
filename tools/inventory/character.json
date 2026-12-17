@@ -29,10 +29,25 @@
         "tools/rig/tune-rig.mjs",
         "tools/rig/paths.mjs",
         "tools/rig/claude-idle.mjs",
-        "tools/rig/rebuild.py"
+        "tools/rig/rebuild.py",
+        "tools/orbits/preview.py",
+        "tools/orbits/preview_cycles.py",
+        "tools/orbits/preview-spine.mjs"
       ],
       "preview": [
-        "design/character/index.html"
+        "design/character/index.html",
+        "design/character/current/idle.mp4",
+        "design/character/current/hurt.mp4",
+        "design/character/current/attack.mp4",
+        "design/character/current/skill.mp4",
+        "design/character/current/death.mp4",
+        "design/character/current/guard.mp4",
+        "design/character/current/power.mp4",
+        "design/character/current/command.mp4",
+        "design/character/current/dispatch.mp4",
+        "design/character/current/sweep.mp4",
+        "design/character/current/rooms.mp4",
+        "design/character/current/astra.png"
       ],
       "notes": "两套动作、房间和特效使用公共工具。Node 依赖装在 .godot/rig-analysis，需保留到迁出或验证重装。首次完整重建不能启用 -ReuseSheets，Astra 迫降在 motions.mjs 之后读刚生成的 40 到 65 号攻击帧。"
     },

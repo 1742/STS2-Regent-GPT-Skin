@@ -59,6 +59,14 @@ internal sealed partial class Actor {
     Key from,pose,velocity,entry;
     float readyFrom,pulseFrom,settleFrom;
     internal float Stars;
+    // Only the multi-hit study arms this. Keep the idle rig and lag clocks
+    // moving while the casting hand waits for the next contact.
+    float sustain,beatAge=1;
+    internal void VolleyContact(){
+        if(Phase!="fire" || Age>.32f)return;
+        sustain=.55f;beatAge=0;
+    }
+    internal void EndVolley()=>sustain=0;
     float wheelAngle,wheelSpeed;
     float rejoin,refillFrom=1;
     float thinking;
@@ -79,7 +87,7 @@ internal sealed partial class Actor {
             refillFrom=1-Pulse;
         }
         from=pose;entry=velocity;readyFrom=Ready;pulseFrom=Pulse;settleFrom=Settle;
-        Phase=next;Age=0;
+        Phase=next;Age=0;sustain=0;beatAge=1;
     }
     internal void Aim()=>Enter("aim");
     internal void Cancel()=>Enter("cancel");
@@ -104,7 +112,13 @@ internal sealed partial class Actor {
         return from*(1-w)+target*w+entry*(Duration*Sat(t)*Pow(1-Sat(t),3)*.54f);
     }
     void Advance(float dt){
-        Age+=dt;Time+=dt;Stars+=dt;
+        Time+=dt;Stars+=dt;beatAge+=dt;
+        if(sustain>0){
+            sustain-=dt;
+            // Stardust can land after the wrist has already passed the
+            // hold point. Never rewind the arm to catch a late contact.
+            if(Age<.255f)Age=Min(Age+dt,.255f);
+        }else Age+=dt;
         if(Phase=="aim")thinking=Age;
         float t=Age/Duration;
         Key prev=pose;

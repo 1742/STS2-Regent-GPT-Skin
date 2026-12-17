@@ -2,7 +2,7 @@ using AstraStudy;
 using System.Globalization;
 using System.Diagnostics;
 CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
-var folder="build/astra-orbits";
+var folder=Environment.GetEnvironmentVariable("ORBITS_RIG")??"build/astra-orbits";
 var rig=Rig.Load(folder);
 var round=int.Parse(args[0]);
 var test=args[1];int fps=int.Parse(args[2]),w=int.Parse(args[3]),h=int.Parse(args[4]);

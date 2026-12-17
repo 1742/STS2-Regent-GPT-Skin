@@ -25,6 +25,10 @@
 
 ## 开发者入口
 
+**通用攻击采用「叠轨敕落」单次落掌。** 在隔离测试中替换「握掌碎星」的整个动作位。辐射、星尘、天际钻头和天穹之力出牌各落掌一次，逐段命中特效继续。逐次压腕试案留作对照。[Astra C 实机](references/astra-orbits/multi/single.mp4) · [Lord 实机](references/astra-orbits/multi/single-lord.mp4) · [复测方法](tools/orbits/README.md#通用攻击复测)。发布包未变。
+
+**[人物展示页](design/character/index.html)已同步双套高清动作。** 左侧 Lord，右侧 Astra C。十种战斗动作均由骨架和原始贴图渲染为 1440 × 864，可逐项切回 0.2.67 对照。[房间演示](design/character/index.html#rooms)收录 Astra C 版商店与篝火。按[拆件流程](tools/orbits/README.md#c-版拆件试验)准备 Astra C 和 Lord 的测试骨架后，运行 `python tools/orbits/preview.py` 重新导出，房间演示与原画读取本机 `references/`。发布包未变。
+
 **商店与篝火已接入四张 v009 日常插画。** 与四张 v005 梗图共用轮播，离线档 40004 已在两处各验证八张。[实机截图](design/expressions/daily/in-game.png) · [悬停预览](design/expressions/daily/index.html) · [八张总览](design/expressions/daily/meme-pool.png) · [四版画风对照](design/expressions/daily/four-styles.png)
 
 **战斗悬停已接入 C 版气泡入场。** A2 框从左下角展开，换牌直接切图，移开后淡出。[思量、得意、开心](design/expressions/index.html#hand)换用现版画风新稿，其余 11 张沿用原画。[隔离实机](references/hover-bubble/live.mp4) · [四分之一速](references/hover-bubble/slow.mp4) · [制作与验证](docs/expressions/README.md)。发布包未变。
@@ -41,7 +45,7 @@
 
 **Astra 普通打击已选定第 27 轮「叠轨敕落」。** 右臂收近、翘尾，保留 v017 的掌根和拇指，四指伸直。[全身与右手近景对照](references/astra-orbits/r27/palm.mp4)。
 
-**Astra 通用技能已选定 v080「拨轮」。** 沿用 v059 持牌方向，减小前倾、收回左肘并保留流苏，出牌拨动八环快速旋转。隔离测试版将手动通用技能接到 v080，普通打击用第 27 轮。离线档 40004 已用脚本验证崇拜取消及打出、打击和防御。[实机录像](references/astra-orbits/skill/trim/live.mp4) · [动作近景](references/astra-orbits/skill/trim/80.mp4)。正式包未变。
+**通用技能统一使用 v080「拨轮」。** Astra C 和 Lord 的隔离测试版把原「双手调星」动作位换成拨轮。手动、自动和关闭战斗特效时均生效，防御、号令等专属动作继续独立分派。[崇拜四组实机对照](references/astra-orbits/skill/wheel.mp4) · [动作近景](references/astra-orbits/skill/trim/80.mp4) · [复测方法](tools/orbits/README.md#技能牌--拨轮)。正式包未变。
 
 **Astra 普通打击 · 第 22 轮。** 用户偏好 v069「叠轨敕落」，本轮收拢角色右臂、抬起龙尾，保留托印与压腕。[前后对照](references/astra-orbits/r22/compare.mp4) · [实机全景](references/astra-orbits/r22/69.mp4) · [四连打](references/astra-orbits/r22/rush-69.mp4) · [复现](tools/orbits/README.md)。以下推荐保留作历史记录，发布包未变。
 

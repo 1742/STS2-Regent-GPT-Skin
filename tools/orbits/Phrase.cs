@@ -123,6 +123,10 @@ internal sealed partial class Actor {
                 Pulse=Mix(pulseFrom,1,Q(t,.01f,.92f))*(1-Q(Age,.51f,.95f));
                 Settle=Mix(settleFrom,1,Q(t,0,.67f))*(1-Q(Age,.45f,1));
                 pose=Cast(t)+inertia;
+                if(beatAge<.32f){
+                    float press=Bump(beatAge,0,.065f,.29f);
+                    pose+=new Key{X=8,Y=-6,Ribs=-1.15f,Arm=-2,Fore=-3,Palm=-6,Near=2}*press;
+                }
                 if(Age>=1.085f)Phase="idle";
                 break;
         }
