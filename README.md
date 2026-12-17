@@ -25,6 +25,8 @@
 
 ## 开发者入口
 
+**Astra 普通打击 · 七种施法试演。** [试验记录与复现](tools/orbits/README.md) · [第一轮剪影](references/astra-orbits/r1/keys.png) · [七列动态草案](references/astra-orbits/r1/block.mp4)。v056–062 是独立研究，沿用 v017 人物，原 B 保留作基准。0.2.67 和工坊未变。
+
 **Astra 普通打击瞄准幅度试选。** [三列同步实机](references/astra-grip/reach.mp4) · [局部循环](references/astra-grip/reach.gif) · [A 舒臂引星全景](references/astra-grip/reach-1.mp4) · [B 举星敕落全景](references/astra-grip/reach-2.mp4)。A 用 360 ms 前移展臂，B 用 400 ms 后移高举，取消最多 320 ms，完整瞄准后约 132 ms 握紧。两版沿用 v017、v041 的待机轨和 v053–v055 的抬臂补画。隔离测试沿用下述四项操作，均通过，正式包未变。
 
 [制作脚本、测试补丁和复测步骤](tools/aim/README.md)。B 为本轮推荐对照，尚未定稿。以下按时间倒序保留此前试演。
