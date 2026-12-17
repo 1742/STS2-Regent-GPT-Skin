@@ -1,5 +1,9 @@
 # Astra 普通打击动作研究
 
+## 两套待机
+
+`tools/rig/idle-stance.mjs` 沿用 v050 的 24 秒呼吸周期，把重心转移分给骨盆和大腿，膝盖以下逐渐减弱。前后裙褶分别滞后 0.3 秒和 0.5 秒。大腿图层与支撑脚的骨骼分开，受击仍使用原有的后撤轨迹。重建两套隔离包后运行 `python tools/orbits/preview.py idle hurt attack skill` 更新展示。[下半身同步对照](../../references/lord-orbits/stance/compare.mp4)。
+
 ## C 版拆件试验
 
 在仓库根目录运行 `./tools/orbits/flat.ps1`。以 `references/style-lineup/astra/C.png` 重切可见部件，沿用 v041 的纹理布局，复用眼睑、抬臂遮挡区补画、动作手型及屈膝后撤的腿部补画。常规待机沿用 v050，骨盆摆动移到脊柱。基础件位于 `build/astra-c/cut/parts`，加入腿和裙褶后的拆件位于 `build/astra-hurt/flat/parts`。待机和受击读取独立的 flat.pck，出牌读取同一次拆件导出的 rig.json 和 atlas.rgba。

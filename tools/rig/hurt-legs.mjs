@@ -2,6 +2,7 @@
 // lower-body crop of Astra v017 (270,586), with the positive y axis down.
 import fs from 'node:fs';
 import {liftTail} from './hurt-tail.mjs';
+import {idleStance} from './idle-stance.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
@@ -269,19 +270,8 @@ for(let i=0;i<=164;i++){
 }
 d.animations.hurt=hurt;
 if(flat){
- const idle=json('assets/character/astra/rig/v050/export/regent-study.json').animations.idle_loop;
- // Keep the new leg chains planted by carrying the old sway above the pelvis.
- const hip=idle.bones.hip;
- for(const [type,keys] of Object.entries(hip)){
-  const spine=idle.bones.spine[type]??[];
-  idle.bones.spine[type]=keys.map((p,i)=>{
-   const q=spine[i]??{};
-   return type==='translate'?{time:p.time,x:p.x+(q.x||0),y:p.y+(q.y||0)}:{time:p.time,value:p.value+(q.value||0)};
-  });
- }
- delete idle.bones.hip;
- for(const n of Object.keys(idle.bones))if(index(n)<0)delete idle.bones[n];
- d.animations.idle_loop=idle;
+ d.animations.idle_loop=json('assets/character/astra/rig/v050/export/regent-study.json').animations.idle_loop;
+ idleStance(d);
  liftTail(d);
 }
 for(const ext of ['json','spine-json'])fs.writeFileSync(base+'.'+ext,JSON.stringify(d));

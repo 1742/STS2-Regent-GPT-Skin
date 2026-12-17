@@ -360,7 +360,10 @@ paint('resting',1527,661,190,144,27,72,'near_hand',f=>{
 });
 // Sample Spine itself so curved timelines and partial weights survive the conversion.
 function sample(track){
- const json={...source,animations:{idle:track}};
+ // The action puppet has the original leg chains, without the planted
+ // study rig's extra thigh and pleat bones.
+ const channels=Object.fromEntries(Object.entries(track.bones).filter(([name])=>setup.some(b=>b.name===name)));
+ const json={...source,animations:{idle:{...track,bones:channels}}};
  const data=new S.SkeletonJson(new S.AtlasAttachmentLoader(new S.TextureAtlas(atlas))).readSkeletonData(json);
  const sk=new S.Skeleton(data),idle=data.findAnimation('idle'),frames=[];
  for(let i=0;i<24*30;i++){

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {mesh} from '../rig/mesh.mjs';
 import {liftTail} from '../rig/hurt-tail.mjs';
+import {idleStance} from '../rig/idle-stance.mjs';
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const out='build/lord-orbits/',base='assets/character/lord/',src=base+'rig/v023/',fix=base+'motions/death/v027/';
 const read=p=>JSON.parse(fs.readFileSync(p)),load=p=>read(p+'export/regent-study.json');
@@ -56,16 +57,6 @@ for(const b of d.bones)if(!/_(leg|foot)$/.test(b.name))assert.deepEqual(B[b.name
 d.bones=step.bones;
 d.animations={hurt:step.animations.hurt,idle_loop:load('assets/character/astra/rig/v050/').animations.idle_loop};
 liftTail(d);
-const idle=d.animations.idle_loop.bones;
-for(const [kind,keys] of Object.entries(idle.hip)){
- const torso=idle.spine[kind]??[];
- idle.spine[kind]=keys.map((p,i)=>{
-  const q=torso[i]??{};
-  return kind==='translate'?{time:p.time,x:p.x+(q.x||0),y:p.y+(q.y||0)}:{time:p.time,value:p.value+(q.value||0)};
- });
-}
-delete idle.hip;
-for(const key in idle)if(!B[key])delete idle[key];
 const smooth=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
 for(const name of ['lining','right_panel','left_panel','near_leg','far_leg','near_boot','far_boot']){
  const {a,w,h}=tiles[name],v=a.vertices;
@@ -96,6 +87,7 @@ const move=(name,before)=>{
  d.slots.splice(d.slots.findIndex(s=>s.name===before),0,s);
 };
 move('near_leg','left_panel');
+idleStance(d);
 fs.writeFileSync(out+'export/regent-study.spine-json',JSON.stringify(d));
 export function install(parts,bones,quad){
  for(const [name,{x,y,w,h,bone,a}] of Object.entries(tiles)){
