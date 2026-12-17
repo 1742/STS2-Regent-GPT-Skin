@@ -35,9 +35,10 @@ internal sealed partial class Motions {
     internal bool SoftRim=>DisplayStrike&&actor!.Round>=6;
     bool DisplayStrike=>live&&actor==strikeActor&&actor?.Phase=="fire";
     void LoadAim(){
-        if(!SkinSettings.Alternate)return;
+        bool lord=System.Environment.GetEnvironmentVariable("GPT_LORD_STUDY")=="1";
+        if(SkinSettings.Alternate==lord)return;
         int id=int.Parse(System.Environment.GetEnvironmentVariable("GPT_ORBITS")!);
-        artwork??=Rig.Load(Path.GetFullPath(System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1"?"../../astra-c":"../../astra-orbits"));
+        artwork??=Rig.Load(Path.GetFullPath(lord?"../../lord-orbits":System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1"?"../../astra-c":"../../astra-orbits"));
         int round=int.Parse(System.Environment.GetEnvironmentVariable("GPT_ROUND")??"3");
         var canvas=new AstraStudy.Canvas(artwork,592,664,664f/1980);
         actor=strikeActor=new Actor(artwork,id,round,canvas);

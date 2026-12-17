@@ -92,13 +92,14 @@
                     if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
                     await Frames(32);
                     if(System.Environment.GetEnvironmentVariable("GPT_ORBIT_STRESS")=="3"){
-                        bool flatTest=System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1";
+                        bool lordTest=System.Environment.GetEnvironmentVariable("GPT_LORD_STUDY")=="1";
+                        bool flatTest=lordTest||System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1";
                         if(flatTest){
                             await Frames(75);CheckIdle();
                             var hpBefore=hero.CurrentHp;
                             await Damage(2);await Frames(84);CheckIdle();
                             if(hero.CurrentHp!=hpBefore-2||!BattleEffects.Events.Any(e=>e.Name=="hurt"))throw new Exception("C hurt");
-                            GD.Print("[study] C hurt passed");
+                            GD.Print(lordTest?"[study] Lord hurt passed":"[study] C hurt passed");
                         }
                         if(!hand.Cards.OfType<Venerate>().Any())await Add<Venerate>();
                         await Frames(30);
@@ -124,7 +125,15 @@
                         await Frames(105);CheckIdle();
                         if(initial-near.CurrentHp!=6)throw new Exception("Strike after skill");
                         if(flatTest){
-                            GD.Print("[study] C skill to strike passed");
+                            GD.Print(lordTest?"[study] Lord skill to strike passed":"[study] C skill to strike passed");
+                            if(lordTest){
+                                if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
+                                await Frames(24);
+                                await Drag("Lord retract",true,58,settle:70);
+                                await Play<DefendRegent>();
+                                if(hero.Block!=5)throw new Exception("Lord guard after retract");
+                                GD.Print("[study] Lord guard passed");
+                            }
                             return;
                         }
                         await Play<DefendRegent>();

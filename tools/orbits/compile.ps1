@@ -20,6 +20,12 @@ try{
         $atlas='        var atlas = ClassDB.Instantiate("SpineAtlasResource").AsGodotObject();'
         if(!$skin.Contains($atlas)){throw 'Skin loader changed'}
         $mount=@'
+        if(path=="res://gpt_regent/regent-study" && System.Environment.GetEnvironmentVariable("GPT_LORD_STUDY")=="1"){
+            var pack=System.IO.Path.GetFullPath("../../lord-orbits/flat.pck").Replace('\\','/');
+            if(!ProjectSettings.LoadResourcePack(pack))throw new InvalidOperationException(pack);
+            path="res://lord_study/regent-study";
+            GD.Print("[study] Lord Spine mounted");
+        }
         if(path=="res://gpt_regent/alternate/regent-study" && System.Environment.GetEnvironmentVariable("GPT_FLAT")=="1"){
             var pack=System.IO.Path.GetFullPath("../../astra-c/flat.pck").Replace('\\','/');
             if(!ProjectSettings.LoadResourcePack(pack))throw new InvalidOperationException(pack);
@@ -46,7 +52,7 @@ try{
         if(!$b.Contains('motions.Impact()')){throw 'Hurt handoff missing'}
         $route='if(card is StrikeRegent regent && SkinSettings.Alternate && !play.CardPlay.IsAutoPlay)motions.Commit(regent);'
         if(!$b.Contains($route)){throw 'Manual card route changed'}
-        $b=$b.Replace($route,'if((card is StrikeRegent || clip=="skill") && SkinSettings.Alternate && !play.CardPlay.IsAutoPlay)motions.Commit(card);')
+        $b=$b.Replace($route,'if((card is StrikeRegent || clip=="skill") && (SkinSettings.Alternate || System.Environment.GetEnvironmentVariable("GPT_LORD_STUDY")=="1") && !play.CardPlay.IsAutoPlay)motions.Commit(card);')
         Set-Content "$w/mod/BattleEffects.cs" $b -NoNewline
         # The original meteor, impact, shadow, sky and deadlines remain intact.
         # Tame only the duplicate additive pass on very light fabric.

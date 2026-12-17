@@ -4,9 +4,11 @@
 
 ## 动作选择
 
-### Lord 后续动作计划
+### Lord 动作适配
 
-用户决定 Lord 后续沿用 Astra 已选定的四项动作。以下版本号均指 Astra 的制作参考。当前仅记录，Lord 的立绘、骨架、动作资产和游戏接入均保持原状。
+用户已确认采用本轮 Lord 实机适配版。以下版本号均指 Astra 的制作参考。Lord 选定版使用 v023 骨架的关节位置及 v027 的遮挡区补画，保留黑白原装、短袖和肩披。右腿向上延伸到斜裙片下，移除内衬和裙片上的旧腿残影。支撑脚、后撤脚、前后裙片分别驱动。试验输出在 `build/lord-orbits/`，正式包保持原状。
+
+在仓库根目录执行 `./tools/orbits/flat.ps1 -Lord`，构建测试包并检查 165 个受击采样点的支撑脚位置和网格朝向。执行 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill -Lord`，使用隔离副本与离线档 40004 录制。[实机录像](../../references/lord-orbits/live.mp4) · [左侧 Astra C、右侧 Lord](../../references/lord-orbits/pair.mp4)。
 
 | 动作 | 沿用方案 | 动作要点 |
 | --- | --- | --- |

@@ -5,8 +5,9 @@ import {createRequire} from 'node:module';
 import * as S from '../../.godot/rig-analysis/node_modules/@esotericsoftware/spine-core/dist/index.js';
 import assert from 'node:assert/strict';
 const {createCanvas,loadImage,Path2D}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
+const lord=process.argv.includes('--lord')?await import('./lord.mjs'):null;
 const flat=process.argv.includes('--flat');
-const path='assets/character/astra/motions/attack/spine-v053-v055/export/regent-study',out=flat?'build/astra-c/':'build/astra-orbits/';
+const path='assets/character/astra/motions/attack/spine-v053-v055/export/regent-study',out=lord?'build/lord-orbits/':flat?'build/astra-c/':'build/astra-orbits/';
 fs.mkdirSync(out,{recursive:true});
 const source=JSON.parse(fs.readFileSync(path+'.json','utf8'));
 const live=JSON.parse(fs.readFileSync('assets/character/astra/rig/v041/export/regent-study.json','utf8'));
@@ -375,9 +376,9 @@ const hurtFrames=Array.from({length:55},(_,i)=>{
  const eye=hurt.slots.lids.attachment.findLast(p=>p.time<=sec)?.name;
  return [...row,eye==='closed'?2:eye==='half'?1:0];
 });
-const rig={names:setup.map(b=>b.name),parents:setup.map(b=>setup.findIndex(p=>p.name===b.parent)),parts,channels,hurtFrames,
- native:sample(live.animations.idle_loop),study:sample(source.animations.idle_loop)};
-fs.writeFileSync(out+'rig.json',JSON.stringify(rig));
+const rig={lord:!!lord,names:setup.map(b=>b.name),parents:setup.map(b=>setup.findIndex(p=>p.name===b.parent)),parts,channels,hurtFrames,
+ native:sample(lord?.loop??live.animations.idle_loop),study:sample(source.animations.idle_loop)};
+
 const rgba=g.getImageData(0,0,2048,4096).data;
 const checkPixel=(x,y,key)=>assert(rgba[4*(y*2048+x)+3]===0,`${key} samples another tile at ${x}, ${y}`);
 for(const [key,part] of Object.entries(parts)){
@@ -387,5 +388,7 @@ for(const [key,part] of Object.entries(parts)){
  for(let i=l;i<=r;i++){checkPixel(i,t,key);checkPixel(i,b,key)}
  for(let i=t+1;i<b;i++){checkPixel(l,i,key);checkPixel(r,i,key)}
 }
-fs.writeFileSync(out+'atlas.rgba',rgba);
+const extra=lord?.install(parts,setup,quad);
+fs.writeFileSync(out+'rig.json',JSON.stringify(rig));
+fs.writeFileSync(out+'atlas.rgba',extra?Buffer.concat([Buffer.from(rgba.buffer),Buffer.from(extra.buffer)]):rgba);
 console.log('Exported',Object.keys(parts).length,'parts,',setup.length,'bones, 2 × 24 seconds');

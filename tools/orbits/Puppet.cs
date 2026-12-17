@@ -114,7 +114,11 @@ internal sealed partial class Actor {
                 ref Joint b=ref bones[(int)z[i++]];
                 point+=b.Point(z[i],z[i+1])*z[i+2];i+=3;
             }
-            if(name=="tail"&&ArticulatedTail)point=TailPoint(new V(mesh.uv[j*2],mesh.uv[j*2+1]),point);
+            if(name=="tail"&&ArticulatedTail){
+                var uv=new V(mesh.uv[j*2],mesh.uv[j*2+1]);
+                if(rig.lord)uv=new V(5+(uv.X-1677)*313/329,918+(uv.Y-4101)*556/577);
+                point=TailPoint(uv,point);
+            }
             if(name=="plates")point=TailPoint(new V(mesh.uv[j*2]-387,mesh.uv[j*2+1]-667),point);
             if(Id==75&&name=="cuff")point=Tuck(point,false);
             mesh.P[j]=canvas.Map(point);
@@ -134,7 +138,28 @@ internal sealed partial class Actor {
             else Constellation();
         }
     }
+    void LordBody(bool open){
+        bool raised=RaisedTail&&open;
+        Paint("tail_root");
+        if(raised)Paint("tail");
+        Paint("lining");Paint("right_panel");Paint("fold");Paint("left_panel");
+        Paint("far_leg");Paint("near_leg");Paint("far_boot");Paint("near_boot");
+        Paint("under_hair");
+        if(!raised)Paint("tail");
+        Paint("hair");Paint("side_lock");Paint("bodice");
+        Paint("far_upper");Paint("far_sleeve");Paint("far_cuff");
+        Paint(FarFingers());Paint("cape");
+        Paint("near_upper");Paint("near_sleeve");Paint("near_cuff");
+        if(CompactSeal)Paint(Settle>.19f?"extended":"near_hand");
+        else if(Settle>.19f){
+            ref Joint hand=ref J("near_hand");
+            hand.axis=Polar((hand.rotation-97)*Rad);
+            Paint(NearFingers());
+        }else Paint("near_hand");
+        Paint("head");if(Lid>0)Paint(Lid==1?"half":"closed");Paint("lock");
+    }
     void Body(bool open){
+        if(rig.lord){LordBody(open);return;}
         string Part(string name)=>open?name+"_open":name;
         bool rearTail=RaisedTail&&Round>=12&&open;
         Paint("tail_base");

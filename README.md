@@ -27,7 +27,7 @@
 
 **Astra 画风 C 版已完成首轮拆件与隔离实机测试。** [战斗录像](references/astra-hurt/flat/live.mp4) · [关键帧](references/astra-hurt/flat/poses.png) · [原版与 C 版受击对照](references/astra-hurt/flat/compare.mp4)。已验证常规待机、屈膝后撤、技能瞄准取消与拨轮、打击「叠轨敕落」。[复测方法](tools/orbits/README.md#c-版拆件试验)。正式资产仍用 v017。
 
-**Lord 后续沿用 Astra 已选定的动作。** [常规待机、普通打击、通用技能与受击方案](docs/character/motion.md#lord-后续动作计划)已记录，暂不改动 Lord 资产或接入游戏。
+**Lord 已选定本轮实机测试的自然待机、屈膝后撤、拨轮和叠轨敕落。** [实机录像](references/lord-orbits/live.mp4) · [左侧 Astra C、右侧 Lord 同步对照](references/lord-orbits/pair.mp4) · [动作与复测方法](docs/character/motion.md#lord-动作适配)。沿用黑白原装，重绑双腿和斜裙片。正式包未变。
 
 **Astra 受击已选定「屈膝后撤」小腿与裙褶修正版。** [选定骨架及拆件](assets/character/astra/rig/hurt-step/) · [小腿与裙褶交接慢放](references/astra-hurt/calf/calf.gif) · [全身对照](references/astra-hurt/calf/compare.mp4) · [前版脚踝慢放](references/astra-hurt/hem/ankle.gif) · [双腿骨骼检查](references/astra-hurt/calf/bones.png)。基于 v041 补齐遮挡区，双腿分髋、膝、踝，前后裙褶独立驱动。右脚约 210 ms 落地，470 ms 开始收步，820 ms 回稳。拖地裙片留在鞋后，上层裙褶遮住小腿。运行 `node tools/rig/hurt-legs.mjs` 生成独立 Spine 骨架与图集到 `build/astra-hurt/calf/export`，加 `--shoe` 复现鞋口版，加 `--old-hem` 复现[上版](references/astra-hurt/legs/compare.mp4)。对照帧缺失时需本机 Claude 研究样本。导出回读后检查 165 个采样点的脚踝位置和网格方向。仅离线试演，未接入游戏。
 
