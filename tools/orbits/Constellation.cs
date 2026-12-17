@@ -35,6 +35,7 @@ internal sealed partial class Actor {
         V pivot=Id==68?Suspension:Point("far_hand",119,-46);
         if(Round>=8&&Id==68)tip=NearIndex;
         V focus=Id switch {
+            76=>Round>=17?V.Lerp(Readout,LensCenter,Q(t,.57f,.975f)):LensCenter,
             73=>far+new V(36,153),
             74=>Point("head",376,40),
             75=>Point("head",351,44)+new V(12*Sin(Time*1.3f),18*Sin(Time*1.8f)),
@@ -53,6 +54,7 @@ internal sealed partial class Actor {
         V c=V.Lerp(home,focus,t);
         if(Id==70)c+=new V(143,101)*Sin(t*PI);
         if(Id==68)c+=new V(132,-47)*Sin(t*PI);
+        if(Id==76)c+=new V(58,28)*Sin(t*PI);
         if(Id==74)c+=new V(332,120)*Sin(t*PI);
         if(Id==75)c+=new V(163,30)*Sin(t*PI);
         if(Id==75&&Round>=14){
@@ -66,6 +68,7 @@ internal sealed partial class Actor {
         float u=.25f*depart+.75f*depart*depart;
         if(a>0&&a<.17f&&release!=default){
             c=release+(Id switch{
+                76=>Round>=17?new V(125*depart,-(211+290*Prep)*(.42f*depart+.58f*u)):new V(168*depart,-(214+170*Prep)*u),
                 73=>new V(209*depart,-300*u),
                 74=>new V(80*depart,-491*u),
                 75=>new V(147*depart,-435*u),
@@ -82,12 +85,26 @@ internal sealed partial class Actor {
                 _=>default
             });
         }
+        if(Id==76&&Round>=20&&a>0&&a<.15f){
+            float flat=Q(a,0,.084f);
+            V contact=Meridian(Mix(LensRoll,PI-.06f,flat),Mix(Inclination,1.415f,flat),flat)*resize;
+            // Only commit the hand to an existing rim. A fast tap starts
+            // from the actual orrery, without an intermediate raised pose.
+            float stick=Q(Prep,.59f,.975f)*(1-Q(a,.05f,.142f))*Q(takeSize,.68f,1);
+            c=V.Lerp(c,Fingertips-contact,stick);
+        }
         Orb=c;if(show<.003f)return;
         float fan=Id==66?t:0;
         float size=resize*(1+hold*(Id==68?-.058f:Id==64?.45f:Id==65?.03f:Id==67?-.18f:.04f));
         float star=resize*(1+hold*(Id==67?.16f:0));
         float emphasis=show*hold;
-        if(Dragon){
+        float lens=Id==76?Max(hold,Prep*(1-Q(a,.08f,.165f))*(Phase=="fire"?1:0)):0;
+        if(Round>=21&&Id==76&&a>0&&a<.17f)lens=Max(lens,Q(Prep,.4f,1));
+        float collapse=Q(a,0,.084f);
+        float azimuth=Mix(Round>=17?LensRoll:PI*.51f+.082f*Sin(2*Time)+.16f*check,Round>=17?PI-.06f:.03f,collapse);
+        float flatten=Mix(Inclination,1.415f,collapse);
+        if(Id==76)Dial(c,resize,azimuth,flatten,show*lens);
+        if(Dragon&&Id!=76){
             V spark=tailTip+new V(-3,35);
             float knot=emphasis*Q(pose.Roll,.52f,.96f);
             canvas.Star(spark,45,PI/2,knot);
@@ -223,6 +240,11 @@ internal sealed partial class Actor {
                 if(Id==69&&a>0)hold=Max(hold,Prep*(1-Q(a,.062f,.17f)));
             }else if(latest)angle=MathF.IEEERemainder(angle,2*PI);
             switch(Id){
+                case 76:
+                    angle=Mix(angle,azimuth+.058f*Sin(1.03f*time+j),lens);
+                    tilt=Mix(tilt,flatten+.04f*Cos(j),lens);
+                    r*=1+.24f*lens;
+                    break;
                 case 75:
                     angle=Mix(angle,j==0?.1f:.52f*Sin(v+time*.62f),hold*.56f);
                     tilt=Mix(tilt,j%2==0?1.25f:.59f,hold*.76f);

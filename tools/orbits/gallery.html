@@ -22,8 +22,8 @@ button{font:inherit;color:inherit;background:transparent;border:1px solid var(--
 button:hover{background:#2d3048;border-color:#77789a}
 button[aria-pressed=true]{background:var(--gold);color:#272138;border-color:var(--gold)}
 button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
-.tabs{gap:7px;margin-bottom:13px}
-.tabs button{padding:5px 12px;font-size:14px}
+.tabs{gap:6px;margin-bottom:13px}
+.tabs button{padding:5px 10px;font-size:14px}
 .tabs i{height:23px;border-left:1px solid var(--line);margin:0 4px}
 .viewer{justify-content:center;background:#191d2f;overflow:hidden;border:1px solid var(--line);border-radius:10px;position:relative}
 video{display:block;max-width:100%;width:100%;max-height:62vh;min-height:230px;object-fit:contain;background:#191d2f}
@@ -37,33 +37,33 @@ output{font:14px Consolas,monospace;color:var(--gold);min-width:136px}
 #comment{min-height:2em;color:#e5e1f3;margin:12px 0 6px;font-size:15px}
 .marks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 #title{color:var(--gold);margin-right:12px}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .card{border-top:1px solid var(--line);padding:10px 4px 6px}
 .card button{display:block;border:0;text-align:left;padding:0;color:var(--gold);font-weight:500;font-size:17px}
 .card button:hover{background:none;color:white}
 .card button{width:100%}.card img{width:100%;display:block;object-fit:contain;max-height:210px}
 .card p{font-size:14px;color:#bebed3}
-.card .notes{display:flex;gap:14px;font-size:13px;margin-top:8px}
+.card .notes{display:flex;gap:9px;font-size:13px;margin-top:8px;flex-wrap:wrap}
 details{margin:17px 0;border-block:1px solid var(--line);padding:13px 0}
 summary{color:var(--gold);cursor:pointer}
 ol{margin-block:12px;padding-left:24px}
 li{margin-bottom:5px;color:var(--muted)}
 footer{font-size:13px;color:var(--muted)}
 #err{color:#ffbca5}
-@media(max-width:970px){.cards{grid-template-columns:repeat(3,1fr)}.tabs i{display:none}main{padding-top:14px}.actions{font-size:13px}}
-@media(max-width:620px){.cards{grid-template-columns:repeat(2,1fr)}.scrub{gap:8px}.scrub button{font-size:12px;padding:5px 7px}output{min-width:105px;font-size:12px}.tabs{gap:6px}.tabs button{padding:5px 8px;font-size:12px}.card p{font-size:13px}.card img{height:auto}video{min-height:140px}.card .notes{gap:9px}}
+@media(max-width:1140px){.cards{grid-template-columns:repeat(3,1fr)}.tabs i{display:none}main{padding-top:14px}.actions{font-size:13px}}
+@media(max-width:695px){.cards{grid-template-columns:repeat(2,1fr)}.scrub{gap:8px}.scrub button{font-size:12px;padding:5px 7px}output{min-width:105px;font-size:12px}.tabs{gap:6px}.tabs button{padding:5px 8px;font-size:12px}.card p{font-size:13px}.card img{height:auto}video{min-height:140px}.card .notes{gap:9px}}
 </style>
 </head>
 <body><main>
-<header><h1><em>ASTRA</em>普通打击试映</h1><div class="actions"><span class="muted">紫白礼装 v017　·　离线实机 60 Hz</span><a href="r14/keys.jpg">实机关键帧</a><a href="r14/keys.png">无光剪影</a><a href="r14/decisions.html">选留理由</a></div></header>
+<header><h1><em>ASTRA</em>普通打击试映</h1><div class="actions"><span class="muted">紫白礼装 v017　·　离线实机 60 Hz</span><a href="r21/keys.jpg">实机关键帧</a><a href="r21/keys.png">无光剪影</a><a href="r21/decisions.html">选留理由</a></div></header>
 <nav class="tabs" id="tabs" aria-label="切换影片"></nav>
-<div class="viewer" id="screen"><video id="player" controls playsinline autoplay muted loop preload="metadata" poster="r14/poster.jpg" src="r14/duet.mp4"></video></div>
+<div class="viewer" id="screen"><video id="player" controls playsinline autoplay muted loop preload="metadata" poster="r21/cover.jpg" src="r21/trio.mp4"></video></div>
 <div class="scrub"><div class="line"><output id="time">0.00 s</output><button id="back">前一帧</button><button id="go">播放 / 暂停</button><button id="forward">后一帧</button></div>
-<div class="line"><button id="normal" aria-pressed="true">原速</button><button id="slow" aria-pressed="false">¼ 慢放</button><a href="r14/duet.mp4" id="original">打开影片</a></div></div>
+<div class="line"><button id="normal" aria-pressed="true">原速</button><button id="slow" aria-pressed="false">¼ 慢放</button><a href="r21/trio.mp4" id="original">打开影片</a></div></div>
 <p id="comment"><strong id="title"></strong><span id="words"></span></p>
 <div class="marks" id="marks"></div><p id="err" hidden>当前浏览器未能播放。请用上方“打开影片”在本地播放器观看。</p>
 <p class="muted" id="guide">单人全景之间切换会保留播放进度。按空格播放或暂停，左右方向键逐帧检查。并排局部取自同一画面范围。慢放按钮播放当前影片的完整时间轴。</p>
-<h2>五套入选动作</h2><p class="muted">日常打击推荐 v068。想看最强的龙族特征，重点比较 v075。点人物可切到全景。四连打另含三次中途反悔和瞄准中改目标。</p><div class="cards" id="cards"></div>
+<h2>六套入选动作</h2><p class="muted">先看 v076 的瞄准与压环，再比较 v068 的双手校准、v075 的尾尖下令。点人物可切到全景。四连打另含三次中途反悔和瞄准中改目标。</p><div class="cards" id="cards"></div>
 <details><summary>从第一轮草图到尾尖下令</summary>
 <ol>
 <li>七种起势　<a href="r1/keys.png">人物和剪影</a>　<a href="r1/block.mp4">同步草案</a>　尾尖一开始曾穿过裙子，先搁置。</li>
@@ -71,11 +71,12 @@ footer{font-size:13px;color:var(--muted)}
 <li>重排星核去向　<a href="r3/keys.png">第三轮</a>　<a href="r3/audition.mp4">新动作</a>　<a href="r4/sync.mp4">第一次实机对照</a></li>
 <li>沉思、悬丝和天平　<a href="r5/audition.mp4">第五轮</a>　<a href="r6/sync.mp4">第六轮</a>　<a href="r7/sync.mp4">第七轮</a>　<a href="r8/sync.mp4">第八轮</a></li>
 <li>重新给尾巴做九段弯曲　<a href="r9/audition.mp4">尾星与抱臂草案</a>　<a href="r10/audition.mp4">鳞片和叠袖</a>　<a href="r11/audition.mp4">垂眸试选</a></li>
-<li>登记已经出手的排队卡牌　<a href="r12/sync.mp4">第十二轮实机</a>　<a href="r13/rush.mp4">排队修正</a>　<a href="r14/overlap.mp4">快速再瞄与连打</a></li>
+<li>登记已经出手的排队卡牌　<a href="r12/sync.mp4">第十二轮实机</a>　<a href="r13/rush.mp4">排队修正</a>　<a href="r14/overlap.mp4">快速再瞄与连打</a>　<a href="r14/sync.mp4">第十四轮</a></li>
+<li>星环观测　<a href="r15/audition.mp4">环心偏高</a>　<a href="r16/rush-76.mp4">下缘托环实机</a>　<a href="r17/audition.mp4">改压上缘</a>　<a href="r18/audition.mp4">调整起落</a>　<a href="r19/sight.mp4">腕部校正</a>　<a href="r20/audition.mp4">环随指转</a></li>
 </ol></details>
 <h2>复核与试演</h2>
-<div class="line"><a href="r14/slow.mp4">六列局部慢放</a>　<a href="r14/proof.json">实机记录</a>　<a href="r14/rush-slow.mp4">四连打慢放</a>　<a href="r14/rush.json">排队记录</a>　<a href="r14/B-slow.mp4">B 全景慢放</a>　<a href="r14/audit/raster.json">轮廓测量</a>　<a href="r14/duet.gif">两案动图</a></div>
-<p class="muted">解压后在 Windows 本机打开 r14/stage/AstraStage.exe，需 .NET 10 桌面运行时。左键或空格按住瞄准，松开出手。右键或 Esc 取消，1–5 单看，0 五列，S 慢放。试演器只显示人物。</p>
+<div class="line"><a href="r21/slow.mp4">七列局部慢放</a>　<a href="r21/proof.json">实机记录</a>　<a href="r21/rush-slow.mp4">四连打慢放</a>　<a href="r21/rush.json">排队记录</a>　<a href="r21/B-slow.mp4">B 全景慢放</a>　<a href="r21/audit/raster.json">轮廓测量</a>　<a href="r21/trio.gif">三案动图</a>　<a href="r21/duet.mp4">两案近景</a>　<a href="r21/overlap.mp4">连打人物</a>　<a href="r21/sight.png">关节对照</a>　<a href="r21/sustain.json">长瞄记录</a>　<a href="r21/verified.json">影片校验</a></div>
+<p class="muted">在 Windows 本机打开 r21/stage/AstraStage.exe，需 .NET 10 桌面运行时。左键或空格按住瞄准，松开出手。右键或 Esc 取消，1–6 单看，0 六列，S 慢放，R 复位。← → 选近敌或远敌，↑ ↓ 模拟高低目标。试演器只显示人物。</p>
 <footer>实机由隔离副本和脚本鼠标输入录制。游戏负责选牌、伤害、受击和陨星。全景保留原始画面，使用固定 60 帧步进，无音轨。人物样片中的伤害和接触刻度沿用这批实测值。</footer>
 </main>
 <script>
@@ -85,20 +86,32 @@ const cast=[
  ['69','叠轨敕落','掌心上方的八环像印章逐层摞起。短拖时腕部压下最明确，连打的节奏偏硬。'],
  ['70','天倾一线','一手一颗小星，鞋尖离地。撤掉托住天空的一端，身体随之落下。轮廓最宽，演出也最重。'],
  ['72','静听星落','近手停在颌边，远腕轻挑。长瞄最安静，发力方向与陨星相反。'],
- ['75','垂眸裁星','星盘自行离手。她收臂抬颌，尾尖托住一颗小星，垂眸时两颗一起落下。短拖会略过抱臂。']
+ ['75','垂眸裁星','星盘自行离手。她收臂抬颌，尾尖托住一颗小星，垂眸时两颗一起落下。短拖会略过抱臂。'],
+ ['76','星环观测','一手扶腰，另一手扶住星环。目光和环心随敌人移动，两指点下，竖环压平，尾巴晚一拍扫过。']
 ];
-const films={duet:['悬星与垂眸','两案近景','先看左边怎样拨正星珠，再看右边怎样用尾尖下令。两人同时在 4.10 秒出手。'],
- sync:['六列实机','全员比较','第一列为上一轮 B。其余依次为悬星、叠轨、天倾、静听和垂眸。所有列都对齐到第一次确认。'],
- audition:['五列人物','人物原速','抽掉战场因素，观察肩腕关系、发尾惯性、两次取消和 83 毫秒短拖。'],
- rush:['密集连打','五列快速输入','取消后 83–100 毫秒重新拿牌。四次确认相隔 200、267 和 350 毫秒。入队时人物立即出手，陨星跟随游戏出牌事件。'],
- B:['B 基准','B · 举星敕落','旧版高举星仪后握紧。与五套新动作使用同一段战斗脚本。']};
+const films={
+ cut:['34 秒精选','动作精剪','从三案近景进入完整战场。18.8 秒起四列慢放，然后看取消、83 毫秒出牌和三连打。'],
+ trio:['三案近景','悬丝、垂眸、观测','长瞄时看左边校准星珠，中间用尾尖托星，右边透过星环换目标。三人同在 4.80 秒出手。'],
+ quad:['四窗全景','同一帧的四场战斗','左上 B，右上 v068。左下 v075，右下 v076。点击单案全景，保持当前进度。'],
+ sustain:['长瞄换敌','三列长瞄','24.07 秒内，从近敌转向远敌，暂时移开 0.5 秒，再锁远敌、转回近敌。下一张长瞄 7.83 秒后取消。'],
+ sight:['视线试验','v076 的三次修改','第 16、17、21 轮并排。近远位置取自实机，另加高低模拟目标。角度标的是手部骨骼和前臂的平面夹角。'],
+ duet:['悬星与垂眸','两案近景','先看左边怎样拨正星珠，再看右边怎样用尾尖下令。两人同时在 4.10 秒出手。'],
+ sync:['七列实机','全员比较','第一列为上一轮 B。其余依次为悬星、叠轨、天倾、静听、垂眸和观测。所有列都对齐到第一次确认。'],
+ audition:['六列人物','人物原速','抽掉战场因素，观察肩腕关系、发尾惯性、两次取消和 83 毫秒短拖。'],
+ rush:['密集连打','六列快速输入','取消后 83–100 毫秒重新拿牌。四次确认相隔 200、267 和 350 毫秒。入队时人物立即出手，陨星跟随游戏出牌事件。'],
+ B:['B 基准','B · 举星敕落','旧版高举星仪后握紧。与六套新动作使用同一段战斗脚本。']};
 for(const [id,name,desc] of cast)films[id]=[name,'v0'+id+' · '+name,desc];
-const full=['68','69','70','72','75','B'];
-const order=['duet','sync','audition','B','68','69','70','72','75','rush'];
-const marks={rush:[[1,'取消再拿'],[2.1,'改目标'],[3.2,'重新拿牌'],[5.73,'四连打'],[6.68,'第一张'],[6.91,'第二张'],[7.18,'第三张'],[7.53,'第四张']],duet:[[0,'拿牌'],[2.18,'校准'],[3.91,'释放'],[4.25,'伤害'],[4.383,'接触']],
+const full=['68','69','70','72','75','76','B','quad'];
+const order=['trio','cut','sync','quad','audition','B','68','69','70','72','75','76','sustain','rush','sight'];
+const marks={
+ cut:[[0,'三案近景'],[6.184,'观测'],[9.8,'悬丝'],[15.384,'垂眸'],[18.8,'四列慢放'],[23.4,'取消'],[25.35,'短拖'],[26.917,'连打'],[30.584,'战场连打']],
+ trio:[[0,'拿牌'],[2.18,'校准'],[3.67,'换敌人'],[4.59,'释放'],[4.95,'伤害'],[5.083,'接触']],
+ sustain:[[1.13,'拿牌'],[7.4,'转向远敌'],[13.18,'暂时移开'],[13.8,'重新锁定'],[18.6,'转回近敌'],[25.10,'确认'],[27.49,'再瞄'],[35.3,'取消']],
+ sight:[[.2,'近敌'],[1.68,'远敌'],[2.82,'转回近敌'],[4.12,'高处'],[5.38,'低处'],[8.68,'释放']],
+ rush:[[1,'取消再拿'],[2.1,'改目标'],[3.2,'重新拿牌'],[5.73,'四连打'],[6.68,'第一张'],[6.91,'第二张'],[7.18,'第三张'],[7.53,'第四张']],duet:[[0,'拿牌'],[2.18,'校准'],[3.91,'释放'],[4.25,'伤害'],[4.383,'接触']],
  audition:[[.15,'拿牌'],[1.77,'出手'],[3.1,'半途取消'],[4,'完整取消'],[5.9,'快速打出']],
  full:[[1.08,'短取消'],[2.08,'完整取消'],[3.97,'长瞄'],[6.08,'拨星'],[9.85,'确认'],[10.25,'伤害'],[10.383,'接触'],[12.12,'短拖'],[14.55,'连打'],[18.82,'受击'],[21.06,'防御']]};
-let current='duet',speed=1;
+let current='trio',speed=1;
 function button(parent,txt,fn){const b=document.createElement('button');b.textContent=txt;b.type='button';b.onclick=fn;parent.append(b);return b}
 function play(){v.play().catch(()=>{});}
 function jump(t){v.currentTime=Math.max(0,t);play()}
@@ -106,14 +119,14 @@ function show(key){
  const old=current, wasPlaying=!v.paused, previous=v.currentTime;
  const same=full.includes(old)&&full.includes(key);
  let seek=same?previous:old==='sync'&&full.includes(key)?previous+.75:key==='sync'&&full.includes(old)?previous-.75:0;
- current=key;const url='r14/'+key+'.mp4',[,a,b]=films[key];
+ current=key;const url='r21/'+key+'.mp4',[,a,b]=films[key];
  el('err').hidden=true;el('title').textContent=a;el('words').textContent=b;
  el('screen').classList.toggle('wide',key==='sync'||key==='audition'||key==='rush');
  el('original').href=url;
  for(const btn of el('tabs').querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.dataset.key===key);
  const bar=el('marks');bar.replaceChildren();
  for(const [t,what] of marks[key]||marks.full){
-  const time=t-(key==='sync'?.75:0);
+  const time=t-(key==='sync' ? .75 : 0);
   button(bar,what,()=>jump(time));
  }
  if(old===key)return;
@@ -132,11 +145,14 @@ for(const key of order){
 for(const [id,name,note] of cast){
  const article=document.createElement('article');article.className='card';
  const b=button(article,'v0'+id+'　'+name,()=>{show(id);el('tabs').scrollIntoView({block:'start'})});
- const im=document.createElement('img');im.src='r14/'+id+'-1.png';im.alt=name+'持姿';b.prepend(im);
+ const im=document.createElement('img');im.src='r21/'+id+'-1.png';im.alt=name+'持姿';b.prepend(im);
  const p=document.createElement('p');p.textContent=note;article.append(p);
  const links=document.createElement('div');links.className='notes';
  for(const [ext,title] of [['.mp4','实机全景'],['-slow.mp4','四倍慢放'],['rush','四连打']]){
-  const a=document.createElement('a');a.href=ext==='rush'?'r14/rush-'+id+'.mp4':'r14/'+id+ext;a.textContent=title;links.append(a)
+  const a=document.createElement('a');a.href=ext==='rush'?'r21/rush-'+id+'.mp4':'r21/'+id+ext;a.textContent=title;links.append(a)
+ }
+ if(['68','75','76'].includes(id)){
+  const a=document.createElement('a');a.href='r21/sustain-'+id+'.mp4';a.textContent='长瞄';links.append(a)
  }
  article.append(links);el('cards').append(article);
 }
@@ -152,5 +168,5 @@ window.addEventListener('keydown',e=>{
  if(e.code==='Space'){toggle();e.preventDefault()}
  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){step(e.code==='ArrowLeft'?-1:1);e.preventDefault()}
 });
-show('duet');
+show('trio');
 </script></body></html>

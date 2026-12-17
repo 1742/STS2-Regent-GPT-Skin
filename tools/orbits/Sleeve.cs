@@ -8,6 +8,13 @@ internal sealed partial class Actor {
         float side=across.Y;
         for(int j=0;j<mesh.P.Length;j++){
             float x=mesh.v[j*2]-px,y=mesh.v[j*2+1]-py;
+            if(Round>=21&&part=="wrap"&&Id==76){
+                // Tuck the far corner behind the hanging silk as the forearm
+                // comes upright. The embroidery stays at the wrist.
+                float upright=Q(angle,12,49);
+                y-=34*Q(y,65,173)*upright;
+                x+=7*(1-Q(x,-38,-9))*upright;
+            }
             float reach=Q(y,30,225);
             float edge=Max(0,-x*side);
             float fall=gravity*edge*(.5f+.5f*reach);

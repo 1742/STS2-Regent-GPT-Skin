@@ -16,6 +16,20 @@ internal sealed partial class Motions {
     // already begun. Match by instance. Card type or target would collide.
     readonly HashSet<StrikeRegent> illustrated=new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
     float queued;
+    NCreature? followed;
+    void WatchHover(){
+        var manager=NTargetManager.Instance;
+        if(manager.IsInSelection&&manager.Get(NTargetManager.PropertyName.HoveredNode).AsGodotObject() is NCreature enemy){
+            var centre=enemy.Hitbox.GetGlobalTransformWithCanvas()*(enemy.Hitbox.Size*.5f);
+            var face=body.GetGlobalTransformWithCanvas()*new Vector2(-6,-1258);
+            var delta=centre-face;
+            if(followed!=enemy)GD.Print("[orbit] sight ",Engine.GetProcessFrames()," vector=",delta);
+            actor!.Sight(delta.X,-delta.Y,followed!=enemy);
+            followed=enemy;
+        }else if(followed!=null){
+            followed=null;actor!.LoseTarget();
+        }
+    }
     bool live;
     internal bool SoftRim=>DisplayStrike&&actor!.Round>=6;
     bool DisplayStrike=>live&&actor?.Phase=="fire";
@@ -82,7 +96,8 @@ internal sealed partial class Motions {
             Begin();
             GD.Print("[orbit] aim from ",actor.Phase," at ",actor.Age);
             illustrated.Remove(card);
-            dragging=play;selected=card;queued=0;actor.Aim();
+            dragging=play;selected=card;queued=0;followed=null;
+            if(actor.Round>=15)actor.LoseTarget();actor.Aim();
             play.Finished+=ok=>{
                 if(dragging!=play)return;
                 dragging=null;queued=ok?.7f:0;
@@ -101,6 +116,7 @@ internal sealed partial class Motions {
             actor.Cancel();selected=null;
             GD.Print("[orbit] cancel ",actor.Ready);
         }
+        if(actor.Round>=15&&actor.Phase=="aim"&&dragging!=null)WatchHover();
         actor.Tick(dt*(actor.Phase=="fire"?rate:1));
         if(actor.Phase=="idle"){ResetAim();return;}
         if(actor.Round>=6)actor.Stars=8+clock;

@@ -12,8 +12,10 @@ using var stream=Console.OpenStandardOutput();
 foreach(string arg in args.Skip(5)){
     var actor=new Actor(rig,int.Parse(arg),round,canvas);
     if(test=="audit"){actor.Audit("references/astra-orbits/r"+round+"/audit");continue;}
+    if(test=="sight"){actor.TrackingAudit("references/astra-orbits/r"+round+"/audit");continue;}
     if(test=="rates"){actor.Rates("references/astra-orbits/r"+round+"/audit");continue;}
     var schedule=test switch {
+        "track"=>Actor.TestSight,
         "block"=>"0.30:a 1.4:f 2.65:x",
         "audition"=>"0.35:a 1.97:f 3.25:a 3.5:c 4.13:a 5.12:c 6.02:a 6.10:f 7.30:x",
         "keys"=>"0.10:a 1.0:f 2.1:x",
@@ -24,9 +26,7 @@ foreach(string arg in args.Skip(5)){
     var stop=cues.Keys.Max();
     for(int frame=0;frame<stop;frame++){
         if(frame>0)actor.Tick(1f/fps);
-        if(cues.TryGetValue(frame,out string? cue)){
-            if(cue=="a")actor.Aim();if(cue=="f")actor.Fire();if(cue=="c")actor.Cancel();if(cue=="h")actor.Recoil();
-        }
+        if(cues.TryGetValue(frame,out string? cue))actor.Cue(cue);
         if(test=="keys"&&frame!=0&&frame!=fps&&frame!=fps+(int)(fps*.20f))continue;
         actor.Draw();stream.Write(canvas.Finish());
         if(test=="keys"){

@@ -25,7 +25,7 @@
 
 ## 开发者入口
 
-**Astra 普通打击 · 瞄准与释放探索。** [试验记录与复现](tools/orbits/README.md) · [七种起势](references/astra-orbits/r1/keys.png) · [第十四轮人物](references/astra-orbits/r14/duet.mp4) · [B 与五版实机](references/astra-orbits/r14/sync.mp4) · [连续输入](references/astra-orbits/r14/rush.mp4) · [人物交互试演](references/astra-orbits/r14/stage/AstraStage.exe)。独立试验 v056–075，沿用 v017。首选 v068 悬丝裁星，另留 v075 垂眸裁星作龙尾主导的方向。0.2.67 和工坊未变。
+**Astra 普通打击 · 第 21 轮试映。** [34 秒精选](references/astra-orbits/r21/cut.mp4) · [本机试映页](references/astra-orbits/index.html) · [试验记录与复现](tools/orbits/README.md) · [B 与六案实机](references/astra-orbits/r21/sync.mp4) · [长瞄换敌](references/astra-orbits/r21/sustain.mp4) · [人物交互试演](references/astra-orbits/r21/stage/AstraStage.exe)。独立研究 v056–076，保留 v017。建议首选 v076「星环观测」，并保留 v068「悬丝裁星」、v075「垂眸裁星」两种表演方向。离线档 40004 的脚本测试已完成，尚未定稿，普通包 0.2.67 仍用原动作。
 
 **Astra 普通打击瞄准幅度试选。** [三列同步实机](references/astra-grip/reach.mp4) · [局部循环](references/astra-grip/reach.gif) · [A 舒臂引星全景](references/astra-grip/reach-1.mp4) · [B 举星敕落全景](references/astra-grip/reach-2.mp4)。A 用 360 ms 前移展臂，B 用 400 ms 后移高举，取消最多 320 ms，完整瞄准后约 132 ms 握紧。两版沿用 v017、v041 的待机轨和 v053–v055 的抬臂补画。隔离测试沿用下述四项操作，均通过，正式包未变。
 

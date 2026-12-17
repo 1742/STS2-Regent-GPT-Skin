@@ -28,7 +28,11 @@ internal sealed class Stage : Form {
         };
         KeyDown+=(_,e)=>{
             switch(e.KeyCode){
-                case Keys.D0:case Keys.D1:case Keys.D2:case Keys.D3:case Keys.D4:case Keys.D5:studio.Single=e.KeyCode-Keys.D1;break;
+                case Keys.D0:case Keys.D1:case Keys.D2:case Keys.D3:case Keys.D4:case Keys.D5:case Keys.D6:studio.Single=e.KeyCode-Keys.D1;break;
+                case Keys.Left:studio.ChangeTarget(0);break;
+                case Keys.Right:studio.ChangeTarget(1);break;
+                case Keys.Up:studio.ChangeTarget(2);break;
+                case Keys.Down:studio.ChangeTarget(3);break;
                 case Keys.S:studio.Slow=!studio.Slow;break;
                 case Keys.Space:
                     if(!studio.Down){Advance();keyboard=true;studio.Grab();}
@@ -42,6 +46,8 @@ internal sealed class Stage : Form {
             if(e.KeyCode==Keys.Space&&keyboard){Advance();studio.LetGo(true);keyboard=false;}
         };
     }
+    // Arrow keys otherwise participate in WinForms focus navigation.
+    protected override bool IsInputKey(Keys keyData)=> (keyData&Keys.KeyCode) is Keys.Left or Keys.Right or Keys.Up or Keys.Down || base.IsInputKey(keyData);
     void Advance(){
         float dt=(float)clock.Elapsed.TotalSeconds;clock.Restart();
         if(dt>.0001f)studio.Tick(Math.Min(dt,.12f)*studio.Speed);
@@ -74,10 +80,19 @@ internal sealed class Stage : Form {
         s.Grab();Wait(5);s.LetGo(true);Wait(10);Frame("fast");
         Wait(10);s.Grab();Wait(13);s.LetGo(true);Wait(15);s.Grab();Wait(12);s.LetGo(false);Wait(59);
         Require(s.Current.Phase=="idle"&&!s.Down);
-        s.Reset();Require(s.Toggle(new Point((int)s.Toggles[6].X+10,27))&&s.Slow);
+        s.Reset();Require(s.Toggle(new Point((int)s.Toggles[7].X+10,27))&&s.Slow);
         s.Single=4;s.Grab();Wait(54);Frame("tail");s.LetGo(false);Wait(48);
+        s.Single=5;s.Grab();Wait(72);Frame("near");
+        Require(s.Current.SightError<1);
+        s.ChangeTarget(1);Wait(39);Frame("far");
+        Require(s.Current.SightError<1);
+        s.ChangeTarget(2);Wait(42);Frame("high");
+        Require(s.Current.SightDegrees>13&&s.Current.SightError<1);
+        s.ChangeTarget(3);Wait(43);Frame("low");
+        Require(s.Current.SightDegrees<-11&&s.Current.SightError<1);
+        s.LetGo(true);Wait(6);Frame("press");Wait(66);s.ChangeTarget(0);
         s.Single=-1;s.Grab();Wait(147);s.LetGo(true);Wait(9);Frame("release");
         Wait(70);Require(s.Current.Phase=="idle");
-        File.WriteAllText(Path.Combine(dest,"passed.txt"),"Five lanes, single, partial cancel, regrab, quick, chain, slow and idle passed.");
+        File.WriteAllText(Path.Combine(dest,"passed.txt"),"Six lanes, near, far, high, low, single, partial cancel, regrab, quick, chain, slow and idle passed.");
     }
 }

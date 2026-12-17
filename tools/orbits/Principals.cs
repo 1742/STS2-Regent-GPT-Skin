@@ -22,6 +22,8 @@ internal sealed partial class Actor {
     };
     int Family=>Id switch{63=>61,64=>57,65=>58,66=>62,67=>59,_=>Id};
     string FarFingers(){
+        if(Id==76&&Round>=16&&Ready>.33f)return "seal";
+        if(Id==76)return Pulse>.14f?"seal":Ready>.49f?"edge":"far_hand";
         if(Id==75)return pose.Fore>42?"edge":Pulse>.2f?"decree":"far_hand";
         if(Id==73)return Pulse>.25f?"decree":"far_hand";
         if(Id==74)return Ready>.24f||Pulse>.2f?"edge":"far_hand";
@@ -66,6 +68,9 @@ internal sealed partial class Actor {
         float watch=Phase=="aim"?Bump(Age,.05f,.34f,.69f)+Bump(Age%7.6f,2.44f,2.84f,3.37f):0;
         float lookUp=(Id is 67 or 68?-2:Id is 65 or 70?3:1.3f)*watch;
         float focus=1.75f*Settle+1.25f*Pulse-1.5f*watch;
+        if(Round>=15){
+            focus+=eyeX*(1-.82f*Inspecting)*Settle;lookUp+=eyeY*(1-.85f*Inspecting)*Settle;
+        }
         for(int j=0;j<mesh.P.Length;j++){
             float x=mesh.v[2*j],y=mesh.v[2*j+1];
             float f=Q(y,211,220)*(1-Q(y,239,248))*Q(x,163,175)*(1-Q(x,210,221));

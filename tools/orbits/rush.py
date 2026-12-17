@@ -1,10 +1,10 @@
 """Prove and encode the retarget, re-grab and queued input study."""
 from pathlib import Path
 import sys, json, re
-from reel import run_dir, inspect, encode, title
+from reel import run_dir, inspect, encode, title, slow_rush
 from review import dest, work
 
-ids=['68','69','70','72','75']
+originals=['68','69','70','72','75']
 
 def check(s):
     c='\n'.join(s['checks'])
@@ -26,6 +26,7 @@ def check(s):
     return s
 
 def burst(r):
+    ids=originals+(['76'] if r>=21 else [])
     path=dest/f'r{r}'
     path.mkdir(exist_ok=True,parents=True)
     data={i:check(inspect(run_dir(i,str(r)+'-burst'),True)) for i in ids}
@@ -39,7 +40,7 @@ def burst(r):
         vf=f"crop=288:324:166:202,scale=384:432:flags=lanczos,pad=388:486:2:54:0x191e30,drawtext={font}:x=(w-tw)/2:y=13:text='{title(i)}'"
         encode(take+['-vf',vf],out,12)
         args+=['-i',out]
-    encode(args+['-filter_complex','hstack=inputs=5:shortest=1'],path/'rush.mp4')
-    encode(['-i',path/'rush.mp4','-vf',r'select=between(n\,83\,129)+between(n\,184\,249)+between(n\,388\,505),setpts=4*N/(60*TB),fps=60'],path/'rush-slow.mp4')
+    encode(args+['-filter_complex',f'hstack=inputs={len(ids)}:shortest=1'],path/'rush.mp4')
+    slow_rush(path)
 
-if __name__=='__main__':burst(int(sys.argv[1]) if len(sys.argv)>1 else 14)
+if __name__=='__main__':burst(int(sys.argv[1]) if len(sys.argv)>1 else 21)

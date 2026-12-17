@@ -16,6 +16,7 @@ const {chromium}=require(path.resolve("build/astra-orbits/gallery-test/node_modu
  const prev=page.locator('video');
  const time=()=>prev.evaluate(v=>v.currentTime);
  const tabs=await page.locator('#tabs button').all();
+ assert.equal(tabs.length,15);
  for(const tab of tabs){
     const key=await tab.getAttribute('data-key');await tab.click();
     await page.waitForFunction(k=>{const p=document.querySelector('video');return p.currentSrc.endsWith('/'+k+'.mp4')&&p.readyState>=2},key);
@@ -39,6 +40,15 @@ const {chromium}=require(path.resolve("build/astra-orbits/gallery-test/node_modu
  await page.screenshot({path:'build/astra-orbits/mobile.png'});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
  assert.equal(await page.locator('img').evaluateAll(list=>list.filter(i=>!i.naturalWidth).length),0);
+ await page.setViewportSize({width:1260,height:920});
+ await page.goto(pathToFileURL(path.resolve('references/astra-orbits/r21/decisions.html')).href);
+ await page.evaluate(()=>{for(const im of document.images)im.loading='eager'});
+ await page.waitForFunction(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0));
+ assert.equal(await page.locator('section article').count(),6);
+ await page.screenshot({path:'build/astra-orbits/notes.png'});
+ await page.setViewportSize({width:390,height:820});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+ await page.screenshot({path:'build/astra-orbits/notes-mobile.png'});
  assert.deepEqual(errors,[]);
  console.log(tabs.length,"films; rate, chapter, frame, continuity, layout and images passed");
  }finally{await browser.close();}

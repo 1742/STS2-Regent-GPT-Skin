@@ -6,9 +6,9 @@ using System.Runtime.InteropServices;
 namespace AstraStudy;
 
 internal sealed class Studio : IDisposable {
-    internal static readonly int[] Ids=[68,69,70,72,75];
-    static readonly string[] Names=["悬丝裁星","叠轨敕落","天倾一线","静听星落","垂眸裁星"];
-    static readonly string[] Motifs=["上手悬星，下手校准。一松指，星自落。","掌上叠起八重轨道，合指下敕。","双手悬住天平，撤下一侧的支撑。","指尖停在颌边，想定后轻轻挑腕。","目光压下，尾尖随星而落。"];
+    internal static readonly int[] Ids=[68,69,70,72,75,76];
+    static readonly string[] Names=["悬丝裁星","叠轨敕落","天倾一线","静听星落","垂眸裁星","星环观测"];
+    static readonly string[] Motifs=["上手悬星，下手校准。一松指，星自落。","掌上叠起八重轨道，合指下敕。","双手悬住天平，撤下一侧的支撑。","指尖停在颌边，想定后轻轻挑腕。","目光压下，尾尖随星而落。","隔环观敌，两指压平天轨。"];
     const int W=516,H=578;
     readonly Actor[] cast;
     readonly Bitmap surface=new(W,H,PixelFormat.Format32bppArgb);
@@ -20,13 +20,26 @@ internal sealed class Studio : IDisposable {
     internal Studio(string path) {
         var rig=Rig.Load(path);
         var c=new Canvas(rig,W,H,H/1980f);
-        cast=Ids.Select(id=>new Actor(rig,id,14,c)).ToArray();
+        cast=Ids.Select(id=>new Actor(rig,id,21,c)).ToArray();
         foreach(var actor in cast)actor.Draw();
+    }
+    int target;
+    static readonly string[] Targets=["近敌","远敌","高处","低处"];
+    static readonly (float x,float y)[] Directions=[(754.23f,-134.89f),(1069.23f,-161.89f),(706,81),(506,-183)];
+    void Focus(){
+        var (x,y)=Directions[target];
+        foreach(var actor in cast)actor.Sight(x,y,true);
+    }
+    internal void ChangeTarget(int index){
+        if(target==index)return;
+        target=index;
+        if(Down)Focus();
     }
     internal void Grab(){
         if(Down)return;
         Down=true;
         foreach(var a in cast)a.Aim();
+        Focus();
     }
     internal void LetGo(bool commit){
         if(!Down)return;
@@ -44,7 +57,7 @@ internal sealed class Studio : IDisposable {
         SinceFire+=step;
     }
     internal void Reset(){
-        Down=false;SinceFire=10;Slow=false;
+        Down=false;SinceFire=10;Slow=false;target=0;
         foreach(var a in cast){a.Reset(8.8f);a.Draw();}
     }
     public void Dispose()=>surface.Dispose();
@@ -63,11 +76,11 @@ internal sealed class Studio : IDisposable {
         using var format=new StringFormat{Alignment=middle?StringAlignment.Center:StringAlignment.Near,LineAlignment=StringAlignment.Center};
         g.DrawString(s,font,brush,x,y,format);
     }
-    internal RectangleF[] Toggles=new RectangleF[7];
+    internal RectangleF[] Toggles=new RectangleF[8];
     internal bool Toggle(Point p){
         for(int i=0;i<Toggles.Length;i++){
             if(!Toggles[i].Contains(p))continue;
-            if(i==6)Slow=!Slow;else Single=i-1;
+            if(i==7)Slow=!Slow;else Single=i-1;
             return true;
         }
         return false;
@@ -85,11 +98,11 @@ internal sealed class Studio : IDisposable {
         Text(g,"ASTRA",margin,28*z,22*z,gold,false,true);
         Text(g,"普通打击    /    交互试演",margin,57*z,13*z,silver);
         float tw=105*z;
-        for(int i=0;i<7;i++){
-            float x=w-margin-(7-i)*tw;
+        for(int i=0;i<8;i++){
+            float x=w-margin-(8-i)*tw;
             Toggles[i]=new RectangleF(x,14*z,tw,58*z);
-            var active=i==6?Slow:Single==i-1;
-            string text=i switch{0=>"五列",6=>Slow?"¼ 倍速":"原速",_=>Names[i-1]};
+            var active=i==7?Slow:Single==i-1;
+            string text=i switch{0=>"六列",7=>Slow?"¼ 倍速":"原速",_=>Names[i-1]};
             Text(g,text,x+tw/2,39*z,15*z,active?gold:ivory,true,active);
             if(active)g.DrawLine(accent,x+tw*.18f,65*z,x+tw*.82f,65*z);
         }
@@ -118,7 +131,7 @@ internal sealed class Studio : IDisposable {
             if(actor.Phase=="aim"||actor.Phase=="cancel")
                 g.DrawLine(accent,x+2,bottom-1,x+2+(span-4)*actor.Ready,bottom-1);
         }
-        string note=Down?$"瞄准    {Current.Age:0.00} s":SinceFire<1.085f?$"出手    +{SinceFire*1000:000} ms":"按住试演";
+        string note=Down?$"{Targets[target]}    {Current.Age:0.00} s":SinceFire<1.085f?$"出手    +{SinceFire*1000:000} ms":"按住试演";
         Text(g,note,margin,bottom+30*z,16*z,gold,false,true);
         float lo=margin+223*z,hi=w-margin;
         g.DrawLine(edge,lo,bottom+20*z,hi,bottom+20*z);
@@ -129,7 +142,7 @@ internal sealed class Studio : IDisposable {
             Text(g,mark.s,Math.Min(hi-17*z,x),bottom+41*z,12*z,silver,true);
         }
         if(SinceFire<1.085f)g.DrawLine(accent,lo,bottom+20*z,lo+(hi-lo)*SinceFire/1.085f,bottom+20*z);
-        Text(g,"左键或空格按住瞄准，松开出手     右键或 Esc 取消     1–5 单人     0 五列     S 慢放     R 复位",margin,h-24*z,14*z,ivory);
-        Text(g,"人物试演  ·  时间标记取自实机",w-margin-190*z,h-24*z,12*z,silver);
+        Text(g,"左键或空格瞄准，松开出手　右键或 Esc 取消　← → 近远　↑ ↓ 高低　1–6 单看　0 六列　S 慢放　R 复位",margin,h-24*z,14*z,ivory);
+        Text(g,"人物试演  ·  近远取自实机",w-margin-190*z,h-24*z,12*z,silver);
     }
 }

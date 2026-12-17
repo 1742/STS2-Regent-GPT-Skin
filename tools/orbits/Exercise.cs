@@ -42,6 +42,28 @@
                         HarmonyLib.AccessTools.Field(arrow.GetType(),"_followMouse").SetValue(arrow,false);
                         arrow.UpdateDrawingTo(aim);
                         GD.Print("[study] arrow ",tag," target=",aim," frame=",Engine.GetProcessFrames());
+                        if(tag=="survey"){
+                            var alternate=room.GetCreatureNode(far)!;
+                            var pos2=alternate.GetGlobalTransformWithCanvas().Origin-new Vector2(0,85);
+                            var blank=new Vector2(958,240);
+                            void Trace(string cue){
+                                if(!manager.IsInSelection||!ui.InCardPlay||
+                                   energy!=player.PlayerCombatState!.Energy||stock!=hand.Cards.Count||
+                                   !action.Visible||action.GetMeta("clip").AsString()!="aim")
+                                    throw new Exception("Lost long hold "+cue);
+                                GD.Print("[study] survey ",cue," frame=",Engine.GetProcessFrames());
+                            }
+                            await Frames(380);Trace("far");
+                            MoveTo(pos2);manager.OnNodeHovered(alternate);arrow.UpdateDrawingTo(pos2);
+                            await Frames(342);Trace("away");
+                            MoveTo(blank);manager.OnNodeUnhovered(alternate);arrow.UpdateDrawingTo(blank);
+                            await Frames(30);Trace("return");
+                            if(manager.Get(MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager.PropertyName.HoveredNode).AsGodotObject()!=null)
+                                throw new Exception("Still hovered");
+                            MoveTo(pos2);manager.OnNodeHovered(alternate);arrow.UpdateDrawingTo(pos2);
+                            await Frames(300);Trace("near");
+                            MoveTo(aim);manager.OnNodeHovered(target);arrow.UpdateDrawingTo(aim);
+                        }
                         if(switchTarget){
                             await Frames(18);
                             var alternate=room.GetCreatureNode(second?near:far)!;
@@ -69,6 +91,21 @@
                     }
                     if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
                     await Frames(32);
+                    if(System.Environment.GetEnvironmentVariable("GPT_ORBIT_STRESS")=="2"){
+                        int energy=player.PlayerCombatState!.Energy,stock=hand.Cards.Count;
+                        await Drag("survey",false,388);
+                        await Frames(105);CheckIdle();
+                        if(initial-near.CurrentHp!=6||other!=far.CurrentHp||stock-hand.Cards.Count!=1||
+                           energy-player.PlayerCombatState!.Energy!=1)throw new Exception("Survey payment");
+                        await Add<StrikeRegent>();await Frames(32);
+                        await Drag("decline",true,466,true);
+                        await Frames(25);CheckIdle();
+                        if(initial-near.CurrentHp!=6||other!=far.CurrentHp||
+                           BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=1||
+                           BattleEffects.Events.Count(e=>e.Name.StartsWith("hit "))!=1)throw new Exception("Survey hit");
+                        GD.Print("[study] survey passed hp=",near.CurrentHp," / ",far.CurrentHp," cost=1 contacts=1");
+                        return;
+                    }
                     if(System.Environment.GetEnvironmentVariable("GPT_ORBIT_STRESS")=="1"){
                         await Drag("retract",true,16,settle:3);
                         await Drag("again",true,8,true,settle:2);

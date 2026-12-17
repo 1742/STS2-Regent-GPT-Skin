@@ -10,7 +10,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../*.cs" Exclude="../Aim.cs;../Program.cs;../Exercise.cs;../Audit.cs"/>
+    <Compile Include="../*.cs" Exclude="../Aim.cs;../Program.cs;../Exercise.cs;../Audit.cs;../TrackingAudit.cs"/>
     <Content Include="../../../build/astra-orbits/rig.json;../../../build/astra-orbits/atlas.rgba" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
 </Project>

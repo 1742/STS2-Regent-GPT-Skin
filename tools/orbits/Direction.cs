@@ -79,7 +79,7 @@ internal sealed partial class Actor {
         rejoin=refillFrom=1;thinking=0;
         propSize=takeSize=1;Orb=release=default;Time=Stars=clock;HomeBias=default;Phase="idle";Age=Ready=Pulse=Settle=Prep=0;
         from=entry=pose=velocity=default;
-        ClearLag();
+        ClearLag();ClearSight();
     }
     float Duration=>Phase switch{
         "aim"=>sheet.Up*(1-.45f*readyFrom)*(latest?1-.245f*pulseFrom:1),
@@ -120,7 +120,7 @@ internal sealed partial class Actor {
                 break;
         }
         velocity=(pose+prev*(-1))*(1/dt);
-        StepLag(dt);
+        StepLag(dt);Track(dt);
     }
     internal void Tick(float dt){
         if(dt<=0)return;

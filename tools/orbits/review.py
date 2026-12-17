@@ -11,7 +11,7 @@ names=dict(enumerate("星弈 引弦 天衡 拨轮 尾令 垂印 星扇".split(),
 names.update(enumerate("叠轨垂印 切线摘星 悬天落律 折扇定音 一线悬星".split(),63))
 names.update(enumerate("悬丝裁星 叠轨敕落 天倾一线 周天逆拨".split(),68))
 names[72]="静听星落"
-names.update({73:"尾星相扣",74:"抱臂星判",75:"垂眸裁星"})
+names.update({73:"尾星相扣",74:"抱臂星判",75:"垂眸裁星",76:"星环观测"})
 bg=(25,29,47)
 def label(im,xy,txt,size=20,color='#ffe6ab',anchor="mm"):
     ImageDraw.Draw(im).text(xy,txt,font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',size),fill=color,anchor=anchor)
@@ -76,7 +76,7 @@ def movie(r,ids,test,fps,w,h,duration):
 if __name__=="__main__":
     r=int(sys.argv[1])
     defaults={1:list(range(56,63)),2:[57,58,59,61,62],3:list(range(63,68)),5:[68,69,70,71],
-              9:[73,74],10:[73,74],11:[68,74,75],12:[68,69,70,72,75],13:[68,69,70,72,75]}
+              6:[68,69,70,72],7:[68,69,70,72],8:[68,69,70,72],9:[73,74],10:[73,74],11:[68,74,75],12:[68,69,70,72,75],13:[68,69,70,72,75],15:[68,75,76],16:[68,75,76],17:[68,75,76],18:[68,75,76],19:[68,75,76],20:[68,69,70,72,75,76],21:[68,69,70,72,75,76]}
     ids=list(map(int,sys.argv[3:])) or defaults.get(r,[68,69,70,72,75])
     if sys.argv[2]=="keys":keys(r,ids)
     if sys.argv[2]=="block":movie(r,ids,"block",40,236,278,2.65)

@@ -4,6 +4,8 @@ using V=System.Numerics.Vector2;
 namespace AstraStudy;
 internal sealed partial class Actor {
     static Score Revision(int id)=>id switch{
+        76=>new(new(-39,7,3,6,8,2,82,1,21,-48,96,79,-22),
+                new(35,-22,-3,-6,-10,-6,19,-57,-44,-56,88,87,29),"resting","seal",.545f,.173f),
         75=>new(new(-24,7,2,4,5,7,13,149,162,-26,115,105,-24),
                 new(26,-15,-2,-6,-9,-6,8,138,151,-35,106,98,-19),"resting","edge",.565f,.152f),
         73=>new(new(-15,3,1,4,8,4,98,26,13,-69,-64,-60,33),
@@ -25,6 +27,7 @@ internal sealed partial class Actor {
     bool polish=>Round>=6;
     bool latest=>Id>=68;
     Key PrepareNext(float t,float check,float turn,float breath,float sweep){
+        if(Id==76)return SightPose(t,check,turn,breath,sweep);
         if(Dragon)return DragonAim(t,check,turn,breath,sweep);
         float q=Age%7.6f;
         // Look at the offending bead, nudge it back into place, look up again.
@@ -71,6 +74,7 @@ internal sealed partial class Actor {
         return k;
     }
     Key ReleaseNext(float t){
+        if(Id==76)return SightCast(t);
         if(Dragon)return DragonCast(t);
         float a=Age;
         Key quick=Id switch{

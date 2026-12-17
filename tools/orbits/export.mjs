@@ -165,7 +165,10 @@ function patch(src,dst,x,y,fn){
   const a=other.uv.filter((_,i)=>!(i%2)),b=other.uv.filter((_,i)=>i%2);
   assert(Math.max(...a)+1<x||Math.max(...b)+1<y||Math.min(...a)>x+w+1||Math.min(...b)>y+h+1,key);
  }
- g.save();g.translate(x,y);g.beginPath();g.rect(0,0,w,h);g.clip();g.clearRect(0,0,w,h);
+ // The bilinear filter can reach the first pixel OUTSIDE the rectangle.
+ // The bounds check above also guarantees an unused gutter on all sides.
+ g.clearRect(x-1,y-1,w+2,h+2);
+ g.save();g.translate(x,y);g.beginPath();g.rect(0,0,w,h);g.clip();
  g.drawImage(sourceArt,l,t,w,h,0,0,w,h);
  fn((c,d)=>{g.fillStyle=c;g.fill(new Path2D(d))},d=>{
   g.save();g.globalCompositeOperation='destination-out';g.fill(new Path2D(d));g.restore();
@@ -296,5 +299,14 @@ const hurtFrames=Array.from({length:55},(_,i)=>{
 const rig={names:setup.map(b=>b.name),parents:setup.map(b=>setup.findIndex(p=>p.name===b.parent)),parts,channels,hurtFrames,
  native:sample(live.animations.idle_loop),study:sample(source.animations.idle_loop)};
 fs.writeFileSync(out+'rig.json',JSON.stringify(rig));
-fs.writeFileSync(out+'atlas.rgba',g.getImageData(0,0,2048,4096).data);
+const rgba=g.getImageData(0,0,2048,4096).data;
+const checkPixel=(x,y,key)=>assert(rgba[4*(y*2048+x)+3]===0,`${key} samples another tile at ${x}, ${y}`);
+for(const [key,part] of Object.entries(parts)){
+ const ux=part.uv.filter((_,i)=>i%2===0),vy=part.uv.filter((_,i)=>i%2===1);
+ const l=Math.floor(Math.min(...ux))-1,r=Math.ceil(Math.max(...ux)),t=Math.floor(Math.min(...vy))-1,b=Math.ceil(Math.max(...vy));
+ assert(l>=0&&r<2048&&t>=0&&b<4096,key);
+ for(let i=l;i<=r;i++){checkPixel(i,t,key);checkPixel(i,b,key)}
+ for(let i=t+1;i<b;i++){checkPixel(l,i,key);checkPixel(r,i,key)}
+}
+fs.writeFileSync(out+'atlas.rgba',rgba);
 console.log('Exported',Object.keys(parts).length,'parts,',setup.length,'bones, 2 × 24 seconds');

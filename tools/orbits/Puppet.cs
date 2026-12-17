@@ -44,6 +44,7 @@ internal sealed partial class Actor {
     void Solve(){
         Idle();
         var p=pose;
+        p.Gaze+=NeckTarget;
         float neck=(p.Gaze-p.Ribs)*.45f;
         Apply("root",0,0,p.Lift);
         Apply("hip",p.Hip,p.X,p.Y);
@@ -101,6 +102,7 @@ internal sealed partial class Actor {
         }
         if(Round>=8&&Id is 68 or 72)GuideIndex();
         if(Dragon)TailPose();
+        if(Round>=16&&Id==76)Calibrate();
     }
     void Paint(string name,float opacity=1){
         if(opacity<=.001f)return;
@@ -117,7 +119,7 @@ internal sealed partial class Actor {
             if(Id==75&&name=="cuff")point=Tuck(point,false);
             mesh.P[j]=canvas.Map(point);
         }
-        canvas.Render(mesh,opacity,Round>=10&&name is "plates" or "tail",Round>=12&&Id==75&&name=="left_panel_open");
+        canvas.Render(mesh,opacity,Round>=10&&name is "plates" or "tail",Round>=12&&Id is 75 or 76&&name=="left_panel_open");
     }
     internal void Draw(bool props=true){
         Solve();canvas.Clear();
@@ -134,15 +136,15 @@ internal sealed partial class Actor {
     }
     void Body(bool open){
         string Part(string name)=>open?name+"_open":name;
-        bool rearTail=Id==75&&Round>=12&&open;
+        bool rearTail=Id is 75 or 76&&Round>=12&&open;
         Paint("tail_base");
         if(rearTail)Paint("plates");
         Paint(Part("lining"));Paint("right_panel");Paint(Part("left_panel"));
         Paint("far_leg");Paint("near_leg");Paint("far_boot");Paint("near_boot");
         Paint("side_hair");
-        if(!Dragon||!open&&Id==75)Paint("tail");
+        if(!Dragon||!open&&Id is 75 or 76)Paint("tail");
         Paint(open&&Round>=8?"fall":Part("hair"));
-        if(Dragon&&!rearTail&&(open||Id!=75))Paint(open&&Round>=10?"plates":"tail");
+        if(Dragon&&!rearTail&&(open||Id is not (75 or 76)))Paint(open&&Round>=10?"plates":"tail");
         if(open){Paint("elbow_back");Paint("upper_back");Paint("sleeve_turn");}
         else Paint("under_sleeve");
         if(Round>=3&&open)Paint(Round>=8?"yoke":latest?"bridge":"collar");

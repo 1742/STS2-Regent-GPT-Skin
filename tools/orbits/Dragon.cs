@@ -11,7 +11,7 @@ internal sealed partial class Actor {
     readonly V[] coil=new V[10],axes=new V[10];
     readonly float[] tangent=new float[9];
     V tailTip;
-    bool Dragon=>Id is 73 or 74 or 75;
+    bool Dragon=>Id is 73 or 74 or 75 or 76;
     float upperPitch,forePitch;
     void FoldDepth(Key p){
         // Across the chest the far forearm passes towards camera. The
@@ -49,7 +49,7 @@ internal sealed partial class Actor {
         canvas.Render(mesh,opacity);
     }
     void TailPose(){
-        float drive=Id==75?Math.Clamp(pose.Roll,0,1.05f):pose.Roll;
+        float drive=Id is 75 or 76?Math.Clamp(pose.Roll,0,1.05f):pose.Roll;
         ReadOnlySpan<float> curve=Id==73?[-163,-181,-204,-231,-257,-288,-291,-311,-332]:
             [-155,-181,-209,-232,-241,-258,-268,-274,-282];
         var origin=Point("tail1");
@@ -59,12 +59,13 @@ internal sealed partial class Actor {
             var a=Atan2(delta.Y,delta.X);
             var delay=k/8f;
             var finish=curve[k]+delay*3*Sin(2.63f*Time-2*delay);
-            if(Id==75)finish+=delay*(7*Sin(2.11f*Time-3.8f*delay)+3*Sin(5.22f*Time-4.7f*delay));
+            if(Id is 75 or 76)finish+=delay*(7*Sin(2.11f*Time-3.8f*delay)+3*Sin(5.22f*Time-4.7f*delay));
             float e=drive-.16f*Sin(PI*drive)*delay;
             tangent[k]=(finish*Rad-a)*e;
             var dir=Polar(a+tangent[k],delta.Length());
             // Foreshorten the outward arc as the tail passes behind her.
             dir.X*=1-.18f*Pow(Sin(PI*drive),2);
+            if(Id==76&&Round>=16)dir.X*=1-.085f*Q(drive,.23f,.78f);
             coil[k+1]=coil[k]+dir;
         }
         for(int k=0;k<10;k++)axes[k]=Polar((tangent[MaxI(0,k-1)]+tangent[MinI(8,k)])*.5f);

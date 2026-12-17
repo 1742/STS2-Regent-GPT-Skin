@@ -37,7 +37,7 @@ try{
         if(!$meteor.Contains($rim)){throw 'Meteor rim changed'}
         $meteor=$meteor.Replace($rim,'(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash)')
         Set-Content "$w/mod/Meteor.cs" $meteor -NoNewline
-        Get-ChildItem tools/orbits/*.cs | Where-Object Name -NotIn 'Exercise.cs','Program.cs','Audit.cs' | Copy-Item -Destination "$w/mod"
+        Get-ChildItem tools/orbits/*.cs | Where-Object Name -NotIn 'Exercise.cs','Program.cs','Audit.cs','TrackingAudit.cs' | Copy-Item -Destination "$w/mod"
     }
     if(!(Test-Path "$test/GPTRegent/GPTRegent.pck")){
         Expand-Archive dist/0.2.67/GPTRegent-0.2.67.zip $test

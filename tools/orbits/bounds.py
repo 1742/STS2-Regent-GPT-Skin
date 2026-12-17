@@ -3,8 +3,8 @@ import csv, json, sys
 import numpy as np
 from review import play, dest
 
-ids=[68,69,70,72,75]
-round_no=int(sys.argv[1]) if len(sys.argv)>1 else 14
+round_no=int(sys.argv[1]) if len(sys.argv)>1 else 21
+ids=[68,69,70,72,75]+([76] if round_no>=21 else [])
 out=dest/f'r{round_no}'/'audit'
 def inspect(i):
     info={}
