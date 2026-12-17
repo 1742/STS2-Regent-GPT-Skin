@@ -19,6 +19,7 @@ internal sealed class Geometry {
     }
 }
 internal sealed class Rig {
+    public bool flat {get;set;}
     public bool lord {get;set;}
     public string[] names {get;set;}=[];
     public int[] parents {get;set;}=[];

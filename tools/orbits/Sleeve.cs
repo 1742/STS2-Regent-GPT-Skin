@@ -34,7 +34,16 @@ internal sealed partial class Actor {
         }
         canvas.Render(mesh,opacity);
     }
+    bool KeepSleeve=>rig.flat && Id==69 && Round>=27;
     void Near(){
+        if(KeepSleeve){
+            // Only the hidden shoulder needs backing. Keep the original
+            // cuff, folds and tassel through aim, release and recovery.
+            Paint("near_upper_open");Paint("near_upper");
+            Paint("near_sleeve");Paint("near_cuff");
+            Paint(Settle>.19f?"extended":"near_hand");
+            return;
+        }
         V start=Point("near_upper"),joint=Point("near_elbow"),wrist=Point("near_hand");
         var upper=J("near_upper").rotation-9.34f;
         var fore=J("near_elbow").rotation-16.1f;

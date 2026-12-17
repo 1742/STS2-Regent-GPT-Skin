@@ -47,9 +47,15 @@ function quad(x,y,w,h,left,top,bone){
  return {uv:[x,y,x+w,y,x+w,y+h,x,y+h],tri:[0,1,2,2,3,0],
  v:[1,b,left,top,1,1,b,left+w,top,1,1,b,left+w,top-h,1,1,b,left,top-h,1]};
 }
+// Match the C idle fabric and scales where the raised arm exposes new paint.
+const flatPaint={
+ wrap:{'#62538a':'#584c79','#423661':'#493d60','#73649c':'#635381','#fff1cc':'#efcda1'},
+ plates:{'#edd7f2':'#d9c9dc','#d9c2e5':'#c5b2cd','#c8afd5':'#b29fbb','#ac90b9':'#a995b2','#ac8ebc':'#9f8ba9'},
+};
+const shade=(part,color)=>flat?(flatPaint[part]?.[color]??color):color;
 function paint(name,x,y,w,h,px,py,bone,fn){
  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x+px,y+py);
- const fill=(color,path)=>{g.fillStyle=color;g.fill(new Path2D(path))};
+ const fill=(color,path)=>{g.fillStyle=shade(name,color);g.fill(new Path2D(path))};
  fn(fill);g.restore();parts[name]=quad(x,y,w,h,-px,py,bone);
 }
 // New wrist pivots. The near hand can hold a thread or measure a small interval.
@@ -250,7 +256,7 @@ function patch(src,dst,x,y,fn){
  g.clearRect(x-1,y-1,w+2,h+2);
  g.save();g.translate(x,y);g.beginPath();g.rect(0,0,w,h);g.clip();
  g.drawImage(sourceArt,l,t,w,h,0,0,w,h);
- fn((c,d)=>{g.fillStyle=c;g.fill(new Path2D(d))},d=>{
+ fn((c,d)=>{g.fillStyle=shade(dst,c);g.fill(new Path2D(d))},d=>{
   g.save();g.globalCompositeOperation='destination-out';g.fill(new Path2D(d));g.restore();
  });
  g.restore();
@@ -258,7 +264,16 @@ function patch(src,dst,x,y,fn){
 }
 patch('hair_open','fall',1292,1166,(f,cut)=>{
  // Clean the old arm-shaped matte, then continue the curved strands underneath.
- cut('M496 23H594V169L484 126Z');
+ if(flat){
+  // C's lock behind the raised shoulder occupies the old arm cutout.
+  // Keep its painted root on the head/chest mesh. Remove only the old
+  // shoulder trim and continue both tips underneath the moving sleeve.
+  cut('M507 119H527L540 130L560 131L567 126H594V170H507Z');
+  f('#927e9f','M512 115L532 119Q543 141 531 168Q533 145 509 125Z');
+  f('#a08baa','M527 118L548 113Q556 144 541 167Q544 142 527 118Z');
+  f('#b5a0bc','M549 112L566 111Q567 138 549 158Q554 137 549 112Z');
+  f('#b8a3bf','M572 122L584 114Q581 135 589 139Q578 142 572 133L563 139Z');
+ }else cut('M496 23H594V169L484 126Z');
  f('#b6a1c6','M470 40Q439 220 352 357Q312 429 228 492C332 372 346 278 359 205C372 149 444 139 470 40Z');
  f('#9b87b4','M468 73Q437 223 339 342Q369 275 381 202C399 163 446 143 468 73Z');
  f('#aa98c2','M462 96C448 188 393 273 359 307Q375 262 387 207Z');
@@ -376,7 +391,7 @@ const hurtFrames=Array.from({length:55},(_,i)=>{
  const eye=hurt.slots.lids.attachment.findLast(p=>p.time<=sec)?.name;
  return [...row,eye==='closed'?2:eye==='half'?1:0];
 });
-const rig={lord:!!lord,names:setup.map(b=>b.name),parents:setup.map(b=>setup.findIndex(p=>p.name===b.parent)),parts,channels,hurtFrames,
+const rig={lord:!!lord,flat,names:setup.map(b=>b.name),parents:setup.map(b=>setup.findIndex(p=>p.name===b.parent)),parts,channels,hurtFrames,
  native:sample(lord?.loop??live.animations.idle_loop),study:sample(source.animations.idle_loop)};
 
 const rgba=g.getImageData(0,0,2048,4096).data;

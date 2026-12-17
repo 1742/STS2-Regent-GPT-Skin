@@ -8,6 +8,10 @@
 
 ## 通用攻击复测
 
+Astra C 左肩后的发束保留在 `fall` 网格上。只裁掉原来的肩饰残边，发根跟随头颈，发尾沿用头发的滞后运动，举手时由袖子自然遮挡。[半速对照](../../references/astra-orbits/lock/compare.mp4) · [隔离实机](../../references/astra-orbits/lock/live.mp4)。
+
+Astra C 的 v069 第 27 轮沿用待机右臂的紫袖、白袖口、金边与流苏。肩头用上臂补画垫底，紫袖上缘随上臂转动，下缘逐渐过渡到肘部绑定。托星手的袖布与尾根补画对齐 C 版配色。[待机、修前、修后](../../references/astra-orbits/sleeve/detail.png) · [半速对照](../../references/astra-orbits/sleeve/compare.mp4)。已有 C 版拆件时运行 `node tools/orbits/export.mjs --flat` 更新图集和骨架标记，再运行 `python tools/orbits/preview.py attack` 更新展示页。
+
 用户选择用 v069 第 27 轮「叠轨敕落」替换「握掌碎星」的整个动作位，保留一次落掌、自然收手。测试演员按 `Motions.Select(card) == "attack"` 分派，手动瞄准和出牌共用选取规则。彗星在飞弹回调接续，白龙接管时清除人物动作。关闭特效时仍走通用攻击分派。自动出牌直接施放。发布包未更新。
 
 准备两套拆件后运行 `./tools/orbits/compile.ps1`。在隔离副本、离线档 40004 下，运行 `./tools/orbits/record.ps1 -Id 69 -Round 27 -Multi -Flat` 录 Astra C，将 `-Flat` 换成 `-Lord` 录 Lord。用录制目录的 `motions.csv` 核对每张牌只有一次 strike，60 fps 下持续 65 帧。用 `game.log` 核对辐射八波双目标各 24，星尘八星总计 40，天际钻头四能量八段总计 64，天穹之力三段总计 18。前三张牌自第四段命中时人物已回到待机，逐段反馈继续。未覆盖自动出牌、特效关闭、零段、提前击杀、白龙、彗星或多人。

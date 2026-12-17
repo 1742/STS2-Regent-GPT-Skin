@@ -114,6 +114,22 @@ internal sealed partial class Actor {
                 ref Joint b=ref bones[(int)z[i++]];
                 point+=b.Point(z[i],z[i+1])*z[i+2];i+=3;
             }
+            if(rig.flat && name=="fall"){
+                // Only the loose tip behind the far shoulder follows the
+                // existing hair spring. Keep the root bound to the head.
+                float u=mesh.uv[2*j]-mesh.uv[0],v=mesh.uv[2*j+1]-mesh.uv[1];
+                float tip=Q(u,494,556)*Q(v,55,134)*(1-Q(v,168,205));
+                point.X+=tip*Settle*Math.Clamp(trail[1].value-7*Q(pose.Arm,12,65),-12,10);
+            }
+            if(KeepSleeve && name=="near_sleeve"){
+                // The idle sleeve is bound to the elbow. Keep its gold trim
+                // attached to the upper arm as the forearm swings away.
+                var elbow=Point("near_elbow");
+                float angle=(pose.Near-pose.Bend)*Rad;
+                var d=point-elbow;
+                var upper=elbow+new V(d.X*Cos(angle)-d.Y*Sin(angle),d.X*Sin(angle)+d.Y*Cos(angle));
+                point=V.Lerp(point,upper,1-Q(mesh.uv[2*j+1]-mesh.uv[1],35,183));
+            }
             if(name=="tail"&&ArticulatedTail){
                 var uv=new V(mesh.uv[j*2],mesh.uv[j*2+1]);
                 if(rig.lord)uv=new V(5+(uv.X-1677)*313/329,918+(uv.Y-4101)*556/577);
