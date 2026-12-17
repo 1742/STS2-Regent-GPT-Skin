@@ -36,7 +36,6 @@ internal static class DailyHover
         var panel=new Sprite2D{Name="DailyHover",TopLevel=true,Visible=false,ZIndex=35,
             TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps};
         var orbit=new Sprite2D{Name="Orbit",Position=new Vector2(357,-232)};
-        actor.AddChild(panel);
         panel.AddChild(orbit);
         ulong enter=0,leave=0;
         void Tick()
@@ -71,7 +70,17 @@ internal static class DailyHover
             panel.GlobalTransform=panel.GetCanvasTransform().AffineInverse()*new Transform2D(0,Vector2.One*(frame*.5f),0,center);
             orbit.Rotation=(now%8000)*MathF.Tau/8000;
         }
-        tree.ProcessFrame+=Tick;
-        panel.TreeExiting+=()=>tree.ProcessFrame-=Tick;
+        // Reparenting the merchant takes the same panel out of the tree and back in.
+        panel.TreeEntered+=()=>{
+            tree=actor.GetTree();
+            view=actor.GetViewport();
+            tree.ProcessFrame+=Tick;
+        };
+        panel.TreeExiting+=()=>{
+            tree.ProcessFrame-=Tick;
+            enter=leave=0;
+            panel.Hide();
+        };
+        actor.AddChild(panel);
     }
 }

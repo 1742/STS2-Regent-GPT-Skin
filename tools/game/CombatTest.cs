@@ -326,6 +326,16 @@ internal static class CombatTest
                         var spin=panel.GetNode<Sprite2D>("Orbit").Rotation;
                         await Wait(.12);
                         if(panel.Texture.ResourceName!=key||spin==panel.GetNode<Sprite2D>("Orbit").Rotation)throw new Exception("Daily animation");
+                        if(roomType==RoomType.Shop && i==0){
+                            // Leave while visible. The next hover must reopen this same panel.
+                            point=away;Move();
+                            var parent=actor.GetParent();
+                            var container=new Node2D();parent.AddChild(container);
+                            actor.Reparent(container);
+                            if(panel.Visible)throw new Exception("Daily hover survived tree exit");
+                            actor.Reparent(parent);container.QueueFree();
+                            center=hit.GetGlobalTransformWithCanvas()*(hit.Size*.5f);
+                        }
                         if(roomType==RoomType.Shop && i==7)break;
                         point=away;Move();await Wait(.38);
                         if(panel.Visible)throw new Exception("Daily stuck");
