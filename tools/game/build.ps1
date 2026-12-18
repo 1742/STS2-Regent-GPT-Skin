@@ -11,6 +11,8 @@ $project="$work/modern"
 New-Item -ItemType Directory -Force $out,"$project/gpt_regent" | Out-Null
 Push-Location $root
 try {
+    node tools/game/storage.cjs --check
+    if($LASTEXITCODE){throw 'Node.js with Zstd support is required'}
     node tools/game/quota.cjs
     if($LASTEXITCODE){throw 'Quota art export failed'}
     & $ExecutionPython -B tools/cards/export.py
@@ -24,9 +26,8 @@ try {
 } finally { Pop-Location }
 dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
 if($LASTEXITCODE){throw 'Build failed'}
-Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/mod/GPTRegent.json" $out
 'config_version=5' | Set-Content "$project/project.godot" -Encoding ascii
-Copy-Item "$PSScriptRoot/pack.gd" $project
+Copy-Item "$PSScriptRoot/pack.gd","$PSScriptRoot/bake.gd","$PSScriptRoot/verify-storage.gd" $project
 foreach($locale in 'eng','zhs'){
     New-Item -ItemType Directory -Force "$project/GPTRegent/localization/$locale" | Out-Null
     Copy-Item "$root/mod/localization/$locale/characters.json","$root/mod/localization/$locale/ancients.json" "$project/GPTRegent/localization/$locale"
@@ -107,6 +108,18 @@ New-Item -ItemType Directory -Force $inline | Out-Null
 Copy-Item "$root/assets/ui/inline/v001/export/energy.png","$root/assets/ui/inline/v001/export/star.png" $inline
 & $Godot --headless --path $project --import
 if($LASTEXITCODE){throw 'Import failed'}
-$result=& $Godot --headless --path $project --log-file "$work/pack.log" --quit-after 3 --script pack.gd -- "$out/GPTRegent.pck"
+$storage="$work/$flavor/storage"
+New-Item -ItemType Directory -Force $storage | Out-Null
+$result=& $Godot --headless --path $project --log-file "$work/$flavor/bake.log" --quit-after 3 --script bake.gd -- "$storage/sources.txt"
+if($LASTEXITCODE -or !($result -match 'GPTRegent BC7 ready')){throw 'BC7 export failed'}
+node "$PSScriptRoot/storage.cjs" "$project/gpt_regent" $storage
+if($LASTEXITCODE){throw 'Texture storage failed'}
+$packed="$work/$flavor/GPTRegent.pck"
+$result=& $Godot --headless --path $project --log-file "$work/$flavor/pack.log" --quit-after 3 --script pack.gd -- $packed $storage
 if($LASTEXITCODE -or !($result -match 'GPTRegent packed')){throw 'Pack failed'}
+$result=& $Godot --headless --path $project --log-file "$work/$flavor/verify.log" --quit-after 3 --script verify-storage.gd -- $packed "$storage/checks.tsv"
+if($LASTEXITCODE -or !($result -match 'GPTRegent BC7 verified')){throw 'Texture verification failed'}
+$result | Where-Object {$_ -match 'GPTRegent BC7 verified'}
+Move-Item -LiteralPath $packed -Destination "$out/GPTRegent.pck" -Force
+Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/mod/GPTRegent.json" $out
 Get-ChildItem $out

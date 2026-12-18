@@ -21,9 +21,9 @@
 3. 可选装 RitsuLib，在「GPT 储君美化」设置页分别开关卡面、战斗悬停、商店与篝火悬停、战斗特效。本机版另有「自定义战斗界面」和「自定义卡牌框」，两项默认开启。关闭后可分别恢复原版战斗界面和牌框，保留龙娘卡画。[设置与实测](docs/development/game.md#玩家设置)
 4. 在「单人处决」中选「从不」「跟随外观」「执月遮幕」或「碎星开天」。默认跟随外观，沿用旧版「按卡牌」的存档值。固定动画可跨外观播放。最低伤害默认 0，按最后目标扣除格挡后的多段累计伤害计算，包含溢出。
 
-当前普通包为 [0.2.70](dist/0.2.70/GPTRegent-0.2.70.zip)。处决需要 Windows x64 的 Media Foundation H.264 解码组件。可用 [0.2.69](dist/0.2.69/GPTRegent-0.2.69.zip) 回退，另保留 [0.2.68](dist/0.2.68/GPTRegent-0.2.68.zip)、[0.2.67](dist/0.2.67/GPTRegent-0.2.67.zip) 和 [0.2.66](dist/0.2.66/GPTRegent-0.2.66.zip)。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[游戏接入](docs/development/game.md) · [联机测试范围](docs/development/game.md#联机待实测)
+当前普通包为 [0.2.71](dist/0.2.71/GPTRegent-0.2.71.zip)。处决需要 Windows x64 的 Media Foundation H.264 解码组件。可用 [0.2.70](dist/0.2.70/GPTRegent-0.2.70.zip) 回退，另保留 [0.2.69](dist/0.2.69/GPTRegent-0.2.69.zip)、[0.2.68](dist/0.2.68/GPTRegent-0.2.68.zip)、[0.2.67](dist/0.2.67/GPTRegent-0.2.67.zip) 和 [0.2.66](dist/0.2.66/GPTRegent-0.2.66.zip)。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[游戏接入](docs/development/game.md) · [联机测试范围](docs/development/game.md#联机待实测)
 
-**默认构建为 0.2.70。** 在仓库根目录运行 `./tools/game/build.ps1`，普通包输出至 `.godot/game-build/skin/GPTRegent/`。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，保留 43 张原始接触帧、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.70/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
+**默认构建为 0.2.71。** 在仓库根目录运行 `./tools/game/build.ps1`，普通包输出至 `.godot/game-build/skin/GPTRegent/`。战斗资源默认使用[三项存储优化](docs/development/assets.md#战斗资源存储)。动作图集逐页压缩，特效贴图分段压缩，播放时按需加载并复用纹理。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，保留 43 张原始接触帧、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.71/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
 
 0.2.69 的离线档 40004 使用同一资源包和独立测试 DLL 验证双套受击、技能取消、手动与自动拨轮、技能接普攻、Lord 撤手后防御和处决跳过、结算卡放大、回星与奖励。[完整播放帧记录](build/local069/.godot/game-build/run-20261218-123517/draws.csv) 覆盖游戏帧 247–282 的全部 36 帧白柱改动，至第 542 帧退场。
 

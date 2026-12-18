@@ -2,7 +2,7 @@
 
 [制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../mod/) · [测试入口](../../tools/game/CombatTest.cs)
 
-当前普通包为 [0.2.70](../../dist/0.2.70/GPTRegent-0.2.70.zip)。[0.2.69](../../dist/0.2.69/GPTRegent-0.2.69.zip) 用于回退，[0.2.61](../../dist/0.2.61/GPTRegent-0.2.61.zip) 对应工坊私密版。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
+当前普通包为 [0.2.71](../../dist/0.2.71/GPTRegent-0.2.71.zip)。[0.2.70](../../dist/0.2.70/GPTRegent-0.2.70.zip) 用于回退，[0.2.61](../../dist/0.2.61/GPTRegent-0.2.61.zip) 对应工坊私密版。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
 
 ## 运行入口
 
@@ -67,9 +67,11 @@
 
 ## 重建当前版本
 
-先按 [清单与隔离重建](assets.md) 恢复本地文件并比对普通包。入口为 [build.ps1](../../tools/game/build.ps1)，可指定 `-Game`、`-Godot` 和 `-ExecutionPython`。普通包输出到 `.godot/game-build/skin/GPTRegent`，测试包在 `.godot/game-build/test/GPTRegent`。两套处决默认经 [H.264 编码](../../tools/game/h264.py)，播放依赖 Windows x64 的 Media Foundation。仅在相同资产已经完整渲染且本次只改代码时使用 `-ReuseSheets`。
+先按 [清单与隔离重建](assets.md) 恢复本地文件并比对普通包。入口为 [build.ps1](../../tools/game/build.ps1)，可指定 `-Game`、`-Godot` 和 `-ExecutionPython`。普通包输出到 `.godot/game-build/skin/GPTRegent`，测试包在 `.godot/game-build/test/GPTRegent`。默认构建和 `-Smoke` 都启用[战斗资源存储优化与读回校验](assets.md#战斗资源存储)。两套处决默认经 [H.264 编码](../../tools/game/h264.py)，播放依赖 Windows x64 的 Media Foundation。仅在相同资产已经完整渲染且本次只改代码时使用 `-ReuseSheets`。
 
 ### 离线测试
+
+检查缓存时设置 `$env:GPT_REGENT_STORAGE='1'`，遍历全部特效纹理后继续动作测试。日志应有 `[test] storage verified 2738` 与 `[storage] released bytes=0 banks=0`。测帧间隔时设置 `$env:GPT_REGENT_NO_JPG='1'`，避免同步写图。更换用例前清空对应变量。
 
 用完整、独立的游戏副本和离线档 40004。退出正在运行的游戏。先生成普通包，再在同一项目副本构建测试包。将下列路径换成实际隔离游戏目录。避免让测试脚本默认指向日常安装。
 

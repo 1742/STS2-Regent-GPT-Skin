@@ -231,6 +231,7 @@ internal sealed partial class BattleEffects
             foreach(var fx in playing)fx.Free();
             playing.Clear();
             blades=null;
+            if(Active.Count==0)FrameCache.Clear();
         }
     }
 

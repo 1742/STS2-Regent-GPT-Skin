@@ -6,7 +6,10 @@ try {
     $dest="build/$Name"
     if(Test-Path "$dest/mod"){throw "Already prepared: $dest/mod"}
     New-Item -ItemType Directory -Path "$dest/tools/game" | Out-Null
-    Copy-Item -LiteralPath mod -Destination "$dest/mod" -Recurse
+    # smoke.patch restores the old reader for the study's historical PCK.
+    New-Item -ItemType Directory -Path "$dest/mod" | Out-Null
+    Get-ChildItem -LiteralPath mod | Where-Object { $_.Name -notin 'FrameCache.cs','bin','obj' } |
+        Copy-Item -Destination "$dest/mod" -Recurse
     Copy-Item -LiteralPath tools/game/CombatTest.cs,tools/game/smoke.ps1 -Destination "$dest/tools/game"
     Copy-Item -LiteralPath tools/aim/Aim.cs -Destination "$dest/mod"
     git apply --unidiff-zero --directory=$dest tools/aim/smoke.patch

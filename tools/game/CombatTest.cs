@@ -515,6 +515,8 @@ internal static class CombatTest
             GD.Print("[test] hand ",string.Join(",",player.PlayerCombatState!.Hand.Cards.Select(c=>c.Id.Entry)));
             var hero=player.Creature;
             var layer=tree.Root.FindChild("GPTRegent",true,false) ?? throw new Exception("Skin missing");
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_STORAGE")=="1")
+                await BattleEffects.CheckStorage(tree);
             var body=layer.GetNode<Node2D>("Body");
             var action=layer.GetNode<Sprite2D>("Action");
             var orb=layer.GetNode<Sprite2D>("Orrery");
@@ -1930,11 +1932,14 @@ internal static class CombatTest
             var start=Time.GetTicksMsec();
             var skeleton=body.Call("get_skeleton").AsGodotObject();
             float Axis(string bone,string axis)=>skeleton.Call("find_bone",bone).AsGodotObject().Call("get_world_"+axis).AsSingle();
+            bool captureFrames=System.Environment.GetEnvironmentVariable("GPT_REGENT_NO_JPG")!="1";
+            var cadence=new List<ulong>();
             var run=Exercise();
             string previousClip="";
             int frame=0;
             while(!run.IsCompleted){
                 await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
+                cadence.Add(Time.GetTicksUsec());
                 double t=(Time.GetTicksMsec()-start)/1000.0;
                 if(t>80)throw new Exception("Timed out");
                 if(t<frame/40.0)continue;
@@ -1970,13 +1975,16 @@ internal static class CombatTest
                 }
                 previousClip=clip;
                 csv.WriteLine(FormattableString.Invariant($"{t:F4},{hero.CurrentHp},{hero.Block},{clip},{index},{orb.Position.X:F1},{orb.Position.Y:F1}"));
-                using var im=tree.Root.GetTexture().GetImage();
-                if(im.SaveJpg(Path.Combine(path,$"f{frame:D5}.jpg"),.96f)!=Error.Ok)throw new IOException("frame");
+                if(captureFrames){
+                    using var im=tree.Root.GetTexture().GetImage();
+                    if(im.SaveJpg(Path.Combine(path,$"f{frame:D5}.jpg"),.96f)!=Error.Ok)throw new IOException("frame");
+                }
                 times.WriteLine(t.ToString("F4",System.Globalization.CultureInfo.InvariantCulture));
                 frame++;
             }
             await run;
             times.Flush();csv.Flush();
+            File.WriteAllLines(Path.Combine(path,"cadence.csv"),cadence.Select(x=>x.ToString()));
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));
             GD.Print(voidTest?"[test] void passed frames ":massTest?"[test] mass passed frames ":dustTest?"[test] stardust passed frames ":lunarTest?"[test] lunar passed frames ":sevenTest?"[test] seven passed frames ":radiateTest?"[test] radiate passed frames ":dotTest?"[test] dot passed frames ":bladeTest?"[test] blade passed frames ":guardTest?"[test] guard passed frames ":royalTest?"[test] royal passed frames ":breathTest?"[test] breath passed frames ":lanceTest?"[test] lance passed frames ":hammerTest?"[test] hammer passed frames ":pulseTest?"[test] pulse passed frames ":riftTest?"[test] rift passed frames ":starTest?"[test] star passed frames ":landingTest?"[test] landing passed frames ":rainTest?"[test] rain passed frames ":meteorTest?"[test] meteor passed frames ":"[test] ten motions passed frames ",frame);
             if(landingTest)NHoverTipSet.shouldBlockHoverTips=false;

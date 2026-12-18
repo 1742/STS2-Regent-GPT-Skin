@@ -4,7 +4,7 @@
 
 ## 动作选择
 
-Lord 与 Astra C 共用动作时序。0.2.70 默认打包下表中的定稿。[高清展示](../../design/character/index.html) · [隔离实机](../../tools/orbits/README.md)。[出牌控制](../../mod/Aim.cs) 根据所选外观加载内嵌骨架与图集，攻击和技能共用画布。
+Lord 与 Astra C 共用动作时序。0.2.71 默认打包下表中的定稿。两套外观的 BC7 动作图集[逐页压缩](../development/assets.md#战斗资源存储)，沿用原帧数、透明度与时序。[高清展示](../../design/character/index.html) · [隔离实机](../../tools/orbits/README.md)。[出牌控制](../../mod/Aim.cs) 根据所选外观加载内嵌骨架与图集，攻击和技能共用画布。
 
 | 动作 | 当前方案 |
 | --- | --- |

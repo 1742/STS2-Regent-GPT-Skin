@@ -9,7 +9,6 @@ namespace GPTRegent;
 
 internal sealed partial class BattleEffects
 {
-    private record FrameData(ImageTexture Texture,Vector2 Offset,float Scale,float Angle);
     private static Dictionary<(bool,int),FrameData>? alternateCasters;
     private static Dictionary<(bool,int),FrameData> AlternateCasters=>
         alternateCasters??=ReadFrames("caster","res://gpt_regent/alternate/");
@@ -19,10 +18,12 @@ internal sealed partial class BattleEffects
             var a=line.Split('\t');
             float F(int i)=>float.Parse(a[i],CultureInfo.InvariantCulture);
             int w=int.Parse(a[7]),h=int.Parse(a[8]);
-            using var stream=Godot.FileAccess.OpenCompressed(root+a[2]+".bc7",Godot.FileAccess.ModeFlags.Read,Godot.FileAccess.CompressionMode.Zstd);
-            if(stream==null||stream.GetLength()!=(ulong)(w*h))throw new IOException(a[2]);
-            using var image=Image.CreateFromData(w,h,false,Image.Format.BptcRgba,stream.GetBuffer(w*h));
-            loaded.Add((a[0]=="1",int.Parse(a[1])),new(ImageTexture.CreateFromImage(image),new(F(3),F(4)),F(5),F(6)));
+            int position=int.Parse(a[10]),total=int.Parse(a[11]);
+            if(w<=0 || h<=0 || position<0 || total>3145728 || (long)position+(long)w*h>total)
+                throw new IOException("Invalid FX slice "+a[2]);
+            string bank="res://"+a[9];
+            if(position==0 && !Godot.FileAccess.FileExists(bank))throw new IOException(bank);
+            loaded.Add((a[0]=="1",int.Parse(a[1])),new(bank,position,total,w,h,new(F(3),F(4)),F(5),F(6)));
         }
         return loaded;
     }

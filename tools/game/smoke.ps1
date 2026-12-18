@@ -1,5 +1,6 @@
 param([string]$Game='F:\Steam\steamapps\common\Slay the Spire 2',[string]$TestFolder='test')
 $ErrorActionPreference='Stop'
+if(!$env:GPT_REGENT_EXECUTION){$env:GPT_REGENT_EXECUTION=$null}
 if(Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue){throw 'Exit the game before testing'}
 $work=(Resolve-Path "$PSScriptRoot/../../.godot/game-build").Path
 $cap=(New-Item -ItemType Directory "$work/run-$(Get-Date -Format yyyyMMdd-HHmmss)").FullName
@@ -45,6 +46,11 @@ try{
  if($env:GPT_REGENT_BUBBLE -eq "1"){$passed="[test] bubble passed"}
  if($env:GPT_REGENT_DAILY -eq "1"){$passed="[test] daily passed"}
  if($env:GPT_REGENT_RESET -eq "1"){$passed="[test] reset passed"}
+ if($env:GPT_REGENT_STORAGE -eq '1'){
+  foreach($marker in '[test] storage verified ','[storage] released bytes=0 banks=0'){
+   if(!(Select-String -LiteralPath "$cap/game.log" -SimpleMatch $marker)){throw "Missing $marker in $cap/game.log"}
+  }
+ }
  if($proc.ExitCode -ne 0 -or !(Select-String -LiteralPath "$cap/game.log" -SimpleMatch $passed)){throw "Check $cap/game.log (exit $($proc.ExitCode))"}
 }finally{
  $env:GPT_REGENT_CAPTURE=$previous

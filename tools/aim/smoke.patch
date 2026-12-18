@@ -22,12 +22,14 @@ diff --git a/mod/BattleEffects.cs b/mod/BattleEffects.cs
 @@ -200 +199 @@
 -                        motions.Play("guard");
 +                        motions.Play("guard",false);
-@@ -351,0 +351 @@
+@@ -234 +232,0 @@
+-            if(Active.Count==0)FrameCache.Clear();
+@@ -352,0 +351 @@
 +                        if(play.Card is CelestialMight)host.motions.SustainVolley();
-@@ -432 +432 @@
+@@ -433 +432 @@
 -        motions.Impact();
 +        motions.Clear();
-@@ -506,6 +506,2 @@
+@@ -507,6 +506,2 @@
 -        if(death==null){
 -            float dt=(float)layer.GetProcessDeltaTime();
 -            motions.Step(dt,Rate);
@@ -152,7 +154,20 @@ diff --git a/mod/CometEffect.cs b/mod/CometEffect.cs
 diff --git a/mod/Meteor.cs b/mod/Meteor.cs
 --- a/mod/Meteor.cs
 +++ b/mod/Meteor.cs
-@@ -156 +156 @@
+@@ -11,0 +12 @@
++    private record FrameData(ImageTexture Texture,Vector2 Offset,float Scale,float Angle);
+@@ -21,6 +22,4 @@
+-            int position=int.Parse(a[10]),total=int.Parse(a[11]);
+-            if(w<=0 || h<=0 || position<0 || total>3145728 || (long)position+(long)w*h>total)
+-                throw new IOException("Invalid FX slice "+a[2]);
+-            string bank="res://"+a[9];
+-            if(position==0 && !Godot.FileAccess.FileExists(bank))throw new IOException(bank);
+-            loaded.Add((a[0]=="1",int.Parse(a[1])),new(bank,position,total,w,h,new(F(3),F(4)),F(5),F(6)));
++            using var stream=Godot.FileAccess.OpenCompressed(root+a[2]+".bc7",Godot.FileAccess.ModeFlags.Read,Godot.FileAccess.CompressionMode.Zstd);
++            if(stream==null||stream.GetLength()!=(ulong)(w*h))throw new IOException(a[2]);
++            using var image=Image.CreateFromData(w,h,false,Image.Format.BptcRgba,stream.GetBuffer(w*h));
++            loaded.Add((a[0]=="1",int.Parse(a[1])),new(ImageTexture.CreateFromImage(image),new(F(3),F(4)),F(5),F(6)));
+@@ -157 +156 @@
 -            rim.Modulate=new Color(1,.82f,.64f,(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash));
 +            rim.Modulate=new Color(1,.82f,.64f,.29f*(.36f*travel+.64f*flash));
 diff --git a/mod/Dust.cs b/mod/Dust.cs
@@ -191,27 +206,30 @@ diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
 @@ -88 +97 @@
 -                SkinSettings.Set("alternateOutfit",true);SkinSettings.Save();
 +                SkinSettings.Set("alternateOutfit",true);
-@@ -727 +736 @@
+@@ -518,2 +526,0 @@
+-            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_STORAGE")=="1")
+-                await BattleEffects.CheckStorage(tree);
+@@ -729 +736 @@
 -                    foreach(var clip in new[]{"power","guard"}){
 +                    foreach(var clip in new[]{"attack","guard"}){
-@@ -735 +744 @@
+@@ -737 +744 @@
 -                        for(int i=0;i<(clip=="power"?100:40);i++){
 +                        for(int i=0;i<(clip=="attack"?100:40);i++){
-@@ -897 +906 @@
+@@ -899 +906 @@
 -                    for(int i=0;i<5000&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
 +                    for(int i=0;i<500&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
-@@ -899,2 +908,2 @@
+@@ -901,2 +908,2 @@
 -                    if(Movie()==null || show.Get("current").AsInt32()<f)throw new Exception("Film ended or stalled at "+f);
 -                    if(!record && proof!="profile" && proof!="auto")Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
 +                    if(Movie()==null)throw new Exception("Film ended at "+f);
 +                    if(!record && proof!="profile")Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
-@@ -918 +927 @@
+@@ -920 +927 @@
 -                    await Wait(.45);if(!record && proof!="profile" && proof!="auto")Shot("inspect");
 +                    await Wait(.45);if(!record && proof!="profile")Shot("inspect");
-@@ -990 +999 @@
+@@ -992 +999 @@
 -            int strikes=0;
 +            if(meteorTest)MockMouseZone();var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
-@@ -997 +1006,27 @@
+@@ -999 +1006,27 @@
 -                if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
 +                                if(meteorTest)await Wait(.55);
 +                if(meteorTest && card is StrikeRegent && victim!=null){
@@ -240,10 +258,10 @@ diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
 +                    if(!other){await Drag(true,true);await Drag(true);}
 +                    await Drag(false);
 +                }else if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
-@@ -1344 +1379 @@
+@@ -1346 +1379 @@
 -                        int beforeStrikes=strikes;
 +                        gripSamples.Clear();
-@@ -1356,2 +1391,6 @@
+@@ -1358,2 +1391,6 @@
 -                        if(stars==50 && strikes-beforeStrikes!=1)
 -                            throw new Exception("Expected one real-time strike for fifty shots");
 +                        if(stars==50){
@@ -252,18 +270,23 @@ diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
 +                            if(gripSamples.Count<2||ranges.Any(axis=>gripSamples.Max(axis)-gripSamples.Min(axis)<1))
 +                                throw new Exception("Frozen Stardust grip");
 +                        }
-@@ -1915,3 +1954 @@
+@@ -1917,3 +1954 @@
 -                // Skills commit before the VFX event log. Require the visible v080 pose as well.
 -                if(!seen.SequenceEqual(expected.Where(n=>n!="skill"))||expected.Any(n=>!shown.Contains(n)))
 -                    throw new Exception($"Motion mismatch events={string.Join(",",seen)} shown={string.Join(",",shown)}");
 +                if(!seen.SequenceEqual(expected)||expected.Any(n=>!shown.Contains(n)))throw new Exception("Motion mismatch "+string.Join(",",seen));
-@@ -1930,0 +1968,2 @@
+@@ -1932,0 +1968,2 @@
 +            using var bones=dustTest?new StreamWriter(Path.Combine(path,"grip.csv")):null;
 +            bones?.WriteLine("time,chestY,hairX,hemX,tailX,handY");
-@@ -1940 +1979 @@
+@@ -1935,2 +1971,0 @@
+-            bool captureFrames=System.Environment.GetEnvironmentVariable("GPT_REGENT_NO_JPG")!="1";
+-            var cadence=new List<ulong>();
+@@ -1942 +1976,0 @@
+-                cadence.Add(Time.GetTicksUsec());
+@@ -1945 +1979 @@
 -                if(t<frame/40.0)continue;
 +                t=frame/60.0;
-@@ -1949,8 +1988,6 @@
+@@ -1954,8 +1988,6 @@
 -                else if(action.Visible){
 -                    clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();
 -                    if(clip is "strike" or "skill"){
@@ -278,6 +301,15 @@ diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
 +                    if(!body.Visible)throw new Exception("Hidden live grip");
 +                    gripSamples.Add((Axis("chest","y"),Axis("hair4","x"),Axis("hem","x"),Axis("tail4","x")));
 +                    bones!.WriteLine(FormattableString.Invariant($"{t:F4},{Axis("chest","y")},{Axis("hair4","x")},{Axis("hem","x")},{Axis("tail4","x")},{Axis("far_hand","y")}"));
-@@ -1960 +1997 @@
+@@ -1965 +1997 @@
 -                    "guard"=>10.08f,"power" or "powerBody"=>10.78f,
 +                    "attack" or "skill"=>10.18f,"guard"=>10.08f,"power" or "powerBody"=>10.78f,
+@@ -1978,4 +2010,2 @@
+-                if(captureFrames){
+-                    using var im=tree.Root.GetTexture().GetImage();
+-                    if(im.SaveJpg(Path.Combine(path,$"f{frame:D5}.jpg"),.96f)!=Error.Ok)throw new IOException("frame");
+-                }
++                using var im=tree.Root.GetTexture().GetImage();
++                if(im.SaveJpg(Path.Combine(path,$"f{frame:D5}.jpg"),.96f)!=Error.Ok)throw new IOException("frame");
+@@ -1987 +2016,0 @@
+-            File.WriteAllLines(Path.Combine(path,"cadence.csv"),cadence.Select(x=>x.ToString()));

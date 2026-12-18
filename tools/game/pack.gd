@@ -58,25 +58,21 @@ func _initialize():
     assert(pack.add_file(stars, ProjectSettings.globalize_path(stars)) == OK)
     var blades = "res://gpt_regent/blade-path.tsv"
     assert(pack.add_file(blades, ProjectSettings.globalize_path(blades)) == OK)
-    for meteor in ["res://gpt_regent/mass.tsv","res://gpt_regent/lunar.tsv","res://gpt_regent/seven.tsv","res://gpt_regent/dot.tsv","res://gpt_regent/blade.tsv","res://gpt_regent/breath.tsv","res://gpt_regent/lance.tsv","res://gpt_regent/hammer.tsv","res://gpt_regent/pulse.tsv","res://gpt_regent/rift.tsv","res://gpt_regent/star.tsv","res://gpt_regent/meteor.tsv","res://gpt_regent/rain.tsv","res://gpt_regent/landing.tsv"]:
-        assert(pack.add_file(meteor, ProjectSettings.globalize_path(meteor)) == OK)
-        for line in FileAccess.get_file_as_string(meteor).split("\n",false):
-            var src = "res://gpt_regent/" + line.split("\t")[2]
-            var frame = Image.new()
-            assert(frame.load_png_from_buffer(FileAccess.get_file_as_bytes(src)) == OK)
-            assert(frame.compress(Image.COMPRESS_BPTC) == OK)
-            var dest = src + ".bc7"
-            var data = FileAccess.open_compressed(dest, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
-            data.store_buffer(frame.get_data())
-            data.close()
-            assert(pack.add_file(dest, ProjectSettings.globalize_path(dest)) == OK)
-    pack_motions(pack, "res://gpt_regent/")
-    pack_alternate(pack)
+    for folder in ["res://gpt_regent/", "res://gpt_regent/alternate/"]:
+        var motion = folder + "motion.tsv"
+        assert(pack.add_file(motion, ProjectSettings.globalize_path(motion)) == OK)
+    # Only include the current build's compressed frames and updated indexes.
+    var storage = OS.get_cmdline_user_args()[1]
+    var files = FileAccess.get_file_as_string(storage.path_join("files.txt")).split("\n",false)
+    assert(not files.is_empty())
+    for file in files:
+        assert(pack.add_file("res://gpt_regent/" + file, storage.path_join(file)) == OK, file)
+    assert(pack_alternate(pack))
     assert(pack.flush() == OK)
     print("GPTRegent packed")
     quit()
 
-func pack_alternate(pack):
+func pack_alternate(pack) -> bool:
     var folder = "res://gpt_regent/alternate/"
     for name in ["regent-study","shop/shop","rest/rest","select"]:
         var prefix = folder + name
@@ -87,35 +83,4 @@ func pack_alternate(pack):
             files.append_array([prefix+".atlas",prefix+".spine-json"])
         for file in files:
             assert(pack.add_file(file,ProjectSettings.globalize_path(file)) == OK)
-    var index=folder+"caster.tsv"
-    assert(pack.add_file(index,ProjectSettings.globalize_path(index))==OK)
-    for row in FileAccess.get_file_as_string(index).split("\n",false):
-        var source=folder+row.split("\t")[2]
-        var image=Image.new()
-        assert(image.load_png_from_buffer(FileAccess.get_file_as_bytes(source))==OK)
-        assert(image.compress(Image.COMPRESS_BPTC)==OK)
-        var dest=source+".bc7"
-        var stream=FileAccess.open_compressed(dest,FileAccess.WRITE,FileAccess.COMPRESSION_ZSTD)
-        stream.store_buffer(image.get_data())
-        stream.close()
-        assert(pack.add_file(dest,ProjectSettings.globalize_path(dest))==OK)
-    pack_motions(pack,folder)
-
-func pack_motions(pack, folder):
-    var index = folder+"motion.tsv"
-    assert(pack.add_file(index, ProjectSettings.globalize_path(index)) == OK)
-    var pages = {}
-    for line in FileAccess.get_file_as_string(index).split("\n",false):
-        pages[line.split("\t")[2]] = true
-    for page in pages:
-        var sheet = folder+"motion" + page + ".sheet"
-        var image = Image.new()
-        assert(image.load_png_from_buffer(FileAccess.get_file_as_bytes(sheet)) == OK)
-        assert(image.get_size() == Vector2i(2048,2048))
-        assert(image.compress(Image.COMPRESS_BPTC) == OK)
-        assert(image.get_format() == Image.FORMAT_BPTC_RGBA)
-        var packed = sheet + ".bc7"
-        var stream = FileAccess.open_compressed(packed, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
-        stream.store_buffer(image.get_data())
-        stream.close()
-        assert(pack.add_file(packed, ProjectSettings.globalize_path(packed)) == OK)
+    return true
