@@ -155,13 +155,17 @@ internal sealed partial class BattleEffects
                         if(clip!=null&&clip!="guard"){
                             transformed?.Release();
                             var card=play.CardPlay.Card;
+                            if(clip=="skill" || (!effectsEnabled && clip=="attack")){motions.Commit(card);return;}
                             if(!effectsEnabled){motions.Play(clip,false);return;}
                             if(clip=="power"&&wings?.Cast(card is VoidForm)==true)clip="powerBody";
                             bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                             if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
                             bool star=card is Stardust or LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
                             if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
-                                motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
+                            {
+                                if(clip=="attack")motions.Commit(card);
+                                else motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
+                            }
                             if(card is Supermassive && Mass.Start(this,play.CardPlay))motions.MassWindup(Mass.Windup);
                             Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                         }
@@ -429,7 +433,7 @@ internal sealed partial class BattleEffects
         var previous=hurting?state.Call("get_current",2).AsGodotObject():null;
         double time=previous?.Call("get_track_time").AsDouble()??1;
         transformed?.Release();
-        motions.Clear();
+        motions.Impact();
         const string clip="hurt";
         state.Call("set_animation",clip,false,2);
         var entry=state.Call("get_current",2).AsGodotObject();
@@ -503,7 +507,11 @@ internal sealed partial class BattleEffects
             Finish(state,3,ref closingEyes);
             Finish(state,2,ref hurting);
         }
-        if(death==null)motions.Step((float)layer.GetProcessDeltaTime(),Rate);
+        if(death==null){
+            float dt=(float)layer.GetProcessDeltaTime();
+            motions.Step(dt,Rate);
+            motions.Aim(owner,dt,Rate,hurting,effectsEnabled);
+        }
         bool hadEffects=playing.Count!=0;
         float light=0;
         for(int i=playing.Count-1;i>=0;i--)

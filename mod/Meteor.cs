@@ -153,7 +153,7 @@ internal sealed partial class BattleEffects
             shadow.Modulate=new Color(.07f,.05f,.13f,.76f*travel);
             float flash=u<0?0:MathF.Pow(1-Ramp(u,48,340),2);
             rim.Scale=Vector2.One*scale;rim.Position=dir*1.6f;
-            rim.Modulate=new Color(1,.82f,.64f,.29f*(.36f*travel+.64f*flash));
+            rim.Modulate=new Color(1,.82f,.64f,(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash));
         }
         private void DrawSky(){
             float night=(1-MathF.Pow(1-Ramp(t,0,165),3))*(1-Ramp(t,370,850));

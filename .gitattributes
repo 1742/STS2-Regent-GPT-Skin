@@ -1,2 +1,4 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+# Preserve the published manifest digest when copying it to the package.
+mod/GPTRegent.json text eol=crlf

@@ -8,9 +8,12 @@
     <NuGetAudit>false</NuGetAudit>
     <AssemblyName>AstraStage</AssemblyName>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <PreviewRig Condition="Exists('../../../build/astra-orbits/rig.json') and Exists('../../../build/astra-orbits/atlas.rgba')">../../../build/astra-orbits</PreviewRig>
+    <PreviewRig Condition="'$(PreviewRig)'==''">../../../build/astra-c</PreviewRig>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../*.cs" Exclude="../Aim.cs;../Program.cs;../Exercise.cs;../Audit.cs;../TrackingAudit.cs"/>
-    <Content Include="../../../build/astra-orbits/rig.json;../../../build/astra-orbits/atlas.rgba" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+    <Content Include="$(PreviewRig)/rig.json;$(PreviewRig)/atlas.rgba" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
+  <Import Project="../Actor.props" />
 </Project>

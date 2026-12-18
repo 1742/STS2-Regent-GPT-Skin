@@ -12,10 +12,17 @@ const [bg,human]=await Promise.all(['arena','poses'].map(n=>loadImage('assets/vf
 const alternate=process.argv.includes('--alternate');
 let casterPoses=human;
 if(alternate){
+ // The released dragon transition uses the v043 caster, independently of Astra C's card sheets.
+ const frames='.godot/game-build/landing-v043/';
+ fs.mkdirSync(frames,{recursive:true});
+ const caster=spawnSync(process.execPath,['tools/rig/crush-v028.mjs','--v043',
+  ...Array.from({length:26},(_,i)=>String(40+i))],
+  {stdio:'inherit',env:{...process.env,GPT_FRAME_DIR:frames,GPT_PREVIEW_C:'0'}});
+ if(caster.status!==0)throw caster.error??new Error('Landing caster export failed');
  casterPoses=createCanvas(3520,1350);
  const poses=casterPoses.getContext('2d');
  for(let i=0;i<=25;i++){
-  const frame=await loadImage('.godot/game-build/alternate-frames/attack/'+(40+i)+'.png');
+  const frame=await loadImage(frames+(40+i)+'.png');
   poses.drawImage(frame,i%10*352,Math.floor(i/10)*450,352,450);
  }
 }

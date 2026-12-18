@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace GPTRegent;
 
-internal sealed class Motions
+internal sealed partial class Motions
 {
     // Explicit overrides match docs/vfx/mapping.md, including generated cards.
     internal static string? Select(CardModel card) => card.GetType().Name switch
@@ -84,7 +84,7 @@ internal sealed class Motions
         sprite.SetMeta("frame",i);
     }
     internal Motions(Node2D layer,Node2D body){
-        Load();this.body=body;
+        Load();LoadAim();this.body=body;
         palm=body.Call("get_skeleton").AsGodotObject().Call("find_bone","orb_anchor").AsGodotObject();
         orb=Sprite("Orrery");action=Sprite("Action");
         layer.AddChild(orb);layer.AddChild(action);action.Hide();
@@ -147,10 +147,10 @@ internal sealed class Motions
     }
     internal void Clear(){
         ResetGrip();
-        current=null;action.Hide();body.Show();orb.Show();
+        ResetAim();current=null;action.Hide();body.Show();orb.Show();
     }
     internal void Play(string name,bool strike,bool shower=false){
-        ResetGrip();drillHold=volleyHold=0;continuous=shower;
+        ResetAim();ResetGrip();drillHold=volleyHold=0;continuous=shower;
         massWindup=0;current=name;age=0;quickStrike=strike;
         action.SetMeta("clip",name);Show(action,name,0);
         body.Hide();orb.Hide();action.Show();
@@ -198,9 +198,9 @@ internal sealed class Motions
     }
     internal static float Ramp(float t,float a,float b)=>Math.Clamp((t-a)/(b-a),0,1);
     internal static float StrikeClock(float t)=>t-Math.Clamp(t-280,0,62)*(1-Ramp(t,342,720));
-    internal Sprite2D? StrikePose=>!liveGrip&&quickStrike&&current=="attack"?action:null;
+    internal Sprite2D? StrikePose=>DisplayStrike||!liveGrip&&quickStrike&&current=="attack"?action:null;
     internal Sprite2D StartDeath(Node2D layer){
-        ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
+        ResetAim();ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
         return CreateDeath(layer);
     }
     internal static Sprite2D CreateDeath(Node2D layer){

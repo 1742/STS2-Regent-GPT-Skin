@@ -29,8 +29,7 @@ foreach($locale in 'eng','zhs'){
     New-Item -ItemType Directory -Force "$project/GPTRegent/localization/$locale" | Out-Null
     Copy-Item "$root/mod/localization/$locale/characters.json","$root/mod/localization/$locale/ancients.json" "$project/GPTRegent/localization/$locale"
 }
-node "$PSScriptRoot/atlas.mjs" "$root" "$project"
-if($LASTEXITCODE){throw 'Atlas failed'}
+Copy-Item "$root/assets/character/lord/rig/current/export/regent-study.*" "$project/gpt_regent"
 node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Effect sheets failed'}
 node "$PSScriptRoot/meteor.mjs" "$project/gpt_regent"
@@ -77,8 +76,8 @@ if(!$ReuseSheets -or !(Select-String -Path "$project/gpt_regent/motion.tsv" -Pat
     } finally { Pop-Location }
 }
 $alt="$project/gpt_regent/alternate"
-node "$PSScriptRoot/atlas.mjs" $root $project --alternate
-if($LASTEXITCODE){throw 'Alternate battle rig failed'}
+New-Item -ItemType Directory -Force $alt | Out-Null
+Copy-Item "$root/assets/character/astra/rig/current/export/regent-study.*" $alt
 foreach($pair in @('merchant/v005:shop','rest-site/v003:rest')){
     $src,$room=$pair.Split(':')
     New-Item -ItemType Directory -Force "$alt/$room" | Out-Null
@@ -86,6 +85,9 @@ foreach($pair in @('merchant/v005:shop','rest-site/v003:rest')){
 }
 Push-Location $root
 try {
+    # Astra C special actions use the cut before hurt and idle adjustments.
+    node tools/rig/build-v017.mjs --flat
+    if($LASTEXITCODE){throw 'Astra C cut failed'}
     node tools/game/motions.mjs $alt --alternate @reuse
     if($LASTEXITCODE){throw 'Alternate motion sheets failed'}
     node tools/vfx/landing-preview.mjs --v011 --game $alt --alternate

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.67",
+  "version": "0.2.69",
   "groups": [
     {
       "id": "execution.lord.film",
@@ -10,7 +10,7 @@
         "assets/execution/lord/v332/audio/sound.wav",
         "assets/execution/lord/v332/entry/cuts/F000.png",
         "assets/execution/lord/v332/entry/clean/film.mp4",
-        "assets/execution/lord/v332/final/film.mp4"
+        "assets/execution/lord/v333/final/film.mp4"
       ],
       "tools": [
         "tools/game/lord.py",
@@ -19,6 +19,7 @@
         "tools/execution/lord/verify_actor.py"
       ],
       "source": [
+        "assets/execution/lord/v332/final/film.mp4",
         "assets/execution/lord/v332/source/**/*",
         "assets/execution/lord/v332/entry/**/*",
         "assets/execution/lord/v332/shots/*",
@@ -28,7 +29,6 @@
         "assets/execution/lord/v332/waterprint.frag"
       ],
       "preview": [
-        "assets/execution/lord/v333/final/film.mp4",
         "assets/execution/lord/v333/column.mp4",
         "assets/execution/lord/v332/review/*"
       ],
@@ -141,7 +141,7 @@
     "assets/character/execution/dawn/v312/sound.wav": "assets/execution/lord/v332/audio/sound.wav",
     "assets/character/execution/dawn/v314/cuts/F000.png": "assets/execution/lord/v332/entry/cuts/F000.png",
     "assets/character/execution/dawn/v323/final/film.mp4": "assets/execution/lord/v332/entry/clean/film.mp4",
-    "assets/character/execution/dawn/v332/final/film.mp4": "assets/execution/lord/v332/final/film.mp4",
+    "assets/character/execution/dawn/v332/final/film.mp4": "assets/execution/lord/v333/final/film.mp4",
     "assets/character/execution/dawn/v013/prints/breach.png": "assets/execution/lord/v332/impact/prints/breach.png",
     "assets/character/execution/dawn/v013/prints/downbeat.png": "assets/execution/lord/v332/impact/prints/downbeat.png",
     "assets/character/execution/dawn/v014/prints/billow.png": "assets/execution/lord/v332/impact/prints/billow.png",

@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {orb} from '../vfx/orrery-orb.mjs';
 const {createCanvas:C,loadImage}=createRequire(import.meta.url)('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const alternate=process.argv.includes('--alternate');
-const out=process.argv[2],root='.godot/game-build/'+(alternate?'alternate-frames/':'motion-frames/');
+const out=process.argv[2],root='.godot/game-build/'+(alternate?'astra-c-frames/':'motion-frames/');
 fs.mkdirSync(out,{recursive:true});
 // Preserve sheet order across builds. The no-wing pass uses the power timing.
 const config=dir=>JSON.parse(fs.readFileSync(dir+'config/clip.json','utf8'));
@@ -34,7 +34,7 @@ async function render([name,command,start,count]){
  const [script,...args]=command.split(' ');
  await new Promise((resolve,reject)=>{
   const p=spawn(process.execPath,['tools/rig/'+script+'.mjs',...args,...ids.map(String)],
-   {stdio:'inherit',env:{...process.env,GPT_FRAME_DIR:dir}});
+   {stdio:'inherit',env:{...process.env,GPT_FRAME_DIR:dir,GPT_PREVIEW_C:alternate?'1':'0'}});
   p.on('error',reject);p.on('exit',code=>code===0?resolve():reject(Error(name+' '+code)));
  });
  console.log('rendered',name);

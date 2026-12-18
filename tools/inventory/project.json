@@ -1,5 +1,5 @@
 {
-  "version": "0.2.67",
+  "version": "0.2.69",
   "groups": [
     {
       "id": "project.runtime",
@@ -69,6 +69,7 @@
         "README.md",
         "AGENTS.md",
         ".gitignore",
+        ".gitattributes",
         "assets/catalog.json",
         "assets/.gdignore",
         "tools/game/.gdignore",

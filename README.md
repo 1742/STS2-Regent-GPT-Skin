@@ -12,30 +12,34 @@
 - **18 组战斗特效。** 覆盖储君牌池全部 32 张攻击牌。代表演出包括白龙化身、七轨落星、月面射击、君王之剑的追踪群攻和虚空形态星翼。
 - **单人处决（本地测试版）。** 手动打出攻击牌，预计伤害达标且能结束战斗时，Astra 播放「执月遮幕」，Lord 播放「碎星开天」。自动出牌、重复施放、被动和反伤不触发。悬停放大结算卡图，点击或按 Esc 退场，也可以等待自动退场（Astra 22 秒，Lord 30 秒）。影片含快速闪白。[Lord 有声剪辑](design/execution/index.html#lord) · [Astra 实机](assets/game/0.2.65/astra.mp4) · [触发条件与设置](docs/development/game.md#单人处决)
 - **95 张新卡面与配套界面。** 包含储君池 91 张和衍生牌 4 张，以及香槟金牌框、头像、地图标记、能量与星辉计数器、结束回合按钮和三个牌堆。
-- **悬停彩蛋与双语文案。** [四档额度表情与亮绿切角充值卡](design/expressions/quota-live.html)已定稿并通过离线实测，尚未收录到 0.2.67 普通包。篝火「重置 / Reset」随语言切换卡面，沿用原版回血。26 张手牌可触发表情。商店与篝火有八张日常插画。简体中文和英文均有角色文本与部分先古之民对白改写。
+- **悬停彩蛋与双语文案。** [四档额度表情与亮绿切角充值卡](design/expressions/quota-live.html)已定稿并通过离线实测，已收录到本机 0.2.68 普通包。篝火「重置 / Reset」随语言切换卡面，沿用原版回血。26 张手牌可触发表情。商店与篝火有八张日常插画。简体中文和英文均有角色文本与部分先古之民对白改写。
 
 ## 安装与使用
 
 1. 退出游戏，将普通安装包里的 `GPTRegent` 文件夹放进《杀戮尖塔 2》安装目录的 `mods/`。最终路径为 `mods/GPTRegent/`，其中包含 `GPTRegent.json`、`GPTRegent.dll` 和 `GPTRegent.pck`。
 2. 启动游戏，进入储君选人界面，在角色说明上方点击「外观」切换。首次默认 Astra，此后沿用上次选择。
-3. 可选装 RitsuLib，在「GPT 储君美化」设置页分别开关卡面、战斗悬停、商店与篝火悬停、战斗特效。开发版另有「自定义战斗界面」和「自定义卡牌框」，两项默认开启。关闭后可分别恢复原版战斗界面和牌框，保留龙娘卡画。[设置与实测](docs/development/game.md#玩家设置)
+3. 可选装 RitsuLib，在「GPT 储君美化」设置页分别开关卡面、战斗悬停、商店与篝火悬停、战斗特效。本机版另有「自定义战斗界面」和「自定义卡牌框」，两项默认开启。关闭后可分别恢复原版战斗界面和牌框，保留龙娘卡画。[设置与实测](docs/development/game.md#玩家设置)
 4. 在「单人处决」中选「从不」「跟随外观」「执月遮幕」或「碎星开天」。默认跟随外观，沿用旧版「按卡牌」的存档值。固定动画可跨外观播放。最低伤害默认 0，按最后目标扣除格挡后的多段累计伤害计算，包含溢出。
 
-本机安装 [0.2.67 普通包](dist/0.2.67/GPTRegent-0.2.67.zip)，保留 [0.2.66 回退包](dist/0.2.66/GPTRegent-0.2.66.zip)。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[游戏接入](docs/development/game.md) · [联机测试范围](docs/development/game.md#联机待实测)
+本机已安装 [0.2.69 普通包](dist/0.2.69/GPTRegent-0.2.69.zip)，可用 [0.2.68](dist/0.2.68/GPTRegent-0.2.68.zip) 回退，另保留 [0.2.67](dist/0.2.67/GPTRegent-0.2.67.zip) 和 [0.2.66](dist/0.2.66/GPTRegent-0.2.66.zip)。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[游戏接入](docs/development/game.md) · [联机测试范围](docs/development/game.md#联机待实测)
+
+**默认构建为 0.2.69。** 在仓库根目录运行 `./tools/game/build.ps1`，普通包输出至 `.godot/game-build/skin/GPTRegent/`。构建使用 Lord 与 Astra C 的定稿动作和 Lord《碎星开天》v333，无需上次的临时构建目录。[安装文件摘要](dist/0.2.69/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
+
+离线档 40004 使用同一资源包和独立测试 DLL 验证双套受击、技能取消、手动与自动拨轮、技能接普攻、Lord 撤手后防御和处决跳过、结算卡放大、回星与奖励。[完整播放帧记录](build/local069/.godot/game-build/run-20261218-123517/draws.csv) 覆盖游戏帧 247–282 的全部 36 帧白柱改动，至第 542 帧退场。
 
 ## 开发者入口
 
-**龙娘双语文案已接入开发版。** 两套外观共用[选人介绍与事件](docs/localization/README.md)和[九位先古之民的 34 条对白](docs/localization/ancients.md)。催回合保留「有这时间不如多做两道题」，历史线沿用原文。此次改写尚未收录到 0.2.67 普通包。
+**龙娘双语文案已接入本机版。** 两套外观共用[选人介绍与事件](docs/localization/README.md)和[九位先古之民的 34 条对白](docs/localization/ancients.md)。催回合保留「有这时间不如多做两道题」，历史线沿用原文。此次改写已收录到本机 0.2.68 普通包。
 
-**《碎星开天》v333。** 白柱落下和命中时，背景不再向落点收缩或向外扭曲，保留镜头震动和水面倒影。[完整影片](assets/execution/lord/v333/final/film.mp4) · [白柱选段](assets/execution/lord/v333/column.mp4) · [复剪方法](docs/execution/lord-rebuild.md#v333-白柱)。普通包仍使用 v332。
+**《碎星开天》v333。** 白柱落下和命中时，背景不再向落点收缩或向外扭曲，保留镜头震动和水面倒影。[完整影片](assets/execution/lord/v333/final/film.mp4) · [白柱选段](assets/execution/lord/v333/column.mp4) · [复剪方法](docs/execution/lord-rebuild.md#v333-白柱)。本机 0.2.69 已使用 v333。
 
 **[人物与动作](design/character/index.html)**　Lord 黑白原装与 Astra C 紫白礼装并排展示十种战斗动作，可切换 0.2.67 对照。待机时双脚站稳，重心随呼吸转移，裙摆错开跟随。受击屈膝后撤并抬尾，完全格挡不触发。通用攻击「叠轨敕落」保持低尾，每张牌落掌一次。通用技能「拨轮」支持手动、自动和关闭特效。专属动作单独分派。
 
-[人物定稿清单](tools/inventory/character.json) · [动作与分派](docs/character/motion.md) · [素材重建与隔离测试](tools/orbits/README.md) · [商店与篝火](docs/character/rooms.md)。人物定稿用于展示与隔离测试，普通发布包仍为 0.2.67。
+[人物定稿清单](tools/inventory/character.json) · [动作与分派](docs/character/motion.md) · [素材重建与隔离测试](tools/orbits/README.md) · [商店与篝火](docs/character/rooms.md)。本机 0.2.69 已接入两套定稿，通用攻击使用 v069 第 27 轮，通用技能使用 v080。
 
 **商店、篝火与战斗共用 A2 框和气泡动画。** 悬停角色 200 毫秒后，插画从左下四芒星展开，移开后淡出。房间内轮播四张 v009 日常插画和四张 v005 梗图。[实机截图](design/expressions/daily/a2-live.png) · [八张插画与入场预览](design/expressions/daily/index.html)
 
-**战斗悬停已接入 C 版气泡入场。** A2 框从左下角展开，换牌直接切图，移开后淡出。[思量、得意、开心](design/expressions/index.html#hand)换用现版画风新稿，其余 11 张沿用原画。[隔离实机](references/hover-bubble/live.mp4) · [四分之一速](references/hover-bubble/slow.mp4) · [制作与验证](docs/expressions/README.md)。发布包未变。
+**战斗悬停已接入 C 版气泡入场。** A2 框从左下角展开，换牌直接切图，移开后淡出。[思量、得意、开心](design/expressions/index.html#hand)换用现版画风新稿，其余 11 张沿用原画。[隔离实机](references/hover-bubble/live.mp4) · [四分之一速](references/hover-bubble/slow.mp4) · [制作与验证](docs/expressions/README.md)。已收录到本机 0.2.68。
 
 打开 [分类演示总览](design/index.html) 可查看各类定稿与实机样例。重建从 [资产清单与恢复手册](docs/development/assets.md) 开始。正式制作文件主要保存在本机，Git 中的 [选版与校验工具](tools/inventory/) 负责定位和核对。先恢复依赖，再用 [构建脚本](tools/game/build.ps1) 在独立目录打包。游戏逻辑和本地化见 [mod](mod/)。
 

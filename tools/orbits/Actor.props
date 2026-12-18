@@ -1,0 +1,17 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Constellation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Direction.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Dragon.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Fingertip.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Instrument.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Orbits.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Phrase.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Principals.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Puppet.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Refinement.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Secondary.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Sight.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Sleeve.cs" />
+  </ItemGroup>
+</Project>

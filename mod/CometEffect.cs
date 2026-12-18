@@ -68,7 +68,7 @@ internal sealed partial class BattleEffects
             if(play.Card is Comet&&missile!=null&&Strike.Ready&&play.Target is {} target&&
                 Active.TryGetValue(play.Player.Creature,out var host)&&host.effectsEnabled&&Live(host.layer)&&host.death==null&&
                 NCombatRoom.Instance?.GetCreatureNode(target) is {} victim&&Live(victim)){
-                host.motions.Play("attack",true);
+                host.motions.Commit(play.Card);
                 var fx=new Strike(host,victim);
                 host.playing.Add(fx);
                 fx.Hit(target);

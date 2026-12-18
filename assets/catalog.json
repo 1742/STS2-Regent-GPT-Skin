@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "current": {
-    "version": "0.2.67",
+    "version": "0.2.69",
     "inventory": [
       "tools/inventory/project.json",
       "tools/inventory/character.json",
@@ -15,7 +15,7 @@
     ],
     "checksums": "tools/inventory/files.sha256",
     "guide": "docs/development/assets.md",
-    "package": "dist/0.2.67/GPTRegent-0.2.67.zip"
+    "package": "dist/0.2.69/GPTRegent-0.2.69.zip"
   },
   "permanent": [
     {

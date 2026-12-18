@@ -13,7 +13,7 @@
 
 ## 隔离验证
 
-使用 `build/grip-live/game` 隔离副本、离线档 40004、Godot 4.5.1 Mono、RitsuLib 与 0.2.67 普通包。`./tools/orbits/flat.ps1` 构建 Astra C，`./tools/orbits/flat.ps1 -Lord` 构建 Lord。测试 DLL、PCK、逐帧录制均位于 build，不能发布。
+旧版对照与动作试演仍使用 `build/grip-live/game` 隔离副本、离线档 40004、Godot 4.5.1 Mono、RitsuLib 与 0.2.67 普通包。`./tools/orbits/flat.ps1` 构建 Astra C，`./tools/orbits/flat.ps1 -Lord` 构建 Lord。测试 DLL、PCK、逐帧录制均位于 build，不能发布。
 
 - `./tools/orbits/record.ps1 -Id 69 -Round 27 -Skill -Flat` 检查受击、技能取消、手动与自动拨轮、攻击衔接。用 `-Lord` 替换 `-Flat` 测 Lord。
 - 将 `-Skill` 换成 `-Multi` 检查辐射、星尘、天际钻头和天穹之力。每张牌只触发一次攻击动作，逐段核对接触与伤害。

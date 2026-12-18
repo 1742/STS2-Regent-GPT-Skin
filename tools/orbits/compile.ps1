@@ -61,8 +61,10 @@ try{
         $b=$b.Replace('bool effectsEnabled=SkinSettings.Enabled(SkinSettings.Effects);','bool effectsEnabled=System.Environment.GetEnvironmentVariable("GPT_ORBIT_NO_FX")!="1" && SkinSettings.Enabled(SkinSettings.Effects);')
         # Comet starts on its missile callback. Commit consumes any already
         # illustrated manual release and still works for an automatic play.
-        $comet=Get-Content -Raw mod/CometEffect.cs
+        if(!(Test-Path "$w/.seed/CometEffect.cs")){Copy-Item "$w/mod/CometEffect.cs" "$w/.seed"}
+        $comet=Get-Content -Raw "$w/.seed/CometEffect.cs"
         $launch='host.motions.Play("attack",true);'
+        $comet=$comet.Replace('if(host.motions.HasActor)host.motions.Commit(play.Card);else '+$launch,$launch)
         if(!$comet.Contains($launch)){throw 'Comet launch changed'}
         Set-Content "$w/mod/CometEffect.cs" $comet.Replace($launch,'if(host.motions.HasActor)host.motions.Commit(play.Card);else '+$launch) -NoNewline
         $finish='if(latest is CardPlayFinishedEntry finished)Execution.Finished(finished.CardPlay);'
@@ -83,11 +85,17 @@ try{
         }
         # The original meteor, impact, shadow, sky and deadlines remain intact.
         # Tame only the duplicate additive pass on very light fabric.
-        $meteor=Get-Content -Raw mod/Meteor.cs
+        if(!(Test-Path "$w/.seed/Meteor.cs")){Copy-Item "$w/mod/Meteor.cs" "$w/.seed"}
+        $meteor=Get-Content -Raw "$w/.seed/Meteor.cs"
         $rim='.29f*(.36f*travel+.64f*flash)'
+        $meteor=$meteor.Replace('(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash)',$rim)
         if(!$meteor.Contains($rim)){throw 'Meteor rim changed'}
         $meteor=$meteor.Replace($rim,'(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash)')
         Set-Content "$w/mod/Meteor.cs" $meteor -NoNewline
+        # Refresh the shared actor even when reusing a study workspace.
+        foreach($item in ([xml](Get-Content tools/orbits/Actor.props -Raw)).Project.ItemGroup.Compile){
+            Copy-Item "mod/$([IO.Path]::GetFileName($item.Include))" "$w/mod"
+        }
         Get-ChildItem tools/orbits/*.cs | Where-Object Name -NotIn 'Exercise.cs','Program.cs','Audit.cs','TrackingAudit.cs' | Copy-Item -Destination "$w/mod"
     }
     if(!(Test-Path "$test/GPTRegent/GPTRegent.pck")){

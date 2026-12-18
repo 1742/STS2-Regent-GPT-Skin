@@ -1,6 +1,6 @@
 # Lord《碎星开天》复剪与导出
 
-[当前展示](../../design/execution/index.html#lord) · [普通包制作目录](../../assets/execution/lord/v332/) · [复剪清单](../../tools/inventory/lord-cut.json) · [游戏清单](../../tools/inventory/lord.json) · [复剪入口](../../tools/execution/lord/rebuild.py) · [比对基准](../../tools/execution/lord/baseline.json)
+[当前展示](../../design/execution/index.html#lord) · [基础剪辑目录](../../assets/execution/lord/v332/) · [复剪清单](../../tools/inventory/lord-cut.json) · [游戏清单](../../tools/inventory/lord.json) · [复剪入口](../../tools/execution/lord/rebuild.py) · [比对基准](../../tools/execution/lord/baseline.json)
 
 ## 复剪范围
 
@@ -32,7 +32,7 @@ if ($LASTEXITCODE) { throw '请查看失败的复剪步骤' }
 
 展示文件放在 [v333 目录](../../assets/execution/lord/v333/)，完整影片沿用 `final/film.mp4` 路径，选段由 `sky.mp4` 复制为 `column.mp4`。在仓库根目录运行 `& $py -B -X utf8 tools/execution/lord/column.py lord-v333`。再次运行时换一个未用过的工作区名。输出在 `build/lord-v333/project/assets/character/execution/dawn/v333/`，其中 `sky.mp4` 是五秒片段，`parallel.mp4` 左旧右新，`final/film.mp4` 是完整试剪。游戏媒体另存于 `build/lord-v333/game/.godot/game-build/execution-media/`。
 
-只改隔离副本里的三个着色器。flare 让天幕和裂口沿原坐标取样，lash 去掉径向推移与拖影，price 将水波折射限制在水线下方。原有裂口星轨、光照和镜头震动保留。F255–277 沿用 Zenith，F278–290 接回 Local。其余 498 帧和 AAC 与 v332 一致。尚未实机验证。
+只改隔离副本里的三个着色器。flare 让天幕和裂口沿原坐标取样，lash 去掉径向推移与拖影，price 将水波折射限制在水线下方。原有裂口星轨、光照和镜头震动保留。F255–277 沿用 Zenith，F278–290 接回 Local。其余 498 帧和 AAC 与 v332 一致。0.2.69 已在离线档 40004 验证播放和回星。普通构建直接从 v333 成片导出，继续使用 v332 动态层。游戏清单的 `mounts` 将 v333 映射到合成器内部的 `v332/final/film.mp4`，基础复剪和原片保持独立。
 
 ## 画面怎样连接
 

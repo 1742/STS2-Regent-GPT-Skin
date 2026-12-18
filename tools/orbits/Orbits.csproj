@@ -10,4 +10,5 @@
   <ItemGroup>
     <Compile Include="*.cs" Exclude="Aim.cs;Exercise.cs"/>
   </ItemGroup>
+  <Import Project="Actor.props" />
 </Project>

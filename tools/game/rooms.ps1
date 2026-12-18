@@ -16,6 +16,7 @@ try {
     # Preserve the original Godot IDs from the incremental release, including the terrace atlas.
     $legacyIds=@{
         'regent-study'='cmeqw1skngpka'
+        'alternate/regent-study'='bytcwulubgsv6'
         'shop/shop'='bvsqvq8ujhfre'
         'rest/rest'='4ux4x3t7m1v5'
         'alternate/select'='q47ctt643ify'

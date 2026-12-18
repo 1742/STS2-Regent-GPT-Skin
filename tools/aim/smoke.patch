@@ -1,40 +1,53 @@
 diff --git a/mod/BattleEffects.cs b/mod/BattleEffects.cs
-index 667a2ac..842ed43 100644
 --- a/mod/BattleEffects.cs
 +++ b/mod/BattleEffects.cs
-@@ -163 +163 @@ internal sealed partial class BattleEffects
+@@ -158 +157,0 @@
+-                            if(clip=="skill" || (!effectsEnabled && clip=="attack")){motions.Commit(card);return;}
+@@ -164,5 +163,2 @@
 -                            if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
+-                            {
+-                                if(clip=="attack")motions.Commit(card);
+-                                else motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
+-                            }
 +                            if(card is StrikeRegent regent && SkinSettings.Alternate && !play.CardPlay.IsAutoPlay)motions.Commit(regent);else if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
-@@ -507 +507 @@ internal sealed partial class BattleEffects
++                                motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
+@@ -436 +432 @@
+-        motions.Impact();
++        motions.Clear();
+@@ -510,6 +506,2 @@
+-        if(death==null){
+-            float dt=(float)layer.GetProcessDeltaTime();
+-            motions.Step(dt,Rate);
+-            motions.Aim(owner,dt,Rate,hurting,effectsEnabled);
+-        }
 -        bool hadEffects=playing.Count!=0;
++        if(death==null)motions.Step((float)layer.GetProcessDeltaTime(),Rate);
 +        if(death==null && effectsEnabled)motions.Aim(owner,(float)layer.GetProcessDeltaTime());bool hadEffects=playing.Count!=0;
 diff --git a/mod/Motions.cs b/mod/Motions.cs
-index 715fa13..a97e961 100644
 --- a/mod/Motions.cs
 +++ b/mod/Motions.cs
-@@ -8 +8 @@ namespace GPTRegent;
--internal sealed class Motions
-+internal sealed partial class Motions
-@@ -87 +87 @@ internal sealed class Motions
--        Load();this.body=body;
-+        Load();LoadAim();this.body=body;
-@@ -150 +150 @@ internal sealed class Motions
--        current=null;action.Hide();body.Show();orb.Show();
-+        ResetAim();current=null;action.Hide();body.Show();orb.Show();
-@@ -153 +153 @@ internal sealed class Motions
--        ResetGrip();drillHold=volleyHold=0;continuous=shower;
-+        ResetAim();ResetGrip();drillHold=volleyHold=0;continuous=shower;
-@@ -181 +181 @@ internal sealed class Motions
+@@ -181 +181 @@
 -            if(time>=Duration(current)){
 +            if(firing && age<1.2f){Fire(StrikeClock(age*1000));return;}if(firing||time>=Duration(current)){
-@@ -203 +203 @@ internal sealed class Motions
--        ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
-+        ResetAim();ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
+@@ -201 +201 @@
+-    internal Sprite2D? StrikePose=>DisplayStrike||!liveGrip&&quickStrike&&current=="attack"?action:null;
++    internal Sprite2D? StrikePose=>!liveGrip&&quickStrike&&current=="attack"?action:null;
+diff --git a/mod/CometEffect.cs b/mod/CometEffect.cs
+--- a/mod/CometEffect.cs
++++ b/mod/CometEffect.cs
+@@ -71 +71 @@
+-                host.motions.Commit(play.Card);
++                host.motions.Play("attack",true);
+diff --git a/mod/Meteor.cs b/mod/Meteor.cs
+--- a/mod/Meteor.cs
++++ b/mod/Meteor.cs
+@@ -156 +156 @@
+-            rim.Modulate=new Color(1,.82f,.64f,(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash));
++            rim.Modulate=new Color(1,.82f,.64f,.29f*(.36f*travel+.64f*flash));
 diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
-index 7f2e9e0..ed435a3 100644
 --- a/tools/game/CombatTest.cs
 +++ b/tools/game/CombatTest.cs
-@@ -36,0 +37,9 @@ internal static class CombatTest
+@@ -36,0 +37,9 @@
 +    static bool testZone;
 +    static bool PlayZone(ref bool __result){__result=testZone;return false;}
 +    static bool CancelZone(ref bool __result){__result=false;return false;}
@@ -44,13 +57,13 @@ index 7f2e9e0..ed435a3 100644
 +        h.Patch(HarmonyLib.AccessTools.Method(c,"IsCardInPlayZone"),prefix:new HarmonyLib.HarmonyMethod(typeof(CombatTest),nameof(PlayZone)));
 +        h.Patch(HarmonyLib.AccessTools.Method(c,"IsCardInCancelZone"),prefix:new HarmonyLib.HarmonyMethod(typeof(CombatTest),nameof(CancelZone)));
 +    }
-@@ -88 +97 @@ internal static class CombatTest
+@@ -88 +97 @@
 -                SkinSettings.Set("alternateOutfit",true);SkinSettings.Save();
 +                SkinSettings.Set("alternateOutfit",true);
-@@ -865 +874 @@ internal static class CombatTest
+@@ -990 +999 @@
 -            var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
 +            if(meteorTest)MockMouseZone();var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
-@@ -872 +881,27 @@ internal static class CombatTest
+@@ -997 +1006,27 @@
 -                if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
 +                                if(meteorTest)await Wait(.55);
 +                if(meteorTest && card is StrikeRegent && victim!=null){
@@ -79,6 +92,6 @@ index 7f2e9e0..ed435a3 100644
 +                    if(!other){await Drag(true,true);await Drag(true);}
 +                    await Drag(false);
 +                }else if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
-@@ -1819 +1854 @@ internal static class CombatTest
+@@ -1944 +1979 @@
 -                if(t<frame/40.0)continue;
 +                t=frame/60.0;
