@@ -23,18 +23,26 @@ nav small,.eyebrow{font:12px/1.6 ui-monospace,monospace;letter-spacing:.12em}
 p{color:var(--muted);margin:.5em 0 1.15em}
 video{display:block;width:100%;max-height:63vh;aspect-ratio:16/9;background:#05060b;border:1px solid var(--line)}
 .bar{margin-top:1.1em}#options{gap:.5em;margin-right:auto}
+.heading,#outfits{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+.heading{justify-content:space-between}
+#outfits button[aria-pressed=true]{background:#ead1a2;color:#211a26}
+#outfits button{padding:.36em .85em}
+nav button[aria-pressed=true]{border-left:3px solid var(--gold)}
+#note{min-height:1.55em}
+video{max-height:58vh;object-fit:contain;border-radius:6px}
+header small{color:var(--muted);font-size:13px}
 #msg{color:#ffc397}input{accent-color:var(--gold)}
 @media(max-width:800px){main{display:flex;flex-direction:column;gap:1em}nav{display:flex;overflow:auto;gap:.4em;padding-bottom:.5em}nav button{white-space:nowrap;width:auto;gap:1em;border-color:var(--line)}body{padding:1em}.bar{gap:.6em}}
 </style>
 <header>
   <h1><span>✧</span> 储君 · 战斗特效</h1>
-  <div><a href="../../docs/vfx/README.md">制作手册</a><a href="../../docs/vfx/mapping.md">逐卡映射</a></div>
+  <div><small>0.2.72　·　21 项实机演示</small><a href="../../docs/vfx/README.md">制作手册</a><a href="../../docs/vfx/mapping.md">逐卡映射</a></div>
 </header>
 <main>
   <nav aria-label="特效列表"></nav>
   <section>
     <div class="eyebrow" id="edition"></div>
-    <h2></h2>
+    <div class="heading"><h2></h2><div id="outfits" role="group" aria-label="角色外观"></div></div>
     <p id="note"></p>
     <video controls loop muted playsinline preload="auto" aria-label="特效演示"></video>
     <div class="bar">
@@ -44,7 +52,7 @@ video{display:block;width:100%;max-height:63vh;aspect-ratio:16/9;background:#050
       <a id="file">打开原片</a>
     </div>
     <p id="msg" role="alert"></p>
-    <p>离线合成片用于核对造型、运动与层次。人物动作、目标位置和结算节奏以游戏为准。</p>
+    <p>离线实录 · 1280 × 720 · 40 帧/秒　切换外观可对照同一招式。录制时调高了敌人生命和出牌资源，方便连续演示。</p>
   </section>
 </main>
 <script>
@@ -56,7 +64,7 @@ const entries=[
 ["starlight", "v004", "星光连射", "明耀打击、太阳打击、引导之星、如此甚好、天穹之力", ["single", "triple", "quad"]],
 ["rift", "v001", "空间裂隙", "光子切割、伽马爆破", ["near", "far"]],
 ["pulse", "v003", "星界脉冲", "星界脉冲、星灭", ["single", "double"]],
-["radiate", "v001", "辐射", "辐射", ["four"]],
+["radiate", "v001", "辐射", "本回合累计获得 7 点星辉，连续释放七次脉冲。", ["burst"]],
 ["hammer", "v007", "碎星重锤", "战火铸就、锻打成型、传承之锤", ["near", "far"]],
 ["lance", "v007", "螺旋长矛", "新月长矛、天际钻头", ["single", "eight"]],
 ["dragon-breath", "v007", "白龙吐息", "霸权、葬送", ["near", "far"]],
@@ -67,7 +75,7 @@ const entries=[
 ["seven-stars", "v006", "七轨落星", "七星", ["combat"]],
 ["lunar", "v003", "贯穿月环", "月面射击", ["ring"]],
 ["stardust", "v001", "随机落星", "星尘", ["six"]],
-["supermassive", "v003", "超质量体", "超质量体", ["10"]],
+["supermassive", "v003", "超质量体", "观察敌人浮起、引力透镜与爆发。", ["lens"]],
 ["void", "v001", "常驻星翼", "虚空形态。重点观察施法、消耗与恢复时的独立翼层。", ["cycle"]],
 ["minion", "v001", "仆从白星", "仆从打击、仆从俯冲", ["star"]]
 ];
@@ -83,19 +91,38 @@ function choice(parent,label,action){
   parent.appendChild(b);
   return b;
 }
+let outfit='astra', clip='';
+function loadClip(keepPosition=false){
+  const resume=!video.paused || !video.hasAttribute('src');
+  const position=keepPosition ? video.currentTime : 0;
+  const path=outfit+'/'+clip+'.mp4';
+  $('#msg').textContent='';
+  $('#file').href=path;
+  video.onloadedmetadata=()=>{
+    if(position>0 && position<video.duration)video.currentTime=position;
+  };
+  video.src=path;
+  video.defaultPlaybackRate=video.playbackRate=Number(speed.value);
+  if(resume)video.play().catch(()=>{});
+}
+for(const [id,name] of [['astra','Astra · 紫白礼装'],['lord','Lord · 黑白原装']]){
+  const b=choice($('#outfits'),name,()=>{
+    if(outfit===id)return;
+    outfit=id;
+    loadClip(true);
+  });
+  b.setAttribute('aria-pressed',String(outfit===id));
+}
 function review([key,version,title,description,files]){
   $('#edition').textContent=key+'  /  '+version;
   $('h2').textContent=title;
-  $('#note').textContent=description;
+  const clear=['supermassive','pulse','radiate','rift','hammer','lance','starlight'].includes(key);
+  $('#note').textContent=description+(clear?'　·　保留战场原亮度':'');
   $('#options').replaceChildren();
   for(const variant of files){
     const b=choice($('#options'),labels[variant]||'演示',()=>{
-      const resume=!video.paused, path=key+'/'+variant+'.mp4';
-      $('#msg').textContent='';
-      $('#file').href=path;
-      video.src=path;
-      video.defaultPlaybackRate=video.playbackRate=Number(speed.value);
-      if(resume)video.play().catch(()=>{});
+      clip=key+'/'+variant;
+      loadClip();
     });
     b.hidden=files.length===1;
     if(variant===files[0])b.click();

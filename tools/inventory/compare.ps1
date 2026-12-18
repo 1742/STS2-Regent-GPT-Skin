@@ -1,7 +1,7 @@
 # Compare a rebuilt normal package to the preserved ZIP without loading game code.
 param(
     [Parameter(Mandatory)] [string]$Rebuilt,
-    [string]$Release = "$PSScriptRoot/../../dist/0.2.71/GPTRegent-0.2.71.zip"
+    [string]$Release = "$PSScriptRoot/../../dist/0.2.72/GPTRegent-0.2.72.zip"
 )
 $ErrorActionPreference='Stop'
 function Get-ManagedSummary([IO.Stream]$Stream) {

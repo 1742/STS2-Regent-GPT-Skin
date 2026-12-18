@@ -24,7 +24,6 @@ internal sealed partial class BattleEffects
         private readonly BattleEffects host;
         private readonly NCreature target;
         private readonly Sprite2D wake,head,impact;
-        private readonly Polygon2D sky;
         private Vector2 end;
         private float age;
         private bool locked,struck;
@@ -36,7 +35,6 @@ internal sealed partial class BattleEffects
             this.host=host;this.target=target;
             Aim();
             ShowBars(true);
-            sky=Add(host.back,new Polygon2D{Name="HammerSky",Polygon=new Vector2[]{new(-5000,-3000),new(5000,-3000),new(5000,3000),new(-5000,3000)},Color=Colors.Transparent});
             wake=Art("HammerWake");head=Art("HammerHead");impact=Art("HammerImpact");
         }
         public void Contact(){
@@ -61,7 +59,6 @@ internal sealed partial class BattleEffects
             }
             if(u>1200)return false;
             float t=age<245?age*410/245:u<0?410+(age-245)*130/95:540+u;
-            sky.Color=new Color(.075f,.047f,.13f,.36f*Ramp(t,10,205)*(1-Ramp(u,136,840)));
             Light=u<0?0:1-Ramp(u,18,290);
             // Translate the v007 swing along its original Bezier weights, keeping the head rigid.
             float sign=end.X<0?-1:1;

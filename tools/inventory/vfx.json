@@ -1,5 +1,5 @@
 {
-  "version": "0.2.71",
+  "version": "0.2.72",
   "groups": [
     {
       "id": "vfx.shared",
@@ -16,7 +16,8 @@
         "mod/DyingStarEffect.cs",
         "tools/vfx/shared/arena.mjs",
         "tools/vfx/shared/legacy.mjs",
-        "tools/vfx/preview.mjs"
+        "tools/vfx/preview.mjs",
+        "tools/vfx/gallery.mjs"
       ],
       "preview": [
         "design/vfx/index.html"
@@ -41,7 +42,8 @@
         "tools/rig/raster.mjs"
       ],
       "preview": [
-        "design/vfx/sovereign/orbit/growth.mp4"
+        "design/vfx/astra/sovereign/orbit/growth.mp4",
+        "design/vfx/lord/sovereign/orbit/growth.mp4"
       ],
       "selected": {
         "design": "v002",
@@ -66,8 +68,10 @@
         "tools/vfx/meteor/paint.js"
       ],
       "preview": [
-        "design/vfx/strike/near.mp4",
-        "design/vfx/strike/far.mp4"
+        "design/vfx/astra/strike/near.mp4",
+        "design/vfx/lord/strike/near.mp4",
+        "design/vfx/astra/strike/far.mp4",
+        "design/vfx/lord/strike/far.mp4"
       ]
     },
     {
@@ -82,7 +86,8 @@
         "tools/vfx/shared/guard.mjs"
       ],
       "preview": [
-        "design/vfx/guard/guard.mp4"
+        "design/vfx/astra/guard/guard.mp4",
+        "design/vfx/lord/guard/guard.mp4"
       ]
     },
     {
@@ -100,7 +105,8 @@
         "tools/vfx/meteor/shower.mjs"
       ],
       "preview": [
-        "design/vfx/meteor-shower/preview.mp4"
+        "design/vfx/astra/meteor-shower/preview.mp4",
+        "design/vfx/lord/meteor-shower/preview.mp4"
       ]
     },
     {
@@ -117,9 +123,12 @@
         "tools/vfx/celestial/projectile.js"
       ],
       "preview": [
-        "design/vfx/starlight/single.mp4",
-        "design/vfx/starlight/triple.mp4",
-        "design/vfx/starlight/quad.mp4"
+        "design/vfx/astra/starlight/single.mp4",
+        "design/vfx/lord/starlight/single.mp4",
+        "design/vfx/astra/starlight/triple.mp4",
+        "design/vfx/lord/starlight/triple.mp4",
+        "design/vfx/astra/starlight/quad.mp4",
+        "design/vfx/lord/starlight/quad.mp4"
       ]
     },
     {
@@ -135,8 +144,10 @@
         "tools/vfx/celestial/rift.js"
       ],
       "preview": [
-        "design/vfx/rift/near.mp4",
-        "design/vfx/rift/far.mp4"
+        "design/vfx/astra/rift/near.mp4",
+        "design/vfx/lord/rift/near.mp4",
+        "design/vfx/astra/rift/far.mp4",
+        "design/vfx/lord/rift/far.mp4"
       ]
     },
     {
@@ -153,8 +164,10 @@
         "tools/vfx/celestial/pulsar.js"
       ],
       "preview": [
-        "design/vfx/pulse/single.mp4",
-        "design/vfx/pulse/double.mp4"
+        "design/vfx/astra/pulse/single.mp4",
+        "design/vfx/lord/pulse/single.mp4",
+        "design/vfx/astra/pulse/double.mp4",
+        "design/vfx/lord/pulse/double.mp4"
       ]
     },
     {
@@ -171,7 +184,8 @@
         "tools/vfx/celestial/pulsar.js"
       ],
       "preview": [
-        "design/vfx/radiate/four.mp4"
+        "design/vfx/astra/radiate/burst.mp4",
+        "design/vfx/lord/radiate/burst.mp4"
       ]
     },
     {
@@ -192,8 +206,10 @@
         "tools/vfx/shared/impact.js"
       ],
       "preview": [
-        "design/vfx/hammer/near.mp4",
-        "design/vfx/hammer/far.mp4"
+        "design/vfx/astra/hammer/near.mp4",
+        "design/vfx/lord/hammer/near.mp4",
+        "design/vfx/astra/hammer/far.mp4",
+        "design/vfx/lord/hammer/far.mp4"
       ]
     },
     {
@@ -217,8 +233,10 @@
         "tools/vfx/lance/spin.js"
       ],
       "preview": [
-        "design/vfx/lance/single.mp4",
-        "design/vfx/lance/eight.mp4"
+        "design/vfx/astra/lance/single.mp4",
+        "design/vfx/lord/lance/single.mp4",
+        "design/vfx/astra/lance/eight.mp4",
+        "design/vfx/lord/lance/eight.mp4"
       ]
     },
     {
@@ -242,8 +260,10 @@
         "tools/vfx/meteor/paint.js"
       ],
       "preview": [
-        "design/vfx/dragon-breath/near.mp4",
-        "design/vfx/dragon-breath/far.mp4"
+        "design/vfx/astra/dragon-breath/near.mp4",
+        "design/vfx/lord/dragon-breath/near.mp4",
+        "design/vfx/astra/dragon-breath/far.mp4",
+        "design/vfx/lord/dragon-breath/far.mp4"
       ]
     },
     {
@@ -266,7 +286,8 @@
         "tools/vfx/meteor/paint.js"
       ],
       "preview": [
-        "design/vfx/crash-landing/preview.mp4"
+        "design/vfx/astra/crash-landing/preview.mp4",
+        "design/vfx/lord/crash-landing/preview.mp4"
       ],
       "notes": "三张龙身分别用于俯冲、落地与回弹，配合实时复归。"
     },
@@ -285,7 +306,8 @@
         "tools/vfx/sovereign/orbit.js"
       ],
       "preview": [
-        "design/vfx/sovereign/forge/forge.mp4"
+        "design/vfx/astra/sovereign/forge/forge.mp4",
+        "design/vfx/lord/sovereign/forge/forge.mp4"
       ]
     },
     {
@@ -306,7 +328,8 @@
         "tools/vfx/celestial/rift.js"
       ],
       "preview": [
-        "design/vfx/sovereign/attack/rift.mp4"
+        "design/vfx/astra/sovereign/attack/rift.mp4",
+        "design/vfx/lord/sovereign/attack/rift.mp4"
       ]
     },
     {
@@ -327,7 +350,8 @@
         "tools/vfx/celestial/rift.js"
       ],
       "preview": [
-        "design/vfx/sovereign/aoe/dimension.mp4"
+        "design/vfx/astra/sovereign/aoe/dimension.mp4",
+        "design/vfx/lord/sovereign/aoe/dimension.mp4"
       ]
     },
     {
@@ -346,7 +370,8 @@
         "tools/vfx/seven-stars-v001.mjs"
       ],
       "preview": [
-        "design/vfx/seven-stars/combat.mp4"
+        "design/vfx/astra/seven-stars/combat.mp4",
+        "design/vfx/lord/seven-stars/combat.mp4"
       ]
     },
     {
@@ -361,7 +386,8 @@
         "tools/vfx/celestial/lunar.js"
       ],
       "preview": [
-        "design/vfx/lunar/ring.mp4"
+        "design/vfx/astra/lunar/ring.mp4",
+        "design/vfx/lord/lunar/ring.mp4"
       ],
       "notes": "采用 A 贯穿月环。"
     },
@@ -377,7 +403,8 @@
         "tools/vfx/celestial/stardust.mjs"
       ],
       "preview": [
-        "design/vfx/stardust/six.mp4"
+        "design/vfx/astra/stardust/six.mp4",
+        "design/vfx/lord/stardust/six.mp4"
       ],
       "notes": "游戏使用实时握拳和共用星体，另保留独立演示程序。"
     },
@@ -395,7 +422,8 @@
         "tools/vfx/mass/collapse.js"
       ],
       "preview": [
-        "design/vfx/supermassive/10.mp4"
+        "design/vfx/astra/supermassive/lens.mp4",
+        "design/vfx/lord/supermassive/lens.mp4"
       ]
     },
     {
@@ -411,7 +439,8 @@
         "tools/vfx/shared/wings.js"
       ],
       "preview": [
-        "design/vfx/void/cycle.mp4"
+        "design/vfx/astra/void/cycle.mp4",
+        "design/vfx/lord/void/cycle.mp4"
       ]
     },
     {
@@ -425,7 +454,8 @@
         "tools/vfx/minion-v001.mjs"
       ],
       "preview": [
-        "design/vfx/minion/star.mp4"
+        "design/vfx/astra/minion/star.mp4",
+        "design/vfx/lord/minion/star.mp4"
       ]
     }
   ]

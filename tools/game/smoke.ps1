@@ -21,11 +21,14 @@ try{
  $env:GPT_REGENT_CAPTURE=$cap
  $launch=@('--force-steam=off','--clientId=40004','--windowed','--resolution','1280x720','--audio-driver','Dummy','--log-file',('"'+$cap+'\game.log"'))
  if($env:GPT_REGENT_BUBBLE -eq '1'){$launch+='--fixed-fps','60'}
+ if($env:GPT_REGENT_GALLERY -eq '1'){$launch+='--fixed-fps','40'}
  $proc=Start-Process -FilePath "$Game/SlayTheSpire2.exe" -WorkingDirectory $Game -WindowStyle Hidden -ArgumentList $launch -PassThru
  $timeout=if($env:GPT_REGENT_SHRINK -eq '1' -or $env:GPT_REGENT_ART -eq '1'){300000}else{140000}
+ if($env:GPT_REGENT_GALLERY -eq '1'){$timeout=420000}
  if(!$proc.WaitForExit($timeout)){Stop-Process -Id $proc.Id;$proc.WaitForExit();throw 'Offline test timed out'}
  $passed=if($env:GPT_REGENT_VOID -eq '1'){'[test] void passed'}elseif($env:GPT_REGENT_MASS -eq '1'){'[test] mass passed'}elseif($env:GPT_REGENT_STARDUST -eq '1'){'[test] stardust passed'}elseif($env:GPT_REGENT_LUNAR -eq '1'){'[test] lunar passed'}elseif($env:GPT_REGENT_SEVEN -eq '1'){'[test] seven passed'}elseif($env:GPT_REGENT_RADIATE -eq '1'){'[test] radiate passed'}elseif($env:GPT_REGENT_DOT -eq '1'){'[test] dot passed'}elseif($env:GPT_REGENT_BLADE -eq '1'){'[test] blade passed'}elseif($env:GPT_REGENT_GUARD -eq '1'){'[test] guard passed'}elseif($env:GPT_REGENT_ROYAL -eq '1'){'[test] royal passed'}elseif($env:GPT_REGENT_BREATH -eq '1'){'[test] breath passed'}elseif($env:GPT_REGENT_LANCE -eq '1'){'[test] lance passed'}elseif($env:GPT_REGENT_HAMMER -eq '1'){'[test] hammer passed'}elseif($env:GPT_REGENT_PULSE -eq '1'){'[test] pulse passed'}elseif($env:GPT_REGENT_RIFT -eq '1'){'[test] rift passed'}elseif($env:GPT_REGENT_STAR -eq '1'){'[test] star passed'}elseif($env:GPT_REGENT_LANDING -eq '1'){'[test] landing passed'}elseif($env:GPT_REGENT_RAIN -eq '1'){'[test] rain passed'}elseif($env:GPT_REGENT_METEOR -eq '1'){'[test] meteor passed'}else{'[test] ten motions passed'}
  if($env:GPT_REGENT_FILTER -eq '1'){$passed='[test] filter passed'}
+ if($env:GPT_REGENT_GALLERY -eq '1'){$passed='[test] gallery passed'}
  if($env:GPT_REGENT_ROOMS -eq '1'){$passed='[test] rooms passed'}
  if($env:GPT_REGENT_UI -eq '1'){$passed='[test] UI passed'}
  if($env:GPT_REGENT_COUNTERS -eq '1'){$passed='[test] counters passed'}

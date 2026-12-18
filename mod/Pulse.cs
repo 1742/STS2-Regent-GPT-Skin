@@ -102,7 +102,6 @@ internal sealed partial class BattleEffects
         private readonly Vector2 center,floor;
         private readonly float width,lead;
         private readonly Sprite2D seed,sun,flare,dust,tail,spill,rim;
-        private readonly Polygon2D sky;
         private readonly BackBufferCopy copy;
         private readonly List<Wave> waves=new();
         private int launched;
@@ -130,7 +129,6 @@ internal sealed partial class BattleEffects
             center=new(floor.X,Math.Min(floor.Y-200,points.Min(v=>v.Y)-142));
             width=Math.Clamp((right-left+390)/600,.72f,1.65f);
             ShowBars(true);
-            sky=Add(host.front,new Polygon2D{Name="PulseSky",Polygon=Box(5000),ZIndex=1,Color=Colors.Transparent});
             rim=Add(host.front,new Sprite2D{Centered=false,RegionEnabled=true,RegionFilterClipEnabled=true,ZIndex=1,
                 Visible=false,Material=new CanvasItemMaterial{BlendMode=CanvasItemMaterial.BlendModeEnum.Add}});
             copy=Add(host.front,new BackBufferCopy{ZIndex=1,Visible=false,CopyMode=BackBufferCopy.CopyModeEnum.Viewport});
@@ -258,15 +256,14 @@ internal sealed partial class BattleEffects
             float end=next<0?1:1-Mathf.SmoothStep(185,426,u-linger);
             float size=u<0?48*Out(Ramp(u,-78,-36))*(1-.65f*Mathf.SmoothStep(-43,-3,u)):
                 (19+77*Out(Ramp(u,0,49))-50*Mathf.SmoothStep(84,241,u))*(1-.65f*Mathf.SmoothStep(-65,-4,next));
-            float night=Ramp(age,18,lead)*(1-Ramp(u,180,670));
-            sky.Color=new Color(.035f,.051f,.086f,.48f*night);
+            float rimStrength=Ramp(age,18,lead)*(1-Ramp(u,180,670));
             Light=.65f*flash;
             var active=host.motions.StrikePose;
-            rim.Visible=active!=null&&night>0;
+            rim.Visible=active!=null&&rimStrength>0;
             if(active!=null&&rim.Visible){
                 rim.Texture=active.Texture;rim.RegionRect=active.RegionRect;rim.Offset=active.Offset;
                 rim.Scale=active.Scale/Scale;
-                rim.Modulate=new Color(1,.95f,.86f,.39f*night+.21f*flash);
+                rim.Modulate=new Color(1,.95f,.86f,.39f*rimStrength+.21f*flash);
             }
             var origin=new Vector2(40,-158);
             int seedFrame=Math.Clamp(Mathf.RoundToInt(age*24/(lead+35)),0,24);

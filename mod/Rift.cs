@@ -42,7 +42,6 @@ internal sealed partial class BattleEffects
         private readonly BattleEffects host;
         private readonly NCreature target;
         private readonly Sprite2D hand,rim;
-        private readonly Polygon2D sky;
         private readonly Slice slice;
         private float age,contact=-1;
         private Vector2 end;
@@ -53,7 +52,6 @@ internal sealed partial class BattleEffects
             this.host=host;this.target=target;
             end=host.front.ToLocal(target.VfxSpawnPosition);
             ShowBars(true);
-            sky=Add(host.front,new Polygon2D{Name="RiftSky",Polygon=Box(5000,3000),Color=Colors.Transparent,ZIndex=1});
             rim=Add(host.front,new Sprite2D{Centered=false,RegionEnabled=true,RegionFilterClipEnabled=true,ZIndex=1,
                 Visible=false,Material=new CanvasItemMaterial{BlendMode=CanvasItemMaterial.BlendModeEnum.Add}});
             slice=new Slice(Add(host.front,new Node2D{Name="RiftSlice",ZIndex=1}));
@@ -106,7 +104,6 @@ internal sealed partial class BattleEffects
             float t=contact<0?Math.Min(160,age*175/150):175+age-contact;
             float u=t-175-Math.Clamp(t-188,0,43);
             if(u>625)return false;
-            sky.Color=new Color(.059f,.039f,.133f,.41f*Ramp(t,28,145)*(1-Ramp(u,74,385)));
             float sign=end.X<0?-1:1;
             var palm=new Vector2(sign*Palm.X,Palm.Y);
             var ray=end-palm;

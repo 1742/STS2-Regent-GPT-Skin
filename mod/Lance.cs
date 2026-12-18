@@ -66,7 +66,7 @@ internal sealed partial class BattleEffects
         private readonly Sprite2D shaft,ring,burst;
         private readonly Sprite2D[] sparks;
         private readonly float[] times={-1000,-1000,-1000,-1000};
-        private readonly Polygon2D sky,line,core;
+        private readonly Polygon2D line,core;
         private readonly Rift.Slice? slice;
         private readonly Node2D spray;
         private float sprayFade;
@@ -104,7 +104,6 @@ internal sealed partial class BattleEffects
             axis=new Vector2(end.X<0?-MathF.Cos(a):MathF.Cos(a),MathF.Sin(a));
             entry=end-axis*(multi?30:0);
             ShowBars(true);
-            sky=Add(host.back,new Polygon2D{Name="LanceSky",Polygon=new Vector2[]{new(-5000,-3000),new(5000,-3000),new(5000,3000),new(-5000,3000)},Color=Colors.Transparent});
             line=Ray(610,11,new Color(.74f,.71f,1));core=Ray(560,6,Colors.White);
             if(Rift.Ready)slice=new Rift.Slice(Add(host.front,new Node2D{Name="LanceSlice",ZIndex=1}));
             shaft=Art("Lance");ring=Art("LanceRing");burst=Art("LanceExit");
@@ -173,7 +172,6 @@ internal sealed partial class BattleEffects
             float streak=v-(multi?65:0);
             float alpha=slice!=null?0:Ramp(streak,48,108)*(1-Ramp(streak,128,402));
             line.Visible=core.Visible=alpha>0;line.Modulate=core.Modulate=new Color(1,1,1,alpha);
-            sky.Color=new Color(.078f,.047f,.173f,.29f*Ramp(age,0,90)*(1-Ramp(v,215,720)));
             Light=hits==0?0:(finish<0?.42f:1)*(1-Ramp(u,25,230));
             return true;
         }

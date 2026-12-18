@@ -42,13 +42,13 @@ internal sealed partial class BattleEffects
             """};
         private readonly ShaderMaterial lens=new(){Shader=Lens};
         private readonly ColorRect warp;
-        private readonly Node2D sky,front;
+        private readonly Node2D front;
         private readonly Sprite2D art;
         private readonly CanvasItem visual;
         private readonly Vector2 origin;
         private readonly float scale;
         private readonly Vector2 rise;
-        private float age,night;
+        private float age;
         private bool burst,lifted;
         private Mass(BattleEffects host,CardPlay play,NCreature enemy,int count){
             Play=play;front=host.front;visual=enemy.Visuals;
@@ -59,7 +59,6 @@ internal sealed partial class BattleEffects
             var canvas=front.GetGlobalTransformWithCanvas();
             float right=(front.GetViewportRect().Size.X-(canvas*origin).X)/canvas.X.Length();
             rise=new Vector2(right>radius+95?85:-85,-126-.47f*radius);
-            sky=Add(host.back,new Node2D{Name="MassSky"});sky.Draw+=DrawSky;
             warp=Add(host.back,new ColorRect{Name="MassLens",Size=Vector2.One*radius*4,Material=lens,MouseFilter=Control.MouseFilterEnum.Ignore,Visible=false});
             art=Add(front,new Sprite2D{Name="MassCore",Centered=false,Scale=Vector2.One*scale,ZIndex=1});
             ShowBars();
@@ -98,28 +97,19 @@ internal sealed partial class BattleEffects
                 float drop=Ramp(tail,.018f,.115f);
                 Lift(center.Lerp(origin,drop),1-drop);
             }else if(burst)Restore();
-            night=Ramp(ms,0,195)*(1-Ramp(tail,.06f,.52f));
-            Light=.27f*night+(burst?.71f*(1-Ramp(tail,.04f,.2f)):0);
+            float intensity=Ramp(ms,0,195)*(1-Ramp(tail,.06f,.52f));
+            Light=.27f*intensity+(burst?.71f*(1-Ramp(tail,.04f,.2f)):0);
             warp.Visible=tail<0;
             warp.Position=center-warp.Size*.5f;
-            lens.SetShaderParameter("power",.92f*night);
-            sky.QueueRedraw();
+            lens.SetShaderParameter("power",.92f*intensity);
             int id=tail<0?Math.Clamp(Mathf.RoundToInt(ms/20),1,40):Math.Clamp(Mathf.RoundToInt(ms/20),41,71);
             var f=frames![(false,id)];
             art.Texture=f.Texture;art.Offset=f.Offset;art.Position=center;
             art.Modulate=new(1,1,1,1-Ramp(tail,.49f,.61f));
             return true;
         }
-        private void DrawSky(){
-            var size=sky.GetViewportRect().Size;
-            var inv=sky.GetGlobalTransformWithCanvas().AffineInverse();
-            var top=new Color(.055f,.03f,.14f,.8f*night);
-            sky.DrawPolygon(new[]{inv*Vector2.Zero,inv*new Vector2(size.X,0),inv*size,inv*new Vector2(0,size.Y)},
-                new[]{top,top,Colors.Transparent,Colors.Transparent});
-        }
         public override void Free(){
             Restore();
-            if(GodotObject.IsInstanceValid(sky))sky.Draw-=DrawSky;
             base.Free();Trace("mass cleanup");
         }
     }

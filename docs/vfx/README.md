@@ -2,6 +2,10 @@
 
 [逐卡映射](mapping.md) · [离线画廊](../../design/vfx/index.html) · [选版与依赖清单](../../tools/inventory/vfx.json) · [资产恢复](../development/assets.md)
 
+## 战场背景
+
+当前源码已移除超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射的战场压暗层。流星雨、七星、月面射击、单颗陨石和君王之剑群攻仍保留夜幕。0.2.72 普通包与双外观实录均已采用这一改动。
+
 ## 游戏内存储
 
 0.2.71 默认将同一特效的 BC7 贴图按索引顺序分段压缩。首次显示时才上传，后续复用缓存。请继续按原九列格式导出索引，构建时自动追加分段位置。具体限制和核对方式见[战斗资源存储](../development/assets.md#战斗资源存储)。
@@ -16,7 +20,7 @@
 
 ## 美术与运动
 
-以下为当前选用的效果。目录名对应 [assets/vfx](../../assets/vfx/)，代码和完整输入见各版本 `config.json` 与清单。录像是离线构图参考，不能用影片长度推算游戏结算。
+以下为当前选用的效果。目录名对应 [assets/vfx](../../assets/vfx/)，代码和完整输入见各版本 `config.json` 与清单。画廊为离线档 40004 的游戏实录。旧版合成命令用于检查素材，不能用影片长度推算游戏结算。
 
 ### 天体和晶体
 
@@ -70,7 +74,7 @@ node tools/vfx/preview.mjs --still
 node tools/vfx/preview.mjs strike dragon-breath lunar
 ```
 
-[统一复剪工具](../../tools/vfx/preview.mjs) 还支持 `guard hammer starlight lance rift pulse radiate supermassive void`。不写效果名时处理全部十二类。加 `--still` 只输出采样图。独立场景用下表的命令，产物统一进入 `build/vfx/`。核准后再按清单更新画廊同名 MP4。
+[统一复剪工具](../../tools/vfx/preview.mjs) 还支持 `guard hammer starlight lance rift pulse radiate supermassive void`。不写效果名时处理全部十二类。加 `--still` 只输出采样图。独立场景用下表的命令，产物统一进入 `build/vfx/`。请将合成片留在制作目录，画廊使用下述游戏实录。
 
 | 场景 | 独立复剪入口 |
 |---|---|
@@ -83,6 +87,24 @@ node tools/vfx/preview.mjs strike dragon-breath lunar
 [共享场地](../../assets/vfx/shared/arena/v001/export/) 中的 `arena.png` 和 `poses.png`、[剑阵源图](../../assets/vfx/sovereign/orbit/v002/source/) 中的六张待机图集均为已选样张。重新提取场地用 `node tools/vfx/shared/arena.mjs`，重新提取剑和人物用 `node tools/vfx/sovereign/sprites.mjs`，只提剑加 `--texture`。当前人物动作重绘的图集与样张存在差异，核对后再换。星矛去底与对齐用 `node tools/vfx/lance/concept.mjs`。这些命令只写入构建区。
 
 游戏导出按 [build.ps1](../../tools/game/build.ps1) 的调用顺序执行。脚本名中的起始编号不决定选版。先由铸造脚本创建剑帧索引，再导出单体和群攻追加到同一索引。游戏资源从透明分层、帧表和实时绘制代码构建。离线 MP4、场地截图和外部参考都不能直接打包。
+
+## 双外观画廊复录
+
+使用同版本的测试 DLL 和普通包 PCK，指定独立游戏副本。下面的命令以 Astra 为例。Lord 改用 `lord`，两个流程依次运行。每次用脚本打印的实际目录替换 `run-日期-时间`。
+
+```powershell
+$env:GPT_REGENT_GALLERY='1'
+$env:GPT_REGENT_OUTFIT='alternate'
+try {
+    ./tools/game/smoke.ps1 -Game 'F:/独立游戏副本'
+} finally {
+    $env:GPT_REGENT_GALLERY=$null
+    $env:GPT_REGENT_OUTFIT=$null
+}
+node tools/vfx/gallery.mjs astra .godot/game-build/run-日期-时间
+```
+
+录制使用离线档 40004、固定 40 帧和 1280 × 720 画面。测试脚本通过正常出牌队列演示，调整了生命、费用和铸造量。按 `clips.csv` 的起止帧切片。如需单独补录星翼，在录制前设 `GPT_REGENT_WINGS_ONLY=1`，录完清空。将补录目录作为第二个目录参数传给编码工具，后面的完整片段优先。核对日志、画面和全部 29 段的解码结果，再将 `build/vfx/gallery/` 下的两套目录同步到 `design/vfx/`。
 
 ## 参考与验收
 

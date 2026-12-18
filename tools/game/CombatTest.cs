@@ -1251,9 +1251,100 @@ internal static class CombatTest
             async Task Damage(int amount){
                 await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(),hero,amount,ValueProp.Move,combat.HittableEnemies.First());
             }
+            bool gallery=System.Environment.GetEnvironmentVariable("GPT_REGENT_GALLERY")=="1";
+            int frame=0;
+            async Task Gallery(){
+                NHoverTipSet.Clear();
+                NHoverTipSet.shouldBlockHoverTips=true;
+                foreach(var foe in combat.HittableEnemies){
+                    await CreatureCmd.SetMaxHp(foe,999);
+                    await CreatureCmd.SetCurrentHp(foe,999);
+                }
+                await CardPileCmd.RemoveFromCombat(hand.Cards.ToList());
+                void Mark(string key){
+                    GD.Print("[gallery] ",key," ",frame);
+                    File.AppendAllText(Path.Combine(path,"clips.csv"),$"{key},{frame}\n");
+                }
+                async Task Cast<T>(string key,bool targeted=true,int side=-1,bool upgrade=false) where T:CardModel{
+                    if(!hand.Cards.OfType<T>().Any())await Add<T>();
+                    if(upgrade)CardCmd.Upgrade(hand.Cards.OfType<T>().First());
+                    await Wait(.48);
+                    Mark(key);
+                    await Wait(.32);
+                    bool other=side>=0 && combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).First()!=combat.HittableEnemies.ElementAt(side);
+                    await Play<T>(targeted,other);
+                    Mark("end");
+                }
+                async Task Wings(){
+                    Mark("void/cycle");
+                    int round=combat.RoundNumber;
+                    await Add<VoidForm>();await Play<VoidForm>();
+                    var wings=layer.GetNode<Node2D>("VoidWings");
+                    for(int i=0;i<200 && (combat.RoundNumber==round || !wings.Visible || wings.GetMeta("remaining").AsInt32()!=2);i++)await Wait(.1);
+                    await Wait(1.6);
+                    if(combat.RoundNumber==round || wings.GetMeta("remaining").AsInt32()!=2)throw new Exception("Wing refresh failed");
+                    await Add<DefendRegent>();await Play<DefendRegent>();
+                    await Add<DefendRegent>();await Play<DefendRegent>();
+                    if(wings.GetMeta("remaining").AsInt32()!=0)throw new Exception("Wing consumption failed");
+                    Mark("end");
+                }
+                if(System.Environment.GetEnvironmentVariable("GPT_REGENT_WINGS_ONLY")=="1"){
+                    await Wings();
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    GD.Print("[test] gallery passed");
+                    return;
+                }
+                await PlayerCmd.GainStars(4,player);
+                await Cast<Radiate>("radiate/burst",false);
+                await PlayerCmd.SetStars(30,player);
+                await Cast<DefendRegent>("guard/guard",false);
+                await Cast<StrikeRegent>("strike/near",true,0);
+                await Cast<StrikeRegent>("strike/far",true,1);
+                await Cast<MeteorShower>("meteor-shower/preview",false);
+                await Cast<ShiningStrike>("starlight/single");
+                await Cast<CelestialMight>("starlight/triple");
+                await Cast<CelestialMight>("starlight/quad",upgrade:true);
+                await Cast<GammaBlast>("rift/near",true,0);
+                await Cast<GammaBlast>("rift/far",true,1);
+                await Cast<DyingStar>("pulse/single",false);
+                await Cast<AstralPulse>("pulse/double",false);
+                await PlayerCmd.SetEnergy(20,player);
+                await PlayerCmd.SetStars(30,player);
+                await Cast<CrescentSpear>("lance/single");
+                await PlayerCmd.SetEnergy(4,player);
+                await Cast<HeavenlyDrill>("lance/eight");
+                await PlayerCmd.SetEnergy(20,player);
+                await Cast<Hegemony>("dragon-breath/near",true,0);
+                await Cast<Hegemony>("dragon-breath/far",true,1);
+                await Cast<CrushUnder>("crash-landing/preview",false);
+                await Cast<SevenStars>("seven-stars/combat",false);
+                await Cast<LunarBlast>("lunar/ring");
+                await Cast<Supermassive>("supermassive/lens");
+                await PlayerCmd.SetStars(6,player);
+                await Cast<Stardust>("stardust/six",false);
+                await PlayerCmd.SetEnergy(20,player);
+                await Cast<MinionStrike>("minion/star");
+                await Cast<WroughtInWar>("hammer/near",true,0);
+                await Cast<WroughtInWar>("hammer/far",true,1);
+                await Cast<Bulwark>("sovereign/forge/forge",false);
+                Mark("sovereign/orbit/growth");
+                foreach(int amount in new[]{15,20,20}){await ForgeCmd.Forge(amount,player,null);await Wait(1.55);}
+                Mark("end");
+                var sword=hand.Cards.OfType<SovereignBlade>().Single();
+                await Cast<SovereignBlade>("sovereign/attack/rift");
+                await CardPileCmd.Add(sword,PileType.Hand);
+                await Add<SeekingEdge>();await Play<SeekingEdge>();
+                await Cast<SovereignBlade>("sovereign/aoe/dimension",false);
+                await CardPileCmd.Add(sword,PileType.Exhaust);
+                await Wait(1);
+                await Wings();
+                NHoverTipSet.shouldBlockHoverTips=false;
+                GD.Print("[test] gallery passed");
+            }
             async Task Exercise(){
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
+                if(gallery){await Gallery();return;}
                 if(voidTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var wings=layer.GetNode<Node2D>("VoidWings");
@@ -1936,13 +2027,12 @@ internal static class CombatTest
             var cadence=new List<ulong>();
             var run=Exercise();
             string previousClip="";
-            int frame=0;
             while(!run.IsCompleted){
                 await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
                 cadence.Add(Time.GetTicksUsec());
                 double t=(Time.GetTicksMsec()-start)/1000.0;
-                if(t>80)throw new Exception("Timed out");
-                if(t<frame/40.0)continue;
+                if(t>(gallery?220:80))throw new Exception("Timed out");
+                if(!gallery && t<frame/40.0)continue;
                 var death=layer.GetNodeOrNull<Sprite2D>("Death");
                 string clip="idle";int index=-1;
                 if(death!=null){clip=death.Visible?"death":"gone";index=death.GetMeta("frame").AsInt32();}

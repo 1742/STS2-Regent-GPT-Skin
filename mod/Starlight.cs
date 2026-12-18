@@ -33,7 +33,6 @@ internal sealed partial class BattleEffects
         }
         private readonly BattleEffects host;
         private readonly Sprite2D halo;
-        private readonly Polygon2D sky;
         private readonly bool missile;
         private float age,last;
         private int launched;
@@ -49,7 +48,6 @@ internal sealed partial class BattleEffects
             Name=name,Centered=false,ZIndex=z,Visible=false,TextureFilter=CanvasItem.TextureFilterEnum.Linear});
         internal Starlight(BattleEffects host,bool missile=false){
             this.host=host;this.missile=missile;
-            sky=Add(host.back,new Polygon2D{Name="StarSky",Polygon=new Vector2[]{new(-5000,-3000),new(5000,-3000),new(5000,3000),new(-5000,3000)},Color=Colors.Transparent});
             halo=Make(host.back,"StarDial");
             ShowBars();
         }
@@ -68,8 +66,6 @@ internal sealed partial class BattleEffects
             age+=dt;
             float tail=age-last;
             if(tail>1.05f)return false;
-            float fade=1-Ramp(tail,.47f,.85f);
-            sky.Color=new Color(.067f,.047f,.15f,.29f*Ramp(age,0,.13f)*fade);
             Show(halo,400+Math.Min(30,(int)(age*40)));
             halo.Modulate=new Color(1,1,1,.84f*Ramp(age,0,.05f)*(1-Ramp(tail,.46f,.72f)));
             Light=0;
