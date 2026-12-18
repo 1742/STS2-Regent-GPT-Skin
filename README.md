@@ -25,6 +25,8 @@
 
 ## 开发者入口
 
+**龙娘双语文案已接入开发版。** 两套外观共用[选人介绍与事件](docs/localization/README.md)和[九位先古之民的 34 条对白](docs/localization/ancients.md)。催回合保留「有这时间不如多做两道题」，历史线沿用原文。此次改写尚未收录到 0.2.67 普通包。
+
 **《碎星开天》v333。** 白柱落下和命中时，背景不再向落点收缩或向外扭曲，保留镜头震动和水面倒影。[完整影片](assets/execution/lord/v333/final/film.mp4) · [白柱选段](assets/execution/lord/v333/column.mp4) · [复剪方法](docs/execution/lord-rebuild.md#v333-白柱)。普通包仍使用 v332。
 
 **[人物与动作](design/character/index.html)**　Lord 黑白原装与 Astra C 紫白礼装并排展示十种战斗动作，可切换 0.2.67 对照。待机时双脚站稳，重心随呼吸转移，裙摆错开跟随。受击屈膝后撤并抬尾，完全格挡不触发。通用攻击「叠轨敕落」保持低尾，每张牌落掌一次。通用技能「拨轮」支持手动、自动和关闭特效。专属动作单独分派。

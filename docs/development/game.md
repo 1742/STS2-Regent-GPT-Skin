@@ -14,7 +14,7 @@
 | 商店、篝火、手势 | [RoomSkin](../../mod/RoomSkin.cs) 与 [房间导出](../../tools/game/rooms.ps1) | 两套房间人物按原接入尺寸缩小 10%。多人选择遗物时，手势跟随本机服装 |
 | 动作 | [Motions](../../mod/Motions.cs) 与 [透明图集](../../tools/game/motions.mjs) | 待机、受击走实时 Spine。出牌与死亡走图集。复归接实时待机和星象仪。与帝皇蟹相遇时跟随原版转向 |
 | 战斗特效 | [BattleEffects](../../mod/BattleEffects.cs) 与 [逐卡映射](../vfx/mapping.md) | 原版伤害、格挡、增益和出牌次数保持一致。检查单体、群攻、重复施放、提前击杀和跨回合打出 |
-| 本地化 | [双语表](../../mod/localization/) 与 [游戏文本](../localization/README.md) | 中英文角色表键集合一致，各有 16 项。先古之民各 22 句，历史线沿用原文 |
+| 本地化 | [双语表](../../mod/localization/) 与 [游戏文本](../localization/README.md) | 中英文角色表键集合一致，各有 16 项。先古之民各 34 条，历史线沿用原文 |
 
 ## 玩家设置
 

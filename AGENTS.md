@@ -14,5 +14,5 @@
 - [人物清单](tools/inventory/character.json) 固定两套立绘、动作、房间与手势。Astra 紫白礼装用设定 v003、战斗 v017，Lord 黑白原装用设定 v002、战斗 v016。两套均用实时 Spine 待机和受击，透明序列播放出牌与死亡。掌心八环星象仪跟手。完全格挡不触发受击。只有主动防御直接给自己得盾时翻掌，被动得盾只播天球。胜利不单做动作。
 - 战斗特效遵循 [逐卡映射](docs/vfx/mapping.md) 与 [特效设计](docs/vfx/README.md)。白龙不随缩小效果缩放。星翼最多显示四对，形态内使用无翼施法。君王之剑水平环绕，累计铸造 15、30、50、70 增剑。追踪之刃多段只演一次。仆从打击与俯冲共用白星，捐躯和三张号令不追加专属特效。
 - [卡面清单](tools/inventory/cards.json) 记录 95 张原画、版本和裁切参数。[界面清单](tools/inventory/ui.json) 记录选人、头像、计数器、三牌堆与悬停。首次默认 Astra，已保存的选择优先。王城露台与日蚀圣所使用 0.52 秒深靛色淡场。多人手势跟随本机外观。
-- [游戏文本](docs/localization/README.md)按[工程清单](tools/inventory/project.json)维护简中和英文。两套外观共用 16 项角色文本和 22 句[先古之民对白](docs/localization/ancients.md)，历史线用原文。
+- [游戏文本](docs/localization/README.md)按[工程清单](tools/inventory/project.json)维护简中和英文。两套外观共用 16 项角色文本和 34 条[先古之民对白](docs/localization/ancients.md)，历史线用原文。
 - [处决清单](tools/inventory/execution.json) 对应 Astra《执月遮幕》和 Lord《碎星开天》v332。单人手动攻击才预判，默认跟随外观，最低伤害 0。允许固定演出或关闭。保留战场、敌影、实际结算与回星交互。[Astra](tools/inventory/astra.json) 与 [Lord](tools/inventory/lord-cut.json) 分别从 v015、v332 制作目录复剪。Lord 另用 [游戏清单](tools/inventory/lord.json) 导出。保留 v156 全目录、播放器与同步对照片。新处决先读 [导演与制作流程](docs/execution/README.md)。

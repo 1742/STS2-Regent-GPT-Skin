@@ -17,7 +17,7 @@
 | [共用与永久对照](../../tools/inventory/execution.json) | [处决制作手册](../execution/README.md) · [离线放映室](../../design/execution/index.html) | v156 原目录 789 项与配套播放器、早期同步对照片分别保留。更新清单前会对 v156 原始文件集合单独核验 |
 | [Astra](../../tools/inventory/astra.json) | [九段原片、版画、声音和结算](../execution/astra-rebuild.md) | v015 含场景、入场、九段无损镜头、命中与结算。回星声音和奖励样图由两套共用 |
 | [Lord 复剪](../../tools/inventory/lord-cut.json) · [游戏导出](../../tools/inventory/lord.json) | [全片、混音与动态层](../execution/lord-rebuild.md) | v332 与 v156 母版、十二条非音乐分轨一同使用。两个 mounts 表分别建立复剪与游戏导出的临时目录。表中左侧为合成器内部路径，右侧为现行输入 |
-| [游戏文本](../../tools/inventory/project.json) | [角色与事件](../localization/README.md) · [先古之民](../localization/ancients.md) | 简中和英文各含 16 项角色文本、22 句对白。按键名配对检查四张 JSON 表 |
+| [游戏文本](../../tools/inventory/project.json) | [角色与事件](../localization/README.md) · [先古之民](../localization/ancients.md) | 简中和英文各含 16 项角色文本、34 条对白。按键名配对检查四张 JSON 表 |
 | [工程与发布](../../tools/inventory/project.json) | 运行代码、编译入口、实机样片与发布展示 | 普通包和测试包使用不同的编译条件。不得发布包含 CombatTest 的测试包 |
 
 每组以仓库根目录为起点。多个组共用同一文件时，只存一份摘要。
