@@ -43,6 +43,7 @@ try{
  if($env:GPT_REGENT_CARD_HOVER -eq "1"){$passed="[test] card hover passed"}
  if($env:GPT_REGENT_BUBBLE -eq "1"){$passed="[test] bubble passed"}
  if($env:GPT_REGENT_DAILY -eq "1"){$passed="[test] daily passed"}
+ if($env:GPT_REGENT_RESET -eq "1"){$passed="[test] reset passed"}
  if($proc.ExitCode -ne 0 -or !(Select-String -LiteralPath "$cap/game.log" -SimpleMatch $passed)){throw "Check $cap/game.log (exit $($proc.ExitCode))"}
 }finally{
  $env:GPT_REGENT_CAPTURE=$previous

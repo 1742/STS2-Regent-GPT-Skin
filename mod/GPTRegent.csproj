@@ -21,7 +21,8 @@
     <EmbeddedResource Include="../assets/execution/astra/v015/audio/sky.wav;../assets/execution/astra/v015/audio/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../assets/expressions/daily/v010/export/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <EmbeddedResource Include="../assets/expressions/hand/v004/export/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
-    <EmbeddedResource Include="../assets/expressions/hp/v004/export/hp-*.png;../assets/expressions/hp/v003/export/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <EmbeddedResource Include="../assets/expressions/quota/v001/export/hp-*.png;../assets/expressions/quota/v004/export/reset-*.png;../assets/expressions/hp/v003/export/galaxy.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
+    <EmbeddedResource Include="../assets/expressions/hp/v004/export/hp-1.png" LogicalName="GPTRegent.Hover.blade.png" />
     <PortraitSmall Include="../assets/cards/game/*.small.webp" />
     <PortraitBig Include="../assets/cards/game/*.big.webp" />
     <EmbeddedResource Include="@(PortraitSmall);@(PortraitBig)" LogicalName="GPTRegent.Art.%(Filename).webp" />

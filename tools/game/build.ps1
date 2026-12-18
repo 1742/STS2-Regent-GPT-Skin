@@ -11,6 +11,8 @@ $project="$work/modern"
 New-Item -ItemType Directory -Force $out,"$project/gpt_regent" | Out-Null
 Push-Location $root
 try {
+    node tools/game/quota.cjs
+    if($LASTEXITCODE){throw 'Quota art export failed'}
     & $ExecutionPython -B tools/cards/export.py
     if($LASTEXITCODE){throw 'Card art export failed'}
     node tools/game/execution.mjs --hd

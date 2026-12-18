@@ -1,5 +1,10 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.RestSite;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes.Combat;
@@ -40,8 +45,30 @@ internal static class RoomSkin
         return false;
     }
 
+    private static void ResetButton(NRestSiteButton button){
+        try{
+            if(button.Option is not HealRestSiteOption ||
+                LocalContext.GetMe(RunManager.Instance.DebugOnlyGetState())?.Character is not Regent)return;
+            var icon=button.GetNode<TextureRect>("%Icon");
+            var label=button.GetNode<MegaLabel>("%Label");
+            var tree=button.GetTree();
+            void Refresh(){
+                bool chinese=LocManager.Instance.Language is "zhs" or "zht";
+                var key=chinese?"reset-zhs":"reset-eng";
+                if(icon.Texture?.ResourceName==key)return;
+                icon.Texture=HoverFace.Texture(key);
+                icon.TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps;
+                label.SetTextAutoSize(chinese?"重置":"Reset");
+            }
+            Refresh();
+            tree.ProcessFrame+=Refresh;
+            button.TreeExiting+=()=>tree.ProcessFrame-=Refresh;
+        }catch(Exception e){GD.PushError("[GPTRegent] reset button ",e);}
+    }
+
     private static void Added(Node node){
         try{
+            if(node is NRestSiteButton button)button.Ready+=()=>ResetButton(button);
             // Swap only the instance data before the room starts its own tracks.
             // Keep the original direct child, selection controls and player layout.
             if(node is Node2D sprite && sprite.Name=="SpineSprite" && sprite.GetParent() is NMerchantCharacter shop

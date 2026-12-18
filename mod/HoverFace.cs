@@ -10,7 +10,7 @@ internal static class HoverFace
 {
     internal const float FrameScale=.70f;
     internal static readonly Dictionary<Type,string> Cards = new(){
-        [typeof(SovereignBlade)]="hp-1", [typeof(SeekingEdge)]="hp-1",
+        [typeof(SovereignBlade)]="blade", [typeof(SeekingEdge)]="blade",
         [typeof(Tyranny)]="disdain", [typeof(MonarchsGaze)]="disdain",
         [typeof(RoyalGamble)]="smug", [typeof(Arsenal)]="smug",
         [typeof(Charge)]="command", [typeof(SevenStars)]="command", [typeof(MeteorShower)]="command",

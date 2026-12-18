@@ -4,7 +4,7 @@ const {createCanvas,loadImage,Path2D}=require('../../.godot/rig-analysis/node_mo
 const root=path.resolve(__dirname,'../../assets/expressions')
 const keys=['hp-0','hp-1','hp-2','hp-3','starry','joy','panic','dark','smug','disdain','divine','ponder','command','serene']
 const trio=['ponder','smug','joy']
-function draw(g,i,img,tile,dest=[45,46,630,310],previewOverlay){
+function draw(g,i,img,tile,dest=[45,46,630,310],previewOverlay,stars=true){
  const ink='#130f26',iv='#fff5ce'
  function grad(x,y,u,v,...a){let b=g.createLinearGradient(x,y,u,v);a.forEach((c,i)=>b.addColorStop(i/(a.length-1),c));return b}
  function path(d,f,s,w=1){let p=typeof d=='string'?new Path2D(d):d;if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke(p)}}
@@ -23,7 +23,7 @@ function draw(g,i,img,tile,dest=[45,46,630,310],previewOverlay){
  else if(tile!=null)g.drawImage(img,6+887*(tile%2),5+444*Math.floor(tile/2),875,432,45,46,630,310)
  else if(i<4)g.drawImage(img,6+887*(i%2),5+444*Math.floor(i/2),875,432,45,46,630,310)
  else g.drawImage(img,45,46,630,310)
- for(let [x,y,r] of [[130,107,8],[118,148,4],[160,88,4],[97,214,6],[149,121,2],[116,183,2]])star(x,y,r)
+ if(stars)for(let [x,y,r] of [[130,107,8],[118,148,4],[160,88,4],[97,214,6],[149,121,2],[116,183,2]])star(x,y,r)
  g.restore();line(p,grad(0,50,0,345,iv,accent),3)
 
  previewOverlay?.(line,ink,gold)

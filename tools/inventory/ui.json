@@ -125,22 +125,31 @@
     {
       "id": "expressions.hp",
       "build": [
-          "assets/expressions/hp/v004/export/hp-*.png",
-          "assets/expressions/hp/v003/export/galaxy.png"
+        "design/expressions/hp-quota-v001.png",
+        "design/expressions/rest-quota-v008.png",
+        "assets/expressions/quota/v001/export/hp-*.png",
+        "assets/expressions/quota/v004/export/reset-*.png",
+        "assets/expressions/hp/v004/export/hp-*.png",
+        "assets/expressions/hp/v003/export/galaxy.png"
       ],
       "source": [
         "assets/expressions/hp/v003/source/*.png"
       ],
       "tools": [
         "tools/game/hp-frames.ps1",
-          "tools/game/a2.cjs",
+        "tools/game/quota.cjs",
+        "mod/RoomSkin.cs",
+        "tools/game/a2.cjs",
         "mod/HoverFace.cs"
       ],
       "preview": [
+        "design/expressions/quota-live.html",
+        "design/expressions/quota-live/bright-*.png",
+        "design/expressions/quota-live/hover*.png",
         "design/expressions/battle.gif",
         "design/expressions/detail.png"
       ],
-        "note": "v004 只更新 A2 框，沿用四档血量原画与 v003 旋转星系。"
+      "note": "构建从 hp-quota-v001 与 rest-quota-v008 重绘 A2 框并拆分双语按钮。沿用 v003 星系，v004 hp-1 作为 blade 供两张剑牌使用。"
     },
     {
       "id": "expressions.hand",
@@ -153,7 +162,7 @@
       ],
       "tools": [
         "tools/game/hover-frames.ps1",
-          "tools/game/a2.cjs",
+        "tools/game/a2.cjs",
         "mod/HoverFace.cs"
       ],
       "preview": [
@@ -172,8 +181,8 @@
         "divine": "v003"
       },
       "mapping": {
-        "SovereignBlade": "hp-1",
-        "SeekingEdge": "hp-1",
+        "SovereignBlade": "blade",
+        "SeekingEdge": "blade",
         "Tyranny": "disdain",
         "MonarchsGaze": "disdain",
         "RoyalGamble": "smug",

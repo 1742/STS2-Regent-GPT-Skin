@@ -237,6 +237,33 @@ internal static class CombatTest
             await NGame.Instance.StartNewSingleplayerRun(player,false,ActModel.GetDefaultList(),
                 Array.Empty<ModifierModel>(),"GPTIDLE",GameMode.Standard,false);
             await Wait(1);
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_RESET")=="1"){
+                await CreatureCmd.SetCurrentHp(player.Creature,30);
+                await RunManager.Instance.EnterRoomDebug(RoomType.RestSite);
+                await Wait(2);NModalContainer.Instance?.Clear();await Wait(.7);
+                var button=tree.Root.FindChildren("*","",true,false).OfType<NRestSiteButton>()
+                    .Single(b=>b.Option is MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption);
+                var loc=LocManager.Instance;
+                string previous=loc.Language;
+                try{
+                    foreach(string lang in new[]{"zhs","eng","zhs"}){
+                        loc.SetLanguage(lang);await Wait(.6);Shot("reset-"+lang);
+                        var icon=button.GetNode<TextureRect>("%Icon");
+                        var title=button.GetNode<Label>("%Label").Text;
+                        GD.Print("[test] reset ",lang," ",title," ",icon.Texture?.ResourceName," ",icon.Size);
+                        if(icon.Texture?.ResourceName!="reset-"+lang || title!=(lang=="zhs"?"重置":"Reset"))
+                            throw new Exception("Wrong reset locale");
+                    }
+                }finally{loc.SetLanguage(previous);}
+                var before=player.Creature.CurrentHp;
+                var heal=MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption.GetHealAmount(player);
+                button.Call("OnRelease");
+                await Wait(3);Shot("reset-heal");
+                GD.Print("[test] reset heal ",before," + ",heal," -> ",player.Creature.CurrentHp);
+                if(player.Creature.CurrentHp!=before+decimal.Floor(heal))throw new Exception("Reset heal mismatch");
+                GD.Print("[test] reset passed");
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_EVENT_SHOTS")=="1")
             {
                 LocManager.Instance.SetLanguage(textLanguage);

@@ -50,6 +50,7 @@ def verify(work):
         subprocess.run(['node', 'tools/game/' + name], cwd=work, check=True)
     subprocess.run(['pwsh', '-NoProfile', '-File', 'tools/game/hp-frames.ps1'], cwd=work, check=True)
     subprocess.run(['node', 'tools/game/a2.cjs'], cwd=work, check=True)
+    subprocess.run(['node', 'tools/game/quota.cjs'], cwd=work, check=True)
     subprocess.run(['node', 'tools/game/select-animated.cjs', 'scene'], cwd=work, check=True)
     scene = work / 'scene'
     generated = {p.relative_to(scene).as_posix(): digest(p)

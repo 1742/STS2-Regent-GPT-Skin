@@ -37,6 +37,6 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 & $py -B tools/inventory/verify-ui.py
 ```
 
-[验证脚本](../../tools/inventory/verify-ui.py) 在 build 下创建临时副本，复制制作输入和依赖，运行实际生成器，结束后清除临时目录。47 项包含头像与拆件等 11 项、13 张界面图和 23 张悬停图。另比对 3 张界面预览和 13 项场景导出。前两组对照工作区定稿，场景对照[迁移前的 SHA-256](../../tools/inventory/select-sha256.json)。已验证这三组均无字节差异。
+[验证脚本](../../tools/inventory/verify-ui.py) 在 build 下创建临时副本，复制制作输入和依赖，运行实际生成器，结束后清除临时目录。53 项包含头像与拆件等 11 项、13 张界面图、23 张原悬停图和[四档额度表情与双语重置按钮](../expressions/README.md)共 6 张新图。另比对 3 张界面预览和 13 项场景导出。前两组对照工作区定稿，场景对照[迁移前的 SHA-256](../../tools/inventory/select-sha256.json)。已验证这三组均无字节差异。
 
 头像和地图标记三张透明成图、露台双层、圣所空景与着色器作为输入保留。验证不从概念图自动复原这些手工资产。全包导入和实机操作按[工程手册](../development/assets.md)另验。
