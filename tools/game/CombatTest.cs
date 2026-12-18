@@ -245,6 +245,28 @@ internal static class CombatTest
             await NGame.Instance.StartNewSingleplayerRun(player,false,ActModel.GetDefaultList(),
                 Array.Empty<ModifierModel>(),"GPTIDLE",GameMode.Standard,false);
             await Wait(1);
+            var merchantOutfit=System.Environment.GetEnvironmentVariable("GPT_REGENT_FAKE_MERCHANT");
+            if(merchantOutfit is "astra" or "lord"){
+                SkinSettings.Set("alternateOutfit",merchantOutfit=="astra");
+                var room=(EventRoom)await RunManager.Instance.EnterRoomDebug(RoomType.Event,
+                    model:ModelDb.Event<MegaCrit.Sts2.Core.Models.Events.FakeMerchant>());
+                await Wait(2);
+                void CheckActor(Node scene,string label){
+                    var actor=scene.FindChildren("GPTRegent","",true,false).Single();
+                    if(!actor.GetNode<Node2D>("Body").IsVisibleInTree() ||
+                       actor.GetNode<Sprite2D>("Orrery").Texture==null ||
+                       actor.GetParent().GetNode<Node2D>("Visuals").Modulate.A!=0)
+                        throw new Exception("Wrong Regent visual in "+label);
+                    Shot(label);
+                }
+                CheckActor(MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom.Instance!,"fake-merchant");
+                var merchant=(MegaCrit.Sts2.Core.Models.Events.FakeMerchant)room.LocalMutableEvent;
+                await merchant.FoulPotionThrown(ModelDb.Potion<MegaCrit.Sts2.Core.Models.Potions.FoulPotion>());
+                await Wait(4);
+                CheckActor(MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!,"fake-fight");
+                GD.Print("[test] fake merchant passed");
+                NGame.Instance.Quit();return;
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_RESET")=="1"){
                 await CreatureCmd.SetCurrentHp(player.Creature,30);
                 await RunManager.Instance.EnterRoomDebug(RoomType.RestSite);

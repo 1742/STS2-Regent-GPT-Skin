@@ -61,7 +61,12 @@ public static class Skin
     private static void Attach(NCreature creature)
     {
         if (!GodotObject.IsInstanceValid(creature) || !creature.IsInsideTree()) return;
-        var root = creature.Visuals;
+        AttachIdle(creature.Visuals,creature);
+    }
+
+    internal static void AttachIdle(NCreatureVisuals root, NCreature? creature = null)
+    {
+        if (!GodotObject.IsInstanceValid(root) || !root.IsInsideTree()) return;
         if (root.HasNode("GPTRegent")) return;
         var original = root.GetNodeOrNull<Node2D>("Visuals");
         if (original == null || !original.IsClass("SpineSprite")) return;
@@ -100,8 +105,21 @@ public static class Skin
             layer.TreeEntered += () => original.Modulate = Colors.Transparent;
             original.Modulate = Colors.Transparent;
             GD.Print("[GPTRegent] attached ",body.GetPath());
-            BattleEffects.Attach(creature,layer,body);
-            HoverFace.Attach(creature);
+            if (creature != null)
+            {
+                BattleEffects.Attach(creature,layer,body);
+                HoverFace.Attach(creature);
+            }
+            else
+            {
+                // Keep the feet anchored below the fake merchant's dialogue bubble.
+                layer.Scale = Vector2.One * .84f;
+                var motions = new Motions(layer,body);
+                var tree = layer.GetTree();
+                void Tick() => motions.Step((float)body.GetProcessDeltaTime(),1);
+                tree.ProcessFrame += Tick;
+                layer.TreeExiting += () => tree.ProcessFrame -= Tick;
+            }
         }
         catch (Exception e)
         {

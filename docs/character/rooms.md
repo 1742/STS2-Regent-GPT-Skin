@@ -20,6 +20,12 @@ node tools/game/shop.mjs --merchant-v005
 node tools/rig/compare-merchant.mjs
 ```
 
+## 假商人事件（本地修复，未发布）
+
+假商人直接在角色容器里创建 `NCreatureVisuals`。在 [RoomSkin.cs](../../mod/RoomSkin.cs) 中识别 `NFakeMerchant` 下的储君，复用当前外观的战斗待机和掌心星象仪。以脚底为原点缩放至 84%，为商人对白留出空间。转入战斗后由原有战斗入口接管。
+
+隔离副本测试时，将 `GPT_REGENT_FAKE_MERCHANT` 分别设为 `astra` 和 `lord`，运行[离线测试](../development/game.md)。检查事件截图 `fake-merchant.png` 和触发战斗后的 `fake-fight.png`。
+
 ## 篝火
 
 [双外观演示](../../design/character/rooms/rest-site.mp4) · [Lord 原稿](../../assets/character/lord/rest-site/v001/source/rest.png) · [Astra 原稿](../../assets/character/astra/rest-site/v003/source/rest.png) · [动画生成器](../../tools/game/rest.mjs)

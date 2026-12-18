@@ -8,6 +8,7 @@ using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Events.Custom;
 using MegaCrit.Sts2.Core.Nodes.RestSite;
 using MegaCrit.Sts2.Core.Nodes.Screens.GameOverScreen;
 using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
@@ -78,8 +79,13 @@ internal static class RoomSkin
                 && seat.Player?.Character is Regent)
                 Bind(rest,"rest",.9f,new Vector2(18,182));
             else if(node is NCreatureVisuals visual && visual.SceneFilePath.EndsWith("/creature_visuals/regent.tscn",StringComparison.Ordinal)){
-                // A defeat outside combat creates a fresh visual without NCreature.
+                // Fake Merchant and non-combat defeats create visuals without NCreature.
                 for(Node? p=visual.GetParent();p!=null;p=p.GetParent()){
+                    if(p is NCreature)break;
+                    if(p is NFakeMerchant){
+                        Callable.From(()=>Skin.AttachIdle(visual)).CallDeferred();
+                        break;
+                    }
                     if(p is not NGameOverScreen)continue;
                     Callable.From(()=>Defeat(visual)).CallDeferred();
                     break;

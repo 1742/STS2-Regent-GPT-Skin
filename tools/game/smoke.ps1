@@ -30,6 +30,7 @@ try{
  if($env:GPT_REGENT_FILTER -eq '1'){$passed='[test] filter passed'}
  if($env:GPT_REGENT_GALLERY -eq '1'){$passed='[test] gallery passed'}
  if($env:GPT_REGENT_ROOMS -eq '1'){$passed='[test] rooms passed'}
+ if($env:GPT_REGENT_FAKE_MERCHANT -in 'astra','lord'){$passed='[test] fake merchant passed'}
  if($env:GPT_REGENT_UI -eq '1'){$passed='[test] UI passed'}
  if($env:GPT_REGENT_COUNTERS -eq '1'){$passed='[test] counters passed'}
  if($env:GPT_REGENT_INLINE -eq '1'){$passed='[test] inline passed'}
