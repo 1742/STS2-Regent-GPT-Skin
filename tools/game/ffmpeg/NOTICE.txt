@@ -1,0 +1,26 @@
+GPTRegentVideo.dll — Windows x64 finisher playback
+
+This optional, replaceable library uses FFmpeg 8.0.4 (libavcodec, libavformat
+and libavutil), copyright the FFmpeg developers, under GNU LGPL version 2.1
+or later. The license is in FFmpeg-LGPL.txt. FFmpeg is provided without
+warranty. Project and upstream sources: https://ffmpeg.org/
+
+FFmpeg-source contains the unmodified upstream source archive, the native
+wrapper reader.c and the build script native.sh. You may modify and rebuild
+the library, replace the DLL next to GPTRegent.dll, and reverse engineer for
+debugging modifications to the library. No game or artwork files are needed
+to build the library.
+
+Rebuild in a fresh directory with Git Bash on Windows:
+1. Create build/ffmpeg-a and tools/game/ffmpeg in that directory.
+2. Copy ffmpeg-8.0.4.tar.xz into build/ffmpeg-a. Put reader.c and native.sh
+   into tools/game/ffmpeg. Keep LF line endings.
+3. Extract the llvm-mingw-20261215-ucrt-x86_64 toolchain into build/ffmpeg-a,
+   preserving its folder name. Put MSYS2 make 4.4.1 and NASM 2.16.03 and
+   their dependencies on PATH or under build/ffmpeg-a/usr/bin.
+4. Run bash tools/game/ffmpeg/native.sh from the fresh directory. It checks
+   the archive digest before extraction and builds build/ffmpeg-a/GPTRegentVideo.dll.
+   To modify FFmpeg, extract the archive before running the script and edit
+   the unpacked source tree. The script preserves an existing tree.
+5. Close the game before replacing the library. Keep the exported film_open,
+   film_read and film_close ABI. Steam updates can overwrite local changes.

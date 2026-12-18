@@ -1,5 +1,5 @@
 {
-  "version": "0.2.73",
+  "version": "0.2.74",
   "groups": [
     {
       "id": "project.runtime",
@@ -15,6 +15,8 @@
         "tools/game/build.ps1",
         "tools/game/h264.py",
         "tools/game/ffmpeg/native.sh",
+        "tools/game/ffmpeg/NOTICE.txt",
+        "build/ffmpeg-a/ffmpeg-8.0.4.tar.xz",
         "tools/game/ffmpeg/reader.c",
         "tools/game/ffmpeg/package.ps1",
         "tools/game/ffmpeg/contacts.py",

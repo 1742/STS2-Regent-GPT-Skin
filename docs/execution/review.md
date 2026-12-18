@@ -10,7 +10,7 @@
 
 ## 打包前核对
 
-0.2.70 默认使用高画质 H.264。先将两套完整游戏流导出到 `.godot/game-build/execution-media/`，再由 [h264.py](../../tools/game/h264.py) 写入独立的 `execution-h264/`。DLL 只嵌入后者的两份索引数据、四段 MP4 和 dawn.wav，Astra 的独立音轨仍从源目录嵌入。本地 A 版使用[随包解码库](../../tools/game/ffmpeg/README.md)，默认启用的[接触帧优化](../../tools/game/ffmpeg/contacts.md)仅替换两份索引流中的接触 JPEG。已发布的 0.2.73 由 [Windows Media Foundation](../../mod/H264Reader.cs) 解码，要求 Windows x64 带 H.264 解码组件，游戏无需安装 FFmpeg。
+0.2.70 默认使用高画质 H.264。先将两套完整游戏流导出到 `.godot/game-build/execution-media/`，再由 [h264.py](../../tools/game/h264.py) 写入独立的 `execution-h264/`。DLL 只嵌入后者的两份索引数据、四段 MP4 和 dawn.wav，Astra 的独立音轨仍从源目录嵌入。0.2.74 的 A 版使用[随包解码库](../../tools/game/ffmpeg/README.md)，默认启用的[接触帧优化](../../tools/game/ffmpeg/contacts.md)仅替换两份索引流中的接触 JPEG。历史版本 0.2.73 由 [Windows Media Foundation](../../mod/H264Reader.cs) 解码，要求 Windows x64 带 H.264 解码组件，游戏无需安装 FFmpeg。
 
 编码使用 libx264 High 4.1、medium、CRF 16、1920×1080、24 fps、BT.709、4:2:0。Astra 第 172–204 帧与 Lord 第 16、292、319、337–339、355、365、368、369 帧保留原始 JPEG，另保留 Astra 眼神采样槽 304 和 319。战场和敌影遮罩、坐标图、卡面、回星与音轨独立。内部 MP4 跳过保留帧，单独播放不能代表实际游戏时长。
 

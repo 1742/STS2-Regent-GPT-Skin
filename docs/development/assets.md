@@ -2,7 +2,7 @@
 
 [项目入口](../../README.md) · [当前清单](../../assets/catalog.json) · [核对工具](../../tools/inventory/) · [游戏接入](game.md)
 
-项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../mod/GPTRegent.json) 决定。当前 0.2.73 的选版入口为 `catalog.json` 的 `current`。`permanent` 单列 Lord v156，原始登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
+项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../mod/GPTRegent.json) 决定。当前 0.2.74 的选版入口为 `catalog.json` 的 `current`。`permanent` 单列 Lord v156，原始登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
 ## 找到制作资产
 
@@ -42,13 +42,13 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 
 ## 从备份恢复
 
-本机 [0.2.73 清单快照](../../backups/0.2.73/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
+本机 [0.2.74 清单快照](../../backups/0.2.74/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
 
 ```powershell
 & $py -B tools/inventory/restore.py build/restored
 ```
 
-恢复程序根据校验表从当前版本的本地 ZIP64 备份中提取匹配项，核对卷清单与每个写入文件的摘要，遇到已有目标目录会停止。0.2.73 使用独立的 inventory 卷，下表为 0.2.67 的历史分卷。若使用另一份本地快照，追加 `--backup <快照目录>`。恢复范围是当前清单，校验表本身不会递归包含自身。独立核验时将 files.sha256 一并复制到目标目录的 tools/inventory/。
+恢复程序根据校验表从当前版本的本地 ZIP64 备份中提取匹配项，核对卷清单与每个写入文件的摘要，遇到已有目标目录会停止。0.2.74 使用 inventory 和 release-docs 两卷，下表为 0.2.67 的历史分卷。若使用另一份本地快照，追加 `--backup <快照目录>`。恢复范围是当前清单，校验表本身不会递归包含自身。独立核验时将 files.sha256 一并复制到目标目录的 tools/inventory/。
 
 需要找回未列入当前清单的历史文件时，按卷内相对路径提取到独立目录。每个卷的同名 JSON 保存文件字节数与 SHA-256，`.verified` 保存该 JSON 的摘要和 ZIP 大小。用备份内的 `snapshot.py` 加卷名可以重新逐文件验读，例如 `& $py -B backups/0.2.67/snapshot.py project assets`。
 
@@ -93,16 +93,16 @@ if ($LASTEXITCODE) { throw 'Lord 复剪失败' }
 if ($LASTEXITCODE) { throw '人物重建失败' }
 & $py -B tools/inventory/verify-ui.py
 if ($LASTEXITCODE) { throw '界面重建失败' }
-& $py -B tools/inventory/check.py --stage rebuild073
+& $py -B tools/inventory/check.py --stage rebuild074
 if ($LASTEXITCODE) { throw '资产校验失败' }
-Push-Location build/rebuild073
+Push-Location build/rebuild074
 try {
     ./tools/game/build.ps1 -ExecutionPython $py
 } finally { Pop-Location }
-./tools/inventory/compare.ps1 -OptimizedAssets -Rebuilt build/rebuild073/.godot/game-build/skin/GPTRegent
+./tools/inventory/compare.ps1 -Rebuilt build/rebuild074/.godot/game-build/skin/GPTRegent
 ```
 
-使用 PowerShell 7 运行比较工具。它从普通包读取 JSON、DLL 和 Godot 4.5 PCK，默认严格核对 JSON、DLL 内嵌资源和方法体，以及每项 PCK 资源的路径和摘要。`-OptimizedAssets` 用于本地 A 版，单独比对优化流摘要、当前播放器源码、随包解码库和许可，跳过与旧版的方法体比较。PCK 的文件排列与对齐、DLL 中的 Git 提交号等会影响整体摘要。保留原发布 ZIP 作为安装依据。
+使用 PowerShell 7 运行比较工具。它从普通包读取 JSON、DLL 和 Godot 4.5 PCK，默认严格核对 JSON、DLL 内嵌资源和方法体，以及每项 PCK 资源的路径和摘要。0.2.74 还要核对随包解码库和许可。发布时另按[分发说明](../../tools/game/ffmpeg/README.md)随附解码器源码。PCK 的文件排列与对齐、DLL 中的 Git 提交号等会影响整体摘要。保留原发布 ZIP 作为安装依据。
 
 ## 战斗资源存储
 
@@ -140,7 +140,7 @@ try {
 
 ## 保留与清理
 
-- [0.2.73](../../dist/0.2.73/) 为当前普通包，[0.2.71](../../backups/releases/0.2.71/) 供回退，工坊公开条目已上传 0.2.73。各目录包含原始 ZIP 和 SHA256SUMS.txt，后者同时记录 ZIP 与包内三文件的摘要。
+- [0.2.74](../../dist/0.2.74/) 为当前普通包，[0.2.71](../../backups/releases/0.2.71/) 供回退，工坊公开条目已上传 0.2.74。各目录包含原始 ZIP 和 SHA256SUMS.txt，后者同时记录 ZIP 与包内各文件的摘要。
 - 旧包的清理范围见本机 [构建文件表](../../backups/0.2.67/old-builds.csv) 和 [旧测试副本中的 Mod](../../backups/0.2.67/test-mod-051.csv)。游戏安装目录和存档独立于这些路径。
 - 人物、特效、卡面和界面的历史素材、演示与旧实机记录见本机 [退役文件表](../../backups/0.2.67/phase2-retired.csv)。表中记录各文件原路径、摘要与可恢复的备份卷。处决的旧源与演示按 [处决退役表](../../backups/0.2.67/phase3-retired.csv) 逐项恢复。v156、依赖的历史对照片和播放器不在退役范围。
 - 迁移素材时，先将选定输入和共享依赖放入新的版本目录，更新脚本、清单和文档。使用独立目录重做并对照。涉及原画、音轨、镜头或合成时，还需验证相应制作流程，保留未验证的原件和指定的永久对照。

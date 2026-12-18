@@ -41,7 +41,7 @@ foreach($mode in 'mf','ff','ff','mf','mf','ff'){dotnet --roll-forward Major $ben
 ./tools/game/ffmpeg/stage.ps1
 ```
 
-不带 Smoke 的本地 A 版输出到 .godot/game-build/ffmpeg-local-contacts/GPTRegent/。保留四个运行文件和许可说明。发布前还要准备原生库对应的源代码、构建材料、许可和分发说明，验证工坊交付。不得将测试 DLL 上传工坊。
+不带 Smoke 的本地 A 版输出到 .godot/game-build/ffmpeg-local-contacts/GPTRegent/。保留四个运行文件和许可说明。0.2.74 发布时再随附 `FFmpeg-source/`，包含 `build/ffmpeg-a/ffmpeg-8.0.4.tar.xz`、[reader.c](reader.c)、[native.sh](native.sh) 和 [NOTICE.txt](NOTICE.txt)。普通 ZIP 使用 GPTRegent 顶层目录，工坊 content 直接放入该目录下的全部文件和子目录。不得将测试 DLL 上传工坊。
 
 ## 游戏回归
 

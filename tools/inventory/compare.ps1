@@ -1,7 +1,7 @@
 # Compare a rebuilt normal package to the preserved ZIP without loading game code.
 param(
     [Parameter(Mandatory)] [string]$Rebuilt,
-    [string]$Release = "$PSScriptRoot/../../dist/0.2.73/GPTRegent-0.2.73.zip",
+    [string]$Release = "$PSScriptRoot/../../dist/0.2.74/GPTRegent-0.2.74.zip",
     [switch]$OptimizedAssets
 )
 $ErrorActionPreference='Stop'
@@ -99,6 +99,15 @@ try {
     try {$hash=(Get-FileHash -InputStream $entry).Hash} finally {$entry.Dispose()}
     if((Get-FileHash -LiteralPath "$Rebuilt/GPTRegent.json").Hash -ne $hash){throw 'JSON SHA-256 mismatch'}
     Write-Output 'GPTRegent.json identical'
+    foreach($name in 'GPTRegentVideo.dll','FFmpeg-LGPL.txt'){
+        $entry=$zip.GetEntry("GPTRegent/$name")
+        if(!$entry -and $OptimizedAssets){continue}
+        if(!$entry){throw "Missing $name in release ZIP"}
+        $stream=$entry.Open()
+        try {$expected=(Get-FileHash -InputStream $stream).Hash} finally {$stream.Dispose()}
+        if((Get-FileHash -LiteralPath "$Rebuilt/$name").Hash -ne $expected){throw "$name SHA-256 mismatch"}
+        Write-Output "$name identical"
+    }
     $packed=[IO.MemoryStream]::new()
     $source=$zip.GetEntry('GPTRegent/GPTRegent.pck').Open()
     try {$source.CopyTo($packed)} finally {$source.Dispose()}
