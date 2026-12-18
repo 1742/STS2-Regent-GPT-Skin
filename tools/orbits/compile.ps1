@@ -99,7 +99,7 @@ try{
         Get-ChildItem tools/orbits/*.cs | Where-Object Name -NotIn 'Exercise.cs','Program.cs','Audit.cs','TrackingAudit.cs' | Copy-Item -Destination "$w/mod"
     }
     if(!(Test-Path "$test/GPTRegent/GPTRegent.pck")){
-        Expand-Archive dist/0.2.67/GPTRegent-0.2.67.zip $test
+        Expand-Archive backups/releases/0.2.67/GPTRegent-0.2.67.zip $test
     }
     dotnet build "$w/mod/GPTRegent.csproj" -c Release --artifacts-path "$w/artifacts" -p:Smoke=true "-p:GameData=$game/data_sts2_windows_x86_64" "-p:RitsuLibRoot=F:/Steam/steamapps/workshop/content/2868840/3747602295" --ignore-failed-sources -p:UseSharedCompilation=false --nologo
     if($LASTEXITCODE){throw 'Test build failed'}

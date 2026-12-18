@@ -21,7 +21,7 @@
 3. 可选装 RitsuLib，在「GPT 储君美化」设置页分别开关卡面、战斗悬停、商店与篝火悬停、战斗特效。本机版另有「自定义战斗界面」和「自定义卡牌框」，两项默认开启。关闭后可分别恢复原版战斗界面和牌框，保留龙娘卡画。[设置与实测](docs/development/game.md#玩家设置)
 4. 在「单人处决」中选「从不」「跟随外观」「执月遮幕」或「碎星开天」。默认跟随外观，沿用旧版「按卡牌」的存档值。固定动画可跨外观播放。最低伤害默认 0，按最后目标扣除格挡后的多段累计伤害计算，包含溢出。
 
-当前普通包为 [0.2.72](dist/0.2.72/GPTRegent-0.2.72.zip)。处决需要 Windows x64 的 Media Foundation H.264 解码组件。可用 [0.2.71](dist/0.2.71/GPTRegent-0.2.71.zip) 回退，另保留 [0.2.70](dist/0.2.70/GPTRegent-0.2.70.zip)、[0.2.69](dist/0.2.69/GPTRegent-0.2.69.zip)、[0.2.68](dist/0.2.68/GPTRegent-0.2.68.zip)、[0.2.67](dist/0.2.67/GPTRegent-0.2.67.zip) 和 [0.2.66](dist/0.2.66/GPTRegent-0.2.66.zip)。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[游戏接入](docs/development/game.md) · [联机测试范围](docs/development/game.md#联机待实测)
+当前普通包为 [0.2.72](dist/0.2.72/GPTRegent-0.2.72.zip)。处决需要 Windows x64 的 Media Foundation H.264 解码组件。可用 [0.2.71](backups/releases/0.2.71/GPTRegent-0.2.71.zip) 回退，旧包归档在 [backups/releases](backups/releases/)。[工坊私密版](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 **0.2.72**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[游戏接入](docs/development/game.md) · [联机测试范围](docs/development/game.md#联机待实测)
 
 **[0.2.72 战斗特效实录](design/vfx/index.html)**　Astra 与 Lord 各 29 段，可切换外观对照。超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射已移除战场压暗层。保留流星雨、七星、月面射击、单颗陨石和君王之剑群攻的夜幕。
 

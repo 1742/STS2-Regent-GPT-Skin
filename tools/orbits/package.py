@@ -57,7 +57,7 @@ def generate():
     source=[p for p in home.rglob('*') if p.is_file() and not set(p.parts)&{'bin','obj','__pycache__'}]
     inputs=list(Path('assets/character/astra/motions/attack/spine-v053-v055/export').glob('regent-study.*'))
     inputs=[p for p in inputs if p.suffix in {'.png','.json','.atlas'}]
-    inputs.extend([Path('assets/character/astra/rig/v041/export/regent-study.json'),Path('dist/0.2.67/GPTRegent-0.2.67.zip')])
+    inputs.extend([Path('assets/character/astra/rig/v041/export/regent-study.json'),Path('backups/releases/0.2.67/GPTRegent-0.2.67.zip')])
     assert len(inputs)==5
     index=dict(base='5ab61b4',version=21,algorithm='SHA256',
        recipe={p.as_posix():digest(p) for p in sorted(source+inputs)},

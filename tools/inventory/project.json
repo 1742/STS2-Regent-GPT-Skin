@@ -34,7 +34,7 @@
       "id": "project.publication",
       "preview": [
         "发布展示/*.jpg",
-        "发布展示/战斗特效GIF/*.gif"
+        "发布展示/战斗特效GIF/工坊精选/*.gif"
       ],
       "source": [
         "发布展示/*.md",
