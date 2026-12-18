@@ -7,8 +7,9 @@ namespace GPTRegent;
 
 internal static class SkinSettings
 {
-    internal const string Art="cardArt", CombatHover="combatHover", RoomHover="roomHover", Effects="battleEffects";
-    internal static readonly string[] Keys=[Art,CombatHover,RoomHover,Effects];
+    internal const string Art="cardArt", Frames="cardFrames", Hud="combatHud",
+        CombatHover="combatHover", RoomHover="roomHover", Effects="battleEffects";
+    internal static readonly string[] Keys=[Art,Frames,Hud,CombatHover,RoomHover,Effects];
     internal const string ExecutionMode="executionMode", ExecutionDamage="executionDamage";
     internal const string Never="never", ByCard="byCard", Eclipse="eclipse", Daybreak="daybreak";
     internal const int MaxDamageThreshold=500;

@@ -17,7 +17,7 @@ internal sealed class Counters
     private float time;
 
     internal static void Attach(NEnergyCounter root){
-        if(!GodotObject.IsInstanceValid(root)||!root.IsInsideTree()||root.HasNode("GPTCounters"))return;
+        if(!SkinSettings.Enabled(SkinSettings.Hud) || !GodotObject.IsInstanceValid(root)||!root.IsInsideTree()||root.HasNode("GPTCounters"))return;
         try{
             if(atlas==null){
                 using var stream=typeof(Counters).Assembly.GetManifestResourceStream("GPTRegent.Counters.png")!;

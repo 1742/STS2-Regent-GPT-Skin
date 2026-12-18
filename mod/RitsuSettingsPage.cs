@@ -22,7 +22,7 @@ internal static class RitsuSettingsPage
                     .Concat(page.Sections.Select(s=>s.Title?.Resolve()))
                     .Concat(entries.SelectMany(e=>new[]{e.Label?.Resolve(),e.Description?.Resolve()}))
                     .Concat(choices.Options.Select(o=>o.Label.Resolve())).ToArray();
-                if(labels.Length!=20 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
+                if(labels.Length!=24 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
                     throw new InvalidOperationException("Incomplete settings localization: "+lang);
                 Godot.GD.Print("[test] ",lang," ",string.Join(" | ",labels));
             }
@@ -45,7 +45,7 @@ internal static class RitsuSettingsPage
     public static void Exercise(string key,bool value){
         var page=ModSettingsRegistry.GetPages().Single(p=>p.ModId=="GPTRegent");
         var toggles=page.Sections.SelectMany(s=>s.Entries).OfType<ToggleModSettingsEntryDefinition>().ToArray();
-        if(toggles.Length!=4)throw new InvalidOperationException("Expected four switches");
+        if(toggles.Length!=SkinSettings.Keys.Length)throw new InvalidOperationException("Unexpected switch count");
         var binding=toggles.Single(t=>t.Id==key).Binding;
         binding.Write(value);
         binding.Save();
@@ -62,7 +62,7 @@ internal static class RitsuSettingsPage
         var title=Text("GPT 储君美化","GPT Regent Cosmetics");
         RitsuLibFramework.RegisterModSettings(id,page=>{
             page.WithTitle(title).WithModDisplayName(title)
-                .WithDescription(Text("调整卡面、悬停插画、战斗特效和处决动画。","Customize card art, hover illustrations, combat effects and finishers."));
+                .WithDescription(Text("调整卡面、卡框、战斗界面、悬停插画、战斗特效和处决动画。","Customize card art, frames, combat UI, hover illustrations, combat effects and finishers."));
             page.AddSection("visuals",section=>{
                 section.WithTitle(Text("外观","Appearance"));
                 void Toggle(string key,ModSettingsText label,ModSettingsText description){
@@ -74,6 +74,14 @@ internal static class RitsuSettingsPage
                         case "cardArt":
                             Toggle(key,Text("自定义卡面","Custom card art"),
                                 Text("下次显示卡牌时生效，含详情大图。","Applies the next time a card is shown, including in the detail view."));
+                            break;
+                        case SkinSettings.Frames:
+                            Toggle(key,Text("自定义卡牌框","Custom card frames"),
+                                Text("关闭后，下次加载卡牌时使用原版牌框和费用角标。卡面插画单独设置。","Turn off to restore the original frames and cost icons when cards next load. Card art is set separately."));
+                            break;
+                        case SkinSettings.Hud:
+                            Toggle(key,Text("自定义战斗界面","Custom combat UI"),
+                                Text("下一场战斗生效。控制抽牌堆、弃牌堆、消耗堆、能量与星辉计数器和结束回合按钮的外观。","Applies from the next combat. Changes the draw, discard and exhaust piles, energy and star counters, and End Turn button."));
                             break;
                         case "combatHover":
                             Toggle(key,Text("战斗悬停表情","Combat hover expressions"),

@@ -52,7 +52,7 @@ internal static class CardFrames
         var star=__instance.GetNode<TextureRect>("%StarIcon");
         var energy=__instance.GetNode<TextureRect>("%EnergyIcon");
         // Reload already resets energy and frame. Restore the scene's star on pooled cards.
-        if(__instance.Model.VisualCardPool is not RegentCardPool){
+        if(!SkinSettings.Enabled(SkinSettings.Frames) || __instance.Model.VisualCardPool is not RegentCardPool){
             if(originals.TryGetValue(__instance,out var old)){
                 if(star.Texture==luna)star.Texture=old.Star;
                 energy.TextureFilter=old.EnergyFilter;

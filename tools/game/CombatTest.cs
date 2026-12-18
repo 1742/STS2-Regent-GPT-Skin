@@ -222,7 +222,15 @@ internal static class CombatTest
                 if(SkinSettings.Enabled(key)!=value || others.Any(p=>SkinSettings.Enabled(p.Key)!=p.Value))
                     throw new Exception("Setting did not persist independently: "+key);
             }
-            if(settingsMode=="absent"){
+            if(settingsMode is "visuals" or "stock"){
+                RitsuSettingsPage.CheckLanguages();
+                if(!SkinSettings.Enabled(SkinSettings.Hud)||!SkinSettings.Enabled(SkinSettings.Frames))
+                    throw new Exception("New visual settings must default to on");
+                if(settingsMode=="stock"){
+                    Switch(SkinSettings.Hud,false);
+                    Switch(SkinSettings.Frames,false);
+                }
+            }else if(settingsMode=="absent"){
                 if(AppDomain.CurrentDomain.GetAssemblies().Any(a=>a.GetName().Name=="STS2-RitsuLib.Runtime") ||
                    SkinSettings.Keys.Any(k=>!SkinSettings.Enabled(k)))throw new Exception("No-library defaults");
             }else if(settingsMode!=null){
@@ -462,6 +470,33 @@ internal static class CombatTest
             }else await RunManager.Instance.EnterRoomDebug(encounter.RoomType,model:encounter);
             await Wait(4);
             Shot("battle");
+            if(settingsMode is "visuals" or "stock"){
+                bool custom=settingsMode=="visuals";
+                var ui=MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui;
+                if(ui.ExhaustPile.HasNode("Icon/GPTRing")!=custom ||
+                   (ui.EnergyCounterContainer.FindChild("GPTCounters",true,false)!=null)!=custom ||
+                   string.IsNullOrEmpty(ui.DrawPile.GetNode<TextureRect>("Icon").Texture.ResourcePath)!=custom ||
+                   string.IsNullOrEmpty(ui.DiscardPile.GetNode<TextureRect>("Icon").Texture.ResourcePath)!=custom ||
+                   string.IsNullOrEmpty(ui.EndTurnButton.GetNode<TextureRect>("Visuals/Image").Texture.ResourcePath)!=custom)
+                    throw new Exception("Combat UI mismatch");
+                var card=ui.Hand.FindChildren("*","",true,false).OfType<NCard>()
+                    .First(c=>c.Model?.VisualCardPool is MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool);
+                void VerifyFrame(bool enabled){
+                    if((card.GetNode<TextureRect>("%Frame").Material!=card.Model!.FrameMaterial)!=enabled ||
+                       (card.GetNode<TextureRect>("%EnergyIcon").Texture!=card.Model.EnergyIcon)!=enabled ||
+                       string.IsNullOrEmpty(card.GetNode<TextureRect>("%StarIcon").Texture.ResourcePath)!=enabled ||
+                       !card.Model.Portrait.ResourceName.StartsWith("GPTRegent.Art."))
+                        throw new Exception("Card frame or portrait mismatch");
+                }
+                VerifyFrame(custom);
+                foreach(bool enabled in new[]{!custom,custom}){
+                    Switch(SkinSettings.Frames,enabled);
+                    card.Call("Reload");
+                    VerifyFrame(enabled);
+                }
+                GD.Print("[test] visuals passed ",settingsMode);
+                await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
+            }
             if(checkUi){
                 var map=MegaCrit.Sts2.Core.Nodes.Screens.Map.NMapScreen.Instance!;
                 map.Open(true);

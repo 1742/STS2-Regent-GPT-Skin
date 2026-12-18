@@ -38,7 +38,7 @@ internal static class CombatHud
 
     private static void Apply(NCombatUi __instance,CombatState __0){
         try{
-            if(LocalContext.GetMe(__0)?.Character is not Regent)return;
+            if(!SkinSettings.Enabled(SkinSettings.Hud) || LocalContext.GetMe(__0)?.Character is not Regent)return;
             var ui=__instance;
             var button=ui.EndTurnButton;
             // OnEnable restores the cached texture each turn. Keep that cache local to the button.
