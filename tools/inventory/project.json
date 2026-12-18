@@ -1,5 +1,5 @@
 {
-  "version": "0.2.72",
+  "version": "0.2.73",
   "groups": [
     {
       "id": "project.runtime",
@@ -7,11 +7,21 @@
         "mod/*.cs",
         "mod/Execution/*",
         "mod/GPTRegent.csproj",
+        "build/ffmpeg-a/GPTRegentVideo.dll",
+        "build/ffmpeg-a/ffmpeg-8.0.4/COPYING.LGPLv2.1",
         "mod/GPTRegent.json"
       ],
       "tools": [
         "tools/game/build.ps1",
         "tools/game/h264.py",
+        "tools/game/ffmpeg/native.sh",
+        "tools/game/ffmpeg/reader.c",
+        "tools/game/ffmpeg/package.ps1",
+        "tools/game/ffmpeg/contacts.py",
+        "tools/game/ffmpeg/contacts.html",
+        "build/contacts/py/jpeglib/*.py",
+        "build/contacts/py/jpeglib/cjpeglib/cjpeglib_6b.pyd",
+        "build/contacts/py/jpeglib-1.0.2.dist-info/METADATA",
         "tools/game/rooms.ps1",
         "tools/game/bake.gd",
         "tools/game/storage.cjs",
@@ -21,6 +31,7 @@
         "tools/game/smoke.ps1"
       ],
       "source": [
+        "tools/game/ffmpeg/*.md",
         "project.godot",
         "icon.svg",
         "assets/game/0.2.67/lord.mp4"

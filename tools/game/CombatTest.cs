@@ -906,6 +906,9 @@ internal static class CombatTest
                 }
                 for(int i=0;i<160 && Movie()==null;i++)await Wait(.05);
                 var show=Movie()??throw new Exception("No execution");
+                using var gameProcess=System.Diagnostics.Process.GetCurrentProcess();
+                var startCpu=gameProcess.TotalProcessorTime;
+                var startWall=Time.GetTicksUsec();
                 await Wait(.055);
                 var echo=show.Get("departure").AsGodotObject();
                 var score=echo.Get("score").As<AudioStreamPlayer>();
@@ -922,6 +925,12 @@ internal static class CombatTest
                         await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
                     if(Movie()==null || show.Get("current").AsInt32()<f)throw new Exception("Film ended or stalled at "+f);
                     if(!record && proof!="profile" && proof!="auto")Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
+                }
+                if(proof=="profile"){
+                    gameProcess.Refresh();
+                    GD.Print("[test] film wall_ms=",(Time.GetTicksUsec()-startWall)/1000,
+                        " cpu_ms=",(gameProcess.TotalProcessorTime-startCpu).TotalMilliseconds,
+                        " working_MiB=",gameProcess.WorkingSet64/1048576);
                 }
                 var panel=show.Get("panel").AsGodotObject();
                 if(BattleEffects.Events.Skip(effectsBefore).Any(e=>e.Name.StartsWith("seven ")||e.Name=="launch"||e.Name.StartsWith("play ")||e.Name.Contains("missile")))

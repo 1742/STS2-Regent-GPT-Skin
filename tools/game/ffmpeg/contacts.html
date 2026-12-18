@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><title>处决接触帧对照</title>
+<style>
+body{background:#141422;color:#f9eddd;font:16px system-ui;margin:16px}
+header{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button,select{font:inherit;background:#31314a;color:inherit;border:1px solid #776f90;border-radius:6px;padding:5px}
+#viewport{overflow:auto;max-height:calc(100vh - 120px)}
+#pair{position:relative;cursor:ew-resize;touch-action:none;--x:50%}
+img{width:100%;display:block;pointer-events:none}
+#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#pair:after{content:"";position:absolute;top:0;bottom:0;left:var(--x);border-left:1px solid gold}
+</style>
+<header><strong>左原图 · 右优化</strong><button id="prev">←</button><select id="frames"></select><button id="next">→</button>
+<input type="range" id="split" aria-label="分界线"><select id="zoom"><option value="100%">适应窗口</option><option value="1">100%</option><option value="2">200%</option></select>
+<span id="info"></span></header>
+<div id="viewport"><div id="pair"><img id="after" alt="优化"><img id="before" alt="原图"></div></div>
+<script>
+const rows=/*ROWS*/[], el=id=>document.getElementById(id), list=el('frames'), pair=el('pair')
+rows.forEach(r=>list.add(new Option(r.actor+' F'+r.frame)))
+function show(offset=0){
+ list.selectedIndex=(list.selectedIndex+offset+rows.length)%rows.length
+ const r=rows[list.selectedIndex], name=r.actor+'-'+r.frame+'.jpg'
+ el('before').src='original-'+name
+ el('after').src='compact-'+name
+ el('info').textContent=Math.round(r.before/1024)+' → '+Math.round(r.after/1024)+' KiB · 节省 '+(100-100*r.after/r.before).toFixed(1)+'% · '+(r.accepted?r.psnr.toFixed(2)+' dB':'保留原图')
+}
+list.onchange=()=>show()
+el('prev').onclick=()=>show(-1)
+el('next').onclick=()=>show(1)
+document.onkeydown=e=>{
+ if(e.target.matches('select,input'))return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(e.key==='ArrowLeft'?-1:1)}
+}
+el('split').oninput=()=>pair.style.setProperty('--x',el('split').value+'%')
+function drag(e){
+ const b=pair.getBoundingClientRect()
+ el('split').value=100*(e.clientX-b.left)/b.width
+ el('split').oninput()
+}
+pair.onpointerdown=e=>{pair.setPointerCapture(e.pointerId);drag(e)}
+pair.onpointermove=e=>{if(pair.hasPointerCapture(e.pointerId))drag(e)}
+el('zoom').onchange=()=>{const z=el('zoom').value;pair.style.width=z==='100%'?z:el('after').naturalWidth*z+'px'}
+show()
+</script></html>

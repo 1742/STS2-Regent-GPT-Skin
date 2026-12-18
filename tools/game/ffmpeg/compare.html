@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>处决画质对照 · A / B</title>
+<style>
+*{box-sizing:border-box}body{background:#101119;color:#f1f0f8;font:15px system-ui;margin:20px auto;width:min(96vw,1600px)}
+h1{font-size:22px;font-weight:600}p{color:#b6b7c7;line-height:1.6}nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{cursor:pointer;border:1px solid #494961;background:#1d1f2d;color:inherit;font:inherit;padding:7px 12px;border-radius:7px}
+button[aria-pressed=true]{background:#f2dda5;color:#16131b;border-color:#f2dda5}
+figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;cursor:zoom-in;background:black}
+img{width:100%;position:absolute;inset:0;pointer-events:none}figure.zoom{cursor:zoom-out}figure.zoom img{transform:scale(2.5);transform-origin:var(--at,50% 50%)}
+
+#left{position:absolute;inset:0;clip-path:inset(0 var(--split,50%) 0 0)}#left img{clip-path:none}
+i{position:absolute;top:0;bottom:0;right:var(--split,50%);width:1px;background:white;box-shadow:0 0 2px black}
+input{width:100%;accent-color:#f2dda5}
+</style>
+<h1>处决画质对照　·　1080p</h1>
+<nav id="scene"></nav><nav id="options"></nav>
+<p id="label"></p>
+<figure><img id="right" alt="右侧"><div id="left"><img id="top" alt="左侧"></div><i></i></figure>
+<input type="range" value="50" aria-label="对照分界">
+<p>拖动滑块比较同一帧，点击画面放大，移动鼠标查看局部。帧号按游戏时间线标记。原始参考为编码前的 BT.709 画面。仅展示视频层，未叠加游戏交互。</p>
+<script>
+const $=id=>document.getElementById(id),box=document.querySelector('figure'),slider=document.querySelector('input')
+const shots=['Lord · F226','Lord · F271 白柱','Lord · F364','Astra · F126','Astra · F171']
+const names=['A · H.264','B · AV1 CRF 17','B · AV1 CRF 14','原始参考'],keys=['A','17-5','14-5','ref']
+const theora=false
+if(theora){names.push('C · Theora Q8','C · Theora Q10');keys.push('theora-8','theora-10')
+document.querySelector('p:last-of-type').append('　C 版采用 Godot 4.5.1 纹理读回，其他画面按 BT.709 提取。')}
+let shot=2,side=theora?4:1,base=0
+function buttons(id,values,selected,fn){
+ $(id).replaceChildren(...values.map((v,i)=>{let b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',selected===i);b.onclick=()=>{fn(i);render()};return b}))
+}
+function render(){
+ buttons('scene',shots,shot,i=>shot=i)
+ buttons('options',names,side,i=>side=i)
+ const b=document.createElement('button');b.textContent='左侧用原始参考';b.setAttribute('aria-pressed',base===3);b.onclick=()=>{base=3-base;render()};$('options').append(b)
+ const path=i=>(shot<3?'lord':'astra')+'-'+keys[i]+'-'+(shot%3+1)+'.png'
+ $('top').src=path(base);$('right').src=path(side);$('label').textContent='左侧　'+names[base]+'　　　右侧　'+names[side]
+}
+slider.oninput=()=>box.style.setProperty('--split',100-slider.value+'%')
+box.onpointermove=e=>{const r=box.getBoundingClientRect();box.style.setProperty('--at',100*(e.clientX-r.left)/r.width+'% '+100*(e.clientY-r.top)/r.height+'%')}
+box.onclick=()=>box.classList.toggle('zoom')
+render()
+</script></html>

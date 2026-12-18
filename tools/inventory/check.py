@@ -22,6 +22,9 @@ def read(path):
 
 def expand():
     version = read(ROOT / 'mod/GPTRegent.json')['version']
+    current = read(ROOT / 'assets/catalog.json')['current']
+    if current['version'] != version or current['package'] != f'dist/{version}/GPTRegent-{version}.zip':
+        raise ValueError(f'assets/catalog.json does not match {version}')
     groups = {}
     files = {}
     for name in RECIPES:

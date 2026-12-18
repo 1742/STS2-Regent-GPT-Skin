@@ -7,6 +7,11 @@ $cap=(New-Item -ItemType Directory "$work/run-$(Get-Date -Format yyyyMMdd-HHmmss
 $dest=Join-Path (Resolve-Path "$Game/mods").Path 'GPTRegent'
 New-Item -ItemType Directory -Force $dest,"$cap/original","$cap/test" | Out-Null
 $files='GPTRegent.dll','GPTRegent.json','GPTRegent.pck'
+if(Test-Path -LiteralPath "$work/$TestFolder/GPTRegent/astra.start.ogv"){
+ $files+='astra.start.ogv','astra.loop.ogv','lord.start.ogv','lord.loop.ogv'
+}
+if(Test-Path -LiteralPath "$work/$TestFolder/GPTRegent/GPTRegentVideo.dll"){$files+='GPTRegentVideo.dll'}
+if(Test-Path -LiteralPath "$work/$TestFolder/GPTRegent/libdav1d.dll"){$files+='libdav1d.dll'}
 foreach($f in $files){
  if(Test-Path -LiteralPath "$dest/$f"){Copy-Item -LiteralPath "$dest/$f" -Destination "$cap/original"}
 }

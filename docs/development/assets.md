@@ -30,7 +30,7 @@
 
 ## 核对文件
 
-以下命令从仓库根目录运行，需要 Python 3.11 或更高版本。打包还使用 Pillow、PyAV、OpenCV、NumPy、SciPy、imageio-ffmpeg、支持 node:zlib 的 Zstd 同步接口的 Node.js（本机 26.13.0）、Godot 4.5.1 Mono、支持 net9.0 的 .NET SDK、游戏程序集与 RitsuLib 编译引用。保留本地的 `.godot/rig-analysis/` 与 `.godot/lord/py/`。前者含 Spine、Canvas、FFmpeg 和 GIF 工具，后者含 OpenGL 合成依赖。
+以下命令从仓库根目录运行，需要 Python 3.11 或更高版本。打包还使用 Pillow、PyAV、OpenCV、NumPy、SciPy、imageio-ffmpeg、[jpeglib 1.0.2 的 libjpeg 6b 组件](../../tools/game/ffmpeg/contacts.md)、[A 版解码库和许可](../../tools/game/ffmpeg/README.md)、支持 node:zlib 的 Zstd 同步接口的 Node.js（本机 26.13.0）、Godot 4.5.1 Mono、支持 net9.0 的 .NET SDK、游戏程序集与 RitsuLib 编译引用。保留本地的 `.godot/rig-analysis/` 与 `.godot/lord/py/`。前者含 Spine、Canvas、FFmpeg 和 GIF 工具，后者含 OpenGL 合成依赖。
 
 ```powershell
 $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe'
@@ -42,13 +42,13 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 
 ## 从备份恢复
 
-本机 [0.2.72 清单快照](../../backups/0.2.72/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
+本机 [0.2.73 清单快照](../../backups/0.2.73/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
 
 ```powershell
 & $py -B tools/inventory/restore.py build/restored
 ```
 
-恢复程序根据校验表从当前版本的本地 ZIP64 备份中提取匹配项，核对卷清单与每个写入文件的摘要，遇到已有目标目录会停止。0.2.72 使用独立的 inventory 卷，下表为 0.2.67 的历史分卷。若使用另一份本地快照，追加 `--backup <快照目录>`。恢复范围是当前清单，校验表本身不会递归包含自身。独立核验时将 files.sha256 一并复制到目标目录的 tools/inventory/。
+恢复程序根据校验表从当前版本的本地 ZIP64 备份中提取匹配项，核对卷清单与每个写入文件的摘要，遇到已有目标目录会停止。0.2.73 使用独立的 inventory 卷，下表为 0.2.67 的历史分卷。若使用另一份本地快照，追加 `--backup <快照目录>`。恢复范围是当前清单，校验表本身不会递归包含自身。独立核验时将 files.sha256 一并复制到目标目录的 tools/inventory/。
 
 需要找回未列入当前清单的历史文件时，按卷内相对路径提取到独立目录。每个卷的同名 JSON 保存文件字节数与 SHA-256，`.verified` 保存该 JSON 的摘要和 ZIP 大小。用备份内的 `snapshot.py` 加卷名可以重新逐文件验读，例如 `& $py -B backups/0.2.67/snapshot.py project assets`。
 
@@ -93,16 +93,16 @@ if ($LASTEXITCODE) { throw 'Lord 复剪失败' }
 if ($LASTEXITCODE) { throw '人物重建失败' }
 & $py -B tools/inventory/verify-ui.py
 if ($LASTEXITCODE) { throw '界面重建失败' }
-& $py -B tools/inventory/check.py --stage rebuild071
+& $py -B tools/inventory/check.py --stage rebuild073
 if ($LASTEXITCODE) { throw '资产校验失败' }
-Push-Location build/rebuild071
+Push-Location build/rebuild073
 try {
     ./tools/game/build.ps1 -ExecutionPython $py
 } finally { Pop-Location }
-./tools/inventory/compare.ps1 -Rebuilt build/rebuild071/.godot/game-build/skin/GPTRegent
+./tools/inventory/compare.ps1 -OptimizedAssets -Rebuilt build/rebuild073/.godot/game-build/skin/GPTRegent
 ```
 
-使用 PowerShell 7 运行比较工具。它从普通包读取 JSON、DLL 和 Godot 4.5 PCK，核对 JSON 摘要、DLL 内嵌资源和方法体，以及每项 PCK 资源的路径和摘要。PCK 的文件排列与对齐、DLL 中的 Git 提交号等会影响整体摘要。保留原发布 ZIP 作为安装依据。
+使用 PowerShell 7 运行比较工具。它从普通包读取 JSON、DLL 和 Godot 4.5 PCK，默认严格核对 JSON、DLL 内嵌资源和方法体，以及每项 PCK 资源的路径和摘要。`-OptimizedAssets` 用于本地 A 版，单独比对优化流摘要、当前播放器源码、随包解码库和许可，跳过与旧版的方法体比较。PCK 的文件排列与对齐、DLL 中的 Git 提交号等会影响整体摘要。保留原发布 ZIP 作为安装依据。
 
 ## 战斗资源存储
 
@@ -120,7 +120,7 @@ try {
 
 ## 0.2.69 历史验收
 
-运行上面的比较工具，核对发布包清单、DLL 的 246 项嵌入资源和 989 个方法体，以及 PCK 的 2,888 个资源路径和摘要。双套待机与受击、实时攻击与技能、Astra C 专属动作、Lord v333 均随普通构建导出。Astra C 的 alternate/regent-study 贴图在 rooms.ps1 中固定为发布版的 Godot UID，避免新建工程时随机生成不同的导入标识。
+运行上面的比较工具，核对发布包清单、DLL 的 250 项嵌入资源，以及 PCK 的 273 个资源路径和摘要。双套待机与受击、实时攻击与技能、Astra C 专属动作、Lord v333 均随普通构建导出。Astra C 的 alternate/regent-study 贴图在 rooms.ps1 中固定为发布版的 Godot UID，避免新建工程时随机生成不同的导入标识。
 
 ## 0.2.67 历史验收基线
 

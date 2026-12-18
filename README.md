@@ -27,11 +27,13 @@
 
 **[0.2.72 战斗特效实录](design/vfx/index.html)**　Astra 与 Lord 各 29 段，可切换外观对照。超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射已移除战场压暗层。保留流星雨、七星、月面射击、单颗陨石和君王之剑群攻的夜幕。
 
-**默认构建为 0.2.73。** 在仓库根目录运行 `./tools/game/build.ps1`，普通包输出至 `.godot/game-build/skin/GPTRegent/`。战斗资源默认使用[三项存储优化](docs/development/assets.md#战斗资源存储)。动作图集逐页压缩，特效贴图分段压缩，播放时按需加载并复用纹理。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，保留 43 张原始接触帧、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.72/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
+**默认构建为 0.2.73。** 在仓库根目录运行 `./tools/game/build.ps1`，普通包输出至 `.godot/game-build/skin/GPTRegent/`。战斗资源默认使用[三项存储优化](docs/development/assets.md#战斗资源存储)。动作图集逐页压缩，特效贴图分段压缩，播放时按需加载并复用纹理。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，构建时优化 43 张接触 JPEG，保留全部原图、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.73/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
 
 0.2.69 的离线档 40004 使用同一资源包和独立测试 DLL 验证双套受击、技能取消、手动与自动拨轮、技能接普攻、Lord 撤手后防御和处决跳过、结算卡放大、回星与奖励。[完整播放帧记录](build/local069/.godot/game-build/run-20261218-123517/draws.csv) 覆盖游戏帧 247–282 的全部 36 帧白柱改动，至第 542 帧退场。
 
 ## 开发者入口
+
+**[处决解码 A / B / C 实验](tools/game/ffmpeg/README.md)** 仅供本机 Windows x64 对照。A 版复用 H.264 影片和精简 FFmpeg 库，B 版用 dav1d 解码 AV1，C 版用 Godot 原生播放器解码 Theora。[性能与画质对照](tools/game/ffmpeg/theora.md)。本地默认构建已选 A 版，需随包携带解码库和许可文件。默认启用 [43 张接触帧 JPEG 优化](tools/game/ffmpeg/contacts.md)，用 `-OptimizeContacts:$false` 输出原图对照。普通包与工坊 0.2.73 仍使用 Media Foundation。
 
 **龙娘双语文案已接入本机版。** 两套外观共用[选人介绍与事件](docs/localization/README.md)和[九位先古之民的 34 条对白](docs/localization/ancients.md)。催回合保留「有这时间不如多做两道题」，历史线沿用原文。此次改写已收录到本机 0.2.68 普通包。
 

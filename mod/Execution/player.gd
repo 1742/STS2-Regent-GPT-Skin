@@ -197,13 +197,19 @@ func expose(f: int) -> bool:
 	queue.erase(f)
 	if item.task >= 0: WorkerThreadPool.wait_for_task_completion(item.task)
 	if not item.ok: return false
-	var im: Image = item.art if item.art != null else video.call(f)
-	if im == null: return false
-	if not lord and f >= CODA and panel.hold_eyes(f-CODA): gaze.apply(im)
-	if film == null:
-		film = ImageTexture.create_from_image(im)
-		picture.texture = film
-	else: film.update(im)
+	var frame: Variant = item.art
+	if frame == null: frame = video.call(f)
+	if frame == null: return false
+	var hold: bool = not lord and f >= CODA and panel.hold_eyes(f-CODA)
+	if frame is Texture2D and not hold:
+		picture.texture = frame
+	else:
+		var im: Image = frame.get_image() if frame is Texture2D else frame
+		if im == null: return false
+		if hold: gaze.apply(im)
+		if film == null: film = ImageTexture.create_from_image(im)
+		else: film.update(im)
+		if picture.texture != film: picture.texture = film
 	if item.plate != null:
 		var coords := item.plate
 		if mask == null or mask.get_size() != Vector2(coords.get_size()):

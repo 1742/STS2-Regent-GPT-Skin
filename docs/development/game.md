@@ -67,7 +67,7 @@
 
 ## 重建当前版本
 
-先按 [清单与隔离重建](assets.md) 恢复本地文件并比对普通包。入口为 [build.ps1](../../tools/game/build.ps1)，可指定 `-Game`、`-Godot` 和 `-ExecutionPython`。普通包输出到 `.godot/game-build/skin/GPTRegent`，测试包在 `.godot/game-build/test/GPTRegent`。默认构建和 `-Smoke` 都启用[战斗资源存储优化与读回校验](assets.md#战斗资源存储)。两套处决默认经 [H.264 编码](../../tools/game/h264.py)，播放依赖 Windows x64 的 Media Foundation。仅在相同资产已经完整渲染且本次只改代码时使用 `-ReuseSheets`。
+先按 [清单与隔离重建](assets.md) 恢复本地文件并比对普通包。入口为 [build.ps1](../../tools/game/build.ps1)，可指定 `-Game`、`-Godot` 和 `-ExecutionPython`。普通包输出到 `.godot/game-build/skin/GPTRegent`，测试包在 `.godot/game-build/test/GPTRegent`。默认构建和 `-Smoke` 都启用[战斗资源存储优化与读回校验](assets.md#战斗资源存储)。两套处决默认经 [H.264 编码](../../tools/game/h264.py)，本地默认使用 [A 版](../../tools/game/ffmpeg/README.md)，复制整个五文件目录，包含配套的 `GPTRegentVideo.dll` 和 `FFmpeg-LGPL.txt`。已发布的 0.2.73 依赖 Windows x64 的 Media Foundation。仅在相同资产已经完整渲染且本次只改代码时使用 `-ReuseSheets`。
 
 ### 离线测试
 

@@ -1,7 +1,8 @@
 # Compare a rebuilt normal package to the preserved ZIP without loading game code.
 param(
     [Parameter(Mandatory)] [string]$Rebuilt,
-    [string]$Release = "$PSScriptRoot/../../dist/0.2.72/GPTRegent-0.2.72.zip"
+    [string]$Release = "$PSScriptRoot/../../dist/0.2.73/GPTRegent-0.2.73.zip",
+    [switch]$OptimizedAssets
 )
 $ErrorActionPreference='Stop'
 function Get-ManagedSummary([IO.Stream]$Stream) {
@@ -70,14 +71,30 @@ try {
     $file=(Resolve-Path -LiteralPath "$Rebuilt/GPTRegent.dll").Path
     $fresh=Get-ManagedSummary ([IO.File]::OpenRead($file))
     $entries=$original.Resources
+    if($OptimizedAssets){
+        $entries['GPTRegent.Execution.player.gd']=(Get-FileHash "$PSScriptRoot/../../mod/Execution/player.gd").Hash
+        # Independently measured on the approved 0.2.73 contact-frame trial.
+        $entries['GPTRegent.Execution.astra.bin']='835130B3CBD78B14E5B42026E5DF167BF56016E0AF5CC7CE45DCAF6AD9BA5698'
+        $entries['GPTRegent.Execution.lord.bin']='4F7A821B5C6F364B6E235555A8F9C2D567AB3DD1003EBFD26853FE96E1E6393E'
+        foreach($pair in @(
+            @('GPTRegentVideo.dll','GPTRegentVideo.dll'),
+            @('FFmpeg-LGPL.txt','ffmpeg-8.0.4/COPYING.LGPLv2.1')
+        )){
+            if((Get-FileHash "$Rebuilt/$($pair[0])").Hash -ne (Get-FileHash "$PSScriptRoot/../../build/ffmpeg-a/$($pair[1])").Hash){throw "Mismatch: $($pair[0])"}
+        }
+    }
     $diff=@($entries.Keys | Where-Object {$entries[$_] -ne $fresh.Resources[$_]})
     if($diff.Count -or $entries.Count -ne $fresh.Resources.Count){throw "Embedded resource mismatch: $diff"}
-    Write-Output "$($entries.Count) embedded resources identical"
-    if($original.Methods.Count -ne $fresh.Methods.Count){throw 'Method count mismatch'}
-    for($i=0; $i -lt $fresh.Methods.Count; $i++){
-        if($fresh.Methods[$i] -ne $original.Methods[$i]){throw "IL differs at $i $($original.Methods[$i])"}
+    Write-Output "$($entries.Count) embedded resources verified"
+    if($OptimizedAssets){
+        Write-Output 'A decoder and license verified. Skipping IL comparison against Media Foundation build.'
+    }else{
+        if($original.Methods.Count -ne $fresh.Methods.Count){throw 'Method count mismatch'}
+        for($i=0; $i -lt $fresh.Methods.Count; $i++){
+            if($fresh.Methods[$i] -ne $original.Methods[$i]){throw "IL differs at $i $($original.Methods[$i])"}
+        }
+        Write-Output "$($fresh.Methods.Count) method bodies identical"
     }
-    Write-Output "$($fresh.Methods.Count) method bodies identical"
     $entry=$zip.GetEntry('GPTRegent/GPTRegent.json').Open()
     try {$hash=(Get-FileHash -InputStream $entry).Hash} finally {$entry.Dispose()}
     if((Get-FileHash -LiteralPath "$Rebuilt/GPTRegent.json").Hash -ne $hash){throw 'JSON SHA-256 mismatch'}

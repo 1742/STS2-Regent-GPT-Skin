@@ -19,8 +19,11 @@ async function main(project){
  const alternate=path.join(project,'gpt_regent/alternate');
  fs.mkdirSync(alternate,{recursive:true});
  fs.writeFileSync(path.join(alternate,'select.png'),atlas.toBuffer('image/png'));
- const terraceShader=fs.readFileSync(path.join(terrace,'terrace.gdshaderinc'),'utf8');
- const nightShader=fs.readFileSync(path.join(terrace,'night.gdshaderinc'),'utf8');
+ // The released scene has LF inside each include and CRLF at its final boundary.
+ const include=name=>fs.readFileSync(path.join(terrace,name),'utf8')
+   .replace(/\r\n/g,'\n').trimEnd()+'\r\n';
+ const terraceShader=include('terrace.gdshaderinc');
+ const nightShader=include('night.gdshaderinc');
  const shader=originalShader
    .replace('void fragment()',terraceShader+'\n'+nightShader+'\nvoid fragment()')
    .replace('vec2 size=vec2(1672.,941.),p=uv*size;',`if(alternate){

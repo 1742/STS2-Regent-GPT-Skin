@@ -1,4 +1,4 @@
-param([switch]$Smoke,[switch]$ReuseSheets,
+param([switch]$Smoke,[switch]$ReuseSheets,[switch]$OptimizeContacts=$true,
     [string]$ExecutionPython='F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe',
     [string]$Game='F:\Steam\steamapps\common\Slay the Spire 2',
     [string]$Godot='F:\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64_console.exe')
@@ -6,9 +6,11 @@ $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $work="$root/.godot/game-build"
 $flavor=if($Smoke){'test'}else{'skin'}
+if(!$OptimizeContacts){$flavor+='-original'}
 $out="$work/$flavor/GPTRegent"
 $project="$work/modern"
 New-Item -ItemType Directory -Force $out,"$project/gpt_regent" | Out-Null
+& "$PSScriptRoot/ffmpeg/package.ps1" -CheckOnly
 Push-Location $root
 try {
     node tools/game/storage.cjs --check
@@ -23,8 +25,12 @@ try {
     if($LASTEXITCODE){throw 'Lord execution export failed'}
     & $ExecutionPython -B tools/game/h264.py "$work/execution-media" "$work/execution-h264"
     if($LASTEXITCODE){throw 'H.264 execution encoding failed'}
+    if($OptimizeContacts){
+        & $ExecutionPython -B tools/game/ffmpeg/contacts.py
+        if($LASTEXITCODE){throw 'Contact frame optimization failed'}
+    }
 } finally { Pop-Location }
-dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
+dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:OptimizeContacts=$($OptimizeContacts.IsPresent)" "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
 if($LASTEXITCODE){throw 'Build failed'}
 'config_version=5' | Set-Content "$project/project.godot" -Encoding ascii
 Copy-Item "$PSScriptRoot/pack.gd","$PSScriptRoot/bake.gd","$PSScriptRoot/verify-storage.gd" $project
@@ -122,4 +128,5 @@ if($LASTEXITCODE -or !($result -match 'GPTRegent BC7 verified')){throw 'Texture 
 $result | Where-Object {$_ -match 'GPTRegent BC7 verified'}
 Move-Item -LiteralPath $packed -Destination "$out/GPTRegent.pck" -Force
 Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/mod/GPTRegent.json" $out
+& "$PSScriptRoot/ffmpeg/package.ps1" -Destination $out
 Get-ChildItem $out

@@ -154,7 +154,12 @@ internal static class Execution
 #endif
             preparedMedia=new Media(lord);
             prepared=Script("player").Call("new").As<CanvasLayer>();
-            if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),Callable.From<int,Image?>(preparedMedia.Video.Frame),Script(lord?"lord_panel":"panel"),
+#if THEORA_C
+            var video=Callable.From<int,Texture2D?>(preparedMedia.Video.Frame);
+#else
+            var video=Callable.From<int,Image?>(preparedMedia.Video.Frame);
+#endif
+            if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),video,Script(lord?"lord_panel":"panel"),
                 Script("gaze"),Text(lord?"lord_card.gdshader":"foil.gdshader"),
                 Text(lord?"lord_projection.gdshader":"projection.gdshader"),
                 Script("departure"),Text("fold.gdshader"),Audio(lord?"dawn":"sky"),Audio("return"),lord).AsBool())

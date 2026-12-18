@@ -1,0 +1,10 @@
+LIBRARY libdav1d.dll
+EXPORTS
+dav1d_default_settings
+dav1d_open
+dav1d_data_wrap
+dav1d_data_unref
+dav1d_send_data
+dav1d_get_picture
+dav1d_picture_unref
+dav1d_close

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefineConstants>FFMPEG_A</DefineConstants>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../mod/H264Reader.cs;../../../mod/PlanarReader.cs" />
+    <EmbeddedResource Condition="'$(Av1Preset)'==''" Include="../../../.godot/game-build/execution-h264/*.mp4" LogicalName="%(Filename)%(Extension)" />
+    <None Condition="'$(Av1Preset)'==''" Include="../../../build/ffmpeg-a/GPTRegentVideo.dll" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Condition="'$(Av1Preset)'!=''" Include="../../../build/dav1d-b/v333/$(Av1Preset)/*.ivf" LogicalName="%(Filename)%(Extension)" />
+    <None Condition="'$(Av1Preset)'!=''" Include="../../../build/dav1d-b/GPTRegentVideo.dll;../../../build/dav1d-b/libdav1d.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
