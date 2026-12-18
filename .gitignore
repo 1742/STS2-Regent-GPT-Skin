@@ -29,6 +29,9 @@ design/character/*.jpg
 /design/execution/**/*.wav
 发布展示/*.jpg
 发布展示/战斗特效GIF
+/发布展示/处决动画教程/**
+!/发布展示/处决动画教程/**/
+!/发布展示/处决动画教程/**/*.md
 
 # Local research viewer embeds third-party reference textures.
 /design/character/rig-study.html
