@@ -108,8 +108,14 @@ internal static class RitsuSettingsPage
                         new(SkinSettings.ByCard,Text("跟随外观","Match outfit")),
                         new(SkinSettings.Eclipse,Text("执月遮幕","Lunar Veil")),
                         new(SkinSettings.Daybreak,Text("碎星开天","Daybreak"))
-                    },Text("开启战斗特效后，手动打出攻击牌结束战斗时触发。跟随外观时，Astra 使用「执月遮幕」，Lord 使用「碎星开天」。",
-                        "Requires combat effects and a manually played lethal attack. Match outfit uses Lunar Veil for Astra and Daybreak for Lord."));
+                    },!FilmQueue.SupportedPlatform
+                        ? Text("处决仅支持 Windows x64。当前平台已自动停用处决，保留你的选择。",
+                            "Finishers require Windows x64. They are disabled on this platform. Your selection is preserved.")
+                        : !FilmQueue.Available
+                        ? Text("H.264 解码失败，处决已停用。重启游戏后重试。",
+                            "H.264 decoding failed. Finishers are disabled until restart.")
+                        : Text("开启战斗特效后，手动打出攻击牌结束战斗时触发。跟随外观时，Astra 使用「执月遮幕」，Lord 使用「碎星开天」。",
+                            "Requires combat effects and a manually played lethal attack. Match outfit uses Lunar Veil for Astra and Daybreak for Lord."));
                 var minimum=ModSettingsBindings.Callback(id,SkinSettings.ExecutionDamage,
                     ()=>SkinSettings.MinimumDamage,v=>SkinSettings.MinimumDamage=v,save,SaveScope.Global);
                 section.AddIntSlider(SkinSettings.ExecutionDamage,Text("处决最低伤害","Minimum finisher damage"),

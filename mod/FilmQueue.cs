@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Runtime.InteropServices;
 using Godot;
 
 namespace GPTRegent;
@@ -6,6 +7,18 @@ namespace GPTRegent;
 // Decode sequentially off the game thread. Keep absolute frame numbers in the
 // queue even when the video repeats, so delayed renders never rewind the UI.
 internal sealed class FilmQueue : IDisposable {
+    // Keep the saved outfit/film choice intact. Retry only after a restart.
+    private static Exception? decoderFailure;
+    internal static bool SupportedPlatform => OperatingSystem.IsWindows() &&
+        RuntimeInformation.ProcessArchitecture==Architecture.X64;
+    internal static bool Available => SupportedPlatform && Volatile.Read(ref decoderFailure)==null;
+    // Both films can start with stills. Require actual decoded video before
+    // replacing combat effects, without waiting on the game thread.
+    internal bool Ready => ready.Count>0 && Available;
+    private void Disable(Exception error){
+        if(!stop.IsCancellationRequested && Interlocked.CompareExchange(ref decoderFailure,error,null)==null)
+            GD.PushWarning("[GPTRegent] Finishers disabled until restart. H.264: "+error);
+    }
     private readonly BlockingCollection<byte[]> free=new(7);
     private readonly BlockingCollection<(int Index,byte[] Data)> ready=new(7);
     private readonly CancellationTokenSource stop=new();
@@ -42,7 +55,7 @@ internal sealed class FilmQueue : IDisposable {
                 }
             }
         }catch(OperationCanceledException) when(stop.IsCancellationRequested){}
-        catch(Exception e){failure=e;}
+        catch(Exception e){failure=e;Disable(e);}
         finally{ready.CompleteAdding();}
     }
     public Image? Frame(int index){
@@ -56,7 +69,7 @@ internal sealed class FilmQueue : IDisposable {
             }
             throw failure??new TimeoutException("H.264 frame "+index);
         }catch(Exception e){
-            GD.PushWarning("[GPTRegent] H.264 "+e);
+            Disable(e);
             return null;
         }
     }

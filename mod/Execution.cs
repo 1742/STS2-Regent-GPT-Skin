@@ -135,7 +135,7 @@ internal static class Execution
     private static CanvasLayer? prepared;
     private static Media? preparedMedia;
     internal static void WarmUp(Creature owner,Node host){
-        if(!CanForecast || SkinSettings.Animation==SkinSettings.Never ||
+        if(!CanForecast || !FilmQueue.Available || SkinSettings.Animation==SkinSettings.Never ||
            !SkinSettings.Enabled(SkinSettings.Effects) ||
            owner.CombatState?.Players.Count!=1 || RunManager.Instance.NetService.Type!=NetGameType.Singleplayer)return;
         Prepare();
@@ -144,6 +144,7 @@ internal static class Execution
     }
 
     private static void Prepare(){
+        if(!FilmQueue.Available){DiscardPrepared();return;}
         try{
             bool lord=SkinSettings.LordFilm;
             if(prepared!=null && preparedMedia?.Lord==lord)return;
@@ -176,7 +177,7 @@ internal static class Execution
         try{
             var card=play.Card;
             var dealer=play.Player.Creature;
-            if(!CanForecast || play.IsAutoPlay || !play.IsFirstInSeries || SkinSettings.Animation==SkinSettings.Never ||
+            if(!CanForecast || !FilmQueue.Available || play.IsAutoPlay || !play.IsFirstInSeries || SkinSettings.Animation==SkinSettings.Never ||
                card.Type!=CardType.Attack || play.Player.Character is not Regent ||
                card.Owner!=play.Player || dealer.CombatState is not {} state || state.Players.Count!=1 ||
                RunManager.Instance.NetService.Type!=NetGameType.Singleplayer ||
@@ -296,7 +297,7 @@ internal static class Execution
         var card=play.Card;
         var stats=new Godot.Collections.Array{card.Title,"",0,0,0,state.RoundNumber};
         Prepare();
-        if(prepared is not {} player || preparedMedia is not {} media)return false;
+        if(prepared is not {} player || preparedMedia is not {} media || !media.Video.Ready)return false;
         prepared=null;
         preparedMedia=null;
         layer=player;
