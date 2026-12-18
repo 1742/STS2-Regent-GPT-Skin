@@ -1,4 +1,5 @@
 // Render the selected cuts from the repository root. All review writes stay in build/.
+import {legacyFrames} from './shared/legacy.mjs';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
@@ -52,10 +53,11 @@ async function wingClips(){
   const idle=await Promise.all(Array.from({length:6},(_,i)=>load(dir+'idle'+i+'.png')));
   const clips={arena:bg,blade:await load(dir+'sprite-large.png'),idle};
   for(const [key,start,len] of [['power',40,50],['attack',40,35],['guard',40,32],['skill',40,35],['sweep',28,23]]){
+    const frames=key==='attack'||key==='skill'?legacyFrames(key):motion+(key==='power'?'powerBody':key)+'/';
     const power=key==='power',sheet=C(2816,256*Math.ceil(len/8)),g=sheet.getContext('2d');
     g.imageSmoothingQuality='high';
     for(let i=0;i<len;i++){
-      const im=await load(motion+(power?'powerBody':key)+'/'+(start+i*2)+'.png');
+      const im=await load(frames+(start+i*2)+'.png');
       g.drawImage(im,i%8*352+(704-(power?684:344))/4,Math.floor(i/8)*256+(896-(power?878:784))/4,im.width/4,im.height/4);
     }
     clips[key]=await load(sheet.toBuffer('image/png'));

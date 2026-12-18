@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <NuGetAudit>false</NuGetAudit>
@@ -14,8 +15,13 @@
     <Error Condition="@(PortraitSmall->Count()) != 95 Or @(PortraitBig->Count()) != 95" Text="Run python tools/cards/export.py to build all 95 portrait pairs before building." />
   </Target>
   <ItemGroup>
-    <EmbeddedResource Include="../.godot/game-build/execution-media/astra.bin" LogicalName="GPTRegent.Execution.astra.bin" />
-    <EmbeddedResource Include="../.godot/game-build/execution-media/lord.bin;../.godot/game-build/execution-media/dawn.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../.godot/game-build/execution-h264/astra.bin" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../.godot/game-build/execution-h264/astra.start.mp4" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../.godot/game-build/execution-h264/astra.loop.mp4" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../.godot/game-build/execution-h264/lord.bin" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../.godot/game-build/execution-h264/lord.start.mp4" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../.godot/game-build/execution-h264/lord.loop.mp4" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../.godot/game-build/execution-h264/dawn.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Execution/*.gd;Execution/*.gdshader;../tools/execution/settlement/panel.gd;../tools/execution/settlement/gaze.gd;../tools/execution/settlement/foil.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../tools/execution/settlement/echo/departure.gd;../tools/execution/settlement/echo/fold.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../assets/execution/astra/v015/audio/sky.wav;../assets/execution/astra/v015/audio/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />

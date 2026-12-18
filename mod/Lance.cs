@@ -111,7 +111,6 @@ internal sealed partial class BattleEffects
             spray=Add(host.front,new Node2D{Name="LanceSpray",Position=entry,Rotation=axis.Angle(),ZIndex=1,Visible=false});
             spray.Draw+=DrawSparks;
             sparks=Enumerable.Range(0,times.Length).Select(_=>Art("LanceSpark")).ToArray();
-            if(multi)host.motions.HoldDrill();
         }
         private void Hit(){
             if(finish>=0)return;
@@ -120,11 +119,10 @@ internal sealed partial class BattleEffects
             last=age;hits++;
             Trace($"lance hit {hits}/{count} age={age} depth={depth}");
             if(hits>=count)Finish();
-            else{times[hits%times.Length]=age;host.motions.HoldDrill();}
+            else times[hits%times.Length]=age;
         }
         private void Finish(){
             finish=age;baseDepth=depth;
-            if(multi)host.motions.HoldDrill(false);
             NGame.Instance?.ScreenShake(ShakeStrength.Weak,ShakeDuration.Short);
             Trace($"lance finish {hits}/{count}");
         }

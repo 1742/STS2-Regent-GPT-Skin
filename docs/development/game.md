@@ -2,7 +2,7 @@
 
 [制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../mod/) · [测试入口](../../tools/game/CombatTest.cs)
 
-当前本机普通包为 [0.2.69](../../dist/0.2.69/GPTRegent-0.2.69.zip)。[0.2.68](../../dist/0.2.68/GPTRegent-0.2.68.zip) 用于回退，[0.2.61](../../dist/0.2.61/GPTRegent-0.2.61.zip) 对应工坊私密版。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
+当前普通包为 [0.2.70](../../dist/0.2.70/GPTRegent-0.2.70.zip)。[0.2.69](../../dist/0.2.69/GPTRegent-0.2.69.zip) 用于回退，[0.2.61](../../dist/0.2.61/GPTRegent-0.2.61.zip) 对应工坊私密版。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
 
 ## 运行入口
 
@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 外观 | [AppearanceSelect](../../mod/AppearanceSelect.cs) 与 [选人导出](../../tools/game/select-animated.cjs) | 首次为 Astra，保存后尊重玩家选择。切换服装、切人再返回时，背景与角色同步，深靛过场 0.52 秒 |
 | 商店、篝火、手势 | [RoomSkin](../../mod/RoomSkin.cs) 与 [房间导出](../../tools/game/rooms.ps1) | 两套房间人物按原接入尺寸缩小 10%。多人选择遗物时，手势跟随本机服装 |
-| 动作 | [Motions](../../mod/Motions.cs) 与 [透明图集](../../tools/game/motions.mjs) | 待机、受击走实时 Spine。出牌与死亡走图集。复归接实时待机和星象仪。与帝皇蟹相遇时跟随原版转向 |
+| 动作 | [Motions](../../mod/Motions.cs) 与 [透明图集](../../tools/game/motions.mjs) | 待机、受击走实时 Spine。通用攻击和技能用 [实时动作](../../mod/Aim.cs)，专属动作和死亡走图集。复归接实时待机和星象仪。与帝皇蟹相遇时跟随原版转向 |
 | 战斗特效 | [BattleEffects](../../mod/BattleEffects.cs) 与 [逐卡映射](../vfx/mapping.md) | 原版伤害、格挡、增益和出牌次数保持一致。检查单体、群攻、重复施放、提前击杀和跨回合打出 |
 | 本地化 | [双语表](../../mod/localization/) 与 [游戏文本](../localization/README.md) | 中英文角色表键集合一致，各有 16 项。先古之民各 34 条，历史线沿用原文 |
 
@@ -67,7 +67,7 @@
 
 ## 重建当前版本
 
-先按 [清单与隔离重建](assets.md) 恢复本地文件并比对普通包。入口为 [build.ps1](../../tools/game/build.ps1)，可指定 `-Game`、`-Godot` 和 `-ExecutionPython`。普通包输出到 `.godot/game-build/skin/GPTRegent`，测试包在 `.godot/game-build/test/GPTRegent`。仅在相同资产已经完整渲染且本次只改代码时使用 `-ReuseSheets`。
+先按 [清单与隔离重建](assets.md) 恢复本地文件并比对普通包。入口为 [build.ps1](../../tools/game/build.ps1)，可指定 `-Game`、`-Godot` 和 `-ExecutionPython`。普通包输出到 `.godot/game-build/skin/GPTRegent`，测试包在 `.godot/game-build/test/GPTRegent`。两套处决默认经 [H.264 编码](../../tools/game/h264.py)，播放依赖 Windows x64 的 Media Foundation。仅在相同资产已经完整渲染且本次只改代码时使用 `-ReuseSheets`。
 
 ### 离线测试
 

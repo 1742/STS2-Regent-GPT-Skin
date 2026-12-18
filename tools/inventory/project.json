@@ -1,5 +1,5 @@
 {
-  "version": "0.2.69",
+  "version": "0.2.70",
   "groups": [
     {
       "id": "project.runtime",
@@ -11,6 +11,7 @@
       ],
       "tools": [
         "tools/game/build.ps1",
+        "tools/game/h264.py",
         "tools/game/rooms.ps1",
         "tools/game/pack.gd",
         "tools/game/CombatTest.cs",

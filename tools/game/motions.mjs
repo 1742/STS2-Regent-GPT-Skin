@@ -10,7 +10,7 @@ const out=process.argv[2],root='.godot/game-build/'+(alternate?'astra-c-frames/'
 fs.mkdirSync(out,{recursive:true});
 // Preserve sheet order across builds. The no-wing pass uses the power timing.
 const config=dir=>JSON.parse(fs.readFileSync(dir+'config/clip.json','utf8'));
-const names=['death','power','attack','guard','skill','command','dispatch','sweep'];
+const names=['death','power','guard','command','dispatch','sweep'];
 const sphere=config(character+'shared/orrery/v004/');
 if(!alternate)names.push('orb');
 names.push('powerBody');

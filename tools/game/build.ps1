@@ -19,6 +19,8 @@ try {
     if($LASTEXITCODE){throw 'Execution export failed'}
     & $ExecutionPython -B tools/game/lord.py
     if($LASTEXITCODE){throw 'Lord execution export failed'}
+    & $ExecutionPython -B tools/game/h264.py "$work/execution-media" "$work/execution-h264"
+    if($LASTEXITCODE){throw 'H.264 execution encoding failed'}
 } finally { Pop-Location }
 dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
 if($LASTEXITCODE){throw 'Build failed'}
@@ -68,13 +70,12 @@ try {
     if($LASTEXITCODE){throw 'Crash Landing export failed'}
 } finally { Pop-Location }
 $reuse=if($ReuseSheets){@('--reuse')}else{@()}
-if(!$ReuseSheets -or !(Select-String -Path "$project/gpt_regent/motion.tsv" -Pattern '^powerBody\s' -Quiet -ErrorAction SilentlyContinue)){
-    Push-Location $root
-    try {
-        node tools/game/motions.mjs "$project/gpt_regent" @reuse
-        if($LASTEXITCODE){throw 'Motion sheets failed'}
-    } finally { Pop-Location }
-}
+Push-Location $root
+try {
+    # Reuse rendered frames only. Always lay out both atlases from the current clip list.
+    node tools/game/motions.mjs "$project/gpt_regent" @reuse
+    if($LASTEXITCODE){throw 'Motion sheets failed'}
+} finally { Pop-Location }
 $alt="$project/gpt_regent/alternate"
 New-Item -ItemType Directory -Force $alt | Out-Null
 Copy-Item "$root/assets/character/astra/rig/current/export/regent-study.*" $alt

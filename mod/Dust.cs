@@ -16,7 +16,6 @@ internal sealed partial class BattleEffects
             Dust? pending=null;
             Dust Begin(){
                 if(index%5==0)lane=Random.Shared.Next(5);
-                host.motions.HoldDust(index>0);
                 var shot=new Dust(host,lane,(index+tint)%5,index+1);
                 index++;lane=(lane+3)%5;
                 host.playing.Add(shot);

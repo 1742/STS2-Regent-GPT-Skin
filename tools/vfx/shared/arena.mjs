@@ -1,3 +1,4 @@
+import {legacyFrames} from './legacy.mjs';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
@@ -13,6 +14,7 @@ for(let y=0;y<234;y++)for(let x=0;x<185;x++){
 }
 b.putImageData(patch,215,259);
 p.imageSmoothingQuality='high';
-for(let i=0;i<69;i++)p.drawImage(await loadImage('.godot/game-build/motion-frames/attack/'+(40+i)+'.png'),i%10*352,Math.floor(i/10)*450,352,450);
+const attack=legacyFrames('attack');
+for(let i=0;i<69;i++)p.drawImage(await loadImage(attack+(40+i)+'.png'),i%10*352,Math.floor(i/10)*450,352,450);
 fs.writeFileSync(dir+'arena.png',bg.toBuffer('image/png'));
 fs.writeFileSync(dir+'poses.png',poses.toBuffer('image/png'));

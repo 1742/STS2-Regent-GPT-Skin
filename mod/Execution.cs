@@ -54,6 +54,7 @@ internal static class Execution
         private readonly Stream file;
         private readonly long[] offsets;
         internal readonly bool Lord;
+        public readonly FilmQueue Video;
         internal Media(bool lord){
             Lord=lord;
             file=Open(lord?"lord.bin":"astra.bin");
@@ -62,6 +63,14 @@ internal static class Execution
             offsets[0]=(offsets.Length-1)*4;
             for(int i=1;i<offsets.Length;i++)offsets[i]=offsets[i-1]+reader.ReadUInt32();
             if(offsets[^1]!=file.Length)throw new InvalidDataException("Execution index");
+            // Only nonzero picture slots before the loop are original JPEG inserts.
+            int count=lord?420:240;
+            var original=new bool[count];
+            for(int f=0;f<count;f++){
+                int i=lord?f:f+Math.Min(f,27)+Math.Clamp(f-159,0,30);
+                original[f]=offsets[i+1]!=offsets[i];
+            }
+            Video=new FilmQueue(lord,original);
         }
         public byte[] Read(int i){
             file.Position=offsets[i];
@@ -69,7 +78,7 @@ internal static class Execution
             file.ReadExactly(buf);
             return buf;
         }
-        public void Dispose()=>file.Dispose();
+        public void Dispose(){Video.Dispose();file.Dispose();}
     }
 
     internal static bool CanForecast;
@@ -144,7 +153,7 @@ internal static class Execution
 #endif
             preparedMedia=new Media(lord);
             prepared=Script("player").Call("new").As<CanvasLayer>();
-            if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),Script(lord?"lord_panel":"panel"),
+            if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),Callable.From<int,Image?>(preparedMedia.Video.Frame),Script(lord?"lord_panel":"panel"),
                 Script("gaze"),Text(lord?"lord_card.gdshader":"foil.gdshader"),
                 Text(lord?"lord_projection.gdshader":"projection.gdshader"),
                 Script("departure"),Text("fold.gdshader"),Audio(lord?"dawn":"sky"),Audio("return"),lord).AsBool())

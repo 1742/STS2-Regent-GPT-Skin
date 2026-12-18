@@ -1,20 +1,33 @@
 diff --git a/mod/BattleEffects.cs b/mod/BattleEffects.cs
 --- a/mod/BattleEffects.cs
 +++ b/mod/BattleEffects.cs
-@@ -158 +157,0 @@
+@@ -158,2 +158 @@
 -                            if(clip=="skill" || (!effectsEnabled && clip=="attack")){motions.Commit(card);return;}
-@@ -164,5 +163,2 @@
+-                            if(!effectsEnabled){motions.Play(clip);return;}
++                            if(!effectsEnabled){motions.Play(clip,false);return;}
+@@ -163,6 +162,4 @@
 -                            if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
 -                            {
 -                                if(clip=="attack")motions.Commit(card);
--                                else motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
+-                                else motions.Play(clip);
 -                            }
+-                            if(card is Supermassive)Mass.Start(this,play.CardPlay);
++                            bool star=card is Stardust or LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
 +                            if(card is StrikeRegent regent && SkinSettings.Alternate && !play.CardPlay.IsAutoPlay)motions.Commit(regent);else if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
 +                                motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
-@@ -436 +432 @@
++                            if(card is Supermassive && Mass.Start(this,play.CardPlay))motions.MassWindup(Mass.Windup);
+@@ -174,0 +172,2 @@
++                if(latest is CardPlayFinishedEntry dustEnd && dustEnd.CardPlay.Card is Stardust && dustEnd.CardPlay==lastPlay?.CardPlay)
++                    motions.ReleaseDust();
+@@ -200 +199 @@
+-                        motions.Play("guard");
++                        motions.Play("guard",false);
+@@ -351,0 +351 @@
++                        if(play.Card is CelestialMight)host.motions.SustainVolley();
+@@ -432 +432 @@
 -        motions.Impact();
 +        motions.Clear();
-@@ -510,6 +506,2 @@
+@@ -506,6 +506,2 @@
 -        if(death==null){
 -            float dt=(float)layer.GetProcessDeltaTime();
 -            motions.Step(dt,Rate);
@@ -26,12 +39,110 @@ diff --git a/mod/BattleEffects.cs b/mod/BattleEffects.cs
 diff --git a/mod/Motions.cs b/mod/Motions.cs
 --- a/mod/Motions.cs
 +++ b/mod/Motions.cs
-@@ -181 +181 @@
+@@ -36 +36 @@
+-        foreach(var name in new[]{"orb","guard","power","powerBody","command","dispatch","sweep","death"})
++        foreach(var name in new[]{"orb","attack","guard","skill","power","powerBody","command","dispatch","sweep","death"})
+@@ -62 +62,4 @@
+-    private float clock,age;
++    private float clock,age,volleyHold,drillHold;
++    private bool quickStrike,continuous;
++    private float massWindup;
++    internal void MassWindup(float duration)=>massWindup=duration;
+@@ -89,0 +93,5 @@
++    // Track 0 keeps its phase throughout the volley. Track 1 changes only
++    // the casting arm and hand. Hurt and blink overrides own tracks 2 and 3.
++    private GodotObject? grip;
++    private float gripLife,release;
++    private Color gripTint;
+@@ -90,0 +99,49 @@
++    internal void HoldDust(bool repeat){
++        if(current!="attack")return;
++        if(!repeat){
++            HoldDrill();
++            // Hidden Spine sprites skip skeleton updates. Keep it processing
++            // transparently until the first live frame is ready.
++            gripTint=body.Modulate;
++            body.Modulate=new Color(gripTint,0);body.Show();
++            // Prime behind the opaque attack pose. v028 frame 33 samples
++            // idle at 9.46 s. Align once, then let the rig run continuously.
++            var state=State;
++            state.Call("get_current",0).AsGodotObject().Call("set_track_time",9.10f);
++            state.Call("set_animation","dust_grip",true,1);
++            grip=state.Call("get_current",1).AsGodotObject();
++            grip.Call("set_mix_duration",0f);
++            grip.Call("set_track_time",9.10f);
++            return;
++        }
++        if(grip==null)return;
++        gripLife=.85f;release=0;
++        liveGrip=true;
++        action.Hide();body.Modulate=gripTint;
++    }
++    private bool liveGrip;
++    internal void ReleaseDust(){
++        gripLife=0;HoldDrill(false);
++        if(!liveGrip)ResetGrip();
++    }
++    private void ResetGrip(){
++        if(grip!=null){
++            State.Call("clear_track",1);
++            if(!liveGrip){body.Hide();body.Modulate=gripTint;}
++        }
++        grip=null;liveGrip=false;orb.Modulate=Colors.White;
++    }
++    private void StepGrip(float dt){
++        gripLife=Math.Max(0,gripLife-dt);
++        if(gripLife>0)return;
++        release+=dt;
++        if(grip!=null){
++            grip.Call("set_alpha",1-Mathf.SmoothStep(0,.34f,release));
++            if(release>=.29f){State.Call("clear_track",1);grip=null;}
++        }
++        if(release>.32f){
++            orb.Show();Show(orb,"orb",clock);
++            orb.Modulate=new Color(1,1,1,Ramp(release,.32f,.54f));
++        }
++        if(release>=.54f)Clear();
++    }
+@@ -91,0 +149 @@
++        ResetGrip();
+@@ -94,2 +152,3 @@
+-    internal void Play(string name){
+-        ResetAim();current=name;age=0;
++    internal void Play(string name,bool strike,bool shower=false){
++        ResetAim();ResetGrip();drillHold=volleyHold=0;continuous=shower;
++        massWindup=0;current=name;age=0;quickStrike=strike;
+@@ -98,0 +158,3 @@
++    // Renew on actual shots. Interrupted volleys naturally release the pose.
++    internal void HoldDrill(bool active=true){if(current=="attack")drillHold=active?.85f:0;}
++    internal void SustainVolley(){if(current=="attack")volleyHold=.48f;}
+@@ -102,2 +164,6 @@
+-        if(current!=null){
+-            age+=delta*rate;
++        if(liveGrip)StepGrip(delta*rate);
++        else if(current!=null){
++            float dt=delta*rate;
++            age+=age>=.26f&&volleyHold>0 ? dt*.12f : dt;
++            if(drillHold>0){age=Math.Min(age,.30f);drillHold-=dt;}
++            volleyHold=Math.Max(0,volleyHold-dt);
+@@ -106 +172,10 @@
 -            if(time>=Duration(current)){
++            if(massWindup>0){
++                float q=age/massWindup;
++                float frame=11*Ramp(q,0,.256f)+6*Ramp(q,.256f,.756f)+9*Ramp(q,.756f,1)+Math.Max(0,age-massWindup-.055f)*62;
++                time=(frame+.5f)/50;
++            }else if(quickStrike){
++                float t=continuous?age*1000:StrikeClock(age*1000);
++                float frame=10*Ramp(t,0,15)+8*Ramp(t,15,45)+7*Ramp(t,45,70)+7*Ramp(t,70,270)+Math.Max(0,t-270)/20;
++                time=(frame+.5f)/50;
++            }
 +            if(firing && age<1.2f){Fire(StrikeClock(age*1000));return;}if(firing||time>=Duration(current)){
-@@ -201 +201 @@
--    internal Sprite2D? StrikePose=>DisplayStrike||!liveGrip&&quickStrike&&current=="attack"?action:null;
+@@ -126 +201 @@
+-    internal Sprite2D? StrikePose=>DisplayStrike?action:null;
 +    internal Sprite2D? StrikePose=>!liveGrip&&quickStrike&&current=="attack"?action:null;
+@@ -128 +203 @@
+-        ResetAim();current=null;action.Hide();body.Hide();orb.Hide();
++        ResetAim();ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
 diff --git a/mod/CometEffect.cs b/mod/CometEffect.cs
 --- a/mod/CometEffect.cs
 +++ b/mod/CometEffect.cs
@@ -44,6 +155,26 @@ diff --git a/mod/Meteor.cs b/mod/Meteor.cs
 @@ -156 +156 @@
 -            rim.Modulate=new Color(1,.82f,.64f,(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash));
 +            rim.Modulate=new Color(1,.82f,.64f,.29f*(.36f*travel+.64f*flash));
+diff --git a/mod/Dust.cs b/mod/Dust.cs
+--- a/mod/Dust.cs
++++ b/mod/Dust.cs
+@@ -18,0 +19 @@
++                host.motions.HoldDust(index>0);
+diff --git a/mod/Lance.cs b/mod/Lance.cs
+--- a/mod/Lance.cs
++++ b/mod/Lance.cs
+@@ -113,0 +114 @@
++            if(multi)host.motions.HoldDrill();
+@@ -122 +123 @@
+-            else times[hits%times.Length]=age;
++            else{times[hits%times.Length]=age;host.motions.HoldDrill();}
+@@ -125,0 +127 @@
++            if(multi)host.motions.HoldDrill(false);
+diff --git a/mod/Pulse.cs b/mod/Pulse.cs
+--- a/mod/Pulse.cs
++++ b/mod/Pulse.cs
+@@ -152,0 +153 @@
++            if(Play.Card is AstralPulse or Radiate)host.motions.SustainVolley();
 diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
 --- a/tools/game/CombatTest.cs
 +++ b/tools/game/CombatTest.cs
@@ -60,8 +191,25 @@ diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
 @@ -88 +97 @@
 -                SkinSettings.Set("alternateOutfit",true);SkinSettings.Save();
 +                SkinSettings.Set("alternateOutfit",true);
+@@ -727 +736 @@
+-                    foreach(var clip in new[]{"power","guard"}){
++                    foreach(var clip in new[]{"attack","guard"}){
+@@ -735 +744 @@
+-                        for(int i=0;i<(clip=="power"?100:40);i++){
++                        for(int i=0;i<(clip=="attack"?100:40);i++){
+@@ -897 +906 @@
+-                    for(int i=0;i<5000&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
++                    for(int i=0;i<500&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
+@@ -899,2 +908,2 @@
+-                    if(Movie()==null || show.Get("current").AsInt32()<f)throw new Exception("Film ended or stalled at "+f);
+-                    if(!record && proof!="profile" && proof!="auto")Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
++                    if(Movie()==null)throw new Exception("Film ended at "+f);
++                    if(!record && proof!="profile")Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
+@@ -918 +927 @@
+-                    await Wait(.45);if(!record && proof!="profile" && proof!="auto")Shot("inspect");
++                    await Wait(.45);if(!record && proof!="profile")Shot("inspect");
 @@ -990 +999 @@
--            var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
+-            int strikes=0;
 +            if(meteorTest)MockMouseZone();var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
 @@ -997 +1006,27 @@
 -                if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
@@ -92,6 +240,44 @@ diff --git a/tools/game/CombatTest.cs b/tools/game/CombatTest.cs
 +                    if(!other){await Drag(true,true);await Drag(true);}
 +                    await Drag(false);
 +                }else if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
-@@ -1944 +1979 @@
+@@ -1344 +1379 @@
+-                        int beforeStrikes=strikes;
++                        gripSamples.Clear();
+@@ -1356,2 +1391,6 @@
+-                        if(stars==50 && strikes-beforeStrikes!=1)
+-                            throw new Exception("Expected one real-time strike for fifty shots");
++                        if(stars==50){
++                            var ranges=new Func<(float Chest,float Hair,float Hem,float Tail),float>[]{
++                                s=>s.Chest,s=>s.Hair,s=>s.Hem,s=>s.Tail};
++                            if(gripSamples.Count<2||ranges.Any(axis=>gripSamples.Max(axis)-gripSamples.Min(axis)<1))
++                                throw new Exception("Frozen Stardust grip");
++                        }
+@@ -1915,3 +1954 @@
+-                // Skills commit before the VFX event log. Require the visible v080 pose as well.
+-                if(!seen.SequenceEqual(expected.Where(n=>n!="skill"))||expected.Any(n=>!shown.Contains(n)))
+-                    throw new Exception($"Motion mismatch events={string.Join(",",seen)} shown={string.Join(",",shown)}");
++                if(!seen.SequenceEqual(expected)||expected.Any(n=>!shown.Contains(n)))throw new Exception("Motion mismatch "+string.Join(",",seen));
+@@ -1930,0 +1968,2 @@
++            using var bones=dustTest?new StreamWriter(Path.Combine(path,"grip.csv")):null;
++            bones?.WriteLine("time,chestY,hairX,hemX,tailX,handY");
+@@ -1940 +1979 @@
 -                if(t<frame/40.0)continue;
 +                t=frame/60.0;
+@@ -1949,8 +1988,6 @@
+-                else if(action.Visible){
+-                    clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();
+-                    if(clip is "strike" or "skill"){
+-                        if(action.GetMeta("orbit_actor").AsInt32()!=(clip=="strike"?69:80))
+-                            throw new Exception("Wrong real-time actor for "+clip);
+-                        if(clip=="strike" && previousClip!="strike")strikes++;
+-                    }
+-                    shown.Add(clip=="strike"?"attack":clip);
++                else if(action.Visible){clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();shown.Add(clip);}
++                else if(dustTest&&state.Call("get_num_tracks").AsInt32()>1&&state.Call("get_current",1).AsGodotObject()!=null){
++                    clip="dust_grip";
++                    if(!body.Visible)throw new Exception("Hidden live grip");
++                    gripSamples.Add((Axis("chest","y"),Axis("hair4","x"),Axis("hem","x"),Axis("tail4","x")));
++                    bones!.WriteLine(FormattableString.Invariant($"{t:F4},{Axis("chest","y")},{Axis("hair4","x")},{Axis("hem","x")},{Axis("tail4","x")},{Axis("far_hand","y")}"));
+@@ -1960 +1997 @@
+-                    "guard"=>10.08f,"power" or "powerBody"=>10.78f,
++                    "attack" or "skill"=>10.18f,"guard"=>10.08f,"power" or "powerBody"=>10.78f,

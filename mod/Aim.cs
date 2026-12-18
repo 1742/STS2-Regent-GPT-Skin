@@ -137,10 +137,9 @@ internal sealed partial class Motions {
         ReleaseCard(card);
     }
     void ReleaseCard(CardModel card){
-        if(actor==null){Play(Select(card)!,card is StrikeRegent);return;}
         if(current!=null)Clear();
         Begin(card);
-        actor.Fire();
+        actor!.Fire();
         if(selected==card){selected=null;dragging=null;queued=0;}
     }
 }

@@ -2,7 +2,7 @@
 
 [项目入口](../../README.md) · [当前清单](../../assets/catalog.json) · [核对工具](../../tools/inventory/) · [游戏接入](game.md)
 
-项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../mod/GPTRegent.json) 决定。当前 0.2.69 的选版入口为 `catalog.json` 的 `current`。`permanent` 单列 Lord v156，原始登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
+项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../mod/GPTRegent.json) 决定。当前 0.2.70 的选版入口为 `catalog.json` 的 `current`。`permanent` 单列 Lord v156，原始登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
 ## 找到制作资产
 
@@ -42,7 +42,7 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 
 ## 从备份恢复
 
-本机 [0.2.69 清单快照](../../backups/0.2.69/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
+本机 [0.2.70 清单快照](../../backups/0.2.70/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
 
 ```powershell
 & $py -B tools/inventory/restore.py build/restored
@@ -93,18 +93,22 @@ if ($LASTEXITCODE) { throw 'Lord 复剪失败' }
 if ($LASTEXITCODE) { throw '人物重建失败' }
 & $py -B tools/inventory/verify-ui.py
 if ($LASTEXITCODE) { throw '界面重建失败' }
-& $py -B tools/inventory/check.py --stage verify069
+& $py -B tools/inventory/check.py --stage rebuild070
 if ($LASTEXITCODE) { throw '资产校验失败' }
-Push-Location build/verify069
+Push-Location build/rebuild070
 try {
     ./tools/game/build.ps1 -ExecutionPython $py
 } finally { Pop-Location }
-./tools/inventory/compare.ps1 -Rebuilt build/verify069/.godot/game-build/skin/GPTRegent
+./tools/inventory/compare.ps1 -Rebuilt build/rebuild070/.godot/game-build/skin/GPTRegent
 ```
 
 使用 PowerShell 7 运行比较工具。它从普通包读取 JSON、DLL 和 Godot 4.5 PCK，核对 JSON 摘要、DLL 内嵌资源和方法体，以及每项 PCK 资源的路径和摘要。PCK 的文件排列与对齐、DLL 中的 Git 提交号等会影响整体摘要。保留原发布 ZIP 作为安装依据。
 
-## 0.2.69 验收
+## 0.2.70 验收
+
+[处决导出](../execution/review.md#打包前核对)保留两套完整流供复剪核对，打包时仅嵌入稀疏索引、四段 H.264 和对应音轨。四段视频依次为 Astra 207 + 54 帧、Lord 410 + 168 帧。43 帧使用原图插回。两套动作索引应排除 attack 和 skill，白龙迫降的施法帧仍在特效内。旧动作配置列入 source，预览工具按需重建。核对专属动作的取帧、节奏、位置和透明边缘。
+
+## 0.2.69 历史验收
 
 运行上面的比较工具，核对发布包清单、DLL 的 246 项嵌入资源和 989 个方法体，以及 PCK 的 2,888 个资源路径和摘要。双套待机与受击、实时攻击与技能、Astra C 专属动作、Lord v333 均随普通构建导出。Astra C 的 alternate/regent-study 贴图在 rooms.ps1 中固定为发布版的 Godot UID，避免新建工程时随机生成不同的导入标识。
 
@@ -126,7 +130,7 @@ try {
 
 ## 保留与清理
 
-- [0.2.69](../../dist/0.2.69/) 为本机普通包，[0.2.68](../../dist/0.2.68/) 供回退，[0.2.61](../../dist/0.2.61/) 对应工坊私密发布。各目录包含原始 ZIP 和 SHA256SUMS.txt，后者同时记录 ZIP 与包内三文件的摘要。
+- [0.2.70](../../dist/0.2.70/) 为当前普通包，[0.2.69](../../dist/0.2.69/) 供回退，[0.2.61](../../dist/0.2.61/) 对应工坊私密发布。各目录包含原始 ZIP 和 SHA256SUMS.txt，后者同时记录 ZIP 与包内三文件的摘要。
 - 旧包的清理范围见本机 [构建文件表](../../backups/0.2.67/old-builds.csv) 和 [旧测试副本中的 Mod](../../backups/0.2.67/test-mod-051.csv)。游戏安装目录和存档独立于这些路径。
 - 人物、特效、卡面和界面的历史素材、演示与旧实机记录见本机 [退役文件表](../../backups/0.2.67/phase2-retired.csv)。表中记录各文件原路径、摘要与可恢复的备份卷。处决的旧源与演示按 [处决退役表](../../backups/0.2.67/phase3-retired.csv) 逐项恢复。v156、依赖的历史对照片和播放器不在退役范围。
 - 迁移素材时，先将选定输入和共享依赖放入新的版本目录，更新脚本、清单和文档。使用独立目录重做并对照。涉及原画、音轨、镜头或合成时，还需验证相应制作流程，保留未验证的原件和指定的永久对照。

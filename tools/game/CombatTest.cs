@@ -724,7 +724,7 @@ internal static class CombatTest
                 foreach(var mode in new[]{"A","B","C"}){
                     body.TextureFilter=mode=="B"?CanvasItem.TextureFilterEnum.Linear:CanvasItem.TextureFilterEnum.LinearWithMipmaps;
                     if(mode=="C")body.Call("set_normal_material",Skin.Detail);
-                    foreach(var clip in new[]{"attack","guard"}){
+                    foreach(var clip in new[]{"power","guard"}){
                         body.Hide();orb.Hide();action.Show();
                         for(int i=10;i>0;i--){
                             await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
@@ -732,7 +732,7 @@ internal static class CombatTest
                             await Capture($"{mode}-{clip}-lead-{10-i:D3}");
                         }
                         action.Hide();body.Show();orb.Show();
-                        for(int i=0;i<(clip=="attack"?100:40);i++){
+                        for(int i=0;i<(clip=="power"?100:40);i++){
                             await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
                             float t=.8f+Motions.Duration(clip)+i*.04f;
                             track.Call("set_track_time",8+t);
@@ -894,10 +894,10 @@ internal static class CombatTest
                 foreach(int f in proof=="impact"?new[]{lord?326:184}:targeted?new[]{5,26,55}:lord?
                     new[]{1,4,6,10,16,30,76,125,189,244,267,302,305,315,320,333,342,374,399,424,465,531}:
                     new[]{3,9,16,31,80,126,159,165,169,174,182,191,201,209,248,265,308}){
-                    for(int i=0;i<500&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
+                    for(int i=0;i<5000&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
                         await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
-                    if(Movie()==null)throw new Exception("Film ended at "+f);
-                    if(!record && proof!="profile")Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
+                    if(Movie()==null || show.Get("current").AsInt32()<f)throw new Exception("Film ended or stalled at "+f);
+                    if(!record && proof!="profile" && proof!="auto")Shot("execution-"+show.Get("current").AsInt32().ToString("000"));
                 }
                 var panel=show.Get("panel").AsGodotObject();
                 if(BattleEffects.Events.Skip(effectsBefore).Any(e=>e.Name.StartsWith("seven ")||e.Name=="launch"||e.Name.StartsWith("play ")||e.Name.Contains("missile")))
@@ -915,7 +915,7 @@ internal static class CombatTest
                 }else{
                     var view=tree.Root.GetVisibleRect().Size;
                     tree.Root.PushInput(new InputEventMouseMotion{Position=view*new Vector2(lord?.156f:.85f,.30f)},true);
-                    await Wait(.45);if(!record && proof!="profile")Shot("inspect");
+                    await Wait(.45);if(!record && proof!="profile" && proof!="auto")Shot("inspect");
                     if(panel.Get("zoom").AsDouble()<.95)throw new Exception("Card did not enlarge");
                     if(score.Playing)throw new Exception("Score replayed on loop");
                     if(proof=="auto"){
@@ -987,7 +987,7 @@ internal static class CombatTest
             bool landingTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANDING")=="1";
             bool rainTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RAIN")=="1";
             bool meteorTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_METEOR")=="1";
-            var gripSamples=new List<(float Chest,float Hair,float Hem,float Tail)>();
+            int strikes=0;
             async Task Play<T>(bool target=false,bool other=false) where T:CardModel {
                 var card=hand.Cards.OfType<T>().First();
                 var victim=target?combat.HittableEnemies.OrderByDescending(c=>c.CurrentHp).Skip(other?1:0).First():null;
@@ -1341,7 +1341,7 @@ internal static class CombatTest
                         if(upgrade)CardCmd.Upgrade(card);
                         var state=player.PlayerCombatState!;
                         int energy=state.Energy,hp=foes.Sum(f=>f.CurrentHp);
-                        gripSamples.Clear();
+                        int beforeStrikes=strikes;
                         int launches=Seen("launch"),hits=Seen("contact"),clean=Seen("cleanup");
                         if(final){
                             if(!card.TryManualPlay(null))throw new Exception("Rejected final Stardust");
@@ -1353,12 +1353,8 @@ internal static class CombatTest
                            layer.FindChild("DustTrail",true,false)!=null||layer.FindChild("DustImpact",true,false)!=null||
                            damage!=(final?hp:stars*(upgrade?7:5))||(!final&&(state.Stars!=0||state.Energy!=energy)))
                             throw new Exception("Stardust count, cost, damage or cleanup");
-                        if(stars==50){
-                            var ranges=new Func<(float Chest,float Hair,float Hem,float Tail),float>[]{
-                                s=>s.Chest,s=>s.Hair,s=>s.Hem,s=>s.Tail};
-                            if(gripSamples.Count<2||ranges.Any(axis=>gripSamples.Max(axis)-gripSamples.Min(axis)<1))
-                                throw new Exception("Frozen Stardust grip");
-                        }
+                        if(stars==50 && strikes-beforeStrikes!=1)
+                            throw new Exception("Expected one real-time strike for fifty shots");
                     }
                     await Cast(0);await Cast(1);await Cast(4,true);await Cast(50);
                     foreach(var foe in foes)await CreatureCmd.SetCurrentHp(foe,1);
@@ -1916,7 +1912,9 @@ internal static class CombatTest
                 await Add<Begone>();await Play<Begone>();
                 await Play<MinionStrike>(true);
                 var seen=BattleEffects.Events.Where(e=>e.Name.StartsWith("play ")).Select(e=>e.Name.Split(' ')[1]);
-                if(!seen.SequenceEqual(expected)||expected.Any(n=>!shown.Contains(n)))throw new Exception("Motion mismatch "+string.Join(",",seen));
+                // Skills commit before the VFX event log. Require the visible v080 pose as well.
+                if(!seen.SequenceEqual(expected.Where(n=>n!="skill"))||expected.Any(n=>!shown.Contains(n)))
+                    throw new Exception($"Motion mismatch events={string.Join(",",seen)} shown={string.Join(",",shown)}");
                 GD.Print("[test] cards passed, preparing natural enemy turn");
                 await Damage(hero.CurrentHp+hero.Block-1);await Wait(1);
                 if(hero.CurrentHp!=1)throw new Exception("Death setup");
@@ -1930,8 +1928,6 @@ internal static class CombatTest
             using var csv=new StreamWriter(Path.Combine(path,"motions.csv"));
             csv.WriteLine("time,hp,block,clip,frame,orbX,orbY");
             var start=Time.GetTicksMsec();
-            using var bones=dustTest?new StreamWriter(Path.Combine(path,"grip.csv")):null;
-            bones?.WriteLine("time,chestY,hairX,hemX,tailX,handY");
             var skeleton=body.Call("get_skeleton").AsGodotObject();
             float Axis(string bone,string axis)=>skeleton.Call("find_bone",bone).AsGodotObject().Call("get_world_"+axis).AsSingle();
             var run=Exercise();
@@ -1950,16 +1946,18 @@ internal static class CombatTest
                     if(layer.FindChild("LandingSky",true,false)!=null)throw new Exception("Unexpected landing night");
                     if(index>=90&&(!body.Visible||!orb.Visible||body.Modulate.A!=1||orb.Modulate.A!=1))
                         throw new Exception("Live idle missing on return");}
-                else if(action.Visible){clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();shown.Add(clip);}
-                else if(dustTest&&state.Call("get_num_tracks").AsInt32()>1&&state.Call("get_current",1).AsGodotObject()!=null){
-                    clip="dust_grip";
-                    if(!body.Visible)throw new Exception("Hidden live grip");
-                    gripSamples.Add((Axis("chest","y"),Axis("hair4","x"),Axis("hem","x"),Axis("tail4","x")));
-                    bones!.WriteLine(FormattableString.Invariant($"{t:F4},{Axis("chest","y")},{Axis("hair4","x")},{Axis("hem","x")},{Axis("tail4","x")},{Axis("far_hand","y")}"));
+                else if(action.Visible){
+                    clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();
+                    if(clip is "strike" or "skill"){
+                        if(action.GetMeta("orbit_actor").AsInt32()!=(clip=="strike"?69:80))
+                            throw new Exception("Wrong real-time actor for "+clip);
+                        if(clip=="strike" && previousClip!="strike")strikes++;
+                    }
+                    shown.Add(clip=="strike"?"attack":clip);
                 }
                 else if(state.Call("get_num_tracks").AsInt32()>2 && state.Call("get_current",2).AsGodotObject()!=null)clip="hurt";
                 float expectedTime=previousClip switch {
-                    "attack" or "skill"=>10.18f,"guard"=>10.08f,"power" or "powerBody"=>10.78f,
+                    "guard"=>10.08f,"power" or "powerBody"=>10.78f,
                     "command"=>9.74f,"dispatch"=>9.40f,"sweep"=>9.46f,_=>0
                 };
                 if(clip=="idle" && expectedTime>0 && action.GetMeta("frame").AsInt32()>=Motions.Duration(previousClip)*50-6){

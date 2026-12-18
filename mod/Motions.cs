@@ -33,7 +33,7 @@ internal sealed partial class Motions
         var pages=new Dictionary<(string,int),ImageTexture>();
         var clips=ReadClips(root);
         if(SkinSettings.Alternate)clips["orb"]=ReadClips("res://gpt_regent/")["orb"];
-        foreach(var name in new[]{"orb","attack","guard","skill","power","powerBody","command","dispatch","sweep","death"})
+        foreach(var name in new[]{"orb","guard","power","powerBody","command","dispatch","sweep","death"})
             if(!clips.ContainsKey(name))throw new IOException("Missing motion "+name);
         foreach(var (folder,page) in clips.Values.SelectMany(c=>c).Select(f=>(f.Root,f.Page)).Distinct()){
             using var stream=Godot.FileAccess.OpenCompressed($"{folder}motion{page}.sheet.bc7",
@@ -59,10 +59,7 @@ internal sealed partial class Motions
     private readonly Node2D body;
     private readonly GodotObject palm;
     private readonly Sprite2D orb,action;
-    private float clock,age,volleyHold,drillHold;
-    private bool quickStrike,continuous;
-    private float massWindup;
-    internal void MassWindup(float duration)=>massWindup=duration;
+    private float clock,age;
     private string? current;
     // v029 aligns the palm rings at frame 20. Match that pose to the sphere peak.
     internal const float GuardPeak=.16f;
@@ -90,94 +87,22 @@ internal sealed partial class Motions
         layer.AddChild(orb);layer.AddChild(action);action.Hide();
         Step(0,0);
     }
-    // Track 0 keeps its phase throughout the volley. Track 1 changes only
-    // the casting arm and hand. Hurt and blink overrides own tracks 2 and 3.
-    private GodotObject? grip;
-    private float gripLife,release;
-    private Color gripTint;
     private GodotObject State=>body.Call("get_animation_state").AsGodotObject();
-    internal void HoldDust(bool repeat){
-        if(current!="attack")return;
-        if(!repeat){
-            HoldDrill();
-            // Hidden Spine sprites skip skeleton updates. Keep it processing
-            // transparently until the first live frame is ready.
-            gripTint=body.Modulate;
-            body.Modulate=new Color(gripTint,0);body.Show();
-            // Prime behind the opaque attack pose. v028 frame 33 samples
-            // idle at 9.46 s. Align once, then let the rig run continuously.
-            var state=State;
-            state.Call("get_current",0).AsGodotObject().Call("set_track_time",9.10f);
-            state.Call("set_animation","dust_grip",true,1);
-            grip=state.Call("get_current",1).AsGodotObject();
-            grip.Call("set_mix_duration",0f);
-            grip.Call("set_track_time",9.10f);
-            return;
-        }
-        if(grip==null)return;
-        gripLife=.85f;release=0;
-        liveGrip=true;
-        action.Hide();body.Modulate=gripTint;
-    }
-    private bool liveGrip;
-    internal void ReleaseDust(){
-        gripLife=0;HoldDrill(false);
-        if(!liveGrip)ResetGrip();
-    }
-    private void ResetGrip(){
-        if(grip!=null){
-            State.Call("clear_track",1);
-            if(!liveGrip){body.Hide();body.Modulate=gripTint;}
-        }
-        grip=null;liveGrip=false;orb.Modulate=Colors.White;
-    }
-    private void StepGrip(float dt){
-        gripLife=Math.Max(0,gripLife-dt);
-        if(gripLife>0)return;
-        release+=dt;
-        if(grip!=null){
-            grip.Call("set_alpha",1-Mathf.SmoothStep(0,.34f,release));
-            if(release>=.29f){State.Call("clear_track",1);grip=null;}
-        }
-        if(release>.32f){
-            orb.Show();Show(orb,"orb",clock);
-            orb.Modulate=new Color(1,1,1,Ramp(release,.32f,.54f));
-        }
-        if(release>=.54f)Clear();
-    }
     internal void Clear(){
-        ResetGrip();
         ResetAim();current=null;action.Hide();body.Show();orb.Show();
     }
-    internal void Play(string name,bool strike,bool shower=false){
-        ResetAim();ResetGrip();drillHold=volleyHold=0;continuous=shower;
-        massWindup=0;current=name;age=0;quickStrike=strike;
+    internal void Play(string name){
+        ResetAim();current=name;age=0;
         action.SetMeta("clip",name);Show(action,name,0);
         body.Hide();orb.Hide();action.Show();
     }
-    // Renew on actual shots. Interrupted volleys naturally release the pose.
-    internal void HoldDrill(bool active=true){if(current=="attack")drillHold=active?.85f:0;}
-    internal void SustainVolley(){if(current=="attack")volleyHold=.48f;}
     internal void Step(float delta,float rate){
         bool resumed=false;
         clock=(clock+delta)%Duration("orb");
-        if(liveGrip)StepGrip(delta*rate);
-        else if(current!=null){
-            float dt=delta*rate;
-            age+=age>=.26f&&volleyHold>0 ? dt*.12f : dt;
-            if(drillHold>0){age=Math.Min(age,.30f);drillHold-=dt;}
-            volleyHold=Math.Max(0,volleyHold-dt);
+        if(current!=null){
+            age+=delta*rate;
             float time=age;
             if(current=="guard")time=.40f*Ramp(age,0,GuardPeak)+Math.Max(0,age-GuardPeak);
-            if(massWindup>0){
-                float q=age/massWindup;
-                float frame=11*Ramp(q,0,.256f)+6*Ramp(q,.256f,.756f)+9*Ramp(q,.756f,1)+Math.Max(0,age-massWindup-.055f)*62;
-                time=(frame+.5f)/50;
-            }else if(quickStrike){
-                float t=continuous?age*1000:StrikeClock(age*1000);
-                float frame=10*Ramp(t,0,15)+8*Ramp(t,15,45)+7*Ramp(t,45,70)+7*Ramp(t,70,270)+Math.Max(0,t-270)/20;
-                time=(frame+.5f)/50;
-            }
             if(time>=Duration(current)){
                 // First source frame in tools/game/motions.mjs. The renders
                 // and the orb loop both sample idle starting at eight seconds.
@@ -198,9 +123,9 @@ internal sealed partial class Motions
     }
     internal static float Ramp(float t,float a,float b)=>Math.Clamp((t-a)/(b-a),0,1);
     internal static float StrikeClock(float t)=>t-Math.Clamp(t-280,0,62)*(1-Ramp(t,342,720));
-    internal Sprite2D? StrikePose=>DisplayStrike||!liveGrip&&quickStrike&&current=="attack"?action:null;
+    internal Sprite2D? StrikePose=>DisplayStrike?action:null;
     internal Sprite2D StartDeath(Node2D layer){
-        ResetAim();ResetGrip();current=null;action.Hide();body.Hide();orb.Hide();
+        ResetAim();current=null;action.Hide();body.Hide();orb.Hide();
         return CreateDeath(layer);
     }
     internal static Sprite2D CreateDeath(Node2D layer){

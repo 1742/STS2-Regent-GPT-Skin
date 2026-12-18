@@ -156,25 +156,22 @@ internal sealed partial class BattleEffects
                             transformed?.Release();
                             var card=play.CardPlay.Card;
                             if(clip=="skill" || (!effectsEnabled && clip=="attack")){motions.Commit(card);return;}
-                            if(!effectsEnabled){motions.Play(clip,false);return;}
+                            if(!effectsEnabled){motions.Play(clip);return;}
                             if(clip=="power"&&wings?.Cast(card is VoidForm)==true)clip="powerBody";
                             bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                             if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
-                            bool star=card is Stardust or LunarBlast or SevenStars or CrescentSpear or HeavenlyDrill or WroughtInWar or BeatIntoShape or HeirloomHammer or AstralPulse or DyingStar or Radiate or PhotonCut or GammaBlast or ShiningStrike or SolarStrike or MakeItSo or GuidingStar or CelestialMight;
                             if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
                             {
                                 if(clip=="attack")motions.Commit(card);
-                                else motions.Play(clip,star||card is Bombardment or StrikeRegent or FallingStar or CollisionCourse or MeteorShower,star||card is MeteorShower);
+                                else motions.Play(clip);
                             }
-                            if(card is Supermassive && Mass.Start(this,play.CardPlay))motions.MassWindup(Mass.Windup);
+                            if(card is Supermassive)Mass.Start(this,play.CardPlay);
                             Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                         }
                     }
                     if(!effectsEnabled || !Execution.TakePlay(play.CardPlay,StartVisuals))StartVisuals();
                 }
                 if(latest is CardPlayFinishedEntry finished)Execution.Finished(finished.CardPlay);
-                if(latest is CardPlayFinishedEntry dustEnd && dustEnd.CardPlay.Card is Stardust && dustEnd.CardPlay==lastPlay?.CardPlay)
-                    motions.ReleaseDust();
                 if(latest is CardPlayFinishedEntry lunarEnd && lunarEnd.CardPlay.Card is LunarBlast)
                     foreach(var fx in playing.OfType<Lunar>())if(fx.Play==lunarEnd.CardPlay)fx.Finish();
                 if(latest is CardPlayFinishedEntry ended && ended.CardPlay.Card is SevenStars)
@@ -200,7 +197,7 @@ internal sealed partial class BattleEffects
                     if(manual){
                         pendingGuard=null;
                         transformed?.Release();
-                        motions.Play("guard",false);
+                        motions.Play("guard");
                         Trace("play guard "+block.CardPlay!.Card.GetType().Name);
                     }
                     if(!effectsEnabled)return;
@@ -352,7 +349,6 @@ internal sealed partial class BattleEffects
                             volley=new Starlight(host);
                             host.playing.Add(volley);
                         }
-                        if(play.Card is CelestialMight)host.motions.SustainVolley();
                         volley.Launch(node);
                     }catch(Exception e){GD.PushError("[GPTRegent] star launch ",e);}
                     return null;

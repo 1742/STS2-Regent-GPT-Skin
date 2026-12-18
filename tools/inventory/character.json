@@ -1,5 +1,5 @@
 {
-  "version": "0.2.69",
+  "version": "0.2.70",
   "groups": [
     {
       "id": "character.shared",
@@ -151,11 +151,10 @@
     },
     {
       "id": "character.motion.attack",
-      "build": [
-        "assets/character/lord/motions/attack/v028/config/clip.json",
-        "assets/character/astra/motions/attack/v043/config/clip.json"
-      ],
+      "build": [],
       "source": [
+        "assets/character/lord/motions/attack/v028/config/clip.json",
+        "assets/character/astra/motions/attack/v043/config/clip.json",
         "assets/character/astra/motions/attack/v043/export/*.zip"
       ],
       "tools": [
@@ -169,11 +168,11 @@
         "design/character/lord/attack.mp4",
         "design/character/astra/attack.mp4"
       ],
-      "selected": {
+      "legacy": {
         "lord": "v028",
         "astra": "v043"
       },
-      "notes": "动作从骨架和脚本生成，预览视频不参与打包。"
+      "notes": "旧通用序列仅保留复剪资料。游戏使用 character.current 实时动作。迫降施法仍单独使用 v043 渲染器。"
     },
     {
       "id": "character.motion.guard",
@@ -203,11 +202,10 @@
     },
     {
       "id": "character.motion.skill",
-      "build": [
-        "assets/character/lord/motions/skill/v031/config/clip.json",
-        "assets/character/astra/motions/skill/v045/config/clip.json"
-      ],
+      "build": [],
       "source": [
+        "assets/character/lord/motions/skill/v031/config/clip.json",
+        "assets/character/astra/motions/skill/v045/config/clip.json",
         "assets/character/astra/motions/skill/v045/export/*.zip"
       ],
       "tools": [
@@ -221,11 +219,11 @@
         "design/character/lord/skill.mp4",
         "design/character/astra/skill.mp4"
       ],
-      "selected": {
+      "legacy": {
         "lord": "v031",
         "astra": "v045"
       },
-      "notes": "动作从骨架和脚本生成，预览视频不参与打包。"
+      "notes": "旧通用序列仅保留复剪资料。游戏使用 character.current 实时动作。"
     },
     {
       "id": "character.motion.power",

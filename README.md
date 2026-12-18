@@ -21,21 +21,21 @@
 3. 可选装 RitsuLib，在「GPT 储君美化」设置页分别开关卡面、战斗悬停、商店与篝火悬停、战斗特效。本机版另有「自定义战斗界面」和「自定义卡牌框」，两项默认开启。关闭后可分别恢复原版战斗界面和牌框，保留龙娘卡画。[设置与实测](docs/development/game.md#玩家设置)
 4. 在「单人处决」中选「从不」「跟随外观」「执月遮幕」或「碎星开天」。默认跟随外观，沿用旧版「按卡牌」的存档值。固定动画可跨外观播放。最低伤害默认 0，按最后目标扣除格挡后的多段累计伤害计算，包含溢出。
 
-本机已安装 [0.2.69 普通包](dist/0.2.69/GPTRegent-0.2.69.zip)，可用 [0.2.68](dist/0.2.68/GPTRegent-0.2.68.zip) 回退，另保留 [0.2.67](dist/0.2.67/GPTRegent-0.2.67.zip) 和 [0.2.66](dist/0.2.66/GPTRegent-0.2.66.zip)。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[游戏接入](docs/development/game.md) · [联机测试范围](docs/development/game.md#联机待实测)
+当前普通包为 [0.2.70](dist/0.2.70/GPTRegent-0.2.70.zip)。处决需要 Windows x64 的 Media Foundation H.264 解码组件。可用 [0.2.69](dist/0.2.69/GPTRegent-0.2.69.zip) 回退，另保留 [0.2.68](dist/0.2.68/GPTRegent-0.2.68.zip)、[0.2.67](dist/0.2.67/GPTRegent-0.2.67.zip) 和 [0.2.66](dist/0.2.66/GPTRegent-0.2.66.zip)。工坊私密版仍为 **0.2.61**，清单最低游戏版本为 `0.114.0`，`0.115.0` 有单人离线回归记录。联机特效归属仍待完整验证，多名储君同场时可能串特效。[游戏接入](docs/development/game.md) · [联机测试范围](docs/development/game.md#联机待实测)
 
-**默认构建为 0.2.69。** 在仓库根目录运行 `./tools/game/build.ps1`，普通包输出至 `.godot/game-build/skin/GPTRegent/`。构建使用 Lord 与 Astra C 的定稿动作和 Lord《碎星开天》v333，无需上次的临时构建目录。[安装文件摘要](dist/0.2.69/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
+**默认构建为 0.2.70。** 在仓库根目录运行 `./tools/game/build.ps1`，普通包输出至 `.godot/game-build/skin/GPTRegent/`。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，保留 43 张原始接触帧、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.70/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
 
-离线档 40004 使用同一资源包和独立测试 DLL 验证双套受击、技能取消、手动与自动拨轮、技能接普攻、Lord 撤手后防御和处决跳过、结算卡放大、回星与奖励。[完整播放帧记录](build/local069/.godot/game-build/run-20261218-123517/draws.csv) 覆盖游戏帧 247–282 的全部 36 帧白柱改动，至第 542 帧退场。
+0.2.69 的离线档 40004 使用同一资源包和独立测试 DLL 验证双套受击、技能取消、手动与自动拨轮、技能接普攻、Lord 撤手后防御和处决跳过、结算卡放大、回星与奖励。[完整播放帧记录](build/local069/.godot/game-build/run-20261218-123517/draws.csv) 覆盖游戏帧 247–282 的全部 36 帧白柱改动，至第 542 帧退场。
 
 ## 开发者入口
 
 **龙娘双语文案已接入本机版。** 两套外观共用[选人介绍与事件](docs/localization/README.md)和[九位先古之民的 34 条对白](docs/localization/ancients.md)。催回合保留「有这时间不如多做两道题」，历史线沿用原文。此次改写已收录到本机 0.2.68 普通包。
 
-**《碎星开天》v333。** 白柱落下和命中时，背景不再向落点收缩或向外扭曲，保留镜头震动和水面倒影。[完整影片](assets/execution/lord/v333/final/film.mp4) · [白柱选段](assets/execution/lord/v333/column.mp4) · [复剪方法](docs/execution/lord-rebuild.md#v333-白柱)。本机 0.2.69 已使用 v333。
+**《碎星开天》v333。** 白柱落下和命中时，背景不再向落点收缩或向外扭曲，保留镜头震动和水面倒影。[完整影片](assets/execution/lord/v333/final/film.mp4) · [白柱选段](assets/execution/lord/v333/column.mp4) · [复剪方法](docs/execution/lord-rebuild.md#v333-白柱)。自 0.2.69 起使用 v333。
 
 **[人物与动作](design/character/index.html)**　Lord 黑白原装与 Astra C 紫白礼装并排展示十种战斗动作，可切换 0.2.67 对照。待机时双脚站稳，重心随呼吸转移，裙摆错开跟随。受击屈膝后撤并抬尾，完全格挡不触发。通用攻击「叠轨敕落」保持低尾，每张牌落掌一次。通用技能「拨轮」支持手动、自动和关闭特效。专属动作单独分派。
 
-[人物定稿清单](tools/inventory/character.json) · [动作与分派](docs/character/motion.md) · [素材重建与隔离测试](tools/orbits/README.md) · [商店与篝火](docs/character/rooms.md)。本机 0.2.69 已接入两套定稿，通用攻击使用 v069 第 27 轮，通用技能使用 v080。
+[人物定稿清单](tools/inventory/character.json) · [动作与分派](docs/character/motion.md) · [素材重建与隔离测试](tools/orbits/README.md) · [商店与篝火](docs/character/rooms.md)。自 0.2.69 起使用两套定稿，通用攻击使用 v069 第 27 轮，通用技能使用 v080。
 
 **商店、篝火与战斗共用 A2 框和气泡动画。** 悬停角色 200 毫秒后，插画从左下四芒星展开，移开后淡出。房间内轮播四张 v009 日常插画和四张 v005 梗图。[实机截图](design/expressions/daily/a2-live.png) · [八张插画与入场预览](design/expressions/daily/index.html)
 

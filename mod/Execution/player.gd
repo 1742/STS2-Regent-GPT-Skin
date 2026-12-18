@@ -5,6 +5,7 @@ const FPS := 24
 var lord := false
 var poster_start := CODA
 var stream: Callable
+var video: Callable
 var panel
 var gaze
 var picture := Sprite2D.new()
@@ -24,13 +25,16 @@ var parts: Array
 
 # Each worker owns its Images. Textures and scene nodes stay on the render client.
 class Frame:
-	var art := Image.new()
+	var art: Image
 	var plate: Image
 	var task: int
 	var ok := false
 
 	func decode(jpeg: PackedByteArray, coords: PackedByteArray):
-		if art.load_jpg_from_buffer(jpeg) != OK: return
+		if not jpeg.is_empty():
+			art = Image.new()
+			if art.load_jpg_from_buffer(jpeg) != OK: return
+			art.convert(Image.FORMAT_RGBA8)
 		if not coords.is_empty():
 			plate = Image.new()
 			if plate.load_png_from_buffer(coords) != OK: return
@@ -45,16 +49,24 @@ func request(f: int):
 	var offset := frame+mini(27,frame)+clampi(frame-159,0,30)
 	var coords := PackedByteArray()
 	if lord:
-		offset = f if f < 420 else 420 + (f-420)%168
 		if f < 19: coords = stream.call(588+f)
 		elif f >= 302 and f < 344: coords = stream.call(607+f-302)
 	elif frame<13 or (frame>=159 and frame<189): coords = stream.call(offset+1)
+	# Loop JPEG slots 304 and 319 are reserved for the Astra gaze compositor.
+	var jpeg := PackedByteArray()
+	if lord and f < 420: jpeg = stream.call(f)
+	elif not lord and f < 240: jpeg = stream.call(offset)
 	var item := Frame.new()
 	queue[f] = item
-	item.task = WorkerThreadPool.add_task(item.decode.bind(stream.call(offset),coords))
+	if coords.is_empty() and jpeg.is_empty():
+		item.ok = true
+		item.task = -1
+	else:
+		item.task = WorkerThreadPool.add_task(item.decode.bind(jpeg,coords))
 
 func discard():
-	for item in queue.values(): WorkerThreadPool.wait_for_task_completion(item.task)
+	for item in queue.values():
+		if item.task >= 0: WorkerThreadPool.wait_for_task_completion(item.task)
 	queue.clear()
 
 func _exit_tree():
@@ -66,11 +78,12 @@ func png(n: int, mipmaps := false) -> Image:
 	if mipmaps: im.generate_mipmaps()
 	return im
 
-func prepare(read_frame: Callable, poster: GDScript, eye: GDScript, foil: String, project: String,
+func prepare(read_frame: Callable, movie: Callable, poster: GDScript, eye: GDScript, foil: String, project: String,
 		outro: GDScript, fold: String, main_wav: PackedByteArray, exit_wav: PackedByteArray, daybreak: bool) -> bool:
 	lord = daybreak
 	poster_start = 391 if lord else CODA
 	stream = read_frame
+	video = movie
 	for i in AHEAD: request(i)
 	layer = 115
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -105,9 +118,10 @@ func prepare(read_frame: Callable, poster: GDScript, eye: GDScript, foil: String
 	departure.setup(song,tail,effect)
 	departure.score.bus = &"SFX"
 	departure.answer.bus = &"SFX"
-	return expose(0)
+	return true
 
 func begin(stats: Array, face: Texture2D, english: bool, layers: Array) -> bool:
+	if not expose(0): return false
 	var arena := get_viewport().get_texture().get_image()
 	if arena == null or arena.is_empty(): return false
 	projection.set_shader_parameter("arena",ImageTexture.create_from_image(arena))
@@ -176,14 +190,15 @@ func develop():
 func expose(f: int) -> bool:
 	for n in queue.keys():
 		if n<f:
-			WorkerThreadPool.wait_for_task_completion(queue[n].task)
+			if queue[n].task >= 0: WorkerThreadPool.wait_for_task_completion(queue[n].task)
 			queue.erase(n)
 	for n in range(f,f+AHEAD+1): request(n)
 	var item: Frame = queue[f]
 	queue.erase(f)
-	WorkerThreadPool.wait_for_task_completion(item.task)
+	if item.task >= 0: WorkerThreadPool.wait_for_task_completion(item.task)
 	if not item.ok: return false
-	var im := item.art
+	var im: Image = item.art if item.art != null else video.call(f)
+	if im == null: return false
 	if not lord and f >= CODA and panel.hold_eyes(f-CODA): gaze.apply(im)
 	if film == null:
 		film = ImageTexture.create_from_image(im)

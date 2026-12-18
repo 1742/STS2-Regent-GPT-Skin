@@ -150,7 +150,6 @@ internal sealed partial class BattleEffects
             foreach(var sprite in new[]{dust,sun,flare,tail})host.front.MoveChild(sprite,-1);
             wave.Lens.Position=center;
             waves.Add(wave);
-            if(Play.Card is AstralPulse or Radiate)host.motions.SustainVolley();
             launched++;
             Trace("pulse windup "+launched);
         }

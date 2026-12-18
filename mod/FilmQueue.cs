@@ -1,0 +1,66 @@
+using System.Collections.Concurrent;
+using Godot;
+
+namespace GPTRegent;
+
+// Decode sequentially off the game thread. Keep absolute frame numbers in the
+// queue even when the video repeats, so delayed renders never rewind the UI.
+internal sealed class FilmQueue : IDisposable {
+    private readonly BlockingCollection<byte[]> free=new(7);
+    private readonly BlockingCollection<(int Index,byte[] Data)> ready=new(7);
+    private readonly CancellationTokenSource stop=new();
+    private readonly string name;
+    private readonly int intro,repeat;
+    private Exception? failure;
+    private int disposed;
+    private readonly bool[] original;
+    internal FilmQueue(bool lord,bool[] original){
+        this.original=original;
+        name=lord?"lord":"astra";
+        intro=lord?420:240;
+        repeat=lord?168:54;
+        var thread=new Thread(Produce){Name="GPTRegent H264",IsBackground=true};
+        thread.Start();
+    }
+    private void Produce(){
+        try{
+            var token=stop.Token;
+            for(int i=0;i<7;i++)free.Add(GC.AllocateUninitializedArray<byte>(H264Reader.Bytes),token);
+            int index=0;
+            while(!token.IsCancellationRequested){
+                var section=index==0?"start":"loop";
+                int count=index==0?intro:repeat;
+                var path=$"GPTRegent.Execution.{name}.{section}.mp4";
+                using var stream=typeof(FilmQueue).Assembly.GetManifestResourceStream(path)??throw new IOException(path);
+                using var decoder=new H264Reader(stream);
+                int encoded=0;
+                for(int i=0;i<count;i++){
+                    if(index<intro && original[index]){index++;continue;}
+                    var slot=free.Take(token);
+                    decoder.Read(encoded++,slot);
+                    ready.Add((index++,slot),token);
+                }
+            }
+        }catch(OperationCanceledException) when(stop.IsCancellationRequested){}
+        catch(Exception e){failure=e;}
+        finally{ready.CompleteAdding();}
+    }
+    public Image? Frame(int index){
+        try{
+            while(ready.TryTake(out var next,1500)){
+                try{
+                    if(next.Index<index)continue;
+                    if(next.Index!=index)throw new IOException("Non-monotonic film index");
+                    return Image.CreateFromData(1920,1080,false,Image.Format.Rgba8,next.Data);
+                }finally{free.Add(next.Data);}
+            }
+            throw failure??new TimeoutException("H.264 frame "+index);
+        }catch(Exception e){
+            GD.PushWarning("[GPTRegent] H.264 "+e);
+            return null;
+        }
+    }
+    public void Dispose(){
+        if(Interlocked.Exchange(ref disposed,1)==0)stop.Cancel();
+    }
+}

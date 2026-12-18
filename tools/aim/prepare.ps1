@@ -13,7 +13,7 @@ try {
     if($LASTEXITCODE){throw "Patch failed in $dest"}
     # Share current art and settlement scripts, but omit execution movies in the test DLL.
     $project="$dest/mod/GPTRegent.csproj"
-    $xml=(Get-Content $project | Where-Object {$_ -notmatch 'game-build/execution-media/'}) -join "`n"
+    $xml=(Get-Content $project | Where-Object {$_ -notmatch 'game-build/execution-(media|h264)/'}) -join "`n"
     Set-Content $project ($xml.Replace('../assets/','../../../assets/').Replace('../tools/execution/','../../../tools/execution/'))
     $launcher="$dest/tools/game/smoke.ps1"
     $text=Get-Content -Raw $launcher

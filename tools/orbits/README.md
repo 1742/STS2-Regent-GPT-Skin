@@ -23,4 +23,4 @@ Astra C 战斗底图见 [style-c](../../assets/character/astra/battle/style-c/so
 
 `Motions.Select(card) == "skill"` 使用 v080「拨轮」，在战斗特效开关前分派。手动持牌架环，松手拨动，取消回位。自动出牌直接拨动。连续拖牌从当前姿势过渡，保留星环转速。防御、号令等仍走独立动作。[手动与自动](../../design/character/current/wheel.mp4) · [连续出牌](../../design/character/current/chain.mp4)
 
-0.2.69 普通包从 [mod/Aim.cs](../../mod/Aim.cs) 接入两套动作。本目录的 Aim.cs 仅供试演。未覆盖真实联机、右侧站位和所有异种卡牌的连续排队。
+自 0.2.69 起，普通包从 [mod/Aim.cs](../../mod/Aim.cs) 接入两套动作。本目录的 Aim.cs 仅供试演。未覆盖真实联机、右侧站位和所有异种卡牌的连续排队。

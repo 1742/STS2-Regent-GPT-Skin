@@ -1,5 +1,5 @@
 {
-  "version": "0.2.69",
+  "version": "0.2.70",
   "groups": [
     {
       "id": "vfx.shared",
@@ -15,6 +15,7 @@
         "mod/CrushEffect.cs",
         "mod/DyingStarEffect.cs",
         "tools/vfx/shared/arena.mjs",
+        "tools/vfx/shared/legacy.mjs",
         "tools/vfx/preview.mjs"
       ],
       "preview": [
