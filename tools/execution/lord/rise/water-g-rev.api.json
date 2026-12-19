@@ -1,0 +1,156 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "water-idle.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "air.png"
+    }
+  },
+  "4": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "5": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1
+    }
+  },
+  "6": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "7": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "6",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ],
+      "prompt": "A single continuous hand-drawn 2D Japanese anime shot. Keep the exact graphic cel art of the two key drawings from start to finish: flat matte blocks of black, ivory and pale lilac, precise thin ink edges, simple two-tone shadow shapes, delicate facial lines. Constant colors and luminance on her face and costume as in the drawings. A quiet young adult dragon woman floats DOWN feet first from high in the indigo sky to the surface of a still midnight lake.\nOne graceful arcing camera move. Immediately TRACK BACK, arc LEFT around her and tilt down with her descent, keeping her full figure in view from horns to boots as she gets gradually smaller. Begin with the nearly frontal view. Orbit steadily through a three-quarter view to a right-facing side view, ending in a wide shot with the woman standing at the left quarter of the frame. Her body faces a single fixed direction in the world. Only the viewpoint changes. The near horn overlaps the far horn progressively as the far shoulder and hip recede in unison. Everything behind her sweeps LEFT: the stars drift a little, layers of low clouds slide left faster, the closest horizontal strokes of water skim left fastest. The cloud horizon rises from the bottom early, the lake is revealed well beneath her dangling boots. Keep a wide clear gap under her feet until just before she softly touches the surface. Two delicate flat elliptical lines on the water settle at her soles. Deep dark uninterrupted water, NO reflection of her, no splashes.\nThe golden blade fragments exit the edges immediately. She descends serenely, chin slightly lowered, eyes closed. Keep her limbs graceful and still. Her long silver-lilac locks, ivory skirt panels and single pale scaled tail stream softly behind her. At the very end her legs uncross, both boots settle on the lake without a step, eyes open looking to the right, far palm rises empty. Match the exact final pose. Preserve her two striped horns, small black rosette, pointed ears and black fitted bodice. Pure flat painted animation throughout, no 3D rendering or volume shading, no scene cuts, no spin, no zoom in, no blur, no dissolve, no glow, no cast shadows, no buildings, no props in her hand, no text.",
+      "width": 1536,
+      "height": 864,
+      "length": 39,
+      "first_frame": [
+        "2",
+        0
+      ],
+      "last_frame": [
+        "1",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "conditioning": [
+        "8",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "11": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1
+    }
+  },
+  "12": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 3207516
+    }
+  },
+  "13": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "12",
+        0
+      ],
+      "guider": [
+        "9",
+        0
+      ],
+      "sampler": [
+        "10",
+        0
+      ],
+      "sigmas": [
+        "11",
+        0
+      ],
+      "latent_image": [
+        "8",
+        1
+      ]
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "push/frames"
+    }
+  }
+}

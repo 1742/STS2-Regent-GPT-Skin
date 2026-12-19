@@ -123,6 +123,26 @@
         "tools/execution/lord/baseline.json"
       ],
       "notes": "v332 镜头、原始音效分轨与完整复剪链。"
+    },
+    {
+      "id": "execution.lord.rise",
+      "source": [
+        "assets/execution/lord/rise/water-ripple.png",
+        "assets/execution/lord/rise/water-idle.png",
+        "assets/execution/lord/rise/air.png",
+        "assets/execution/lord/rise/h3/frames_*.png"
+      ],
+      "tools": [
+        "tools/execution/lord/rise/assemble.py",
+        "tools/execution/lord/rise/water_grade.py",
+        "tools/execution/lord/rise/lake_sky.glsl",
+        "tools/execution/lord/rise/water-g-rev.api.json"
+      ],
+      "preview": [
+        "assets/execution/lord/rise/water-g-sky-swing.mp4",
+        "assets/execution/lord/rise/water-g-sky-swing-frames.jpg"
+      ],
+      "notes": "水面起镜至星空横斩的有声试片，复用 v332 原片、K03A 天空与 v304 透明表演。独立复剪，不进入游戏包。"
     }
   ],
   "mounts": {
