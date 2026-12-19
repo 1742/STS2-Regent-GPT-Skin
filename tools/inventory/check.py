@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -103,6 +104,56 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
+def object_path(backup, digest):
+    if not re.fullmatch('[0-9a-f]{64}', digest):
+        raise ValueError(digest)
+    return backup.parent / 'objects' / digest[:2] / digest
+
+
+def publish(path, write, digest):
+    """Verify a separate file before making it visible."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        tmp = Path(stream.name)
+    try:
+        write(tmp)
+        if sha(tmp) != digest:
+            raise ValueError(f'Input changed or copy failed: {path}')
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def snapshot(hashes):
+    version = read(ROOT / 'src/GPTRegent/GPTRegent.json')['version']
+    if not re.fullmatch(r'[0-9]+(?:[.][0-9]+)+', version):
+        raise ValueError(version)
+    backup = ROOT / 'backups' / version
+    seen = set()
+    added = 0
+    for name, digest in hashes.items():
+        if digest in seen:
+            continue
+        dest = object_path(backup, digest)
+        if dest.exists():
+            if sha(dest) != digest:
+                raise ValueError(f'Corrupt backup object: {dest}')
+        else:
+            publish(dest, lambda tmp: shutil.copyfile(ROOT / name, tmp), digest)
+            added += dest.stat().st_size
+        seen.add(digest)
+    data = ''.join(f'{h}  {k}\n' for k, h in sorted(hashes.items())).encode('utf8')
+    digest = hashlib.sha256(data).hexdigest()
+    index = backup / 'snapshots' / (digest + '.sha256')
+    if index.exists() and sha(index) != digest:
+        raise ValueError(index)
+    if not index.exists():
+        publish(index, lambda tmp: tmp.write_bytes(data), digest)
+    publish(backup / LOCK.name, lambda tmp: tmp.write_bytes(data), digest)
+    publish(LOCK, lambda tmp: tmp.write_bytes(data), digest)
+    print(f'Verified {len(seen)} objects, added {added} bytes. Snapshot: {index}')
+
+
 def stage(files, name):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', name):
         raise ValueError('Use a simple new directory name under build/')
@@ -141,7 +192,7 @@ def main():
     if hashlib.sha256(permanent.encode('utf8')).hexdigest() != V156_DIGEST:
         raise SystemExit('Lord v156 differs from its original archive. Refusing to accept this baseline.')
     if args.record:
-        LOCK.write_text(''.join(f'{h}  {k}\n' for k, h in hashes.items()), 'utf8', newline='\n')
+        snapshot(hashes)
         print('Recorded', LOCK)
         return
     old = {path: h for h, path in (s.split('  ', 1) for s in LOCK.read_text('utf8').splitlines())}

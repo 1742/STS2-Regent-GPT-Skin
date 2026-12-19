@@ -1,53 +1,78 @@
-"""Restore the pinned selection from local ZIP64 snapshots into a new directory."""
+"""Restore a version or immutable snapshot to a new directory, verifying every file."""
 import argparse
-import hashlib
+import shutil
 import zipfile
 from pathlib import Path
-from check import ROOT, LOCK, sha, read
+
+from check import ROOT, sha, read, object_path
 
 
-def restore(backup, target):
+def restore(backup, target, snapshot=None):
     if target.exists() or target.is_symlink():
         raise FileExistsError(f'Choose an unused output directory: {target}')
-    expected = {p: h for h, p in (s.split('  ', 1) for s in LOCK.read_text('utf8').splitlines())}
-    selected = {}
-    for manifest in sorted(backup.glob('*.json')):
-        receipt = manifest.with_suffix('.verified')
-        archive = manifest.with_suffix('.zip')
-        if not receipt.is_file() or not archive.is_file():
-            continue
-        check = read(receipt)
-        if sha(manifest) != check['manifest'] or archive.stat().st_size != check['zip_bytes']:
-            raise ValueError(manifest)
-        for name, (size, h) in read(manifest).items():
-            if expected.get(name) == h:
-                selected[name] = (archive, size)
-    missing = expected.keys() - selected.keys()
+    target = target.resolve()
+    lock = snapshot or backup / 'files.sha256'
+    if lock.parent.name == 'snapshots' and sha(lock) != lock.stem:
+        raise ValueError(f'Snapshot digest mismatch: {lock}')
+    content = lock.read_bytes()
+    expected = {p: h for h, p in (s.split('  ', 1) for s in content.decode('utf-8-sig').splitlines())}
+    if not expected:
+        raise ValueError(lock)
+    sources = {}
+    for name, digest in expected.items():
+        path = object_path(backup, digest)
+        if path.is_file():
+            sources[name] = (path, None)
+    # Legacy ZIP64 volumes, including the permanent 0.2.67 archive.
+    if len(sources) != len(expected):
+        for receipt in sorted(backup.glob('*.verified')):
+            manifest = receipt.with_suffix('.json')
+            archive = receipt.with_suffix('.zip')
+            if not manifest.is_file() or not archive.is_file():
+                continue
+            check = read(receipt)
+            if sha(manifest) != check['manifest'] or archive.stat().st_size != check['zip_bytes']:
+                raise ValueError(manifest)
+            for name, (size, h) in read(manifest).items():
+                if expected.get(name) == h:
+                    sources.setdefault(name, (archive, size))
+    missing = expected.keys() - sources.keys()
     if missing:
         raise ValueError(f'{len(missing)} missing entries, e.g. {sorted(missing)[0]}')
     target.mkdir(parents=True)
-    for archive in sorted({a for a, _ in selected.values()}):
-        with zipfile.ZipFile(archive) as f:
-            for name, (src, size) in selected.items():
-                if src != archive:
-                    continue
-                dest = target / name
-                if not dest.resolve().is_relative_to(target) or f.getinfo(name).file_size != size:
+    archives = {}
+    try:
+        for name, (src, size) in sources.items():
+            dest = target / name
+            if not dest.resolve().is_relative_to(target) or ':' in name:
+                raise ValueError(name)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if size is None:
+                stream = src.open('rb')
+            else:
+                if src not in archives:
+                    archives[src] = zipfile.ZipFile(src)
+                if archives[src].getinfo(name).file_size != size:
                     raise ValueError(name)
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                h = hashlib.sha256()
-                with f.open(name) as data, dest.open('xb') as out:
-                    while block := data.read(2**20):
-                        out.write(block)
-                        h.update(block)
-                if h.hexdigest() != expected[name] or sha(dest) != expected[name]:
-                    raise ValueError(f'SHA-256 mismatch: {name}')
-    print(f'{len(selected)} files restored and verified in {target}')
+                stream = archives[src].open(name)
+            with stream, dest.open('xb') as out:
+                shutil.copyfileobj(stream, out, 2**20)
+            if sha(dest) != expected[name]:
+                raise ValueError(f'SHA-256 mismatch: {name}')
+    finally:
+        for archive in archives.values():
+            archive.close()
+    dest = target / 'tools/inventory/files.sha256'
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open('xb') as out:
+        out.write(content)
+    print(f'{len(expected)} files restored and verified in {target}')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', type=Path)
     parser.add_argument('--backup', type=Path, default=ROOT / 'backups' / read(ROOT / 'src/GPTRegent/GPTRegent.json')['version'])
+    parser.add_argument('--snapshot', type=Path, help='Explicit SHA-256 file list instead of the version default')
     args = parser.parse_args()
-    restore(args.backup, args.target.absolute())
+    restore(args.backup.resolve(), args.target, args.snapshot)

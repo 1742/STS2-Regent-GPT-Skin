@@ -38,17 +38,23 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 & $py -B tools/inventory/check.py
 ```
 
-第一条检查各组路径和卡面选版，第二条逐项核对 [SHA-256](../../tools/inventory/files.sha256)。清单同时检查每张原画与 [卡面选版表](../../tools/inventory/cards.json) 的版本、游戏 ID、套框和 190 张大小图文件名。通配符新增或减少匹配项也会报告变化。只有确认新资产和清单均正确并已备份时才使用 `--record` 写入新基线。
+第一条检查各组路径和卡面选版，第二条逐项核对 [SHA-256](../../tools/inventory/files.sha256)。清单同时检查每张原画与 [卡面选版表](../../tools/inventory/cards.json) 的版本、游戏 ID、套框和 190 张大小图文件名。通配符新增或减少匹配项也会报告变化。确认变更符合预期后使用 `--record`。写入新基线前会自动备份清单中的文件，并复核每个内容对象。
 
 ## 从备份恢复
 
-本机 [0.2.75 四包快照](../../backups/0.2.75/)、[0.2.74 清单快照](../../backups/0.2.74/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
+执行以下命令时使用项目根目录和支持 hashlib.file_digest 的 Python。先核对改动，再记录新基线。恢复目标必须不存在。
 
 ```powershell
+& $py -B tools/inventory/check.py --record
 & $py -B tools/inventory/restore.py build/restored
+& $py -B tools/inventory/restore.py build/old071 --backup backups/0.2.71
 ```
 
-恢复程序根据校验表从当前版本的本地 ZIP64 备份中提取匹配项，核对卷清单与每个写入文件的摘要，遇到已有目标目录会停止。0.2.75 使用独立的 inventory 卷。其目录内另有 installed-0.2.74 原安装备份、pre-layout 迁移前源码及 retired 旧测试包和录像去重归档。按 retired/index.json 中的原路径从项目根目录运行 `python backups/0.2.75/retire.py restore "原路径"` 可逐项恢复。0.2.72、0.2.73 发布包已移至 [历史发布目录](../../backups/releases/)。0.2.74 使用 inventory 和 release-docs 两卷，下表为 0.2.67 的历史分卷。若使用另一份本地快照，追加 `--backup <快照目录>`。恢复范围是当前清单，校验表本身不会递归包含自身。独立核验时将 files.sha256 一并复制到目标目录的 tools/inventory/。
+每个版本的 files.sha256 指向最近一次登记，snapshots/ 下按清单摘要保存历次记录。指定历史清单可在恢复命令中再加 `--snapshot backups/版本/snapshots/摘要.sha256`。恢复时复制独立文件，逐项校验 SHA-256 并写回清单。使用当前工程的恢复脚本处理旧版本。只备份工程清单中的内容，临时输出、第三方软件和未登记的制作文件不自动入库。
+
+**跨版本共享**　文件存放于 `backups/objects/摘要前两位/完整摘要`。同一份内容只保存一次。不要直接编辑、删除对象或只搬走版本目录。异盘备份时完整复制 backups/，单独保存恢复工具。同盘备份不能防范磁盘故障。
+
+0.2.69 至 0.2.75 的原始 inventory.zip 已迁移为共享对象。旧卷的 JSON 仍保留原始路径和摘要，各版 snapshots/ 保存迁移基线。0.2.68 只有从 local068 保存的构建输入与 before-local069 下的原安装文件（恢复后在 installed/GPTRegent），缺少当时的完整制作清单。0.2.67 使用 attack-v053-v055-inventory 卷内的清单，原始分卷独立保留。旧普通包仍在 backups/releases/，公开版在 dist/。0.2.75/retired 为另存的旧包和录像，按其 index.json 的原路径运行 `python backups/0.2.75/retire.py restore "原路径"`。旧目录中的一次性 snapshot.py 不用于新备份。
 
 需要找回未列入当前清单的历史文件时，按卷内相对路径提取到独立目录。每个卷的同名 JSON 保存文件字节数与 SHA-256，`.verified` 保存该 JSON 的摘要和 ZIP 大小。用备份内的 `snapshot.py` 加卷名可以重新逐文件验读，例如 `& $py -B backups/0.2.67/snapshot.py project assets`。
 

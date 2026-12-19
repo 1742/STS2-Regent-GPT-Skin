@@ -6,6 +6,10 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
+## 工程备份
+
+在项目根目录用项目 Python 执行 `tools/inventory/check.py --record`，校验并保存当前清单。相同内容跨版本只存一份，旧清单保存在各版本的 `snapshots/`。恢复历史版本和迁移备份库见[恢复手册](docs/development/assets.md#从备份恢复)。
+
 ## Mod 内容
 
 - **两套可切换外观。** Astra 穿紫白礼装，在王城露台登场。Lord 穿黑白原装，在日蚀圣所登场。两套各有 10 种战斗主动作，以及对应的商店、篝火造型和遗物手势。
