@@ -59,7 +59,7 @@
       "source": [],
       "tools": [
         "tools/game/select-animated.cjs",
-        "mod/AppearanceSelect.cs"
+        "src/GPTRegent/AppearanceSelect.cs"
       ],
       "preview": [
         "design/select/index.html"
@@ -94,9 +94,9 @@
         "tools/game/counters.mjs",
         "tools/game/card-costs.mjs",
         "tools/game/inline.mjs",
-        "mod/Counters.cs",
-        "mod/CardFrames.cs",
-        "mod/InlineIcons.cs"
+        "src/GPTRegentUI/Counters.cs",
+        "src/GPTRegentUI/CardFrames.cs",
+        "src/GPTRegentUI/InlineIcons.cs"
       ],
       "preview": [
         "design/ui/inline.png",
@@ -114,7 +114,7 @@
       ],
       "tools": [
         "tools/game/piles.mjs",
-        "mod/CombatHud.cs"
+        "src/GPTRegentUI/CombatHud.cs"
       ],
       "preview": [
         "design/ui/battle.png",
@@ -138,9 +138,9 @@
       "tools": [
         "tools/game/hp-frames.ps1",
         "tools/game/quota.cjs",
-        "mod/RoomSkin.cs",
+        "src/GPTRegent/RoomSkin.cs",
         "tools/game/a2.cjs",
-        "mod/HoverFace.cs"
+        "src/GPTRegent/HoverFace.cs"
       ],
       "preview": [
         "design/expressions/quota-live.html",
@@ -163,7 +163,7 @@
       "tools": [
         "tools/game/hover-frames.ps1",
         "tools/game/a2.cjs",
-        "mod/HoverFace.cs"
+        "src/GPTRegent/HoverFace.cs"
       ],
       "preview": [
         "design/expressions/index.html"
@@ -223,7 +223,7 @@
       ],
       "tools": [
         "tools/game/a2.cjs",
-        "mod/DailyHover.cs"
+        "src/GPTRegent/DailyHover.cs"
       ],
       "preview": [
         "design/expressions/daily/index.html",
@@ -247,9 +247,9 @@
       "tools": [
         "tools/game/build.ps1",
         "tools/game/pack.gd",
-        "mod/GPTRegent.csproj",
-        "mod/RitsuSettingsPage.cs",
-        "mod/SkinSettings.cs",
+        "src/GPTRegent/GPTRegent.csproj",
+        "src/GPTRegent/RitsuSettingsPage.cs",
+        "src/GPTRegent/SkinSettings.cs",
         "tools/inventory/verify-ui.py",
         "tools/inventory/select-sha256.json"
       ],

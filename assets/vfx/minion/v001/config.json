@@ -2,7 +2,7 @@
   "effect": "vfx.minion.v001",
   "inputs": [],
   "tools": [
-    "mod/Dot.cs",
+    "src/GPTRegent/Dot.cs",
     "tools/vfx/minion-v001.mjs"
   ],
   "preview": [

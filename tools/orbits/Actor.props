@@ -1,17 +1,17 @@
 <Project>
   <ItemGroup>
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Constellation.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Direction.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Dragon.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Fingertip.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Instrument.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Orbits.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Phrase.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Principals.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Puppet.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Refinement.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Secondary.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Sight.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)../../mod/Sleeve.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Constellation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Direction.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Dragon.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Fingertip.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Instrument.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Orbits.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Phrase.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Principals.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Puppet.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Refinement.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Secondary.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Sight.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../src/GPTRegent/Sleeve.cs" />
   </ItemGroup>
 </Project>

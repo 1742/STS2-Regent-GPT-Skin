@@ -2,7 +2,7 @@
   "effect": "vfx.starlight.v004",
   "inputs": [],
   "tools": [
-    "mod/Starlight.cs",
+    "src/GPTRegent/Starlight.cs",
     "tools/game/starlight.mjs",
     "tools/vfx/shared/impact.js",
     "tools/vfx/celestial/starlight.js",

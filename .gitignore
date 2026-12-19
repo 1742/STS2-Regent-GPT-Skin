@@ -48,8 +48,8 @@ design/character/*.jpg
 !/assets/character/**/config/clip.json
 
 # Local .NET build outputs
-/mod/bin/
-/mod/obj/
+/src/*/bin/
+/src/*/obj/
 /bridge/bin/
 /bridge/obj/
 /backups/

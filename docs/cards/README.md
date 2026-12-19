@@ -20,7 +20,7 @@
 1. 原画放在 `assets/cards/<主题目录>/<游戏 ID>/vNNN/source/art.png`。在选版数据中同时维护 ID、中文名、主题、来源、版本、原画路径、套框文件名。版本以表内指定值为准。旧版不参与路径推断。
 2. [导出工具](../../tools/cards/export.py) 按比例居中取 1000 × 760。需要避开倒角或标题的 23 张牌用 `inset` 指定上边距，主体缩至 960 × 730，左右各留 20 像素，用边缘像素补齐四周。手牌缩至 250 × 190。
 3. 标有 `ancient` 的两张先古牌用 606 × 852 竖幅。底层高斯模糊 28，亮度乘 0.46。前景 606 × 460 从纵坐标 75 开始，上下分别用 44 和 58 像素渐隐。缩略图 303 × 426。
-4. 大图和小图采用 WebP 质量 94 和 96。缩小用 Lanczos。共享输出在 [game](../../assets/cards/game/)，文件名为游戏 ID 加 `.big.webp` 或 `.small.webp`。[运行代码](../../mod/Portraits.cs) 与处决结算都使用这些图。
+4. 大图和小图采用 WebP 质量 94 和 96。缩小用 Lanczos。共享输出在 [game](../../assets/cards/game/)，文件名为游戏 ID 加 `.big.webp` 或 `.small.webp`。[运行代码](../../src/GPTRegentCards/Portraits.cs) 与处决结算都使用这些图。
 
 ## 更新和验收
 

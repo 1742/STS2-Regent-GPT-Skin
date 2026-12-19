@@ -2,7 +2,7 @@
   "effect": "vfx.radiate.v001",
   "inputs": [],
   "tools": [
-    "mod/Pulse.cs",
+    "src/GPTRegent/Pulse.cs",
     "tools/game/pulse.mjs",
     "tools/vfx/shared/impact.js",
     "tools/vfx/celestial/pulse.js",

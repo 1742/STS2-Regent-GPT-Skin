@@ -6,7 +6,7 @@
     "assets/vfx/crash-landing/v011/source/06.png"
   ],
   "tools": [
-    "mod/Landing.cs",
+    "src/GPTRegent/Landing.cs",
     "tools/vfx/meteor/shatter.js",
     "tools/vfx/meteor/crystal.js",
     "tools/vfx/dragon/motion.mjs",

@@ -21,7 +21,17 @@ def read(path):
 
 
 def expand():
-    version = read(ROOT / 'mod/GPTRegent.json')['version']
+    project = read(HERE / 'project.json')
+    version = project['version']
+    build_version = project.get('build_version', version)
+    for name in ('GPTRegent', 'GPTRegentCards', 'GPTRegentUI', 'GPTRegentText'):
+        manifest = ROOT / 'src' / name / (name + '.json')
+        info = read(manifest)
+        if (info['version'] != build_version or info['id'] != name or info['dependencies']
+                or info['affects_gameplay'] or not info['has_pck'] or not info['has_dll']):
+            raise ValueError(f'Invalid standalone manifest for {name} build {build_version}')
+        if not (ROOT / 'assets/ui/mod-icons' / (name + '.png')).is_file():
+            raise FileNotFoundError(f'Missing mod icon for {name}')
     current = read(ROOT / 'assets/catalog.json')['current']
     if current['version'] != version or current['package'] != f'dist/{version}/GPTRegent-{version}.zip':
         raise ValueError(f'assets/catalog.json does not match {version}')
@@ -66,7 +76,7 @@ def expand():
                     raise ValueError(f'Invalid {name} input: {output} <- {selected}')
     if sum(k.startswith(PERMANENT) for k in files) != 789:
         raise ValueError('Check Lord v156 against its permanent backup before proceeding')
-    print(f'GPTRegent {version} | {len(groups)} groups | {len(files)} files')
+    print(f'GPTRegent build {build_version} | release {version} | {len(groups)} groups | {len(files)} files')
     for role in ROLES:
         names = [k for k, roles in files.items() if role in roles]
         size = sum((ROOT / k).stat().st_size for k in names)

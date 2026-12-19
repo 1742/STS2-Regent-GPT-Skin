@@ -2,7 +2,7 @@
   "effect": "vfx.sovereign.forge.v002",
   "inputs": [],
   "tools": [
-    "mod/Blades.cs",
+    "src/GPTRegent/Blades.cs",
     "tools/game/blade-frames.mjs",
     "tools/vfx/sovereign/float.js",
     "tools/vfx/blade-forge.mjs",

@@ -94,7 +94,7 @@ try{
         Set-Content "$w/mod/Meteor.cs" $meteor -NoNewline
         # Refresh the shared actor even when reusing a study workspace.
         foreach($item in ([xml](Get-Content tools/orbits/Actor.props -Raw)).Project.ItemGroup.Compile){
-            Copy-Item "mod/$([IO.Path]::GetFileName($item.Include))" "$w/mod"
+            Copy-Item "src/GPTRegent/$([IO.Path]::GetFileName($item.Include))" "$w/mod"
         }
         Get-ChildItem tools/orbits/*.cs | Where-Object Name -NotIn 'Exercise.cs','Program.cs','Audit.cs','TrackingAudit.cs' | Copy-Item -Destination "$w/mod"
     }

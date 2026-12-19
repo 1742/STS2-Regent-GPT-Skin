@@ -2,7 +2,7 @@
   "effect": "vfx.rift.v001",
   "inputs": [],
   "tools": [
-    "mod/Rift.cs",
+    "src/GPTRegent/Rift.cs",
     "tools/game/rift.mjs",
     "tools/vfx/shared/impact.js",
     "tools/vfx/celestial/rift.js"

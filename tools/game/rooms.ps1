@@ -13,6 +13,9 @@ try {
     }
     & $Godot --headless --path $Project --import
     if($LASTEXITCODE){throw 'Texture import failed'}
+    # Godot compares import timestamps in whole seconds. Separate the first
+    # import from the mipmap edits so the next scan sees every changed atlas.
+    Start-Sleep -Milliseconds 1100
     # Preserve the original Godot IDs from the incremental release, including the terrace atlas.
     $legacyIds=@{
         'regent-study'='cmeqw1skngpka'

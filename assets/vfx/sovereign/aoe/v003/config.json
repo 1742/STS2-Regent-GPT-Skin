@@ -2,7 +2,7 @@
   "effect": "vfx.sovereign.aoe.v003",
   "inputs": [],
   "tools": [
-    "mod/Blades.cs",
+    "src/GPTRegent/Blades.cs",
     "tools/game/blade-frames.mjs",
     "tools/vfx/sovereign/aoe.js",
     "tools/vfx/blade-attack.mjs",

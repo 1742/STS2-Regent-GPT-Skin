@@ -1,0 +1,12 @@
+{
+  "id": "GPTRegentText",
+  "name": "GPT 储君 · 文本 / Text",
+  "author": "GPT Regent project",
+  "description": "简中和英文的 GPT 称呼、角色介绍、事件台词与先古之民对白。启用时优先使用 GPT 文本，保留原版历史线。Standalone Chinese and English Regent names, descriptions and dialogue. Takes priority when enabled. History is unchanged.",
+  "version": "0.2.75",
+  "min_game_version": "0.114.0",
+  "has_pck": true,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false
+}

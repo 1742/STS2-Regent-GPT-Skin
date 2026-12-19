@@ -27,7 +27,7 @@ node tools/game/select-portrait.cjs
 node tools/game/select-animated.cjs build/select
 ```
 
-完整构建把选人导出放在 Godot 首次导入之前，alternate/select 与房间及战斗贴图一起开启 mipmaps。保留原生选人页和 [AppearanceSelect.cs](../../mod/AppearanceSelect.cs) 的按钮定位。按钮跟随 InfoPanel，外观名中英文均为 Astra、Lord。首次进入默认 Astra，后续读取本机保存值，切换无须 RitsuLib。
+完整构建把选人导出放在 Godot 首次导入之前，alternate/select 与房间及战斗贴图一起开启 mipmaps。保留原生选人页和 [AppearanceSelect.cs](../../src/GPTRegent/AppearanceSelect.cs) 的按钮定位。按钮跟随 InfoPanel，外观名中英文均为 Astra、Lord。首次进入默认 Astra，后续读取本机保存值，切换无须 RitsuLib。
 
 ## 验收
 

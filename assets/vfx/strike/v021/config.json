@@ -2,7 +2,7 @@
   "effect": "vfx.strike.v021",
   "inputs": [],
   "tools": [
-    "mod/Meteor.cs",
+    "src/GPTRegent/Meteor.cs",
     "tools/game/meteor.mjs",
     "tools/vfx/meteor/shatter.js",
     "tools/vfx/meteor/crystal.js",

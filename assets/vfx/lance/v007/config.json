@@ -2,7 +2,7 @@
   "effect": "vfx.lance.v007",
   "inputs": [],
   "tools": [
-    "mod/Lance.cs",
+    "src/GPTRegent/Lance.cs",
     "tools/game/lance.mjs",
     "tools/vfx/shared/impact.js",
     "tools/vfx/lance/concept.mjs",

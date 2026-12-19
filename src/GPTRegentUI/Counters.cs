@@ -1,7 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 
-namespace GPTRegent;
+namespace GPTRegentUI;
 
 // v002 C. Coordinates follow the 720p study, while the game's HUD uses 1080p.
 internal sealed class Counters
@@ -30,7 +30,7 @@ internal sealed class Counters
                 atlas=ImageTexture.CreateFromImage(image);
             }
             _=new Counters(root);
-        }catch(Exception e){GD.PushError("[GPTRegent] counters ",e);}
+        }catch(Exception e){GD.PushError("[GPTRegentUI] counters ",e);}
     }
 
     private Counters(NEnergyCounter root){
@@ -63,7 +63,7 @@ internal sealed class Counters
         }
         tree.ProcessFrame+=Tick;
         layer.TreeExiting+=()=>{tree.ProcessFrame-=Tick;layer.Draw-=Draw;};
-        GD.Print("[GPTRegent] v012 counters ",root.GetPath());
+        GD.Print("[GPTRegentUI] v012 counters ",root.GetPath());
     }
 
     private void Tile(int id,Vector2 p,float angle=0,float scale=1,float brightness=1){

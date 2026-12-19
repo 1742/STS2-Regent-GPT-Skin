@@ -6,18 +6,12 @@ func _initialize():
     assert(config.load(base + ".png.import") == OK)
     var texture = config.get_value("remap","path")
     assert(pack.pck_start(OS.get_cmdline_user_args()[0]) == OK)
-    for locale in ["eng", "zhs"]:
-        for table in ["characters", "ancients"]:
-            var path = "res://GPTRegent/localization/" + locale + "/" + table + ".json"
-            assert(pack.add_file(path, ProjectSettings.globalize_path(path)) == OK)
+    assert(add_icon(pack, "GPTRegent"))
+    var destination = OS.get_cmdline_user_args()[0].get_base_dir()
+    assert(pack_ui(destination))
+    assert(pack_text(destination))
     var scene = "res://scenes/screens/char_select/char_select_bg_regent.tscn"
     assert(pack.add_file(scene,ProjectSettings.globalize_path(scene)) == OK)
-    for name in ["energy", "star"]:
-        var remap = "res://gpt_regent/inline/" + name + ".png.import"
-        var settings = ConfigFile.new()
-        assert(settings.load(remap) == OK)
-        for file in [remap, settings.get_value("remap", "path")]:
-            assert(pack.add_file(file, ProjectSettings.globalize_path(file)) == OK)
     for name in DirAccess.get_files_at("res://gpt_regent/select"):
         if not name.ends_with(".png.import"): continue
         var remap = "res://gpt_regent/select/" + name
@@ -84,3 +78,33 @@ func pack_alternate(pack) -> bool:
         for file in files:
             assert(pack.add_file(file,ProjectSettings.globalize_path(file)) == OK)
     return true
+
+func add_icon(pack: PCKPacker, id: String) -> bool:
+    var path = "res://" + id + "/mod_image.png.import"
+    var config = ConfigFile.new()
+    assert(config.load(path) == OK)
+    for file in [path, config.get_value("remap", "path")]:
+        assert(pack.add_file(file, ProjectSettings.globalize_path(file)) == OK)
+    return true
+
+func pack_ui(folder: String) -> bool:
+    var pack = PCKPacker.new()
+    assert(pack.pck_start(folder.path_join("GPTRegentUI.pck")) == OK)
+    assert(add_icon(pack, "GPTRegentUI"))
+    for name in ["energy", "star"]:
+        var remap = "res://gpt_regent/inline/" + name + ".png.import"
+        var settings = ConfigFile.new()
+        assert(settings.load(remap) == OK)
+        for file in [remap, settings.get_value("remap", "path")]:
+            assert(pack.add_file(file, ProjectSettings.globalize_path(file)) == OK)
+    return pack.flush() == OK
+
+func pack_text(folder: String) -> bool:
+    var pack = PCKPacker.new()
+    assert(pack.pck_start(folder.path_join("GPTRegentText.pck")) == OK)
+    assert(add_icon(pack, "GPTRegentText"))
+    for locale in ["eng", "zhs"]:
+        for table in ["characters", "ancients"]:
+            var path = "res://GPTRegentText/localization/" + locale + "/" + table + ".json"
+            assert(pack.add_file(path, ProjectSettings.globalize_path(path)) == OK)
+    return pack.flush() == OK

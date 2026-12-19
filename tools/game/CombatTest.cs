@@ -74,7 +74,7 @@ internal static class CombatTest
                             Godot.FileAccess.GetFileAsString(prefix+"/localization/"+textLanguage+"/"+name+".json"))!;
                     var expectedText=ReadTable("res:/");
                     if(name!="epochs")
-                        foreach(var pair in ReadTable("res://GPTRegent")) expectedText[pair.Key]=pair.Value;
+                        foreach(var pair in ReadTable("res://GPTRegentText")) expectedText[pair.Key]=pair.Value;
                     var live=LocManager.Instance.GetTable(name);
                     foreach(var pair in expectedText)
                         if(live.GetRawText(pair.Key)!=pair.Value) throw new InvalidDataException(name+" "+pair.Key);
@@ -196,15 +196,15 @@ internal static class CombatTest
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_EXECUTION") is "threshold" or "below" or "never"){
                 if(SkinSettings.Animation!=SkinSettings.ByCard || SkinSettings.MinimumDamage!=0)
                     throw new Exception("Unexpected execution defaults");
-                RitsuSettingsPage.Exercise(SkinSettings.Art,false);
+                RitsuSettingsPage.Exercise(SkinSettings.CombatHover,false);
                 SkinSettings.Set("alternateOutfit",false);
                 SkinSettings.Save();
                 SkinSettings.Load();
                 RitsuSettingsPage.SetExecution(SkinSettings.Never,500);
-                if(SkinSettings.Alternate || SkinSettings.Enabled(SkinSettings.Art))
+                if(SkinSettings.Alternate || SkinSettings.Enabled(SkinSettings.CombatHover))
                     throw new Exception("Legacy settings lost");
                 SkinSettings.Set("alternateOutfit",true);
-                RitsuSettingsPage.Exercise(SkinSettings.Art,true);
+                RitsuSettingsPage.Exercise(SkinSettings.CombatHover,true);
                 if(SkinSettings.Animation!=SkinSettings.Never || SkinSettings.MinimumDamage!=500)
                     throw new Exception("Execution settings lost");
                 var mode=System.Environment.GetEnvironmentVariable("GPT_REGENT_EXECUTION");
@@ -216,6 +216,7 @@ internal static class CombatTest
             string? settingsMode=System.Environment.GetEnvironmentVariable("GPT_REGENT_SETTINGS");
             bool settingsOn=settingsMode=="on";
             void Switch(string key,bool value){
+                if(key is "cardFrames" or "combatHud"){RitsuSettingsPage.Exercise(key,value);return;}
                 var others=SkinSettings.Keys.Where(k=>k!=key).ToDictionary(k=>k,SkinSettings.Enabled);
                 RitsuSettingsPage.Exercise(key,value);
                 SkinSettings.Load();
@@ -224,21 +225,20 @@ internal static class CombatTest
             }
             if(settingsMode is "visuals" or "stock"){
                 RitsuSettingsPage.CheckLanguages();
-                if(!SkinSettings.Enabled(SkinSettings.Hud)||!SkinSettings.Enabled(SkinSettings.Frames))
-                    throw new Exception("New visual settings must default to on");
                 if(settingsMode=="stock"){
-                    Switch(SkinSettings.Hud,false);
-                    Switch(SkinSettings.Frames,false);
+                    Switch("combatHud",false);
+                    Switch("cardFrames",false);
                 }
             }else if(settingsMode=="absent"){
                 if(AppDomain.CurrentDomain.GetAssemblies().Any(a=>a.GetName().Name=="STS2-RitsuLib.Runtime") ||
                    SkinSettings.Keys.Any(k=>!SkinSettings.Enabled(k)))throw new Exception("No-library defaults");
             }else if(settingsMode!=null){
                 if(SkinSettings.Keys.Any(k=>SkinSettings.Enabled(k)==settingsOn))throw new Exception("Unexpected saved defaults");
-                foreach(var key in SkinSettings.Keys)Switch(key,settingsOn);
                 var sample=ModelDb.Card<SevenStars>();
-                if(new[]{sample.Portrait,sample.BigPortrait}.Any(t=>t==null || t.ResourceName.StartsWith("GPTRegent.Art.")!=settingsOn))
-                    throw new Exception("Portrait fallback");
+                var before=(sample.Portrait,sample.BigPortrait);
+                foreach(var key in SkinSettings.Keys)Switch(key,settingsOn);
+                if(before.Item1==null || before.Item2==null || before!=(sample.Portrait,sample.BigPortrait))
+                    throw new Exception("Character settings changed the independent card art");
             }
             SaveManager.Instance.SetFtuesEnabled(false);
             var player = Player.CreateForNewRun<Regent>(new UnlockState(SaveManager.Instance.Progress),1UL);
@@ -503,16 +503,17 @@ internal static class CombatTest
                     throw new Exception("Combat UI mismatch");
                 var card=ui.Hand.FindChildren("*","",true,false).OfType<NCard>()
                     .First(c=>c.Model?.VisualCardPool is MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool);
+                var artwork=card.Model!.Portrait;
                 void VerifyFrame(bool enabled){
                     if((card.GetNode<TextureRect>("%Frame").Material!=card.Model!.FrameMaterial)!=enabled ||
                        (card.GetNode<TextureRect>("%EnergyIcon").Texture!=card.Model.EnergyIcon)!=enabled ||
                        string.IsNullOrEmpty(card.GetNode<TextureRect>("%StarIcon").Texture.ResourcePath)!=enabled ||
-                       !card.Model.Portrait.ResourceName.StartsWith("GPTRegent.Art."))
+                       artwork==null || card.Model.Portrait!=artwork)
                         throw new Exception("Card frame or portrait mismatch");
                 }
                 VerifyFrame(custom);
                 foreach(bool enabled in new[]{!custom,custom}){
-                    Switch(SkinSettings.Frames,enabled);
+                    Switch("cardFrames",enabled);
                     card.Call("Reload");
                     VerifyFrame(enabled);
                 }
@@ -1139,8 +1140,9 @@ internal static class CombatTest
                 await NGame.Instance.ReturnToMainMenu();NGame.Instance.Quit();return;
             }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_ART")=="1"){
-                if(Portraits.Keys.Count!=95)throw new Exception("Portrait count");
-                var cards=Portraits.Keys.Order().Select(k=>combat.CreateCard(
+                var keys=Godot.FileAccess.GetFileAsString("res://GPTRegentCards/ids.txt").Split('\n',StringSplitOptions.RemoveEmptyEntries);
+                if(keys.Distinct().Count()!=95)throw new Exception("Portrait count");
+                var cards=keys.Order().Select(k=>combat.CreateCard(
                     ModelDb.GetById<CardModel>(new ModelId("CARD",k.ToUpperInvariant())),player)).ToList();
                 foreach(var c in cards){
                     var id=c.Id.Entry.ToLowerInvariant();
@@ -1176,7 +1178,7 @@ internal static class CombatTest
                 for(int i=0;i<cards.Count;i++){
                     var card=cards[i];
                     foreach(var text in new[]{card.GetDescriptionForPile(PileType.None),card.GetDescriptionForUpgradePreview()}){
-                        if(!text.Contains(InlineIcons.Folder+"star.png") || (i<2&&!text.Contains(InlineIcons.Folder+"energy.png")))
+                        if(!text.Contains("res://gpt_regent/inline/star.png") || (i<2&&!text.Contains("res://gpt_regent/inline/energy.png")))
                             throw new Exception("Missing inline icon "+text);
                     }
                     inspect.Open(cards,i);
@@ -1185,13 +1187,13 @@ internal static class CombatTest
                     inspect.Close();
                     await Wait(.4);
                 }
-                if(ModelDb.Card<ChargeBattery>().GetDescriptionForPile(PileType.None).Contains(InlineIcons.Folder))
+                if(ModelDb.Card<ChargeBattery>().GetDescriptionForPile(PileType.None).Contains("res://gpt_regent/inline/"))
                     throw new Exception("Other character changed");
-                if(!ModelDb.Card<BigBang>().GetDescriptionForPile(PileType.None).Contains(InlineIcons.Folder+"energy.png"))
+                if(!ModelDb.Card<BigBang>().GetDescriptionForPile(PileType.None).Contains("res://gpt_regent/inline/energy.png"))
                     throw new Exception("Library description missing icon");
 
-                string energy=InlineIcons.Folder+"energy.png";
-                string star=InlineIcons.Folder+"star.png";
+                string energy="res://gpt_regent/inline/energy.png";
+                string star="res://gpt_regent/inline/star.png";
                 var firstEnergy=PreloadManager.Cache.GetTexture2D(energy);
                 var firstStar=PreloadManager.Cache.GetTexture2D(star);
                 // Exercise the same eviction used on room changes and return to menu.

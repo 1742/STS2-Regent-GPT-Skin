@@ -30,13 +30,21 @@ try {
         if($LASTEXITCODE){throw 'Contact frame optimization failed'}
     }
 } finally { Pop-Location }
-dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:OptimizeContacts=$($OptimizeContacts.IsPresent)" "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
+dotnet build "$root/src/GPTRegent/GPTRegent.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:OptimizeContacts=$($OptimizeContacts.IsPresent)" "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
 if($LASTEXITCODE){throw 'Build failed'}
+dotnet build "$root/src/GPTRegentUI/GPTRegentUI.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" -p:Smoke=$($Smoke.IsPresent) "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
+if($LASTEXITCODE){throw 'UI build failed'}
+dotnet build "$root/src/GPTRegentText/GPTRegentText.csproj" -c Release --artifacts-path "$work/$flavor/artifacts" "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
+if($LASTEXITCODE){throw 'Text build failed'}
+foreach($id in 'GPTRegent','GPTRegentUI','GPTRegentText'){
+    New-Item -ItemType Directory -Force "$project/$id" | Out-Null
+    Copy-Item "$root/assets/ui/mod-icons/$id.png" "$project/$id/mod_image.png"
+}
 'config_version=5' | Set-Content "$project/project.godot" -Encoding ascii
 Copy-Item "$PSScriptRoot/pack.gd","$PSScriptRoot/bake.gd","$PSScriptRoot/verify-storage.gd" $project
 foreach($locale in 'eng','zhs'){
-    New-Item -ItemType Directory -Force "$project/GPTRegent/localization/$locale" | Out-Null
-    Copy-Item "$root/mod/localization/$locale/characters.json","$root/mod/localization/$locale/ancients.json" "$project/GPTRegent/localization/$locale"
+    New-Item -ItemType Directory -Force "$project/GPTRegentText/localization/$locale" | Out-Null
+    Copy-Item "$root/src/GPTRegentText/localization/$locale/characters.json","$root/src/GPTRegentText/localization/$locale/ancients.json" "$project/GPTRegentText/localization/$locale"
 }
 Copy-Item "$root/assets/character/lord/rig/current/export/regent-study.*" "$project/gpt_regent"
 node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
@@ -126,7 +134,15 @@ if($LASTEXITCODE -or !($result -match 'GPTRegent packed')){throw 'Pack failed'}
 $result=& $Godot --headless --path $project --log-file "$work/$flavor/verify.log" --quit-after 3 --script verify-storage.gd -- $packed "$storage/checks.tsv"
 if($LASTEXITCODE -or !($result -match 'GPTRegent BC7 verified')){throw 'Texture verification failed'}
 $result | Where-Object {$_ -match 'GPTRegent BC7 verified'}
-Move-Item -LiteralPath $packed -Destination "$out/GPTRegent.pck" -Force
-Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/mod/GPTRegent.json" $out
+foreach($id in 'GPTRegent','GPTRegentUI','GPTRegentText'){
+    $target="$work/$flavor/$id"
+    New-Item -ItemType Directory -Force $target | Out-Null
+    Move-Item -LiteralPath "$work/$flavor/$id.pck" -Destination "$target/$id.pck" -Force
+    Copy-Item "$project/$id/mod_image.png" $target
+}
+Copy-Item "$work/$flavor/artifacts/bin/GPTRegentUI/release/GPTRegentUI.dll","$root/src/GPTRegentUI/GPTRegentUI.json" "$work/$flavor/GPTRegentUI"
+Copy-Item "$work/$flavor/artifacts/bin/GPTRegentText/release/GPTRegentText.dll","$root/src/GPTRegentText/GPTRegentText.json" "$work/$flavor/GPTRegentText"
+Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/src/GPTRegent/GPTRegent.json" $out
 & "$PSScriptRoot/ffmpeg/package.ps1" -Destination $out
-Get-ChildItem $out
+& "$PSScriptRoot/cards.ps1" -Game $Game -Godot $Godot -Work "$work/$flavor"
+Get-ChildItem $out,"$work/$flavor/GPTRegentCards","$work/$flavor/GPTRegentUI","$work/$flavor/GPTRegentText"

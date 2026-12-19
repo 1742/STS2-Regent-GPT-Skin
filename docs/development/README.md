@@ -11,21 +11,22 @@
 
 ## 版本和路径
 
-安装包版本以 [GPTRegent.json](../../mod/GPTRegent.json) 为准。人物动作、插画、特效和界面对象分别按定稿版本编号，不能从安装包版本推断。游戏资源名由原版节点和运行代码决定，移动制作文件时保持游戏路径、角色 ID 与存档选项稳定。
+安装包版本以 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 为准。人物动作、插画、特效和界面对象分别按定稿版本编号，不能从安装包版本推断。游戏资源名由原版节点和运行代码决定，移动制作文件时保持游戏路径、角色 ID 与存档选项稳定。
 
 | 目录 | 职责 |
 | --- | --- |
-| [assets](../../assets/) | 按类别、外观或效果、单项版本组织。原画放 source，导出放 export，绑定和取帧参数随定稿。卡面大小图集中在 cards/game，供 DLL 与结算共用 |
+| [assets](../../assets/) | 按类别、外观或效果、单项版本组织。原画放 source，导出放 export，绑定和取帧参数随定稿。卡面大小图集中在 cards/game，供卡面扩展与结算共用 |
 | [design](../../design/index.html) | 按人物、特效、卡面、选人、UI 和悬停查看设定、预览与实机留样。[处决放映室](../../design/execution/index.html)收录两套剪辑、实机与永久对照 |
+| [GPTRegentCards](../../src/GPTRegentCards/) · [GPTRegentUI](../../src/GPTRegentUI/) · [GPTRegentText](../../src/GPTRegentText/) | 独立卡面、界面和文本扩展，各自有清单与运行入口 |
 | [tools](../../tools/) | `rig` 制作人物，`vfx` 制作特效，`cards` 导出卡面，`execution` 复剪处决，`game` 导出、合包和测试。`inventory` 存选版、摘要与恢复工具 |
-| [mod](../../mod/) | C# 接入、Godot 资源、配置与本地化。两套服装共享角色和玩法，外观选择联动选人、战斗、房间与手势 |
+| [GPTRegent](../../src/GPTRegent/) | 人物接入、Godot 资源与配置。双语表随 GPTRegentText 源码维护。两套服装共享角色和玩法，外观选择联动选人、战斗、房间与手势 |
 | [build](../../build/) | 新建的隔离工作区和试渲染。常规合包使用当前工作区的 `.godot/game-build/` |
 | [dist](../../dist/) | 安装包、回退包、对应工坊版本和摘要。备份在独立的 [backups](../../backups/) |
 
 ## 发布边界
 
 - `.gdignore` 控制 Godot 扫描，`.gitignore` 控制版本跟踪。原画、媒体和本地依赖还需要独立备份，单独克隆不能复现所有内容。
-- [项目文件](../../mod/GPTRegent.csproj) 规定 DLL 嵌入资源，[打包脚本](../../tools/game/pack.gd) 规定 PCK 路径。修改骨架、纹理或帧表时重新导出整组。按稳定游戏 ID 绑定卡图与特效，避免依赖翻译。
+- [项目文件](../../src/GPTRegent/GPTRegent.csproj) 规定 DLL 嵌入资源，[打包脚本](../../tools/game/pack.gd) 规定 PCK 路径。修改骨架、纹理或帧表时重新导出整组。按稳定游戏 ID 绑定卡图与特效，避免依赖翻译。
 - 普通包只分发同名 JSON、DLL、PCK 三件。带 `COMBAT_TEST` 的 DLL 只用于[隔离回归](game.md#离线测试)。禁止把参考作品、临时产物、调试脚本或备份混入发布包。
 
 ## 按任务找资料

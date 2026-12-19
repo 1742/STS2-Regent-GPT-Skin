@@ -2,7 +2,7 @@
   "effect": "vfx.guard.v004",
   "inputs": [],
   "tools": [
-    "mod/BattleEffects.cs",
+    "src/GPTRegent/BattleEffects.cs",
     "tools/game/effects.mjs",
     "tools/vfx/shared/guard.mjs"
   ],

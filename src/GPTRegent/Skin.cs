@@ -2,6 +2,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 
 namespace GPTRegent;
 
@@ -9,6 +10,7 @@ namespace GPTRegent;
 public static class Skin
 {
     private static readonly Dictionary<string,GodotObject> rigs=new();
+    private static readonly HashSet<Node2D> previews=new();
     // Keep mip filtering on the moving mesh, but sample closer to the
     // detail level of the baked action frames. Preserve lighting and fades.
     private static ShaderMaterial? detail;
@@ -25,14 +27,8 @@ public static class Skin
         SkinSettings.Init();
         AppearanceSelect.Init(tree);
         RoomSkin.Init(tree);
-        InlineIcons.Init();
-        CardFrames.Init();
-        Portraits.Init();
-        CombatHud.Init();
         tree.NodeAdded += node =>
         {
-            if(node is NEnergyCounter counter && counter.SceneFilePath.EndsWith("/regent_energy_counter.tscn",StringComparison.Ordinal))
-                Callable.From(()=>Counters.Attach(counter)).CallDeferred();
             if (node is NCreature creature && creature.Entity?.Player?.Character is Regent)
                 Callable.From(() => Attach(creature)).CallDeferred();
         };
@@ -61,10 +57,29 @@ public static class Skin
     private static void Attach(NCreature creature)
     {
         if (!GodotObject.IsInstanceValid(creature) || !creature.IsInsideTree()) return;
-        AttachIdle(creature.Visuals,creature);
+        for(Node? p=creature.GetParent();p!=null;p=p.GetParent()){
+            if(p is not NCharacterSelectScreen)continue;
+            if(AppearanceOwner.Active())AttachIdle(creature.Visuals,preview:true);
+            return;
+        }
+        if(AppearanceOwner.Active(creature.Entity?.Player))AttachIdle(creature.Visuals,creature);
     }
 
-    internal static void AttachIdle(NCreatureVisuals root, NCreature? creature = null)
+    private static GodotObject IdleData(){
+        var path=SkinSettings.ActorRoot+"regent-study";
+        if(!rigs.TryGetValue(path,out var data))rigs[path]=data=Load(path);
+        return data;
+    }
+
+    internal static void RefreshPreviews(){
+        foreach(var body in previews.ToArray()){
+            if(!GodotObject.IsInstanceValid(body)||!body.IsInsideTree())continue;
+            body.Call("set_skeleton_data_res",IdleData());
+            body.Call("get_animation_state").AsGodotObject().Call("set_animation","idle_loop",true,0);
+        }
+    }
+
+    internal static void AttachIdle(NCreatureVisuals root, NCreature? creature = null,bool preview=false)
     {
         if (!GodotObject.IsInstanceValid(root) || !root.IsInsideTree()) return;
         if (root.HasNode("GPTRegent")) return;
@@ -74,8 +89,7 @@ public static class Skin
         Node2D? layer = null;
         try
         {
-            var path=SkinSettings.ActorRoot+"regent-study";
-            if(!rigs.TryGetValue(path,out var data))rigs[path]=data=Load(path);
+            var data=IdleData();
             layer = new Node2D { Name = "GPTRegent" };
             root.AddChild(layer);
             var shadow = new Polygon2D { Name = "Shadow", Color = new Color(0,0,0,.29f),
@@ -105,7 +119,11 @@ public static class Skin
             layer.TreeEntered += () => original.Modulate = Colors.Transparent;
             original.Modulate = Colors.Transparent;
             GD.Print("[GPTRegent] attached ",body.GetPath());
-            if (creature != null)
+            if(preview){
+                previews.Add(body);
+                body.TreeExiting+=()=>previews.Remove(body);
+            }
+            else if (creature != null)
             {
                 BattleEffects.Attach(creature,layer,body);
                 HoverFace.Attach(creature);

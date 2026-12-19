@@ -1,6 +1,6 @@
 # 房间姿势与遗物手势
 
-[人物制作手册](README.md) · [房间与手势演示](../../design/character/index.html#rooms) · [房间构建](../../tools/game/rooms.ps1) · [游戏接入](../../mod/RoomSkin.cs)
+[人物制作手册](README.md) · [房间与手势演示](../../design/character/index.html#rooms) · [房间构建](../../tools/game/rooms.ps1) · [游戏接入](../../src/GPTRegent/RoomSkin.cs)
 
 房间沿用游戏原来的直接子节点和多人布局。按房间名、父节点类型及角色识别储君，换入当前外观的骨架，按原横向缩放符号处理镜像。重复加入场景时检查 `gpt_room` 标记，避免二次绑定。交互框、投票、购买和回合结算仍交给游戏。
 
@@ -22,7 +22,7 @@ node tools/rig/compare-merchant.mjs
 
 ## 假商人事件（本地修复，未发布）
 
-假商人直接在角色容器里创建 `NCreatureVisuals`。在 [RoomSkin.cs](../../mod/RoomSkin.cs) 中识别 `NFakeMerchant` 下的储君，复用当前外观的战斗待机和掌心星象仪。以脚底为原点缩放至 84%，为商人对白留出空间。转入战斗后由原有战斗入口接管。
+假商人直接在角色容器里创建 `NCreatureVisuals`。在 [RoomSkin.cs](../../src/GPTRegent/RoomSkin.cs) 中识别 `NFakeMerchant` 下的储君，复用当前外观的战斗待机和掌心星象仪。以脚底为原点缩放至 84%，为商人对白留出空间。转入战斗后由原有战斗入口接管。
 
 隔离副本测试时，将 `GPT_REGENT_FAKE_MERCHANT` 分别设为 `astra` 和 `lord`，运行[离线测试](../development/game.md)。检查事件截图 `fake-merchant.png` 和触发战斗后的 `fake-fight.png`。
 

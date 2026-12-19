@@ -4,6 +4,10 @@
     {
       "id": "cards",
       "build": [
+        "src/GPTRegentCards/Portraits.cs",
+        "src/GPTRegentCards/RitsuSettingsPage.cs",
+        "src/GPTRegentCards/GPTRegentCards.csproj",
+        "src/GPTRegentCards/GPTRegentCards.json",
         "assets/cards/game/*.small.webp",
         "assets/cards/game/*.big.webp"
       ],
@@ -12,7 +16,8 @@
         "tools/cards/catalog.py",
         "tools/cards/gallery.py",
         "tools/cards/frames.py",
-        "mod/Portraits.cs"
+        "tools/game/cards.ps1",
+        "tools/game/pack-cards.gd"
       ],
       "preview": [
         "design/cards/index.html",

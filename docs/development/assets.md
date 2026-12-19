@@ -2,7 +2,7 @@
 
 [项目入口](../../README.md) · [当前清单](../../assets/catalog.json) · [核对工具](../../tools/inventory/) · [游戏接入](game.md)
 
-项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../mod/GPTRegent.json) 决定。当前 0.2.74 的选版入口为 `catalog.json` 的 `current`。`permanent` 单列 Lord v156，原始登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
+项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 决定。当前 0.2.74 的选版入口为 `catalog.json` 的 `current`。`permanent` 单列 Lord v156，原始登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
 ## 找到制作资产
 
@@ -42,13 +42,13 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 
 ## 从备份恢复
 
-本机 [0.2.74 清单快照](../../backups/0.2.74/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
+本机 [0.2.75 四包快照](../../backups/0.2.75/)、[0.2.74 清单快照](../../backups/0.2.74/)、[历史分卷](../../backups/0.2.67/) 和 [普通包目录](../../dist/) 由 Git 忽略。备份与工程位于同一磁盘，可用于撤销本次整理，无法防范整盘故障。恢复时使用一个尚不存在的目录。
 
 ```powershell
 & $py -B tools/inventory/restore.py build/restored
 ```
 
-恢复程序根据校验表从当前版本的本地 ZIP64 备份中提取匹配项，核对卷清单与每个写入文件的摘要，遇到已有目标目录会停止。0.2.74 使用 inventory 和 release-docs 两卷，下表为 0.2.67 的历史分卷。若使用另一份本地快照，追加 `--backup <快照目录>`。恢复范围是当前清单，校验表本身不会递归包含自身。独立核验时将 files.sha256 一并复制到目标目录的 tools/inventory/。
+恢复程序根据校验表从当前版本的本地 ZIP64 备份中提取匹配项，核对卷清单与每个写入文件的摘要，遇到已有目标目录会停止。0.2.75 使用独立的 inventory 卷。其目录内另有 installed-0.2.74 原安装备份、pre-layout 迁移前源码及 retired 旧测试包和录像去重归档。按 retired/index.json 中的原路径从项目根目录运行 `python backups/0.2.75/retire.py restore "原路径"` 可逐项恢复。0.2.72、0.2.73 发布包已移至 [历史发布目录](../../backups/releases/)。0.2.74 使用 inventory 和 release-docs 两卷，下表为 0.2.67 的历史分卷。若使用另一份本地快照，追加 `--backup <快照目录>`。恢复范围是当前清单，校验表本身不会递归包含自身。独立核验时将 files.sha256 一并复制到目标目录的 tools/inventory/。
 
 需要找回未列入当前清单的历史文件时，按卷内相对路径提取到独立目录。每个卷的同名 JSON 保存文件字节数与 SHA-256，`.verified` 保存该 JSON 的摘要和 ZIP 大小。用备份内的 `snapshot.py` 加卷名可以重新逐文件验读，例如 `& $py -B backups/0.2.67/snapshot.py project assets`。
 
@@ -110,7 +110,7 @@ try {
 
 1. 两套人物动作共 42 页，每页独立压缩，保留 2048 × 2048 和原时序。
 2. 15 份特效索引的 2,738 张贴图按原顺序合为 133 段，每段原始 BC7 数据最多 3 MiB。索引保留前九列，追加段路径、偏移和段总字节数。星翼与格挡的独立 PNG 不变。
-3. [FrameCache.cs](../../mod/FrameCache.cs) 按需创建纹理，优先淘汰最久未使用的项。缓存按 BC7 字节计最多 64 MiB，另保留最多六个打开的段。最后一名储君离开战斗节点时清空。此上限不包括场上精灵仍引用的纹理、人物图集、解压缓冲和引擎开销。
+3. [FrameCache.cs](../../src/GPTRegent/FrameCache.cs) 按需创建纹理，优先淘汰最久未使用的项。缓存按 BC7 字节计最多 64 MiB，另保留最多六个打开的段。最后一名储君离开战斗节点时清空。此上限不包括场上精灵仍引用的纹理、人物图集、解压缓冲和引擎开销。
 
 [pack.gd](../../tools/game/pack.gd) 按本轮生成的 `storage/files.txt` 加入压缩资源及索引。[verify-storage.gd](../../tools/game/verify-storage.gd) 独立挂载 PCK，按偏移读回并核对每张贴图的 SHA-256，成功后才更新输出目录。数量以本次输入为准。可查 `skin/storage/groups.json`、`skin/verify.log`。测试包对应目录为 `test/`。
 

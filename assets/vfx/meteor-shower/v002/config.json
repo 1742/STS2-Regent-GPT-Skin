@@ -2,7 +2,7 @@
   "effect": "vfx.meteor-shower.v002",
   "inputs": [],
   "tools": [
-    "mod/Shower.cs",
+    "src/GPTRegent/Shower.cs",
     "tools/vfx/meteor/crystal.js",
     "tools/vfx/meteor-shower-v001.mjs",
     "tools/vfx/meteor/orbit.js",

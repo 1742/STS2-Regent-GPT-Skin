@@ -1,6 +1,6 @@
 # 游戏文本 · 先古之民
 
-[角色与事件](README.md) · [简中定稿](../../mod/localization/zhs/ancients.json) · [英文定稿](../../mod/localization/eng/ancients.json) · [本机原版上下文](../../references/game-assets/localization/zhs/ancients.json)
+[角色与事件](README.md) · [简中定稿](../../src/GPTRegentText/localization/zhs/ancients.json) · [英文定稿](../../src/GPTRegentText/localization/eng/ancients.json) · [本机原版上下文](../../references/game-assets/localization/zhs/ancients.json)
 
 下表收录九位先古之民相关的 34 条改写。其余台词和推进按钮沿用原版。按组号连读前后句，检查对话节奏。
 

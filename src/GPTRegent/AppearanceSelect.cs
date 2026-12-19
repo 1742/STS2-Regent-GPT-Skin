@@ -1,4 +1,7 @@
 using Godot;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 
@@ -7,10 +10,31 @@ namespace GPTRegent;
 internal static class AppearanceSelect
 {
     internal static void Init(SceneTree tree){
+        if(AppearanceOwner.Managed){
+            // A previously selected skin may still return its private keys after
+            // its localization table has been unmounted. Resolve before lookup.
+            var hooks=new Harmony("gpt.regent.select.keys");
+            foreach(var (property,postfix) in new[]{
+                (nameof(CharacterModel.CharacterSelectTitle),nameof(Title)),
+                (nameof(CharacterModel.CharacterSelectDesc),nameof(Description))}){
+                try{
+                    hooks.Patch(AccessTools.PropertyGetter(typeof(CharacterModel),property),
+                        postfix:new HarmonyMethod(typeof(AppearanceSelect),postfix){priority=Priority.Last});
+                }catch(Exception e){GD.PushWarning("[GPTRegent] "+property+": "+e.Message);}
+            }
+        }
         tree.NodeAdded+=node=>{
             if(node is ColorRect {Name:var name} bg && name=="GPTSanctuary")
                 Callable.From(()=>Attach(bg)).CallDeferred();
         };
+    }
+
+    private static void Title(CharacterModel __instance,ref string __result){
+        if(__instance is Regent && AppearanceOwner.Active())__result="REGENT.title";
+    }
+
+    private static void Description(CharacterModel __instance,ref string __result){
+        if(__instance is Regent && AppearanceOwner.Active())__result="REGENT.description";
     }
 
     private static void Attach(ColorRect bg){
@@ -24,7 +48,9 @@ internal static class AppearanceSelect
         button.AddThemeFontSizeOverride("font_size",28);
         button.AddThemeStyleboxOverride("focus",new StyleBoxEmpty());
         panel.AddChild(button);
-        button.Position=new Vector2(plate.Position.X+12,plate.Position.Y-button.Size.Y-4);
+        button.Position=AppearanceOwner.Managed
+            ? new Vector2(plate.Position.X+(plate.Size.X-button.Size.X)/2,-80-button.Size.Y-12)
+            : new Vector2(plate.Position.X+12,plate.Position.Y-button.Size.Y-4);
         void Label(bool alt){
             bool zh=LocManager.Instance?.Language is "zhs" or "zht";
             var name=alt?"Astra":"Lord";
@@ -41,6 +67,7 @@ internal static class AppearanceSelect
         veil.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         Tween? fade=null;
         button.Pressed+=()=>{
+            if(!bg.IsVisibleInTree()||!AppearanceOwner.Active())return;
             bool target=!SkinSettings.Alternate;
             SkinSettings.Set("alternateOutfit",target);
             SkinSettings.Save();
@@ -52,12 +79,17 @@ internal static class AppearanceSelect
                 fade.TweenCallback(Callable.From(()=>{
                     shader.SetShaderParameter("alternate",target);
                     displayed=target;
+                    Skin.RefreshPreviews();
                 }));
             }
             fade.TweenProperty(veil,"modulate:a",0f,.32);
         };
-        bg.VisibilityChanged+=()=>button.Visible=bg.IsVisibleInTree();
-        button.Visible=bg.IsVisibleInTree();
+        void Refresh(){
+            if(!GodotObject.IsInstanceValid(button))return;
+            button.Visible=bg.IsVisibleInTree() && AppearanceOwner.Active();
+        }
+        bg.VisibilityChanged+=Refresh;
+        Refresh();
         bg.TreeExiting+=()=>{if(GodotObject.IsInstanceValid(button)){button.Hide();button.QueueFree();}};
     }
 }

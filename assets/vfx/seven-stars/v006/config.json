@@ -2,7 +2,7 @@
   "effect": "vfx.seven-stars.v006",
   "inputs": [],
   "tools": [
-    "mod/Seven.cs",
+    "src/GPTRegent/Seven.cs",
     "tools/vfx/meteor/shatter.js",
     "tools/vfx/meteor/crystal.js",
     "tools/vfx/meteor/light.js",

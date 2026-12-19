@@ -14,7 +14,7 @@ Astra 与 Lord 共用 GPT 的称呼、选人介绍、事件台词和[先古之�
 
 ## 双语定稿
 
-[简中角色表](../../mod/localization/zhs/characters.json) · [英文角色表](../../mod/localization/eng/characters.json)
+[简中角色表](../../src/GPTRegentText/localization/zhs/characters.json) · [英文角色表](../../src/GPTRegentText/localization/eng/characters.json)
 
 下表省略键前缀 `REGENT.` 和排版标签。修改时以两个 JSON 为准，更新对应行并保留解锁条件 `{Prerequisite}`，由游戏填入前置角色。
 
@@ -41,13 +41,13 @@ Astra 与 Lord 共用 GPT 的称呼、选人介绍、事件台词和[先古之�
 
 | 位置 | 用语与核对方式 |
 | --- | --- |
-| [选人](../../mod/AppearanceSelect.cs) | 「外观」对应 Outfit，两种语言均显示 Astra 或 Lord。检查切换前后的按钮宽度 |
-| [RitsuLib 设置](../../mod/RitsuSettingsPage.cs) | 标题为「GPT 储君美化」和 GPT Regent Cosmetics。「跟随外观」对应 Match outfit，「执月遮幕」对应 Lunar Veil，「碎星开天」对应 Daybreak。显示名和[存档值](../../mod/SkinSettings.cs)分开维护 |
-| [Lord 结算](../../mod/Execution/lord_panel.gd) | 伤害、溢出、回合对应 DMG、Over、Turn。用长卡名和多位伤害检查排版 |
+| [选人](../../src/GPTRegent/AppearanceSelect.cs) | 「外观」对应 Outfit，两种语言均显示 Astra 或 Lord。检查切换前后的按钮宽度 |
+| [RitsuLib 设置](../../src/GPTRegent/RitsuSettingsPage.cs) | 标题为「GPT 储君美化」和 GPT Regent Cosmetics。「跟随外观」对应 Match outfit，「执月遮幕」对应 Lunar Veil，「碎星开天」对应 Daybreak。显示名和[存档值](../../src/GPTRegent/SkinSettings.cs)分开维护 |
+| [Lord 结算](../../src/GPTRegent/Execution/lord_panel.gd) | 伤害、溢出、回合对应 DMG、Over、Turn。用长卡名和多位伤害检查排版 |
 
 ## 打包与核对
 
-[构建脚本](../../tools/game/build.ps1)复制两个语种的 `characters.json` 和 `ancients.json`。[PCK 打包脚本](../../tools/game/pack.gd)将它们写入 `res://GPTRegent/localization/`。每张表的两种语言应使用同一组键，角色各 16 项，先古之民各 34 条。对照[工程清单](../../tools/inventory/project.json)核实数量，并检查换行、标签配对和占位符。按[离线测试](../development/game.md#离线测试)切换语言，检查选人长文、设置项和事件文本，联机专用分支另行验收。
+[构建脚本](../../tools/game/build.ps1)复制两个语种的 `characters.json` 和 `ancients.json`。[PCK 打包脚本](../../tools/game/pack.gd)将它们写入 `res://GPTRegentText/localization/`。0.2.75 中仅文本包挂载这些表，[加载逻辑](../../src/GPTRegentText/Dialogue.cs) 在游戏通知界面刷新语言前合并已启用的 GPT 文本。每张表的两种语言应使用同一组键，角色各 16 项，先古之民各 34 条。对照[工程清单](../../tools/inventory/project.json)核实数量，并检查换行、标签配对和占位符。按[离线测试](../development/game.md#离线测试)切换语言，检查选人长文、设置项和事件文本，联机专用分支另行验收。
 
 ## 开发版验证记录
 

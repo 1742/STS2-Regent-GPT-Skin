@@ -2,7 +2,7 @@
   "effect": "vfx.lunar.v003",
   "inputs": [],
   "tools": [
-    "mod/Lunar.cs",
+    "src/GPTRegent/Lunar.cs",
     "tools/game/lunar.mjs",
     "tools/vfx/celestial/lunar.js"
   ],

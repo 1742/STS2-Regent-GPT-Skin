@@ -11,9 +11,9 @@
         "assets/vfx/shared/arena/v001/source/idle.png"
       ],
       "tools": [
-        "mod/CometEffect.cs",
-        "mod/CrushEffect.cs",
-        "mod/DyingStarEffect.cs",
+        "src/GPTRegent/CometEffect.cs",
+        "src/GPTRegent/CrushEffect.cs",
+        "src/GPTRegent/DyingStarEffect.cs",
         "tools/vfx/shared/arena.mjs",
         "tools/vfx/shared/legacy.mjs",
         "tools/vfx/preview.mjs",
@@ -35,7 +35,7 @@
         "assets/vfx/sovereign/orbit/v002/source/idle*.png"
       ],
       "tools": [
-        "mod/Blades.cs",
+        "src/GPTRegent/Blades.cs",
         "tools/vfx/sovereign/sprites.mjs",
         "tools/vfx/sovereign/preview.mjs",
         "tools/vfx/orrery-orb.mjs",
@@ -58,7 +58,7 @@
         "assets/vfx/strike/v021/config.json"
       ],
       "tools": [
-        "mod/Meteor.cs",
+        "src/GPTRegent/Meteor.cs",
         "tools/game/meteor.mjs",
         "tools/vfx/meteor/shatter.js",
         "tools/vfx/meteor/crystal.js",
@@ -81,7 +81,7 @@
         "assets/vfx/guard/v004/config.json"
       ],
       "tools": [
-        "mod/BattleEffects.cs",
+        "src/GPTRegent/BattleEffects.cs",
         "tools/game/effects.mjs",
         "tools/vfx/shared/guard.mjs"
       ],
@@ -97,7 +97,7 @@
         "assets/vfx/meteor-shower/v002/config.json"
       ],
       "tools": [
-        "mod/Shower.cs",
+        "src/GPTRegent/Shower.cs",
         "tools/vfx/meteor/crystal.js",
         "tools/vfx/meteor-shower-v001.mjs",
         "tools/vfx/meteor/orbit.js",
@@ -116,7 +116,7 @@
         "assets/vfx/starlight/v004/config.json"
       ],
       "tools": [
-        "mod/Starlight.cs",
+        "src/GPTRegent/Starlight.cs",
         "tools/game/starlight.mjs",
         "tools/vfx/shared/impact.js",
         "tools/vfx/celestial/starlight.js",
@@ -138,7 +138,7 @@
         "assets/vfx/rift/v001/config.json"
       ],
       "tools": [
-        "mod/Rift.cs",
+        "src/GPTRegent/Rift.cs",
         "tools/game/rift.mjs",
         "tools/vfx/shared/impact.js",
         "tools/vfx/celestial/rift.js"
@@ -157,7 +157,7 @@
         "assets/vfx/pulse/v003/config.json"
       ],
       "tools": [
-        "mod/Pulse.cs",
+        "src/GPTRegent/Pulse.cs",
         "tools/game/pulse.mjs",
         "tools/vfx/shared/impact.js",
         "tools/vfx/celestial/pulse.js",
@@ -177,7 +177,7 @@
         "assets/vfx/radiate/v001/config.json"
       ],
       "tools": [
-        "mod/Pulse.cs",
+        "src/GPTRegent/Pulse.cs",
         "tools/game/pulse.mjs",
         "tools/vfx/shared/impact.js",
         "tools/vfx/celestial/pulse.js",
@@ -198,7 +198,7 @@
         "assets/vfx/hammer/v007/config.json"
       ],
       "tools": [
-        "mod/Hammer.cs",
+        "src/GPTRegent/Hammer.cs",
         "tools/game/hammer.mjs",
         "tools/vfx/hammer/strike.js",
         "tools/vfx/hammer/stone.js",
@@ -222,7 +222,7 @@
         "assets/vfx/lance/v007/config.json"
       ],
       "tools": [
-        "mod/Lance.cs",
+        "src/GPTRegent/Lance.cs",
         "tools/game/lance.mjs",
         "tools/vfx/shared/impact.js",
         "tools/vfx/lance/concept.mjs",
@@ -251,7 +251,7 @@
         "assets/vfx/dragon-breath/v007/config.json"
       ],
       "tools": [
-        "mod/Breath.cs",
+        "src/GPTRegent/Breath.cs",
         "tools/game/breath.mjs",
         "tools/vfx/meteor/crystal.js",
         "tools/vfx/dragon/breath.js",
@@ -277,7 +277,7 @@
         "assets/vfx/crash-landing/v011/config.json"
       ],
       "tools": [
-        "mod/Landing.cs",
+        "src/GPTRegent/Landing.cs",
         "tools/vfx/meteor/shatter.js",
         "tools/vfx/meteor/crystal.js",
         "tools/vfx/dragon/motion.mjs",
@@ -298,7 +298,7 @@
         "assets/vfx/sovereign/forge/v002/config.json"
       ],
       "tools": [
-        "mod/Blades.cs",
+        "src/GPTRegent/Blades.cs",
         "tools/game/blade-frames.mjs",
         "tools/vfx/sovereign/float.js",
         "tools/vfx/blade-forge.mjs",
@@ -317,7 +317,7 @@
         "assets/vfx/sovereign/attack/v004/config.json"
       ],
       "tools": [
-        "mod/Blades.cs",
+        "src/GPTRegent/Blades.cs",
         "tools/game/blade-frames.mjs",
         "tools/vfx/sovereign/aoe.js",
         "tools/vfx/blade-attack.mjs",
@@ -339,7 +339,7 @@
         "assets/vfx/sovereign/aoe/v003/config.json"
       ],
       "tools": [
-        "mod/Blades.cs",
+        "src/GPTRegent/Blades.cs",
         "tools/game/blade-frames.mjs",
         "tools/vfx/sovereign/aoe.js",
         "tools/vfx/blade-attack.mjs",
@@ -361,7 +361,7 @@
         "assets/vfx/seven-stars/v006/config.json"
       ],
       "tools": [
-        "mod/Seven.cs",
+        "src/GPTRegent/Seven.cs",
         "tools/vfx/meteor/shatter.js",
         "tools/vfx/meteor/crystal.js",
         "tools/vfx/meteor/light.js",
@@ -381,7 +381,7 @@
         "assets/vfx/lunar/v003/config.json"
       ],
       "tools": [
-        "mod/Lunar.cs",
+        "src/GPTRegent/Lunar.cs",
         "tools/game/lunar.mjs",
         "tools/vfx/celestial/lunar.js"
       ],
@@ -398,7 +398,7 @@
         "assets/vfx/stardust/v001/config.json"
       ],
       "tools": [
-        "mod/Dust.cs",
+        "src/GPTRegent/Dust.cs",
         "tools/vfx/celestial/stardust.js",
         "tools/vfx/celestial/stardust.mjs"
       ],
@@ -415,7 +415,7 @@
         "assets/vfx/supermassive/v003/config.json"
       ],
       "tools": [
-        "mod/Mass.cs",
+        "src/GPTRegent/Mass.cs",
         "tools/game/mass.mjs",
         "tools/vfx/mass/scene.js",
         "tools/vfx/mass/rocks.js",
@@ -433,7 +433,7 @@
         "assets/vfx/void/v001/config.json"
       ],
       "tools": [
-        "mod/VoidWings.cs",
+        "src/GPTRegent/VoidWings.cs",
         "tools/game/void.mjs",
         "tools/rig/wings-v032.mjs",
         "tools/vfx/shared/wings.js"
@@ -450,7 +450,7 @@
         "assets/vfx/minion/v001/config.json"
       ],
       "tools": [
-        "mod/Dot.cs",
+        "src/GPTRegent/Dot.cs",
         "tools/vfx/minion-v001.mjs"
       ],
       "preview": [

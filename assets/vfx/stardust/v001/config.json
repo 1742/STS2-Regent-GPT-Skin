@@ -2,7 +2,7 @@
   "effect": "vfx.stardust.v001",
   "inputs": [],
   "tools": [
-    "mod/Dust.cs",
+    "src/GPTRegent/Dust.cs",
     "tools/vfx/celestial/stardust.js",
     "tools/vfx/celestial/stardust.mjs"
   ],

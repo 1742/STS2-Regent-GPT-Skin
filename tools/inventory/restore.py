@@ -48,6 +48,6 @@ def restore(backup, target):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', type=Path)
-    parser.add_argument('--backup', type=Path, default=ROOT / 'backups' / read(ROOT / 'mod/GPTRegent.json')['version'])
+    parser.add_argument('--backup', type=Path, default=ROOT / 'backups' / read(ROOT / 'src/GPTRegent/GPTRegent.json')['version'])
     args = parser.parse_args()
     restore(args.backup, args.target.absolute())

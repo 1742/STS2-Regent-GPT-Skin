@@ -72,7 +72,7 @@ try {
     $fresh=Get-ManagedSummary ([IO.File]::OpenRead($file))
     $entries=$original.Resources
     if($OptimizedAssets){
-        $entries['GPTRegent.Execution.player.gd']=(Get-FileHash "$PSScriptRoot/../../mod/Execution/player.gd").Hash
+        $entries['GPTRegent.Execution.player.gd']=(Get-FileHash "$PSScriptRoot/../../src/GPTRegent/Execution/player.gd").Hash
         # Independently measured on the approved 0.2.73 contact-frame trial.
         $entries['GPTRegent.Execution.astra.bin']='835130B3CBD78B14E5B42026E5DF167BF56016E0AF5CC7CE45DCAF6AD9BA5698'
         $entries['GPTRegent.Execution.lord.bin']='4F7A821B5C6F364B6E235555A8F9C2D567AB3DD1003EBFD26853FE96E1E6393E'

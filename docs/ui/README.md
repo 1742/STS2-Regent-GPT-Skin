@@ -12,11 +12,11 @@
 | --- | --- | --- |
 | 顶栏头像与地图标记 | [map-avatar/v001](../../assets/ui/map-avatar/v001/) | 在概念图中选头像 C、地图 B。保留头像、外轮廓和地图标记三张透明图，随 PCK 覆盖原版路径。修改时在地图浅底和暗色顶栏分别检查轮廓 |
 | 计数器 | [counters/v012](../../assets/ui/counters/v012/) | 2048 × 1152 图集每格 128 px，16 列。16 至 143 存地球自转。大盘 12 秒正转，小盘 8 秒反转。保留原生读数、滑入动画和悬停，整体放大 1.22 倍，按 720p 右移 20 px |
-| 费用角标与卡框 | [costs/v003](../../assets/ui/costs/v003/) | Sol 和 Luna 各 440 × 440，去掉外缘天体，保留六瓣及主图案。[CardFrames.cs](../../mod/CardFrames.cs) 用着色器把原版框调成香槟金 |
-| 正文图标 | [inline/v001](../../assets/ui/inline/v001/) | 先绘制 384 px 图再缩至 24 px。[InlineIcons.cs](../../mod/InlineIcons.cs) 识别储君正文，保持费用图独立 |
-| 回合键与牌堆 | [piles/v005](../../assets/ui/piles/v005/) | 日落月升按钮与发光层独立，三个牌堆共六张图。消耗牌边上的卡片静止，旋涡顺时针 18 秒一圈。[CombatHud.cs](../../mod/CombatHud.cs) 保留原生数字和交互 |
+| 费用角标与卡框 | [costs/v003](../../assets/ui/costs/v003/) | Sol 和 Luna 各 440 × 440，去掉外缘天体，保留六瓣及主图案。[CardFrames.cs](../../src/GPTRegentUI/CardFrames.cs) 用着色器把原版框调成香槟金 |
+| 正文图标 | [inline/v001](../../assets/ui/inline/v001/) | 先绘制 384 px 图再缩至 24 px。[InlineIcons.cs](../../src/GPTRegentUI/InlineIcons.cs) 识别储君正文，保持费用图独立 |
+| 回合键与牌堆 | [piles/v005](../../assets/ui/piles/v005/) | 日落月升按钮与发光层独立，三个牌堆共六张图。消耗牌边上的卡片静止，旋涡顺时针 18 秒一圈。[CombatHud.cs](../../src/GPTRegentUI/CombatHud.cs) 保留原生数字和交互 |
 
-RitsuLib 的[两个独立开关](../development/game.md#玩家设置)分别控制战斗界面和卡牌框。关闭战斗界面美化时保留原版计数器的位置、大小、数字和交互。关闭卡牌框美化时，卡牌复用会恢复星辉角标纹理和两种角标的过滤方式。
+0.2.75 界面包在 RitsuLib「GPT 储君界面」提供的[两个独立开关](../development/game.md#玩家设置)分别控制战斗界面和卡牌框。关闭战斗界面美化时保留原版计数器的位置、大小、数字和交互。关闭卡牌框美化时，卡牌复用会恢复星辉角标纹理和两种角标的过滤方式。
 
 计数器、费用和正文图标共用 [celestial-ui.cjs](../../tools/game/celestial-ui.cjs) 的描边和色板。调整时先看空值、双位能量及三位星辉，再看实机手牌和图鉴正文。分别检查普通、双费用、星辉 X 费、正文图标和独立提示框。网页使用定稿图集模拟，字体与实际游戏有差异。
 

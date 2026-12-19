@@ -5,7 +5,7 @@
     "assets/vfx/dragon-breath/v007/parts/fire.png"
   ],
   "tools": [
-    "mod/Breath.cs",
+    "src/GPTRegent/Breath.cs",
     "tools/game/breath.mjs",
     "tools/vfx/meteor/crystal.js",
     "tools/vfx/dragon/breath.js",

@@ -1,28 +1,28 @@
 # 储君游戏接入与回归
 
-[制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../mod/) · [测试入口](../../tools/game/CombatTest.cs)
+[制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../src/GPTRegent/) · [测试入口](../../tools/game/CombatTest.cs)
 
 当前普通包为 [0.2.74](../../dist/0.2.74/GPTRegent-0.2.74.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，工坊公开条目已上传 0.2.74。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
 
 ## 运行入口
 
-[Skin.Init](../../mod/Skin.cs) 注册选人、房间、牌面和战斗界面。在储君的战斗节点就绪后装配骨架，战斗特效与处决分别监听事件。优先沿用原生节点的挂载、目标位置、朝向与结算。接入新表现时核对以下边界。
+[Skin.Init](../../src/GPTRegent/Skin.cs) 注册选人、房间、牌框和战斗界面。在储君的战斗节点就绪后装配骨架，战斗特效与处决分别监听事件。优先沿用原生节点的挂载、目标位置、朝向与结算。接入新表现时核对以下边界。
 
 | 模块 | 实现和输入 | 验收重点 |
 | --- | --- | --- |
-| 外观 | [AppearanceSelect](../../mod/AppearanceSelect.cs) 与 [选人导出](../../tools/game/select-animated.cjs) | 首次为 Astra，保存后尊重玩家选择。切换服装、切人再返回时，背景与角色同步，深靛过场 0.52 秒 |
-| 商店、篝火、手势 | [RoomSkin](../../mod/RoomSkin.cs) 与 [房间导出](../../tools/game/rooms.ps1) | 两套房间人物按原接入尺寸缩小 10%。多人选择遗物时，手势跟随本机服装 |
-| 动作 | [Motions](../../mod/Motions.cs) 与 [透明图集](../../tools/game/motions.mjs) | 待机、受击走实时 Spine。通用攻击和技能用 [实时动作](../../mod/Aim.cs)，专属动作和死亡走图集。复归接实时待机和星象仪。与帝皇蟹相遇时跟随原版转向 |
-| 战斗特效 | [BattleEffects](../../mod/BattleEffects.cs) 与 [逐卡映射](../vfx/mapping.md) | 原版伤害、格挡、增益和出牌次数保持一致。检查单体、群攻、重复施放、提前击杀和跨回合打出 |
-| 本地化 | [双语表](../../mod/localization/) 与 [游戏文本](../localization/README.md) | 中英文角色表键集合一致，各有 16 项。先古之民各 34 条，历史线沿用原文 |
+| 外观 | [AppearanceSelect](../../src/GPTRegent/AppearanceSelect.cs) 与 [选人导出](../../tools/game/select-animated.cjs) | 首次为 Astra，保存后尊重玩家选择。切换服装、切人再返回时，背景与角色同步，深靛过场 0.52 秒 |
+| 商店、篝火、手势 | [RoomSkin](../../src/GPTRegent/RoomSkin.cs) 与 [房间导出](../../tools/game/rooms.ps1) | 两套房间人物按原接入尺寸缩小 10%。多人选择遗物时，手势跟随本机服装 |
+| 动作 | [Motions](../../src/GPTRegent/Motions.cs) 与 [透明图集](../../tools/game/motions.mjs) | 待机、受击走实时 Spine。通用攻击和技能用 [实时动作](../../src/GPTRegent/Aim.cs)，专属动作和死亡走图集。复归接实时待机和星象仪。与帝皇蟹相遇时跟随原版转向 |
+| 战斗特效 | [BattleEffects](../../src/GPTRegent/BattleEffects.cs) 与 [逐卡映射](../vfx/mapping.md) | 原版伤害、格挡、增益和出牌次数保持一致。检查单体、群攻、重复施放、提前击杀和跨回合打出 |
+| 本地化 | [双语表](../../src/GPTRegentText/localization/) 与 [游戏文本](../localization/README.md) | 中英文角色表键集合一致，各有 16 项。先古之民各 34 条，历史线沿用原文 |
 
 ## 玩家设置
 
-[SkinSettings](../../mod/SkinSettings.cs) 使用 `user://gpt_regent_settings.json`。RitsuLib 提供可选的「GPT 储君美化」设置页。构建需要其引用程序集，运行时无库也能使用默认设置。独立测试包可以将设置写到测试输出目录。
+[SkinSettings](../../src/GPTRegent/SkinSettings.cs) 使用 `user://gpt_regent_settings.json`。RitsuLib 提供可选的「GPT 储君美化」和「GPT 储君界面」设置页。界面设置写入 `user://gpt_regent_ui_settings.json`，首次读取旧设置中的 cardFrames 和 combatHud。构建需要其引用程序集，运行时无库也能使用默认设置。独立测试包可以将设置写到测试输出目录。
 
 | 选项 | 默认值与生效时机 |
 | --- | --- |
-| 卡面 | 开启。下次取得卡图时读取，不影响牌框与费用角标 |
+| 自定义卡面（`cardArt`） | 0.2.74 在主包切换。0.2.75 在 RitsuLib 的「GPT 储君卡面」切换，重新打开卡牌页面生效。启用 Skin Changer 后由其接管，不显示此页 |
 | 自定义卡牌框（`cardFrames`） | 开启。关闭后，下次加载卡牌时恢复原版牌框和费用角标。卡面插画和正文图标不受影响 |
 | 自定义战斗界面（`combatHud`） | 开启。下一场战斗生效，控制抽牌堆、弃牌堆、消耗堆、能量与星辉计数器和结束回合按钮。关闭后使用原版外观 |
 | 战斗悬停、房间悬停 | 均开启，切换时刷新当前悬停 |
@@ -32,9 +32,44 @@
 
 离线档 40004 已在游戏 0.115.0 上验证两项开关。设置 `GPT_REGENT_SETTINGS=visuals` 检查默认外观，设为 `stock` 检查关闭两项后的原版界面。两轮测试均通过 RitsuLib 读写设置，检查简中和英文标签，并在同一张手牌上切换牌框、重新加载，确认角标随牌框变化且自定义卡画保留。
 
+## 四包测试版
+
+[build.ps1](../../tools/game/build.ps1) 输出四个并列目录。工坊准备目录应只包含这四个目录，不能包含测试探针、第三方 Mod、参考作品或工作区。不要上传本地测试版。各包有独立清单、DLL、PCK 和 512×512 的 `mod_image.png`。游戏详情页通过 `res://<Mod ID>/mod_image.png` 读取导入资源，目录另附原 PNG。切换器隔离未选中的人物或卡面包时，对应图标资源路径可能暂时不可用。
+
+普通构建后用项目 Python 执行 `tools/game/bundle.py .godot/game-build/skin build/local-four`，输出路径必须是新目录。生成四个单包、一个合集和 SHA256SUMS.txt，按白名单收集文件并验证 ZIP。不要对外分发带 COMBAT_TEST 的测试构建。跑 smoke 时先在隔离副本启用待测扩展，smoke 脚本只接管主包。界面开关测试需要同版 UI、RitsuLib，语言测试需要文本包。
+
+### 0.2.75 四包离线验收
+
+选人页使用 [AppearanceOwner](../../src/GPTRegent/AppearanceOwner.cs) 反射查询 Skin Changer 的角色提供者和玩家席位。切换器缺席时保留原生换装。只在 GPT 人物生效时将储君选人标题和介绍指向 REGENT 的本地化键，避免前一个皮肤卸载后残留失效键。文本扩展仍独立控制 REGENT 对应的文案，选原版人物时也可使用 GPT 文案。[选人预览](../../src/GPTRegent/Skin.cs) 只挂待机骨架，换装时在淡场中刷新，不初始化战斗事件、处决和悬停。不要通过拦截其他 Mod 的音频、隐藏其菜单或改写切换器配置来处理第三方行为。
+
+隔离实测记录见 `build/cardcompat/`。未装 CZN 兼容补丁时，`beforeSC` 复现海德玛丽切回 GPT 串名，`keysSC` 验证默认人物、海德玛丽、GPT、换装、铁甲战士、返回 GPT 的选人路径，`keysNative` 验证不启用切换器时的换装。`keysOff` 验证关闭文本扩展后切回 GPT 显示原版储君文案。操作下拉框采用选项信号。CZN 侧栏及说明滚动区域仍可能留下，测试用静音驱动，未验证语音和独立兼容补丁。
+
+游戏 0.115.0，离线档 40004。通过保存的 Mod 启用列表和切换器配置启动游戏，创建储君单人战斗，检查手牌、牌框、角标、正文图标、计数器、牌堆和结束回合按钮。单测探针和第三方 Mod 均不在安装包内。
+
+| 组合 | 实测结果 |
+| --- | --- |
+| 人物、卡面、界面、文本分别单装 | 四轮均进入战斗。人物包单装保留原版界面，界面包单装保留原版人物与卡图。文本包单装两语种各 16 项角色文本和 34 条先古对白匹配 |
+| 四包共存 | 四个 512×512 图标资源均可加载。95 张卡刷新成功，95 张大图匹配。小图逐一在等尺寸视口渲染，95 张像素一致。直接读取带 mipmaps 的 GPU 小图会得到不同数据，验收使用视口输出 |
+| 切换器 1.0.47、海德玛丽 2.4.2、CZN Core 2.5.4 | GPT 人物配 GPT 卡图、海德玛丽配 GPT 卡图均比对 95 张通过。反向选择 GPT 人物与海德玛丽卡面时 95 张节点跟随选图，「七星」详情同步。界面包可独立启用 |
+| 文本冲突 | 只用 PCK 且选海德玛丽时，两种语言各仅 11 项角色文本匹配、先古对白 0 条。调整顺序仍有冲突。独立文本 DLL 在语言刷新前合并两张表，复测两种语言均 50/50。关闭文本扩展后两种语言均无 GPT 覆盖 |
+| 不使用切换器 | 海德玛丽配 GPT 卡面、UI 和文本可进入战斗。若两个人物包同时启用，实测出现 GPT 战斗人物配海德玛丽头像，建议只开其中一个人物包 |
+
+本机日志和截图在 `build/cardcompat/`，四包原生组合见 `fAll`，切换器组合见 `finalCross`、`fReverse`、`fManaged`，文本关闭对照见 `fOff`。部分运行记录了 Godot 线程任务或退出时资源未释放的提示，未阻断这些检查。未核验联机、局中热切换或完整通关。
+
+## 独立卡面扩展
+
+单独重打卡面时，先导出 95 对 WebP，再用 [cards.ps1](../../tools/game/cards.ps1) 指定游戏目录 `-Game`、Godot 控制台程序 `-Godot` 和绝对输出目录 `-Work`。主包不依赖扩展。跑 `GPT_REGENT_ART=1` 前，在隔离副本中安装并启用同版扩展，关闭切换器，以检查原生大小图。
+
+- [扩展 PCK](../../tools/game/pack-cards.gd) 包含大图的 Godot 导入映射与纹理、小图 WebP 和 ID 表。切换器 1.0.47 会隔离此包并按卡图分组加载。单独塞入 WebP 文件未被识别。
+- [扩展 DLL](../../src/GPTRegentCards/Portraits.cs) 在原生加载时处理小图和详情图。CZN Core 在模型取图后还会写入卡牌节点，扩展在该回调后同步节点。使用切换器时由它处理卡图和详情页。处决取图跟随切换器对 Portrait 的选择。
+- [卡面设置](../../src/GPTRegentCards/RitsuSettingsPage.cs) 单独读写 `user://gpt_regent_cards_settings.json`。首次从旧主包迁移 `cardArt`，无记录默认开启。关闭时跳过模型大小图和卡牌节点的全部写入，不强制覆盖其他皮肤。Skin Changer 隔离卡面包时不注册页面，不读取或改写原生偏好。
+- 离线档 40004，游戏 0.115.0，海德玛丽 2.4.2，CZN Core 2.5.4。旧主包单装时「七星」为 250×190。两皮肤原生共存时取图仍是 GPT，刷新后节点变为 CZN 的 375×285。使用切换器时旧主包识别为 0 张，扩展为 95 张。测试分开选择人物及卡图，核对模型、卡牌节点和详情页。切换器的 `cards:regent` 只覆盖储君组，完整配置还需 `cards:misc`、`cards:ancients`。
+- 实测以切换器保存的配置启动游戏。GPT 和海德玛丽人物各搭配 GPT 卡面，95 张模型纹理解码后逐像素匹配，95 张卡完整执行 `NCard.UpdateVisuals` 后节点纹理与模型一致。「七星」另测详情页，切到海德玛丽图和原版图均可生效。只调用内部 `UpdatePortrait` 时，海德玛丽人物仍可暂时写回 CZN 图，所以验收要看完整刷新后的结果。
+- 工坊未发布拆包版。切换器下拉框的手动操作、局中热切换、联机和处决动画内的卡面仍需玩家回归。
+
 ## 卡面、悬停与界面
 
-卡面按 [95 张选版](../cards/catalog.md) 导出 190 张 WebP。每个游戏 ID 对应一大一小两张。调整构图时用 [export.py](../../tools/cards/export.py) 导出，再从 [套框画廊](../../design/cards/index.html) 检查标题遮挡，两张先古牌使用单独的竖幅处理。卡面、费用角标、计数器和牌堆图片嵌入 DLL，正文图标由 [pack.gd](../../tools/game/pack.gd) 连同导入映射写入 PCK。
+卡面按 [95 张选版](../cards/catalog.md) 导出 190 张 WebP。每个游戏 ID 对应一大一小两张。调整构图时用 [export.py](../../tools/cards/export.py) 导出，再从 [套框画廊](../../design/cards/index.html) 检查标题遮挡，两张先古牌使用单独的竖幅处理。费用角标、计数器和牌堆图片嵌入 GPTRegentUI.dll，正文图标由 [pack.gd](../../tools/game/pack.gd) 连同导入映射写入 GPTRegentUI.pck。
 
 - 实机核对图鉴、奖励选牌、手牌和详情页。覆盖普通费用、双费用、星辉 X 费，确认正文能量和星辉图标在战斗外也可见。
 - 顶栏头像用 C，地图标记用 B。计数器为六瓣星环，费用角标为 Sol 和 Luna。结束回合按钮表现日落月升，消耗堆漩涡顺时针 18 秒一圈。
@@ -51,7 +86,7 @@
 
 [制作手册](../execution/README.md) · [离线放映室](../../design/execution/index.html) · [Astra 复剪](../execution/astra-rebuild.md) · [Lord 复剪](../execution/lord-rebuild.md) · [实机回归](../execution/review.md)
 
-[Execution.cs](../../mod/Execution.cs) 只为单人、开启战斗特效且允许处决的玩家预载。只有手动打出的首轮攻击可以启动预判。自动出牌、重复施放、反伤、能力和遗物伤害均不能独立开始演出。最后一名主敌预计会被消灭且伤害达到门槛时触发。比较时累计到致死一段，扣除格挡，计入溢出，群攻不叠加其他目标的伤害。段间状态变化可能造成预判误差，面板以实际结算为准。
+[Execution.cs](../../src/GPTRegent/Execution.cs) 只为单人、开启战斗特效且允许处决的玩家预载。只有手动打出的首轮攻击可以启动预判。自动出牌、重复施放、反伤、能力和遗物伤害均不能独立开始演出。最后一名主敌预计会被消灭且伤害达到门槛时触发。比较时累计到致死一段，扣除格挡，计入溢出，群攻不叠加其他目标的伤害。段间状态变化可能造成预判误差，面板以实际结算为准。
 
 ### 画面与交互
 
@@ -67,7 +102,7 @@
 
 ## 重建当前版本
 
-先按 [清单与隔离重建](assets.md) 恢复本地文件并比对普通包。入口为 [build.ps1](../../tools/game/build.ps1)，可指定 `-Game`、`-Godot` 和 `-ExecutionPython`。普通包输出到 `.godot/game-build/skin/GPTRegent`，测试包在 `.godot/game-build/test/GPTRegent`。默认构建和 `-Smoke` 都启用[战斗资源存储优化与读回校验](assets.md#战斗资源存储)。两套处决默认经 [H.264 编码](../../tools/game/h264.py)，本地默认使用 [A 版](../../tools/game/ffmpeg/README.md)，发布时复制五个构建文件并附上 `FFmpeg-source` 目录，包含配套的 `GPTRegentVideo.dll` 和 `FFmpeg-LGPL.txt`。历史版 0.2.73 依赖 Windows x64 的 Media Foundation。仅在相同资产已经完整渲染且本次只改代码时使用 `-ReuseSheets`。
+先按 [清单与隔离重建](assets.md) 恢复本地文件并比对普通包。入口为 [build.ps1](../../tools/game/build.ps1)，可指定 `-Game`、`-Godot` 和 `-ExecutionPython`。普通构建输出到 `.godot/game-build/skin/`，测试构建在 `.godot/game-build/test/`。默认构建和 `-Smoke` 都启用[战斗资源存储优化与读回校验](assets.md#战斗资源存储)。两套处决默认经 [H.264 编码](../../tools/game/h264.py)，本地默认使用 [A 版](../../tools/game/ffmpeg/README.md)，人物包另附 `FFmpeg-source` 目录，包含配套的 `GPTRegentVideo.dll` 和 `FFmpeg-LGPL.txt`。历史版 0.2.73 依赖 Windows x64 的 Media Foundation。仅在相同资产已经完整渲染且本次只改代码时使用 `-ReuseSheets`。
 
 ### 离线测试
 

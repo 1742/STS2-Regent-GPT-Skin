@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using System.Reflection;
 
-namespace GPTRegent;
+namespace GPTRegentUI;
 
 internal static class InlineIcons
 {
@@ -19,7 +19,7 @@ internal static class InlineIcons
         try{
             // BBCode textures must reload from the PCK after the game evicts its cache.
             if(!ResourceLoader.Exists(Energy,"Texture2D") || !ResourceLoader.Exists(Star,"Texture2D"))
-                throw new IOException("Missing inline textures in GPTRegent.pck");
+                throw new IOException("Missing inline textures in GPTRegentUI.pck");
             energyTipIcon=ResourceLoader.Load<Texture2D>(Energy,cacheMode:ResourceLoader.CacheMode.Ignore);
             // Both normal and upgrade descriptions pass through this overload.
             var format=typeof(CardModel).GetMethods(BindingFlags.NonPublic|BindingFlags.Instance)
@@ -29,7 +29,7 @@ internal static class InlineIcons
                 postfix:new HarmonyMethod(typeof(InlineIcons),nameof(Replace)));
             harmony.Patch(AccessTools.Method(typeof(HoverTipFactory),"ForEnergyWithIconPath"),
                 postfix:new HarmonyMethod(typeof(InlineIcons),nameof(ReplaceEnergyTip)));
-        }catch(Exception e){GD.PushError("[GPTRegent] inline icons ",e);}
+        }catch(Exception e){GD.PushError("[GPTRegentUI] inline icons ",e);}
     }
 
     // The factory already resolved the local character. Preserve its localized

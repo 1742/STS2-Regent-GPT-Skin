@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 
-namespace GPTRegent;
+namespace GPTRegentUI;
 
 internal static class CombatHud
 {
@@ -27,7 +27,7 @@ internal static class CombatHud
             }
             new Harmony("gpt.regent.cosmetic.hud").Patch(AccessTools.Method(typeof(NCombatUi),nameof(NCombatUi.Activate)),
                 postfix:new HarmonyMethod(typeof(CombatHud),nameof(Apply)));
-        }catch(Exception e){GD.PushError("[GPTRegent] HUD init ",e);}
+        }catch(Exception e){GD.PushError("[GPTRegentUI] HUD init ",e);}
     }
 
     private static void Set(Node root,string path,string name){
@@ -65,6 +65,6 @@ internal static class CombatHud
             var ring=Layer("GPTRing","ring");
             Layer("GPTCards","cards");
             ring.CreateTween().SetLoops().TweenProperty(ring,"rotation",Mathf.Tau,18).From(0f);
-        }catch(Exception e){GD.PushError("[GPTRegent] HUD attach ",e);}
+        }catch(Exception e){GD.PushError("[GPTRegentUI] HUD attach ",e);}
     }
 }

@@ -3,7 +3,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 
-namespace GPTRegent;
+namespace GPTRegentUI;
 
 internal static class CardFrames
 {
@@ -44,7 +44,7 @@ internal static class CardFrames
                 """}};
             new Harmony("gpt.regent.cosmetic.frames").Patch(AccessTools.Method(typeof(NCard),"Reload"),
                 postfix:new HarmonyMethod(typeof(CardFrames),nameof(Apply)));
-        }catch(Exception e){GD.PushError("[GPTRegent] card frames ",e);}
+        }catch(Exception e){GD.PushError("[GPTRegentUI] card frames ",e);}
     }
 
     private static void Apply(NCard __instance){

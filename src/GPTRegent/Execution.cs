@@ -317,7 +317,11 @@ internal static class Execution
             GD.Print("[test] begin execution ",Time.GetTicksMsec());
 #endif
             bool english=LocManager.Instance?.Language is not ("zhs" or "zht");
-            bool ok=player.Call("begin",stats,card.BigPortrait,english,layers).AsBool();
+            // Skin Changer 1.0.47 applies its selection to Portrait and the
+            // inspect node, while BigPortrait still returns the stock PNG.
+            var getter=AccessTools.PropertyGetter(typeof(CardModel),nameof(CardModel.Portrait));
+            var managed=Harmony.GetPatchInfo(getter)?.Owners.Contains("Gurio.SkinChanger")==true;
+            bool ok=player.Call("begin",stats,managed?card.Portrait:card.BigPortrait,english,layers).AsBool();
             if(!ok)throw new InvalidOperationException("Film setup failed");
             replacing=play;
             subject=last;

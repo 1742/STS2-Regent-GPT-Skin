@@ -13,9 +13,9 @@
         "design/character/references/inspiration.jpg"
       ],
       "tools": [
-        "mod/BattleEffects.cs",
-        "mod/Motions.cs",
-        "mod/Skin.cs",
+        "src/GPTRegent/BattleEffects.cs",
+        "src/GPTRegent/Motions.cs",
+        "src/GPTRegent/Skin.cs",
         "tools/game/atlas.mjs",
         "tools/game/build.ps1",
         "tools/game/motions.mjs",
@@ -361,7 +361,7 @@
         "assets/character/astra/merchant/v005/source/idle.png"
       ],
       "tools": [
-        "mod/RoomSkin.cs",
+        "src/GPTRegent/RoomSkin.cs",
         "tools/game/shop.mjs",
         "tools/rig/compare-merchant.mjs"
       ],
@@ -384,7 +384,7 @@
         "assets/character/astra/rest-site/v003/source/rest.png"
       ],
       "tools": [
-        "mod/RoomSkin.cs",
+        "src/GPTRegent/RoomSkin.cs",
         "tools/game/rest.mjs",
         "tools/rig/compare-rest.mjs"
       ],
@@ -412,7 +412,7 @@
         "assets/character/lord/hands/v003/export/scissors.png"
       ],
       "tools": [
-        "mod/RoomSkin.cs",
+        "src/GPTRegent/RoomSkin.cs",
         "tools/game/hands-v003.mjs",
         "tools/vector/knot.path"
       ],

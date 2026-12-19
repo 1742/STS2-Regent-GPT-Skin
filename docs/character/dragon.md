@@ -1,6 +1,6 @@
 # 白龙形态
 
-[人物制作手册](README.md) · [白龙 v012 设定图](../../assets/character/shared/dragon/v012/source/white-dragon.png) · [游戏中的化龙与复归](../../mod/Landing.cs) · [吐息](../../mod/Breath.cs)
+[人物制作手册](README.md) · [白龙 v012 设定图](../../assets/character/shared/dragon/v012/source/white-dragon.png) · [游戏中的化龙与复归](../../src/GPTRegent/Landing.cs) · [吐息](../../src/GPTRegent/Breath.cs)
 
 两套外观共用一条白龙。造型参考《艾尔登法环》的兰斯桑克斯，吐息的扫射节奏参考普兰顿桑克斯。保留白色大体面和分节鳞片，肩、肘、腹部用浅紫阴影分出承重关系。外部图像和视频只用于本地研究。
 

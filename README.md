@@ -14,7 +14,26 @@
 - **95 张新卡面与配套界面。** 包含储君池 91 张和衍生牌 4 张，以及香槟金牌框、头像、地图标记、能量与星辉计数器、结束回合按钮和三个牌堆。
 - **悬停彩蛋与双语文案。** [四档额度表情与亮绿切角充值卡](design/expressions/quota-live.html)已定稿并通过离线实测，已收录到本机 0.2.68 普通包。篝火「重置 / Reset」随语言切换卡面，沿用原版回血。26 张手牌可触发表情。商店与篝火有八张日常插画。简体中文和英文均有角色文本与部分先古之民对白改写。
 
-## 安装与使用
+## 0.2.75 本地四包测试版
+
+四包源码集中在 [src/](src/)，每个目录名与 Mod ID 一致。双语资源在 [文本包](src/GPTRegentText/localization/) 内。本机已安装四包测试版。手动安装时解压到游戏的 `mods/` 下，四个目录并列。按需启用，互相没有前置依赖。测试时请停用旧版同名主包，避免 0.2.74 内置插画、界面和文本继续生效。工坊和普通发布包保持 0.2.74。
+
+| 目录 | 内容 |
+| --- | --- |
+| [GPTRegent](src/GPTRegent/GPTRegent.json) | Astra、Lord、动作、特效、处决、选人、头像、地图标记、房间、手势与悬停彩蛋 |
+| [GPTRegentCards](src/GPTRegentCards/GPTRegentCards.json) | 95 张插画和详情图。可搭配其他人物 |
+| [GPTRegentUI](src/GPTRegentUI/GPTRegentUI.json) | 牌框与角标、正文图标、能量和星辉、三个牌堆、结束回合按钮 |
+| [GPTRegentText](src/GPTRegentText/GPTRegentText.json) | 每种语言 16 项角色文本、34 条先古对白。简中和英文，历史线沿用原文 |
+
+使用皮肤切换器时，人物和卡图分开选。完整卡图要在储君、其他（misc）和先古（ancients）组选择「GPT 储君 · 卡面」。界面和文本通过游戏 Mod 列表单独启停，改完重启。想保留其他角色的称呼和对白时关闭 GPT 文本。没有切换器时建议同时只启用一套人物。
+
+**双立绘不需要 Skin Changer。** 使用切换器时，先选「GPT 储君 · 人物」，再用上方的「外观」切换 Astra / Lord。小人预览跟随换装，只播放待机。若同时启用 Pelleas 的 CZN 系列，Skin Changer 1.0.47 作者建议另装 [CZN × Skin Changer 独立兼容补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3858157447)，先加载切换器和 CznCore，再加载补丁，最后加载 CZN 系列皮肤并重启。GPT 四包均不依赖该补丁。
+
+RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 储君界面」管理牌框和战斗界面。[兼容性测试与构建](docs/development/game.md#四包测试版)
+
+**卡面开关**　未启用 Skin Changer 时，在 RitsuLib 的「GPT 储君卡面」里切换「自定义卡面」，重新打开卡牌页面即可。首次使用沿用旧版卡面偏好，未设置过则默认开启。没有 RitsuLib 也能单独使用卡面包。启用 Skin Changer 后，此设置页隐藏，改在「卡牌总览」各分类的「皮肤优先级」中选择，之前的开关状态会保留。
+
+## 0.2.74 安装与使用
 
 1. 退出游戏，将普通安装包里的 `GPTRegent` 文件夹放进《杀戮尖塔 2》安装目录的 `mods/`。最终路径为 `mods/GPTRegent/`，其中包含 `GPTRegent.json`、`GPTRegent.dll` 和 `GPTRegent.pck`。
 2. 启动游戏，进入储君选人界面，在角色说明上方点击「外观」切换。首次默认 Astra，此后沿用上次选择。
@@ -27,7 +46,7 @@
 
 **[0.2.72 战斗特效实录](design/vfx/index.html)**　Astra 与 Lord 各 29 段，可切换外观对照。超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射已移除战场压暗层。保留流星雨、七星、月面射击、单颗陨石和君王之剑群攻的夜幕。
 
-**默认构建为 0.2.74。** 在仓库根目录运行 `./tools/game/build.ps1`，普通包输出至 `.godot/game-build/skin/GPTRegent/`。战斗资源默认使用[三项存储优化](docs/development/assets.md#战斗资源存储)。动作图集逐页压缩，特效贴图分段压缩，播放时按需加载并复用纹理。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，构建时优化 43 张接触 JPEG，保留全部原图、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.74/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
+**默认构建为 0.2.75 四包测试版。** 在仓库根目录运行 `./tools/game/build.ps1`，四包并列输出至 `.godot/game-build/skin/`。战斗资源默认使用[三项存储优化](docs/development/assets.md#战斗资源存储)。动作图集逐页压缩，特效贴图分段压缩，播放时按需加载并复用纹理。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，构建时优化 43 张接触 JPEG，保留全部原图、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.74/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
 
 0.2.69 的离线档 40004 使用同一资源包和独立测试 DLL 验证双套受击、技能取消、手动与自动拨轮、技能接普攻、Lord 撤手后防御和处决跳过、结算卡放大、回星与奖励。[完整播放帧记录](build/local069/.godot/game-build/run-20261218-123517/draws.csv) 覆盖游戏帧 247–282 的全部 36 帧白柱改动，至第 542 帧退场。
 
@@ -47,7 +66,7 @@
 
 **战斗悬停已接入 C 版气泡入场。** A2 框从左下角展开，换牌直接切图，移开后淡出。[思量、得意、开心](design/expressions/index.html#hand)换用现版画风新稿，其余 11 张沿用原画。[隔离实机](references/hover-bubble/live.mp4) · [四分之一速](references/hover-bubble/slow.mp4) · [制作与验证](docs/expressions/README.md)。已收录到本机 0.2.68。
 
-打开 [分类演示总览](design/index.html) 可查看各类定稿与实机样例。重建从 [资产清单与恢复手册](docs/development/assets.md) 开始。正式制作文件主要保存在本机，Git 中的 [选版与校验工具](tools/inventory/) 负责定位和核对。先恢复依赖，再用 [构建脚本](tools/game/build.ps1) 在独立目录打包。游戏逻辑和本地化见 [mod](mod/)。
+打开 [分类演示总览](design/index.html) 可查看各类定稿与实机样例。重建从 [资产清单与恢复手册](docs/development/assets.md) 开始。正式制作文件主要保存在本机，Git 中的 [选版与校验工具](tools/inventory/) 负责定位和核对。先恢复依赖，再用 [构建脚本](tools/game/build.ps1) 在独立目录打包。四包代码集中在 [src](src/)，子目录名称与游戏 Mod ID 一致。
 
 | 制作类别 | 设计与制作方法 | 资产清单 |
 | --- | --- | --- |
@@ -58,7 +77,7 @@
 | UI | [界面手册](docs/ui/README.md) · [实机预览](design/ui/index.html) | [框体与图标](tools/inventory/ui.json) |
 | 悬停 | [表情与日常](docs/expressions/README.md) · [预览](design/expressions/index.html) | [悬停图组](tools/inventory/ui.json) |
 | 处决 | [导演与画风](docs/execution/README.md) · [放映室](design/execution/index.html) · [Astra 复剪](docs/execution/astra-rebuild.md) · [Lord 复剪](docs/execution/lord-rebuild.md) | [Astra](tools/inventory/astra.json) · [Lord](tools/inventory/lord-cut.json) · [永久对照](docs/execution/v156.md) |
-| 游戏文本 | [角色、事件与界面用语](docs/localization/README.md) · [先古之民](docs/localization/ancients.md) | [中英文文本表](mod/localization/) |
+| 游戏文本 | [角色、事件与界面用语](docs/localization/README.md) · [先古之民](docs/localization/ancients.md) | [中英文文本表](src/GPTRegentText/localization/) |
 | 开发与发布 | [制作流程与目录](docs/development/README.md) · [游戏接入与回归](docs/development/game.md) · [参考样本](docs/development/claude.md) · [发布展示](发布展示/) | [工程与发布素材](tools/inventory/project.json) |
 
 ## 制作与参考

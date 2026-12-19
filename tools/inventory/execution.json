@@ -4,15 +4,15 @@
     {
       "id": "execution.runtime",
       "build": [
-        "mod/Execution/**/*"
+        "src/GPTRegent/Execution/**/*"
       ],
       "tools": [
         "tools/execution/lord/column.py",
         "tools/game/execution-reel.mjs",
         "tools/game/execution-profile.mjs",
         "tools/game/build.ps1",
-        "mod/Execution.cs",
-        "mod/GPTRegent.csproj"
+        "src/GPTRegent/Execution.cs",
+        "src/GPTRegent/GPTRegent.csproj"
       ],
       "preview": [
         "assets/game/0.2.65/astra.mp4",

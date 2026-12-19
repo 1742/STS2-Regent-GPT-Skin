@@ -21,10 +21,10 @@ if((Get-FileHash $pack).Hash -ne 'A0EEEB6A50E0DE9F2D5D2166CD41A72BFFC999034B2AC8
     throw 'Expected verified 0.2.73 PCK'
 }
 $decoder=if($Baseline){'-p:FfmpegA=false'}else{'-p:Av1Preset='+$Av1Preset}
-dotnet build "$root/mod/GPTRegent.csproj" -c Release --artifacts-path "$out/artifacts" "-p:Smoke=$($Smoke.IsPresent)" $decoder "-p:OptimizeContacts=$($OptimizeContacts.IsPresent)" "-p:TheoraC=$([bool]$Theora)" "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
+dotnet build "$root/src/GPTRegent/GPTRegent.csproj" -c Release --artifacts-path "$out/artifacts" "-p:Smoke=$($Smoke.IsPresent)" $decoder "-p:OptimizeContacts=$($OptimizeContacts.IsPresent)" "-p:TheoraC=$([bool]$Theora)" "-p:GameData=$Game/data_sts2_windows_x86_64" --ignore-failed-sources
 if($LASTEXITCODE){throw 'Mod build failed'}
 $dest=New-Item -ItemType Directory -Force "$out/GPTRegent"
-Copy-Item "$out/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/mod/GPTRegent.json",$pack -Destination $dest
+Copy-Item "$out/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/src/GPTRegent/GPTRegent.json",$pack -Destination $dest
 if($Theora){
     foreach($part in 'astra.start','astra.loop','lord.start','lord.loop'){
         Copy-Item "$root/build/dav1d-b/v333/theora-$Theora/$part.ogv" -Destination $dest

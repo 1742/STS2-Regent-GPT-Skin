@@ -2,7 +2,7 @@
   "effect": "vfx.supermassive.v003",
   "inputs": [],
   "tools": [
-    "mod/Mass.cs",
+    "src/GPTRegent/Mass.cs",
     "tools/game/mass.mjs",
     "tools/vfx/mass/scene.js",
     "tools/vfx/mass/rocks.js",

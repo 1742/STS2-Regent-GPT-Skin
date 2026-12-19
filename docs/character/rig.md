@@ -42,7 +42,7 @@ node tools/rig/death-v026.mjs --v042 --export-only
 
 ## 储君的游戏接口
 
-[Skin.cs](../../mod/Skin.cs) 在储君的 `NCreatureVisuals` 下增加 `GPTRegent` 层，创建自身的 SpineSprite，人物缩放 0.205，轨道 0 循环 `idle_loop`。原游戏的 `Visuals`、事件监听与战斗结算留在原位。独立的普通攻击特效和主骨骼上的君王之剑动画是两条调用链。修改行为时先看 [BattleEffects.cs](../../mod/BattleEffects.cs) 与 [Motions.cs](../../mod/Motions.cs)。
+[Skin.cs](../../src/GPTRegent/Skin.cs) 在储君的 `NCreatureVisuals` 下增加 `GPTRegent` 层，创建自身的 SpineSprite，人物缩放 0.205，轨道 0 循环 `idle_loop`。原游戏的 `Visuals`、事件监听与战斗结算留在原位。独立的普通攻击特效和主骨骼上的君王之剑动画是两条调用链。修改行为时先看 [BattleEffects.cs](../../src/GPTRegent/BattleEffects.cs) 与 [Motions.cs](../../src/GPTRegent/Motions.cs)。
 
 核对原版接口可看本地 `references/game-assets/scenes/creature_visuals/regent.tscn` 与 `references/game-source` 下的 `Regent.cs`、`NRegentVfx.cs`。Claude 的控制轨道、卡牌动画和储君的事件命名各自独立。只借鉴网格权重和动作组织方式。
 
