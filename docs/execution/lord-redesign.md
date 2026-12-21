@@ -1,10 +1,22 @@
 # Lord《碎星开天》整支处决动画重设计 · Persistent Mode 制作简报
 
-## 本轮已选 · 水面升空至星空横斩
+## 2026-12-21 · 命中暂选与收尾交接
+
+接片直接用[从出水到白场的 seam6 有声试剪](../../references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4)，共 233 帧，1080p24，约 9.71 秒。它已包含升空、举剑和挥剑，前面无需再拼 181 帧的旧试片。看[命中选段](../../references/lord-rise/impact-peak/v332/ink-B-lake-seam6-hit.mp4)与[末尾 16 帧](../../references/lord-rise/impact-peak/v332/seam6-ending-check.jpg)。挥刀后直切痕贯穿画面，缓慢后拉 6 帧、停 1 帧，再接紫金天倾和 v332 倒影，保留两次爆发间的硬切。
+
+下一轮从末尾白场接[正面微侧、冷漠振刀方案](../../agent-mails/2026-12-21-lord-rise-ending-chiburi.md)。其中的分镜与时长是探索起点。下文的压剑微笑与此前的[回眸](../../references/lord-rise/poster/B-study.md)、[拂剑](../../references/lord-rise/poster/D-study.md)只留作对照。海报和游戏接入尚未完成。
+
+本机素材按 [execution.lord.rise.impact](../../tools/inventory/lord-cut.json) 登记。仅接收尾时直接读取 seam6。需要从已有的 ink-B 复剪时，在仓库根目录运行下方命令，会重新生成同名预览。省略 `--short` 会生成较慢的 8+2 版。
+
+```powershell
+& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B references/lord-rise/impact-peak/v332/swing-seam8.py --short
+```
+
+## 前半段原片 · 水面升空至星空横斩
 
 [有声试片](../../assets/execution/lord/rise/water-g-sky-swing.mp4) · [分镜](../../assets/execution/lord/rise/water-g-sky-swing-frames.jpg) · [首帧](../../assets/execution/lord/rise/water-idle.png) · [悬停帧](../../assets/execution/lord/rise/air.png)
 
-先沿用这段 181 帧的试片，1920 × 1080，24 fps，约 7.54 秒。选定的范围到横斩后的背面定势为止。战场怎样切入、命中和结算仍待制作。游戏继续使用 v333。
+这段独立试片共 181 帧，1920 × 1080，24 fps，约 7.54 秒，止于横斩后的背面定势。seam6 从掠刃开始改接版画。游戏继续使用 v333。
 
 | 试片帧 | 画面与取材 |
 | --- | --- |
@@ -12,7 +24,7 @@
 | 030–094 | 接 v332 审片 F075–139。保留闭眼悬停、抬手触光和剑刃前的眼神。 |
 | 095–180 | 从眼部特写接 v304 透明表演 F035–120。越顶绕背到横斩继续用 K03A 的星空，保留剑光和金色裂口，去掉漩涡星轨。 |
 
-音轨暂用 v332 审片 F045–225。升空转正时发饰会短暂重复，后续精修时再看。下一段可试横斩直接接命中，用两次版画爆发表现开天，再接反色、黑白和白场。海报曾试过掌心悬浮星象仪的构图，表情、画风和收尾尚未定稿。
+这段原片的音轨暂用 v332 审片 F045–225。升空转正时发饰会短暂重复，后续精修时再看。
 
 ### 本机复剪
 

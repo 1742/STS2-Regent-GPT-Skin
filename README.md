@@ -56,7 +56,11 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 ## 开发者入口
 
-**[Lord《碎星开天》重设计](docs/execution/lord-redesign.md)**　前半段暂选[水面升空至星空横斩](assets/execution/lord/rise/water-g-sky-swing.mp4)，有声试片 7.54 秒。后续命中和结算待接，游戏版仍用 v333。
+**[Lord《碎星开天》重设计](docs/execution/lord-redesign.md)**　前半段沿用[水面升空至星空横斩](assets/execution/lord/rise/water-g-sky-swing.mp4)的动作。暂选[出水至白场有声试剪](references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4)（本机，9.71 秒）。[命中段](references/lord-rise/impact-peak/v332/ink-B-lake-seam6-hit.mp4)用 B 版紫金配色，挥刀后切痕贯穿，后拉 6 帧、停 1 帧，天倾开天后硬切 v332 倒影。白场接海报与结算待定。游戏版仍用 v333。
+
+下一轮按[振刀收尾交接](agent-mails/2026-12-21-lord-rise-ending-chiburi.md)探索。试剪已包含升空和横斩，从末尾白场接续即可。
+
+[早期命中试剪](references/lord-rise/horizon/README.md) · [《天隙》候选](references/lord-rise/horizon/show/encore/bow.mp4) · [三版精剪](references/lord-rise/horizon/show/encore/three.mp4) · [初轮六版](references/lord-rise/horizon/show/compare.mp4)
 
 **[处决解码 A / B / C 实验](tools/game/ffmpeg/README.md)** 仅供本机 Windows x64 对照。A 版复用 H.264 影片和精简 FFmpeg 库，B 版用 dav1d 解码 AV1，C 版用 Godot 原生播放器解码 Theora。[性能与画质对照](tools/game/ffmpeg/theora.md)。本地默认构建已选 A 版，需随包携带解码库和许可文件。默认启用 [43 张接触帧 JPEG 优化](tools/game/ffmpeg/contacts.md)，用 `-OptimizeContacts:$false` 输出原图对照。0.2.74 随附 FFmpeg 许可和源码，处决不再依赖 Media Foundation。
 

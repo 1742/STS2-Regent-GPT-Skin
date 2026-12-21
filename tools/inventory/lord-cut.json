@@ -143,6 +143,57 @@
         "assets/execution/lord/rise/water-g-sky-swing-frames.jpg"
       ],
       "notes": "水面起镜至星空横斩的有声试片，复用 v332 原片、K03A 天空与 v304 透明表演。独立复剪，不进入游戏包。"
+    },
+    {
+      "id": "execution.lord.rise.impact",
+      "source": [
+        "agent-mails/2026-12-21-lord-rise-ending-chiburi.md",
+        "references/lord-rise/impact-peak/v332/ink-B.mp4",
+        "references/lord-rise/horizon/motion/frames/kingdom/00.png",
+        "references/lord-rise/horizon/motion/frames/tail/00.png",
+        "references/lord-rise/horizon/motion/frames/tail/01.png",
+        "references/lord-rise/horizon/show/encore/skyline/sound/mix.wav",
+        "references/lord-rise/horizon/show/encore/skyline/sound/05-iris.wav",
+        "references/lord-rise/horizon/show/encore/skyline/sound/06-score.wav",
+        "references/lord-rise/horizon/show/encore/skyline/sound/07-cut.wav",
+        "references/lord-rise/horizon/show/encore/skyline/sound/08-split.wav"
+      ],
+      "tools": [
+        "references/lord-rise/impact-peak/v332/swing-seam8.py",
+        "references/lord-rise/impact-peak/v332/lake-cut.py",
+        "references/lord-rise/impact-peak/v332/join.py",
+        "references/lord-rise/impact-peak/v332/violet.py",
+        "references/lord-rise/impact-peak/v332/zenith-ring.py",
+        "references/lord-rise/impact-peak/v332/oblique.py",
+        "references/lord-rise/horizon/cut.py",
+        "references/lord-rise/horizon/camera.py",
+        "references/lord-rise/horizon/zenith.py",
+        "references/lord-rise/horizon/divide.py",
+        "references/lord-rise/horizon/score.py",
+        "references/lord-rise/horizon/resonance.py",
+        "references/lord-rise/horizon/percussion.py",
+        "references/lord-rise/horizon/carillon.py",
+        "references/lord-rise/horizon/ink.glsl",
+        "references/lord-rise/horizon/paper.glsl",
+        "references/lord-rise/horizon/daylight.glsl",
+        "references/lord-rise/horizon/linocut.glsl",
+        "references/lord-rise/horizon/zenith.frag"
+      ],
+      "preview": [
+        "references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4",
+        "references/lord-rise/impact-peak/v332/ink-B-lake-seam6-hit.mp4",
+        "references/lord-rise/impact-peak/v332/ink-B-lake-seam6.jpg",
+        "references/lord-rise/impact-peak/v332/seam6-ending-check.jpg",
+        "references/lord-rise/poster/B-study.md",
+        "references/lord-rise/poster/B1-low-guard.png",
+        "references/lord-rise/poster/B2-turn.png",
+        "references/lord-rise/poster/B3-close.png",
+        "references/lord-rise/poster/D-study.md",
+        "references/lord-rise/poster/D1-level.png",
+        "references/lord-rise/poster/D2-diagonal.png",
+        "references/lord-rise/poster/D3-reach.png"
+      ],
+      "notes": "本机试剪，用 ink-B 成片和 v332 原声复剪至白场。swing-seam8.py --short 生成 seam6。B、D 为未采用的原创构图研究，外部作品不归档。"
     }
   ],
   "mounts": {
