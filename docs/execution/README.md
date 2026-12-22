@@ -4,7 +4,7 @@
 
 **两套影片均含快速闪白。** 先看原速影片，再用放映室的剪辑版分镜定位。实机录像包含出牌前、游戏结算和退场后的画面，录像时间不能直接换算成源片帧号。
 
-[Lord《碎星开天》重设计](lord-redesign.md) 暂选 [Grand Finale 拼贴入场](../../references/lord-rise/print-entry/cut-in/collage/Marquee-clip.mp4)，直接接闭眼横剑。下方帧表仍对应现行游戏版。
+[Lord《碎星开天》v334 重设计](lord-redesign.md) 暂选 [Grand Finale 拼贴入场](../../design/execution/lord/v334/Marquee-clip.mp4)，直接接闭眼横剑。下方帧表仍对应现行游戏版。
 
 | 制作对象 | 画面与设计依据 | 复剪与交付 |
 | --- | --- | --- |

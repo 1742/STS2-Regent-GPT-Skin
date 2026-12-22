@@ -56,9 +56,9 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 ## 开发者入口
 
-**[Lord《碎星开天》重设计](docs/execution/lord-redesign.md)**　开场暂选 Grand Finale 的 Marquee 版。金色条幅展开后留出 10 帧，再由剪影、眼部贴纸和白刃拼出横剑特写。[入场短片](references/lord-rise/print-entry/cut-in/collage/Marquee-clip.mp4) · [完整有声试剪](references/lord-rise/print-entry/cut-in/collage/Marquee.mp4)（本机，18.125 秒）。游戏版仍用 v333。
+**[Lord《碎星开天》v334 重设计](docs/execution/lord-redesign.md)**　开场暂选 Grand Finale 的 Marquee 版。金色条幅展开后留出 10 帧，再由剪影、眼部贴纸和白刃拼出横剑特写。[制作素材](assets/execution/lord/v334/redesign/) · [入场短片](design/execution/lord/v334/Marquee-clip.mp4) · [完整有声试剪](design/execution/lord/v334/Marquee.mp4)（本机，18.125 秒）。游戏仍使用原 v333 白柱版。
 
-[早期命中试剪](references/lord-rise/horizon/README.md) · [《天隙》候选](references/lord-rise/horizon/show/encore/bow.mp4) · [三版精剪](references/lord-rise/horizon/show/encore/three.mp4) · [初轮六版](references/lord-rise/horizon/show/compare.mp4)
+[早期命中试剪](assets/execution/lord/v334/studies/horizon/README.md) · [《天隙》候选](assets/execution/lord/v334/studies/horizon/show/encore/bow.mp4) · [三版精剪](assets/execution/lord/v334/studies/horizon/show/encore/three.mp4) · [初轮六版](assets/execution/lord/v334/studies/horizon/show/compare.mp4)
 
 **[处决解码 A / B / C 实验](tools/game/ffmpeg/README.md)** 仅供本机 Windows x64 对照。A 版复用 H.264 影片和精简 FFmpeg 库，B 版用 dav1d 解码 AV1，C 版用 Godot 原生播放器解码 Theora。[性能与画质对照](tools/game/ffmpeg/theora.md)。本地默认构建已选 A 版，需随包携带解码库和许可文件。默认启用 [43 张接触帧 JPEG 优化](tools/game/ffmpeg/contacts.md)，用 `-OptimizeContacts:$false` 输出原图对照。0.2.74 随附 FFmpeg 许可和源码，处决不再依赖 Media Foundation。
 

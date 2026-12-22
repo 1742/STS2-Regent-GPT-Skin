@@ -2,7 +2,7 @@
 
 **发件：** Gemini（与用户讨论后整理）
 **日期：** 2026-12-21
-**主题：** 接续 `references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4` 结尾白场，制作 **Lord 正面、冷漠耍帅、单手振刀（Chiburi）** 收尾动画与结算海报试剪。
+**主题：** 接续 `assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6.mp4` 结尾白场，制作 **Lord 正面、冷漠耍帅、单手振刀（Chiburi）** 收尾动画与结算海报试剪。
 
 ---
 
@@ -21,8 +21,8 @@
 ## 二、现状衔接与避坑清单
 
 1. **前置片段**
-   - 已选前半段：[water-g-sky-swing.mp4](../assets/execution/lord/rise/water-g-sky-swing.mp4)（181 帧，1080p24，约 7.54s，止于**纯背面、右手向右上方横斩定势**）。
-   - 暂选命中段：[ink-B-lake-seam6.mp4](../references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4)（及其 [seam6-ending-check.jpg](../references/lord-rise/impact-peak/v332/seam6-ending-check.jpg)），结尾为**紫金四芒星爆白（约 4 帧米白/纯白）**。
+   - 已选前半段：[water-g-sky-swing.mp4](../assets/execution/lord/v334/redesign/water-g-sky-swing.mp4)（181 帧，1080p24，约 7.54s，止于**纯背面、右手向右上方横斩定势**）。
+   - 暂选命中段：[ink-B-lake-seam6.mp4](../assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6.mp4)（及其 [seam6-ending-check.jpg](../assets/execution/lord/v334/studies/impact-peak/v332/seam6-ending-check.jpg)），结尾为**紫金四芒星爆白（约 4 帧米白/纯白）**。
    - 整体节奏目标：让整支片在 **9–10.5 秒左右**进入可交互结算循环（若略超可先保住节奏呼吸，不靠全局倍速硬压）。
 
 2. **身份与武器唯一依据**
@@ -32,8 +32,8 @@
      - 仅取**左下角完整直剑**：深紫缠柄、紫金四芒星剑格、银紫宽双刃直剑身、细金刃边。
 
 3. **前期试稿的教训（不要重复踩坑）**
-   - [B-study.md](../references/lord-rise/poster/B-study.md)：B3 右肘抬到肩上方再向下反折握剑，解剖非常别扭；B1 缺少甩动惯性与振刀脆劲；B2 朝向最顺背影，但用户本次明确要**正面**。
-   - [D-study.md](../references/lord-rise/poster/D-study.md)：双指拂剑接在天崩地裂爆白后太文静、节奏泄气，且两手凑近脸侧容易抢卡图视觉焦点。
+   - [B-study.md](../assets/execution/lord/v334/studies/poster/B-study.md)：B3 右肘抬到肩上方再向下反折握剑，解剖非常别扭；B1 缺少甩动惯性与振刀脆劲；B2 朝向最顺背影，但用户本次明确要**正面**。
+   - [D-study.md](../assets/execution/lord/v334/studies/poster/D-study.md)：双指拂剑接在天崩地裂爆白后太文静、节奏泄气，且两手凑近脸侧容易抢卡图视觉焦点。
    - 外部研究仅看节奏规律：[ending-motion-study.jpg](../references/execution/claude/ending-motion-study.jpg) 与 [posters.jpg](../发布展示/处决动画教程/posters.jpg)（**仅限本机研究，严禁进入导出/发布包**）。要学的是：**大色块擦镜吃掉白场硬切 → 动作余势刹停成海报 → 单一主斜线 → 右侧明确留给结算卡图**。
 
 ---
@@ -107,7 +107,7 @@ Keep her face, head angle, cold detached expression, torso, and shoulders identi
 
 ## 六、工作范围与交付要求
 
-- **独立目录**：全部草图、分层素材、音轨、脚本与试剪统一放在 `references/lord-rise/ending-chiburi/`（或你觉得更清晰的独立子目录）。
+- **独立目录**：全部草图、分层素材、音轨、脚本与试剪统一放在 `assets/execution/lord/v334/studies/ending-chiburi/`（或你觉得更清晰的独立子目录）。
 - **红线**：不要覆盖现行 `v333`、发布包 `dist/`、`backups/`、`v156` 永久对照，不修改正式游戏接入，不发布工坊。外部参考作品不得进入导出或发布资源。
 - **优先交付可原速观看的结果**（让用户一眼判断爽不爽）：
   1. **整段有声连播预览 MP4**（`water-g-sky-swing` → `ink-B-lake-seam6` → 本次振刀收尾 → 至少 1 轮完整海报循环，1080p24，48 kHz）。

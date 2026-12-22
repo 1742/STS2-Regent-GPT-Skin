@@ -13,7 +13,7 @@ from water_grade import make_grade
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-TAKE = ROOT / 'assets/execution/lord/rise'
+TAKE = ROOT / 'assets/execution/lord/v334/redesign'
 FILM = ROOT / 'assets/execution/lord/v332'
 ENGINE = HERE.parent / 'engine'
 CORONA = ENGINE / 'corona'

@@ -12,9 +12,9 @@ from scipy import signal
 
 tools = Path(__file__).resolve().parent
 root = tools.parents[3]
-rise = root / 'references/lord-rise'
-here = rise / 'print-entry/cut-in/collage'
-BASE = rise / 'impact-peak/v332/crossing/B-H7.mp4'
+source = root / 'assets/execution/lord/v334/redesign/marquee/source'
+preview = root / 'design/execution/lord/v334'
+BASE = source / 'B-H7.mp4'
 FMT = 'format=yuv420p,setsar=1,settb=1/24,setpts=N'
 ENC = ['-c:v','libx264','-preset','fast','-crf','14','-pix_fmt','yuv420p',
        '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart']
@@ -91,7 +91,7 @@ def render(folder, check):
            '[1:a]atrim=start_sample=134000:end_sample=936000,asetpts=PTS-STARTPTS[ring]',
            '[2:a][ring]acrossfade=ns=18000:c1=qsin:c2=qsin[a]']
     end=td/'Marquee.mp4'
-    with subprocess.Popen(['node',tools/'marquee.cjs',match,here/'Finale.png'],stdout=subprocess.PIPE) as raw:
+    with subprocess.Popen(['node',tools/'marquee.cjs',match,source/'Finale.png'],stdout=subprocess.PIPE) as raw:
         subprocess.run([get_ffmpeg_exe(),'-v','error','-f','rawvideo','-pix_fmt','rgba','-s','1920x1080','-r','24','-i','-','-i',BASE,'-i',td/'air.wav','-filter_complex',';'.join(graph),'-map','[v]','-map','[a]','-r','24',*ENC,'-c:a','aac','-b:a','256k',end],stdin=raw.stdout,check=True)
         assert raw.wait()==0
     with av.open(str(end)) as film:
@@ -102,16 +102,19 @@ def render(folder, check):
     sheet(end,td/'Marquee-frames.jpg',[9,11,13,15,17,19,21,22,23,24,25,27,29,34,45,53],'4x4',384)
     for f in ('Marquee.mp4','Marquee-clip.mp4','Marquee-frames.jpg'):
         if check:
-            if hashlib.sha256((td/f).read_bytes()).digest() != hashlib.sha256((here/f).read_bytes()).digest():
+            if hashlib.sha256((td/f).read_bytes()).digest() != hashlib.sha256((preview/f).read_bytes()).digest():
                 raise RuntimeError(f'Changed render: {f}')
             print('Matched', f)
         else:
-            (td/f).replace(here/f)
+            (td/f).replace(preview/f)
 
 
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Compare outputs without replacing them')
-    with tempfile.TemporaryDirectory(dir=here) as folder:
-        render(folder, parser.parse_args().check)
+    args = parser.parse_args()
+    if not args.check:
+        preview.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=preview) as folder:
+        render(folder, args.check)

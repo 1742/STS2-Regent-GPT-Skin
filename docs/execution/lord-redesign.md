@@ -1,44 +1,57 @@
-# Lord《碎星开天》整支处决动画重设计 · Persistent Mode 制作简报
+# Lord《碎星开天》v334 重设计
 
 ## 2026-12-22 · 当前开场 Grand Finale
 
-暂选 **Marquee**。[入场短片](../../references/lord-rise/print-entry/cut-in/collage/Marquee-clip.mp4) · [完整试剪](../../references/lord-rise/print-entry/cut-in/collage/Marquee.mp4) · [分镜](../../references/lord-rise/print-entry/cut-in/collage/Marquee-frames.jpg)。后续从这版接着做。下方水面升空、取剑与 seam6 记录保留作历史对照。游戏仍用 v333，当前试剪的战场为固定底图，尚未验证实机战场与右侧站位。
+暂选 **Marquee**。[入场短片](../../design/execution/lord/v334/Marquee-clip.mp4) · [完整试剪](../../design/execution/lord/v334/Marquee.mp4) · [分镜](../../design/execution/lord/v334/Marquee-frames.jpg)。后续从这版接着做。下方水面升空、取剑与 seam6 记录保留作历史对照。游戏仍用 v333，当前试剪的战场为固定底图，尚未验证实机战场与右侧站位。
+
+### 制作文件
+
+| 位置 | 内容 |
+| --- | --- |
+| [开场原画与复剪底片](../../assets/execution/lord/v334/redesign/marquee/source/) | Finale.png 是带透明通道的横剑人物。Air、amethyst、02a-paper 供重画参考。B-H7.mp4 提供横剑到结算的画面和声音。 |
+| [命中原片](../../assets/execution/lord/v334/redesign/impact/) | ink-B 与 seam6 保留开天、命中至白场的早期剪辑。后续选用的 B 版过渡已合入 B-H7，另有[过渡选段](../../design/execution/lord/v334/impact-B-hit.mp4)。 |
+| [云开 H-7 分层素材](../../assets/execution/lord/v334/redesign/ending/H-7/) | art 有人物、贴纸来源和背景，rush 有转身与循环的 95 张透明帧，edit 有声音与时间表。 |
+| [预览](../../design/execution/lord/v334/) | 整片、开场短片、分镜、命中与[结算海报](../../design/execution/lord/v334/H-7.png)。均为本机素材，按清单恢复。 |
+
+**版本边界**　[原 v333 白柱版](../../assets/execution/lord/v333/final/film.mp4)供游戏打包，和 v332 相比仅 F255–290 的 36 帧不同。[v334 重设计素材](../../assets/execution/lord/v334/redesign/)供 Marquee 复剪，禁止直接覆盖游戏成片。当前试剪为 435 帧，游戏版为 534 帧。
+
+[早期试作](../../assets/execution/lord/v334/studies/)保留分段脚本和试验副本。修改命中或收尾后需重新合成 B-H7，核对后更新开场目录中的底片。早期推理缓存移至本机 backups/lord-v334-runs。外部画面、音频与混合对照留在 references/lord-rise，不进入制作清单或发布包。
 
 ### 画风与构图
 
 **波普漫画拼贴与限色丝网印刷。** 角色从容闭眼，先让人读到谢幕主题，再把视线引向眼睫和剑。主条幅用黑色粗衬线体压在亮金底上，写 GRAND FINALE。紫色窄条反复排 THE LAST ACT，下方深色条写 CURTAIN CALL。眼部斜切贴纸只标 LORD。
 
 - **空间**　从战场左侧人物向外展开透视条幅与棋盘格。网格以线为主，少量金色实格提示纵深。战场逐渐隐入深蓝紫底，星点与轨道从发束空隙透出。四角留空，避免厚纸边和实色底板封住画面。
-- **人物**　[透明横剑原画](../../references/lord-rise/print-entry/cut-in/collage/Finale.png)用白底、墨黑剪影和局部紫色半调网点。肤色留白，眼睫保持锐利，发束靠黑白形状分层。网点落在刘海、袖口和刃面，眼周留白。全身剪影、眼部特写和握剑分开入场。
+- **人物**　[透明横剑原画](../../assets/execution/lord/v334/redesign/marquee/source/Finale.png)用白底、墨黑剪影和局部紫色半调网点。肤色留白，眼睫保持锐利，发束靠黑白形状分层。网点落在刘海、袖口和刃面，眼周留白。全身剪影、眼部特写和握剑分开入场。
 - **碎星**　黑金四芒星剑格，白刃上缘留细金线，下缘用浅紫晶面和少量网点。保留黑星和两道斜断口。金色集中在条幅与剑格，给转入彩色镜头的剑光留出亮度。
 
 ### 节奏与复剪
 
 帧号从 0 起算，1080p24。F08 起条幅展开。相对上一稿，剪影前增加 10 帧（约 0.42 秒），主标题位置稳定，棋盘格和地网继续移动，星标旋转，一道亮点沿标题上缘滑过。F23 切剪影，F24 眼部斜条切入，F27 横剑入场。特写展开后剑光扫过，镜头推进。F51 借亮场预露彩色画面，F52 起接 B-H7 的 F85。全片 435 帧，短片 110 帧。
 
-在项目根目录运行 [复剪脚本](../../tools/execution/lord/rise/marquee.py)。[Canvas 分层动画](../../tools/execution/lord/rise/marquee.cjs)读取 v332 战场 F000、v016 待机与 Finale.png。音效使用 v156 分轨。B-H7 提供横剑至收尾的画面与后段声音。素材见 [execution.lord.rise.marquee](../../tools/inventory/lord-cut.json)，需恢复本机备份并具备 Node.js、项目 Python 和 Georgia、Arial 字体。保留 [人物提示词](../../references/lord-rise/print-entry/cut-in/collage/Air.txt)和[改剑提示词](../../references/lord-rise/print-entry/cut-in/collage/Finale.txt)供重画参考。
+在项目根目录运行 [复剪脚本](../../tools/execution/lord/v334/marquee.py)。[Canvas 分层动画](../../tools/execution/lord/v334/marquee.cjs)读取 v332 战场 F000、v016 待机与 Finale.png。音效使用 v156 分轨。B-H7 提供横剑至收尾的画面与后段声音。素材见 [execution.lord.v334.redesign.marquee](../../tools/inventory/lord-cut.json)，需恢复本机备份并具备 Node.js、项目 Python 和 Georgia、Arial 字体。保留 [人物提示词](../../assets/execution/lord/v334/redesign/marquee/source/Air.txt)和[改剑提示词](../../assets/execution/lord/v334/redesign/marquee/source/Finale.txt)供重画参考。
 
 ```powershell
-& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B tools/execution/lord/rise/marquee.py --check
+& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B tools/execution/lord/v334/marquee.py --check
 ```
 
 `--check` 在临时目录复剪并逐文件核对摘要，去掉它会更新全片、短片与分镜。
 
 ## 2026-12-21 · 历史试剪与收尾交接
 
-接片直接用[从出水到白场的 seam6 有声试剪](../../references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4)，共 233 帧，1080p24，约 9.71 秒。它已包含升空、举剑和挥剑，前面无需再拼 181 帧的旧试片。看[命中选段](../../references/lord-rise/impact-peak/v332/ink-B-lake-seam6-hit.mp4)与[末尾 16 帧](../../references/lord-rise/impact-peak/v332/seam6-ending-check.jpg)。挥刀后直切痕贯穿画面，缓慢后拉 6 帧、停 1 帧，再接紫金天倾和 v332 倒影，保留两次爆发间的硬切。
+接片直接用[从出水到白场的 seam6 有声试剪](../../assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6.mp4)，共 233 帧，1080p24，约 9.71 秒。它已包含升空、举剑和挥剑，前面无需再拼 181 帧的旧试片。看[命中选段](../../assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6-hit.mp4)与[末尾 16 帧](../../assets/execution/lord/v334/studies/impact-peak/v332/seam6-ending-check.jpg)。挥刀后直切痕贯穿画面，缓慢后拉 6 帧、停 1 帧，再接紫金天倾和 v332 倒影，保留两次爆发间的硬切。
 
-下一轮从末尾白场接[正面微侧、冷漠振刀方案](../../agent-mails/2026-12-21-lord-rise-ending-chiburi.md)。其中的分镜与时长是探索起点。下文的压剑微笑与此前的[回眸](../../references/lord-rise/poster/B-study.md)、[拂剑](../../references/lord-rise/poster/D-study.md)只留作对照。海报和游戏接入尚未完成。
+下一轮从末尾白场接[正面微侧、冷漠振刀方案](../../agent-mails/2026-12-21-lord-rise-ending-chiburi.md)。其中的分镜与时长是探索起点。下文的压剑微笑与此前的[回眸](../../assets/execution/lord/v334/studies/poster/B-study.md)、[拂剑](../../assets/execution/lord/v334/studies/poster/D-study.md)只留作对照。海报和游戏接入尚未完成。
 
-本机素材按 [execution.lord.rise.impact](../../tools/inventory/lord-cut.json) 登记。仅接收尾时直接读取 seam6。需要从已有的 ink-B 复剪时，在仓库根目录运行下方命令，会重新生成同名预览。省略 `--short` 会生成较慢的 8+2 版。
+本机素材按 [execution.lord.v334.redesign.impact](../../tools/inventory/lord-cut.json) 登记。仅接收尾时直接读取 seam6。需要从已有的 ink-B 复剪时，在仓库根目录运行下方命令，会重新生成同名预览。省略 `--short` 会生成较慢的 8+2 版。
 
 ```powershell
-& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B references/lord-rise/impact-peak/v332/swing-seam8.py --short
+& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B assets/execution/lord/v334/studies/impact-peak/v332/swing-seam8.py --short
 ```
 
 ## 前半段原片 · 水面升空至星空横斩
 
-[有声试片](../../assets/execution/lord/rise/water-g-sky-swing.mp4) · [分镜](../../assets/execution/lord/rise/water-g-sky-swing-frames.jpg) · [首帧](../../assets/execution/lord/rise/water-idle.png) · [悬停帧](../../assets/execution/lord/rise/air.png)
+[有声试片](../../assets/execution/lord/v334/redesign/water-g-sky-swing.mp4) · [分镜](../../assets/execution/lord/v334/redesign/water-g-sky-swing-frames.jpg) · [首帧](../../assets/execution/lord/v334/redesign/water-idle.png) · [悬停帧](../../assets/execution/lord/v334/redesign/air.png)
 
 这段独立试片共 181 帧，1920 × 1080，24 fps，约 7.54 秒，止于横斩后的背面定势。seam6 从掠刃开始改接版画。游戏继续使用 v333。
 
@@ -55,10 +68,10 @@
 按[资产清单](../../tools/inventory/lord-cut.json)恢复本机素材与项目依赖后，从仓库根目录运行下方命令。指定一个新的输出文件名，脚本会在临时目录重建中间片并复用音轨。
 
 ```powershell
-& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B tools/execution/lord/rise/assemble.py build/lord-rise/sky.mp4
+& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B tools/execution/lord/v334/assemble.py build/lord-rise/sky.mp4
 ```
 
-[复剪脚本](../../tools/execution/lord/rise/assemble.py)使用归档的 39 帧原始序列、[调色表](../../tools/execution/lord/rise/water_grade.py)和[天空着色器](../../tools/execution/lord/rise/lake_sky.glsl)。复剪无需启动生成模型。重新探索动作时可用 [H3 工作流](../../tools/execution/lord/rise/water-g-rev.api.json)，种子 3207516，1536 × 864，从空中向水面生成后倒放。视频、原画和帧序列随本机资产快照保存。
+[复剪脚本](../../tools/execution/lord/v334/assemble.py)使用归档的 39 帧原始序列、[调色表](../../tools/execution/lord/v334/water_grade.py)和[天空着色器](../../tools/execution/lord/v334/lake_sky.glsl)。复剪无需启动生成模型。重新探索动作时可用 [H3 工作流](../../tools/execution/lord/v334/water-g-rev.api.json)，种子 3207516，1536 × 864，从空中向水面生成后倒放。视频、原画和帧序列随本机资产快照保存。
 
 ## 全片目标与早期构想
 

@@ -2,24 +2,60 @@
   "version": "0.2.74",
   "groups": [
     {
-      "id": "execution.lord.rise.marquee",
+      "id": "execution.lord.v334.redesign.scenes",
       "source": [
-        "references/lord-rise/impact-peak/v332/crossing/B-H7.mp4",
-        "references/lord-rise/print-entry/cut-in/amethyst.png",
-        "references/lord-rise/print-entry/cut-in/ce-art/spot-ink/02a-paper.png",
-        "references/lord-rise/print-entry/cut-in/collage/Air.png",
-        "references/lord-rise/print-entry/cut-in/collage/Air.txt",
-        "references/lord-rise/print-entry/cut-in/collage/Finale.png",
-        "references/lord-rise/print-entry/cut-in/collage/Finale.txt"
+        "assets/execution/lord/v334/redesign/ending/H-7/art/H.png",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/H.txt",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/H0.png",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/H0.txt",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/E.png",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/E.txt",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/F.png",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/F.txt",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/citadel.png",
+        "assets/execution/lord/v334/redesign/ending/H-7/art/citadel.txt",
+        "assets/execution/lord/v334/redesign/ending/H-7/edit/H.wav",
+        "assets/execution/lord/v334/redesign/ending/H-7/edit/H-7-plan.json",
+        "assets/execution/lord/v334/redesign/impact/ink-B.mp4",
+        "assets/execution/lord/v334/redesign/impact/ink-B-lake-seam6.mp4",
+        "assets/execution/lord/v334/redesign/ending/H-7/rush/H1/key_*.png",
+        "assets/execution/lord/v334/redesign/ending/H-7/rush/Hhold/key_*.png"
       ],
       "tools": [
-        "tools/execution/lord/rise/marquee.cjs",
-        "tools/execution/lord/rise/marquee.py"
+        "assets/execution/lord/v334/studies/ending-wipe-turn/edit/film.cjs",
+        "assets/execution/lord/v334/studies/ending-wipe-turn/edit/steel.cjs",
+        "assets/execution/lord/v334/studies/ending-wipe-turn/edit/montage.py",
+        "assets/execution/lord/v334/studies/ending-wipe-turn/layout-study/proof.cjs",
+        "assets/execution/lord/v334/studies/impact-peak/v332/lake-bridge.py",
+        "assets/execution/lord/v334/studies/impact-peak/v332/lake-bridge.frag"
       ],
       "preview": [
-        "references/lord-rise/print-entry/cut-in/collage/Marquee.mp4",
-        "references/lord-rise/print-entry/cut-in/collage/Marquee-clip.mp4",
-        "references/lord-rise/print-entry/cut-in/collage/Marquee-frames.jpg"
+        "design/execution/lord/v334/H-7.png",
+        "design/execution/lord/v334/H-7.mp4",
+        "design/execution/lord/v334/impact-B-hit.mp4",
+        "design/execution/lord/v334/impact-B.jpg"
+      ],
+      "notes": "保留 B 命中、H-7 收尾的分层素材和预览。早期分段脚本按原试验目录运行，当前整片复剪读取 marquee/source/B-H7.mp4。"
+    },
+    {
+      "id": "execution.lord.v334.redesign.marquee",
+      "source": [
+        "assets/execution/lord/v334/redesign/marquee/source/B-H7.mp4",
+        "assets/execution/lord/v334/redesign/marquee/source/amethyst.png",
+        "assets/execution/lord/v334/redesign/marquee/source/02a-paper.png",
+        "assets/execution/lord/v334/redesign/marquee/source/Air.png",
+        "assets/execution/lord/v334/redesign/marquee/source/Air.txt",
+        "assets/execution/lord/v334/redesign/marquee/source/Finale.png",
+        "assets/execution/lord/v334/redesign/marquee/source/Finale.txt"
+      ],
+      "tools": [
+        "tools/execution/lord/v334/marquee.cjs",
+        "tools/execution/lord/v334/marquee.py"
+      ],
+      "preview": [
+        "design/execution/lord/v334/Marquee.mp4",
+        "design/execution/lord/v334/Marquee-clip.mp4",
+        "design/execution/lord/v334/Marquee-frames.jpg"
       ],
       "notes": "Grand Finale 开场试剪。复用 v332 F000、Lord v016 待机、v156 音效和本机 Canvas。横剑人物用 Finale.png，前代图仅保留生成依据。"
     },
@@ -147,73 +183,73 @@
       "notes": "v332 镜头、原始音效分轨与完整复剪链。"
     },
     {
-      "id": "execution.lord.rise",
+      "id": "execution.lord.v334.redesign",
       "source": [
-        "assets/execution/lord/rise/water-ripple.png",
-        "assets/execution/lord/rise/water-idle.png",
-        "assets/execution/lord/rise/air.png",
-        "assets/execution/lord/rise/h3/frames_*.png"
+        "assets/execution/lord/v334/redesign/water-ripple.png",
+        "assets/execution/lord/v334/redesign/water-idle.png",
+        "assets/execution/lord/v334/redesign/air.png",
+        "assets/execution/lord/v334/redesign/h3/frames_*.png"
       ],
       "tools": [
-        "tools/execution/lord/rise/assemble.py",
-        "tools/execution/lord/rise/water_grade.py",
-        "tools/execution/lord/rise/lake_sky.glsl",
-        "tools/execution/lord/rise/water-g-rev.api.json"
+        "tools/execution/lord/v334/assemble.py",
+        "tools/execution/lord/v334/water_grade.py",
+        "tools/execution/lord/v334/lake_sky.glsl",
+        "tools/execution/lord/v334/water-g-rev.api.json"
       ],
       "preview": [
-        "assets/execution/lord/rise/water-g-sky-swing.mp4",
-        "assets/execution/lord/rise/water-g-sky-swing-frames.jpg"
+        "assets/execution/lord/v334/redesign/water-g-sky-swing.mp4",
+        "assets/execution/lord/v334/redesign/water-g-sky-swing-frames.jpg"
       ],
       "notes": "水面起镜至星空横斩的有声试片，复用 v332 原片、K03A 天空与 v304 透明表演。独立复剪，不进入游戏包。"
     },
     {
-      "id": "execution.lord.rise.impact",
+      "id": "execution.lord.v334.redesign.impact",
       "source": [
         "agent-mails/2026-12-21-lord-rise-ending-chiburi.md",
-        "references/lord-rise/impact-peak/v332/ink-B.mp4",
-        "references/lord-rise/horizon/motion/frames/kingdom/00.png",
-        "references/lord-rise/horizon/motion/frames/tail/00.png",
-        "references/lord-rise/horizon/motion/frames/tail/01.png",
-        "references/lord-rise/horizon/show/encore/skyline/sound/mix.wav",
-        "references/lord-rise/horizon/show/encore/skyline/sound/05-iris.wav",
-        "references/lord-rise/horizon/show/encore/skyline/sound/06-score.wav",
-        "references/lord-rise/horizon/show/encore/skyline/sound/07-cut.wav",
-        "references/lord-rise/horizon/show/encore/skyline/sound/08-split.wav"
+        "assets/execution/lord/v334/studies/impact-peak/v332/ink-B.mp4",
+        "assets/execution/lord/v334/studies/horizon/motion/frames/kingdom/00.png",
+        "assets/execution/lord/v334/studies/horizon/motion/frames/tail/00.png",
+        "assets/execution/lord/v334/studies/horizon/motion/frames/tail/01.png",
+        "assets/execution/lord/v334/studies/horizon/show/encore/skyline/sound/mix.wav",
+        "assets/execution/lord/v334/studies/horizon/show/encore/skyline/sound/05-iris.wav",
+        "assets/execution/lord/v334/studies/horizon/show/encore/skyline/sound/06-score.wav",
+        "assets/execution/lord/v334/studies/horizon/show/encore/skyline/sound/07-cut.wav",
+        "assets/execution/lord/v334/studies/horizon/show/encore/skyline/sound/08-split.wav"
       ],
       "tools": [
-        "references/lord-rise/impact-peak/v332/swing-seam8.py",
-        "references/lord-rise/impact-peak/v332/lake-cut.py",
-        "references/lord-rise/impact-peak/v332/join.py",
-        "references/lord-rise/impact-peak/v332/violet.py",
-        "references/lord-rise/impact-peak/v332/zenith-ring.py",
-        "references/lord-rise/impact-peak/v332/oblique.py",
-        "references/lord-rise/horizon/cut.py",
-        "references/lord-rise/horizon/camera.py",
-        "references/lord-rise/horizon/zenith.py",
-        "references/lord-rise/horizon/divide.py",
-        "references/lord-rise/horizon/score.py",
-        "references/lord-rise/horizon/resonance.py",
-        "references/lord-rise/horizon/percussion.py",
-        "references/lord-rise/horizon/carillon.py",
-        "references/lord-rise/horizon/ink.glsl",
-        "references/lord-rise/horizon/paper.glsl",
-        "references/lord-rise/horizon/daylight.glsl",
-        "references/lord-rise/horizon/linocut.glsl",
-        "references/lord-rise/horizon/zenith.frag"
+        "assets/execution/lord/v334/studies/impact-peak/v332/swing-seam8.py",
+        "assets/execution/lord/v334/studies/impact-peak/v332/lake-cut.py",
+        "assets/execution/lord/v334/studies/impact-peak/v332/join.py",
+        "assets/execution/lord/v334/studies/impact-peak/v332/violet.py",
+        "assets/execution/lord/v334/studies/impact-peak/v332/zenith-ring.py",
+        "assets/execution/lord/v334/studies/impact-peak/v332/oblique.py",
+        "assets/execution/lord/v334/studies/horizon/cut.py",
+        "assets/execution/lord/v334/studies/horizon/camera.py",
+        "assets/execution/lord/v334/studies/horizon/zenith.py",
+        "assets/execution/lord/v334/studies/horizon/divide.py",
+        "assets/execution/lord/v334/studies/horizon/score.py",
+        "assets/execution/lord/v334/studies/horizon/resonance.py",
+        "assets/execution/lord/v334/studies/horizon/percussion.py",
+        "assets/execution/lord/v334/studies/horizon/carillon.py",
+        "assets/execution/lord/v334/studies/horizon/ink.glsl",
+        "assets/execution/lord/v334/studies/horizon/paper.glsl",
+        "assets/execution/lord/v334/studies/horizon/daylight.glsl",
+        "assets/execution/lord/v334/studies/horizon/linocut.glsl",
+        "assets/execution/lord/v334/studies/horizon/zenith.frag"
       ],
       "preview": [
-        "references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4",
-        "references/lord-rise/impact-peak/v332/ink-B-lake-seam6-hit.mp4",
-        "references/lord-rise/impact-peak/v332/ink-B-lake-seam6.jpg",
-        "references/lord-rise/impact-peak/v332/seam6-ending-check.jpg",
-        "references/lord-rise/poster/B-study.md",
-        "references/lord-rise/poster/B1-low-guard.png",
-        "references/lord-rise/poster/B2-turn.png",
-        "references/lord-rise/poster/B3-close.png",
-        "references/lord-rise/poster/D-study.md",
-        "references/lord-rise/poster/D1-level.png",
-        "references/lord-rise/poster/D2-diagonal.png",
-        "references/lord-rise/poster/D3-reach.png"
+        "assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6.mp4",
+        "assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6-hit.mp4",
+        "assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6.jpg",
+        "assets/execution/lord/v334/studies/impact-peak/v332/seam6-ending-check.jpg",
+        "assets/execution/lord/v334/studies/poster/B-study.md",
+        "assets/execution/lord/v334/studies/poster/B1-low-guard.png",
+        "assets/execution/lord/v334/studies/poster/B2-turn.png",
+        "assets/execution/lord/v334/studies/poster/B3-close.png",
+        "assets/execution/lord/v334/studies/poster/D-study.md",
+        "assets/execution/lord/v334/studies/poster/D1-level.png",
+        "assets/execution/lord/v334/studies/poster/D2-diagonal.png",
+        "assets/execution/lord/v334/studies/poster/D3-reach.png"
       ],
       "notes": "本机试剪，用 ink-B 成片和 v332 原声复剪至白场。swing-seam8.py --short 生成 seam6。B、D 为未采用的原创构图研究，外部作品不归档。"
     }
