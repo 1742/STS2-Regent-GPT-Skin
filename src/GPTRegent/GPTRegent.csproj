@@ -7,6 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <NuGetAudit>false</NuGetAudit>
     <DefineConstants Condition="'$(Smoke)'=='true'">$(DefineConstants);COMBAT_TEST</DefineConstants>
+    <TheoraC Condition="'$(Workshop)'=='true'">true</TheoraC>
+    <DefineConstants Condition="'$(Workshop)'=='true'">$(DefineConstants);WORKSHOP</DefineConstants>
     <FfmpegA Condition="'$(FfmpegA)'=='' and '$(Av1Preset)'=='' and '$(TheoraC)'!='true'">true</FfmpegA>
     <DefineConstants Condition="'$(FfmpegA)'=='true'">$(DefineConstants);FFMPEG_A</DefineConstants>
     <OptimizeContacts Condition="'$(OptimizeContacts)'=='' and '$(FfmpegA)'=='true'">true</OptimizeContacts>
@@ -16,6 +18,9 @@
     <LordDataDir>$(ContactDir)</LordDataDir>
     <LordVideoDir Condition="'$(LordMarquee)'=='true'">../../build/lord-v334-local</LordVideoDir>
     <LordDataDir Condition="'$(LordMarquee)'=='true'">$(LordVideoDir)</LordDataDir>
+    <WorkshopMediaDir Condition="'$(WorkshopMediaDir)'==''">../../build/workshop-075/media</WorkshopMediaDir>
+    <ContactDir Condition="'$(Workshop)'=='true'">$(WorkshopMediaDir)</ContactDir>
+    <LordDataDir Condition="'$(Workshop)'=='true' and '$(LordMarquee)'=='true'">$(WorkshopMediaDir)</LordDataDir>
     <DefineConstants Condition="'$(LordMarquee)'=='true'">$(DefineConstants);LORD_MARQUEE</DefineConstants>
     <DefineConstants Condition="'$(Av1Preset)'!=''">$(DefineConstants);DAV1D_B</DefineConstants>
     <DefineConstants Condition="'$(TheoraC)'=='true'">$(DefineConstants);THEORA_C</DefineConstants>
@@ -32,6 +37,8 @@
     <EmbeddedResource Include="$(LordVideoDir)/dawn.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Execution/*.gd;Execution/*.gdshader;../../tools/execution/settlement/panel.gd;../../tools/execution/settlement/gaze.gd;../../tools/execution/settlement/foil.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../tools/execution/settlement/echo/departure.gd;../../tools/execution/settlement/echo/fold.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <Compile Condition="'$(TheoraC)'=='true'" Remove="H264Reader.cs;PlanarReader.cs" />
+    <EmbeddedResource Condition="'$(Workshop)'=='true'" Remove="Execution/*.gd;../../tools/execution/settlement/*.gd;../../tools/execution/settlement/echo/*.gd" />
     <EmbeddedResource Include="../../assets/execution/astra/v015/audio/sky.wav;../../assets/execution/astra/v015/audio/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../assets/expressions/daily/v010/export/daily-*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />
     <EmbeddedResource Include="../../assets/expressions/hand/v004/export/*.png" LogicalName="GPTRegent.Hover.%(Filename).png" />

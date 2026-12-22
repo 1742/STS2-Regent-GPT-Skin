@@ -2,7 +2,7 @@
 
 [项目入口](../../README.md) · [当前清单](../../assets/catalog.json) · [核对工具](../../tools/inventory/) · [游戏接入](game.md)
 
-项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 决定。当前 0.2.74 的选版入口为 `catalog.json` 的 `current`。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
+项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 决定。当前 0.2.76 的选版入口为 `catalog.json` 的 `current`。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
 ## 找到制作资产
 
@@ -57,7 +57,7 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 
 **跨版本共享**　文件存放于 `backups/projects/objects/摘要前两位/完整摘要`。同一份内容只保存一次。不要直接编辑、删除对象或只搬走版本目录。异盘备份时完整复制 backups/，单独保存恢复工具。同盘备份不能防范磁盘故障。
 
-0.2.67 至 0.2.75 均使用共享对象库。0.2.68 只有从 local068 保存的构建输入与 before-local069 下的原安装文件（恢复后在 installed/GPTRegent），缺少当时的完整制作清单。旧普通包仍在 [backups/releases/](../../backups/releases/)，公开版在 [dist/](../../dist/)。外部参考、本机软件和大部分渲染缓存需另存。
+0.2.67 至 0.2.76 均使用共享对象库。0.2.68 只有从 local068 保存的构建输入与 before-local069 下的原安装文件（恢复后在 installed/GPTRegent），缺少当时的完整制作清单。旧普通包仍在 [backups/releases/](../../backups/releases/)，公开版在 [dist/](../../dist/)。外部参考、本机软件和大部分渲染缓存需另存。
 
 **0.2.67 恢复范围。** 2026-12-22 补入 97 个对象，从共享库独立恢复并逐项校验了[该版清单](../../backups/projects/0.2.67/files.sha256)中的 2,987 个文件，随后删除 20 个旧 ZIP 分卷。旧卷的 JSON、CSV 和 `.verified` 只供追溯。原卷独有且未入快照的历史原稿、镜头和试验文件已无法从这些记录恢复。不要运行旧的 `snapshot.py` 重建备份。
 
@@ -106,7 +106,7 @@ try {
 ./tools/inventory/compare.ps1 -Rebuilt build/rebuild074/.godot/game-build/skin/GPTRegent
 ```
 
-使用 PowerShell 7 运行比较工具。它从普通包读取 JSON、DLL 和 Godot 4.5 PCK，默认严格核对 JSON、DLL 内嵌资源和方法体，以及每项 PCK 资源的路径和摘要。0.2.74 还要核对随包解码库和许可。发布时另按[分发说明](../../tools/game/ffmpeg/README.md)随附解码器源码。PCK 的文件排列与对齐、DLL 中的 Git 提交号等会影响整体摘要。保留原发布 ZIP 作为安装依据。
+四包发布版按 dist/0.2.76/SHA256SUMS.txt 核对 ZIP 和包内 20 个文件。以下 PowerShell 7 比较工具默认针对归档的 0.2.74 单包。它从普通包读取 JSON、DLL 和 Godot 4.5 PCK，默认严格核对 JSON、DLL 内嵌资源和方法体，以及每项 PCK 资源的路径和摘要。0.2.74 还要核对随包解码库和许可。发布时另按[分发说明](../../tools/game/ffmpeg/README.md)随附解码器源码。PCK 的文件排列与对齐、DLL 中的 Git 提交号等会影响整体摘要。保留原发布 ZIP 作为安装依据。
 
 ## 战斗资源存储
 
@@ -144,7 +144,7 @@ try {
 
 ## 保留与清理
 
-- [0.2.74](../../dist/0.2.74/) 为当前普通包，[0.2.71](../../backups/releases/0.2.71/) 供回退，工坊公开条目已上传 0.2.74。各目录包含原始 ZIP 和 SHA256SUMS.txt，后者同时记录 ZIP 与包内各文件的摘要。
+- [0.2.76](../../dist/0.2.76/) 为当前普通包，使用[工坊四包构建](game.md#0276-工坊构建)。[0.2.74](../../backups/releases/0.2.74/) 已归档，[0.2.71](../../backups/releases/0.2.71/) 供回退。
 - 旧包的清理范围见本机 [构建文件表](../../backups/projects/0.2.67/old-builds.csv) 和 [旧测试副本中的 Mod](../../backups/projects/0.2.67/test-mod-051.csv)。游戏安装目录和存档独立于这些路径。
 - 人物、特效、卡面和界面的历史路径见本机[退役文件表](../../backups/projects/0.2.67/phase2-retired.csv)，处决见[处决退役表](../../backups/projects/0.2.67/phase3-retired.csv)。旧卷已移除，能否恢复以各版快照和共享对象为准。
 - 迁移素材时，先将选定输入和共享依赖放入新的版本目录，更新脚本、清单和文档。使用独立目录重做并对照。涉及原画、音轨、镜头或合成时，还需验证相应制作流程，保留未验证的原件。

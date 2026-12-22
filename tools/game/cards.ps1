@@ -1,4 +1,5 @@
-param([Parameter(Mandatory)][string]$Game,[Parameter(Mandatory)][string]$Godot,[Parameter(Mandatory)][string]$Work)
+param([Parameter(Mandatory)][string]$Game,[Parameter(Mandatory)][string]$Godot,[Parameter(Mandatory)][string]$Work,
+    [string]$ExecutionPython='F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $out="$Work/GPTRegentCards"
@@ -19,4 +20,6 @@ Get-ChildItem "$root/assets/cards/game/*.big.webp" | ForEach-Object {
 if($LASTEXITCODE){throw 'Card import failed'}
 $result=& $Godot --headless --path $stage --log-file "$stage/pack.log" --quit-after 3 --script pack-cards.gd -- "$stage/GPTRegentCards.pck" "$root/assets/cards/game"
 if($LASTEXITCODE -or !($result -match 'GPTRegentCards packed 95 pairs')){throw 'Card pack failed'}
-Copy-Item "$stage/GPTRegentCards/mod_image.png","$stage/GPTRegentCards.pck","$Work/artifacts/bin/GPTRegentCards/release/GPTRegentCards.dll","$root/src/GPTRegentCards/GPTRegentCards.json" $out
+& $ExecutionPython -B "$PSScriptRoot/card_pack.py" "$stage/GPTRegentCards.pck" "$out/GPTRegentCards.pck" "$root/assets/cards/game"
+if($LASTEXITCODE){throw 'Card texture verification failed'}
+Copy-Item "$stage/GPTRegentCards/mod_image.png","$Work/artifacts/bin/GPTRegentCards/release/GPTRegentCards.dll","$root/src/GPTRegentCards/GPTRegentCards.json" $out

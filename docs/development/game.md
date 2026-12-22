@@ -2,7 +2,7 @@
 
 [制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../src/GPTRegent/) · [测试入口](../../tools/game/CombatTest.cs)
 
-当前普通包为 [0.2.74](../../dist/0.2.74/GPTRegent-0.2.74.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，工坊公开条目已上传 0.2.74。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
+当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，工坊与普通包共用 0.2.76。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
 
 ## 运行入口
 
@@ -22,7 +22,7 @@
 
 | 选项 | 默认值与生效时机 |
 | --- | --- |
-| 自定义卡面（`cardArt`） | 0.2.74 在主包切换。0.2.75 在 RitsuLib 的「GPT 储君卡面」切换，重新打开卡牌页面生效。启用 Skin Changer 后由其接管，不显示此页 |
+| 自定义卡面（`cardArt`） | 0.2.74 在主包切换。0.2.75 起在 RitsuLib 的「GPT 储君卡面」切换，重新打开卡牌页面生效。启用 Skin Changer 后由其接管，不显示此页 |
 | 自定义卡牌框（`cardFrames`） | 开启。关闭后，下次加载卡牌时恢复原版牌框和费用角标。卡面插画和正文图标不受影响 |
 | 自定义战斗界面（`combatHud`） | 开启。下一场战斗生效，控制抽牌堆、弃牌堆、消耗堆、能量与星辉计数器和结束回合按钮。关闭后使用原版外观 |
 | 战斗悬停、房间悬停 | 均开启，切换时刷新当前悬停 |
@@ -37,6 +37,25 @@
 [build.ps1](../../tools/game/build.ps1) 输出四个并列目录。工坊准备目录应只包含这四个目录，不能包含测试探针、第三方 Mod、参考作品或工作区。不要上传本地测试版。各包有独立清单、DLL、PCK 和 512×512 的 `mod_image.png`。游戏详情页通过 `res://<Mod ID>/mod_image.png` 读取导入资源，目录另附原 PNG。切换器隔离未选中的人物或卡面包时，对应图标资源路径可能暂时不可用。
 
 普通构建后用项目 Python 执行 `tools/game/bundle.py .godot/game-build/skin build/local-four`，输出路径必须是新目录。生成四个单包、一个合集和 SHA256SUMS.txt，按白名单收集文件并验证 ZIP。不要对外分发带 COMBAT_TEST 的测试构建。跑 smoke 时先在隔离副本启用待测扩展，smoke 脚本只接管主包。界面开关测试需要同版 UI、RitsuLib，语言测试需要文本包。
+
+### 0.2.76 工坊构建
+
+[工坊规则](https://megacrit.com/sts2-mod-rules/)要求可审核的代码。工坊人物包用 Godot 内置 Theora 播放两套处决，从 PCK 加载五份 GDScript。普通包与工坊一致，开发构建仍可测试 H.264。
+
+0.2.76 将 Astra 的 33 张和 Lord 的 9 张命中图并入各自 Q8 正片，星翼与护盾采用 WebP Q90。卡面打包由 [card_pack.py](../../tools/game/card_pack.py) 复用大图 Q94、小图 Q96 的 WebP 数据，保留导入映射。190 张图解码像素逐一比对一致，隔离游戏已打开全部 95 张卡。四包共 243.78 MiB。[本地画质对比](../../build/workshop-075/quality/index.html) · [动态对比](../../build/workshop-075/quality/motion.html)
+
+1. 准备普通四包、Astra 的 H.264 和优化接触帧，以及 [Lord v334](../execution/lord-redesign.md#本机游戏包) 的 `build/lord-v334-local`。用 `python -B tools/game/ffmpeg/workshop.py build/workshop-media` 在新目录生成带脚本的 PCK 和四段 1080p24 Q8 OGV 和两份无损重压 PNG 的 bin。保留独立的实时敌影映射、眼神采样和结算交互。
+2. 用 `dotnet build src/GPTRegent/GPTRegent.csproj -c Release -p:Workshop=true "-p:WorkshopMediaDir=$PWD/build/workshop-media" -p:LordMarquee=true -p:OptimizeContacts=true "-p:GameData=$Game/data_sts2_windows_x86_64" --artifacts-path build/workshop-release` 编译。另用 `-p:Smoke=true` 和独立输出目录构建隔离测试版。
+3. 工坊 `GPTRegent/` 只放正式 DLL、JSON、图标、带脚本的 PCK 和四段 OGV。保留同级卡面、界面、文本三包，各四个文件。共 20 个文件，不带本机解码库或测试代码。校验摘要放在上传目录外。
+4. 本轮在 0.115.0 隔离副本、离线档 40004 下分别验证 Lord 和 Astra 的「七星+」。两套都结算 14 伤害、4 溢出，正常退出并进入奖励。工坊预览 `08-lord.jpg` 使用 Lord 结算实机截图。上传前工作区备份在 [workshop-before-076](../../backups/maintenance/workshop-before-076/)。
+
+工坊构建通过 [workshop_fx.py](../../tools/game/workshop_fx.py) 和 [workshop-fx.cjs](../../tools/game/workshop-fx.cjs) 处理人物 PCK。仅战斗特效分段使用 Zstd 22，每组对比去重和保留重复帧的实际体积，采用较小结果。帧索引保留原始时间、缩放与位置，复用时只共享压缩包内相同的 BC7 字节。保持 3 MiB 分段上限和 64 MiB 纹理缓存。用 Godot 运行 `tools/game/verify-storage.gd`，参数为生成的 PCK 与同目录 `checks.tsv`，后者不上传。
+
+四张星翼图集、星点和前后两张护盾图集从原始 PNG 直接转为 WebP Q90，逐像素核对透明度，加载器同时兼容本地 PNG。BC7 分段已通过 2,738 帧哈希校验。当前使用[同步对比](../../build/workshop-075/fx-lossless/view/index.html)右侧的 Q90 版。
+
+[Astra D 版](../../build/workshop-075/astra-merge/index.html) 为本地工坊默认方案。F172–204 已并入 240 帧 Q8 正片，保留眼神采样。用 `--no-merge-astra` 复现原独立帧方案。
+
+[Lord 并帧对比](../../build/workshop-075/lord-merge/index.html) 的右侧为当前默认版。Lord 正片从 234 帧变为 243 帧，F177 沿用 F176 画面，保留该帧时长和实时投影。用 `--no-merge-lord` 复现独立帧版。两套方案均须配套使用对应的 DLL 与正片。两套并帧版分别通过隔离档 40004 的「七星+」处决和奖励回归。
 
 ### 0.2.75 四包离线验收
 
@@ -65,7 +84,7 @@
 - [卡面设置](../../src/GPTRegentCards/RitsuSettingsPage.cs) 单独读写 `user://gpt_regent_cards_settings.json`。首次从旧主包迁移 `cardArt`，无记录默认开启。关闭时跳过模型大小图和卡牌节点的全部写入，不强制覆盖其他皮肤。Skin Changer 隔离卡面包时不注册页面，不读取或改写原生偏好。
 - 离线档 40004，游戏 0.115.0，海德玛丽 2.4.2，CZN Core 2.5.4。旧主包单装时「七星」为 250×190。两皮肤原生共存时取图仍是 GPT，刷新后节点变为 CZN 的 375×285。使用切换器时旧主包识别为 0 张，扩展为 95 张。测试分开选择人物及卡图，核对模型、卡牌节点和详情页。切换器的 `cards:regent` 只覆盖储君组，完整配置还需 `cards:misc`、`cards:ancients`。
 - 实测以切换器保存的配置启动游戏。GPT 和海德玛丽人物各搭配 GPT 卡面，95 张模型纹理解码后逐像素匹配，95 张卡完整执行 `NCard.UpdateVisuals` 后节点纹理与模型一致。「七星」另测详情页，切到海德玛丽图和原版图均可生效。只调用内部 `UpdatePortrait` 时，海德玛丽人物仍可暂时写回 CZN 图，所以验收要看完整刷新后的结果。
-- 工坊未发布拆包版。切换器下拉框的手动操作、局中热切换、联机和处决动画内的卡面仍需玩家回归。
+- 工坊四包已提交。切换器下拉框的手动操作、局中热切换、联机和处决动画内的卡面仍需玩家回归。
 
 ## 卡面、悬停与界面
 

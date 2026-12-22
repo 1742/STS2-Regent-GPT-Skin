@@ -1,6 +1,6 @@
 # Lord《碎星开天》复剪与导出
 
-[当前展示](../../design/execution/index.html#lord) · [定稿与制作素材](../../assets/execution/lord/v333/) · [复剪清单](../../tools/inventory/lord-cut.json) · [游戏清单](../../tools/inventory/lord.json) · [复剪入口](../../tools/execution/lord/rebuild.py) · [比对基准](../../tools/execution/lord/baseline.json)
+[v333 旧版展示](../../design/execution/index.html#v333) · [定稿与制作素材](../../assets/execution/lord/v333/) · [复剪清单](../../tools/inventory/lord-cut.json) · [游戏清单](../../tools/inventory/lord.json) · [复剪入口](../../tools/execution/lord/rebuild.py) · [比对基准](../../tools/execution/lord/baseline.json)
 
 ## 复剪范围
 

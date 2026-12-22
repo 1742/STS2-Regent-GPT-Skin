@@ -25,8 +25,8 @@ namespace GPTRegent;
 internal static class Execution
 {
 #if LORD_MARQUEE
-#if !FFMPEG_A || THEORA_C || DAV1D_B
-#error Lord Marquee requires the bundled H.264 decoder
+#if (!FFMPEG_A && !THEORA_C) || DAV1D_B
+#error Lord Marquee requires the bundled H.264 decoder or Theora
 #endif
     internal const int LordIntro=243, LordLoop=96, LordSlots=436;
     private const string LordPanel="marquee_panel";
@@ -52,8 +52,13 @@ internal static class Execution
     }
     private static GDScript Script(string name){
         if(scripts.TryGetValue(name,out var script))return script;
+#if WORKSHOP
+        script=GD.Load<GDScript>("res://gpt_regent/execution/"+name+".gd")
+            ??throw new InvalidOperationException("Missing execution script "+name);
+#else
         script=new GDScript{SourceCode=Text(name+".gd")};
         if(script.Reload()!=Error.Ok)throw new InvalidOperationException("Cannot compile "+name);
+#endif
         scripts.Add(name,script);
         return script;
     }

@@ -18,12 +18,6 @@ internal sealed partial class BattleEffects
         private record Frame(ImageTexture Sheet,Rect2 Region,float Fan,Vector2[] Points);
         private static readonly Dictionary<string,List<Frame>> Clips=new();
         private static ImageTexture star=null!;
-        private static ImageTexture Load(string name){
-            using var im=new Image();
-            if(im.LoadPngFromBuffer(Godot.FileAccess.GetFileAsBytes("res://gpt_regent/"+name+".sheet"))!=Error.Ok)
-                throw new IOException(name);
-            return ImageTexture.CreateFromImage(im);
-        }
         private static void Prepare(){
             if(Clips.Count!=0)return;
             if(Data==null||Played==null||Stock==null)throw new IOException("Void Form fields changed");
@@ -32,14 +26,14 @@ internal sealed partial class BattleEffects
             foreach(var line in Godot.FileAccess.GetFileAsString("res://gpt_regent/wing.tsv").Split('\n',StringSplitOptions.RemoveEmptyEntries)){
                 var a=line.Split('\t');
                 float F(int i)=>float.Parse(a[i],System.Globalization.CultureInfo.InvariantCulture);
-                if(!pages.TryGetValue(a[1],out var sheet))pages[a[1]]=sheet=Load("wing"+a[1]);
+                if(!pages.TryGetValue(a[1],out var sheet))pages[a[1]]=sheet=LoadEffectSheet("wing"+a[1]);
                 if(!clips.TryGetValue(a[0],out var frames))clips[a[0]]=frames=new();
                 var points=Enumerable.Range(0,16).Select(i=>new Vector2(F(5+i*2),F(6+i*2))).ToArray();
                 frames.Add(new(sheet,new(F(2),F(3),400,216),F(4),points));
             }
             foreach(var key in new[]{"enter","refresh","open0","open1","idle0","idle1"})
                 if(!clips.ContainsKey(key))throw new IOException("Missing wing clip "+key);
-            star=Load("wing-star");
+            star=LoadEffectSheet("wing-star");
             foreach(var pair in clips)Clips.Add(pair.Key,pair.Value);
         }
 

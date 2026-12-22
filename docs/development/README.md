@@ -16,7 +16,7 @@
 | 目录 | 职责 |
 | --- | --- |
 | [assets](../../assets/) | 按类别、外观或效果、单项版本组织。原画放 source，导出放 export，绑定和取帧参数随定稿。卡面大小图集中在 cards/game，供卡面扩展与结算共用 |
-| [design](../../design/index.html) | 按人物、特效、卡面、选人、UI 和悬停查看设定、预览与实机留样。[处决放映室](../../design/execution/index.html)收录Astra 与 Lord 游戏版、实机录像和 Lord v334 试剪 |
+| [design](../../design/index.html) | 按人物、特效、卡面、选人、UI 和悬停查看设定、预览与实机留样。[处决放映室](../../design/execution/index.html)收录 Astra 与 Lord v334 剪辑、Astra 实机录像和 Lord v333 旧版对照 |
 | [references](../../references/) | 本机外部参考、原版研究和含外部作品的混合对照。纯 Mod 试稿放 assets，效果预览放 design，缓存放 build。见[整理记录与旧路径查询](references.md) |
 | [GPTRegentCards](../../src/GPTRegentCards/) · [GPTRegentUI](../../src/GPTRegentUI/) · [GPTRegentText](../../src/GPTRegentText/) | 独立卡面、界面和文本扩展，各自有清单与运行入口 |
 | [tools](../../tools/) | `rig` 制作人物，`vfx` 制作特效，`cards` 导出卡面，`execution` 复剪处决，`game` 导出、合包和测试。`inventory` 存选版、摘要与恢复工具 |

@@ -18,7 +18,7 @@ internal sealed class FilmQueue : IDisposable {
 #endif
 
     internal FilmQueue(bool lord,bool[] original){
-        repeat=lord?168:54;
+        repeat=lord?Execution.LordLoop:54;
         encoded=new int[original.Length];
         int n=0;
         for(int i=0;i<encoded.Length;i++)encoded[i]=original[i]?-1:n++;

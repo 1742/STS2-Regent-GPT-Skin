@@ -89,10 +89,7 @@ internal sealed partial class BattleEffects
             foreach(var name in new[]{"guard_back","guard_front"})
             {
                 if(Sheets.ContainsKey(name))continue;
-                using var image=new Image();
-                var bytes=Godot.FileAccess.GetFileAsBytes("res://gpt_regent/"+name+".sheet");
-                if(image.LoadPngFromBuffer(bytes)!=Error.Ok)throw new IOException(name);
-                Sheets.Add(name,ImageTexture.CreateFromImage(image));
+                Sheets.Add(name,LoadEffectSheet(name));
             }
             try{Breath.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original breath cards ",e);}
             try{Lance.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original lance ",e);}
@@ -551,6 +548,17 @@ internal sealed partial class BattleEffects
             int size=s.Texture.GetWidth()/8;
             s.RegionRect=new Rect2(i%8*size,i/8*size,size,size);
         }
+    }
+
+    private static ImageTexture LoadEffectSheet(string name){
+        using var image=new Image();
+        var bytes=Godot.FileAccess.GetFileAsBytes("res://gpt_regent/"+name+".sheet");
+        // The Workshop uses WebP Q90. Local H.264 builds still ship PNG.
+        var error=bytes.AsSpan().StartsWith("RIFF"u8)
+            ?image.LoadWebpFromBuffer(bytes)
+            :image.LoadPngFromBuffer(bytes);
+        if(error!=Error.Ok)throw new IOException(name);
+        return ImageTexture.CreateFromImage(image);
     }
 
     private sealed class Guard:Animation

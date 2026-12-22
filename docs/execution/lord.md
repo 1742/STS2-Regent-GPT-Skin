@@ -1,8 +1,8 @@
 # Lord · 碎星开天 v333 游戏版
 
-新版另见 [v334 有声试剪](../../design/execution/index.html#v334) 和[新版分镜](lord-redesign.md)。下文的木刻开场、白柱和游戏帧号均指 v333。
+新版另见 [v334 有声全片](../../design/execution/index.html#v334) 和[新版分镜](lord-redesign.md)。下文的木刻开场、白柱和游戏帧号均指 v333。
 
-[手册首页](README.md) · [逐段放映](../../design/execution/index.html#lord) · [复剪步骤](lord-rebuild.md)
+[手册首页](README.md) · [逐段放映](../../design/execution/index.html#v333) · [复剪步骤](lord-rebuild.md)
 
 **取剑，横切。** 一张闭眼的木刻侧脸铺到战场，纸裂开，镜头穿进王城。她从悬停到触光，拔起碎星，越过头顶绕至背面。剑横切后，人物慢慢落剑，天幕向两侧展开，先斩倒影再斩本体。回眸时画面重新有了颜色。最后用横剑的长线托住左侧卡图与数字。
 

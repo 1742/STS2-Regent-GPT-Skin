@@ -1,14 +1,14 @@
 # Lord《碎星开天》v334 重设计
 
-**[进入放映室逐帧观看](../../design/execution/index.html#v334)**　[原片](../../design/execution/lord/v334/Marquee.mp4) · [v333 游戏版对照](../../design/execution/index.html#lord) · [制作手册](README.md)
+**[进入放映室逐帧观看](../../design/execution/index.html#v334)**　[原片](../../design/execution/lord/v334/Marquee.mp4) · [v333 旧版对照](../../design/execution/index.html#v333) · [制作手册](README.md)
 
-## 2026-12-22 · 当前试剪 Marquee
+## 2026-12-22 · 发布版剪辑 Marquee
 
 金色条幅从战场上展开。闭眼的特写与横剑拼在一起，剑光掠过，画面恢复原色。她挥剑后，天幕留下一道细线。裂口张开，露出敌人与水中倒影。白场过后，剑锋和长发先后掠过镜头，她回头看向观众。
 
 ![云开结算海报，左侧为金瞳特写和牌名，右侧为卡图](../../design/execution/lord/v334/H-7.png)
 
-**含快速闪白与黑白反相。** 放映室是 1080p、24 fps 的离线试剪，战场、敌影和结算信息均为示例。[本机游戏包](#本机游戏包)使用当局数据。下表按 v334 全片从 F000 计数，放映室里的独立选段各从 F000 开始。
+**含快速闪白与黑白反相。** 放映室是 1080p、24 fps 的离线样片，战场、敌影和结算信息均为示例。[本机游戏包](#本机游戏包)使用当局数据。下表按 v334 全片从 F000 计数，放映室里的独立选段各从 F000 开始。
 
 | 全片位置 | 镜头 | 观看重点 |
 | --- | --- | --- |
@@ -21,7 +21,7 @@
 
 ## 本机游戏包
 
-2026-12-22 已安装 0.2.75 人物包的独立测试版。只有 `GPTRegent.dll` 改动，Astra 媒体、人物 PCK、解码库和另外三个包沿用本机版本。[人物安装包](../../build/lord-v334-local/GPTRegent-0.2.75-Lord-v334-Marquee.zip)内含 FFmpeg 许可及源码。退出游戏后可用[原安装备份](../../backups/installations/before-lord-v334-20261222/GPTRegent/)中的同名 DLL 回退到 v333。工坊与普通发布包保持原样。
+2026-12-22 曾安装 [0.2.75 人物测试包](../../build/lord-v334-local/GPTRegent-0.2.75-Lord-v334-Marquee.zip)。当前 0.2.76 本机和工坊均用 [Theora 四包](../development/game.md#0276-工坊构建)，回退时请完整恢复[原安装目录](../../backups/installations/before-0.2.76/)，避免混用不同播放器的 DLL 和媒体。
 
 [导出器](../../tools/execution/lord/v334/game.py)以黑白两次渲染计算开场的战场透过率。F154–157 将实时敌影投到张开的切口。[镜湖合成](../../tools/execution/lord/v334/mirror.frag)在 F158–167 只让倒影分开，F168–175 沿用 Marquee 原片的两侧金色爆发和反相，圆盘中央投射当局敌影。第 7 秒附近没有竖直落剑。到 F176–199 才接回 v333 游戏流 F320–343 的金瞳与第二次命中。
 

@@ -6,9 +6,9 @@ import zlib
 import numpy as np
 from av1 import out, ff, raw, measure, report
 
-def restore_repeats(video,src,count):
+def restore_repeats(video,src,count, *, near_repeats=()):
     # FFmpeg omits zero-byte Theora packets. Restore them only at gaps
-    # between complete packets and only when the input planes match exactly.
+    # between complete packets. Default to identical input planes.
     data=video.read_bytes()
     raw=np.memmap(src,mode='r',dtype=np.uint8).reshape(count,-1)
     rev=bytes(int(f'{i:08b}'[::-1],2) for i in range(256))
@@ -32,7 +32,14 @@ def restore_repeats(video,src,count):
             if gap:
                 if not 0<gap<64 or laces[-1]==255 or not boundary: raise ValueError(video)
                 for i in range(last,last+gap):
-                    if not np.array_equal(raw[i-1],raw[i]): raise ValueError((video,i))
+                    if np.array_equal(raw[i-1],raw[i]):
+                        continue
+                    if i in near_repeats:
+                        # Theora can quantize a tiny residual to an empty packet.
+                        delta = np.abs(raw[i].astype(np.int16) - raw[i-1])
+                        if np.count_nonzero(delta) <= 900 and delta.max() <= 26 and delta.mean() < .0005:
+                            continue
+                    raise ValueError((video,i))
                 header=bytearray(data[boundary:boundary+27])
                 if header[5]!=0: raise ValueError('Unexpected Ogg continuation')
                 struct.pack_into('<q',header,6,previous+gap)

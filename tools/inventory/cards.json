@@ -1,5 +1,5 @@
 {
-  "version": "0.2.74",
+  "version": "0.2.76",
   "groups": [
     {
       "id": "cards",
@@ -17,6 +17,7 @@
         "tools/cards/gallery.py",
         "tools/cards/frames.py",
         "tools/game/cards.ps1",
+        "tools/game/card_pack.py",
         "tools/game/pack-cards.gd"
       ],
       "preview": [

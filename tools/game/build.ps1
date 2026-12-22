@@ -144,5 +144,5 @@ Copy-Item "$work/$flavor/artifacts/bin/GPTRegentUI/release/GPTRegentUI.dll","$ro
 Copy-Item "$work/$flavor/artifacts/bin/GPTRegentText/release/GPTRegentText.dll","$root/src/GPTRegentText/GPTRegentText.json" "$work/$flavor/GPTRegentText"
 Copy-Item "$work/$flavor/artifacts/bin/GPTRegent/release/GPTRegent.dll","$root/src/GPTRegent/GPTRegent.json" $out
 & "$PSScriptRoot/ffmpeg/package.ps1" -Destination $out
-& "$PSScriptRoot/cards.ps1" -Game $Game -Godot $Godot -Work "$work/$flavor"
+& "$PSScriptRoot/cards.ps1" -Game $Game -Godot $Godot -Work "$work/$flavor" -ExecutionPython $ExecutionPython
 Get-ChildItem $out,"$work/$flavor/GPTRegentCards","$work/$flavor/GPTRegentUI","$work/$flavor/GPTRegentText"
