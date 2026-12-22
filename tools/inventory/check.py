@@ -9,6 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+PROJECTS = ROOT / 'backups' / 'projects'
 LOCK = HERE / 'files.sha256'
 RECIPES = ('project', 'character', 'vfx', 'cards', 'ui', 'execution', 'astra', 'lord', 'lord-cut')
 ROLES = ('build', 'source', 'tools', 'preview')
@@ -123,7 +124,7 @@ def snapshot(hashes):
     version = read(ROOT / 'src/GPTRegent/GPTRegent.json')['version']
     if not re.fullmatch(r'[0-9]+(?:[.][0-9]+)+', version):
         raise ValueError(version)
-    backup = ROOT / 'backups' / version
+    backup = PROJECTS / version
     seen = set()
     added = 0
     for name, digest in hashes.items():

@@ -113,7 +113,7 @@ GlobalFonts.registerFromPath('C:/Windows/Fonts/msyh.ttc','Ya');
 const c=createCanvas(1152,500),g=c.getContext('2d');
 g.textAlign='center';
 for(let i=0;i<=50;i++){
- const imgs=[step?astra(i/50,true):await loadImage(ref+'/hurt/a'+i+'.png'),await loadImage(ref+'/hurt/'+i+'.png'),astra(i/50)];
+ const imgs=[step?astra(i/50,true):await loadImage('design/character/studies/motion-067/hurt/a'+i+'.png'),await loadImage(ref+'/hurt/'+i+'.png'),astra(i/50)];
  g.fillStyle='#111624';g.fillRect(0,0,1152,500);
  for(let j=0;j<3;j++){
   const x=384*j,k=j===1?360/440:360/445.2,img=imgs[j];

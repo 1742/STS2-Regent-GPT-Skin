@@ -1,10 +1,21 @@
 """Restore a version or immutable snapshot to a new directory, verifying every file."""
 import argparse
+import re
 import shutil
 import zipfile
 from pathlib import Path
 
-from check import ROOT, sha, read, object_path
+from check import PROJECTS, ROOT, sha, read, object_path
+
+
+def project_path(path):
+    """Support local backups/<version> paths from before the directory move."""
+    path = path.resolve()
+    if not path.exists() and path.is_relative_to(PROJECTS.parent):
+        relative = path.relative_to(PROJECTS.parent)
+        if relative.parts and re.fullmatch(r'\d+\.\d+\.\d+', relative.parts[0]):
+            return PROJECTS / relative
+    return path
 
 
 def restore(backup, target, snapshot=None):
@@ -23,7 +34,7 @@ def restore(backup, target, snapshot=None):
         path = object_path(backup, digest)
         if path.is_file():
             sources[name] = (path, None)
-    # Legacy ZIP64 volumes, including the permanent 0.2.67 archive.
+    # Fallback for older backup libraries that still contain ZIP64 volumes.
     if len(sources) != len(expected):
         for receipt in sorted(backup.glob('*.verified')):
             manifest = receipt.with_suffix('.json')
@@ -72,7 +83,7 @@ def restore(backup, target, snapshot=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', type=Path)
-    parser.add_argument('--backup', type=Path, default=ROOT / 'backups' / read(ROOT / 'src/GPTRegent/GPTRegent.json')['version'])
+    parser.add_argument('--backup', type=Path, default=PROJECTS / read(ROOT / 'src/GPTRegent/GPTRegent.json')['version'])
     parser.add_argument('--snapshot', type=Path, help='Explicit SHA-256 file list instead of the version default')
     args = parser.parse_args()
-    restore(args.backup.resolve(), args.target, args.snapshot)
+    restore(project_path(args.backup), args.target, project_path(args.snapshot) if args.snapshot else None)

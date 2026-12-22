@@ -2,7 +2,7 @@ param([switch]$Spin,[switch]$Elbow,[switch]$Trim)
 $ErrorActionPreference='Stop'
 $actor='build/astra-orbits/bin/bin/Orbits/release/Orbits.exe'
 $ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe'
-$out='references/astra-orbits/skill'
+$out='design/character/studies/astra-orbits/skill'
 if($Trim){$out+="/trim"}elseif($Elbow){$out+="/elbow"}elseif($Spin){$out+="/spin"}
 $left,$right=if($Trim){79,80}elseif($Elbow){78,79}elseif($Spin){77,78}else{59,77}
 New-Item -ItemType Directory -Force $out|Out-Null

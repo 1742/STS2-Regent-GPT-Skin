@@ -6,7 +6,7 @@
 
 ## 商店
 
-Astra 商店 v005 使用 [C 版底图](../../assets/character/astra/merchant/v005/source/idle.png) 和 v041 的纹理布局，保留 v042 的遮挡区补画。托腮露出的发丝和袖口已适配。篝火 v003 单独重绘坐姿并匹配眼睑，火光由房间控制。[两处新旧对照](../../references/rooms-c/lineup.png)。
+Astra 商店 v005 使用 [C 版底图](../../assets/character/astra/merchant/v005/source/idle.png) 和 v041 的纹理布局，保留 v042 的遮挡区补画。托腮露出的发丝和袖口已适配。篝火 v003 单独重绘坐姿并匹配眼睑，火光由房间控制。[两处新旧对照](../../design/character/rooms/lineup-c.png)。
 
 [双外观演示](../../design/character/rooms/merchant.mp4) · [托肘姿势](../../assets/character/lord/merchant/v002/source/thinking.png) · [生成器](../../tools/game/shop.mjs)
 

@@ -2,7 +2,7 @@
 
 [项目入口](../../README.md) · [当前清单](../../assets/catalog.json) · [核对工具](../../tools/inventory/) · [游戏接入](game.md)
 
-项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 决定。当前 0.2.74 的选版入口为 `catalog.json` 的 `current`。原始登记表保存在 assets 备份卷。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
+项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 决定。当前 0.2.74 的选版入口为 `catalog.json` 的 `current`。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
 ## 找到制作资产
 
@@ -42,38 +42,36 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 
 ## 从备份恢复
 
+[本机备份目录](../../backups/README.md)分为工程快照（projects）、发布包（releases）、安装副本（installations）、制作归档（production）和整理记录（maintenance）。[路径迁移表](../../backups/maintenance/layout-20261222/paths.csv)记录新旧位置。历史日志和一次性脚本保留当时的路径。
+
 执行以下命令时使用项目根目录和支持 hashlib.file_digest 的 Python。先核对改动，再记录新基线。恢复目标必须不存在。
 
 ```powershell
 & $py -B tools/inventory/check.py --record
 & $py -B tools/inventory/restore.py build/restored
-& $py -B tools/inventory/restore.py build/old071 --backup backups/0.2.71
+& $py -B tools/inventory/restore.py build/old071 --backup backups/projects/0.2.71
+& $py -B tools/inventory/restore.py build/old067 --backup backups/projects/0.2.67
 ```
 
-每个版本的 files.sha256 指向最近一次登记，snapshots/ 下按清单摘要保存历次记录。指定历史清单可在恢复命令中再加 `--snapshot backups/版本/snapshots/摘要.sha256`。恢复时复制独立文件，逐项校验 SHA-256 并写回清单。使用当前工程的恢复脚本处理旧版本。只备份工程清单中的内容，临时输出、第三方软件和未登记的制作文件不自动入库。
+每个版本的 files.sha256 指向最近一次登记，snapshots/ 下按清单摘要保存历次记录。指定历史清单可在恢复命令中再加 `--snapshot backups/projects/版本/snapshots/摘要.sha256`。仓库内的旧参数 `backups/版本` 仍可使用。恢复时复制独立文件，逐项校验 SHA-256 并写回清单。使用当前工程的恢复脚本处理旧版本。只备份工程清单中的内容，临时输出、第三方软件和未登记的制作文件不自动入库。
 
-**跨版本共享**　文件存放于 `backups/objects/摘要前两位/完整摘要`。同一份内容只保存一次。不要直接编辑、删除对象或只搬走版本目录。异盘备份时完整复制 backups/，单独保存恢复工具。同盘备份不能防范磁盘故障。
+**跨版本共享**　文件存放于 `backups/projects/objects/摘要前两位/完整摘要`。同一份内容只保存一次。不要直接编辑、删除对象或只搬走版本目录。异盘备份时完整复制 backups/，单独保存恢复工具。同盘备份不能防范磁盘故障。
 
-0.2.69 至 0.2.75 的原始 inventory.zip 已迁移为共享对象。旧卷的 JSON 仍保留原始路径和摘要，各版 snapshots/ 保存迁移基线。0.2.68 只有从 local068 保存的构建输入与 before-local069 下的原安装文件（恢复后在 installed/GPTRegent），缺少当时的完整制作清单。0.2.67 使用 attack-v053-v055-inventory 卷内的清单，原始分卷独立保留。旧普通包仍在 backups/releases/，公开版在 dist/。0.2.75/retired 为另存的旧包和录像，按其 index.json 的原路径运行 `python backups/0.2.75/retire.py restore "原路径"`。旧目录中的一次性 snapshot.py 不用于新备份。
+0.2.67 至 0.2.75 均使用共享对象库。0.2.68 只有从 local068 保存的构建输入与 before-local069 下的原安装文件（恢复后在 installed/GPTRegent），缺少当时的完整制作清单。旧普通包仍在 [backups/releases/](../../backups/releases/)，公开版在 [dist/](../../dist/)。外部参考、本机软件和大部分渲染缓存需另存。
 
-需要找回未列入当前清单的历史文件时，按卷内相对路径提取到独立目录。每个卷的同名 JSON 保存文件字节数与 SHA-256，`.verified` 保存该 JSON 的摘要和 ZIP 大小。用备份内的 `snapshot.py` 加卷名可以重新逐文件验读，例如 `& $py -B backups/0.2.67/snapshot.py project assets`。
+**0.2.67 恢复范围。** 2026-12-22 补入 97 个对象，从共享库独立恢复并逐项校验了[该版清单](../../backups/projects/0.2.67/files.sha256)中的 2,987 个文件，随后删除 20 个旧 ZIP 分卷。旧卷的 JSON、CSV 和 `.verified` 只供追溯。原卷独有且未入快照的历史原稿、镜头和试验文件已无法从这些记录恢复。不要运行旧的 `snapshot.py` 重建备份。
 
-| 卷 | 内容 |
-| --- | --- |
-| project | 整理前的源码、工具、设定、文档与发布展示 |
-| assets | 卡面、人物、战斗特效、实机记录及原始登记表 |
-| astra | Astra 处决和处决共用素材 |
-| lord-early、lord-late 等 | Lord 处决历史分卷 |
-| support | Node、OpenGL 依赖，部分本地工程和脚本、处决导出基准、工坊元数据及回退文件 |
-| inventory | 整理时建立的清单与登记入口 |
-| current | 校准选人纹理和导入标识后的构建脚本、初始清单、核对工具与说明 |
-| phase2 | 分类整理后的新文件、修改项与校验表。其余未变化文件由此前各卷提供 |
-| phase2-safety | 未在旧卷中的临时特效样片 |
-| phase3 | 两套处决的版本目录、复剪工具、分类文档、放映室和清单 |
-| phase3-final | 计入独立播放器战场、敌影与备用卡框的最终清单和校验表 |
-| manuals | 制作与开发手册、游戏文本专题、更新后的演示入口和校验表 |
+## 0.2.75 退役区核查
 
-各卷独立于游戏发布包。手工恢复整理前的工作区时使用前七卷。恢复当前分类目录优先使用 restore.py，避免直接覆盖旧卷引入已退役的文件。外部 references/、本机安装的软件与游戏、测试副本和大部分渲染缓存不在备份范围内。
+2026-12-22 已删除旧测试包、采集帧和 7 个实验压缩包共用的 files.zip，以及 Daybreak 的 39 次测试输出。共释放 21.09 GiB。[旧索引和脚本](../../backups/maintenance/retired-075/)仅供追溯，不能再用 retire.py 还原这些文件。
+
+**保留的 Daybreak 试作。** [制作目录](../../backups/production/lord/daybreak-20261219/)含 174 个文件，共 609.35 MiB，已逐一核对[摘要](../../backups/maintenance/layout-20261222/daybreak.sha256)。完整播放、早退和命中退场的采集帧与音轨保存在 [review](../../backups/production/lord/daybreak-20261219/assets/execution/lord/daybreak/review/)。制作依赖见[原制作记录](../../backups/production/lord/daybreak-20261219/docs/execution/lord-daybreak.md)。
+
+**找回 Lord v156 和 Daybreak。** [0.2.75 旧快照](../../backups/projects/0.2.75/snapshots/bc8703ae498c8917bc59aefdb16c63915513eacad14ab0fd18e9703060a68946.sha256)包含 50 项 Daybreak 文件和 [Lord v156 清单](../../backups/projects/0.2.67/lord-v156.json)中的全部 789 项。按以下命令恢复快照，未入库的试剪、分轨、测试汇总和工程改动另从制作目录取回。
+
+```powershell
+& $py -B tools/inventory/restore.py build/lord-history --backup backups/projects/0.2.75 --snapshot backups/projects/0.2.75/snapshots/bc8703ae498c8917bc59aefdb16c63915513eacad14ab0fd18e9703060a68946.sha256
+```
 
 ## 从处决镜头复剪
 
@@ -147,6 +145,6 @@ try {
 ## 保留与清理
 
 - [0.2.74](../../dist/0.2.74/) 为当前普通包，[0.2.71](../../backups/releases/0.2.71/) 供回退，工坊公开条目已上传 0.2.74。各目录包含原始 ZIP 和 SHA256SUMS.txt，后者同时记录 ZIP 与包内各文件的摘要。
-- 旧包的清理范围见本机 [构建文件表](../../backups/0.2.67/old-builds.csv) 和 [旧测试副本中的 Mod](../../backups/0.2.67/test-mod-051.csv)。游戏安装目录和存档独立于这些路径。
-- 人物、特效、卡面和界面的历史素材、演示与旧实机记录见本机 [退役文件表](../../backups/0.2.67/phase2-retired.csv)。表中记录各文件原路径、摘要与可恢复的备份卷。处决的旧源与演示按 [处决退役表](../../backups/0.2.67/phase3-retired.csv) 逐项恢复。
+- 旧包的清理范围见本机 [构建文件表](../../backups/projects/0.2.67/old-builds.csv) 和 [旧测试副本中的 Mod](../../backups/projects/0.2.67/test-mod-051.csv)。游戏安装目录和存档独立于这些路径。
+- 人物、特效、卡面和界面的历史路径见本机[退役文件表](../../backups/projects/0.2.67/phase2-retired.csv)，处决见[处决退役表](../../backups/projects/0.2.67/phase3-retired.csv)。旧卷已移除，能否恢复以各版快照和共享对象为准。
 - 迁移素材时，先将选定输入和共享依赖放入新的版本目录，更新脚本、清单和文档。使用独立目录重做并对照。涉及原画、音轨、镜头或合成时，还需验证相应制作流程，保留未验证的原件。

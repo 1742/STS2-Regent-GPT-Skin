@@ -4,7 +4,7 @@
 
 ## 额度表情与篝火重置（定稿）
 
-四档血量表情选用[分段额度条第一版](../../design/expressions/hp-quota-v001.png)，从自信、疑惑、发愣到流口水的降智小龙娘。运行 `node tools/game/quota.cjs` 将血量图导出至 `assets/expressions/quota/v001/export/`，将 [v008 亮绿双语切角边框](../../design/expressions/rest-quota-v008.png)拆分至 `assets/expressions/quota/v004/export/`。定稿沿用圆边版的亮绿色和手绘切角。旧试稿与导出已移入本机[归档清单](../../backups/quota-v008/manifest.csv)，可按原路径恢复。两张剑牌仍用 v004 的 hp-1，嵌入名为 blade。
+四档血量表情选用[分段额度条第一版](../../design/expressions/hp-quota-v001.png)，从自信、疑惑、发愣到流口水的降智小龙娘。运行 `node tools/game/quota.cjs` 将血量图导出至 `assets/expressions/quota/v001/export/`，将 [v008 亮绿双语切角边框](../../design/expressions/rest-quota-v008.png)拆分至 `assets/expressions/quota/v004/export/`。定稿沿用圆边版的亮绿色和手绘切角。旧试稿与导出已移入本机[归档清单](../../backups/production/expressions/quota-v008/manifest.csv)，可按原路径恢复。两张剑牌仍用 v004 的 hp-1，嵌入名为 blade。
 
 储君篝火回血按钮在简繁中文使用「重置」和简中卡面，其余语言使用 Reset 和 BANK RESET。原生选项、说明与结算保持不变。[实机截图](../../design/expressions/quota-live.html)来自 v0.115.0 离线档 40004。使用 smoke.ps1 分别设置 GPT_REGENT_RESET=1 和 GPT_REGENT_HOVER=1，核验简中、英文、简中切换，30/75 回到 52/75，以及四档悬停。切换语言的测试仅覆盖简中和英文。
 
@@ -47,7 +47,7 @@ node tools/game/quota.cjs
 
 [HoverFace.cs](../../src/GPTRegent/HoverFace.cs) 读取血量、鼠标命中区域与手牌类型。首次悬停角色 200 毫秒、手牌 100 毫秒后启动 C 版气泡。以 720 × 400 图上的四芒星 (52, 343) 为支点，180 毫秒内从 81% 放大到 103% 再回到 100%。连续换牌直接换图。移开保留 120 毫秒跨牌宽限，随后 80 毫秒淡出。按下左键立即收起。只响应属于该玩家且在手牌区的卡。预览框基准缩放 70%，手牌额外放大 1.35 倍。星系独立 8 秒一圈。
 
-隔离副本使用离线档 40004、Astra 和普通包 0.2.67 的 PCK 配套测试 DLL。运行 smoke.ps1 时设置 GPT_REGENT_BUBBLE=1 可复现[实机录像](../../references/hover-bubble/live.mp4)和[局部慢放对应的测试](../../references/hover-bubble/slow.mp4)。脚本使用固定 60 Hz 和模拟鼠标事件，记录 502 帧，覆盖三张新表情、快速换牌、人物悬停和离开。另用 GPT_REGENT_CARD_HOVER=1 验证 26 张映射及两张无表情的手牌。真人操作、右侧站位和联机仍待验证。
+隔离副本使用离线档 40004、Astra 和普通包 0.2.67 的 PCK 配套测试 DLL。运行 smoke.ps1 时设置 GPT_REGENT_BUBBLE=1 可复现[实机录像](../../design/expressions/hover-bubble/live.mp4)和[局部慢放对应的测试](../../design/expressions/hover-bubble/slow.mp4)。脚本使用固定 60 Hz 和模拟鼠标事件，记录 502 帧，覆盖三张新表情、快速换牌、人物悬停和离开。另用 GPT_REGENT_CARD_HOVER=1 验证 26 张映射及两张无表情的手牌。真人操作、右侧站位和联机仍待验证。
 
 [DailyHover.cs](../../src/GPTRegent/DailyHover.cs) 在商店与篝火共用插画池，通过 HoverFace.Bubble 复用战斗角色的 200 毫秒触发、180 毫秒展开、120 毫秒宽限和 80 毫秒淡出。短暂移开再回来继续显示同一张，收起后再悬停才轮换。打开交易界面、按下左键或角色离场时立即隐藏。角色在屏幕右侧时插画应向左展开。
 

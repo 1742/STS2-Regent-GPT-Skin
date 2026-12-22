@@ -366,7 +366,8 @@
         "tools/rig/compare-merchant.mjs"
       ],
       "preview": [
-        "design/character/rooms/merchant.mp4"
+        "design/character/rooms/merchant.mp4",
+        "design/character/rooms/lineup-c.png"
       ],
       "selected": {
         "lord": "v002",

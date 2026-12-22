@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np,cv2,sys
 work=Path("build/astra-orbits")
-dest=Path("references/astra-orbits")
+dest=Path("design/character/studies/astra-orbits")
 exe=work/"bin/bin/Orbits/release/Orbits.exe"
 ff=Path(".godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe")
 names=dict(enumerate("星弈 引弦 天衡 拨轮 尾令 垂印 星扇".split(),56))

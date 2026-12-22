@@ -8,7 +8,7 @@
 
 ## 工程备份
 
-在项目根目录用项目 Python 执行 `tools/inventory/check.py --record`，校验并保存当前清单。相同内容跨版本只存一份，旧清单保存在各版本的 `snapshots/`。恢复历史版本和迁移备份库见[恢复手册](docs/development/assets.md#从备份恢复)。
+在项目根目录用项目 Python 执行 `tools/inventory/check.py --record`，校验并保存当前清单。0.2.67 至 0.2.75 的工程快照共用 `backups/projects/objects/`，旧清单保存在各版本的 `snapshots/`。0.2.67 原始分卷已移除，清单内的 2,987 个文件已验证可恢复。版本范围和恢复命令见[恢复手册](docs/development/assets.md#从备份恢复)。
 
 ## Mod 内容
 
@@ -72,7 +72,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 **商店、篝火与战斗共用 A2 框和气泡动画。** 悬停角色 200 毫秒后，插画从左下四芒星展开，移开后淡出。房间内轮播四张 v009 日常插画和四张 v005 梗图。[实机截图](design/expressions/daily/a2-live.png) · [八张插画与入场预览](design/expressions/daily/index.html)
 
-**战斗悬停已接入 C 版气泡入场。** A2 框从左下角展开，换牌直接切图，移开后淡出。[思量、得意、开心](design/expressions/index.html#hand)换用现版画风新稿，其余 11 张沿用原画。[隔离实机](references/hover-bubble/live.mp4) · [四分之一速](references/hover-bubble/slow.mp4) · [制作与验证](docs/expressions/README.md)。已收录到本机 0.2.68。
+**战斗悬停已接入 C 版气泡入场。** A2 框从左下角展开，换牌直接切图，移开后淡出。[思量、得意、开心](design/expressions/index.html#hand)换用现版画风新稿，其余 11 张沿用原画。[隔离实机](design/expressions/hover-bubble/live.mp4) · [四分之一速](design/expressions/hover-bubble/slow.mp4) · [制作与验证](docs/expressions/README.md)。已收录到本机 0.2.68。
 
 打开 [分类演示总览](design/index.html) 可查看各类定稿与实机样例。重建从 [资产清单与恢复手册](docs/development/assets.md) 开始。正式制作文件主要保存在本机，Git 中的 [选版与校验工具](tools/inventory/) 负责定位和核对。先恢复依赖，再用 [构建脚本](tools/game/build.ps1) 在独立目录打包。四包代码集中在 [src](src/)，子目录名称与游戏 Mod ID 一致。
 

@@ -30,7 +30,7 @@
 
 **版本边界**　[v333 白柱版](../../assets/execution/lord/v333/final/film.mp4)供游戏打包，白柱段为 F255–290。[v334 重设计素材](../../assets/execution/lord/v334/redesign/)供 Marquee 复剪，禁止直接覆盖游戏成片。当前试剪为 435 帧，游戏版为 534 帧。
 
-[早期试作](../../assets/execution/lord/v334/studies/)保留分段脚本和试验副本。修改命中或收尾后需重新合成 B-H7，核对后更新开场目录中的底片。早期推理缓存移至本机 backups/lord-v334-runs。外部画面、音频与混合对照留在 references/lord-rise，不进入制作清单或发布包。
+[早期试作](../../assets/execution/lord/v334/studies/)保留分段脚本和试验副本。修改命中或收尾后需重新合成 B-H7，核对后更新开场目录中的底片。早期推理缓存移至本机 backups/production/lord/lord-v334-runs。外部画面、音频与混合对照留在 references/lord-rise，不进入制作清单或发布包。
 
 ### 画风与构图
 

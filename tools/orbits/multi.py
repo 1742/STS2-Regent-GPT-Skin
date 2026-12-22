@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ff = imageio_ffmpeg.get_ffmpeg_exe()
 before, after = map(Path, sys.argv[1:3])
-out = Path("references/astra-orbits/multi")
+out = Path("design/character/studies/astra-orbits/multi")
 out.mkdir(exist_ok=True, parents=True)
 cards = [("Radiate","辐射"),("Stardust","星尘"),("HeavenlyDrill","天际钻头")]
 

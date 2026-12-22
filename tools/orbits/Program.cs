@@ -11,9 +11,9 @@ var clock=Stopwatch.StartNew();
 using var stream=Console.OpenStandardOutput();
 foreach(string arg in args.Skip(5)){
     var actor=new Actor(rig,int.Parse(arg),round,canvas);
-    if(test=="audit"){actor.Audit("references/astra-orbits/r"+round+"/audit");continue;}
-    if(test=="sight"){actor.TrackingAudit("references/astra-orbits/r"+round+"/audit");continue;}
-    if(test=="rates"){actor.Rates("references/astra-orbits/r"+round+"/audit");continue;}
+    if(test=="audit"){actor.Audit("build/astra-orbits/r"+round+"/audit");continue;}
+    if(test=="sight"){actor.TrackingAudit("build/astra-orbits/r"+round+"/audit");continue;}
+    if(test=="rates"){actor.Rates("build/astra-orbits/r"+round+"/audit");continue;}
     var schedule=test switch {
         "track"=>Actor.TestSight,
         "block"=>"0.30:a 1.4:f 2.65:x",

@@ -2,7 +2,7 @@ param([ValidateSet(23,24,25,26,27)][int]$Round=27)
 $ErrorActionPreference='Stop'
 $actor='build/astra-orbits/bin/bin/Orbits/release/Orbits.exe'
 $ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe'
-$out="references/astra-orbits/r$Round"
+$out="design/character/studies/astra-orbits/r$Round"
 New-Item -ItemType Directory -Force $out|Out-Null
 $font="fontfile='C\:/Windows/Fonts/msyh.ttc':fontcolor=0xffeac1:fontsize=22"
 # Native byte pipe requires PowerShell 7.4 or later.

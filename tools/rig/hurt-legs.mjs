@@ -14,7 +14,7 @@ const {createCanvas:C,loadImage,Path2D,GlobalFonts}=createRequire(import.meta.ur
 const oldStep=process.argv.includes('--old-hem'),calf=!oldStep&&!process.argv.includes('--shoe');
 const flat=process.argv.includes('--flat'),variant=flat?'flat':oldStep?'legs':calf?'calf':'hem';
 const rigDir=flat?'build/astra-c/cut':'assets/character/astra/rig/v041';
-const src=rigDir+'/export/regent-study',root='build/astra-hurt/'+variant,out='references/astra-hurt/'+variant,base=root+'/export/regent-study';
+const src=rigDir+'/export/regent-study',root='build/astra-hurt/'+variant,out='design/character/studies/astra-hurt/'+variant,base=root+'/export/regent-study';
 if(!flat){
  if(!oldStep&&!fs.existsSync('build/astra-hurt/legs/50.png'))execFileSync(process.execPath,['tools/rig/hurt-legs.mjs','--old-hem']);
  if(calf&&!fs.existsSync('build/astra-hurt/hem/50.png'))execFileSync(process.execPath,['tools/rig/hurt-legs.mjs','--shoe']);

@@ -28,7 +28,7 @@ def validate(folder, lord, effects):
 
 
 def make(runs):
-    dest = Path("references/astra-orbits/skill/wheel.mp4")
+    dest = Path("design/character/studies/astra-orbits/skill/wheel.mp4")
     dest.parent.mkdir(exist_ok=True,parents=True)
     cmd = [imageio_ffmpeg.get_ffmpeg_exe(),"-loglevel","error","-y","-f","rawvideo",
            "-pix_fmt","bgr24","-s","800x816","-framerate","60","-i","-","-c:v","libx264",

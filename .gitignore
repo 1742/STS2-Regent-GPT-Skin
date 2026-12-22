@@ -5,6 +5,9 @@
 *.uid
 
 references
+/design/ui/studies/
+/design/expressions/frame-study/
+/design/expressions/hover-bubble/timing.tsv
 design/*.png
 design/character/*.png
 design/character/*.jpg
