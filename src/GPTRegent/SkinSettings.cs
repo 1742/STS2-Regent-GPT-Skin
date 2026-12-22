@@ -15,7 +15,7 @@ internal static partial class SkinSettings
     }
     internal static bool LordFilm=>Animation==Daybreak || (Animation==ByCard && !Alternate);
     internal static int MinimumDamage {
-        get=>Math.Clamp(Read(ExecutionDamage,0),0,MaxDamageThreshold);
+        get=>Math.Clamp(Read(ExecutionDamage,100),0,MaxDamageThreshold);
         set=>values[ExecutionDamage]=Math.Clamp(value,0,MaxDamageThreshold);
     }
     internal static string ActorRoot=>Alternate?"res://gpt_regent/alternate/":"res://gpt_regent/";

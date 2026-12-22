@@ -194,7 +194,7 @@ internal static class CombatTest
                 NGame.Instance.Quit();return;
             }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_EXECUTION") is "threshold" or "below" or "never"){
-                if(SkinSettings.Animation!=SkinSettings.ByCard || SkinSettings.MinimumDamage!=0)
+                if(SkinSettings.Animation!=SkinSettings.ByCard || SkinSettings.MinimumDamage!=100)
                     throw new Exception("Unexpected execution defaults");
                 RitsuSettingsPage.Exercise(SkinSettings.CombatHover,false);
                 SkinSettings.Set("alternateOutfit",false);

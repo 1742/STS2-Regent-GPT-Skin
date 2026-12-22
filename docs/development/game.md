@@ -40,7 +40,7 @@
 
 ### 0.2.76 工坊构建
 
-[工坊规则](https://megacrit.com/sts2-mod-rules/)要求可审核的代码。工坊人物包用 Godot 内置 Theora 播放两套处决，从 PCK 加载五份 GDScript。普通包与工坊一致，开发构建仍可测试 H.264。
+[工坊规则](https://megacrit.com/sts2-mod-rules/)要求可审核的代码。工坊人物包用 Godot 内置 Theora 播放两套处决，从 PCK 加载五份 GDScript。工坊热修将处决最低伤害默认值改为 100，原普通包仍为 0，开发构建仍可测试 H.264。
 
 0.2.76 将 Astra 的 33 张和 Lord 的 9 张命中图并入各自 Q8 正片，星翼与护盾采用 WebP Q90。卡面打包由 [card_pack.py](../../tools/game/card_pack.py) 复用大图 Q94、小图 Q96 的 WebP 数据，保留导入映射。190 张图解码像素逐一比对一致，隔离游戏已打开全部 95 张卡。四包共 243.78 MiB。[本地画质对比](../../build/workshop-075/quality/index.html) · [动态对比](../../build/workshop-075/quality/motion.html)
 
