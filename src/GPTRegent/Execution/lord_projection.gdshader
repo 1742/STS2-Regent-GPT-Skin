@@ -4,6 +4,7 @@ uniform sampler2D arena : source_color, filter_linear, repeat_disable;
 uniform sampler2D subject : source_color, filter_linear, repeat_disable;
 uniform sampler2D plate : filter_nearest, repeat_disable;
 uniform int exposure;
+uniform bool marquee = false;
 const vec3 ink=vec3(.042,.031,.081), indian=vec3(.117,.067,.209);
 const vec3 honey=vec3(1.,.713,.206), silk=vec3(1.,.969,.897);
 const vec3 straw=vec3(1.,.858,.45), muted=vec3(.453,.335,.591);
@@ -11,7 +12,9 @@ const vec3 straw=vec3(1.,.858,.45), muted=vec3(.453,.335,.591);
 void fragment(){
 	vec3 film=texture(TEXTURE,UV).rgb;
 	vec4 rule=texture(plate,UV);
-	if(exposure<19){
+	if(marquee && exposure<51){
+		film+=texture(arena,UV).rgb*rule.r;
+	}else if(exposure<19){
 		vec3 field=texture(arena,UV).rgb;
 		vec3 sepia=vec3(1.06,.89,.69)*dot(field,vec3(.299,.587,.114));
 		film+=mix(field,sepia,.82*smoothstep(0.,6.,float(exposure)+1.))*rule.g;

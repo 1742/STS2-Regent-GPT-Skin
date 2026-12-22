@@ -24,6 +24,16 @@ namespace GPTRegent;
 
 internal static class Execution
 {
+#if LORD_MARQUEE
+#if !FFMPEG_A || THEORA_C || DAV1D_B
+#error Lord Marquee requires the bundled H.264 decoder
+#endif
+    internal const int LordIntro=243, LordLoop=96, LordSlots=436;
+    private const string LordPanel="marquee_panel";
+#else
+    internal const int LordIntro=420, LordLoop=168, LordSlots=649;
+    private const string LordPanel="lord_panel";
+#endif
     private static CanvasLayer? layer;
     private static SceneTree tree=null!;
     private static readonly Dictionary<string,GDScript> scripts=new();
@@ -58,13 +68,13 @@ internal static class Execution
         internal Media(bool lord){
             Lord=lord;
             file=Open(lord?"lord.bin":"astra.bin");
-            offsets=new long[1+(lord?649:353)];
+            offsets=new long[1+(lord?LordSlots:353)];
             using var reader=new BinaryReader(file,System.Text.Encoding.UTF8,true);
             offsets[0]=(offsets.Length-1)*4;
             for(int i=1;i<offsets.Length;i++)offsets[i]=offsets[i-1]+reader.ReadUInt32();
             if(offsets[^1]!=file.Length)throw new InvalidDataException("Execution index");
             // Only nonzero picture slots before the loop are original JPEG inserts.
-            int count=lord?420:240;
+            int count=lord?LordIntro:240;
             var original=new bool[count];
             for(int f=0;f<count;f++){
                 int i=lord?f:f+Math.Min(f,27)+Math.Clamp(f-159,0,30);
@@ -159,10 +169,10 @@ internal static class Execution
 #else
             var video=Callable.From<int,Image?>(preparedMedia.Video.Frame);
 #endif
-            if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),video,Script(lord?"lord_panel":"panel"),
+            if(!prepared.Call("prepare",Callable.From<int,byte[]>(preparedMedia.Read),video,Script(lord?LordPanel:"panel"),
                 Script("gaze"),Text(lord?"lord_card.gdshader":"foil.gdshader"),
                 Text(lord?"lord_projection.gdshader":"projection.gdshader"),
-                Script("departure"),Text("fold.gdshader"),Audio(lord?"dawn":"sky"),Audio("return"),lord).AsBool())
+                Script("departure"),Text("fold.gdshader"),Audio(lord?"dawn":"sky"),Audio("return"),lord, LordIntro).AsBool())
                 throw new InvalidOperationException("Film preparation failed");
         }catch(Exception e){DiscardPrepared();GD.PushWarning("[GPTRegent] execution preparation "+e);}
     }

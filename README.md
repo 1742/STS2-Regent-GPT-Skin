@@ -20,6 +20,8 @@
 
 ## 0.2.75 本地四包测试版
 
+本机人物包已安装 [Lord v334 Marquee](docs/execution/lord-redesign.md#本机游戏包)，保留战场、实时敌影、实际斩杀卡与结算数据。切换到 Lord 并将单人处决设为跟随外观，或固定选《碎星开天》即可观看。普通构建和工坊版仍使用 v333。原人物包已备份到 [before-lord-v334-20261222](backups/installations/before-lord-v334-20261222/)。
+
 四包源码集中在 [src/](src/)，每个目录名与 Mod ID 一致。双语资源在 [文本包](src/GPTRegentText/localization/) 内。本机已安装四包测试版。手动安装时解压到游戏的 `mods/` 下，四个目录并列。按需启用，互相没有前置依赖。测试时请停用旧版同名主包，避免 0.2.74 内置插画、界面和文本继续生效。工坊和普通发布包保持 0.2.74。
 
 | 目录 | 内容 |
@@ -56,7 +58,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 ## 开发者入口
 
-**[Lord《碎星开天》v334 重设计](docs/execution/lord-redesign.md)**　[放映室逐帧观看](design/execution/index.html#v334) · [完整有声试剪](design/execution/lord/v334/Marquee.mp4)（本机，18.125 秒）· [制作素材](assets/execution/lord/v334/redesign/)。可分别查看终幕拼贴、开天命中与云开海报。游戏仍使用 v333 白柱版。
+**[Lord《碎星开天》v334 重设计](docs/execution/lord-redesign.md)**　[放映室逐帧观看](design/execution/index.html#v334) · [完整有声试剪](design/execution/lord/v334/Marquee.mp4)（本机，18.125 秒）· [制作素材](assets/execution/lord/v334/redesign/)。可分别查看终幕拼贴、开天命中与云开海报。放映室使用样例数据，本机游戏包使用当局数据。
 
 [早期命中试剪](assets/execution/lord/v334/studies/horizon/README.md) · [《天隙》候选](assets/execution/lord/v334/studies/horizon/show/encore/bow.mp4) · [三版精剪](assets/execution/lord/v334/studies/horizon/show/encore/three.mp4) · [初轮六版](assets/execution/lord/v334/studies/horizon/show/compare.mp4)
 

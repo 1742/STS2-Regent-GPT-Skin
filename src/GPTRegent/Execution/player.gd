@@ -3,6 +3,8 @@ extends CanvasLayer
 const CODA := 208
 const FPS := 24
 var lord := false
+var marquee := false
+var lord_intro := 420
 var poster_start := CODA
 var stream: Callable
 var video: Callable
@@ -48,13 +50,17 @@ func request(f: int):
 	var frame := f if f<CODA+86 else CODA+32+(f-CODA-32)%54
 	var offset := frame+mini(27,frame)+clampi(frame-159,0,30)
 	var coords := PackedByteArray()
-	if lord:
+	if marquee:
+		# 243 intro + 96 loop slots, then the live arena and enemy maps.
+		if f < 51: coords = stream.call(339+f)
+		elif f >= 154 and f < 200: coords = stream.call(390+f-154)
+	elif lord:
 		if f < 19: coords = stream.call(588+f)
 		elif f >= 302 and f < 344: coords = stream.call(607+f-302)
 	elif frame<13 or (frame>=159 and frame<189): coords = stream.call(offset+1)
 	# Loop JPEG slots 304 and 319 are reserved for the Astra gaze compositor.
 	var jpeg := PackedByteArray()
-	if lord and f < 420: jpeg = stream.call(f)
+	if lord and f < lord_intro: jpeg = stream.call(f)
 	elif not lord and f < 240: jpeg = stream.call(offset)
 	var item := Frame.new()
 	queue[f] = item
@@ -79,9 +85,12 @@ func png(n: int, mipmaps := false) -> Image:
 	return im
 
 func prepare(read_frame: Callable, movie: Callable, poster: GDScript, eye: GDScript, foil: String, project: String,
-		outro: GDScript, fold: String, main_wav: PackedByteArray, exit_wav: PackedByteArray, daybreak: bool) -> bool:
+		outro: GDScript, fold: String, main_wav: PackedByteArray, exit_wav: PackedByteArray, daybreak: bool, intro: int = 420) -> bool:
 	lord = daybreak
+	lord_intro = intro
+	marquee = lord and intro == 243
 	poster_start = 391 if lord else CODA
+	if marquee: poster_start = 230
 	stream = read_frame
 	video = movie
 	for i in AHEAD: request(i)
@@ -108,6 +117,7 @@ func prepare(read_frame: Callable, movie: Callable, poster: GDScript, eye: GDScr
 		gaze = eye.new(samples)
 	projection.shader = Shader.new()
 	projection.shader.code = project
+	if marquee: projection.set_shader_parameter("marquee",true)
 	var song := AudioStreamWAV.load_from_buffer(main_wav)
 	var tail := AudioStreamWAV.load_from_buffer(exit_wav)
 	if song == null or tail == null: return false
@@ -212,7 +222,7 @@ func expose(f: int) -> bool:
 		if picture.texture != film: picture.texture = film
 	if item.plate != null:
 		var coords := item.plate
-		if mask == null or mask.get_size() != Vector2(coords.get_size()):
+		if mask == null or mask.get_size() != Vector2(coords.get_size()) or mask.get_format() != coords.get_format():
 			mask = ImageTexture.create_from_image(coords)
 			projection.set_shader_parameter("plate",mask)
 		else: mask.update(coords)

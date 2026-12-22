@@ -236,6 +236,12 @@ function compose(){
 }
 async function main(){
  ;[stage,actor,art,color]=await Promise.all(['../../../../assets/execution/lord/v333/entry/cuts/F000.png','../../../../assets/character/lord/battle/v016/source/idle.png',process.argv[3],process.argv[2]].map(n=>loadImage(path.resolve(__dirname,n))))
+ // The game exporter differences two flat backdrops to recover live arena coverage.
+ if(process.argv[4]==='black'||process.argv[4]==='white'){
+   stage=createCanvas(W,H)
+   const layer=stage.getContext('2d')
+   layer.fillStyle=process.argv[4];layer.fillRect(0,0,W,H)
+ }
  ghost=keyplate(actor,K);starInk=keyplate(actor,C)
  // Hold the hero in colour while the strips settle. Everything from silhouette onwards stays at 24 fps.
  for(tick=0;tick<52;tick++){

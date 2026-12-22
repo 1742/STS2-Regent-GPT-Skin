@@ -12,6 +12,11 @@
     <OptimizeContacts Condition="'$(OptimizeContacts)'=='' and '$(FfmpegA)'=='true'">true</OptimizeContacts>
     <ContactDir>../../.godot/game-build/execution-h264</ContactDir>
     <ContactDir Condition="'$(OptimizeContacts)'=='true'">../../.godot/game-build/execution-contacts</ContactDir>
+    <LordVideoDir>../../.godot/game-build/execution-h264</LordVideoDir>
+    <LordDataDir>$(ContactDir)</LordDataDir>
+    <LordVideoDir Condition="'$(LordMarquee)'=='true'">../../build/lord-v334-local</LordVideoDir>
+    <LordDataDir Condition="'$(LordMarquee)'=='true'">$(LordVideoDir)</LordDataDir>
+    <DefineConstants Condition="'$(LordMarquee)'=='true'">$(DefineConstants);LORD_MARQUEE</DefineConstants>
     <DefineConstants Condition="'$(Av1Preset)'!=''">$(DefineConstants);DAV1D_B</DefineConstants>
     <DefineConstants Condition="'$(TheoraC)'=='true'">$(DefineConstants);THEORA_C</DefineConstants>
     <RitsuLibRoot Condition="'$(RitsuLibRoot)'==''">$(GameData)/../../../workshop/content/2868840/3747602295</RitsuLibRoot>
@@ -21,10 +26,10 @@
   <ItemGroup>
     <EmbeddedResource Include="$(ContactDir)/astra.bin" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Condition="'$(Av1Preset)'=='' and '$(TheoraC)'!='true'" Include="../../.godot/game-build/execution-h264/astra.start.mp4;../../.godot/game-build/execution-h264/astra.loop.mp4" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="$(ContactDir)/lord.bin" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
-    <EmbeddedResource Condition="'$(Av1Preset)'=='' and '$(TheoraC)'!='true'" Include="../../.godot/game-build/execution-h264/lord.start.mp4;../../.godot/game-build/execution-h264/lord.loop.mp4" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(LordDataDir)/lord.bin" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Condition="'$(Av1Preset)'=='' and '$(TheoraC)'!='true'" Include="$(LordVideoDir)/lord.start.mp4;$(LordVideoDir)/lord.loop.mp4" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Condition="'$(Av1Preset)'!=''" Include="../../build/dav1d-b/v333/$(Av1Preset)/astra.start.ivf;../../build/dav1d-b/v333/$(Av1Preset)/astra.loop.ivf;../../build/dav1d-b/v333/$(Av1Preset)/lord.start.ivf;../../build/dav1d-b/v333/$(Av1Preset)/lord.loop.ivf" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../../.godot/game-build/execution-h264/dawn.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(LordVideoDir)/dawn.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Execution/*.gd;Execution/*.gdshader;../../tools/execution/settlement/panel.gd;../../tools/execution/settlement/gaze.gd;../../tools/execution/settlement/foil.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../tools/execution/settlement/echo/departure.gd;../../tools/execution/settlement/echo/fold.gdshader" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../assets/execution/astra/v015/audio/sky.wav;../../assets/execution/astra/v015/audio/return.wav" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />

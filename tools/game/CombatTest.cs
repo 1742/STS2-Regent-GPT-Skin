@@ -919,7 +919,9 @@ internal static class CombatTest
                 if(!score.Playing || score.Bus!="SFX" || answer.Bus!="SFX")throw new Exception("Execution audio did not start on SFX");
                 GD.Print("[test] start hp=",hpAtStart," music during ",Volume());
                 if(hpAtStart!=(proof=="single"?1:10) || Volume()!=0)throw new Exception("Late film or audible BGM");
-                foreach(int f in proof=="impact"?new[]{lord?326:184}:targeted?new[]{5,26,55}:lord?
+                bool marquee=lord && Execution.LordIntro==243;
+                foreach(int f in proof=="impact"?new[]{marquee?182:lord?326:184}:targeted?new[]{5,26,55}:marquee?
+                    new[]{1,10,19,27,45,55,125,154,156,158,165,168,173,179,190,199,211,232,243,275,338,361,465,531}:lord?
                     new[]{1,4,6,10,16,30,76,125,189,244,267,302,305,315,320,333,342,374,399,424,465,531}:
                     new[]{3,9,16,31,80,126,159,165,169,174,182,191,201,209,248,265,308}){
                     for(int i=0;i<5000&&Movie()!=null&&show.Get("current").AsInt32()<f;i++)
@@ -948,7 +950,7 @@ internal static class CombatTest
                     tree.Root.PushInput(new InputEventKey{Keycode=Key.Escape,Pressed=false},true);
                 }else{
                     var view=tree.Root.GetVisibleRect().Size;
-                    tree.Root.PushInput(new InputEventMouseMotion{Position=view*new Vector2(lord?.156f:.85f,.30f)},true);
+                    tree.Root.PushInput(new InputEventMouseMotion{Position=view*(marquee?new Vector2(.856f,.474f):new Vector2(lord?.156f:.85f,.30f))},true);
                     await Wait(.45);if(!record && proof!="profile" && proof!="auto")Shot("inspect");
                     if(panel.Get("zoom").AsDouble()<.95)throw new Exception("Card did not enlarge");
                     if(score.Playing)throw new Exception("Score replayed on loop");

@@ -8,7 +8,7 @@
 
 ![云开结算海报，左侧为金瞳特写和牌名，右侧为卡图](../../design/execution/lord/v334/H-7.png)
 
-**含快速闪白与黑白反相。** 这是 1080p、24 fps 的离线试剪，战场、敌影和结算信息均为示例。游戏仍使用 v333。下表按 v334 全片从 F000 计数，放映室里的独立选段各从 F000 开始。
+**含快速闪白与黑白反相。** 放映室是 1080p、24 fps 的离线试剪，战场、敌影和结算信息均为示例。[本机游戏包](#本机游戏包)使用当局数据。下表按 v334 全片从 F000 计数，放映室里的独立选段各从 F000 开始。
 
 | 全片位置 | 镜头 | 观看重点 |
 | --- | --- | --- |
@@ -19,7 +19,25 @@
 | F200–242 | [云开回眸](../../design/execution/lord/v334/H-7.mp4) | 长发扫过时背影已开始转肩，金瞳与握剑贴纸从发束后露出。 |
 | F243–434 | [结算海报](../../design/execution/lord/v334/H-7.png) | 每轮 96 格，共展示两轮。可从 F339 回看第二轮的眨眼、发丝与裂日刻度。 |
 
-### 制作文件
+## 本机游戏包
+
+2026-12-22 已安装 0.2.75 人物包的独立测试版。只有 `GPTRegent.dll` 改动，Astra 媒体、人物 PCK、解码库和另外三个包沿用本机版本。[人物安装包](../../build/lord-v334-local/GPTRegent-0.2.75-Lord-v334-Marquee.zip)内含 FFmpeg 许可及源码。退出游戏后可用[原安装备份](../../backups/installations/before-lord-v334-20261222/GPTRegent/)中的同名 DLL 回退到 v333。工坊与普通发布包保持原样。
+
+[导出器](../../tools/execution/lord/v334/game.py)以黑白两次渲染计算开场的战场透过率。F154–157 将实时敌影投到张开的切口，F158–199 对应 v333 游戏流 F302–343，保留倒影、接触帧与两段命中。F200 起从 H-7 重绘无示例信息的收尾，F230 起叠加[实时结算](../../src/GPTRegent/Execution/marquee_panel.gd)。前段共 243 帧，其中 9 张接触帧独立插入。F243 起循环 96 帧，主音轨只播一次，30 秒自动退出。
+
+在已有 0.2.75 四包构建结果的工程根目录运行以下命令。初次构建先执行 `./tools/game/build.ps1`，准备 Astra 和 v333 媒体。导出器也可读取已校验的 `build/h264-repro/reference/lord.bin`。仅在选用 `LordMarquee` 时切换到 v334。
+
+```powershell
+$py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe'
+& $py -B tools/execution/lord/v334/game.py
+if ($LASTEXITCODE) { throw '导出失败' }
+dotnet build src/GPTRegent/GPTRegent.csproj -c Release --artifacts-path build/lord-v334-local/local/artifacts -p:LordMarquee=true -p:Smoke=false '-p:GameData=F:/Steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64' --ignore-failed-sources
+if ($LASTEXITCODE) { throw '人物包构建失败' }
+```
+
+用 `build/lord-v334-local/local/artifacts/bin/GPTRegent/release/GPTRegent.dll` 配合普通四包构建的 GPTRegent 目录。测试时另编译 `-p:Smoke=true` 到隔离目录。0.115.0 离线档 40004 已通过七星+ 完整播放、卡图放大、点击退场和打击+ 提前 Esc 退场，两次均恢复音乐并领奖。音频走 Dummy 驱动。
+
+## 制作文件
 
 | 位置 | 内容 |
 | --- | --- |

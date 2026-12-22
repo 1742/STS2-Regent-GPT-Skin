@@ -36,8 +36,8 @@ internal sealed class FilmQueue : IDisposable {
     internal FilmQueue(bool lord,bool[] original){
         this.original=original;
         name=lord?"lord":"astra";
-        intro=lord?420:240;
-        repeat=lord?168:54;
+        intro=lord?Execution.LordIntro:240;
+        repeat=lord?Execution.LordLoop:54;
         var thread=new Thread(Produce){Name="GPTRegent "+Codec,IsBackground=true};
         thread.Start();
     }

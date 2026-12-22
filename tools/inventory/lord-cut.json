@@ -23,6 +23,7 @@
       ],
       "tools": [
         "assets/execution/lord/v334/studies/ending-wipe-turn/edit/film.cjs",
+        "assets/execution/lord/v334/studies/ending-wipe-turn/edit/wind.cjs",
         "assets/execution/lord/v334/studies/ending-wipe-turn/edit/steel.cjs",
         "assets/execution/lord/v334/studies/ending-wipe-turn/edit/montage.py",
         "assets/execution/lord/v334/studies/ending-wipe-turn/layout-study/proof.cjs",
@@ -50,7 +51,8 @@
       ],
       "tools": [
         "tools/execution/lord/v334/marquee.cjs",
-        "tools/execution/lord/v334/marquee.py"
+        "tools/execution/lord/v334/marquee.py",
+        "tools/execution/lord/v334/game.py"
       ],
       "preview": [
         "design/execution/lord/v334/Marquee.mp4",
