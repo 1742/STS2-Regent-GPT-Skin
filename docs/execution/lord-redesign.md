@@ -1,6 +1,30 @@
 # Lord《碎星开天》整支处决动画重设计 · Persistent Mode 制作简报
 
-## 2026-12-21 · 命中暂选与收尾交接
+## 2026-12-22 · 当前开场 Grand Finale
+
+暂选 **Marquee**。[入场短片](../../references/lord-rise/print-entry/cut-in/collage/Marquee-clip.mp4) · [完整试剪](../../references/lord-rise/print-entry/cut-in/collage/Marquee.mp4) · [分镜](../../references/lord-rise/print-entry/cut-in/collage/Marquee-frames.jpg)。后续从这版接着做。下方水面升空、取剑与 seam6 记录保留作历史对照。游戏仍用 v333，当前试剪的战场为固定底图，尚未验证实机战场与右侧站位。
+
+### 画风与构图
+
+**波普漫画拼贴与限色丝网印刷。** 角色从容闭眼，先让人读到谢幕主题，再把视线引向眼睫和剑。主条幅用黑色粗衬线体压在亮金底上，写 GRAND FINALE。紫色窄条反复排 THE LAST ACT，下方深色条写 CURTAIN CALL。眼部斜切贴纸只标 LORD。
+
+- **空间**　从战场左侧人物向外展开透视条幅与棋盘格。网格以线为主，少量金色实格提示纵深。战场逐渐隐入深蓝紫底，星点与轨道从发束空隙透出。四角留空，避免厚纸边和实色底板封住画面。
+- **人物**　[透明横剑原画](../../references/lord-rise/print-entry/cut-in/collage/Finale.png)用白底、墨黑剪影和局部紫色半调网点。肤色留白，眼睫保持锐利，发束靠黑白形状分层。网点落在刘海、袖口和刃面，眼周留白。全身剪影、眼部特写和握剑分开入场。
+- **碎星**　黑金四芒星剑格，白刃上缘留细金线，下缘用浅紫晶面和少量网点。保留黑星和两道斜断口。金色集中在条幅与剑格，给转入彩色镜头的剑光留出亮度。
+
+### 节奏与复剪
+
+帧号从 0 起算，1080p24。F08 起条幅展开。相对上一稿，剪影前增加 10 帧（约 0.42 秒），主标题位置稳定，棋盘格和地网继续移动，星标旋转，一道亮点沿标题上缘滑过。F23 切剪影，F24 眼部斜条切入，F27 横剑入场。特写展开后剑光扫过，镜头推进。F51 借亮场预露彩色画面，F52 起接 B-H7 的 F85。全片 435 帧，短片 110 帧。
+
+在项目根目录运行 [复剪脚本](../../tools/execution/lord/rise/marquee.py)。[Canvas 分层动画](../../tools/execution/lord/rise/marquee.cjs)读取 v332 战场 F000、v016 待机与 Finale.png。音效使用 v156 分轨。B-H7 提供横剑至收尾的画面与后段声音。素材见 [execution.lord.rise.marquee](../../tools/inventory/lord-cut.json)，需恢复本机备份并具备 Node.js、项目 Python 和 Georgia、Arial 字体。保留 [人物提示词](../../references/lord-rise/print-entry/cut-in/collage/Air.txt)和[改剑提示词](../../references/lord-rise/print-entry/cut-in/collage/Finale.txt)供重画参考。
+
+```powershell
+& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B tools/execution/lord/rise/marquee.py --check
+```
+
+`--check` 在临时目录复剪并逐文件核对摘要，去掉它会更新全片、短片与分镜。
+
+## 2026-12-21 · 历史试剪与收尾交接
 
 接片直接用[从出水到白场的 seam6 有声试剪](../../references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4)，共 233 帧，1080p24，约 9.71 秒。它已包含升空、举剑和挥剑，前面无需再拼 181 帧的旧试片。看[命中选段](../../references/lord-rise/impact-peak/v332/ink-B-lake-seam6-hit.mp4)与[末尾 16 帧](../../references/lord-rise/impact-peak/v332/seam6-ending-check.jpg)。挥刀后直切痕贯穿画面，缓慢后拉 6 帧、停 1 帧，再接紫金天倾和 v332 倒影，保留两次爆发间的硬切。
 

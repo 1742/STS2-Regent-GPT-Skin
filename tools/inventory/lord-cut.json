@@ -2,6 +2,28 @@
   "version": "0.2.74",
   "groups": [
     {
+      "id": "execution.lord.rise.marquee",
+      "source": [
+        "references/lord-rise/impact-peak/v332/crossing/B-H7.mp4",
+        "references/lord-rise/print-entry/cut-in/amethyst.png",
+        "references/lord-rise/print-entry/cut-in/ce-art/spot-ink/02a-paper.png",
+        "references/lord-rise/print-entry/cut-in/collage/Air.png",
+        "references/lord-rise/print-entry/cut-in/collage/Air.txt",
+        "references/lord-rise/print-entry/cut-in/collage/Finale.png",
+        "references/lord-rise/print-entry/cut-in/collage/Finale.txt"
+      ],
+      "tools": [
+        "tools/execution/lord/rise/marquee.cjs",
+        "tools/execution/lord/rise/marquee.py"
+      ],
+      "preview": [
+        "references/lord-rise/print-entry/cut-in/collage/Marquee.mp4",
+        "references/lord-rise/print-entry/cut-in/collage/Marquee-clip.mp4",
+        "references/lord-rise/print-entry/cut-in/collage/Marquee-frames.jpg"
+      ],
+      "notes": "Grand Finale 开场试剪。复用 v332 F000、Lord v016 待机、v156 音效和本机 Canvas。横剑人物用 Finale.png，前代图仅保留生成依据。"
+    },
+    {
       "id": "execution.lord.cut",
       "source": [
         "assets/cards/game/sovereign_blade.big.webp",

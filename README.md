@@ -56,9 +56,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 ## 开发者入口
 
-**[Lord《碎星开天》重设计](docs/execution/lord-redesign.md)**　前半段沿用[水面升空至星空横斩](assets/execution/lord/rise/water-g-sky-swing.mp4)的动作。暂选[出水至白场有声试剪](references/lord-rise/impact-peak/v332/ink-B-lake-seam6.mp4)（本机，9.71 秒）。[命中段](references/lord-rise/impact-peak/v332/ink-B-lake-seam6-hit.mp4)用 B 版紫金配色，挥刀后切痕贯穿，后拉 6 帧、停 1 帧，天倾开天后硬切 v332 倒影。白场接海报与结算待定。游戏版仍用 v333。
-
-下一轮按[振刀收尾交接](agent-mails/2026-12-21-lord-rise-ending-chiburi.md)探索。试剪已包含升空和横斩，从末尾白场接续即可。
+**[Lord《碎星开天》重设计](docs/execution/lord-redesign.md)**　开场暂选 Grand Finale 的 Marquee 版。金色条幅展开后留出 10 帧，再由剪影、眼部贴纸和白刃拼出横剑特写。[入场短片](references/lord-rise/print-entry/cut-in/collage/Marquee-clip.mp4) · [完整有声试剪](references/lord-rise/print-entry/cut-in/collage/Marquee.mp4)（本机，18.125 秒）。游戏版仍用 v333。
 
 [早期命中试剪](references/lord-rise/horizon/README.md) · [《天隙》候选](references/lord-rise/horizon/show/encore/bow.mp4) · [三版精剪](references/lord-rise/horizon/show/encore/three.mp4) · [初轮六版](references/lord-rise/horizon/show/compare.mp4)
 
