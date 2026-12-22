@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 
 import av
@@ -38,8 +39,8 @@ def poster(tmp):
     return base / 'rush/clean-H-7.mp4'
 
 
-def impact():
-    # The B edit reuses v333 film frames 310..351, game slots 302..343.
+def second_cut():
+    # Only after the inverted flashes does Marquee rejoin v333 F328..351.
     digest = '5153609fa03d6f33218ead3ff432d8873ab5d83638fbb6b8a69bcc0d1fab352c'
     for path in (ROOT / '.godot/game-build/execution-media/lord.bin',
                  ROOT / 'build/h264-repro/reference/lord.bin'):
@@ -53,7 +54,7 @@ def impact():
             def slot(i):
                 src.seek(649 * 4 + sum(lengths[:i]))
                 return src.read(lengths[i])
-            return [(slot(i), slot(607 + i - 302)) for i in range(302, 344)]
+            return [(slot(i), slot(607 + i - 302)) for i in range(320, 344)]
     raise ValueError('Rebuild the locked v333 stream with tools/game/lord.py')
 
 
@@ -66,6 +67,38 @@ def png(im):
     if not ok:
         raise ValueError('Mask encoding failed')
     return data.tobytes()
+
+
+def mirror():
+    """Render the sword-free lake, then separate the live target from the print."""
+    engine = HERE.parent / 'engine/dawn'
+    horizon = SOURCE / 'studies/horizon'
+    sys.path[:0] = [str(engine), str(ROOT / '.godot/lord/py')]
+    from cinema import Studio, VERT
+    layers = [engine/'shaders/common.glsl', horizon/'ink.glsl', horizon/'paper.glsl',
+              horizon/'daylight.glsl', HERE/'mirror.frag']
+    shader = '#version 330\n' + '\n'.join(p.read_text('utf8') for p in layers)
+    studio = Studio(1920,1080)
+    try:
+        program = studio.gl.program(vertex_shader=VERT, fragment_shader=shader)
+        studio.programs['lake'] = (program, studio.gl.vertex_array(program, []))
+        with av.open(str(MOVIE)) as film:
+            stream = film.streams.video[0]
+            film.seek(int(158/24/stream.time_base), stream=stream)
+            for fr in film.decode(stream):
+                n = round(fr.time*24)
+                if n < 158:
+                    continue
+                if n >= 176:
+                    break
+                inputs = {'printFrame': studio.update('print', fr.to_ndarray(format='rgb24'))}
+                studio.draw('lake','clean',inputs,dict(f=float(n+35), mapping=False))
+                studio.draw('lake','map',inputs,dict(f=float(n+35), mapping=True))
+                image = cv.cvtColor(studio.pixels('clean'), cv.COLOR_RGB2BGR)
+                uv = cv.cvtColor(studio.pixels('map',4), cv.COLOR_RGBA2BGRA)
+                yield image, png(uv)
+    finally:
+        studio.gl.release()
 
 
 def opening(tmp, masks):
@@ -97,7 +130,9 @@ def frames(path, count):
 
 
 def render(tmp, ending, slots, masks):
-    hits = impact()
+    lake = list(mirror())
+    if len(lake) != 18:
+        raise ValueError('Expected Marquee F158–175')
     yield from opening(tmp, masks)
     for n, im in enumerate(frames(MOVIE, 435)):
         if n < 52:
@@ -112,13 +147,21 @@ def render(tmp, ending, slots, masks):
             inside = np.abs((x-960)*np.sin(.228)+(y-538)*np.cos(.228)) < [0,21,90,242,475][t]
             u = (x-1019)/(1+.006*(5-t))+1019
             v = (y-721)/(1+.006*(5-t))+721+5*(t-5)
-            water, uv = (decode(data) for data in hits[0])
+            water, uv = lake[0][0], decode(lake[0][1])
             im[inside] = cv.remap(water,u,v,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)[inside]
             plate = cv.remap(uv,u*(uv.shape[1]/1920),v*(uv.shape[0]/1080),cv.INTER_NEAREST)
             plate[~inside] = 0
             masks.append(png(plate))
         yield im
-    for n,(jpg,mask) in enumerate(hits,158):
+    for n,(image,mask) in enumerate(lake,158):
+        masks.append(mask)
+        if n in CONTACTS:
+            ok, data = cv.imencode('.jpg',image,[cv.IMWRITE_JPEG_QUALITY,95])
+            if not ok:
+                raise ValueError('Invalid Marquee contact frame')
+            slots[n] = data.tobytes()
+        yield image
+    for n,(jpg,mask) in enumerate(second_cut(),176):
         masks.append(mask)
         if n in CONTACTS:
             slots[n] = jpg

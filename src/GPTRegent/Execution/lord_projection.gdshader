@@ -51,6 +51,30 @@ void fragment(){
 			coat=mix(coat,silk,smoothstep(.76,.84,l));
 			border=straw;
 		}
+		if(marquee && code>=11){
+			vec3 black=vec3(.012,.007,.021);
+			vec3 gold=vec3(1.,.753,.298);
+			vec3 paper=vec3(1.,.956,.842);
+			// Live enemy textures are brighter than the pre-keyed demonstration plate.
+			float light=smoothstep(.67,.71,l);
+			coat=mix(black,vec3(1.,.691,.075),light);
+			coat=mix(coat,paper,smoothstep(.82,.87,l));
+			border=vec3(1.,.728,.026);
+			if(code==11){
+				coat=mix(vec3(.125,.065,.194),muted,smoothstep(.27,.5,l));
+				coat=mix(coat,gold,light);
+				coat=mix(coat,paper,smoothstep(.78,.81,l));
+				border=vec3(1.,.84,.512);
+			}
+			if(code==12){
+				coat=mix(gold,vec3(.32,.178,.091),smoothstep(.52,.89,coat.r));
+				edge=0.;
+			}
+			if(code>=14){
+				coat=code==15?paper:vec3(.039,.025,.074);
+				border=coat;
+			}
+		}
 		film=mix(mix(film,border,rule.b*edge),coat,rule.b*art.a);
 	}
 	COLOR=vec4(film,COLOR.a);

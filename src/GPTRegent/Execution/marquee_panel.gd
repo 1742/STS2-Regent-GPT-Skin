@@ -33,14 +33,14 @@ func advance(dt: float, pointer: Vector2):
 	var slide := remaining(32.,39.)
 	var dock := Vector2(1370,427)*SCALE
 	# The printed surround extends 108 units above the art and 142 below it.
-	var inspect := Vector2(929,315)
+	var inspect := Vector2(1054,365)
 	var near := (pointer-dock).rotated(-.112).abs()
 	var large := (pointer-inspect).abs()
-	var hover := tick >= 39. and ((near.x < 118 and near.y < 128) or (zoom>0. and large.x<302 and large.y<232))
+	var hover := tick >= 39. and ((near.x < 118 and near.y < 128) or (zoom>0. and large.x<163 and large.y<126))
 	zoom = move_toward(zoom,1. if hover else 0.,dt*4.6)
 	var z := smoothstep(0.,1.,zoom)
 	center = (dock + Vector2(474*slide,95*slide+4*sin(phase))*SCALE).lerp(inspect,z)
-	height = lerpf(147.*(1.+.052*exp(-pow((tick-39.)/1.55,2.))),392.,z)
+	height = lerpf(147.*(1.+.052*exp(-pow((tick-39.)/1.55,2.))),224.,z)
 	card.visible = tick >= 32.
 	card.size = Vector2(1.312,1.)*height
 	card.pivot_offset = card.size*.5

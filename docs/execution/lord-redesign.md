@@ -23,7 +23,9 @@
 
 2026-12-22 已安装 0.2.75 人物包的独立测试版。只有 `GPTRegent.dll` 改动，Astra 媒体、人物 PCK、解码库和另外三个包沿用本机版本。[人物安装包](../../build/lord-v334-local/GPTRegent-0.2.75-Lord-v334-Marquee.zip)内含 FFmpeg 许可及源码。退出游戏后可用[原安装备份](../../backups/installations/before-lord-v334-20261222/GPTRegent/)中的同名 DLL 回退到 v333。工坊与普通发布包保持原样。
 
-[导出器](../../tools/execution/lord/v334/game.py)以黑白两次渲染计算开场的战场透过率。F154–157 将实时敌影投到张开的切口，F158–199 对应 v333 游戏流 F302–343，保留倒影、接触帧与两段命中。F200 起从 H-7 重绘无示例信息的收尾，F230 起叠加[实时结算](../../src/GPTRegent/Execution/marquee_panel.gd)。前段共 243 帧，其中 9 张接触帧独立插入。F243 起循环 96 帧，主音轨只播一次，30 秒自动退出。
+[导出器](../../tools/execution/lord/v334/game.py)以黑白两次渲染计算开场的战场透过率。F154–157 将实时敌影投到张开的切口。[镜湖合成](../../tools/execution/lord/v334/mirror.frag)在 F158–167 只让倒影分开，F168–175 沿用 Marquee 原片的两侧金色爆发和反相，圆盘中央投射当局敌影。第 7 秒附近没有竖直落剑。到 F176–199 才接回 v333 游戏流 F320–343 的金瞳与第二次命中。
+
+F200 起从 H-7 重绘无示例信息的收尾，F230 起叠加[实时结算](../../src/GPTRegent/Execution/marquee_panel.gd)。卡图在 1280×720 画布上从高 147 放大到 224，停在右侧，保留上方的结算数字。前段共 243 帧，其中 9 张接触帧独立插入。F243 起循环 96 帧，主音轨只播一次，30 秒自动退出。
 
 在已有 0.2.75 四包构建结果的工程根目录运行以下命令。初次构建先执行 `./tools/game/build.ps1`，准备 Astra 和 v333 媒体。导出器也可读取已校验的 `build/h264-repro/reference/lord.bin`。仅在选用 `LordMarquee` 时切换到 v334。
 

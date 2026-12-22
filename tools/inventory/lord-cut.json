@@ -52,7 +52,8 @@
       "tools": [
         "tools/execution/lord/v334/marquee.cjs",
         "tools/execution/lord/v334/marquee.py",
-        "tools/execution/lord/v334/game.py"
+        "tools/execution/lord/v334/game.py",
+        "tools/execution/lord/v334/mirror.frag"
       ],
       "preview": [
         "design/execution/lord/v334/Marquee.mp4",
