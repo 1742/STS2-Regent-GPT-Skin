@@ -1,4 +1,4 @@
-"""Export the Lord finisher from v332 and the production layers (ComfyUI Python)."""
+"""Export the Lord finisher from v333 and the production layers (ComfyUI Python)."""
 import os, sys, struct, json, tempfile
 from pathlib import Path
 
@@ -21,7 +21,7 @@ from compact323 import soundtrack
 
 DAWN = ROOT/'assets/character/execution/dawn'
 EDL = json.loads((DAWN/'v309/edit.json').read_text('utf8'))
-SOURCE = DAWN/'v332/final/film.mp4'
+SOURCE = DAWN/'v333/final/film.mp4'
 COUNT = 420+168
 CUTS = range(302,344)
 
@@ -42,7 +42,7 @@ def entrance(frames, maps):
     # Subtract exposures on black and white. Only the transmitted battlefield
     # changes with gameplay. All dry edges and the ink timing stay in the film.
     sheet=make_sheet()
-    # Match film329.render_head. Using the composited v332 here would stamp
+    # Match film329.render_head. Using the composited v333 here would stamp
     # the demo arena into the pigment as well as the live one underneath.
     with av.open(str(CLEAN_ENTRY)) as src:
         pages=[cv.resize(fr.to_ndarray(format='rgb24'),(W,H),interpolation=cv.INTER_AREA)
@@ -63,7 +63,7 @@ def entrance(frames, maps):
 
 
 def impact(frames,maps):
-    # v332 water reflection and the matching palette/UV sheet, without the demo foe.
+    # v333 water reflection and the matching palette/UV sheet, without the demo foe.
     studio=Studio(1920,1080)
     press=Inks(studio,21,1.)
     try:
@@ -95,7 +95,7 @@ def poster(frames):
         return str(path)
     crown.costume=clean
     refs={}
-    with av.open(str(DAWN/'v156/masters/lord.mkv')) as src:
+    with av.open(str(DAWN/'shared/masters/lord.mkv')) as src:
         stream=src.streams.video[0]
         src.seek(int(357/24/stream.time_base),stream=stream)
         for fr in src.decode(stream):

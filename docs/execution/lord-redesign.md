@@ -1,8 +1,23 @@
 # Lord《碎星开天》v334 重设计
 
-## 2026-12-22 · 当前开场 Grand Finale
+**[进入放映室逐帧观看](../../design/execution/index.html#v334)**　[原片](../../design/execution/lord/v334/Marquee.mp4) · [v333 游戏版对照](../../design/execution/index.html#lord) · [制作手册](README.md)
 
-暂选 **Marquee**。[入场短片](../../design/execution/lord/v334/Marquee-clip.mp4) · [完整试剪](../../design/execution/lord/v334/Marquee.mp4) · [分镜](../../design/execution/lord/v334/Marquee-frames.jpg)。后续从这版接着做。下方水面升空、取剑与 seam6 记录保留作历史对照。游戏仍用 v333，当前试剪的战场为固定底图，尚未验证实机战场与右侧站位。
+## 2026-12-22 · 当前试剪 Marquee
+
+金色条幅从战场上展开。闭眼的特写与横剑拼在一起，剑光掠过，画面恢复原色。她挥剑后，天幕留下一道细线。裂口张开，露出敌人与水中倒影。白场过后，剑锋和长发先后掠过镜头，她回头看向观众。
+
+![云开结算海报，左侧为金瞳特写和牌名，右侧为卡图](../../design/execution/lord/v334/H-7.png)
+
+**含快速闪白与黑白反相。** 这是 1080p、24 fps 的离线试剪，战场、敌影和结算信息均为示例。游戏仍使用 v333。下表按 v334 全片从 F000 计数，放映室里的独立选段各从 F000 开始。
+
+| 全片位置 | 镜头 | 观看重点 |
+| --- | --- | --- |
+| F000–051 | [终幕拼贴](../../design/execution/lord/v334/Marquee-frames.jpg) | 标题留出十格，剪影、眼睛和剑依次入场。 |
+| F052–127 | [横剑转彩](../../design/execution/lord/v334/Marquee-clip.mp4) | F058 睁眼。镜头随举剑越顶，经过背后，落到左肩。入场短片止于 F109。 |
+| F128–157 | [开天与镜湖](../../design/execution/lord/v334/impact-B.jpg) | 掠刃直入版画，切痕贯穿，镜头稍退。裂口从中间露出敌影。 |
+| F158–199 | [两次命中](../../design/execution/lord/v334/impact-B-hit.mp4) | F168 第一次爆发，黑白反相后金瞳亮起，F190 第二次爆发，F197 切白。命中选段从 F117 左肩近景开始。 |
+| F200–242 | [云开回眸](../../design/execution/lord/v334/H-7.mp4) | 长发扫过时背影已开始转肩，金瞳与握剑贴纸从发束后露出。 |
+| F243–434 | [结算海报](../../design/execution/lord/v334/H-7.png) | 每轮 96 格，共展示两轮。可从 F339 回看第二轮的眨眼、发丝与裂日刻度。 |
 
 ### 制作文件
 
@@ -13,7 +28,7 @@
 | [云开 H-7 分层素材](../../assets/execution/lord/v334/redesign/ending/H-7/) | art 有人物、贴纸来源和背景，rush 有转身与循环的 95 张透明帧，edit 有声音与时间表。 |
 | [预览](../../design/execution/lord/v334/) | 整片、开场短片、分镜、命中与[结算海报](../../design/execution/lord/v334/H-7.png)。均为本机素材，按清单恢复。 |
 
-**版本边界**　[原 v333 白柱版](../../assets/execution/lord/v333/final/film.mp4)供游戏打包，和 v332 相比仅 F255–290 的 36 帧不同。[v334 重设计素材](../../assets/execution/lord/v334/redesign/)供 Marquee 复剪，禁止直接覆盖游戏成片。当前试剪为 435 帧，游戏版为 534 帧。
+**版本边界**　[v333 白柱版](../../assets/execution/lord/v333/final/film.mp4)供游戏打包，白柱段为 F255–290。[v334 重设计素材](../../assets/execution/lord/v334/redesign/)供 Marquee 复剪，禁止直接覆盖游戏成片。当前试剪为 435 帧，游戏版为 534 帧。
 
 [早期试作](../../assets/execution/lord/v334/studies/)保留分段脚本和试验副本。修改命中或收尾后需重新合成 B-H7，核对后更新开场目录中的底片。早期推理缓存移至本机 backups/lord-v334-runs。外部画面、音频与混合对照留在 references/lord-rise，不进入制作清单或发布包。
 
@@ -29,7 +44,7 @@
 
 帧号从 0 起算，1080p24。F08 起条幅展开。相对上一稿，剪影前增加 10 帧（约 0.42 秒），主标题位置稳定，棋盘格和地网继续移动，星标旋转，一道亮点沿标题上缘滑过。F23 切剪影，F24 眼部斜条切入，F27 横剑入场。特写展开后剑光扫过，镜头推进。F51 借亮场预露彩色画面，F52 起接 B-H7 的 F85。全片 435 帧，短片 110 帧。
 
-在项目根目录运行 [复剪脚本](../../tools/execution/lord/v334/marquee.py)。[Canvas 分层动画](../../tools/execution/lord/v334/marquee.cjs)读取 v332 战场 F000、v016 待机与 Finale.png。音效使用 v156 分轨。B-H7 提供横剑至收尾的画面与后段声音。素材见 [execution.lord.v334.redesign.marquee](../../tools/inventory/lord-cut.json)，需恢复本机备份并具备 Node.js、项目 Python 和 Georgia、Arial 字体。保留 [人物提示词](../../assets/execution/lord/v334/redesign/marquee/source/Air.txt)和[改剑提示词](../../assets/execution/lord/v334/redesign/marquee/source/Finale.txt)供重画参考。
+在项目根目录运行 [复剪脚本](../../tools/execution/lord/v334/marquee.py)。[Canvas 分层动画](../../tools/execution/lord/v334/marquee.cjs)读取 v333 战场 F000、v016 待机与 Finale.png。音效使用共用分轨。B-H7 提供横剑至收尾的画面与后段声音。素材见 [execution.lord.v334.redesign.marquee](../../tools/inventory/lord-cut.json)，需恢复本机备份并具备 Node.js、项目 Python 和 Georgia、Arial 字体。保留 [人物提示词](../../assets/execution/lord/v334/redesign/marquee/source/Air.txt)和[改剑提示词](../../assets/execution/lord/v334/redesign/marquee/source/Finale.txt)供重画参考。
 
 ```powershell
 & 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B tools/execution/lord/v334/marquee.py --check
@@ -39,14 +54,14 @@
 
 ## 2026-12-21 · 历史试剪与收尾交接
 
-接片直接用[从出水到白场的 seam6 有声试剪](../../assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6.mp4)，共 233 帧，1080p24，约 9.71 秒。它已包含升空、举剑和挥剑，前面无需再拼 181 帧的旧试片。看[命中选段](../../assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6-hit.mp4)与[末尾 16 帧](../../assets/execution/lord/v334/studies/impact-peak/v332/seam6-ending-check.jpg)。挥刀后直切痕贯穿画面，缓慢后拉 6 帧、停 1 帧，再接紫金天倾和 v332 倒影，保留两次爆发间的硬切。
+接片直接用[从出水到白场的 seam6 有声试剪](../../assets/execution/lord/v334/studies/impact-peak/mirror/ink-B-lake-seam6.mp4)，共 233 帧，1080p24，约 9.71 秒。它已包含升空、举剑和挥剑，前面无需再拼 181 帧的旧试片。看[命中选段](../../assets/execution/lord/v334/studies/impact-peak/mirror/ink-B-lake-seam6-hit.mp4)与[末尾 16 帧](../../assets/execution/lord/v334/studies/impact-peak/mirror/seam6-ending-check.jpg)。挥刀后直切痕贯穿画面，缓慢后拉 6 帧、停 1 帧，再接紫金天倾和 v333 倒影，保留两次爆发间的硬切。
 
 下一轮从末尾白场接[正面微侧、冷漠振刀方案](../../agent-mails/2026-12-21-lord-rise-ending-chiburi.md)。其中的分镜与时长是探索起点。下文的压剑微笑与此前的[回眸](../../assets/execution/lord/v334/studies/poster/B-study.md)、[拂剑](../../assets/execution/lord/v334/studies/poster/D-study.md)只留作对照。海报和游戏接入尚未完成。
 
 本机素材按 [execution.lord.v334.redesign.impact](../../tools/inventory/lord-cut.json) 登记。仅接收尾时直接读取 seam6。需要从已有的 ink-B 复剪时，在仓库根目录运行下方命令，会重新生成同名预览。省略 `--short` 会生成较慢的 8+2 版。
 
 ```powershell
-& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B assets/execution/lord/v334/studies/impact-peak/v332/swing-seam8.py --short
+& 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe' -B assets/execution/lord/v334/studies/impact-peak/mirror/swing-seam8.py --short
 ```
 
 ## 前半段原片 · 水面升空至星空横斩
@@ -58,10 +73,10 @@
 | 试片帧 | 画面与取材 |
 | --- | --- |
 | 000–029 | B 版涟漪水面上直接放置 v016 待机立绘，左侧朝右，无人物倒影。使用 G 调色短版，双脚离水后逐渐过渡到悬停时的淡紫色。 |
-| 030–094 | 接 v332 审片 F075–139。保留闭眼悬停、抬手触光和剑刃前的眼神。 |
+| 030–094 | 接 v333 审片 F075–139。保留闭眼悬停、抬手触光和剑刃前的眼神。 |
 | 095–180 | 从眼部特写接 v304 透明表演 F035–120。越顶绕背到横斩继续用 K03A 的星空，保留剑光和金色裂口，去掉漩涡星轨。 |
 
-这段原片的音轨暂用 v332 审片 F045–225。升空转正时发饰会短暂重复，后续精修时再看。
+这段原片的音轨暂用 v333 审片 F045–225。升空转正时发饰会短暂重复，后续精修时再看。
 
 ### 本机复剪
 
@@ -138,5 +153,5 @@
 ## 包体、接入与交付
 
 - **兼顾体积。** 0.2.74 随包 Lord 专用媒体约 76.6 MiB，其中正片 53.5、循环 7.7。审片 MP4 约 99.4 MiB，不能直接拿它算安装体积。先从镜头长度、全屏纹理运动和循环设计省空间，再比较编码。旧片实测 H.264 CRF 19 合计约 58.4 MiB，仅供参考。新片以实际观感和随包资源总量评估，不为凑一个数字牺牲剑锋和版画，也不用反复刷画质指标。
-- **在独立目录制作和测试。** 按[项目手册](README.md)、[Lord 复剪](lord-rebuild.md)和[游戏交接](review.md)取用现有源片、透明层和分轨。时长变了，同步更新战场遮罩、敌影与倒影、循环、音轨和退出时机。保留真实牌面、伤害和原版结算。用隔离副本与离线档 40004 验证，别覆盖正式包、原素材或 v156 永久对照，不发布工坊。
+- **在独立目录制作和测试。** 按[项目手册](README.md)、[Lord 复剪](lord-rebuild.md)和[游戏交接](review.md)取用现有源片、透明层和分轨。时长变了，同步更新战场遮罩、敌影与倒影、循环、音轨和退出时机。保留真实牌面、伤害和原版结算。用隔离副本与离线档 40004 验证，别覆盖正式包、原素材，不发布工坊。
 - **让用户第一眼就能看完整片。** 交付一条可直接播放的有声演示，含从战场出发、完整演出、结算停留与退场。附可复现的制作文件、隔离测试版本或入口，简述新版到命中和结算的时间、实际媒体体积、验证结果和仍需用户判断的取舍。真正有价值的备选镜头可以附上。若某个环节确实受阻，继续完成其余部分，清楚标出临时镜头、模拟交互和未实测项。

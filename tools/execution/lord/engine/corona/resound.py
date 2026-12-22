@@ -1,4 +1,4 @@
-"""Effects only. Original procedural foley and selected, re-cued v156 production stems."""
+"""Effects only. Original procedural foley and selected, re-cued shared production stems."""
 from coronacut import E,at,O,D
 import numpy as np
 from scipy import signal
@@ -38,7 +38,7 @@ def fall(f,amp):
     air(f+.6,.88,11,42,175,amp*.46)
 def stem(names,b,e,f,gain):
     for name in names.split():
-        rate,a=wavfile.read(D/('v156/sound/stems/'+name+'.wav'))
+        rate,a=wavfile.read(D/('shared/sound/stems/'+name+'.wav'))
         assert rate==sr
         a=a[round(b*2000):round(e*2000)].astype(float)/32768
         w=np.minimum(1,np.minimum(np.arange(len(a))/800,np.arange(len(a))[::-1]/4200))

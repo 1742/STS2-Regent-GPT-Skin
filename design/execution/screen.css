@@ -30,6 +30,7 @@ output{margin-right:6px;font-size:14px}
 #clips{margin-top:18px;gap:8px}
 [aria-pressed=true],#chapters button[aria-current]{color:var(--gold);background:#f5be6a14;border-color:#e9b26688}
 #description{max-width:52em}
+#artwork:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--gold);font-size:14px}
 h1,h2{font-size:24px;letter-spacing:.04em}
 #details{margin:4px 0 12px;color:var(--mute)}
 #chapters{display:grid;gap:4px;max-height:clamp(300px,35vw,605px);overflow-y:auto;scrollbar-width:thin}

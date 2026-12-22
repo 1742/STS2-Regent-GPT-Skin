@@ -16,7 +16,7 @@
 | 目录 | 职责 |
 | --- | --- |
 | [assets](../../assets/) | 按类别、外观或效果、单项版本组织。原画放 source，导出放 export，绑定和取帧参数随定稿。卡面大小图集中在 cards/game，供卡面扩展与结算共用 |
-| [design](../../design/index.html) | 按人物、特效、卡面、选人、UI 和悬停查看设定、预览与实机留样。[处决放映室](../../design/execution/index.html)收录两套剪辑、实机与永久对照 |
+| [design](../../design/index.html) | 按人物、特效、卡面、选人、UI 和悬停查看设定、预览与实机留样。[处决放映室](../../design/execution/index.html)收录Astra 与 Lord 游戏版、实机录像和 Lord v334 试剪 |
 | [GPTRegentCards](../../src/GPTRegentCards/) · [GPTRegentUI](../../src/GPTRegentUI/) · [GPTRegentText](../../src/GPTRegentText/) | 独立卡面、界面和文本扩展，各自有清单与运行入口 |
 | [tools](../../tools/) | `rig` 制作人物，`vfx` 制作特效，`cards` 导出卡面，`execution` 复剪处决，`game` 导出、合包和测试。`inventory` 存选版、摘要与恢复工具 |
 | [GPTRegent](../../src/GPTRegent/) | 人物接入、Godot 资源与配置。双语表随 GPTRegentText 源码维护。两套服装共享角色和玩法，外观选择联动选人、战斗、房间与手势 |

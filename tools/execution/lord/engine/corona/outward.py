@@ -104,7 +104,7 @@ def printcut():
         finally:g.close()
         poster=Crown(1920)
         ref={}
-        for i,fr in enumerate(src(D/'v156/masters/lord.mkv')):
+        for i,fr in enumerate(src(D/'shared/masters/lord.mkv')):
             if i<280:continue
             a=fr.to_ndarray(format='rgb24')
             if i>356:ref[i-341]=a

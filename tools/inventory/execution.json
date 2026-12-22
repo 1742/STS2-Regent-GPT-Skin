@@ -22,40 +22,15 @@
       ]
     },
     {
-      "id": "execution.lord.permanent",
+      "id": "execution.shared",
       "source": [
-        "assets/character/execution/dawn/v156/**/*",
         "assets/character/execution/dawn/records/v001-v155-manifests.zip",
         "assets/character/execution/echo/v001/rewards.png",
         "assets/character/execution/dawn/v011/guide/forest.png",
         "assets/character/execution/dawn/v017/press/subject.png",
         "assets/character/execution/dawn/v017/card/die.png",
         "assets/character/execution/dawn/v017/card/leaf.png"
-      ],
-      "tools": [
-        "tools/execution/dawn/theater/**/*"
-      ],
-      "preview": [
-        "design/GPT-execution-dawn-v156.html",
-        "design/GPT-execution-dawn-v156.cmd",
-        "assets/character/execution/dawn/v025/print/film.mp4",
-        "assets/character/execution/dawn/v025/print/impact.mp4",
-        "assets/character/execution/dawn/v070/print/film.mp4",
-        "assets/character/execution/dawn/v116/sky.mp4",
-        "assets/character/execution/dawn/v119/edit/short.mp4",
-        "assets/character/execution/dawn/v123/three.mp4",
-        "assets/character/execution/dawn/v127/three.mp4",
-        "assets/character/execution/dawn/v128/print/film.mp4",
-        "assets/character/execution/dawn/v130/three.mp4",
-        "assets/character/execution/dawn/v132/three.mp4",
-        "assets/character/execution/dawn/v139/free/acting.mp4",
-        "assets/character/execution/dawn/v142/three.mp4",
-        "assets/character/execution/dawn/v143/print/film.mp4",
-        "assets/character/execution/dawn/v143/print/finale.mp4",
-        "assets/character/execution/dawn/v144/impression.mp4",
-        "assets/character/execution/dawn/v155/tips.mp4"
-      ],
-      "notes": "Lord v156 原目录、全部放映包和制作包永久保留。按原有播放器的同步对照链接保留早期片段，禁止覆盖。"
+      ]
     },
     {
       "id": "execution.guides",

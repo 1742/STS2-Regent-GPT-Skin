@@ -11,8 +11,7 @@ from cinema import (ROOT, SRC, FF, Studio, cv, np, gl, writer, still, board, vid
 import plateset as base
 from plateset import matte, coverage
 from climax import tracking
-OLD=SRC/'v156'
-MASTER=OLD/'masters'
+MASTER=SRC/'shared/masters'
 SCRATCH=ROOT/'.godot/rift'
 
 def shotfile(name):

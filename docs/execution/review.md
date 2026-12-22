@@ -6,7 +6,7 @@
 
 1. 先看两套实机。确认战场进入影片、最后敌影与当局目标一致、卡面可放大、回星能交还领奖画面。录像 60 fps，有出牌前的画面。
 2. 用 24 fps 剪辑版查具体格。先按原速看整段，再按接触瞬间慢放。浏览器定位受解码器影响，资源核对以剪辑表和实际解码的画格为准。
-3. 独立预览用样例数据。Astra 的[结算](../../design/execution/astra/settlement.cmd)测试悬停、换牌和眼神。[回星](../../design/execution/astra/echo.cmd)启动器自动调用 `tools/execution/settlement/echo/prepare.py` 生成 208 格缓存。按 I 从甩袖开始，L 到掌心，R 重播，Q 关闭。Lord [v156 互动预览](v156.md)用于历史对照。v333 的真实交互须在游戏副本验证。
+3. 独立预览用样例数据。Astra 的[结算](../../design/execution/astra/settlement.cmd)测试悬停、换牌和眼神。[回星](../../design/execution/astra/echo.cmd)启动器自动调用 `tools/execution/settlement/echo/prepare.py` 生成 208 格缓存。按 I 从甩袖开始，L 到掌心，R 重播，Q 关闭。v333 的真实交互须在游戏副本验证。
 
 ## 打包前核对
 

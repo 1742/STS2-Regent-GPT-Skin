@@ -42,7 +42,7 @@ def build():
         assert i==208
         tail=[i for k,i in E if k=='ink']
         ref={}
-        for i,fr in enumerate(src(D/'v156/masters/lord.mkv')):
+        for i,fr in enumerate(src(D/'shared/masters/lord.mkv')):
             if i<280:continue
             a=fr.to_ndarray(format='rgb24')
             if i>356:ref[i-341]=a

@@ -16,14 +16,5 @@
     "checksums": "tools/inventory/files.sha256",
     "guide": "docs/development/assets.md",
     "package": "dist/0.2.74/GPTRegent-0.2.74.zip"
-  },
-  "permanent": [
-    {
-      "id": "lord.v156",
-      "folder": "assets/character/execution/dawn/v156",
-      "files": 789,
-      "inventory": "tools/inventory/execution.json",
-      "guide": "docs/execution/v156.md"
-    }
-  ]
+  }
 }

@@ -23,7 +23,7 @@ END = {
     37: [[0,0,0], [4,0,5], [3,-1,4], [2,-1,4], [1,-2,2],
          [0,-3,2], [-1,-3,2], [-1,-3,2], [-1,-3,2]]
 }
-# Compensate for the two-frame dip immediately before the v332 hold.
+# Compensate for the two-frame dip immediately before the v333 hold.
 SKY = {9: (0,0,0), 22: (1,-1,-2), 29: (1,-2,-5), 32: (2,-2,-4),
        33: (3,-2,-3), 34: (3,-2,-2), 35: (5,-1,10),
        36: (6,1,14), 37: (4,1,2)}

@@ -1,7 +1,7 @@
-"""v332. Reprint six water images without changing the historical ink shader."""
+"""Reprint six water images without changing the historical ink shader."""
 import os,sys,json,tempfile
 from pathlib import Path
-os.environ.setdefault('CORONA_OUT','assets/character/execution/dawn/v332')
+os.environ.setdefault('CORONA_OUT','assets/character/execution/dawn/lake')
 import skycut
 from study import D,O,R,cv,np,av,contact
 from irisprint import run,audio,film
@@ -37,7 +37,7 @@ def plates():
     press=Inks(studio,21,1.)
     try:
         original={i:press.frame(i) for i in range(12,19)}
-        with av.open(str(D/'v156/masters/lord.mkv')) as master:
+        with av.open(str(D/'shared/masters/lord.mkv')) as master:
             stream=master.streams.video[0]
             stream.thread_type='AUTO'
             master.seek(int(292/24/stream.time_base),stream=stream)

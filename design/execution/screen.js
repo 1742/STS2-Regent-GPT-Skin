@@ -1,10 +1,32 @@
-// Keep edit frames, real-time capture frames and the v156 reference timeline separate.
+// Keep edit frames and real-time capture frames separate.
 const astra = '../../assets/execution/astra/v015/';
 const lord = '../../assets/execution/lord/v333/';
-const archive = '../../assets/character/execution/dawn/v156/';
+const trial = 'lord/v334/';
+// Marquee F052 joins B-H7 F085. The impact excerpt starts at B-H7 F150.
+const trialBeats = [
+  [0,'战场'],[8,'条幅展开'],[13,'星光扫过标题'],[23,'剪影与眼部贴纸'],[27,'横剑入画'],
+  [34,'拼贴归位'],[52,'剑光转彩色'],[58,'睁眼'],[80,'举剑越顶'],[100,'绕至背后'],
+  [117,'左肩近景'],[128,'掠刃转版画'],[134,'切痕贯穿'],[144,'开天爆发'],
+  [153,'裂口转入镜湖'],[158,'敌影与倒影'],[168,'第一次命中'],[172,'黑白反相'],
+  [181,'金瞳亮起'],[190,'第二次命中'],[197,'白场'],[200,'剑锋擦镜'],[210,'长发掠过'],
+  [230,'结算落版'],[243,'云开 · 第一轮'],[339,'云开 · 第二轮']
+];
+function excerpt(file, label, start, frames, note) {
+  return { title:label, label, path:trial+file, frames,
+    note:note+'　对应全片 '+format(start)+'–'+format(start+frames-1)+'，此处从 F000 计数。',
+    beats:trialBeats.filter(([n])=>n>=start && n<start+frames).map(([n,text])=>[n-start,text]) };
+}
+function format(n) { return 'F'+String(n).padStart(3,'0'); }
 const game = '../../assets/game/';
 const live = '按实机录像帧计，包含出牌前画面。请切换到剪辑版定位源片帧。';
 const library = {
+  v334: [
+    { title:'碎星开天 · v334', label:'完整试剪', path:trial+'Marquee.mp4', frames:435,
+      note:'条幅展开，闭眼特写与白刃相合。剑光带回原色，横斩劈开黄昏，镜湖中的倒影先裂开。片尾展示两轮「云开」海报。战场、敌影和结算数字均为离线示例。', beats:trialBeats },
+    excerpt('Marquee-clip.mp4','入场 · 终幕',0,110,'看 GRAND FINALE 展开后留出的十格，以及网格、星标和眼部贴纸的先后。'),
+    excerpt('impact-B-hit.mp4','命中 · 开天',117,83,'沿剑锋看向天幕，留意紫金裂口怎样露出镜湖，以及两次命中之间的反相。'),
+    excerpt('H-7.mp4','收尾 · 云开',200,235,'剑锋与头发依次擦过镜头。落版后每轮 96 格，观察左侧金瞳、上方握剑和裂日刻度。')
+  ],
   astra: [
     { title:'执月遮幕', label:'剪辑版', path:astra+'impact/direct/astra.mp4', frames:294, offset:0,
       note:'无声直切版。留意遮日后指尖残光、两击之间的七格回暗和闪星切白。进入结算后，游戏另用稳头底片和实时卡图。',
@@ -21,20 +43,11 @@ const library = {
       beats:[[0,'静态片头'],[8,'铺纸落墨'],[24,'金箔破画'],[46,'悬停推近'],[75,'抬手'],[95,'触光'],[114,'绕行取剑'],[212,'后退与斜光'],[226,'落剑'],[246,'远景展开'],[273,'白柱落下'],[291,'套印'],[310,'水下倒影'],[352,'回眸段'],[399,'结算'],[428,'循环']] },
     { title:'碎星开天 · 白柱落下', label:'白柱选段', path:lord+'column.mp4', frames:120, note:'对应完整剪辑 F194–313。下方帧号从选段起点算起。', beats:[[0,'引剑'],[32,'落剑'],[52,'远景展开'],[79,'白柱落下'],[97,'套印']] },
     { title:'越顶与绕背', label:'无光表演', path:'lord/acting.mp4', frames:121, note:'查看主体表演的局部帧。跟踪目光、手与道具，观察发梢扫过时怎样进入左肩侧影。' }
-  ],
-  archive: [
-    { title:'碎星开天 · v156', label:'永久对照', path:archive+'print/film.mp4', frames:505,
-      note:'独立样片，使用示例战场与奖励。回身前后的眼睛和背影、声音分轨及无损母版为当前制作提供依据。',
-      beats:[[0,'镜湖离水'],[64,'合剑'],[103,'星孔'],[139,'出手'],[176,'天裂'],[229,'破晓'],[280,'套印'],[341,'回眸'],[420,'悬停'],[476,'点击']] },
-    { title:'燕归 · v156', label:'燕归', path:archive+'edit/short.mp4', frames:612,
-      note:'独立短片。看同一段套印如何从敌影切换为星象仪，再看纸燕飞回王城。',
-      beats:[[0,'星象仪'],[48,'镜湖'],[151,'睁眼'],[187,'挥剑'],[277,'黎明'],[328,'破印'],[425,'纸燕'],[576,'归塔']] }
   ]
 };
 const $ = selector => document.querySelector(selector);
 const video = $('video');
 let clip, fps, frame = 0, chapter = 0;
-const format = n => 'F'+String(n).padStart(3,'0');
 const looping = () => $('#loop').getAttribute('aria-pressed')==='true';
 function highlight(index) {
   chapter = index;
@@ -86,6 +99,7 @@ function pick(item) {
     $('#chapters').append(b);
   }
   highlight(0);
+  $('#chapters').scrollTop=0;
   show(0);
   video.src = clip.path;
   video.defaultPlaybackRate = video.playbackRate = Number($('#speed').value);
@@ -99,7 +113,8 @@ function navigate() {
     if(a.hash==='#'+key) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
-  $('#guide').href='../../docs/execution/'+(key==='archive'?'v156':key)+'.md';
+  $('#artwork').hidden=key!=='v334';
+  $('#guide').href='../../docs/execution/'+(key==='v334'?'lord-redesign':key)+'.md';
   $('#clips').replaceChildren();
   for(const item of list){
     const b=document.createElement('button');

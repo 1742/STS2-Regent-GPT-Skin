@@ -1,4 +1,4 @@
-"""Lord v333: reprint the two white-column GOPs from the v332 layers."""
+"""Lord v333: reprint the two white-column GOPs from the selected layers."""
 import os
 from pathlib import Path
 import shutil
@@ -7,13 +7,23 @@ import sys
 
 from workspace import ROOT, stage
 
-BASE = ROOT / 'assets/execution/lord/v332/final/film.mp4'
+BASE = ROOT / 'assets/execution/lord/v333/final/film.mp4'
 
 
-def render(project):
+def render(project, base=BASE):
+    shaders = project / 'tools/execution/rift/shaders'
+    originals = {p: p.read_bytes() for p in (shaders / (n + '.frag') for n in ('flare', 'lash', 'price'))}
+    try:
+        return _render(project, base)
+    finally:
+        for path, content in originals.items():
+            path.write_bytes(content)
+
+
+def _render(project, base):
     os.chdir(project)
     shaders = Path('tools/execution/rift/shaders')
-    # Change only the private shader copies. Keep v332 reproducible.
+    # Change only the private shader copies. Keep v333 reproducible.
     def replace(name, start, end, body):
         path = shaders / (name + '.frag')
         code = path.read_text('utf8')
@@ -38,7 +48,7 @@ def render(project):
     from fixedsky import Local
     tx = crescendo.tx
     film = tx.film
-    tx.base = BASE
+    tx.base = base
     # The wide shot runs three frames ahead of the final edit.
     for first, stop, rig, target in (
         (255, 278, crescendo.Zenith, tx.O / 'column.mp4'),
@@ -56,7 +66,7 @@ def render(project):
         skycut.old, skycut.patch, skycut.film = tx.base, patch, target
         skycut.join()
         tx.base = target
-    tx.base = BASE
+    tx.base = base
     tx.first, tx.stop = 255, 291
     tx.proofs()
     tx.check()
@@ -65,7 +75,7 @@ def render(project):
 
 def export(work, film):
     game = stage(work / 'game', cut=False)
-    shutil.copyfile(film, game / 'assets/character/execution/dawn/v332/final/film.mp4')
+    shutil.copyfile(film, game / 'assets/character/execution/dawn/v333/final/film.mp4')
     subprocess.run([sys.executable, '-B', 'tools/game/lord.py'], cwd=game, check=True)
 
 

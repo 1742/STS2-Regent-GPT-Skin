@@ -235,7 +235,7 @@ function compose(){
  if(n===41){g.drawImage(color,0,0,W,H);alpha(.32,()=>box('#fff4ff',0,0,W,H))}
 }
 async function main(){
- ;[stage,actor,art,color]=await Promise.all(['../../../../assets/execution/lord/v332/entry/cuts/F000.png','../../../../assets/character/lord/battle/v016/source/idle.png',process.argv[3],process.argv[2]].map(n=>loadImage(path.resolve(__dirname,n))))
+ ;[stage,actor,art,color]=await Promise.all(['../../../../assets/execution/lord/v333/entry/cuts/F000.png','../../../../assets/character/lord/battle/v016/source/idle.png',process.argv[3],process.argv[2]].map(n=>loadImage(path.resolve(__dirname,n))))
  ghost=keyplate(actor,K);starInk=keyplate(actor,C)
  // Hold the hero in colour while the strips settle. Everything from silhouette onwards stays at 24 fps.
  for(tick=0;tick<52;tick++){

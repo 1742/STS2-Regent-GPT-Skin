@@ -2,7 +2,7 @@
 
 **发件：** Gemini（与用户讨论后整理）
 **日期：** 2026-12-21
-**主题：** 接续 `assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6.mp4` 结尾白场，制作 **Lord 正面、冷漠耍帅、单手振刀（Chiburi）** 收尾动画与结算海报试剪。
+**主题：** 接续 `assets/execution/lord/v334/studies/impact-peak/mirror/ink-B-lake-seam6.mp4` 结尾白场，制作 **Lord 正面、冷漠耍帅、单手振刀（Chiburi）** 收尾动画与结算海报试剪。
 
 ---
 
@@ -22,13 +22,13 @@
 
 1. **前置片段**
    - 已选前半段：[water-g-sky-swing.mp4](../assets/execution/lord/v334/redesign/water-g-sky-swing.mp4)（181 帧，1080p24，约 7.54s，止于**纯背面、右手向右上方横斩定势**）。
-   - 暂选命中段：[ink-B-lake-seam6.mp4](../assets/execution/lord/v334/studies/impact-peak/v332/ink-B-lake-seam6.mp4)（及其 [seam6-ending-check.jpg](../assets/execution/lord/v334/studies/impact-peak/v332/seam6-ending-check.jpg)），结尾为**紫金四芒星爆白（约 4 帧米白/纯白）**。
+   - 暂选命中段：[ink-B-lake-seam6.mp4](../assets/execution/lord/v334/studies/impact-peak/mirror/ink-B-lake-seam6.mp4)（及其 [seam6-ending-check.jpg](../assets/execution/lord/v334/studies/impact-peak/mirror/seam6-ending-check.jpg)），结尾为**紫金四芒星爆白（约 4 帧米白/纯白）**。
    - 整体节奏目标：让整支片在 **9–10.5 秒左右**进入可交互结算循环（若略超可先保住节奏呼吸，不靠全局倍速硬压）。
 
 2. **身份与武器唯一依据**
    - 人物设定：[design/character/lord/design.png](../design/character/lord/design.png)
      - 严格核对**人物自身左右**：**右手**（画面左侧）握剑、**左肩**（画面右侧）象牙白不对称短披肩带黑盘结徽记、**左鬓**（画面右侧）黑盘结花饰与长流苏、条纹弯双角、尖耳、紫白长发、黑白高领长袖白袖口礼装。
-   - 武器参考：[K03A blade.png](../assets/execution/lord/v332/entry/layers/K03A/blade.png)
+   - 武器参考：[K03A blade.png](../assets/execution/lord/v333/entry/layers/K03A/blade.png)
      - 仅取**左下角完整直剑**：深紫缠柄、紫金四芒星剑格、银紫宽双刃直剑身、细金刃边。
 
 3. **前期试稿的教训（不要重复踩坑）**
@@ -108,7 +108,7 @@ Keep her face, head angle, cold detached expression, torso, and shoulders identi
 ## 六、工作范围与交付要求
 
 - **独立目录**：全部草图、分层素材、音轨、脚本与试剪统一放在 `assets/execution/lord/v334/studies/ending-chiburi/`（或你觉得更清晰的独立子目录）。
-- **红线**：不要覆盖现行 `v333`、发布包 `dist/`、`backups/`、`v156` 永久对照，不修改正式游戏接入，不发布工坊。外部参考作品不得进入导出或发布资源。
+- **红线**：不要覆盖现行 `v333`、发布包 `dist/`、`backups/`，不修改正式游戏接入，不发布工坊。外部参考作品不得进入导出或发布资源。
 - **优先交付可原速观看的结果**（让用户一眼判断爽不爽）：
   1. **整段有声连播预览 MP4**（`water-g-sky-swing` → `ink-B-lake-seam6` → 本次振刀收尾 → 至少 1 轮完整海报循环，1080p24，48 kHz）。
   2. **单独收尾段原速 + 慢放对照 MP4**（方便查擦镜衔接、右肘解剖、振刀脆度、流苏延迟）。

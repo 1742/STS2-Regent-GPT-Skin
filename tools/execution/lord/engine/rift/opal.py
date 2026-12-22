@@ -29,7 +29,7 @@ if __name__=='__main__':
         with writer(p/'glint.mp4',r.s.size) as to:
             for f in range(203,249):
                 if f in (209,213,217,223,228,229,234):
-                    pairs.append((str(f)+'/v156',r.negative(f)))
+                    pairs.append((str(f)+'/master',r.negative(f)))
                     for i in (0,1):
                         r.style=i
                         pairs.append((str(f)+'/'+str(i),r.frameAt(f)))

@@ -53,7 +53,7 @@ def sounds(fn):
         add(n,pop*(1-np.exp(-t*810)),pan,gain)
         air(n-.19,.68,1300,5430,pan,pan,gain*.85)
     def stem(name,center,at,before,after,pan,gain):
-        _,y=wavfile.read(root/'assets/character/execution/dawn/v156/sound/stems'/(name+'.wav'))
+        _,y=wavfile.read(root/'assets/execution/lord/shared/sound/stems'/(name+'.wav'))
         a=round(center*sr)
         y=y[a-before*2000:a+after*2000].mean(axis=1)
         w=signal.windows.tukey(len(y),.32)

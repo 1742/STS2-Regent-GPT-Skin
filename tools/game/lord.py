@@ -1,4 +1,4 @@
-"""Build the in-game Lord layers from the pinned v333 film and v332 layers without modifying any masters."""
+"""Build the in-game Lord layers from the pinned v333 film and layers without modifying any masters."""
 from pathlib import Path
 import subprocess
 import sys

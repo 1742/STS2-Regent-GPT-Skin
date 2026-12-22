@@ -12,10 +12,10 @@ if not (ROOT / '.lord-render').is_file() or ROOT == Path(__file__).resolve().par
 D = Path('assets/character/execution/dawn')
 C = ROOT / 'tools/execution/corona'
 I = ROOT / 'tools/execution/imprint'
-step = int(sys.argv[1])
-if step not in (303,306,309,310,312,323,329,330,331,332):
+step = 'lake' if sys.argv[1] == 'lake' else int(sys.argv[1])
+if step not in (303,306,309,310,312,323,329,330,331,'lake',333):
     raise ValueError(step)
-out = D / f'v{step}'
+out = D / ('lake' if step == 'lake' else f'v{step}')
 out.mkdir(parents=True,exist_ok=True)
 os.environ['CORONA_OUT'] = str(out)
 sys.path[:0] = [str(C),str(I)]
@@ -73,6 +73,9 @@ elif step == 331:
     tx.first,tx.stop = 255,278
     tx.Through = crescendo.Zenith
     tx.finish()
-elif step == 332:
+elif step == 'lake':
     import lakeline
     lakeline.assemble()
+elif step == 333:
+    from column import render
+    render(ROOT, D / 'lake/final/film.mp4')

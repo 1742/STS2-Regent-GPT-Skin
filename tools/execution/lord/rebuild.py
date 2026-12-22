@@ -14,7 +14,7 @@ from workspace import HERE, ROOT, stage
 
 DAWN = Path('assets/character/execution/dawn')
 MEDIA = Path('.godot/game-build/execution-media')
-STEPS = (303, 306, 309, 310, 312, 323, 329, 330, 331, 332)
+STEPS = (303, 306, 309, 310, 312, 323, 329, 330, 331, 333)
 BASELINE = json.loads((HERE / 'baseline.json').read_text('utf8'))
 
 
@@ -79,7 +79,8 @@ def render(project):
             raise ValueError(f'Unexpected prior output in {key}')
     (project / '.lord-render').touch(exist_ok=False)
     cmd = [sys.executable, '-B', '-X', 'utf8']
-    for step in STEPS:
+    # The lake pass is transient. Only the finished white-column cut is exported.
+    for step in (*STEPS[:-1], 'lake', STEPS[-1]):
         print('Rendering', step, flush=True)
         subprocess.run([*cmd, str(HERE / 'render_step.py'), str(step)], cwd=project, check=True)
     game = project / 'tools/game'
@@ -106,7 +107,7 @@ def main():
     report = verify(project)
     if not args.check:
         (target / 'verified.json').write_text(json.dumps(report, indent=2)+'\n', 'utf8')
-    print('Verified Lord v332, 534 frames, 48 kHz audio and both game exports', target)
+    print('Verified Lord v333, 534 frames, 48 kHz audio and both game exports', target)
 
 
 if __name__ == '__main__':

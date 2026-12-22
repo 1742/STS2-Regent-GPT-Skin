@@ -56,7 +56,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 ## 开发者入口
 
-**[Lord《碎星开天》v334 重设计](docs/execution/lord-redesign.md)**　开场暂选 Grand Finale 的 Marquee 版。金色条幅展开后留出 10 帧，再由剪影、眼部贴纸和白刃拼出横剑特写。[制作素材](assets/execution/lord/v334/redesign/) · [入场短片](design/execution/lord/v334/Marquee-clip.mp4) · [完整有声试剪](design/execution/lord/v334/Marquee.mp4)（本机，18.125 秒）。游戏仍使用原 v333 白柱版。
+**[Lord《碎星开天》v334 重设计](docs/execution/lord-redesign.md)**　[放映室逐帧观看](design/execution/index.html#v334) · [完整有声试剪](design/execution/lord/v334/Marquee.mp4)（本机，18.125 秒）· [制作素材](assets/execution/lord/v334/redesign/)。可分别查看终幕拼贴、开天命中与云开海报。游戏仍使用 v333 白柱版。
 
 [早期命中试剪](assets/execution/lord/v334/studies/horizon/README.md) · [《天隙》候选](assets/execution/lord/v334/studies/horizon/show/encore/bow.mp4) · [三版精剪](assets/execution/lord/v334/studies/horizon/show/encore/three.mp4) · [初轮六版](assets/execution/lord/v334/studies/horizon/show/compare.mp4)
 
@@ -64,7 +64,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 **龙娘双语文案已接入本机版。** 两套外观共用[选人介绍与事件](docs/localization/README.md)和[九位先古之民的 34 条对白](docs/localization/ancients.md)。催回合保留「有这时间不如多做两道题」，历史线沿用原文。此次改写已收录到本机 0.2.68 普通包。
 
-**《碎星开天》v333。** 白柱落下和命中时，背景不再向落点收缩或向外扭曲，保留镜头震动和水面倒影。[完整影片](assets/execution/lord/v333/final/film.mp4) · [白柱选段](assets/execution/lord/v333/column.mp4) · [复剪方法](docs/execution/lord-rebuild.md#v333-白柱)。自 0.2.69 起使用 v333。
+**《碎星开天》v333。** [制作目录](assets/execution/lord/v333/)收录源镜头、动态层、音轨和游戏成片。白柱落下和命中时，背景不再向落点收缩或向外扭曲，保留镜头震动和水面倒影。[完整影片](assets/execution/lord/v333/final/film.mp4) · [白柱选段](assets/execution/lord/v333/column.mp4) · [复剪方法](docs/execution/lord-rebuild.md#v333-白柱)。自 0.2.69 起使用 v333。
 
 **[人物与动作](design/character/index.html)**　Lord 黑白原装与 Astra C 紫白礼装并排展示十种战斗动作，可切换 0.2.67 对照。待机时双脚站稳，重心随呼吸转移，裙摆错开跟随。受击屈膝后撤并抬尾，完全格挡不触发。通用攻击「叠轨敕落」保持低尾，每张牌落掌一次。通用技能「拨轮」支持手动、自动和关闭特效。专属动作单独分派。
 
@@ -84,7 +84,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 | 选人 | [分层与动态场景](docs/select/README.md) · [场景演示](design/select/index.html) | [场景与图层](tools/inventory/ui.json) |
 | UI | [界面手册](docs/ui/README.md) · [实机预览](design/ui/index.html) | [框体与图标](tools/inventory/ui.json) |
 | 悬停 | [表情与日常](docs/expressions/README.md) · [预览](design/expressions/index.html) | [悬停图组](tools/inventory/ui.json) |
-| 处决 | [导演与画风](docs/execution/README.md) · [放映室](design/execution/index.html) · [Astra 复剪](docs/execution/astra-rebuild.md) · [Lord 复剪](docs/execution/lord-rebuild.md) | [Astra](tools/inventory/astra.json) · [Lord](tools/inventory/lord-cut.json) · [永久对照](docs/execution/v156.md) |
+| 处决 | [导演与画风](docs/execution/README.md) · [放映室](design/execution/index.html) · [Astra 复剪](docs/execution/astra-rebuild.md) · [Lord 复剪](docs/execution/lord-rebuild.md) | [Astra](tools/inventory/astra.json) · [Lord](tools/inventory/lord-cut.json) |
 | 游戏文本 | [角色、事件与界面用语](docs/localization/README.md) · [先古之民](docs/localization/ancients.md) | [中英文文本表](src/GPTRegentText/localization/) |
 | 开发与发布 | [制作流程与目录](docs/development/README.md) · [游戏接入与回归](docs/development/game.md) · [参考样本](docs/development/claude.md) · [发布展示](发布展示/) | [工程与发布素材](tools/inventory/project.json) |
 
