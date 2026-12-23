@@ -155,6 +155,9 @@ internal sealed partial class Motions {
                 if(dragging!=play)return;
                 dragging=null;queued=ok?.7f:0;
                 if(ok&&(actor==skillActor||actor.Round>=13)&&live&&ReferenceEquals(selected,card)){
+                    // Multiplayer may resolve someone else's card first. Keep the
+                    // aiming pose but leave the release to Commit or the finisher.
+                    if(effects && actor==strikeActor && Execution.DeferRelease(owner))return;
                     illustrated.Add(card);
                     ReleaseCard(card);
                 }

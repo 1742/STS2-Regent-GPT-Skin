@@ -22,7 +22,7 @@ internal static class RitsuSettingsPage
                     .Concat(page.Sections.Select(s=>s.Title?.Resolve()))
                     .Concat(entries.SelectMany(e=>new[]{e.Label?.Resolve(),e.Description?.Resolve()}))
                     .Concat(choices.Options.Select(o=>o.Label.Resolve())).ToArray();
-                if(labels.Length!=18 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
+                if(labels.Length!=22 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
                     throw new InvalidOperationException("Incomplete settings localization: "+lang);
                 Godot.GD.Print("[test] ",lang," ",string.Join(" | ",labels));
             }
@@ -46,7 +46,7 @@ internal static class RitsuSettingsPage
         bool ui=key is "cardFrames" or "combatHud";
         var page=ModSettingsRegistry.GetPages().Single(p=>p.ModId==(ui?"GPTRegentUI":"GPTRegent"));
         var toggles=page.Sections.SelectMany(s=>s.Entries).OfType<ToggleModSettingsEntryDefinition>().ToArray();
-        if(toggles.Length!=(ui?2:SkinSettings.Keys.Length))throw new InvalidOperationException("Unexpected switch count");
+        if(toggles.Length!=(ui?2:SkinSettings.Keys.Length+2))throw new InvalidOperationException("Unexpected switch count");
         var binding=toggles.Single(t=>t.Id==key).Binding;
         binding.Write(value);
         binding.Save();
@@ -88,10 +88,19 @@ internal static class RitsuSettingsPage
                 }
             });
             page.AddSection("execution",section=>{
-                section.WithTitle(Text("单人处决","Solo finishers"));
+                section.WithTitle(Text("处决动画","Finishers"));
+                section.AddToggle(SkinSettings.SoloExecution,Text("单人处决","Solo finishers"),
+                    ModSettingsBindings.Callback(id,SkinSettings.SoloExecution,()=>SkinSettings.SoloEnabled,
+                        v=>write(SkinSettings.SoloExecution,v),save,SaveScope.Global),
+                    Text("单人战斗中播放处决动画。","Play finishers in solo combat."));
+                section.AddToggle(SkinSettings.CoopExecution,Text("多人处决（仅本机）","Multiplayer finishers (local only)"),
+                    ModSettingsBindings.Callback(id,SkinSettings.CoopExecution,()=>SkinSettings.CoopEnabled,
+                        v=>write(SkinSettings.CoopExecution,v),save,SaveScope.Global),
+                    Text("轮到你的攻击结算时，预计能结束战斗就直接播放处决。仅自己可见，点击或按 Esc 跳过。",
+                        "Replace your attack animation locally when it is expected to win combat. Click or press Esc to skip."));
                 var mode=ModSettingsBindings.Callback(id,SkinSettings.ExecutionMode,
                     ()=>SkinSettings.Animation,v=>SkinSettings.Animation=v,save,SaveScope.Global);
-                section.AddChoice(SkinSettings.ExecutionMode,Text("处决动画","Finisher animation"),mode,
+                section.AddChoice(SkinSettings.ExecutionMode,Text("动画选择","Animation"),mode,
                     new ModSettingsChoiceOption<string>[]{
                         new(SkinSettings.Never,Text("从不","Never")),
                         new(SkinSettings.ByCard,Text("跟随外观","Match outfit")),

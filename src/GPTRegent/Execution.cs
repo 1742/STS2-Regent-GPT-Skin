@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Audio.Debug;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -22,7 +23,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace GPTRegent;
 
-internal static class Execution
+internal static partial class Execution
 {
 #if LORD_MARQUEE
 #if (!FFMPEG_A && !THEORA_C) || DAV1D_B
@@ -114,8 +115,12 @@ internal static class Execution
         var manager=CombatManager.Instance;
         manager.CombatSetUp+=_=>{waiting.Clear();Close();};
         manager.TurnStarted+=_=>{waiting.Clear();if(!confirmed && layer!=null)Close();};
-        manager.CombatWon+=_=>{confirmed=true;waiting.Clear();};
-        manager.CombatEnded+=_=>{waiting.Clear();DiscardPrepared();if(!confirmed)Close();};
+        manager.CombatWon+=_=>{
+            waiting.Clear();
+            confirmed=watchedRun==null || localLethal;
+        };
+        manager.CombatEnded+=_=>{waiting.Clear();if(!confirmed)Close();else DiscardPrepared();};
+        RunManager.Instance.RoomExited+=LeaveCoop;
         try{
             new Harmony("gpt.regent.cosmetic.execution").Patch(AccessTools.Method(typeof(Hook),nameof(Hook.AfterDamageGiven)),
                 prefix:new HarmonyMethod(typeof(Execution),nameof(Observe)));
@@ -152,7 +157,7 @@ internal static class Execution
     internal static void WarmUp(Creature owner,Node host){
         if(!CanForecast || !FilmQueue.Available || SkinSettings.Animation==SkinSettings.Never ||
            !SkinSettings.Enabled(SkinSettings.Effects) ||
-           owner.CombatState?.Players.Count!=1 || RunManager.Instance.NetService.Type!=NetGameType.Singleplayer)return;
+           !(Solo(owner) || LocalCoop(owner)))return;
         Prepare();
         var queued=prepared;
         host.TreeExiting+=()=>{if(ReferenceEquals(queued,prepared))DiscardPrepared();};
@@ -199,10 +204,12 @@ internal static class Execution
             var dealer=play.Player.Creature;
             if(!CanForecast || !FilmQueue.Available || play.IsAutoPlay || !play.IsFirstInSeries || SkinSettings.Animation==SkinSettings.Never ||
                card.Type!=CardType.Attack || play.Player.Character is not Regent ||
-               card.Owner!=play.Player || dealer.CombatState is not {} state || state.Players.Count!=1 ||
-               RunManager.Instance.NetService.Type!=NetGameType.Singleplayer ||
+               card.Owner!=play.Player || dealer.CombatState is not {} state ||
                !SkinSettings.Enabled(SkinSettings.Effects) ||
                GodotObject.IsInstanceValid(layer) || state.RunState.CurrentRoom is not CombatRoom)return false;
+            // CardPlayStarted is raised by the executor, after earlier queued
+            // actions have resolved. Never forecast on drag or network enqueue.
+            if(!Solo(dealer) && !LocalCoop(dealer))return false;
             if(play.Target!=null && state.Enemies.Any(e=>e.IsAlive && e.IsPrimaryEnemy && e!=play.Target))return false;
             // These five start a cast/projectile before constructing their single-hit attack.
             if(card is Comet or GuidingStar or Bombardment or CrushUnder or DyingStar)
@@ -239,7 +246,8 @@ internal static class Execution
             if(!Replacing(play))return;
             command.WithAttackerFx(vfx:null).WithHitFx();
             // Keep timings, before-damage callbacks and game logic intact.
-            if(play.Card is SovereignBlade)command.WithNoAttackerAnim();
+            // Preserve the game's animation wait on both network peers.
+            if(watchedRun==null && play.Card is SovereignBlade)command.WithNoAttackerAnim();
         }catch(Exception e){GD.PushWarning("[GPTRegent] execution visuals "+e);}
     }
 
@@ -291,8 +299,24 @@ internal static class Execution
             if(hp>0)return false;
         }
         if(last==null || lastDamage<SkinSettings.MinimumDamage)return false;
+        var layers=CaptureEnemy(last);
+        if(layers==null)return false;
+        var stats=new Godot.Collections.Array{play.Card.Title,"",0,0,0,state.RoundNumber};
+        var runNode=LocalCoop(dealer)?NRun.Instance:null;
+        if(runNode==null && !Solo(dealer))return false;
+        if(!Present(play.Card,stats,layers))return false;
+        if(runNode!=null)WatchCoop(runNode);
+        replacing=play;
+        subject=last;
+        totals=stats;
+        confirmed=false;
+        GD.Print($"[GPTRegent] execution forecast card={play.Card.Title} target={last.Monster?.Id.Entry} hp={last.CurrentHp} hit={latestHit}");
+        return true;
+    }
+
+    private static Godot.Collections.Array? CaptureEnemy(Creature last){
         var actor=NCombatRoom.Instance?.GetCreatureNode(last);
-        if(actor==null || !actor.Body.IsClass("SpineSprite"))return false;
+        if(actor==null || !actor.Body.IsClass("SpineSprite"))return null;
         // Frame the copy in a transparent viewport, without touching the original.
         var bounds=actor.Visuals.Bounds;
         var toBox=bounds.GetGlobalTransform().AffineInverse()*actor.Body.GlobalTransform;
@@ -313,9 +337,10 @@ internal static class Execution
             GD.Print("[test] capture ",part.Name," ",skin," ",anim," ",transform);
 #endif
         }
-        if(layers.Count==0)return false;
-        var card=play.Card;
-        var stats=new Godot.Collections.Array{card.Title,"",0,0,0,state.RoundNumber};
+        return layers.Count==0?null:layers;
+    }
+
+    private static bool Present(CardModel card,Godot.Collections.Array stats,Godot.Collections.Array layers){
         Prepare();
         if(prepared is not {} player || preparedMedia is not {} media || !media.Video.Ready)return false;
         prepared=null;
@@ -338,15 +363,10 @@ internal static class Execution
             var managed=Harmony.GetPatchInfo(getter)?.Owners.Contains("Gurio.SkinChanger")==true;
             bool ok=player.Call("begin",stats,managed?card.Portrait:card.BigPortrait,english,layers).AsBool();
             if(!ok)throw new InvalidOperationException("Film setup failed");
-            replacing=play;
-            subject=last;
-            totals=stats;
-            confirmed=false;
             MuteMusic();
 #if COMBAT_TEST
             GD.Print("[test] execution ready ",Time.GetTicksMsec());
 #endif
-            GD.Print($"[GPTRegent] execution forecast card={card.Title} target={last.Monster?.Id.Entry} hp={last.CurrentHp} hit={latestHit}");
             tree.CreateTimer(media.Lord?34:26).Timeout+=()=>{if(ReferenceEquals(layer,player))Close();};
             return true;
         }catch(Exception e){Close();GD.PushWarning("[GPTRegent] execution playback "+e);return false;}
@@ -360,15 +380,17 @@ internal static class Execution
             totals[2]=totals[2].AsInt32()+results.UnblockedDamage+results.OverkillDamage;
             totals[3]=totals[3].AsInt32()+1;
             totals[4]=results.OverkillDamage;
-            if(results.WasTargetKilled)
+            if(results.WasTargetKilled){
+                localLethal=totals[2].AsInt32()>=SkinSettings.MinimumDamage;
                 GD.Print($"[GPTRegent] execution result damage={totals[2]} hits={totals[3]} excess={totals[4]}");
+            }
         }catch(Exception e){GD.PushWarning("[GPTRegent] execution result "+e);}
     }
 
     internal static void Finished(CardPlay play){
         waiting.Remove(play);
-        if(Replacing(play) && !confirmed && !CombatManager.Instance.IsOverOrEnding){
-            GD.Print("[GPTRegent] execution cancelled: combat continues");
+        if(Replacing(play) && !confirmed && ((watchedRun!=null && !localLethal) || !CombatManager.Instance.IsOverOrEnding)){
+            GD.Print("[GPTRegent] execution cancelled: forecast not confirmed");
             Close();
         }
     }
@@ -388,6 +410,7 @@ internal static class Execution
     }
 
     private static void Reset(){
+        UnwatchRun();
         layer=null;
         replacing=null;
         subject=null;

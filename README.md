@@ -8,7 +8,7 @@
 
 ## 工程备份
 
-在项目根目录用项目 Python 执行 `tools/inventory/check.py --record`，校验并保存当前清单。0.2.67 至 0.2.77 的工程快照共用 `backups/projects/objects/`，旧清单保存在各版本的 `snapshots/`。0.2.67 原始分卷已移除，清单内的 2,987 个文件已验证可恢复。版本范围和恢复命令见[恢复手册](docs/development/assets.md#从备份恢复)。
+在项目根目录用项目 Python 执行 `tools/inventory/check.py --record`，校验并保存当前清单。0.2.67 至 0.2.78 的工程快照共用 `backups/projects/objects/`，旧清单保存在各版本的 `snapshots/`。0.2.67 原始分卷已移除，清单内的 2,987 个文件已验证可恢复。版本范围和恢复命令见[恢复手册](docs/development/assets.md#从备份恢复)。
 
 ## Mod 内容
 
@@ -18,23 +18,31 @@
 - **95 张新卡面与配套界面。** 包含储君池 91 张和衍生牌 4 张，以及香槟金牌框、头像、地图标记、能量与星辉计数器、结束回合按钮和三个牌堆。
 - **悬停彩蛋与双语文案。** [四档额度表情与亮绿切角充值卡](design/expressions/quota-live.html)已定稿并通过离线实测，已收录到本机 0.2.68 普通包。篝火「重置 / Reset」随语言切换卡面，沿用原版回血。26 张手牌可触发表情。商店与篝火有八张日常插画。简体中文和英文均有角色文本与部分先古之民对白改写。
 
-## 0.2.77 本机版，尚未发布
+## 0.2.78 本机版，未上传工坊
 
-[四包 ZIP](build/local-077/GPTRegent-0.2.77.zip) · [文件校验](build/local-077/SHA256SUMS.txt) · [升级前的本机四包](backups/installations/before-0.2.77/) · [构建参数](docs/development/game.md#gpu-人物与特效缓存测试)
+[本机四包](build/local-078/GPTRegent-0.2.78.zip) · [文件校验](build/local-078/SHA256SUMS.txt) · [升级前备份](backups/installations/before-0.2.78/) · [预判实测](build/forecast-077/report.md) · [触发与回退](docs/development/game.md#多人处决测试)
+
+四包清单升至 0.2.78，沿用多人提前处决测试版 DLL。RitsuLib 的「GPT 储君美化 → 处决动画」中单人默认开，多人默认关。多人开启后，本机储君的手动攻击轮到执行时才判断能否结束战斗。预计达到门槛且能击杀最后主敌时，处决直接接管本机攻击演出，结算卡使用真实伤害。队友出牌不触发。0.2.78 隔离副本[双人排队检查](build/local-078/queue-162916/game.log)通过，实际异机联网待验证。
+
+## 0.2.77 工坊性能版
+
+[Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228) · [0.2.77 原包](build/local-077/GPTRegent-0.2.77.zip) · [工坊文件校验](build/workshop-077/SHA256SUMS.txt) · [构建参数](docs/development/game.md#gpu-人物与特效缓存测试)
+
+2026-12-23 已将 0.2.77 上传到原条目。工坊沿用单人处决，不包含 0.2.78 的多人预判。
 
 人物改用 GPU 绘制，所有人物共享 96 MiB 特效纹理缓存和最多 12 个解压分段，按需读取，无后台预读。沿用下方 GPU 特效缓存测试包的程序和素材，四份清单统一升至 0.2.77。隔离副本通过双角色、四角色连续出牌检查，真实联机待验证。
 
 Astra 和 Lord 的[商店立绘](docs/character/rooms.md#商店)缩放从 0.324 调至 0.306，脚底位置不变。已修复 Skin Changer 1.0.48 下多人宝箱手臂显示为原版的问题。两套服装通过[离线手势检查](docs/character/rooms.md#手势)，真实联机待复测。下方 0.2.76 发布包尚未包含这些改动。
 
-## 0.2.76 四包发布版
+## 0.2.76 普通安装包
 
-**GPU 人物与特效缓存测试版，尚未发布**　[四包 ZIP](build/gpu-fx-076/GPTRegent-0.2.76-gpu-fx-test.zip) · [实机对照](build/gpu-fx-076/report.md) · [构建和验证](docs/development/game.md#gpu-人物与特效缓存测试)。在上一版 GPU 人物绘制基础上，全体角色共享 96 MiB 特效纹理缓存，最多保留 12 个解压分段，继续按需读取，不加后台预读。真实联机与其他显卡待验证。
+**0.2.77 之前的 GPU 人物与特效缓存测试版**　[四包 ZIP](build/gpu-fx-076/GPTRegent-0.2.76-gpu-fx-test.zip) · [实机对照](build/gpu-fx-076/report.md) · [构建和验证](docs/development/game.md#gpu-人物与特效缓存测试)。在上一版 GPU 人物绘制基础上，全体角色共享 96 MiB 特效纹理缓存，最多保留 12 个解压分段，继续按需读取，不加后台预读。真实联机与其他显卡待验证。
 
 **上一版 GPU 人物绘制测试包**　[四包 ZIP](build/gpu-076/GPTRegent-0.2.76-gpu-test.zip) · [实机报告](build/gpu-076/report.md) · [构建和验证](docs/development/game.md#gpu-人物绘制测试)。通用攻击与技能保留原动作解算，GPU 负责人物和星象仪的逐像素绘制。两套外观共 1,570 帧，每通道差异最多 1/255。普通构建默认仍用 CPU。
 
 **上一版 CPU 优化测试包**　[四包 ZIP](build/performance-076/GPTRegent-0.2.76-perf-test.zip) 沿用 0.2.76 的资源，仅更新人物 DLL。通用攻击与技能起手直接计算掌心位置，逐帧绘制时跳过全透明的采样区域。两套外观 1,570 帧 RGBA 对照一致。[离线对照方法](docs/development/game.md#连续出牌性能对照) · [本机报告](build/performance-076/report.md)。
 
-本机、安装包和工坊共用同一套美术资源，共 243.78 MiB。Astra 与 [Lord v334](docs/execution/lord-redesign.md#本机游戏包) 使用游戏内置 Theora Q8，42 张命中帧并入正片，保留实时敌影和结算交互。星翼和护盾使用 WebP Q90。95 张卡面复用原 WebP，大小图解码后像素一致。
+本机、安装包和工坊共用同一套美术资源。0.2.76 普通包共 243.78 MiB。Astra 与 [Lord v334](docs/execution/lord-redesign.md#本机游戏包) 使用游戏内置 Theora Q8，42 张命中帧并入正片，保留实时敌影和结算交互。星翼和护盾使用 WebP Q90。95 张卡面复用原 WebP，大小图解码后像素一致。
 
 四包源码集中在 [src/](src/)，目录名与 Mod ID 一致。双语资源在 [文本包](src/GPTRegentText/localization/) 内。四包按需启用，互相没有前置依赖。[升级前的本机备份](backups/installations/before-0.2.76/)。
 
@@ -47,7 +55,7 @@ Astra 和 Lord 的[商店立绘](docs/character/rooms.md#商店)缩放从 0.324 
 
 使用皮肤切换器时，人物和卡图分开选。完整卡图要在储君、其他（misc）和先古（ancients）组选择「GPT 储君 · 卡面」。界面和文本通过游戏 Mod 列表单独启停，改完重启。想保留其他角色的称呼和对白时关闭 GPT 文本。没有切换器时建议同时只启用一套人物。
 
-**双立绘不需要 Skin Changer。** 使用切换器时，先选「GPT 储君 · 人物」，再用上方的「外观」切换 Astra / Lord。小人预览跟随换装，只播放待机。若同时启用 Pelleas 的 CZN 系列，Skin Changer 1.0.47 作者建议另装 [CZN × Skin Changer 独立兼容补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3858157447)，先加载切换器和 CznCore，再加载补丁，最后加载 CZN 系列皮肤并重启。GPT 四包均不依赖该补丁。
+**双立绘不需要 Skin Changer。** 使用切换器时，先选「GPT 储君 · 人物」，再用上方的「外观」切换 Astra / Lord。小人预览跟随换装，只播放待机。
 
 RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 储君界面」管理牌框和战斗界面。[兼容性测试与构建](docs/development/game.md#四包测试版)
 

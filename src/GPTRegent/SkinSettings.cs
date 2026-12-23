@@ -6,6 +6,9 @@ internal static partial class SkinSettings
     internal const string CombatHover="combatHover", RoomHover="roomHover", Effects="battleEffects";
     internal static readonly string[] Keys=[CombatHover,RoomHover,Effects];
     internal const string ExecutionMode="executionMode", ExecutionDamage="executionDamage";
+    internal const string SoloExecution="soloExecution", CoopExecution="coopExecution";
+    internal static bool SoloEnabled=>Enabled(SoloExecution);
+    internal static bool CoopEnabled=>Read(CoopExecution,false);
     internal const string Never="never", ByCard="byCard", Eclipse="eclipse", Daybreak="daybreak";
     internal const int MaxDamageThreshold=500;
     internal static bool Alternate=>Enabled("alternateOutfit");
