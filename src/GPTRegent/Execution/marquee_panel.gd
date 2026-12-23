@@ -58,7 +58,7 @@ func label(x: float,y: float,value: String,size: int,width: float,color: Color):
 func _draw():
 	if result.size()<6: return
 	var slide := remaining(30.,39.)
-	draw_set_transform(Vector2(55-555*slide,698+134*slide)*SCALE,-.238,SCALE)
+	draw_set_transform(Vector2(55-555*slide,698+134*slide)*SCALE-position*.45,-.238,SCALE)
 	draw_colored_polygon(PackedVector2Array([Vector2(-165,0),Vector2(397,0),Vector2(340,113),Vector2(-165,113)]),INK)
 	draw_rect(Rect2(6,-33,115,37),GOLD)
 	label(6,-15,"LETHAL" if english else "斩 杀",25,115,INK)
@@ -67,7 +67,7 @@ func _draw():
 	draw_rect(Rect2(1,113,260,36),GOLD)
 	label(1,131,"G R A N D   F I N A L E",19,260,INK)
 	var dx := 570.*remaining(32.,40.)
-	draw_set_transform(Vector2(1160+dx,78-dx*.045)*SCALE,-.045,SCALE)
+	draw_set_transform(Vector2(1160+dx,78-dx*.045)*SCALE-position*.6,-.045,SCALE)
 	draw_colored_polygon(PackedVector2Array([Vector2(-69,112),Vector2(10,-11),Vector2(550,-11),Vector2(550,130)]),GOLD)
 	draw_colored_polygon(PackedVector2Array([Vector2(-87,130),Vector2(-6,-18),Vector2(551,-18),Vector2(551,118)]),INK)
 	label(0,20,"DMG" if english else "伤害",22,60,GOLD)

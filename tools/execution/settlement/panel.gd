@@ -120,7 +120,8 @@ func draw_result():
 		star(pt,10.*pulse,Color(GOLD,pulse))
 		star(pt,6.*pulse,PAPER)
 	# Match the rising diagonal of the background and leave space for live titles.
-	overlay.draw_set_transform(Vector2(-508*(1.-appear),571+124*(1.-appear)),-.253)
+	var banner := Vector2(-508*(1.-appear),571+124*(1.-appear)) - position*.45
+	overlay.draw_set_transform(banner,-.253)
 	for layer in [[435,60,VIOLET],[424,53,PAPER],[418,48,INK]]:
 		var w = layer[0]
 		var h = layer[1]
@@ -142,9 +143,9 @@ func draw_result():
 	var space := minf(10.,(225.-sans.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x)/maxi(1,title.length()-1))
 	var pen := 120.
 	if space < 0.:
-		overlay.draw_set_transform(Vector2(-508*(1.-appear),571+124*(1.-appear))+Vector2(pen,0).rotated(-.253),-.253,Vector2(225./sans.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x,1.))
+		overlay.draw_set_transform(banner+Vector2(pen,0).rotated(-.253),-.253,Vector2(225./sans.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x,1.))
 		text(Vector2(0,font_size*.38),title,font_size,PAPER)
-		overlay.draw_set_transform(Vector2(-508*(1.-appear),571+124*(1.-appear)),-.253)
+		overlay.draw_set_transform(banner,-.253)
 		title = ""
 	for ch in title:
 		text(Vector2(pen,font_size*.38),ch,font_size,GOLD if ch=="+" else PAPER)
@@ -154,9 +155,9 @@ func draw_result():
 	star(Vector2(336,65),10,PAPER)
 	overlay.draw_set_transform(Vector2.ZERO)
 	var u := smoothstep(25.,36.,k)
-	overlay.draw_set_transform(Vector2(-490*(1.-u),0))
-	polygon([Vector2(0,647),Vector2(488,647),Vector2(445,720),Vector2(0,720)],INK)
-	line(Vector2(0,647),Vector2(488,647),GOLD,3.)
+	overlay.draw_set_transform(Vector2(-490*(1.-u),0)-position*.55)
+	polygon([Vector2(-12,647),Vector2(488,647),Vector2(440,728),Vector2(-12,728)],INK)
+	line(Vector2(-12,647),Vector2(488,647),GOLD,3.)
 	for i in 3:
 		var x := 31+i*151
 		var count := smoothstep(28+i*2,39+i*2,k)
@@ -169,7 +170,7 @@ func draw_result():
 	overlay.draw_set_transform(Vector2.ZERO)
 	if timer > 1.45:
 		var alpha := .84+.14*sin(3.2*timer)
-		overlay.draw_set_transform(Vector2(1139,685))
+		overlay.draw_set_transform(Vector2(1139,685)-position*.65)
 		polygon([Vector2(-95,-20),Vector2(118,-20),Vector2(95,20),Vector2(-118,20)],Color(INK,.89))
 		star(Vector2(-73,0),10,GOLD,timer*.6)
 		text(Vector2(-48,7),"Continue" if english else "点击继续",19,Color(PAPER,alpha))

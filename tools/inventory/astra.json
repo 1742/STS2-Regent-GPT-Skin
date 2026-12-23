@@ -86,6 +86,8 @@
       "tools": [
         "tools/execution/astra/settlement/*",
         "tools/execution/settlement/*.gd",
+        "tools/execution/settlement/layers.py",
+        "tools/execution/settlement/layers.mjs",
         "tools/execution/settlement/*.tscn",
         "tools/execution/settlement/project.godot",
         "tools/execution/settlement/README.md"

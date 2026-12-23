@@ -57,7 +57,7 @@ func label(at: Vector2, value: String, size: int, width: float, color: Color):
 
 func _draw():
 	if slide<=0. or result.size()<6: return
-	draw_set_transform(Vector2(193,459)+Vector2(-157,22)*(1.-slide),-.141)
+	draw_set_transform(Vector2(193,459)+Vector2(-157,22)*(1.-slide)-position*.5,-.141)
 	var white := Color(IVORY,slide)
 	var gold := Color(GOLD,slide)
 	var title := str(result[0])

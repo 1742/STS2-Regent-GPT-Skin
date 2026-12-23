@@ -18,7 +18,23 @@
 - **95 张新卡面与配套界面。** 包含储君池 91 张和衍生牌 4 张，以及香槟金牌框、头像、地图标记、能量与星辉计数器、结束回合按钮和三个牌堆。
 - **悬停彩蛋与双语文案。** [四档额度表情与亮绿切角充值卡](design/expressions/quota-live.html)已定稿并通过离线实测，已收录到本机 0.2.68 普通包。篝火「重置 / Reset」随语言切换卡面，沿用原版回血。26 张手牌可触发表情。商店与篝火有八张日常插画。简体中文和英文均有角色文本与部分先古之民对白改写。
 
-## 0.2.78 本机版，未上传工坊
+## 0.2.78 分层视差优化版
+
+2026-12-23 已安装本机并更新[Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，ManifestID 为 3525356211346626944。四包 20 个文件与[工坊上传清单](build/workshop-078-compact/SHA256SUMS.txt)一致。仅更换人物 PCK 和两段循环视频，回退时一并恢复[优化前三个文件](backups/installations/before-compact-078/GPTRegent/)。
+
+[交互预览](build/compact/preview.cmd) · [同步对照视频](build/compact/compare.mp4) · [四包校验](build/compact/SHA256SUMS.txt)。按 1 / 2 选择 Astra / Lord，Tab 对比原版，空格暂停循环，Esc 退出。使用示例牌和伤害数据。四包从 374,070,980 字节降至 277,261,660 字节。背景改为 1080p24 Theora Q8，人物为透明 WebP Q84，重复帧共享数据。保持原有视差幅度、画面裁切和眼部处理。
+
+用项目 Python 运行 `tools/execution/settlement/layers.py --compact`，再追加 `--pack build/local-078/content/GPTRegent/GPTRegent.pck` 运行一次。输出在 `build/compact/`。新 PCK 与两段新 `*.loop.ogv` 必须配套，后者只包含背景。预览在 Godot 4.5.1 中运行，尚未在完整游戏内验证。
+
+## 0.2.78 分层视差初版（优化前）
+
+[初版人物 PCK](build/layered/GPTRegent.pck) 曾安装到本机，四包 20 个文件核验通过。Astra 从 F240 起播放 54 帧分层循环，Lord v334 从 F243 起播放 96 帧。人物随鼠标移动，背景反向平移，卡图与文字独立跟随。入场时两层分别等比放大 2.1% 和 1.5% 留出边缘。已用 Godot 4.5.1 加载新包验证整轮、跨帧回环、四角裁切、卡图放大和回星定位。下方 0.2.78 ZIP 为未加视差的基线。
+
+2026-12-23 已更新[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，Steam ManifestID 为 8038824514416381197。[四包文件校验](build/workshop-078/SHA256SUMS.txt) · [双语更新说明](build/workshop-078/workshop.json)。多人处决默认关闭。
+
+从项目根目录用项目 Python 运行 [layers.py](tools/execution/settlement/layers.py)，再运行同一脚本加 `--pack build/local-078/content/GPTRegent/GPTRegent.pck`。输出在 `build/layered/`。无分层资源的包继续播放原循环影片。[最初无视差版备份](backups/installations/before-parallax-078/GPTRegent/GPTRegent.pck) · [上一版局部变形测试备份](backups/installations/before-layered-078/GPTRegent/GPTRegent.pck)。
+
+## 0.2.78 视差改动前的本机基线
 
 [本机四包](build/local-078/GPTRegent-0.2.78.zip) · [文件校验](build/local-078/SHA256SUMS.txt) · [升级前备份](backups/installations/before-0.2.78/) · [预判实测](build/forecast-077/report.md) · [触发与回退](docs/development/game.md#多人处决测试)
 
@@ -28,7 +44,7 @@
 
 [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228) · [0.2.77 原包](build/local-077/GPTRegent-0.2.77.zip) · [工坊文件校验](build/workshop-077/SHA256SUMS.txt) · [构建参数](docs/development/game.md#gpu-人物与特效缓存测试)
 
-2026-12-23 已将 0.2.77 上传到原条目。工坊沿用单人处决，不包含 0.2.78 的多人预判。
+2026-12-23 已将 0.2.77 上传到原条目。该版沿用单人处决，不包含 0.2.78 的多人预判。
 
 人物改用 GPU 绘制，所有人物共享 96 MiB 特效纹理缓存和最多 12 个解压分段，按需读取，无后台预读。沿用下方 GPU 特效缓存测试包的程序和素材，四份清单统一升至 0.2.77。隔离副本通过双角色、四角色连续出牌检查，真实联机待验证。
 

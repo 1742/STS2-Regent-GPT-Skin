@@ -14,6 +14,15 @@ var picture := Sprite2D.new()
 var background := ColorRect.new()
 var film: ImageTexture
 var mask: ImageTexture
+var drift := Vector2.ZERO
+var portrait := Sprite2D.new()
+var actor_texture: ImageTexture
+var scenery: ImageTexture
+var reels: FileAccess
+var video_backdrop := false
+var offsets := PackedInt64Array()
+var loop_start := 240
+var period := 54
 var projection := ShaderMaterial.new()
 var capture: SubViewport
 var current := -1
@@ -29,8 +38,17 @@ var parts: Array
 class Frame:
 	var art: Image
 	var plate: Image
+	var foreground: Image
 	var task: int
 	var ok := false
+
+	func decode_layers(back: PackedByteArray, front: PackedByteArray):
+		if not back.is_empty():
+			art = Image.new()
+			if art.load_jpg_from_buffer(back) != OK or art.get_size() != Vector2i(1920,1080): return
+		foreground = Image.new()
+		if foreground.load_webp_from_buffer(front) != OK: return
+		ok = foreground.get_size() == Vector2i(1920,1080) and foreground.get_format() == Image.FORMAT_RGBA8
 
 	func decode(jpeg: PackedByteArray, coords: PackedByteArray):
 		if not jpeg.is_empty():
@@ -47,6 +65,16 @@ var queue := {}
 
 func request(f: int):
 	if queue.has(f): return
+	if reels != null and f >= loop_start:
+		var i := ((f-loop_start)%period)*2
+		reels.seek(offsets[i])
+		var back := PackedByteArray()
+		if not video_backdrop: back = reels.get_buffer(offsets[i+1]-offsets[i])
+		var front := reels.get_buffer(offsets[i+1] if video_backdrop else offsets[i+2]-offsets[i+1])
+		var pair := Frame.new()
+		queue[f] = pair
+		pair.task = WorkerThreadPool.add_task(pair.decode_layers.bind(back,front))
+		return
 	var frame := f if f<CODA+86 else CODA+32+(f-CODA-32)%54
 	var offset := frame+mini(27,frame)+clampi(frame-159,0,30)
 	var coords := PackedByteArray()
@@ -84,6 +112,58 @@ func png(n: int, mipmaps := false) -> Image:
 	if mipmaps: im.generate_mipmaps()
 	return im
 
+# A pack without separate plates keeps its original movie and moving UI.
+func setup_layers():
+	portrait.centered = false
+	add_child(portrait)
+	if lord and not marquee: return
+	loop_start = lord_intro if lord else CODA+32
+	period = 96 if lord else 54
+	var path := "res://gpt_regent/execution/" + ("lord.layers" if lord else "astra.layers")
+	if not FileAccess.file_exists(path): return
+	var file := FileAccess.open(path,FileAccess.READ)
+	if file == null: return
+	# FG01 reuses the existing 24 fps loop decoder for the scenery.
+	if file.get_buffer(4).get_string_from_ascii() == "FG01":
+		for j in period:
+			var offset := file.get_32()
+			var length := file.get_32()
+			if offset < 4+period*8 or length == 0 or offset+length > file.get_length(): return
+			offsets.append(offset)
+			offsets.append(length)
+		video_backdrop = true
+		reels = file
+		return
+	file.seek(0)
+	var end := period*8
+	offsets.append(end)
+	for i in period*2:
+		var size := file.get_32()
+		if size <= 0: return
+		end += size
+		offsets.append(end)
+	if end == file.get_length(): reels = file
+
+# Crop a rigid, uniformly scaled layer to the execution canvas, including on ultrawide.
+func place(sprite: Sprite2D, shift: Vector2, zoom: float):
+	var window := Vector2(1920,1080)/zoom
+	sprite.scale = Vector2.ONE*(zoom/1.5)
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2((Vector2(1920,1080)-window)*.5-shift/sprite.scale,window)
+
+func advance_poster(dt: float):
+	var cursor := transform.affine_inverse()*pointer
+	var target := (cursor/Vector2(640,360)-Vector2.ONE).clamp(-Vector2.ONE,Vector2.ONE)
+	drift = drift.lerp(target,1.-exp(-dt*9.))
+	var start := (lord_intro-poster_start)/24.0 if lord else 32./24.
+	var enter := smoothstep(start,start+.55,panel.timer)
+	var travel := drift*enter
+	if actor_texture != null:
+		place(picture,-travel*Vector2(8,4.5),1.+.015*enter)
+		place(portrait,travel*Vector2(12,6.75),1.+.021*enter)
+	panel.position = travel*Vector2(21,11)
+	panel.advance(dt,cursor-panel.position)
+
 func prepare(read_frame: Callable, movie: Callable, poster: GDScript, eye: GDScript, foil: String, project: String,
 		outro: GDScript, fold: String, main_wav: PackedByteArray, exit_wav: PackedByteArray, daybreak: bool, intro: int = 420) -> bool:
 	lord = daybreak
@@ -102,6 +182,7 @@ func prepare(read_frame: Callable, movie: Callable, poster: GDScript, eye: GDScr
 	picture.centered = false
 	picture.scale = Vector2.ONE * (1280./1920.)
 	add_child(picture)
+	setup_layers()
 	panel = poster.new()
 	add_child(panel)
 	panel.visible = false
@@ -207,6 +288,26 @@ func expose(f: int) -> bool:
 	queue.erase(f)
 	if item.task >= 0: WorkerThreadPool.wait_for_task_completion(item.task)
 	if not item.ok: return false
+	if item.foreground != null:
+		if not lord and panel.hold_eyes(f-CODA): gaze.apply(item.foreground)
+		if video_backdrop:
+			var background_frame: Texture2D = video.call(f)
+			if background_frame == null: return false
+			if picture.texture != background_frame: picture.texture = background_frame
+		elif scenery == null:
+			scenery = ImageTexture.create_from_image(item.art)
+			picture.texture = scenery
+		else:
+			scenery.update(item.art)
+		if actor_texture == null:
+			actor_texture = ImageTexture.create_from_image(item.foreground)
+			picture.material = null
+			portrait.texture = actor_texture
+			portrait.scale = picture.scale
+		else:
+			actor_texture.update(item.foreground)
+		current = f
+		return true
 	var frame: Variant = item.art
 	if frame == null: frame = video.call(f)
 	if frame == null: return false
@@ -264,7 +365,9 @@ func _process(dt):
 			departure.begin(panel,panel.visible)
 		else:
 			departure.step(dt,panel,picture)
-			if departure.phase >= departure.COVER: background.hide()
+			if departure.phase >= departure.COVER:
+				portrait.hide()
+				background.hide()
 			if departure.phase >= departure.TOTAL:
 				running = false
 				print("[GPTRegent] execution complete ",current)
@@ -288,4 +391,4 @@ func _process(dt):
 	if f>=poster_start:
 		panel.visible = true
 		panel.timer = elapsed-poster_start/float(FPS)
-		panel.advance(dt,transform.affine_inverse()*pointer)
+		advance_poster(dt)

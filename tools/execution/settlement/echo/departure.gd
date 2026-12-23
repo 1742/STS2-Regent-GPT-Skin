@@ -48,7 +48,7 @@ func begin(panel, active: bool):
 	phase = 0.
 	begins += 1
 	has_card = active and panel.card.visible and panel.height > 8.
-	focus = panel.center if has_card else Vector2(680,353)
+	focus = panel.position + panel.center if has_card else Vector2(680,353)
 	old_scale = panel.card.scale
 	old_rotation = panel.card.rotation
 	mat.set_shader_parameter("origin",focus)
