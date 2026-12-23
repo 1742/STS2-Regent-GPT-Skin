@@ -5,45 +5,68 @@ using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.addons.mega_text;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Events.Custom;
 using MegaCrit.Sts2.Core.Nodes.RestSite;
 using MegaCrit.Sts2.Core.Nodes.Screens.GameOverScreen;
 using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
-using System.Reflection;
+using MegaCrit.Sts2.Core.Nodes.Screens.TreasureRoomRelic;
 
 namespace GPTRegent;
 
 internal static class RoomSkin
 {
     private static readonly Dictionary<string,GodotObject> rigs=new();
-    private static readonly Dictionary<(MethodBase,bool),Texture2D> hands=new();
+    private static readonly Dictionary<(string,bool),Texture2D> hands=new();
 
     internal static void Init(SceneTree tree){
         tree.NodeAdded+=Added;
-        var harmony=new Harmony("gpt.regent.cosmetic.hands");
-        foreach(var (property,file) in new[]{("ArmPointingTexture","point"),("ArmRockTexture","rock"),
-            ("ArmPaperTexture","paper"),("ArmScissorsTexture","scissors")}){
+        foreach(var file in new[]{"point","rock","paper","scissors"}){
             try{
-                var getter=AccessTools.PropertyGetter(typeof(CharacterModel),property);
                 foreach(bool alternate in new[]{false,true}){
                     var folder=alternate?"alternate/hands":"hands";
                     using var image=new Image();
                     if(image.LoadPngFromBuffer(Godot.FileAccess.GetFileAsBytes($"res://gpt_regent/{folder}/{file}.sheet"))!=Error.Ok)
                         throw new IOException(file);
-                    hands[(getter,alternate)]=ImageTexture.CreateFromImage(image);
+                    hands[($"res://images/ui/hands/multiplayer_hand_regent_{file}.png",alternate)]=ImageTexture.CreateFromImage(image);
                 }
-                harmony.Patch(getter,prefix:new HarmonyMethod(typeof(RoomSkin),nameof(Hand)));
             }catch(Exception e){GD.PushError("[GPTRegent] hand ",file," ",e);}
+        }
+        var harmony=new Harmony("gpt.regent.cosmetic.hands");
+        foreach(var method in new[]{nameof(NHandImage._Ready),"SetTextureToFightMove",nameof(NHandImage.SetFrozenForRelicAwards)}){
+            try{
+                harmony.Patch(AccessTools.Method(typeof(NHandImage),method),
+                    postfix:new HarmonyMethod(typeof(RoomSkin),nameof(Hand)));
+            }catch(Exception e){GD.PushError("[GPTRegent] hand ",method," ",e);}
         }
     }
 
-    private static bool Hand(CharacterModel __instance,MethodBase __originalMethod,ref Texture2D __result){
-        if(__instance is not Regent || !AppearanceOwner.Active() || !hands.TryGetValue((__originalMethod,SkinSettings.Alternate),out var image))return true;
-        __result=image;
-        return false;
+    // Skin Changer isolates CharacterModel texture getters. Follow the actual hand's seat.
+    private static void Hand(NHandImage __instance){
+        if(__instance.Player?.Character is not Regent)return;
+        var rect=__instance.GetNodeOrNull<TextureRect>("TextureRect");
+        if(rect!=null)ReplaceHand(__instance,rect);
+    }
+
+    private static void ReplaceHand(NHandImage hand,TextureRect rect){
+        var path=rect.Texture?.ResourcePath;
+        if(!string.IsNullOrEmpty(path) && hands.TryGetValue((path,SkinSettings.Alternate),out var image)
+            && AppearanceOwner.Active(hand.Player))
+            rect.Texture=image;
+    }
+
+    // A late multiplayer selection sync can write directly to the TextureRect.
+    private static void WatchHand(NHandImage hand){
+        if(hand.Player?.Character is not Regent || hand.GetNodeOrNull<TextureRect>("TextureRect") is not {} rect)return;
+        Texture2D? last=null;
+        void Refresh(){
+            if(rect.Texture==last)return;
+            ReplaceHand(hand,rect);
+            last=rect.Texture;
+        }
+        RenderingServer.FramePreDraw+=Refresh;
+        hand.TreeExiting+=()=>RenderingServer.FramePreDraw-=Refresh;
     }
 
     private static void ResetButton(NRestSiteButton button){
@@ -69,12 +92,13 @@ internal static class RoomSkin
 
     private static void Added(Node node){
         try{
+            if(node is NHandImage hand && AppearanceOwner.Managed)hand.Ready+=()=>WatchHand(hand);
             if(node is NRestSiteButton button)button.Ready+=()=>ResetButton(button);
             // Swap only the instance data before the room starts its own tracks.
             // Keep the original direct child, selection controls and player layout.
             if(node is Node2D sprite && sprite.Name=="SpineSprite" && sprite.GetParent() is NMerchantCharacter shop
                 && shop.SceneFilePath.EndsWith("/regent_merchant.tscn",StringComparison.Ordinal) && AppearanceOwner.Active())
-                Bind(sprite,"shop",.324f,Vector2.Zero);
+                Bind(sprite,"shop",.306f,Vector2.Zero);
             else if(node is Node2D rest && rest.Name=="SpineSprite2" && rest.GetParent() is NRestSiteCharacter seat
                 && seat.Player?.Character is Regent && AppearanceOwner.Active(seat.Player))
                 Bind(rest,"rest",.9f,new Vector2(18,182));

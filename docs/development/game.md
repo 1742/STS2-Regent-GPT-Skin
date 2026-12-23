@@ -11,7 +11,7 @@
 | 模块 | 实现和输入 | 验收重点 |
 | --- | --- | --- |
 | 外观 | [AppearanceSelect](../../src/GPTRegent/AppearanceSelect.cs) 与 [选人导出](../../tools/game/select-animated.cjs) | 首次为 Astra，保存后尊重玩家选择。切换服装、切人再返回时，背景与角色同步，深靛过场 0.52 秒 |
-| 商店、篝火、手势 | [RoomSkin](../../src/GPTRegent/RoomSkin.cs) 与 [房间导出](../../tools/game/rooms.ps1) | 两套房间人物按原接入尺寸缩小 10%。多人选择遗物时，手势跟随本机服装 |
+| 商店、篝火、手势 | [RoomSkin](../../src/GPTRegent/RoomSkin.cs) 与 [房间导出](../../tools/game/rooms.ps1) | 两套外观的商店缩放均为 0.306，篝火保持 0.9。多人选择遗物时，手势跟随本机服装 |
 | 动作 | [Motions](../../src/GPTRegent/Motions.cs) 与 [透明图集](../../tools/game/motions.mjs) | 待机、受击走实时 Spine。通用攻击和技能用 [实时动作](../../src/GPTRegent/Aim.cs)，专属动作和死亡走图集。复归接实时待机和星象仪。与帝皇蟹相遇时跟随原版转向 |
 | 战斗特效 | [BattleEffects](../../src/GPTRegent/BattleEffects.cs) 与 [逐卡映射](../vfx/mapping.md) | 原版伤害、格挡、增益和出牌次数保持一致。检查单体、群攻、重复施放、提前击杀和跨回合打出 |
 | 本地化 | [双语表](../../src/GPTRegentText/localization/) 与 [游戏文本](../localization/README.md) | 中英文角色表键集合一致，各有 16 项。先古之民各 34 条，历史线沿用原文 |

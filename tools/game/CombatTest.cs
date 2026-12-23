@@ -428,7 +428,8 @@ internal static class CombatTest
                 await RunManager.Instance.EnterRoomDebug(RoomType.Shop);
                 await Wait(2);NModalContainer.Instance?.Clear();await Wait(.6);
                 Shot("shop");var merchant=Rig("shop");
-                if(!Mathf.IsEqualApprox(merchant.Scale.Y,.324f))throw new Exception("Shop scale");
+                if(!Mathf.IsEqualApprox(Mathf.Abs(merchant.Scale.X),.306f) || !Mathf.IsEqualApprox(merchant.Scale.Y,.306f))
+                    throw new Exception("Shop scale");
                 await Record("shop",65);
                 var shopper=(NMerchantCharacter)merchant.GetParent();
                 var previousParent=shopper.GetParent();
@@ -464,6 +465,13 @@ internal static class CombatTest
                 var textures=views.Select(v=>v.GetNode<TextureRect>("TextureRect").Texture).ToArray();
                 if(textures.Distinct().Count()!=4||textures.Any(t=>t is not ImageTexture||t.GetWidth()!=424))
                     throw new Exception("Hand texture mismatch");
+                foreach(var (texture,key) in textures.Zip(new[]{"point","rock","paper","scissors"})){
+                    using var expectedHand=new Image();
+                    using var actual=texture.GetImage();
+                    var bytes=Godot.FileAccess.GetFileAsBytes($"{SkinSettings.ActorRoot}hands/{key}.sheet");
+                    if(expectedHand.LoadPngFromBuffer(bytes)!=Error.Ok || !actual.GetData().SequenceEqual(expectedHand.GetData()))
+                        throw new Exception($"Wrong hand texture: {key}");
+                }
                 views[0].SetSkipped();
                 if(views[0].GetNode<TextureRect>("TextureRect").Texture!=textures[1])throw new Exception("Skip hand");
                 foreach(var other in views.Skip(1))other.Hide();
