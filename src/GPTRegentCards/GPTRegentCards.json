@@ -3,7 +3,7 @@
   "name": "GPT 储君 · 卡面 / Cards",
   "author": "GPT Regent project",
   "description": "95 张储君插画，含衍生牌与先古牌。可独立使用。切换器中可分别选择储君、其他与先古分组。95 standalone illustrations. In Skin Changer, select Regent, Misc and Ancients for full coverage.",
-  "version": "0.2.76",
+  "version": "0.2.77",
   "min_game_version": "0.114.0",
   "has_pck": true,
   "has_dll": true,

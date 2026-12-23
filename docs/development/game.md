@@ -136,6 +136,36 @@
 
 [smoke.ps1](../../tools/game/smoke.ps1) 将副本内的现有模组保存到本次 run 目录的 original/，换入测试包并在结束后恢复。强制终止时先核对原文件。运行中的设置与存档可能被写回。按 [CombatTest.cs](../../tools/game/CombatTest.cs) 选择测试条件，检查 game.log 的通过标记、画面和奖励流程。仅将普通包内的清单、DLL、PCK 用于安装。
 
+### 连续出牌性能对照
+
+本机测试版沿用 0.2.76 四包、Lord v334 和 Theora。人物动作画布仍为 592 × 664，保留所有采样时刻和双线性过滤。起手通过 [PrimeOrb](../../src/GPTRegent/Instrument.cs) 求骨骼与掌心位置，首次显示才绘制全图。[Canvas](../../src/GPTRegent/Canvas.cs) 对每个采样起点保留一位标记，只有相邻四个纹素全部透明才跳过插值。Astra 新增 1 MiB 索引，Lord 约 1.58 MiB。同一套骨架共享索引，特效缓存仍为 64 MiB。
+
+[性能探针](../../tools/game/CombatPerf.cs) 仅编入 Smoke 构建。按上节使用隔离游戏副本与离线档 40004。设置 `GPT_REGENT_PERF=1`、`GPT_REGENT_NO_JPG=1`，分别用 `GPT_REGENT_OUTFIT=alternate` 和 `lord` 运行。测试包与普通包分目录生成，使用相同的主包资源，保持其他三包、分辨率、速度与渲染后端一致。结束后清除测试环境变量。对照版使用改动前的 Aim、Canvas、Instrument、Constellation，并在相同位置保留两处计时代码。
+
+- 固定种子 GPTIDLE，与盛碗虫战斗。先测单个角色，再让第二套独立骨架同步播放同一手牌动作。只有一名玩家进入结算，第二套只增加角色渲染负载。每场景先预热 4 张牌，再测两批各 8 张「打击」「崇拜」交替出牌。每批检查扣血 24、星辉增加 8、动作回到待机。保留每批最后一张牌之后的 1.2 秒恢复时间。
+- 仅在计时测试进程中设 60 FPS 上限，退出测试恢复。检查日志 `[test] perf passed` 与 `capChanges=0`。排除测量中因窗口焦点切换改变帧率上限的轮次。
+- 按 `perf.csv` 中的 actors 和 batch 分组，组内相邻 t_us 相减得到帧间隔，禁止跨批相减。begin_us 为本帧全部新动作的起手时间，present_us 为全部实时动作绘制与纹理提交的主线程耗时。除以 starts 和 draws 可得到对应单角色均值。样本在内存中收集，结束后写盘。
+- [本机报告](../../build/performance-076/report.md) · [帧间隔与耗时](../../build/performance-076/summary.csv) · [动作逐像素比对](../../build/performance-076/pixels.log)。离线双角色数据不能估算网络等待或其他 Mod 的耗时。
+
+### GPU 人物绘制测试
+
+在 0.2.76 四包、Lord v334 的人物 DLL 构建参数上追加 `-p:GpuActors=true`，输出到独立的 artifacts 目录。只有测试探针构建追加 `-p:Smoke=true`。普通构建不启用 GPU 分支。沿用原 PCK、四段 Theora 和其他三包，避免覆盖发布包和本机安装。
+
+- [人物接入](../../src/GPTRegent/Aim.cs) 保留骨骼、变形、瞄准、动作时序与星象仪位置。CPU 将三角形和线段按原有顺序分配到 8 × 8 像素的小块。[计算着色器](../../src/GPTRegent/ActorShader.cs) 逐像素完成预乘透明度双线性采样、同部件遮挡、衣摆裁切、姿态混合与星光。输出仍为 592 × 664 RGBA8，交给原人物、投影和轮廓精灵使用。待机、受击的实时 Spine 与其他序列、特效和处决沿用原路径。
+- [设备管理](../../src/GPTRegent/ActorGpu.cs) 只在游戏的主渲染设备和渲染线程上工作。同一骨架共享图集和管线，每人持有独立的指令、索引和输出。图层离树时释放，最后一个使用者释放共享项目。日志应有 `[gpu] actor ready` 和 `[gpu] actor released`。没有相应渲染能力、线程不匹配或初始化和提交抛错时使用 CPU，并记录 `[gpu] CPU fallback`。
+- 沿用上节的性能测试，CPU 组用上一版优化 DLL，GPU 组还应排除回退。正常绘制和计时都不回读纹理，present_us 只覆盖主线程准备和提交。另开离线进程单独设置 `GPT_REGENT_PIXELS=1`，不设 `GPT_REGENT_PERF`。双外观各运行一次，检查 `[test] pixels passed` 与 pixels.csv。每套外观分别渲染 785 帧 CPU 和 GPU 动作，逐帧核对相位、星象仪位置与 RGBA，容差为每通道 1 级。
+- [实机报告](../../build/gpu-076/report.md) · [对照数据](../../build/gpu-076/summary.csv) · [样本统计脚本](../../build/gpu-076/stats.py)。
+
+### GPU 人物与特效缓存测试
+
+本机 [0.2.77 四包](../../build/local-077/GPTRegent-0.2.77.zip) 沿用此配置。重新编译时在上方 0.2.76 工坊构建的第 2 步追加 `-p:GpuActors=true -p:GpuFxCache=true -p:Smoke=false`，使用独立输出目录和源码中的四份 0.2.77 清单。已安装的 20 个文件与[校验表](../../build/local-077/SHA256SUMS.txt)一致。[原安装备份](../../backups/installations/before-0.2.77/)包含升级前的完整四包。
+
+沿用上一节的四包构建，人物项目同时指定 `-p:GpuActors=true -p:GpuFxCache=true`。测试 ZIP 使用 `-p:Smoke=false`。不要替换工坊、dist 或上一版测试包。普通构建不带这两个测试开关。只启用 `GpuActors` 可以重建上一版 GPU 配置。
+
+- [FrameCache](../../src/GPTRegent/FrameCache.cs) 的纹理上限为 96 MiB，最多保留 12 个打开的解压分段。所有人物共享，仍按需打开和淘汰。PCK、BC7、分段布局、动画时序和特效内容不变，没有后台预读。未启用 `GpuFxCache` 时保留 64 MiB 和 6 个分段。
+- [选型记录](../../build/fx-perf-076/report.md) 比较了容量、分段数量和后台预读。验证新包时使用离线档 40004 与独立游戏副本。Smoke 构建跑双外观十动作，另用 `GPT_REGENT_STORAGE=1` 验证全部特效纹理与清理。ZIP 内普通 DLL 用独立探针验证运行时容量、GPU 绘制和连续混合出招，探针不装入 ZIP。
+- [实机报告](../../build/gpu-fx-076/report.md) · [统计表](../../build/gpu-fx-076/summary.csv) · [包内文件哈希](../../build/gpu-fx-076/SHA256SUMS.txt)。
+
 ### 联机待实测
 
 使用普通包，记录主机与客机的游戏版本、安装情况和双方实际画面。多名储君同场可能串特效，需要重点核对。

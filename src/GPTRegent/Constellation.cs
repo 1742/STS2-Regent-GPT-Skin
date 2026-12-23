@@ -6,11 +6,10 @@ internal sealed partial class Actor {
     float takeSize=1,propSize=1;
     static float RoundAngle(int j)=>j switch{4 or 5=>1,6 or 7=>2,_=>0};
     void Constellation(){
-        V home=Point("far_hand",60,38)+new V(0,159-6*Sin(Time*PI*.5f));
+        V home=OrbHome();
         V tip=Point("near_hand",113,9),far=Point("far_hand",99,22);
         float time=Time,cycle=PI*(polish?Stars:time)/12;
         if(polish){
-            home.Y+=6*Sin(Time*PI*.5f)+6*Sin(Stars*PI*.5f);
             home+=HomeBias*(1-Q(Age,0,.143f))*(Phase=="aim"&&settleFrom==0?1:0);
         }
         float a=Phase=="fire"?Age:0;

@@ -46,8 +46,15 @@ internal sealed partial class BattleEffects
     private static class FrameCache
     {
         // The file handles keep one decompressed group each. Access is always serial.
+#if GPU_FX_CACHE
+        // Shared across actors. Retain more of the working set when several
+        // effects overlap. Banks and textures are still opened only on demand.
+        private const int MaxBanks=12;
+        private const int Budget=96*1024*1024;
+#else
         private const int MaxBanks=6;
         private const int Budget=64*1024*1024;
+#endif
         private static readonly LinkedList<(string Name,FileAccess File)> banks=new();
         private static readonly LinkedList<FrameData> textures=new();
         private static int used;

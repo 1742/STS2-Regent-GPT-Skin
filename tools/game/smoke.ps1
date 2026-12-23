@@ -33,6 +33,8 @@ try{
  if(!$proc.WaitForExit($timeout)){Stop-Process -Id $proc.Id;$proc.WaitForExit();throw 'Offline test timed out'}
  $passed=if($env:GPT_REGENT_VOID -eq '1'){'[test] void passed'}elseif($env:GPT_REGENT_MASS -eq '1'){'[test] mass passed'}elseif($env:GPT_REGENT_STARDUST -eq '1'){'[test] stardust passed'}elseif($env:GPT_REGENT_LUNAR -eq '1'){'[test] lunar passed'}elseif($env:GPT_REGENT_SEVEN -eq '1'){'[test] seven passed'}elseif($env:GPT_REGENT_RADIATE -eq '1'){'[test] radiate passed'}elseif($env:GPT_REGENT_DOT -eq '1'){'[test] dot passed'}elseif($env:GPT_REGENT_BLADE -eq '1'){'[test] blade passed'}elseif($env:GPT_REGENT_GUARD -eq '1'){'[test] guard passed'}elseif($env:GPT_REGENT_ROYAL -eq '1'){'[test] royal passed'}elseif($env:GPT_REGENT_BREATH -eq '1'){'[test] breath passed'}elseif($env:GPT_REGENT_LANCE -eq '1'){'[test] lance passed'}elseif($env:GPT_REGENT_HAMMER -eq '1'){'[test] hammer passed'}elseif($env:GPT_REGENT_PULSE -eq '1'){'[test] pulse passed'}elseif($env:GPT_REGENT_RIFT -eq '1'){'[test] rift passed'}elseif($env:GPT_REGENT_STAR -eq '1'){'[test] star passed'}elseif($env:GPT_REGENT_LANDING -eq '1'){'[test] landing passed'}elseif($env:GPT_REGENT_RAIN -eq '1'){'[test] rain passed'}elseif($env:GPT_REGENT_METEOR -eq '1'){'[test] meteor passed'}else{'[test] ten motions passed'}
  if($env:GPT_REGENT_FILTER -eq '1'){$passed='[test] filter passed'}
+ if($env:GPT_REGENT_PERF -eq '1'){$passed='[test] perf passed'}
+ if($env:GPT_REGENT_PIXELS -eq '1'){$passed='[test] pixels passed'}
  if($env:GPT_REGENT_GALLERY -eq '1'){$passed='[test] gallery passed'}
  if($env:GPT_REGENT_ROOMS -eq '1'){$passed='[test] rooms passed'}
  if($env:GPT_REGENT_FAKE_MERCHANT -in 'astra','lord'){$passed='[test] fake merchant passed'}

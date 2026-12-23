@@ -1,6 +1,6 @@
 {
   "version": "0.2.76",
-  "build_version": "0.2.76",
+  "build_version": "0.2.77",
   "groups": [
     {
       "id": "project.runtime",
@@ -44,6 +44,7 @@
         "tools/game/pack.gd",
         "tools/game/verify-storage.gd",
         "tools/game/CombatTest.cs",
+        "tools/game/CombatPerf.cs",
         "tools/game/smoke.ps1"
       ],
       "source": [

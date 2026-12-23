@@ -3,7 +3,7 @@
   "name": "GPT 储君 · 人物 / Character",
   "author": "GPT Regent project",
   "description": "Astra 与 Lord 双外观，含战斗动作、特效、处决、头像、房间和悬停彩蛋。卡图、界面和文本另选。Two outfits, animations, effects, finishers, portraits, rooms and hover art. Other packs are optional.",
-  "version": "0.2.76",
+  "version": "0.2.77",
   "min_game_version": "0.114.0",
   "has_pck": true,
   "has_dll": true,

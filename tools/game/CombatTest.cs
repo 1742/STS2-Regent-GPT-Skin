@@ -551,6 +551,18 @@ internal static class CombatTest
             var body=layer.GetNode<Node2D>("Body");
             var action=layer.GetNode<Sprite2D>("Action");
             var orb=layer.GetNode<Sprite2D>("Orrery");
+#if GPU_ACTORS
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_PIXELS")=="1"){
+                await ActorGpu.CheckPixels(tree,path);
+                await NGame.Instance.ReturnToMainMenu();
+                NGame.Instance.Quit();return;
+            }
+#endif
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_PERF")=="1"){
+                await CombatPerf.Run(tree,path,player,(Node2D)layer);
+                await NGame.Instance.ReturnToMainMenu();
+                NGame.Instance.Quit();return;
+            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_BUBBLE")=="1"){
                 var panel=(Sprite2D)tree.Root.FindChild("RegentHover",true,false)!;
                 var view=panel.GetViewport();

@@ -32,15 +32,26 @@ internal sealed partial class Motions {
     bool live;
     internal bool SoftRim=>DisplayStrike&&actor!.Round>=6;
     bool DisplayStrike=>live&&actor==strikeActor&&actor?.Phase=="fire";
-    void LoadAim(){
+#if GPU_ACTORS
+    ActorGpu? gpu;
+    const bool DeferCpu=true;
+#else
+    const bool DeferCpu=false;
+#endif
+    void LoadAim(Node2D layer){
         bool lord=!SkinSettings.Alternate;
         if(cachedRig==null || cachedRig.lord!=lord)
-            cachedRig=Rig.Load(lord?"lord":"astra");
+            cachedRig=Rig.Load(lord?"lord":"astra",deferCpu:DeferCpu);
         var artwork=cachedRig;
         const int id=69,round=27;
         var canvas=new AstraStudy.Canvas(artwork,592,664,664f/1980);
         actor=strikeActor=new Actor(artwork,id,round,canvas);
         skillActor=new Actor(artwork,80,1,canvas);
+#if GPU_ACTORS
+        gpu=ActorGpu.Create(artwork,canvas);
+        if(gpu==null)artwork.PrepareCpu();
+        layer.TreeExiting+=()=>{gpu?.Dispose();gpu=null;};
+#endif
     }
     // Follow the shared motion mapping, including generated cards and TheBomb.
     // Dragon transformations take over at the attack event, not during drag.
@@ -52,23 +63,43 @@ internal sealed partial class Motions {
         var next=GenericAttack(card)?strikeActor:skillActor;
         if(actor!=next){ResetAim();actor=next;}
         if(live)return;
+#if COMBAT_TEST
+        using var sample=CombatPerf.MeasureStart(actor==strikeActor);
+#endif
         var track=State.Call("get_current",0).AsGodotObject();
         actor!.Reset(track.Call("get_track_time").AsSingle()%24);
+        if(actor.Round>=6)actor.Stars=8+clock;
+        actor.PrimeOrb();
         if(actor.Round>=6){
-            actor.Stars=8+clock;actor.Draw();
             actor.HomeBias=new System.Numerics.Vector2(orb.Position.X,-orb.Position.Y)/.205f-actor.Orb;
         }
         // An automatic play may arrive after this frame's Aim tick.
         // Present switches both sprites once the actor texture is ready.
-        actor.Draw();live=true;
+        live=true;
     }
-    void Present(){
-        actor!.Draw();
-        var c=actor.canvas;
+    Texture2D DrawFrame(Actor currentActor){
+#if GPU_ACTORS
+        if(gpu!=null){
+            try{return gpu.Render(currentActor);}
+            catch(Exception e){
+                GD.Print("[gpu] CPU fallback ",e.Message);
+                gpu.Dispose();gpu=null;
+            }
+        }
+#endif
+        currentActor.Draw();
+        var c=currentActor.canvas;
         using var pixels=Image.CreateFromData(c.W,c.H,false,Image.Format.Rgba8,c.Finish());
         if(frame==null)frame=ImageTexture.CreateFromImage(pixels);
         else frame.Update(pixels);
-        action.Texture=frame;action.RegionRect=new Rect2(0,0,c.W,c.H);
+        return frame;
+    }
+    void Present(){
+#if COMBAT_TEST
+        using var sample=CombatPerf.MeasureFrame(actor==strikeActor);
+#endif
+        var c=actor!.canvas;
+        action.Texture=DrawFrame(actor);action.RegionRect=new Rect2(0,0,c.W,c.H);
         action.Scale=Vector2.One*(.205f/c.Scale);
         action.Offset=new Vector2(-c.Origin.X,-c.Origin.Y);
         action.SetMeta("frame",Mathf.RoundToInt(actor.Age*60));
@@ -101,7 +132,18 @@ internal sealed partial class Motions {
         }
         if(hurt)return;
         var hand=NCombatRoom.Instance?.Ui?.Hand;
-        var play=hand?.InCardPlay==true?hand.GetChildren().OfType<NCardPlay>().FirstOrDefault(n=>!n.IsQueuedForDeletion()):null;
+        NCardPlay? play=null;
+        if(hand?.InCardPlay==true){
+            if(GodotObject.IsInstanceValid(dragging)&&!dragging!.IsQueuedForDeletion()&&dragging.GetParent()==hand)
+                play=dragging;
+            else{
+                for(int i=0,count=hand.GetChildCount();i<count;i++){
+                    if(hand.GetChild(i) is not NCardPlay currentPlay||currentPlay.IsQueuedForDeletion())continue;
+                    play=currentPlay;
+                    break;
+                }
+            }
+        }
         if(play!=null && play!=dragging && play.Holder?.CardNode?.Model is CardModel card &&
            card.Owner.Creature==owner && ((GenericAttack(card) && !(effects && DragonCard(card))) ||
                                         Select(card)=="skill")){

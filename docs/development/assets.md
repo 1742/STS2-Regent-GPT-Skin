@@ -57,7 +57,7 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 
 **跨版本共享**　文件存放于 `backups/projects/objects/摘要前两位/完整摘要`。同一份内容只保存一次。不要直接编辑、删除对象或只搬走版本目录。异盘备份时完整复制 backups/，单独保存恢复工具。同盘备份不能防范磁盘故障。
 
-0.2.67 至 0.2.76 均使用共享对象库。0.2.68 只有从 local068 保存的构建输入与 before-local069 下的原安装文件（恢复后在 installed/GPTRegent），缺少当时的完整制作清单。旧普通包仍在 [backups/releases/](../../backups/releases/)，公开版在 [dist/](../../dist/)。外部参考、本机软件和大部分渲染缓存需另存。
+0.2.67 至 0.2.77 均使用共享对象库。0.2.77 是本机构建，发布版与资产选版仍为 0.2.76。0.2.68 只有从 local068 保存的构建输入与 before-local069 下的原安装文件（恢复后在 installed/GPTRegent），缺少当时的完整制作清单。旧普通包仍在 [backups/releases/](../../backups/releases/)，公开版在 [dist/](../../dist/)。外部参考、本机软件和大部分渲染缓存需另存。
 
 **0.2.67 恢复范围。** 2026-12-22 补入 97 个对象，从共享库独立恢复并逐项校验了[该版清单](../../backups/projects/0.2.67/files.sha256)中的 2,987 个文件，随后删除 20 个旧 ZIP 分卷。旧卷的 JSON、CSV 和 `.verified` 只供追溯。原卷独有且未入快照的历史原稿、镜头和试验文件已无法从这些记录恢复。不要运行旧的 `snapshot.py` 重建备份。
 

@@ -3,10 +3,20 @@ using V=System.Numerics.Vector2;
 namespace AstraStudy;
 internal sealed partial class Actor {
     internal V Orb;
+    // Immediately after Reset the instrument is at rest (Ready == 0).
+    // Fire may read Orb before the first displayed frame, even for autoplay.
+    internal void PrimeOrb(){
+        Solve();
+        Orb=OrbHome();
+    }
+    V OrbHome(){
+        var home=Point("far_hand",60,38)+new V(0,159-6*Sin(Time*PI*.5f));
+        if(polish)home.Y+=6*Sin(Time*PI*.5f)+6*Sin(Stars*PI*.5f);
+        return home;
+    }
     bool SpinningWheel=>Id is 78 or 79 or 80;
     void Instrument(){
-        var palm=Point("far_hand",60,38);
-        var home=palm+new V(0,159-6*Sin(Time*PI*.5f));
+        var home=OrbHome();
         var tip=Point("near_hand",115);
         var far=Point("far_hand",100,16);
         var focus=Id switch{

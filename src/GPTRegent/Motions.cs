@@ -81,7 +81,7 @@ internal sealed partial class Motions
         sprite.SetMeta("frame",i);
     }
     internal Motions(Node2D layer,Node2D body){
-        Load();LoadAim();this.body=body;
+        Load();LoadAim(layer);this.body=body;
         palm=body.Call("get_skeleton").AsGodotObject().Call("find_bone","orb_anchor").AsGodotObject();
         orb=Sprite("Orrery");action=Sprite("Action");
         layer.AddChild(orb);layer.AddChild(action);action.Hide();

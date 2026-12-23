@@ -7,6 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <NuGetAudit>false</NuGetAudit>
     <DefineConstants Condition="'$(Smoke)'=='true'">$(DefineConstants);COMBAT_TEST</DefineConstants>
+    <DefineConstants Condition="'$(GpuActors)'=='true'">$(DefineConstants);GPU_ACTORS</DefineConstants>
+    <DefineConstants Condition="'$(GpuFxCache)'=='true'">$(DefineConstants);GPU_FX_CACHE</DefineConstants>
     <TheoraC Condition="'$(Workshop)'=='true'">true</TheoraC>
     <DefineConstants Condition="'$(Workshop)'=='true'">$(DefineConstants);WORKSHOP</DefineConstants>
     <FfmpegA Condition="'$(FfmpegA)'=='' and '$(Av1Preset)'=='' and '$(TheoraC)'!='true'">true</FfmpegA>
@@ -29,6 +31,7 @@
   </PropertyGroup>
   <Import Project="$(RitsuLibRoot)/RitsuLib.References.props" />
   <ItemGroup>
+    <Compile Condition="'$(GpuActors)'!='true'" Remove="ActorGpu.cs;ActorShader.cs" />
     <EmbeddedResource Include="$(ContactDir)/astra.bin" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Condition="'$(Av1Preset)'=='' and '$(TheoraC)'!='true'" Include="../../.godot/game-build/execution-h264/astra.start.mp4;../../.godot/game-build/execution-h264/astra.loop.mp4" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(LordDataDir)/lord.bin" LogicalName="GPTRegent.Execution.%(Filename)%(Extension)" />
@@ -50,5 +53,6 @@
     <Reference Include="sts2" HintPath="$(GameData)/sts2.dll" Private="false"/>
     <Reference Include="0Harmony" HintPath="$(GameData)/0Harmony.dll" Private="false"/>
     <Compile Include="../../tools/game/CombatTest.cs" Condition="'$(Smoke)'=='true'"/>
+    <Compile Include="../../tools/game/CombatPerf.cs" Condition="'$(Smoke)'=='true'"/>
   </ItemGroup>
 </Project>
