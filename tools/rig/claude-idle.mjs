@@ -3,7 +3,7 @@ import * as S from '../../.godot/rig-analysis/node_modules/@esotericsoftware/spi
 import {renderer} from './raster.mjs';
 // Local comparison only. Keep all third-party textures outside the asset tree.
 export async function claude(C,loadImage,tmp){
- const dir='references/claude-assets/ClaudeFool/.godot/imported/';
+ const dir='../sts-2-fool-claude-skin-references/claude-assets/ClaudeFool/.godot/imported/';
  const read=ext=>fs.readFileSync(dir+fs.readdirSync(dir).find(n=>n.startsWith('fool.')&&n.endsWith(ext)));
  const atlas=new S.TextureAtlas(JSON.parse(read('.spatlas')).atlas_data);
  const data=new S.SkeletonBinary(new S.AtlasAttachmentLoader(atlas)).readSkeletonData(new Uint8Array(read('.spskel')));

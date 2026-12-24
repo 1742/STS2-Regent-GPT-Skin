@@ -6,6 +6,12 @@
 
 研究对象为米浴发布的 [Claude 大小姐 · 愚者全替换皮肤](https://steamcommunity.com/sharedfiles/filedetails/?id=3841341540)。本文对应本地 **0.9.9.3** 快照。工坊介绍称其为 1.0 第二个测试版，主要在游戏 0.114.0 公测版制作。清单最低版本 0.113.0。不能由此推断 GPT 项目或其他游戏版本的兼容性。
 
+## 本机目录
+
+将 [反编译资料](../../../sts-2-fool-claude-skin-references/) 与储君项目放在同一父目录。本机路径为 `F:\Programs\sts-2-fool-claude-skin-references`。其中 `claude-original/` 保存原始包，`claude-assets/` 保存解包资源，`claude-source/` 保存反编译的 C# 工程。三项目录共 1,114 个文件，迁移前后逐文件 SHA-256 一致。
+
+从储君项目根目录运行 `node tools/inspect-rigs.mjs` 或 `node tools/game/select-study.mjs`，脚本按相对路径读取同级目录。实机截图、表情总览和对照研究仍在项目内的 [references](../../references/)。外部资料仅供本机研究，需独立备份，不随工程快照或发布包分发。
+
 ## 悬停特写
 
 本地 0.9.9.3 场景脚本与原图核对，未实机复测。[本地缩略总览](../../references/claude-expressions.jpg)仅供研究。cutin 实有 16 张脸，另有独立雏菊。
@@ -32,7 +38,7 @@
 
 ## 样本分包
 
-[原始包](../../references/claude-original/)各有同名 JSON、PCK 和缩略图。仅主包有 DLL。清单声明不影响玩法，无硬性前置依赖。
+[原始包](../../../sts-2-fool-claude-skin-references/claude-original/)各有同名 JSON、PCK 和缩略图。仅主包有 DLL。清单声明不影响玩法，无硬性前置依赖。
 
 | 包 | PCK 约 MiB | 职责 |
 |---|---:|---|
@@ -47,7 +53,7 @@
 
 ## 场景和脚本
 
-[战斗场景 fool.tscn](../../references/claude-assets/ClaudeFool/scenes/creature_visuals/fool.tscn) 是最重要的入口。它含 12 段内嵌 GDScript。只搜独立 GD 文件会漏掉大部分逻辑。下表是当前快照的脚本起始行，换版本后可重新搜 `script/source`。
+[战斗场景 fool.tscn](../../../sts-2-fool-claude-skin-references/claude-assets/ClaudeFool/scenes/creature_visuals/fool.tscn) 是最重要的入口。它含 12 段内嵌 GDScript。只搜独立 GD 文件会漏掉大部分逻辑。下表是当前快照的脚本起始行，换版本后可重新搜 `script/source`。
 
 | 行 | 职责 |
 |---:|---|
@@ -61,9 +67,9 @@
 | 18821、18938 | 战斗界面动态与替换 |
 | 19289、19540 | 开发测试辅助、皮肤切换器适配 |
 
-[公共脚本 core.gd](../../references/claude-assets/ClaudeFool/claude_fool/core.gd) 管理纹理、Shader、日志、设置和音效。场景还需要游戏提供的节点、脚本和资源，解包目录本身不能视作可直接运行的完整工程。
+[公共脚本 core.gd](../../../sts-2-fool-claude-skin-references/claude-assets/ClaudeFool/claude_fool/core.gd) 管理纹理、Shader、日志、设置和音效。场景还需要游戏提供的节点、脚本和资源，解包目录本身不能视作可直接运行的完整工程。
 
-[C# 入口 Mod.cs](../../references/claude-source/ClaudeFool/ClaudeFool/Mod.cs) 在主线程初始化各模块。反编译工程指向 .NET 9、GodotSharp、sts2 和 Harmony。主要职责如下。
+[C# 入口 Mod.cs](../../../sts-2-fool-claude-skin-references/claude-source/ClaudeFool/ClaudeFool/Mod.cs) 在主线程初始化各模块。反编译工程指向 .NET 9、GodotSharp、sts2 和 Harmony。主要职责如下。
 
 - `Settings / Schema / Bridges` 负责选项、配置与可选 RitsuLib、BaseLib 集成。无框架时使用 JSON。
 - `Looks / Frames / Tarot / Text` 处理外观版本、卡框、卡图和文本。
@@ -81,13 +87,13 @@
 
 ## 素材组织和美术经验
 
-[主资源目录](../../references/claude-assets/ClaudeFool/claude_fool/) 中，`act/` 有四组 PNG 与 JSON 特效图集，`cutin/` 有 16 张表情及装饰，`hover/` 存悬停插画，`tarot/` 有 12 位 AI 角色，`sfx/` 有 17 个 WAV。另有选人、商店、能量球、水墨等目录。Icons 包的演出目录还含 OGV 和分层图。
+[主资源目录](../../../sts-2-fool-claude-skin-references/claude-assets/ClaudeFool/claude_fool/) 中，`act/` 有四组 PNG 与 JSON 特效图集，`cutin/` 有 16 张表情及装饰，`hover/` 存悬停插画，`tarot/` 有 12 位 AI 角色，`sfx/` 有 17 个 WAV。另有选人、商店、能量球、水墨等目录。Icons 包的演出目录还含 OGV 和分层图。
 
 Claude 以橘发、奶油白礼服、雏菊、放射星芒和书页贯穿各尺寸。战斗图以轮廓和色块为主，近景表情、卡图和结算海报承担细节。制作龙娘时，小尺寸先检查长角和衣摆的轮廓，近景再看星图、眼神与版画纹理。
 
 ## 工具证据的边界
 
-**是否直接绘制 SVG。** 本地解包资产未找到 SVG 源稿。[战斗场景](../../references/claude-assets/ClaudeFool/scenes/creature_visuals/fool.tscn)第 1194 行注释提到单独绘制的前臂、手和 art/body_v4，第 5154 行说明 build_act_atlas.py 将素材排入图集。排图不能证明单件的绘图方法。工坊致谢说明平涂参考来源及部分立绘使用 AI，未指明战斗主体的具体流程。SVG、代码绘制位图、手绘色块或多种方式结合均有可能。
+**是否直接绘制 SVG。** 本地解包资产未找到 SVG 源稿。[战斗场景](../../../sts-2-fool-claude-skin-references/claude-assets/ClaudeFool/scenes/creature_visuals/fool.tscn)第 1194 行注释提到单独绘制的前臂、手和 art/body_v4，第 5154 行说明 build_act_atlas.py 将素材排入图集。排图不能证明单件的绘图方法。工坊致谢说明平涂参考来源及部分立绘使用 AI，未指明战斗主体的具体流程。SVG、代码绘制位图、手绘色块或多种方式结合均有可能。
 
 - **已见文件**。GDRE 导出日志识别主包 Godot 4.5.1。骨骼头为 Spine 4.2.43。可见场景、Shader、图集、脚本和 C# 程序集。GDRE 是本地解包工具。
 - **注释线索**。`build_hybrid_rig.py`、`holy_cards.py`、`card_warp.py`、`cutin_art.py`、`build_hover.py`、`fool_options.py` 等名称支持作者用 Python 辅助生产的判断。原始工具未随包提供。

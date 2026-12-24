@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {TextureAtlas,AtlasAttachmentLoader,SkeletonBinary} from '../.godot/rig-analysis/node_modules/@esotericsoftware/spine-core/dist/index.js';
-const dir='references/claude-assets/ClaudeFool/.godot/imported/',game='references/game-assets/animations/characters/regent/';
+const dir='../sts-2-fool-claude-skin-references/claude-assets/ClaudeFool/.godot/imported/',game='references/game-assets/animations/characters/regent/';
 const find=ext=>dir+fs.readdirSync(dir).find(x=>x.startsWith('fool.')&&x.endsWith(ext));
 const read=fs.readFileSync;
 function weights(a,data){

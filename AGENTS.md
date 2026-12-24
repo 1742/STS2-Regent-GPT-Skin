@@ -4,7 +4,7 @@
 
 ## 工程边界
 
-- 目标是《杀戮尖塔 2》的储君 Regent，纯外观 Mod，保留原版玩法和结算。Claude 愚者皮肤仅供研究，游戏接口不同。外部作品留在本机 references/，不得混入发布包。
+- 目标是《杀戮尖塔 2》的储君 Regent，纯外观 Mod，保留原版玩法和结算。Claude 愚者皮肤仅供研究，游戏接口不同。Claude 原始包、解包资源与反编译代码存放在同级目录 `../sts-2-fool-claude-skin-references/`。其他外部参考留在本机 references/，不得混入发布包。
 - 普通包 0.2.76，回退包 0.2.71，工坊使用 0.2.76 四包（Lord v334，按 docs/development/game.md 使用内置 Theora 和 PCK 脚本）。发布文件在 dist/，旧包在 backups/releases/，整理前快照在 backups/projects/0.2.67/。不要用测试包覆盖发布包。真实联机、右侧站位和玩家试玩仍有待核验项。
 - 先用 tools/inventory/check.py 核对清单。资产、参考、依赖和备份有大量 Git 忽略项。不能按最大版本号、Git 状态或目录名判断文件可删。先迁移依赖并验证独立重建、复剪与实机表现，再退役旧素材。
 - 构建入口 [build.ps1](tools/game/build.ps1)。默认使用支持 Zstd 的 Node.js 打包。BC7 动作图集逐页压缩，特效按段压缩并按需创建纹理，特效缓存预算 64 MiB。本机 Godot 4.5.1 Mono 在 `F:\Godot_v4.5.1-stable_mono_win64`。保留 .godot/rig-analysis 和 .godot/lord/py 中的制作依赖。测试使用隔离副本和离线档 40004。

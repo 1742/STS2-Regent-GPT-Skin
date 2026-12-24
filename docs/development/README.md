@@ -43,6 +43,6 @@
 
 ## 本机参考边界
 
-Claude 愚者皮肤的[原始包](../../references/claude-original/)、[资源](../../references/claude-assets/)和[代码](../../references/claude-source/)用于研究。和储君的接口不同，不能照搬绑定。参考仅留本机，不能混进导出、公开演示或发布包。
+Claude 愚者皮肤的[原始包](../../../sts-2-fool-claude-skin-references/claude-original/)、[资源](../../../sts-2-fool-claude-skin-references/claude-assets/)和[代码](../../../sts-2-fool-claude-skin-references/claude-source/)用于研究。和储君的接口不同，不能照搬绑定。参考仅留本机，不能混进导出、公开演示或发布包。
 
 如需核对骨骼与插槽，在根目录运行 `node tools/inspect-rigs.mjs`，打开本机的 [骨架研究页](../../design/character/rig-study.html)。选人参考用 `node tools/game/select-study.mjs`，输出到 `references/select-study/`。研究页和外部样本需在本机单独保管。

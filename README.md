@@ -130,7 +130,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 | 悬停 | [表情与日常](docs/expressions/README.md) · [预览](design/expressions/index.html) | [悬停图组](tools/inventory/ui.json) |
 | 处决 | [导演与画风](docs/execution/README.md) · [放映室](design/execution/index.html) · [Astra 复剪](docs/execution/astra-rebuild.md) · [Lord 复剪](docs/execution/lord-rebuild.md) | [Astra](tools/inventory/astra.json) · [Lord](tools/inventory/lord-cut.json) |
 | 游戏文本 | [角色、事件与界面用语](docs/localization/README.md) · [先古之民](docs/localization/ancients.md) | [中英文文本表](src/GPTRegentText/localization/) |
-| 开发与发布 | [制作流程与目录](docs/development/README.md) · [游戏接入与回归](docs/development/game.md) · [参考样本](docs/development/claude.md) · [发布展示](发布展示/) | [工程与发布素材](tools/inventory/project.json) |
+| 开发与发布 | [制作流程与目录](docs/development/README.md) · [游戏接入与回归](docs/development/game.md) · [Claude 研究笔记](docs/development/claude.md) · [本机反编译资料](../sts-2-fool-claude-skin-references/) · [发布展示](发布展示/) | [工程与发布素材](tools/inventory/project.json) |
 
 ## 制作与参考
 

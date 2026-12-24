@@ -2,7 +2,7 @@
 
 [工程目录](README.md) · [资产恢复](assets.md) · [逐文件迁移表](../../backups/maintenance/references-20261222/moves.csv)
 
-按画面和用途归类。原版、其他作品及同屏对照留在本机 `references/`，不进入发布包。单独展示本 Mod 的实机截图和视频放在 `design/`，原图和制作输入放在 `assets/`。`studies/` 下是历史试作，当前选版以 [inventory](../../tools/inventory/) 为准。
+[Claude 愚者皮肤](claude.md)的原始包、解包资源和反编译代码单独保存在同级目录 [地方法](../../../sts-2-fool-claude-skin-references/)，需单独备份。实机截图、拆帧和动作对照仍在本项目。其余参考按画面和用途归类。原版、其他作品及同屏对照留在本机 `references/`，不进入发布包。单独展示本 Mod 的实机截图和视频放在 `design/`，原图和制作输入放在 `assets/`。`studies/` 下是历史试作，当前选版以 [inventory](../../tools/inventory/) 为准。
 
 ## 2026-12-22 整理结果
 

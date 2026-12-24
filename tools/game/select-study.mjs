@@ -9,7 +9,7 @@ const {GIFEncoder,quantize,applyPalette}=require(deps+'gifenc');
 const out='references/select-study/';
 fs.mkdirSync(out,{recursive:true});
 for(const claude of [false,true]){
- const name=claude?'claude':'regent',base=claude?'references/claude-assets/ClaudeFool/claude_fool/select/claude_select':'references/game-assets/animations/character_select/regent/characterselect_regent';
+ const name=claude?'claude':'regent',base=claude?'../sts-2-fool-claude-skin-references/claude-assets/ClaudeFool/claude_fool/select/claude_select':'references/game-assets/animations/character_select/regent/characterselect_regent';
  const read=e=>fs.readFileSync(base+e);
  const atlas=new S.TextureAtlas(claude?JSON.parse(read('.spatlas')).atlas_data:read('.atlas').toString());
  const d=new S.SkeletonBinary(new S.AtlasAttachmentLoader(atlas)).readSkeletonData(new Uint8Array(read(claude?'.spskel':'.skel')));
