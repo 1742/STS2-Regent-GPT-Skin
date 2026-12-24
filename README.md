@@ -6,6 +6,10 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
+## 0.2.78 工坊选人界面更新
+
+Astra 和 Lord 共用铜橙底的 [Astra 探头头像](assets/select/portrait/v003/source/astra.png)。简中和英文简介支持滚动，遗物说明保留在面板内。2026-12-24 已上传至[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，[四包校验](build/workshop-078-portrait/SHA256SUMS.txt)。普通安装包未变。
+
 ## 工程备份
 
 在项目根目录用项目 Python 执行 `tools/inventory/check.py --record`，校验并保存当前清单。0.2.67 至 0.2.78 的工程快照共用 `backups/projects/objects/`，旧清单保存在各版本的 `snapshots/`。0.2.67 原始分卷已移除，清单内的 2,987 个文件已验证可恢复。版本范围和恢复命令见[恢复手册](docs/development/assets.md#从备份恢复)。

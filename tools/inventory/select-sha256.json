@@ -9,7 +9,7 @@
   "gpt_regent/select/skirt_left.png": "384617bcbc03817f378034ddb2a3d88b3c9e16ed986a4d3b861d9e60fb334152",
   "gpt_regent/select/skirt_right.png": "c763bc2bde1c426c3eac48f4201666bb97f985e1f4d63752d8f6e93d7610cf85",
   "gpt_regent/select/tail.png": "58fed314a3792fbb2f71a95c750ff0d2950dbc6d6c7f4d19656c19c26f360bfd",
-  "images/packed/character_select/char_select_regent.png": "8f920ad91a5ae43107115f6568ba706ebb5b6c0164e135b05451e8cea26e57d8",
-  "images/packed/character_select/char_select_regent_locked.png": "7cdf88c846f7778003fd2f6113b1e3e0babfe04afafa3dd161433a7db6da01e2",
+  "images/packed/character_select/char_select_regent.png": "c3c11f4824e2c66255daad7181d61bde54ed34f0c66e8671da3d948a7c7ccb3a",
+  "images/packed/character_select/char_select_regent_locked.png": "b0c2cd53eb39281f34c92ac142d39b099563b98415a4c8bfd546a983344629f8",
   "scenes/screens/char_select/char_select_bg_regent.tscn": "34782917ad0e3475dd079b137d52755ad7774e3a6a3129f7a61c64f8790fe97c"
 }

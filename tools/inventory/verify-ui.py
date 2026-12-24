@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RECIPE = json.loads((HERE / 'ui.json').read_text(encoding='utf8'))
 SELECT = json.loads((HERE / 'select-sha256.json').read_text(encoding='utf8'))
-OUT = ('assets/select/portrait/v002/source/copper-source.png',)
+OUT = ('assets/select/portrait/v002/source/copper-source.png', 'assets/select/portrait/v002/export/copper.png')
 STATIC = ('assets/select/lord/v014/export/background.png',
           'assets/select/lord/v014/export/sanctuary.gdshader',
           'assets/select/astra/', 'assets/ui/map-avatar/')
@@ -47,7 +47,8 @@ def verify(work):
     expected = stage(work)
     for name in ('select-portrait.cjs', 'select-parts.cjs', 'counters.mjs',
                  'card-costs.mjs', 'inline.mjs', 'piles.mjs'):
-        subprocess.run(['node', 'tools/game/' + name], cwd=work, check=True)
+        args = ['--legacy'] if name == 'select-portrait.cjs' else []
+        subprocess.run(['node', 'tools/game/' + name, *args], cwd=work, check=True)
     subprocess.run(['pwsh', '-NoProfile', '-File', 'tools/game/hp-frames.ps1'], cwd=work, check=True)
     subprocess.run(['node', 'tools/game/a2.cjs'], cwd=work, check=True)
     subprocess.run(['node', 'tools/game/quota.cjs'], cwd=work, check=True)

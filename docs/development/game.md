@@ -2,7 +2,7 @@
 
 [制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../src/GPTRegent/) · [测试入口](../../tools/game/CombatTest.cs)
 
-当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.78 分层视差优化版](../../build/workshop-078-compact/SHA256SUMS.txt)，包含默认关闭的多人提前处决。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
+当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.78 选人头像和简介滚动更新](../../build/workshop-078-portrait/SHA256SUMS.txt)，包含默认关闭的多人提前处决。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
 
 ## 运行入口
 
@@ -37,6 +37,12 @@
 [build.ps1](../../tools/game/build.ps1) 输出四个并列目录。工坊准备目录应只包含这四个目录，不能包含测试探针、第三方 Mod、参考作品或工作区。不要上传本地测试版。各包有独立清单、DLL、PCK 和 512×512 的 `mod_image.png`。游戏详情页通过 `res://<Mod ID>/mod_image.png` 读取导入资源，目录另附原 PNG。切换器隔离未选中的人物或卡面包时，对应图标资源路径可能暂时不可用。
 
 普通构建后用项目 Python 执行 `tools/game/bundle.py .godot/game-build/skin build/local-four`，输出路径必须是新目录。生成四个单包、一个合集和 SHA256SUMS.txt，按白名单收集文件并验证 ZIP。不要对外分发带 COMBAT_TEST 的测试构建。跑 smoke 时先在隔离副本启用待测扩展，smoke 脚本只接管主包。界面开关测试需要同版 UI、RitsuLib，语言测试需要文本包。
+
+### 工坊更新与中英文文案
+
+2026-12-24 使用 [上传配置](../../build/workshop-078-portrait/workshop.json) 更新原条目 3854309228，Steam 返回 ManifestID 6202781215268485609。相较[上一版](../../build/workshop-078-compact/SHA256SUMS.txt)仅更换 GPTRegent.pck 与 GPTRegentText.dll。四包同属一个条目，共用一张 image.png 和一份 mod_id.txt。
+
+仅更新内容时，workshop.json 只填双语 changeNote 和原 visibility，省略 title 与 description。上传后分别检查[英文](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228&l=english)和[简中](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228&l=schinese)。[Steamworks 语言规则](https://partner.steamgames.com/doc/api/ISteamUGC#SetItemUpdateLanguage)规定未指定语言时标题与简介默认写入英文。四个 Mod 目录中的 JSON 仍保留各自的游戏内名称与简介。
 
 ### 0.2.76 工坊构建
 

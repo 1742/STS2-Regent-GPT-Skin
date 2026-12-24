@@ -40,10 +40,13 @@
     {
       "id": "select.portrait",
       "build": [
-        "assets/select/portrait/v002/export/copper.png",
-        "assets/select/portrait/v002/source/portrait.png"
+        "assets/select/portrait/v003/export/char_select_regent.png",
+        "assets/select/portrait/v003/export/char_select_regent_locked.png"
       ],
       "source": [
+        "assets/select/portrait/v003/source/astra.png",
+        "assets/select/portrait/v002/export/copper.png",
+        "assets/select/portrait/v002/source/portrait.png",
         "assets/select/portrait/v002/source/palette.png",
         "assets/select/portrait/v002/source/copper-source.png"
       ],
@@ -51,7 +54,7 @@
         "tools/game/select-portrait.cjs"
       ],
       "preview": [],
-      "note": "铜橙头像与锁定轮廓共用 v001 A 的绿底原图。"
+      "note": "v003 使用铜橙底 Astra 探头头像与同源锁定剪影，保留 v002 铜橙原图与导出。"
     },
     {
       "id": "select.shared",

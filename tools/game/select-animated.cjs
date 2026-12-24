@@ -43,18 +43,9 @@ async function main(project){
    'anchor_right = 1','anchor_bottom = 1','offset_left = -512','offset_top = -256',
    'offset_right = 512','offset_bottom = 256','mouse_filter = 2'];
  fs.writeFileSync(path.join(scenes,'char_select_bg_regent.tscn'),scene.join('\n'));
- fs.copyFileSync(design+'/portrait/v002/export/copper.png',path.join(icons,'char_select_regent.png'));
- // The original green plate provides a clean silhouette, including gaps in the hair.
- const a=await loadImage(design+'/portrait/v002/source/portrait.png');
- const g=createCanvas(a.width,a.height).getContext('2d');g.drawImage(a,0,0);
- const im=g.getImageData(0,0,a.width,a.height),p=im.data;
- for(let i=0;i<p.length;i+=4){
-   const k=Math.max(0,Math.min(1,(Math.min(p[i+1],p[i+2])-p[i]-4)/74));
-   p[i]=p[i+1]=p[i+2]=Math.round(58*k);
+ for(const suffix of ['', '_locked']){
+   const name='char_select_regent'+suffix+'.png';
+   fs.copyFileSync(design+'/portrait/v003/export/'+name,path.join(icons,name));
  }
- g.putImageData(im,0,0);
- const h=createCanvas(132,195).getContext('2d');h.imageSmoothingQuality='high';
- h.drawImage(g.canvas,0,0,132,195);h.strokeStyle='#ffffff30';h.lineWidth=2;h.strokeRect(1,1,130,193);
- fs.writeFileSync(path.join(icons,'char_select_regent_locked.png'),h.canvas.toBuffer('image/png'));
 }
 main(process.argv[2]).catch(e=>{console.error(e);process.exitCode=1});
