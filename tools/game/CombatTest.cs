@@ -267,7 +267,9 @@ internal static class CombatTest
                 GD.Print("[test] fake merchant passed");
                 NGame.Instance.Quit();return;
             }
-            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_RESET")=="1"){
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_RESET") is "1" or "stock"){
+                bool custom=System.Environment.GetEnvironmentVariable("GPT_REGENT_RESET")=="1";
+                if(settingsMode=="visuals")Switch(SkinSettings.RestButton,custom);
                 await CreatureCmd.SetCurrentHp(player.Creature,30);
                 await RunManager.Instance.EnterRoomDebug(RoomType.RestSite);
                 await Wait(2);NModalContainer.Instance?.Clear();await Wait(.7);
@@ -281,7 +283,8 @@ internal static class CombatTest
                         var icon=button.GetNode<TextureRect>("%Icon");
                         var title=button.GetNode<Label>("%Label").Text;
                         GD.Print("[test] reset ",lang," ",title," ",icon.Texture?.ResourceName," ",icon.Size);
-                        if(icon.Texture?.ResourceName!="reset-"+lang || title!=(lang=="zhs"?"重置":"Reset"))
+                        if(custom ? icon.Texture?.ResourceName!="reset-"+lang || title!=(lang=="zhs"?"重置":"Reset")
+                                  : icon.Texture?.ResourceName.StartsWith("reset-")==true || title is "重置" or "Reset")
                             throw new Exception("Wrong reset locale");
                     }
                 }finally{loc.SetLanguage(previous);}

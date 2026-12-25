@@ -428,6 +428,17 @@
       "notes": "v003 使用原画和结徽导出四张手势。v004 是独立手绘成品，须保留四张透明图。"
     },
     {
+      "id": "character.astra-study-04",
+      "build": [],
+      "source": [
+        "assets/character/astra/battle/studies/design-04/astra.png",
+        "docs/character/astra-04-prompt.txt"
+      ],
+      "tools": [],
+      "preview": [],
+      "notes": "保留 Astra 设定图第 04 稿，仅作静态参考。"
+    },
+    {
       "id": "character.current",
       "build": [
         "assets/character/astra/battle/style-c/source/idle.png",

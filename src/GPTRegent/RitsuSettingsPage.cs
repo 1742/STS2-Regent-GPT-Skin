@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Localization;
-using STS2RitsuLib;
 using STS2RitsuLib.Settings;
 using STS2RitsuLib.Utils.Persistence;
 
@@ -22,7 +21,7 @@ internal static class RitsuSettingsPage
                     .Concat(page.Sections.Select(s=>s.Title?.Resolve()))
                     .Concat(entries.SelectMany(e=>new[]{e.Label?.Resolve(),e.Description?.Resolve()}))
                     .Concat(choices.Options.Select(o=>o.Label.Resolve())).ToArray();
-                if(labels.Length!=22 || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
+                if(labels.Length!=2+page.Sections.Count()+2*entries.Length+choices.Options.Count() || labels.Any(s=>string.IsNullOrWhiteSpace(s) || (lang=="zhs")!=s.Any(c=>c>='一' && c<='鿿')))
                     throw new InvalidOperationException("Incomplete settings localization: "+lang);
                 Godot.GD.Print("[test] ",lang," ",string.Join(" | ",labels));
             }
@@ -43,10 +42,8 @@ internal static class RitsuSettingsPage
             throw new InvalidOperationException("Execution settings did not persist");
     }
     public static void Exercise(string key,bool value){
-        bool ui=key is "cardFrames" or "combatHud";
-        var page=ModSettingsRegistry.GetPages().Single(p=>p.ModId==(ui?"GPTRegentUI":"GPTRegent"));
-        var toggles=page.Sections.SelectMany(s=>s.Entries).OfType<ToggleModSettingsEntryDefinition>().ToArray();
-        if(toggles.Length!=(ui?2:SkinSettings.Keys.Length+2))throw new InvalidOperationException("Unexpected switch count");
+        var page=ModSettingsRegistry.GetPages().Single(p=>p.ModId.StartsWith("GPTRegent",StringComparison.Ordinal));
+        var toggles=page.Sections.SelectMany(s=>s.Entries).OfType<ToggleModSettingsEntryDefinition>();
         var binding=toggles.Single(t=>t.Id==key).Binding;
         binding.Write(value);
         binding.Save();
@@ -54,73 +51,73 @@ internal static class RitsuSettingsPage
     }
 #endif
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void Register(string[] keys, Func<string,bool> read, Action<string,bool> write, Action save)
+    public static void Append(object builder,string[] keys, Func<string,bool> read, Action<string,bool> write, Action save)
     {
         const string id="GPTRegent";
         static ModSettingsText Text(string zh,string en) =>
             ModSettingsText.DynamicFullRefreshOnly(()=>LocManager.Instance?.Language is "zhs" or "zht" ? zh : en);
 
-        var title=Text("GPT 储君美化","GPT Regent Cosmetics");
-        RitsuLibFramework.RegisterModSettings(id,page=>{
-            page.WithTitle(title).WithModDisplayName(title)
-                .WithDescription(Text("调整悬停插画、战斗特效和处决动画。","Customize hover illustrations, combat effects and finishers."));
-            page.AddSection("visuals",section=>{
-                section.WithTitle(Text("外观","Appearance"));
-                void Toggle(string key,ModSettingsText label,ModSettingsText description){
-                    var binding=ModSettingsBindings.Callback(id,key,()=>read(key),v=>write(key,v),save,SaveScope.Global);
-                    section.AddToggle(key,label,binding,description);
+        var page=(ModSettingsPageBuilder)builder;
+        page.AddSection("visuals",section=>{
+            section.WithTitle(Text("外观","Appearance"));
+            void Toggle(string key,ModSettingsText label,ModSettingsText description){
+                var binding=ModSettingsBindings.Callback(id,key,()=>read(key),v=>write(key,v),save,SaveScope.Global);
+                section.AddToggle(key,label,binding,description);
+            }
+            foreach(var key in keys){
+                switch(key){
+                    case "combatHover":
+                        Toggle(key,Text("战斗悬停表情","Combat hover expressions"),
+                            Text("指向储君或对应手牌时显示插画。","Show an illustration when hovering over the Regent or a supported card in hand."));
+                        break;
+                    case "roomHover":
+                        Toggle(key,Text("商店与篝火悬停插画","Shop and rest site hover art"),
+                            Text("指向房间里的储君时显示插画。","Show an illustration when hovering over the Regent at a shop or rest site."));
+                        break;
+                    case SkinSettings.RestButton:
+                        Toggle(key,Text("替换篝火休息按钮","Replace rest site button"),
+                            Text("下次进入篝火时，将休息按钮换成「重置」，回血效果不变。","Replace Rest with Reset at the next rest site. Healing stays the same."));
+                        break;
+                    case "battleEffects":
+                        Toggle(key,Text("自定义战斗特效","Custom combat effects"),
+                            Text("下一场战斗生效。关闭后使用原版特效，保留龙娘的出牌动作。","Applies from the next combat. Turn off to use the original effects and keep the skin’s card-play animations."));
+                        break;
                 }
-                foreach(var key in keys){
-                    switch(key){
-                        case "combatHover":
-                            Toggle(key,Text("战斗悬停表情","Combat hover expressions"),
-                                Text("指向储君或对应手牌时显示插画。","Show an illustration when hovering over the Regent or a supported card in hand."));
-                            break;
-                        case "roomHover":
-                            Toggle(key,Text("商店与篝火悬停插画","Shop and rest site hover art"),
-                                Text("指向房间里的储君时显示插画。","Show an illustration when hovering over the Regent at a shop or rest site."));
-                            break;
-                        case "battleEffects":
-                            Toggle(key,Text("自定义战斗特效","Custom combat effects"),
-                                Text("下一场战斗生效。关闭后使用原版特效，保留龙娘的出牌动作。","Applies from the next combat. Turn off to use the original effects and keep the skin’s card-play animations."));
-                            break;
-                    }
-                }
-            });
-            page.AddSection("execution",section=>{
-                section.WithTitle(Text("处决动画","Finishers"));
-                section.AddToggle(SkinSettings.SoloExecution,Text("单人处决","Solo finishers"),
-                    ModSettingsBindings.Callback(id,SkinSettings.SoloExecution,()=>SkinSettings.SoloEnabled,
-                        v=>write(SkinSettings.SoloExecution,v),save,SaveScope.Global),
-                    Text("单人战斗中播放处决动画。","Play finishers in solo combat."));
-                section.AddToggle(SkinSettings.CoopExecution,Text("多人处决（仅本机）","Multiplayer finishers (local only)"),
-                    ModSettingsBindings.Callback(id,SkinSettings.CoopExecution,()=>SkinSettings.CoopEnabled,
-                        v=>write(SkinSettings.CoopExecution,v),save,SaveScope.Global),
-                    Text("轮到你的攻击结算时，预计能结束战斗就直接播放处决。仅自己可见，点击或按 Esc 跳过。",
-                        "Replace your attack animation locally when it is expected to win combat. Click or press Esc to skip."));
-                var mode=ModSettingsBindings.Callback(id,SkinSettings.ExecutionMode,
-                    ()=>SkinSettings.Animation,v=>SkinSettings.Animation=v,save,SaveScope.Global);
-                section.AddChoice(SkinSettings.ExecutionMode,Text("动画选择","Animation"),mode,
-                    new ModSettingsChoiceOption<string>[]{
-                        new(SkinSettings.Never,Text("从不","Never")),
-                        new(SkinSettings.ByCard,Text("跟随外观","Match outfit")),
-                        new(SkinSettings.Eclipse,Text("执月遮幕","Lunar Veil")),
-                        new(SkinSettings.Daybreak,Text("碎星开天","Daybreak"))
-                    },!FilmQueue.SupportedPlatform
-                        ? Text("处决仅支持 Windows x64。当前平台已自动停用处决，保留你的选择。",
-                            "Finishers require Windows x64. They are disabled on this platform. Your selection is preserved.")
-                        : !FilmQueue.Available
-                        ? Text("H.264 解码失败，处决已停用。重启游戏后重试。",
-                            "H.264 decoding failed. Finishers are disabled until restart.")
-                        : Text("开启战斗特效后，手动打出攻击牌结束战斗时触发。跟随外观时，Astra 使用「执月遮幕」，Lord 使用「碎星开天」。",
-                            "Requires combat effects and a manually played lethal attack. Match outfit uses Lunar Veil for Astra and Daybreak for Lord."));
-                var minimum=ModSettingsBindings.Callback(id,SkinSettings.ExecutionDamage,
-                    ()=>SkinSettings.MinimumDamage,v=>SkinSettings.MinimumDamage=v,save,SaveScope.Global);
-                section.AddIntSlider(SkinSettings.ExecutionDamage,Text("处决最低伤害","Minimum finisher damage"),
-                    minimum,0,SkinSettings.MaxDamageThreshold,description:Text(
-                        "累计本牌对最后目标的伤害，扣除格挡，含溢出。设为 0 不限伤害。",
-                        "Total damage to the last target after block, including overkill. Set to 0 for no minimum."));
-            });
+            }
+        });
+        page.AddSection("execution",section=>{
+            section.WithTitle(Text("处决动画","Finishers"));
+            section.AddToggle(SkinSettings.SoloExecution,Text("单人处决","Solo finishers"),
+                ModSettingsBindings.Callback(id,SkinSettings.SoloExecution,()=>SkinSettings.SoloEnabled,
+                    v=>write(SkinSettings.SoloExecution,v),save,SaveScope.Global),
+                Text("单人战斗中播放处决动画。","Play finishers in solo combat."));
+            section.AddToggle(SkinSettings.CoopExecution,Text("多人处决（仅本机）","Multiplayer finishers (local only)"),
+                ModSettingsBindings.Callback(id,SkinSettings.CoopExecution,()=>SkinSettings.CoopEnabled,
+                    v=>write(SkinSettings.CoopExecution,v),save,SaveScope.Global),
+                Text("轮到你的攻击结算时，预计能结束战斗就直接播放处决。仅自己可见，点击或按 Esc 跳过。",
+                    "Replace your attack animation locally when it is expected to win combat. Click or press Esc to skip."));
+            var mode=ModSettingsBindings.Callback(id,SkinSettings.ExecutionMode,
+                ()=>SkinSettings.Animation,v=>SkinSettings.Animation=v,save,SaveScope.Global);
+            section.AddChoice(SkinSettings.ExecutionMode,Text("动画选择","Animation"),mode,
+                new ModSettingsChoiceOption<string>[]{
+                    new(SkinSettings.Never,Text("从不","Never")),
+                    new(SkinSettings.ByCard,Text("跟随外观","Match outfit")),
+                    new(SkinSettings.Eclipse,Text("执月遮幕","Lunar Veil")),
+                    new(SkinSettings.Daybreak,Text("碎星开天","Daybreak"))
+                },!FilmQueue.SupportedPlatform
+                    ? Text("处决仅支持 Windows x64。当前平台已自动停用处决，保留你的选择。",
+                        "Finishers require Windows x64. They are disabled on this platform. Your selection is preserved.")
+                    : !FilmQueue.Available
+                    ? Text("H.264 解码失败，处决已停用。重启游戏后重试。",
+                        "H.264 decoding failed. Finishers are disabled until restart.")
+                    : Text("开启战斗特效后，手动打出攻击牌结束战斗时触发。跟随外观时，Astra 使用「执月遮幕」，Lord 使用「碎星开天」。",
+                        "Requires combat effects and a manually played lethal attack. Match outfit uses Lunar Veil for Astra and Daybreak for Lord."));
+            var minimum=ModSettingsBindings.Callback(id,SkinSettings.ExecutionDamage,
+                ()=>SkinSettings.MinimumDamage,v=>SkinSettings.MinimumDamage=v,save,SaveScope.Global);
+            section.AddIntSlider(SkinSettings.ExecutionDamage,Text("处决最低伤害","Minimum finisher damage"),
+                minimum,0,SkinSettings.MaxDamageThreshold,description:Text(
+                    "累计本牌对最后目标的伤害，扣除格挡，含溢出。设为 0 不限伤害。",
+                    "Total damage to the last target after block, including overkill. Set to 0 for no minimum."));
         });
     }
 }

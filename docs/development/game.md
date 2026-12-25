@@ -2,7 +2,7 @@
 
 [制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../src/GPTRegent/) · [测试入口](../../tools/game/CombatTest.cs)
 
-当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.78 选人头像和简介滚动更新](../../build/workshop-078-portrait/SHA256SUMS.txt)，包含默认关闭的多人提前处决。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
+当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.78 顶栏头像和统一设置更新](../../build/workshop-078-unified/SHA256SUMS.txt)，包含默认关闭的多人提前处决。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
 
 ## 运行入口
 
@@ -18,13 +18,14 @@
 
 ## 玩家设置
 
-[SkinSettings](../../src/GPTRegent/SkinSettings.cs) 使用 `user://gpt_regent_settings.json`。RitsuLib 提供可选的「GPT 储君美化」和「GPT 储君界面」设置页。界面设置写入 `user://gpt_regent_ui_settings.json`，首次读取旧设置中的 cardFrames 和 combatHud。构建需要其引用程序集，运行时无库也能使用默认设置。独立测试包可以将设置写到测试输出目录。
+[SkinSettings](../../src/GPTRegent/SkinSettings.cs) 使用 `user://gpt_regent_settings.json`。统一版将已启用的人物、界面、卡面选项合在 RitsuLib「GPT 储君美化」中。按人物、界面、卡面的顺序由首个已初始化的包注册，文本包没有设置项。各包继续独立读写原配置。界面设置写入 `user://gpt_regent_ui_settings.json`，首次读取旧设置中的 cardFrames 和 combatHud。构建需要其引用程序集，运行时无库也能使用默认设置。独立测试包可以将设置写到测试输出目录。
 
 | 选项 | 默认值与生效时机 |
 | --- | --- |
-| 自定义卡面（`cardArt`） | 0.2.74 在主包切换。0.2.75 起在 RitsuLib 的「GPT 储君卡面」切换，重新打开卡牌页面生效。启用 Skin Changer 后由其接管，不显示此页 |
+| 自定义卡面（`cardArt`） | 开启。在「卡面」分组切换，重新打开卡牌页面生效。启用 Skin Changer 后由其接管，隐藏此分组 |
 | 自定义卡牌框（`cardFrames`） | 开启。关闭后，下次加载卡牌时恢复原版牌框和费用角标。卡面插画和正文图标不受影响 |
 | 自定义战斗界面（`combatHud`） | 开启。下一场战斗生效，控制抽牌堆、弃牌堆、消耗堆、能量与星辉计数器和结束回合按钮。关闭后使用原版外观 |
+| 替换篝火休息按钮（`restButton`） | 开启。下次进入篝火显示「重置 / Reset」，关闭后沿用原版图标和文字。均由原版结算回血 |
 | 战斗悬停、房间悬停 | 均开启，切换时刷新当前悬停 |
 | 战斗特效 | 开启，进入下一场战斗时读取 |
 | 单人处决 | 跟随外观，兼容已保存的 `byCard`。可固定任一演出或关闭 |
@@ -39,6 +40,8 @@
 普通构建后用项目 Python 执行 `tools/game/bundle.py .godot/game-build/skin build/local-four`，输出路径必须是新目录。生成四个单包、一个合集和 SHA256SUMS.txt，按白名单收集文件并验证 ZIP。不要对外分发带 COMBAT_TEST 的测试构建。跑 smoke 时先在隔离副本启用待测扩展，smoke 脚本只接管主包。界面开关测试需要同版 UI、RitsuLib，语言测试需要文本包。
 
 ### 工坊更新与中英文文案
+
+2026-12-25 [统一设置版](../../build/workshop-078-unified/workshop.json) 已上传至 3854309228，ManifestID 8747381687595015987。正式构建保留 `-p:GpuActors=true -p:GpuFxCache=true -p:Smoke=false`。本机四包与上传目录一致，仅人物 PCK 和人物、界面、卡面三个 DLL 有变动。Steam 客户端查询的简中、英文名称与简介均与上传前一致。
 
 2026-12-24 使用 [上传配置](../../build/workshop-078-portrait/workshop.json) 更新原条目 3854309228，Steam 返回 ManifestID 6202781215268485609。相较[上一版](../../build/workshop-078-compact/SHA256SUMS.txt)仅更换 GPTRegent.pck 与 GPTRegentText.dll。四包同属一个条目，共用一张 image.png 和一份 mod_id.txt。
 
@@ -97,7 +100,7 @@
 卡面按 [95 张选版](../cards/catalog.md) 导出 190 张 WebP。每个游戏 ID 对应一大一小两张。调整构图时用 [export.py](../../tools/cards/export.py) 导出，再从 [套框画廊](../../design/cards/index.html) 检查标题遮挡，两张先古牌使用单独的竖幅处理。费用角标、计数器和牌堆图片嵌入 GPTRegentUI.dll，正文图标由 [pack.gd](../../tools/game/pack.gd) 连同导入映射写入 GPTRegentUI.pck。
 
 - 实机核对图鉴、奖励选牌、手牌和详情页。覆盖普通费用、双费用、星辉 X 费，确认正文能量和星辉图标在战斗外也可见。
-- 顶栏头像用 C，地图标记用 B。计数器为六瓣星环，费用角标为 Sol 和 Luna。结束回合按钮表现日落月升，消耗堆漩涡顺时针 18 秒一圈。
+- 顶栏头像由 `node tools/game/select-portrait.cjs` 从选人 v003 原图同步导出，地图标记用 B。计数器为六瓣星环，费用角标为 Sol 和 Luna。结束回合按钮表现日落月升，消耗堆漩涡顺时针 18 秒一圈。
 - 人物血量使用四档分段额度表情。储君篝火回血选项使用亮绿切角卡面，中文显示「重置」，英文显示 Reset。离线测试设置 GPT_REGENT_RESET=1 检查按钮切换与原版回血，另设 GPT_REGENT_HOVER=1 单独检查四档表情。手牌悬停覆盖 26 张，商店与篝火共八张日常插画。切换开关、离开节点或更换房间时旧图应收起。右侧站位仍需复测。
 
 ## 战斗表现的验收条件

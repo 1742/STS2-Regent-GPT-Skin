@@ -1,3 +1,6 @@
+using STS2RitsuLib;
+using STS2RitsuLib.Settings;
+using MegaCrit.Sts2.Core.Localization;
 using System.Reflection;
 using System.Runtime.Loader;
 using System.Text.Json.Nodes;
@@ -30,7 +33,16 @@ internal static partial class SkinSettings
 #endif
         Load();
         if(!File.Exists(file))ImportDefaults();
-        AppDomain.CurrentDomain.AssemblyLoad+=Loaded;
+        // The optional packs share only BCL delegates across mod load contexts.
+        // Collect on Init, then assemble one page after all initializers return.
+        AssemblyLoadContext.GetLoadContext(typeof(SkinSettings).Assembly)!.Resolving+=ResolveRitsu;
+        var domain=AppDomain.CurrentDomain;
+        if(domain.GetData(PageKey) is not Dictionary<string,Action<object>> sections){
+            sections=new();
+            domain.SetData(PageKey,sections);
+        }
+        sections[ModId]=AppendSections;
+        domain.AssemblyLoad+=Loaded;
         TryRegister();
     }
 
@@ -57,16 +69,35 @@ internal static partial class SkinSettings
         AppDomain.CurrentDomain.AssemblyLoad-=Loaded;
         Callable.From(Register).CallDeferred();
     }
+    private const string PageKey="GPTRegent.Settings.Sections.v1";
+    private static void AppendSections(object page){
+        RitsuSettingsPage.Append(page,Keys,Enabled,Set,Save);
+    }
     private static void Register(){
         try{
-            var main=typeof(SkinSettings).Assembly;
-            var context=AssemblyLoadContext.GetLoadContext(main)!;
-            context.Resolving+=ResolveRitsu;
-            RitsuSettingsPage.Register(Keys,Enabled,Set,Save);
-            GD.Print($"[{ModId}] RitsuLib settings registered");
-        }catch(Exception e){GD.PushWarning($"[{ModId}] settings page: "+e.GetBaseException().Message);}
+            var sections=(Dictionary<string,Action<object>>)AppDomain.CurrentDomain.GetData(PageKey)!;
+            string[] order=["GPTRegent","GPTRegentUI","GPTRegentCards"];
+            if(order.First(sections.ContainsKey)!=ModId)return;
+            CombinedPage.Register(ModId,order.Where(sections.ContainsKey).Select(k=>sections[k]).ToArray());
+            GD.Print($"[{ModId}] RitsuLib settings registered: ",sections.Count," packs");
+        }catch(Exception e){GD.PushWarning($"[{ModId}] settings page: "+e);}
     }
     private static Assembly? ResolveRitsu(AssemblyLoadContext context,AssemblyName name)=>
         name.Name?.StartsWith("STS2-RitsuLib",StringComparison.Ordinal)==true
             ? AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a=>a.GetName().Name==name.Name):null;
+}
+
+internal static class CombinedPage
+{
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    internal static void Register(string id,Action<object>[] sections){
+        static ModSettingsText Text(string zh,string en)=>
+            ModSettingsText.DynamicFullRefreshOnly(()=>LocManager.Instance?.Language is "zhs" or "zht"?zh:en);
+        var title=Text("GPT 储君美化","GPT Regent Cosmetics");
+        RitsuLibFramework.RegisterModSettings(id,page=>{
+            page.WithTitle(title).WithModDisplayName(title)
+                .WithDescription(Text("调整已启用的储君外观组件。","Customize the enabled Regent cosmetics."));
+            foreach(var append in sections)append(page);
+        });
+    }
 }

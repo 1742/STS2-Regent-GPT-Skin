@@ -6,6 +6,14 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
+## Astra 战斗立绘试稿
+
+保留仅以[设定图](design/character/astra/design.png)生成的[第 04 稿](assets/character/astra/battle/studies/design-04/astra.png)和[提示词](docs/character/astra-04-prompt.txt)。目前仅供静态参考，游戏仍使用战斗 C 版及原有骨架与动作。
+
+## 0.2.78 工坊版 · 顶栏头像与统一设置
+
+[四包合集](build/unified/GPTRegent-0.2.78-unified.zip) · [校验清单](build/unified/SHA256SUMS.txt) · [替换开启](build/unified/test-1/reset-zhs.png) · [替换关闭](build/unified/test-stock/reset-zhs.png)。2026-12-25 已安装本机并上传[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，ManifestID 为 8747381687595015987。四包 20 个文件校验通过，简中和英文名称、简介与上传前一致。[安装前备份](backups/installations/before-unified-078/) · [上传配置](build/workshop-078-unified/workshop.json)。顶栏沿用选人 v003 探头头像，地图标记不变。人物、界面、卡面共用 RitsuLib「GPT 储君美化」一页，文本包没有设置项。外观下的「替换篝火休息按钮」默认开启，下次进入篝火生效。隔离副本 40004 两种状态均从 30 回到 52 HP。
+
 ## 0.2.78 工坊选人界面更新
 
 Astra 和 Lord 共用铜橙底的 [Astra 探头头像](assets/select/portrait/v003/source/astra.png)。简中和英文简介支持滚动，遗物说明保留在面板内。2026-12-24 已上传至[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，[四包校验](build/workshop-078-portrait/SHA256SUMS.txt)。普通安装包未变。

@@ -40,6 +40,19 @@ async function bot(){
    if(n%a.width<a.width-1)stack.push(n+1);
    stack.push(n-a.width,n+a.width);
  }
+ // Reuse the same keyed portrait in the native 80 x 85 top-panel slot.
+ const avatar=ctx(80,85),cut=ctx(a.width,a.height);
+ const pixels=src.getImageData(0,0,a.width,a.height);
+ for(let n=0;n<mask.length;n++)if(mask[n])pixels.data[4*n+3]=0;
+ cut.putImageData(pixels,0,0);
+ avatar.drawImage(cut.canvas,2,3,80,80);
+ const icon=ctx(80,85);
+ for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)
+   if(x*x+y*y<=5)icon.drawImage(avatar.canvas,x,y);
+ icon.globalCompositeOperation='source-in';
+ icon.fillStyle='#392638';icon.fillRect(0,0,80,85);
+ icon.globalCompositeOperation='source-over';icon.drawImage(avatar.canvas,0,0);
+ fs.writeFileSync(path.join(out,'export/character_icon_regent.png'),icon.canvas.toBuffer('image/png'));
  for(const locked of [false,true]){
    const h=locked?195:196,g=ctx(132,h);
    const bg=locked?[58,58,58]:copper;

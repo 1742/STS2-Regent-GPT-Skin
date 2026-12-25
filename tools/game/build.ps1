@@ -115,7 +115,7 @@ if($LASTEXITCODE){throw 'Character select export failed'}
 # Keep the original Regent resource paths so the native top bar and map load the skin.
 $ui="$root/assets/ui/map-avatar/v001/export"
 New-Item -ItemType Directory -Force "$project/images/ui/top_panel","$project/images/packed/map/icons" | Out-Null
-Copy-Item "$ui/character_icon_regent.png","$ui/character_icon_regent_outline.png" "$project/images/ui/top_panel"
+Copy-Item "$root/assets/select/portrait/v003/export/character_icon_regent.png","$ui/character_icon_regent_outline.png" "$project/images/ui/top_panel"
 Copy-Item "$ui/map_marker_regent.png" "$project/images/packed/map/icons"
 $inline="$project/gpt_regent/inline"
 New-Item -ItemType Directory -Force $inline | Out-Null

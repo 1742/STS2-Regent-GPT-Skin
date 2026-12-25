@@ -40,6 +40,7 @@
     {
       "id": "select.portrait",
       "build": [
+        "assets/select/portrait/v003/export/character_icon_regent.png",
         "assets/select/portrait/v003/export/char_select_regent.png",
         "assets/select/portrait/v003/export/char_select_regent_locked.png"
       ],
@@ -80,7 +81,7 @@
       "preview": [
         "design/ui/map-avatar.png"
       ],
-      "note": "头像 C，地图标记 B。保留三张选定导出。"
+      "note": "顶栏改用选人 v003，保留旧头像 C、透明轮廓与地图标记 B。"
     },
     {
       "id": "ui.counters-costs-inline",

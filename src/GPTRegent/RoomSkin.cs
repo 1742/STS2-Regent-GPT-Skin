@@ -71,7 +71,7 @@ internal static class RoomSkin
 
     private static void ResetButton(NRestSiteButton button){
         try{
-            if(button.Option is not HealRestSiteOption || !AppearanceOwner.Active() ||
+            if(!SkinSettings.Enabled(SkinSettings.RestButton) || button.Option is not HealRestSiteOption || !AppearanceOwner.Active() ||
                 LocalContext.GetMe(RunManager.Instance.DebugOnlyGetState())?.Character is not Regent)return;
             var icon=button.GetNode<TextureRect>("%Icon");
             var label=button.GetNode<MegaLabel>("%Label");

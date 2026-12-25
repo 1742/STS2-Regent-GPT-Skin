@@ -4,7 +4,8 @@ internal static partial class SkinSettings
 {
     private const string SettingsName="gpt_regent_settings.json", ModId="GPTRegent";
     internal const string CombatHover="combatHover", RoomHover="roomHover", Effects="battleEffects";
-    internal static readonly string[] Keys=[CombatHover,RoomHover,Effects];
+    internal const string RestButton="restButton";
+    internal static readonly string[] Keys=[CombatHover,RoomHover,RestButton,Effects];
     internal const string ExecutionMode="executionMode", ExecutionDamage="executionDamage";
     internal const string SoloExecution="soloExecution", CoopExecution="coopExecution";
     internal static bool SoloEnabled=>Enabled(SoloExecution);
