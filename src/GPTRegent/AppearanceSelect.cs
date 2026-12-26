@@ -43,14 +43,34 @@ internal static class AppearanceSelect
         while(parent!=null && parent is not NCharacterSelectScreen)parent=parent.GetParent();
         if(parent is not Control screen || bg.Material is not ShaderMaterial shader)return;
         var panel=screen.GetNode<Control>("InfoPanel");
-        var plate=panel.GetNode<NinePatchRect>("NinePatchRect");
         var button=new Button{Name="GPTAppearance",CustomMinimumSize=new Vector2(230,54)};
         button.AddThemeFontSizeOverride("font_size",28);
         button.AddThemeStyleboxOverride("focus",new StyleBoxEmpty());
-        panel.AddChild(button);
-        button.Position=AppearanceOwner.Managed
-            ? new Vector2(plate.Position.X+(plate.Size.X-button.Size.X)/2,-80-button.Size.Y-12)
-            : new Vector2(plate.Position.X+12,plate.Position.Y-button.Size.Y-4);
+        // Only the button needs to sit above the lobby list's transparent margin.
+        // Leave the player rows and the rest of InfoPanel in their original order.
+        bool multiplayer=screen.GetNodeOrNull<Control>("RemotePlayerContainer")?.Visible==true;
+        (multiplayer ? screen : panel).AddChild(button);
+        var plate=panel.GetNode<Control>("NinePatchRect");
+        // Skin Changer may create or hide its selector after the background attaches.
+        var tree=screen.GetTree();
+        var dropdownPath=new NodePath("STS2SkinSelector/SkinDropdown");
+        void PositionButton(){
+            if(!button.IsVisibleInTree())return;
+            Vector2 target;
+            if(screen.GetNodeOrNull<Control>(dropdownPath) is {} dropdown && dropdown.IsVisibleInTree()){
+                var rect=dropdown.GetGlobalRect();
+                target=new Vector2(rect.GetCenter().X-button.Size.X/2,rect.Position.Y-12-button.Size.Y);
+            }else{
+                // The nine-patch has a transparent gutter before its visible left edge.
+                target=plate.GlobalPosition+new Vector2(10,-4-button.Size.Y);
+            }
+            if(!button.GlobalPosition.IsEqualApprox(target))button.GlobalPosition=target;
+        }
+        tree.ProcessFrame+=PositionButton;
+        button.TreeExiting+=()=>{
+            tree.ProcessFrame-=PositionButton;
+            dropdownPath.Dispose();
+        };
         void Label(bool alt){
             bool zh=LocManager.Instance?.Language is "zhs" or "zht";
             var name=alt?"Astra":"Lord";
@@ -87,6 +107,7 @@ internal static class AppearanceSelect
         void Refresh(){
             if(!GodotObject.IsInstanceValid(button))return;
             button.Visible=bg.IsVisibleInTree() && AppearanceOwner.Active();
+            PositionButton();
         }
         bg.VisibilityChanged+=Refresh;
         Refresh();

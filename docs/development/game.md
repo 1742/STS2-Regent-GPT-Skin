@@ -2,7 +2,7 @@
 
 [制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../src/GPTRegent/) · [测试入口](../../tools/game/CombatTest.cs)
 
-当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.78 顶栏头像和统一设置更新](../../build/workshop-078-unified/SHA256SUMS.txt)，包含默认关闭的多人提前处决。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
+当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.81 四包](../../build/workshop-081-lord/SHA256SUMS.txt)，包含 Lord 更新和联机选人换装修复。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
 ## 本机版 0.2.81
 
@@ -54,6 +54,8 @@ python tools/rig/lord-study/package.py
 普通构建后用项目 Python 执行 `tools/game/bundle.py .godot/game-build/skin build/local-four`，输出路径必须是新目录。生成四个单包、一个合集和 SHA256SUMS.txt，按白名单收集文件并验证 ZIP。不要对外分发带 COMBAT_TEST 的测试构建。跑 smoke 时先在隔离副本启用待测扩展，smoke 脚本只接管主包。界面开关测试需要同版 UI、RitsuLib，语言测试需要文本包。
 
 ### 工坊更新与中英文文案
+
+2026-12-26 [0.2.81 Lord 与多人选人](../../build/workshop-081-lord/workshop.json) 已更新原条目 3854309228，ManifestID 1268161548683483263。以 build/lord-081/content 为基底，只替换正式构建的 GPTRegent.dll。[最终 ZIP](../../build/GPTRegent-0.2.81.zip) 已逐项回读，20 项与本机及上传目录一致。回退本次选人改动时退出游戏，从 [before-081-lobby](../../backups/installations/before-081-lobby/) 恢复人物 DLL，按同目录旧清单核验。工坊上一版保留在 build/workshop-080-c1。重新构建请在独立输出目录执行下方流程，勿覆盖已发布文件。
 
 2026-12-26 [Astra C1](../../build/workshop-080-c1/workshop.json) 已更新原条目 3854309228，ManifestID 4722360582588448830。Steam 客户端回查简中与英文标题、简介均未变。相对 0.2.78 统一设置版仅替换 GPTRegent.dll、GPTRegent.pck 和 GPTRegent.json，四包合计 259,292,452 字节。使用 [C1 专项构建](../../tools/rig/c1-study/local/build.ps1) 和 [README 重建说明](../../README.md)。[清理记录](../../build/workshop-080-c1/cleanup.csv) 列出已删除的中间试稿和过期测试输出。
 

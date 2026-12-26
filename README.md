@@ -6,6 +6,16 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
+## 0.2.81 · 本机已安装，Steam 工坊已上传
+
+[完整四包](build/GPTRegent-0.2.81.zip) · [20 个文件校验清单](build/workshop-081-lord/SHA256SUMS.txt) · [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228) · [本次安装前备份](backups/installations/before-081-lobby/) · [旧备份核对](build/workshop-081-lord/backup-review.md)
+
+2026-12-26 最终包合入 Lord 战斗、商店、选人星象仪、处决收尾和联机换装修复。本机 20 项与上传目录一致。[Steam 上传回执](build/workshop-081-lord/steam-confirmation.log)记录 ManifestID 1268161548683483263。客户端回查大小 238,014,556 字节，简中和英文标题、简介均未变。下文 build/lord-081 目录保留换装修复前的构建。
+
+[套装按钮](src/GPTRegent/AppearanceSelect.cs)在单人和多人使用同一规则。没有皮肤管理器时与简介框可见左边缘对齐（扣除贴图左侧 10 个界面单位的透明留白），显示皮肤切换器时在下拉框正上方居中，间距 12 个界面单位。保留原版列表输入设置。
+
+游戏 0.115.0 离线档 40004，房主加三名模拟队友。[单人](build/outfit-lobby/solo-edge/game.log)和[四人](build/outfit-lobby/host-edge/game.log)均通过框边对齐检查。此前的居中布局测试中，[切换器 1.0.48 单人](build/outfit-lobby/solo-managed-align/game.log)和[切换器四人](build/outfit-lobby/host-managed-align/game.log)水平中心偏差均为 0。四组通过按钮两端点击与设置重读，两组多人通过四个头像悬停和点击。[左对齐截图](build/outfit-lobby/host-edge/select.png) · [居中截图](build/outfit-lobby/host-managed-align/select.png)。单人启动日志出现 Invalid Task ID，真实远端客户端与 Steam 邀请待验证。
+
 ## 处决结算人物 · 本机 0.2.81 已安装
 
 [《碎星开天》放映室](design/execution/index.html#lord) · [1080p 有声全片](design/execution/lord/v334/Marquee.mp4) · [无面板收尾](assets/execution/lord/v334/selected/clean.mp4) · [完整实机](assets/game/0.2.81/lord.mp4) · [发布展示](发布展示/08-碎星开天结算.jpg)。有声剪辑沿用追踪之刃示例，实机为七星+，两版均含快速闪白。
@@ -20,7 +30,7 @@ Astra《执月遮幕》沿用原抠图。[循环预览](build/astra-edge/astra.m
 
 [皮肤切换器选人实机](build/lord-081/checks/preview.mp4) · [Lord](build/lord-081/checks/preview-lord.png) · [Astra](build/lord-081/checks/preview-astra.png)。0.2.81 本机包已补上 Lord 选人预览的掌心星象仪。两套外观共用星象仪动画，切换时重新对齐各自的手掌。使用皮肤切换器 1.0.48 优先加载，在隔离档 40004 验证了往返切换、重选角色和快速切回。仅更新人物 DLL，[修正前备份](backups/installations/before-lord-081-preview/)。
 
-[本机四包](build/lord-081/GPTRegent-0.2.81-local.zip) · [校验清单](build/lord-081/SHA256SUMS.txt) · [安装前备份](backups/installations/before-lord-081/) · [重建步骤](docs/development/game.md)。2026-12-26 已安装，20 个文件校验通过。相对 0.2.80 更新人物包的 DLL、PCK、JSON 和 lord.start.ogv，卡图、界面、文本保留 0.2.78。四包解压后从 247.28 MiB 降至 226.99 MiB。工坊仍为 0.2.80，保留原上传目录和 dist 发布文件。
+[本机四包](build/lord-081/GPTRegent-0.2.81-local.zip) · [校验清单](build/lord-081/SHA256SUMS.txt) · [安装前备份](backups/installations/before-lord-081/) · [重建步骤](docs/development/game.md)。2026-12-26 已安装，20 个文件校验通过。相对 0.2.80 更新人物包的 DLL、PCK、JSON 和 lord.start.ogv，卡图、界面、文本保留 0.2.78。四包解压后从 247.28 MiB 降至 226.99 MiB。此为联机修复前的本机包，保留原上传目录和 dist 发布文件。
 
 [商店实机](build/lord-081/checks/shop.mp4) · [假商人](build/lord-081/checks/fake-merchant.png) · [转入战斗](build/lord-081/checks/fake-fight.png) · [虚空形态连续出牌](build/lord-081/checks/f00545.jpg)。Lord 商店保留托肘抚颏，身体、头发、裙摆和七节尾骨共用新版待机。战斗与商店共用图集。已移除旧站姿和动作序列，单独保留星象仪。Astra 与 Lord 的常驻星翼均随上背运动。
 
@@ -132,7 +142,7 @@ Astra 和 Lord 共用铜橙底的 [Astra 探头头像](assets/select/portrait/v0
 
 2026-12-23 已更新[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，Steam ManifestID 为 8038824514416381197。[四包文件校验](build/workshop-078/SHA256SUMS.txt) · [双语更新说明](build/workshop-078/workshop.json)。多人处决默认关闭。
 
-从项目根目录用项目 Python 运行 [layers.py](tools/execution/settlement/layers.py)，再运行同一脚本加 `--pack build/local-078/content/GPTRegent/GPTRegent.pck`。输出在 `build/layered/`。无分层资源的包继续播放原循环影片。[最初无视差版备份](backups/installations/before-parallax-078/GPTRegent/GPTRegent.pck) · [上一版局部变形测试备份](backups/installations/before-layered-078/GPTRegent/GPTRegent.pck)。
+从项目根目录用项目 Python 运行 [layers.py](tools/execution/settlement/layers.py)，再运行同一脚本加 `--pack build/local-078/content/GPTRegent/GPTRegent.pck`。输出在 `build/layered/`。无分层资源的包继续播放原循环影片。最初无视差版可从 [0.2.76 发布包](dist/0.2.76/GPTRegent-0.2.76.zip) 提取 `GPTRegent/GPTRegent.pck`。[上一版局部变形测试备份](backups/installations/before-layered-078/GPTRegent/GPTRegent.pck)。
 
 ## 0.2.78 视差改动前的本机基线
 
