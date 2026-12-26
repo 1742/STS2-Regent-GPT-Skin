@@ -39,7 +39,8 @@
         "tools/game/execution.mjs",
         "tools/rig/raster.mjs",
         "tools/vfx/orrery-orb.mjs",
-        "tools/execution/astra/rebuild.py"
+        "tools/execution/astra/rebuild.py",
+        "tools/execution/astra/theater.py"
       ],
       "preview": [
         "assets/execution/astra/v015/preview/acting.mp4"

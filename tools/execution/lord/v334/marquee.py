@@ -3,6 +3,8 @@ from pathlib import Path
 import hashlib
 import subprocess
 import tempfile
+import shutil
+import uuid
 
 import av
 from imageio_ffmpeg import get_ffmpeg_exe
@@ -80,19 +82,42 @@ def sounds(fn):
 
 
 
+def publish(src, dest):
+    # Renaming out of a Windows TemporaryDirectory retains its owner-only ACL.
+    # Create the replacement in the public preview directory before swapping.
+    tmp = dest.with_name(f'.{dest.name}.{uuid.uuid4().hex}.tmp')
+    with tmp.open('xb') as target:
+        with src.open('rb') as source:
+            shutil.copyfileobj(source, target)
+    try:
+        tmp.replace(dest)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def render(folder, check):
     td=Path(folder)
+    selected = root/'assets/execution/lord/v334/selected'
+    tail = td/'H-7.mp4'
+    with subprocess.Popen(['node',tools/'panel.cjs'],cwd=root,stdout=subprocess.PIPE) as panel:
+        subprocess.run([get_ffmpeg_exe(),'-v','error','-f','rawvideo','-pix_fmt','rgba',
+            '-s','1920x1080','-r','24','-i','-','-i',selected/'clean.mp4','-i',selected/'ending.m4a',
+            '-filter_complex','[1:v]scale=in_color_matrix=bt709,format=rgb24[bg];[bg][0:v]overlay=format=rgb:shortest=1,scale=out_color_matrix=bt709,format=yuv420p[v]',
+            '-map','[v]','-map','2:a',*ENC,'-c:a','copy',tail],stdin=panel.stdout,check=True)
+        assert panel.wait()==0
+    ff('-i',tail,'-vf',r'select=eq(n\,48)','-frames:v','1',td/'H-7.png')
     match=td/'match.png'
     ff('-i',BASE,'-vf',r'select=eq(n\,85)','-frames:v','1',match)
     sounds(td/'air.wav')
     graph=[f'[0:v]scale=out_color_matrix=bt709:out_range=tv,{FMT}[p]',
-           f'[1:v]trim=start_frame=85:end_frame=468,{FMT}[s]',
-           '[p][s]concat=n=2:v=1:a=0,settb=1/24,setpts=N[v]',
+           f'[1:v]trim=start_frame=85:end_frame=233,{FMT}[s]',
+           f'[3:v]{FMT}[t]',
+           '[p][s][t]concat=n=3:v=1:a=0,settb=1/24,setpts=N[v]',
            '[1:a]atrim=start_sample=134000:end_sample=936000,asetpts=PTS-STARTPTS[ring]',
            '[2:a][ring]acrossfade=ns=18000:c1=qsin:c2=qsin[a]']
     end=td/'Marquee.mp4'
     with subprocess.Popen(['node',tools/'marquee.cjs',match,source/'Finale.png'],stdout=subprocess.PIPE) as raw:
-        subprocess.run([get_ffmpeg_exe(),'-v','error','-f','rawvideo','-pix_fmt','rgba','-s','1920x1080','-r','24','-i','-','-i',BASE,'-i',td/'air.wav','-filter_complex',';'.join(graph),'-map','[v]','-map','[a]','-r','24',*ENC,'-c:a','aac','-b:a','256k',end],stdin=raw.stdout,check=True)
+        subprocess.run([get_ffmpeg_exe(),'-v','error','-f','rawvideo','-pix_fmt','rgba','-s','1920x1080','-r','24','-i','-','-i',BASE,'-i',td/'air.wav','-i',tail,'-filter_complex',';'.join(graph),'-map','[v]','-map','[a]','-r','24',*ENC,'-c:a','aac','-b:a','256k',end],stdin=raw.stdout,check=True)
         assert raw.wait()==0
     with av.open(str(end)) as film:
         v,a=film.streams.video[0],film.streams.audio[0]
@@ -100,13 +125,13 @@ def render(folder, check):
         assert v.frames==435 and abs(float(a.duration*a.time_base)-435/24)<.002
     ff('-i',end,'-filter_complex',f'[0:v]trim=end_frame=110,{FMT}[v];[0:a]atrim=end_sample=220000,afade=t=out:ss=216000:ns=4000[a]','-map','[v]','-map','[a]',*ENC,'-c:a','aac','-b:a','224k',td/'Marquee-clip.mp4')
     sheet(end,td/'Marquee-frames.jpg',[9,11,13,15,17,19,21,22,23,24,25,27,29,34,45,53],'4x4',384)
-    for f in ('Marquee.mp4','Marquee-clip.mp4','Marquee-frames.jpg'):
+    for f in ('Marquee.mp4','Marquee-clip.mp4','Marquee-frames.jpg','H-7.mp4','H-7.png'):
         if check:
             if hashlib.sha256((td/f).read_bytes()).digest() != hashlib.sha256((preview/f).read_bytes()).digest():
                 raise RuntimeError(f'Changed render: {f}')
             print('Matched', f)
         else:
-            (td/f).replace(preview/f)
+            publish(td/f,preview/f)
 
 
 if __name__ == '__main__':

@@ -2,6 +2,31 @@
   "version": "0.2.76",
   "groups": [
     {
+      "id": "execution.lord.v334.081",
+      "source": [
+        "assets/execution/lord/v334/selected/lord.layers",
+        "assets/execution/lord/v334/selected/lord.start.ogv",
+        "assets/execution/lord/v334/selected/lord.loop.ogv",
+        "assets/execution/lord/v334/selected/clean.mp4",
+        "assets/execution/lord/v334/selected/ending.m4a"
+      ],
+      "tools": [
+        "tools/execution/settlement/lord-*.cjs",
+        "tools/execution/settlement/landing.py",
+        "tools/execution/lord/v334/panel.cjs",
+        "tools/execution/lord/v334/showcase.py",
+        "tools/rig/lord-study/pack.mjs"
+      ],
+      "preview": [
+        "assets/game/0.2.81/lord.mp4",
+        "assets/game/0.2.81/lord.png",
+        "assets/game/0.2.81/lord-landing.png",
+        "发布展示/处决动画教程/lord-v334.jpg",
+        "发布展示/处决动画教程/lord-v334.mp4"
+      ],
+      "notes": "本机 0.2.81 的 F200–242 收尾与 F243 起的 96 帧结算。clean.mp4 用于放映室，游戏只使用 OGV 和 PCK 内的人物层。"
+    },
+    {
       "id": "execution.lord.v334.redesign.scenes",
       "source": [
         "assets/execution/lord/v334/redesign/ending/H-7/art/H.png",
@@ -36,7 +61,7 @@
         "design/execution/lord/v334/impact-B-hit.mp4",
         "design/execution/lord/v334/impact-B.jpg"
       ],
-      "notes": "保留 B 命中、H-7 收尾的分层素材和预览。早期分段脚本按原试验目录运行，当前整片复剪读取 marquee/source/B-H7.mp4。"
+      "notes": "保留 B 命中、H-7 收尾的分层素材和预览。早期分段脚本按原试验目录运行，当前复剪从 B-H7 读取命中与音轨，F200 起使用 selected/clean.mp4。"
     },
     {
       "id": "execution.lord.v334.redesign.marquee",

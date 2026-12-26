@@ -6,6 +6,8 @@
 
 ## 本机版 0.2.81
 
+[定稿目录](../../assets/execution/lord/v334/selected/)包含打包用的 lord.layers 与 lord.start.ogv。复核人物层时，在项目根目录使用制作环境运行 `python -B tools/execution/settlement/layers.py --lord-only build/c1-local/content/GPTRegent/GPTRegent.pck --output build/lord-blade/selected`。输出目录须为新目录，已有目录时先在别处重建再核对。此步骤只取 lord.layers，人物 PCK 由下方构建生成。另用同一 Python 执行 `python -B tools/execution/settlement/landing.py` 重绘 F200–242，保留前 200 帧原始 Ogg 页。复剪输出在 build/lord-blade 下。pack.mjs 直接读取 assets 中的定稿并校验两项摘要。
+
 以 [0.2.80 四包目录](../../build/c1-local/content/) 及同级的 C1 骨架数据为基底，保留 [Lord 连续动作导出](../../build/lord-flow-c1/export/)。在项目根目录依次运行下列命令。第一步生成共用图集、商店和新版人物包，编译隔离测试 DLL。第二步编译不含测试入口的 DLL。最后一步校验两个构建使用相同 PCK，复核与上版的文件差异并回读 ZIP。
 
 ```powershell
@@ -14,7 +16,7 @@
 python tools/rig/lord-study/package.py
 ```
 
-隔离测试使用 `tools/game/smoke.ps1 -Game (Resolve-Path build/grip-live/game) -TestFolder lord-081`，离线档 40004。测试目录和正式安装目录分开。[本机升级脚本](../../tools/rig/lord-study/install.ps1) 仅用于已有 0.2.80 备份且当前安装与该备份一致的机器。关闭游戏后核对 20 项，只替换人物包 PCK、DLL 和清单，随后复核所有文件。
+隔离测试使用 `tools/game/smoke.ps1 -Game (Resolve-Path build/grip-live/game) -TestFolder lord-081`，离线档 40004。测试目录和正式安装目录分开。[本机升级脚本](../../tools/rig/lord-study/install.ps1) 默认从已备份的 0.2.80 升级。加 `-BladeUpdate` 从 before-lord-081-blade 对应的 0.2.81 仅更新人物 PCK 与 lord.start.ogv。关闭游戏后核对 20 项及待替换文件的备份，随后复核所有文件。
 
 ## 运行入口
 

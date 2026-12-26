@@ -2,7 +2,13 @@
 
 **[进入放映室逐帧观看](../../design/execution/index.html#v334)**　[原片](../../design/execution/lord/v334/Marquee.mp4) · [v333 旧版对照](../../design/execution/index.html#v333) · [制作手册](README.md)
 
-## 2026-12-22 · 发布版剪辑 Marquee
+## 2026-12-26 · 本机 0.2.81 与展示定稿
+
+[游戏定稿](../../assets/execution/lord/v334/selected/)保留两段 Theora、96 帧索引人物层及放映室的无面板片源与收尾音轨。F200–242 的回身、袖口和剑刃与结算循环一起更新。原始 B-H7 仍提供前段与声音。游戏使用动态结算面板，[实机](../../assets/game/0.2.81/lord.mp4)展示七星+ 和回星领奖。
+
+在根目录运行 `python -B tools/execution/lord/v334/marquee.py`，从 clean.mp4 合成追踪之刃示例、海报、有声选段与全片。加 `--check` 只核对。再运行 `python -B tools/execution/lord/v334/showcase.py`，更新发布展示的 08 号图及教程 v334 三份媒体。早期 v333 对照保留。
+
+## 2026-12-22 · 剪辑 Marquee
 
 金色条幅从战场上展开。闭眼的特写与横剑拼在一起，剑光掠过，画面恢复原色。她挥剑后，天幕留下一道细线。裂口张开，露出敌人与水中倒影。白场过后，剑锋和长发先后掠过镜头，她回头看向观众。
 
@@ -21,7 +27,7 @@
 
 ## 本机游戏包
 
-2026-12-22 曾安装 [0.2.75 人物测试包](../../build/lord-v334-local/GPTRegent-0.2.75-Lord-v334-Marquee.zip)。当前 0.2.76 本机和工坊均用 [Theora 四包](../development/game.md#0276-工坊构建)，回退时请完整恢复[原安装目录](../../backups/installations/before-0.2.76/)，避免混用不同播放器的 DLL 和媒体。
+本机使用 [0.2.81 四包](../development/game.md#本机版-0281)，工坊仍为 0.2.80。以下为 0.2.75 测试包的历史导出说明。
 
 [导出器](../../tools/execution/lord/v334/game.py)以黑白两次渲染计算开场的战场透过率。F154–157 将实时敌影投到张开的切口。[镜湖合成](../../tools/execution/lord/v334/mirror.frag)在 F158–167 只让倒影分开，F168–175 沿用 Marquee 原片的两侧金色爆发和反相，圆盘中央投射当局敌影。第 7 秒附近没有竖直落剑。到 F176–199 才接回 v333 游戏流 F320–343 的金瞳与第二次命中。
 
@@ -43,14 +49,14 @@ if ($LASTEXITCODE) { throw '人物包构建失败' }
 
 | 位置 | 内容 |
 | --- | --- |
-| [开场原画与复剪底片](../../assets/execution/lord/v334/redesign/marquee/source/) | Finale.png 是带透明通道的横剑人物。Air、amethyst、02a-paper 供重画参考。B-H7.mp4 提供横剑到结算的画面和声音。 |
+| [开场原画与复剪底片](../../assets/execution/lord/v334/redesign/marquee/source/) | Finale.png 是带透明通道的横剑人物。Air、amethyst、02a-paper 供重画参考。B-H7.mp4 提供横剑到命中白场的画面和后段声音。 |
 | [命中原片](../../assets/execution/lord/v334/redesign/impact/) | ink-B 与 seam6 保留开天、命中至白场的早期剪辑。后续选用的 B 版过渡已合入 B-H7，另有[过渡选段](../../design/execution/lord/v334/impact-B-hit.mp4)。 |
-| [云开 H-7 分层素材](../../assets/execution/lord/v334/redesign/ending/H-7/) | art 有人物、贴纸来源和背景，rush 有转身与循环的 95 张透明帧，edit 有声音与时间表。 |
+| [云开 H-7 分层素材](../../assets/execution/lord/v334/redesign/ending/H-7/) | art 有人物、贴纸来源和背景，rush 有转身与循环的 95 张绿幕帧，edit 有声音与时间表。 |
 | [预览](../../design/execution/lord/v334/) | 整片、开场短片、分镜、命中与[结算海报](../../design/execution/lord/v334/H-7.png)。均为本机素材，按清单恢复。 |
 
-**版本边界**　[v333 白柱版](../../assets/execution/lord/v333/final/film.mp4)供游戏打包，白柱段为 F255–290。[v334 重设计素材](../../assets/execution/lord/v334/redesign/)供 Marquee 复剪，禁止直接覆盖游戏成片。当前试剪为 435 帧，游戏版为 534 帧。
+**版本边界**　[v333 白柱版](../../assets/execution/lord/v333/final/film.mp4)保留 534 帧历史剪辑。v334 有声全片 435 帧，游戏按 243 帧前段和 96 帧循环播放，面板实时绘制。
 
-[早期试作](../../assets/execution/lord/v334/studies/)保留分段脚本和试验副本。修改命中或收尾后需重新合成 B-H7，核对后更新开场目录中的底片。早期推理缓存移至本机 backups/production/lord/lord-v334-runs。外部画面、音频与混合对照留在 references/lord-rise，不进入制作清单或发布包。
+[早期试作](../../assets/execution/lord/v334/studies/)保留分段脚本和试验副本。修改命中时核对 B-H7。收尾改用 selected/clean.mp4，保留原底片。早期推理缓存移至本机 backups/production/lord/lord-v334-runs。外部画面、音频与混合对照留在 references/lord-rise，不进入制作清单或发布包。
 
 ### 画风与构图
 

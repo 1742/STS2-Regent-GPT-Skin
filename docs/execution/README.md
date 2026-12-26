@@ -2,6 +2,8 @@
 
 [离线放映室](../../design/execution/index.html) · [游戏接入](../development/game.md#单人处决) · [资产与恢复](../development/assets.md) · [项目入口](../../README.md)
 
+放映室默认播放[《执月遮幕》有声直切版](../../design/execution/astra/direct.mp4)。运行 `python -B tools/execution/astra/theater.py` 从原片和 sky.wav 重建，主声从 F000 开始，保留原视频流的 294 帧。
+
 **两套影片均含快速闪白。** 先看原速影片，再用放映室的剪辑版分镜定位。实机录像包含出牌前、游戏结算和退场后的画面，录像时间不能直接换算成源片帧号。
 
 **[前往放映室看 Lord v334 有声全片](../../design/execution/index.html#v334)**　全片 435 格，18.125 秒。可以逐格查看终幕拼贴、白刃转彩、裂口切入镜湖和云开海报，也可以分别循环三个选段。[分镜与复剪说明](lord-redesign.md)。下表对应 0.2.76 发布版。

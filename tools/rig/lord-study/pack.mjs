@@ -37,6 +37,13 @@ if(process.argv.includes('--prepare')){
  process.exit(0)
 }
 const before=new Map(files)
+const portraitKey=prefix+'execution/lord.layers'
+const selected='assets/execution/lord/v334/selected/'
+const portrait=fs.readFileSync(selected+'lord.layers')
+assert.equal(createHash('sha256').update(portrait).digest('hex'),
+ '043613a8ad8ed82fb3345f47847473fe2dc47a72d9dee7c10dd590e3fb6a39b4')
+assert.equal(files.get(portraitKey).toString('ascii',0,4),'FG01')
+files.set(portraitKey,portrait)
 const oldShop=texture(shop),tex=texture(actor)
 files.delete(oldShop)
 files.set(tex,fs.readFileSync(work+'import/'+tex))
@@ -101,7 +108,8 @@ for(const group of ['landing','lunar']){
 }
 const chunks=[header],index=[u32(files.size)]
 let pos=128
-function align(){const pad=Buffer.alloc((32-pos%32)%32);chunks.push(pad);pos+=pad.length}
+// Match the 64-byte alignment of workshop_fx.write_pack used for the tested PCK.
+function align(){const pad=Buffer.alloc((64-pos%64)%64);chunks.push(pad);pos+=pad.length}
 for(const [key,b] of files){
  align()
  const str=Buffer.from(key),name=Buffer.alloc(Math.ceil(str.length/4)*4)
@@ -112,9 +120,17 @@ for(const [key,b] of files){
 align();header.writeBigUInt64LE(BigInt(pos),32)
 for(const dir of fs.readdirSync(base))if(dir!=='GPTRegent')fs.cpSync(base+dir,out+dir,{recursive:true})
 fs.mkdirSync(out+'GPTRegent',{recursive:true})
-for(const f of fs.readdirSync(base+'GPTRegent'))if(!/^GPTRegent\.(dll|json|pck)$/.test(f))
+for(const f of fs.readdirSync(base+'GPTRegent'))if(!/^(GPTRegent\.(dll|json|pck)|lord\.(start|loop)\.ogv)$/.test(f))
  fs.copyFileSync(base+'GPTRegent/'+f,out+'GPTRegent/'+f)
 const file=out+'GPTRegent/GPTRegent.pck'
+const landing=fs.readFileSync(selected+'lord.start.ogv')
+assert.equal(createHash('sha256').update(landing).digest('hex'),
+ '1487ca6c30c0f7a173cb1d63ef021c56e6f5d8a1e503cd0fd046c9e231144610')
+fs.writeFileSync(out+'GPTRegent/lord.start.ogv',landing)
+const scenery=fs.readFileSync(selected+'lord.loop.ogv')
+assert.equal(createHash('sha256').update(scenery).digest('hex'),
+ 'dff8ff549ccb3bbe55094d75aab636ea67cdbb6b7c719afc128365355cf17e57')
+fs.writeFileSync(out+'GPTRegent/lord.loop.ogv',scenery)
 fs.writeFileSync(file,Buffer.concat([...chunks,...index]))
 const verify=readPck(file).files
 const changed=[]

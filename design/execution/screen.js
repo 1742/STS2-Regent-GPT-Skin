@@ -21,15 +21,19 @@ const game = '../../assets/game/';
 const live = '按实机录像帧计，包含出牌前画面。请切换到剪辑版定位源片帧。';
 const library = {
   lord: [
-    { title:'碎星开天 · v334', label:'有声全片', path:marquee+'Marquee.mp4', frames:435,
+    { title:'碎星开天 · v334 / 0.2.81', label:'有声全片', path:marquee+'Marquee.mp4', frames:435,
       note:'条幅展开，闭眼特写与白刃相合。剑光带回原色，横斩劈开黄昏，裂口露出镜湖。F168 与 F190 两次爆发，中间穿插黑白反相与金瞳特写。片尾展示两轮「云开」海报。战场、敌影和结算数字均为离线示例。', beats:marqueeBeats },
     excerpt('Marquee-clip.mp4','入场 · 终幕',0,110,'看 GRAND FINALE 展开后留出的十格，以及网格、星标和眼部贴纸的先后。'),
     excerpt('impact-B-hit.mp4','命中 · 开天',117,83,'沿剑锋看向天幕，留意紫金裂口怎样露出镜湖，以及两次命中之间的反相。'),
-    excerpt('H-7.mp4','收尾 · 云开',200,235,'剑锋与头发依次擦过镜头。落版后每轮 96 格，观察左侧金瞳、上方握剑和裂日刻度。')
+    excerpt('H-7.mp4','收尾 · 云开',200,235,'留意回身时的发梢、握剑手和两道断口。结算海报循环两轮，卡牌与数字为示例。'),
+    { ...excerpt('H-7.mp4','无面板收尾',200,235,'1080p 无声。与游戏同一版人物和背景，保留完整构图。'),
+      path:'../../assets/execution/lord/v334/selected/clean.mp4' },
+    { title:'碎星开天 · 七星+ / 0.2.81', label:'0.2.81 实机', path:game+'0.2.81/lord.mp4', fps:24, frames:640,
+      note:'720p 无声实录。七星+ 打出 14 点伤害，溢出 4 点。可看卡牌悬停、回星和领取奖励。'+live }
   ],
   astra: [
-    { title:'执月遮幕', label:'剪辑版', path:astra+'impact/direct/astra.mp4', frames:294, offset:0,
-      note:'无声直切版。留意遮日后指尖残光、两击之间的七格回暗和闪星切白。进入结算后，游戏另用稳头底片和实时卡图。',
+    { title:'执月遮幕', label:'有声全片', path:'astra/direct.mp4', frames:294, offset:0,
+      note:'直切版，从第一帧播放主声。留意遮日后指尖残光、两击之间的七格回暗和闪星切白。进入结算后，游戏另用稳头底片和实时卡图。',
       beats:[[0,'战场碎开'],[31,'沿裙上摇'],[42,'抬眸'],[68,'举手遮日'],[90,'眼内月牙'],[119,'指尖牵幕'],[141,'甩袖'],[159,'锁住敌影'],[171,'第一击'],[176,'回暗'],[183,'第二击'],[193,'撤线露眼'],[199,'黑日白星'],[205,'切白'],[208,'回身'],[240,'循环']] },
     { title:'执月遮幕', label:'带声实机', path:game+'0.2.65/astra.mp4', fps:60, frames:1040, note:live },
     { title:'第二击跳过', label:'跳过实机', path:game+'0.2.65/impact.mp4', fps:60, frames:702, note:'听第二击退出时的退场铃，检查它能否盖过瞬态。'+live },
@@ -144,7 +148,13 @@ video.onended = () => {
     video.play().catch(()=>{});
   }
 };
-video.onerror = () => { $('#failure').hidden=false };
+video.onloadeddata = () => { $('#failure').hidden=true };
+video.onerror = () => {
+  if (!video.error) return;
+  const failure=$('#failure');
+  failure.textContent='无法播放 '+clip.path+'。请检查文件是否存在、当前账户能否读取，或点击「打开原片」查看详情。';
+  failure.hidden=false;
+};
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
 $('#loop').onclick = () => {

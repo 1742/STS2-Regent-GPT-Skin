@@ -6,11 +6,21 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
+## 处决结算人物 · 本机 0.2.81 已安装
+
+[《碎星开天》放映室](design/execution/index.html#lord) · [1080p 有声全片](design/execution/lord/v334/Marquee.mp4) · [无面板收尾](assets/execution/lord/v334/selected/clean.mp4) · [完整实机](assets/game/0.2.81/lord.mp4) · [发布展示](发布展示/08-碎星开天结算.jpg)。有声剪辑沿用追踪之刃示例，实机为七星+，两版均含快速闪白。
+
+Lord《碎星开天》已合入[人物抠图](tools/execution/settlement/lord-edge.cjs)、[握剑手与护手](tools/execution/settlement/lord-hand.cjs)、[双侧刃线与断口](tools/execution/settlement/lord-blade.cjs)。[收尾半速对比](build/lord-blade/landing/compare.mp4) · [结算循环对比](build/lord-blade/compare.mp4) · [完整结算预览](build/lord-blade/full.mp4)。对比均为上旧下新。F200–242 从 H1 重绘，前 200 帧保留原视频数据。F243 起 96 帧保留 WebP Q84，与选定预览逐字节一致。本轮仅更新 GPTRegent.pck 的 lord.layers 和 lord.start.ogv。[更新前备份](backups/installations/before-lord-081-blade/)。
+
+离线档 40004 使用最终 PCK、视频与隔离测试 DLL，单独设置伤害门槛 0。[实机收尾](build/lord-blade/landing/live.png) · [结算](.godot/game-build/run-20261226-184105/execution-275.png) · [悬停](.godot/game-build/run-20261226-184105/inspect.png) · [奖励](.godot/game-build/run-20261226-184105/rewards.png) · [连续播放日志](.godot/game-build/run-20261226-184215/game.log)。两轮七星+ 均通过，14 伤害、4 溢出，回星后领取 18 金。早期单独替换人物层时主菜单出现 Invalid Task ID，最终两轮未重现，退出仍有资源释放警告。
+
+Astra《执月遮幕》沿用原抠图。[循环预览](build/astra-edge/astra.mp4) · [编码前与工坊对照](build/astra-edge/compare.png)。54 帧重新编码与 0.2.80 上传包逐字节一致。个别发束交叠处有细碎杂边。预览均不含鼠标视差、实时卡牌和数值。
+
 ## Lord 战斗与商店 · 本机 0.2.81
 
 [皮肤切换器选人实机](build/lord-081/checks/preview.mp4) · [Lord](build/lord-081/checks/preview-lord.png) · [Astra](build/lord-081/checks/preview-astra.png)。0.2.81 本机包已补上 Lord 选人预览的掌心星象仪。两套外观共用星象仪动画，切换时重新对齐各自的手掌。使用皮肤切换器 1.0.48 优先加载，在隔离档 40004 验证了往返切换、重选角色和快速切回。仅更新人物 DLL，[修正前备份](backups/installations/before-lord-081-preview/)。
 
-[本机四包](build/lord-081/GPTRegent-0.2.81-local.zip) · [校验清单](build/lord-081/SHA256SUMS.txt) · [安装前备份](backups/installations/before-lord-081/) · [重建步骤](docs/development/game.md)。2026-12-26 已安装，20 个文件校验通过。仅更新人物包的 DLL、PCK 和 JSON，卡图、界面、文本保留 0.2.78。四包解压后从 247.28 MiB 降至 226.52 MiB。工坊仍为 0.2.80，保留原上传目录和 dist 发布文件。
+[本机四包](build/lord-081/GPTRegent-0.2.81-local.zip) · [校验清单](build/lord-081/SHA256SUMS.txt) · [安装前备份](backups/installations/before-lord-081/) · [重建步骤](docs/development/game.md)。2026-12-26 已安装，20 个文件校验通过。相对 0.2.80 更新人物包的 DLL、PCK、JSON 和 lord.start.ogv，卡图、界面、文本保留 0.2.78。四包解压后从 247.28 MiB 降至 226.99 MiB。工坊仍为 0.2.80，保留原上传目录和 dist 发布文件。
 
 [商店实机](build/lord-081/checks/shop.mp4) · [假商人](build/lord-081/checks/fake-merchant.png) · [转入战斗](build/lord-081/checks/fake-fight.png) · [虚空形态连续出牌](build/lord-081/checks/f00545.jpg)。Lord 商店保留托肘抚颏，身体、头发、裙摆和七节尾骨共用新版待机。战斗与商店共用图集。已移除旧站姿和动作序列，单独保留星象仪。Astra 与 Lord 的常驻星翼均随上背运动。
 

@@ -9,7 +9,9 @@ def digest(buf):
 files={f.relative_to(content).as_posix():digest(f.read_bytes()) for f in sorted(content.rglob('*')) if f.is_file()}
 old={line[66:]:line[:64] for line in Path('build/c1-local/SHA256SUMS.txt').read_text().splitlines()}
 assert len(files)==20 and files.keys()==old.keys()
-assert {f for f in files if files[f]!=old[f]}=={'GPTRegent/GPTRegent.'+k for k in ('dll','json','pck')}
+assert {f for f in files if files[f]!=old[f]}=={'GPTRegent/GPTRegent.'+k for k in ('dll','json','pck')}|{'GPTRegent/lord.start.ogv'}
+assert files['GPTRegent/lord.start.ogv']=='1487ca6c30c0f7a173cb1d63ef021c56e6f5d8a1e503cd0fd046c9e231144610'
+assert files['GPTRegent/GPTRegent.pck']=='ca5294266e48f7537c22ae01d44e39eb83c4f49428244b4318f3982d625c7878'
 assert json.loads((content/'GPTRegent/GPTRegent.json').read_text(encoding='utf8'))['version']=='0.2.81'
 dll=(content/'GPTRegent/GPTRegent.dll').read_bytes()
 for name in ['CombatTest','CombatPerf','GPT_REGENT_CAPTURE','GPT_LORD_CHAIN','lord_points','atlas.rgba.gz']:
