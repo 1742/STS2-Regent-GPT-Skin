@@ -1,5 +1,6 @@
 import {actionRig,rigBase} from '../rig/paths.mjs';
 import {fitSleeve} from './regalia-sleeve.mjs';
+import {sampleWing} from './wing-socket.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -105,6 +106,7 @@ for(const i of frames.length?frames:Array.from({length:150},(_,i)=>i)){
  const [px,py]=pose(t-.09,a-.09).point(60,-38);
  const {b,point,turn}=pose(t,a),[wx,wy]=point(0,0);
  assert.deepEqual(feet(),fixed);
+ if(sampleWing(i,bone))continue;
  const forward=curve(a,.015,0,.30,1,.72,1,1.16,0);
  const arc=Math.sin(Math.PI*forward);
  const x=mix(px,wx+91,forward)+19*arc;

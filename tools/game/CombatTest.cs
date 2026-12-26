@@ -63,6 +63,13 @@ internal static class CombatTest
             GD.Print("[test] starting offline combat");
             while (NGame.Instance == null) await Wait(.1);
             await NGame.Instance.GameStartupComplete;
+#if LORD_PACKED
+            if(System.Environment.GetEnvironmentVariable("GPT_CHARACTER_GALLERY") is {Length:>0} clips){
+                await Motions.Gallery(tree,path,clips);
+                GD.Print("[test] character gallery passed");
+                NGame.Instance.Quit();return;
+            }
+#endif
             var textLanguage=System.Environment.GetEnvironmentVariable("GPT_REGENT_TEXT_LANGUAGE") ?? "zhs";
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_TEXT")=="1")
             {
@@ -118,7 +125,29 @@ internal static class CombatTest
                 NModalContainer.Instance?.Clear();
                 await Wait(.5);
                 Shot("select");
-                var outfit=screen.GetNode<Button>("InfoPanel/GPTAppearance");
+                // Skin Changer may briefly keep the previous background and
+                // its button alive while the selected provider is reattached.
+                Button OutfitButton()=>screen.GetNode<Control>("InfoPanel").GetChildren().OfType<Button>()
+                    .Single(b=>b.IsVisibleInTree() && b.Text.Contains(SkinSettings.Alternate?"Astra":"Lord"));
+                async Task CheckOrrery(){
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_PREVIEW")!="1")return;
+                    var preview=screen.FindChild("STS2CharacterModelPreview",true,false)??throw new Exception("Missing Skin Changer preview");
+                    var orb=preview.FindChildren("Orrery","Sprite2D",true,false).OfType<Sprite2D>().Single(s=>s.IsVisibleInTree());
+                    if(orb.Texture==null)throw new Exception("Preview orrery missing texture");
+                    var frame=orb.GetMeta("frame").AsInt32();
+                    await Wait(.25);
+                    if(orb.GetMeta("frame").AsInt32()==frame)throw new Exception("Preview orrery stopped");
+                    var body=orb.GetParent().GetNode<Node2D>("Body");
+                    var anchor=body.Call("get_skeleton").AsGodotObject().Call("find_bone","orb_anchor").AsGodotObject();
+                    var palm=SkinSettings.Alternate?orb.GetMeta("c1_wrist").AsVector2():
+                        new Vector2(anchor.Call("get_world_x").AsSingle(),-Math.Abs(anchor.Call("get_world_y").AsSingle()))*.205f;
+                    var offset=orb.Position-palm;
+                    GD.Print("[test] preview orrery ",SkinSettings.Alternate?"Astra":"Lord"," offset=",offset);
+                    if(Math.Abs(offset.X-(SkinSettings.Alternate?12:0))>5||Math.Abs(offset.Y+34)>5)
+                        throw new Exception("Preview orrery off palm");
+                }
+                await CheckOrrery();
+                var outfit=OutfitButton();
                 var originalOutfit=SkinSettings.Alternate;
                 if(!outfit.Text.Contains(originalOutfit?"Astra":"Lord"))throw new Exception("Wrong outfit name");
                 var click=outfit.GetGlobalTransformWithCanvas()*(outfit.Size/2);
@@ -132,6 +161,7 @@ internal static class CombatTest
                 if(SkinSettings.Alternate==originalOutfit)throw new Exception("Appearance selection did not persist");
                 await Wait(.6);
                 Shot("outfit-switched");
+                await CheckOrrery();
                 var bg=screen.GetNode<Control>("AnimatedBg");
                 if(bg.FindChild("GPTSanctuary",true,false)==null)throw new Exception("Animated sanctuary missing");
                 GD.Print("[test] icon ",regent.GetNode<TextureRect>("%Icon").Texture.ResourcePath);
@@ -146,7 +176,7 @@ internal static class CombatTest
                 regent.Select();
                 await Wait(1);
                 Shot("reselect");
-                var restored=screen.GetNode<Button>("InfoPanel/GPTAppearance");
+                var restored=OutfitButton();
                 restored.EmitSignal(BaseButton.SignalName.Pressed);
                 if(SkinSettings.Alternate!=originalOutfit)throw new Exception("Appearance return failed");
                 if(bg.FindChild("GPTSanctuary",true,false)==null)throw new Exception("Reselect failed");
@@ -154,6 +184,7 @@ internal static class CombatTest
                 foreach(var button in buttons){button.DebugUnlock();button.Visible=true;}
                 await Wait(.8);
                 Shot("full-row");
+                await CheckOrrery();
                 bool filmSwitch=System.Environment.GetEnvironmentVariable("GPT_REGENT_SWITCH_VIDEO")=="1";
                 if(filmSwitch || System.Environment.GetEnvironmentVariable("GPT_REGENT_SELECT_VIDEO")=="1"){
                     var clock=System.Diagnostics.Stopwatch.StartNew();
@@ -552,6 +583,10 @@ internal static class CombatTest
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_STORAGE")=="1")
                 await BattleEffects.CheckStorage(tree);
             var body=layer.GetNode<Node2D>("Body");
+            var combatArt=layer.GetNodeOrNull<Node2D>("C1Bones")??body;
+#if LORD_LOCAL
+            if(!SkinSettings.Alternate)combatArt=layer.GetNode<Node2D>("LordBones");
+#endif
             var action=layer.GetNode<Sprite2D>("Action");
             var orb=layer.GetNode<Sprite2D>("Orrery");
 #if GPU_ACTORS
@@ -725,7 +760,7 @@ internal static class CombatTest
                     }
                     await Wait(.3);
                     GD.Print($"[test] shrink {mode} {typeof(T).Name} hp={hp}->{foes[0].CurrentHp} frames={captured}");
-                    if(captured!=2||foes[0].CurrentHp>=hp||body.Modulate.A!=1||orb.Modulate.A!=1)
+                    if(captured!=2||foes[0].CurrentHp>=hp||combatArt.Modulate.A!=1||orb.Modulate.A!=1)
                         throw new Exception("Shrink hit, capture or recovery failed");
                 }
                 foreach(string mode in new[]{"normal","enemy","both","hero"}){
@@ -1403,6 +1438,58 @@ internal static class CombatTest
                 await Wait(.7);
                 await PlayerCmd.GainEnergy(20,player);
                 if(gallery){await Gallery();return;}
+#if LORD_LOCAL
+                if(System.Environment.GetEnvironmentVariable("GPT_LORD_CHAIN")=="1"){
+                    NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+                    foreach(var foe in combat.HittableEnemies){
+                        await CreatureCmd.SetMaxHp(foe,500);await CreatureCmd.SetCurrentHp(foe,500);
+                    }
+                    var wings=layer.GetNode<Node2D>("VoidWings");
+                    async Task Send<T>(double delay,bool targeted=false) where T:CardModel{
+                        var card=hand.Cards.OfType<T>().First();
+                        var victim=targeted?combat.HittableEnemies.First():null;
+                        GD.Print("[lord] play ",card.Id.Entry," ",frame);
+                        if(!card.TryManualPlay(victim))throw new Exception("Rejected "+card.Id.Entry);
+                        await Wait(delay);
+                    }
+                    await Wait(1.25);
+                    await Send<StrikeRegent>(.62,true);
+                    await Send<Venerate>(.57);
+                    await Send<DefendRegent>(1.35);
+                    await CardPileCmd.RemoveFromCombat(hand.Cards.ToList());
+                    int round=combat.RoundNumber;
+                    await Add<VoidForm>();await Play<VoidForm>();
+                    for(int i=0;i<200&&(combat.RoundNumber==round||!wings.Visible||wings.GetMeta("remaining").AsInt32()!=2);i++)await Wait(.1);
+                    if(!wings.Visible||wings.GetMeta("remaining").AsInt32()!=2)throw new Exception("No wing refresh");
+                    // The power refresh precedes the draw and energy reset.
+                    await Wait(1.65);
+                    await CardPileCmd.RemoveFromCombat(hand.Cards.ToList());
+                    await PlayerCmd.GainEnergy(25,player);
+                    for(int i=0;i<4;i++){await Add<StrikeRegent>();await Add<Venerate>();}
+                    await Add<DefendRegent>();
+                    await Wait(1.25);
+                    int stars=player.PlayerCombatState!.Stars,chainHp=combat.HittableEnemies.First().CurrentHp;
+                    for(int i=0;i<3;i++)await Send<StrikeRegent>(.56,true);
+                    await Wait(.95);
+                    for(int i=0;i<3;i++)await Send<Venerate>(.51);
+                    await Wait(.58);
+                    await Send<DefendRegent>(.44);
+                    await Send<StrikeRegent>(.45,true);
+                    await Send<Venerate>(.62);
+                    await Damage(hero.Block+2);await Wait(1.18);
+                    if(player.PlayerCombatState.Stars-stars!=8||chainHp-combat.HittableEnemies.First().CurrentHp!=24)
+                        throw new Exception("Chain outcome mismatch");
+                    await CardPileCmd.RemoveFromCombat(hand.Cards.ToList());
+                    await Add<ChildOfTheStars>();await Wait(.4);
+                    await Send<ChildOfTheStars>(2.36);
+                    await Add<Begone>();await Add<StrikeRegent>();await Wait(.35);
+                    await Send<Begone>(.91);await Send<MinionStrike>(.95,true);
+                    await Wait(.64);
+                    if(!wings.Visible||wings.GetMeta("remaining").AsInt32()!=0)throw new Exception("Wrong final wing state");
+                    GD.Print("[lord] chain passed");
+                    return;
+                }
+#endif
                 if(voidTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
                     var wings=layer.GetNode<Node2D>("VoidWings");
@@ -1435,6 +1522,9 @@ internal static class CombatTest
                     await Add<CrashLanding>();await Play<CrashLanding>();Check(3);
                     var stock=(CanvasItem)HarmonyLib.AccessTools.Field(typeof(VoidFormPower),"_vfx").GetValue(hero.GetPower<VoidFormPower>())!;
                     if(stock.Visible||wings.Modulate.A<.99f)throw new Exception("Wrong visuals after landing");
+                    await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                    await Add<Venerate>();await Play<Venerate>();
+                    await Damage(hero.Block+2);await Wait(1.2);
                     await PowerCmd.Remove<VoidFormPower>(hero);await Wait(1.2);Check(-1);
                     if(GodotObject.IsInstanceValid(stock)&&stock.Visible)throw new Exception("Stock rays returned after removal");
                     NHoverTipSet.shouldBlockHoverTips=false;
@@ -1733,7 +1823,7 @@ internal static class CombatTest
                         if(hp-target.CurrentHp!=damage||other.CurrentHp!=untouched||resources.Stars-stars!=(lethal?5:0)||
                            (card is KinglyKick&&energy-resources.Energy!=3)||
                            events.Count(e=>e.StartsWith("landing enemies=1 "))!=1||events.Count(e=>e.StartsWith("landing contact "))!=1||
-                           layer.FindChild("LandingField",true,false)!=null||body.Modulate.A!=1||orb.Modulate.A!=1)
+                           layer.FindChild("LandingField",true,false)!=null||combatArt.Modulate.A!=1||orb.Modulate.A!=1)
                             throw new Exception("Single-target landing "+typeof(T).Name);
                     }
                     await Check<KnockoutBlow>(false,30);
@@ -1764,7 +1854,7 @@ internal static class CombatTest
                         GD.Print($"[test] breath {typeof(T).Name} upgrade={upgrade} hp={hp}->{foes[0].CurrentHp} energyNext={power}");
                         if(hp-foes[0].CurrentHp!=damage||foes[1].CurrentHp!=other||power!=energy||
                            events.Count(e=>e.StartsWith("breath burst "))!=1||events.Count(e=>e.StartsWith("breath damage "))!=1||
-                           layer.FindChild("BreathField",true,false)!=null||body.Modulate.A!=1||orb.Modulate.A!=1)
+                           layer.FindChild("BreathField",true,false)!=null||combatArt.Modulate.A!=1||orb.Modulate.A!=1)
                             throw new Exception("Breath damage, energy, count or cleanup");
                     }
                     await CheckBreath<Hegemony>(false,15,2);
@@ -1997,7 +2087,7 @@ internal static class CombatTest
                     if(a.CurrentHp!=41||hand.Cards.OfType<Debris>().Count()!=debris+1||
                        BattleEffects.Events.Count(e=>e.Name.StartsWith("landing contact"))!=4||
                        layer.FindChild("LandingField",true,false)!=null||layer.FindChild("LandingCaster",true,false)!=null||
-                       body.Modulate.A!=1||orb.Modulate.A!=1||layer.GetNode<Node2D>("Shadow").Modulate.A!=1)throw new Exception("Single or cleanup");
+                       combatArt.Modulate.A!=1||orb.Modulate.A!=1||layer.GetNode<Node2D>("Shadow").Modulate.A!=1)throw new Exception("Single or cleanup");
                     await Play<DefendRegent>();
                     if(hero.Block!=5)throw new Exception("Follow-up guard");
                     PlayerCmd.EndTurn(player,false);
@@ -2076,7 +2166,15 @@ internal static class CombatTest
                 await Wait(.6);
             }
             using var times=new StreamWriter(Path.Combine(path,"times.txt"));
+#if LORD_LOCAL
+            using var rigLog=new StreamWriter(Path.Combine(path,"lord.csv"));
+            using var pointsLog=new StreamWriter(Path.Combine(path,"joints.csv"));
+            rigLog.WriteLine("frame,time,clip,hipX,hipY,tipX,tipY,bootError,stretch,hipStep,tipStep,chestX,chestY,wingError");
+#endif
             using var csv=new StreamWriter(Path.Combine(path,"motions.csv"));
+            using var sockets=voidTest?new StreamWriter(Path.Combine(path,"wings.csv")):null;
+            sockets?.WriteLine("frame,clip,index,x,y,angle,alpha");
+            var wingBounds=new Dictionary<string,Rect2>();
             csv.WriteLine("time,hp,block,clip,frame,orbX,orbY");
             var start=Time.GetTicksMsec();
             var skeleton=body.Call("get_skeleton").AsGodotObject();
@@ -2093,11 +2191,20 @@ internal static class CombatTest
                 if(!gallery && t<frame/40.0)continue;
                 var death=layer.GetNodeOrNull<Sprite2D>("Death");
                 string clip="idle";int index=-1;
+#if C1_LOCAL
+                if(SkinSettings.Alternate && (combatArt==body || body.Modulate.A!=0))
+                    throw new Exception("C1 missing or old Spine attachments visible");
+#if LORD_LOCAL
+                if(!SkinSettings.Alternate && (combatArt==body||body.Modulate.A!=0))throw new Exception("Lord rig missing");
+#else
+                if(!SkinSettings.Alternate && combatArt!=body)throw new Exception("C1 active on Lord");
+#endif
+#endif
                 if(death!=null){clip=death.Visible?"death":"gone";index=death.GetMeta("frame").AsInt32();}
                 else if(layer.FindChild("BreathField",true,false) is Sprite2D beam){clip="breath";index=beam.GetMeta("frame").AsInt32();}
                 else if(layer.FindChild("LandingField",true,false) is Sprite2D dragon){clip="landing";index=dragon.GetMeta("frame").AsInt32();
                     if(layer.FindChild("LandingSky",true,false)!=null)throw new Exception("Unexpected landing night");
-                    if(index>=90&&(!body.Visible||!orb.Visible||body.Modulate.A!=1||orb.Modulate.A!=1))
+                    if(index>=90&&(!body.Visible||!orb.Visible||combatArt.Modulate.A!=1||orb.Modulate.A!=1))
                         throw new Exception("Live idle missing on return");}
                 else if(action.Visible){
                     clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();
@@ -2113,15 +2220,42 @@ internal static class CombatTest
                     "guard"=>10.08f,"power" or "powerBody"=>10.78f,
                     "command"=>9.74f,"dispatch"=>9.40f,"sweep"=>9.46f,_=>0
                 };
+#if LORD_LOCAL
+                if(!SkinSettings.Alternate){
+                    expectedTime=0; // Lord never rewinds its idle track after a baked clip.
+                    var pos=combatArt.GetMeta("lord_pose").AsVector4();
+                    var step=combatArt.GetMeta("lord_step").AsVector4();
+                    var chest=combatArt.GetMeta("lord_chest").AsVector2();
+                    var screen=((Node2D)layer).GetGlobalTransformWithCanvas();
+                    var points=combatArt.GetMeta("lord_points").AsVector2Array();
+                    pointsLog.Write(combatArt.GetMeta("lord_clock").AsSingle().ToString("F4",System.Globalization.CultureInfo.InvariantCulture));
+                    foreach(var point in points){
+                        var xy=screen*point;
+                        pointsLog.Write(FormattableString.Invariant($",{xy.X:F3},{xy.Y:F3}"));
+                    }
+                    pointsLog.WriteLine();
+                    var wingLayer=layer.GetNode<Node2D>("VoidWings");
+                    var drift=wingLayer.Visible?wingLayer.Position.DistanceTo(chest):0;
+                    rigLog.WriteLine(FormattableString.Invariant($"{frame},{t:F4},{clip},{pos.X},{pos.Y},{pos.Z},{pos.W},{step.X},{step.Y},{step.Z},{step.W},{chest.X},{chest.Y},{drift}"));
+                    if(drift>.01f||step.Y>.01f||!pos.IsFinite())throw new Exception($"Disconnected Lord rig {frame} {step} {drift}");
+                }
+#endif
                 if(clip=="idle" && expectedTime>0 && action.GetMeta("frame").AsInt32()>=Motions.Duration(previousClip)*50-6){
                     float actual=state.Call("get_current",0).AsGodotObject().Call("get_track_time").AsSingle();
                     var anchor=new Vector2(Axis("orb_anchor","x"),-Math.Abs(Axis("orb_anchor","y")))*.205f;
                     if(Math.Abs(actual-expectedTime)>.15f || !orb.Visible ||
-                       orb.Position.DistanceTo(anchor+new Vector2(0,-32.53f))>4)
+                       orb.Position.DistanceTo(orb.HasMeta("c1_wrist")?orb.GetMeta("c1_wrist").AsVector2()+new Vector2(12.054f,-35.3584f):anchor+new Vector2(0,-32.53f))>4)
                         throw new Exception($"Idle mismatch after {previousClip} at {actual}, orb {orb.Position}, palm {anchor}");
                     GD.Print($"[test] idle after {previousClip} at {actual}, orb {orb.Position}");
                 }
                 previousClip=clip;
+                if(voidTest && layer.GetNode<Node2D>("VoidWings") is { Visible:true } wing){
+                    var pos=wing.Position;
+                    if(!pos.IsFinite()||pos.Y>=-100||!float.IsFinite(wing.Rotation))
+                        throw new Exception($"Invalid wing socket {clip} {pos}");
+                    wingBounds[clip]=wingBounds.TryGetValue(clip,out var box)?box.Expand(pos):new Rect2(pos,Vector2.Zero);
+                    sockets!.WriteLine(FormattableString.Invariant($"{frame},{clip},{index},{pos.X:F4},{pos.Y:F4},{wing.Rotation:F5},{wing.Modulate.A:F3}"));
+                }
                 csv.WriteLine(FormattableString.Invariant($"{t:F4},{hero.CurrentHp},{hero.Block},{clip},{index},{orb.Position.X:F1},{orb.Position.Y:F1}"));
                 if(captureFrames){
                     using var im=tree.Root.GetTexture().GetImage();
@@ -2131,6 +2265,13 @@ internal static class CombatTest
                 frame++;
             }
             await run;
+            if(voidTest){
+                foreach(var name in new[]{"idle","powerBody","guard","strike","skill","hurt"}){
+                    var size=wingBounds.GetValueOrDefault(name).Size;
+                    GD.Print("[test] wing travel ",name," ",size);
+                    if(size.X<.05f || size.Y<.05f)throw new Exception("Stationary wings on "+name);
+                }
+            }
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"cadence.csv"),cadence.Select(x=>x.ToString()));
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));

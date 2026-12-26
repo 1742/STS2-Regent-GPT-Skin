@@ -1,4 +1,9 @@
-import {fs,assert,C,S,s,loader,json,tmp,out,W,H,ground,pose,anchor,figure,orb,e,clamp,mix,tau} from './float-v026.mjs';
+import {pathToFileURL} from 'node:url';
+
+// Importing the compositor for a rig study must not rebuild production assets.
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+const source=await import('./float-v026.mjs');
+const {fs,assert,S,s,loader,json,tmp,out,pose}=source;
 
 // Bake absolute local channels for an independent, non-looping Spine clip.
 // Render from the same samples, keeping the star and erosion in separate passes.
@@ -45,6 +50,10 @@ for(const ext of ['json','spine-json'])fs.writeFileSync(out+'export/regent-study
 if(process.argv.includes('--export-only'))process.exit(0);
 if(process.argv.includes('--check'))process.exit(0);
 
+renderDeath(source,(i,c)=>fs.writeFileSync((process.env.GPT_FRAME_DIR||tmp)+'f'+i+'.png',c.toBuffer('image/png')));
+}
+
+export function renderDeath({C,W,H,ground,anchor,figure,orb,e,clamp,mix,tau},write,transparent=!!process.env.GPT_FRAME_DIR){
 const c=C(W,H),g=c.getContext('2d'),dust=[],bits=[];
 let seed=2607;
 function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
@@ -90,10 +99,10 @@ for(let i=0;i<120;i++){
 }
 for(let i=0;i<180;i++){
  const t=i/30-.6;
- g.globalAlpha=1;if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,W,H);}
+ g.globalAlpha=1;if(transparent)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,W,H);}
  const rise=e(.26,2.02,t);
  g.globalAlpha=(1-.52*rise)*(1-e(2.98,3.92,t));g.fillStyle='#222b31';g.beginPath();
- g.ellipse(413-8*rise,ground,110-32*rise,10-3*rise,0,0,tau);if(!process.env.GPT_FRAME_DIR)g.fill();g.globalAlpha=1;
+ g.ellipse(413-8*rise,ground,110-32*rise,10-3*rise,0,0,tau);if(!transparent)g.fill();g.globalAlpha=1;
  if(t<4.21){
   const body=figure(t);
   if(t>2.8){
@@ -118,6 +127,7 @@ for(let i=0;i<180;i++){
   spark(p.x+p.dx*u+11*u*Math.sin(7*u+p.phase),p.y-p.rise*u*(1.26-.26*u),
    p.r*(1-.65*u)*pulse,(1-e(.35,1,u))*pulse);
  }
- fs.writeFileSync((process.env.GPT_FRAME_DIR||tmp)+'f'+i+'.png',c.toBuffer('image/png'));
+ write(i,c);
 }
 console.log('White particles',dust.length);
+}

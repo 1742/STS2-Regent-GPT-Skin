@@ -1,3 +1,4 @@
+import {sampleWing} from './wing-socket.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {orb} from '../vfx/orrery-orb.mjs';
@@ -95,6 +96,7 @@ const feet=()=>[...xy('near_foot'),...xy('far_foot')],fixed=feet();
 for(const i of frames){
  const t=8+i/50,a=(i%100-30)/50,[x,y]=pose(t-.09,a-.09);
  pose(t,a);assert.deepEqual(feet(),fixed);
+ if(sampleWing(i,bone))continue;
  const open=straight?curve(a,-.06,0,0,1,.73,1,.84,0):0;
  sk.findSlot('near_hand').color.a=open?0:1;
  if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,640,816);}

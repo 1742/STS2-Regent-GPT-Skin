@@ -46,7 +46,14 @@ internal sealed class Rig {
         var rig=JsonSerializer.Deserialize<Rig>(Read("rig.json"))!;
         for(int i=0;i<rig.names.Length;i++)rig.Indices[rig.names[i]]=i;
         foreach(var mesh in rig.parts.Values)mesh.Prepare();
+#if LORD_PACKED
+        rig.packed=new byte[4];
+#elif C1_LOCAL
+        // Procedural instrument commands need a valid GPU buffer, but no body atlas.
+        rig.packed=rig.lord?Read("atlas.rgba"):new byte[4];
+#else
         rig.packed=Read("atlas.rgba");
+#endif
         if(!deferCpu){rig.PrepareCpu();rig.packed=[];}
         return rig;
     }

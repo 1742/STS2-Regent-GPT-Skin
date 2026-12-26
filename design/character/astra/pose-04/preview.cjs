@@ -1,0 +1,11 @@
+const {createCanvas,Path2D}=require('../../../../.godot/rig-analysis/node_modules/@napi-rs/canvas')
+const fs=require('fs')
+const {draw,poses,names,desc}=new Function('Path2D',fs.readFileSync(__dirname+'/pose.js','utf8')+';return {draw,poses,names,desc}')(Path2D)
+const cv=createCanvas(1980,1520),k=cv.getContext('2d')
+k.scale(2,2);k.fillStyle='#fffcfc';k.fillRect(0,0,990,760)
+poses.forEach((p,j)=>{
+ k.save();k.translate(j*330,0);k.fillStyle='#493e67';k.font='bold 20px "Microsoft YaHei"';k.fillText('ABC'[j]+'    '+names[j],22,32)
+ k.font='14px "Microsoft YaHei"';k.fillStyle='#796e8b';k.fillText(desc[j],22,56)
+ k.fillStyle='#e1dfeb';k.fillRect(329,18,1,715);k.translate(-127,72);draw(k,p);k.restore()
+})
+fs.writeFileSync(__dirname+'/compare.png',cv.toBuffer('image/png'))

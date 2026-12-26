@@ -50,7 +50,11 @@ internal sealed partial class BattleEffects
             var data=ReadFrames("landing");
             foreach(int i in new[]{18,32,59,84})
                 if(!data.ContainsKey((false,i)))throw new IOException("Missing dragon frame "+i);
+#if LORD_PACKED
+            if(!data.ContainsKey((true,11))||!data.ContainsKey((true,90)))
+#else
             if(!data.ContainsKey((true,0))||!data.ContainsKey((true,90)))
+#endif
                 throw new IOException("Missing transformation");
             frames=data;
         }
@@ -80,7 +84,7 @@ internal sealed partial class BattleEffects
             host.motions.Clear();
             host.transformed=this;
             // Keep Spine and its palm anchor running throughout the transformation.
-            bodyTint=host.body.Modulate;orbTint=orb.Modulate;shadowTint=shadow.Modulate;
+            bodyTint=host.Artwork.Modulate;orbTint=orb.Modulate;shadowTint=shadow.Modulate;
             Trace($"landing enemies={xs.Length} center={center} scale={size}");
             Step(0);
         }
@@ -89,7 +93,7 @@ internal sealed partial class BattleEffects
             host.transformed=null;
             if(Live(caster))caster.Hide();
             if(Live(shadow))shadow.Modulate=shadowTint;
-            if(Live(host.body))host.body.Modulate=bodyTint;
+            if(Live(host.Artwork))host.Artwork.Modulate=bodyTint;
             if(Live(orb))orb.Modulate=orbTint;
         }
         public override void Free(){Release();base.Free();}
@@ -123,14 +127,24 @@ internal sealed partial class BattleEffects
             // Only sparkles are baked on return. Reveal the actual idle pose
             // and its moving orrery so release never swaps positions or phases.
             float reveal=Mathf.SmoothStep(1.25f,1.49f,t);
-            host.body.Modulate=new Color(bodyTint,bodyTint.A*reveal);
+#if LORD_PACKED
+            reveal+=1-Mathf.SmoothStep(.02f,.16f,t);
+#elif C1_LOCAL
+            if(SkinSettings.Alternate)reveal+=1-Mathf.SmoothStep(.02f,.16f,t);
+#endif
+            host.Artwork.Modulate=new Color(bodyTint,bodyTint.A*reveal);
             orb.Modulate=new Color(orbTint,orbTint.A*Mathf.SmoothStep(1.34f,1.49f,t));
             shadow.Modulate=new Color(shadowTint,shadowTint.A*(1-Ramp(t,.04f,.16f)+reveal));
             Show(caster,true,i,Vector2.One);
         }
         private static void Show(Sprite2D sprite,bool hero,int i,Vector2 scale){
             sprite.SetMeta("frame",i);
+#if C1_LOCAL
+            if(hero&&i<=10&&SkinSettings.Alternate){sprite.Hide();return;}
+            var art=frames;
+#else
             var art=hero&&i<=10&&SkinSettings.Alternate?AlternateCasters:frames;
+#endif
             if(!art.TryGetValue((hero,i),out var frame)){sprite.Hide();return;}
             sprite.Texture=frame.Texture;
             sprite.Offset=frame.Offset/frame.Scale;

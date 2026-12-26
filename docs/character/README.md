@@ -4,6 +4,14 @@
 
 Astra 穿紫白礼装，Lord 穿黑白原装。两套共用动作节奏、掌心星象仪、白龙形态和游戏逻辑，拆件与补画按各自衣形制作。演示页可以直接在本机打开，左侧是 Lord，右侧是 Astra。
 
+## 0.2.81 人物演示
+
+默认片源在 [081](../../design/character/081/)。战斗与商店由 [CharacterGallery.cs](../../tools/game/CharacterGallery.cs) 在游戏的独立视口中按每秒 30 帧录制。两套外观各自运行待机与动作，按相同时间发出指令。展翼时拉远镜头，攻击、施法、受击、翻掌与死亡各自留出动作空间。实机区单独展示离线档 40004 的原始游戏画面。历史片源 `current/` 对应 Astra C，`astra/` 对应 0.2.67。
+
+重建 Lord 时依次运行 `tools/rig/c1-study/` 的 lord-idle.mjs 和 lord-actions.mjs，再运行 `tools/rig/lord-study/` 的 attack.mjs、attack.mjs --skill、guard.mjs、command.mjs、dispatch.mjs、sweep.mjs、death.mjs 和 flow.mjs。脚本用 `node <文件> video`，施法在 video 后加 `--skill`。已有定稿导出时可直接使用 [本机打包步骤](../development/game.md)。历史试稿和逐帧对照文件不参与正式构建。
+
+使用 `local.ps1 -Smoke` 编译隔离测试包，在每次启动 [smoke.ps1](../../tools/game/smoke.ps1) 前设置 `GPT_CHARACTER_GALLERY`。三次分别取 `attack,skill,guard,power,hurt,command,dispatch,sweep,death`、`idle`、`shop`。将返回的三个录制目录按顺序交给 [character-gallery.ps1](../../tools/game/character-gallery.ps1) 的 `-Actions`、`-Idle`、`-Shop`。该脚本只更新双人演示、选人、商店实机和母稿，保留独立录制的虚空形态实机。用 `node tools/game/check-character.cjs` 在本机 Chrome 检查播放和切换。
+
 | 制作任务 | 查阅 |
 | --- | --- |
 | 补画设定或透明战斗原画 | [神态、造型和参考](design.md) |

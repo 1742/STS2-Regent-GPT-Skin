@@ -137,9 +137,21 @@ internal static class RoomSkin
         if(!GodotObject.IsInstanceValid(visual)||!visual.IsInsideTree()||visual.HasNode("GPTDefeat")||visual.HasNode("GPTRegent"))return;
         var layer=new Node2D{Name="GPTDefeat",Position=new Vector2(-8,-6)};
         visual.AddChild(layer);
+#if LORD_PACKED
+        Motions.RoomDeathC1(layer);
+        visual.GetNode<Node2D>("%Visuals").Hide();
+#else
+#if C1_LOCAL
+        if(SkinSettings.Alternate){
+            Motions.RoomDeathC1(layer);
+            visual.GetNode<Node2D>("%Visuals").Hide();
+            return;
+        }
+#endif
         var sprite=Motions.CreateDeath(layer);
         visual.GetNode<Node2D>("%Visuals").Hide();
         float duration=Motions.Duration("death");
         layer.CreateTween().TweenMethod(Callable.From<float>(t=>Motions.DeathFrame(sprite,t)),0f,duration,duration);
+#endif
     }
 }

@@ -1,0 +1,37 @@
+                if(System.Environment.GetEnvironmentVariable("C1_FRAMES")!=null){
+                    var ui=MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.Hand;
+                    var view=ui.GetViewport();
+                    void MoveTo(Vector2 p)=>view.PushInput(new InputEventMouseMotion{Position=p,GlobalPosition=p},true);
+                    void Click(Vector2 p,bool down,MouseButton button=MouseButton.Left)=>view.PushInput(new InputEventMouseButton{Position=p,GlobalPosition=p,ButtonIndex=button,Pressed=down},true);
+                    var mouse=typeof(MegaCrit.Sts2.Core.Nodes.Combat.NCardPlay).Assembly.GetTypes().Single(t=>t.Name=="NMouseCardPlay");
+                    var probe=new HarmonyLib.Harmony("gpt.c1.offline.mouse");
+                    probe.Patch(HarmonyLib.AccessTools.Method(mouse,"IsCardInPlayZone"),prefix:new HarmonyLib.HarmonyMethod(typeof(CombatTest),nameof(C1Zone)));
+                    if(!hand.Cards.OfType<Venerate>().Any())await Add<Venerate>();
+                    await Wait(.65);
+                    foreach(bool cancel in new[]{true,false}){
+                        var h=ui.ActiveHolders.First(h=>h.CardNode?.Model is Venerate v&&hand.Cards.Contains(v));
+                        var card=h.CardNode!.Model!;
+                        var pos=h.Hitbox.GetGlobalTransformWithCanvas()*(h.Hitbox.Size*.5f);
+                        var dest=new Vector2(884,325);
+                        int before=player.PlayerCombatState!.Stars;
+                        c1Zone=false;MoveTo(pos);await Wait(.1);Click(pos,true);await Wait(.04);
+                        if(!ui.InCardPlay)ui.Call("StartCardPlay",h,false);
+                        c1Zone=true;MoveTo(dest);await Wait(.79);
+                        if(!action.Visible||action.GetMeta("clip").AsString()!="aim")throw new Exception("C1 pickup");
+                        if(cancel){Click(dest,true,MouseButton.Right);Click(dest,false,MouseButton.Right);}
+                        Click(dest,false);await Wait(.10);
+                        string clip=action.GetMeta("clip").AsString();
+                        if(!action.Visible||clip!=(cancel?"cancel":"skill"))throw new Exception("C1 release "+clip);
+                        await Wait(1.25);
+                        if(hand.Cards.Contains(card)!=cancel||player.PlayerCombatState.Stars-before!=(cancel?0:2))throw new Exception("C1 skill payment");
+                        GD.Print("[study] manual cancel=",cancel," stars=",player.PlayerCombatState.Stars-before);
+                    }
+                    probe.UnpatchAll("gpt.c1.offline.mouse");
+                    await Add<Venerate>();await Wait(.55);
+                    var auto=hand.Cards.OfType<Venerate>().First();
+                    int stars=player.PlayerCombatState!.Stars;
+                    await CardCmd.AutoPlay(new ThrowingPlayerChoiceContext(),auto,null);
+                    await Wait(1.3);
+                    if(hand.Cards.Contains(auto)||player.PlayerCombatState.Stars-stars!=2)throw new Exception("C1 autoplay payment");
+                    GD.Print("[study] autoplay stars=",player.PlayerCombatState.Stars-stars);
+                }

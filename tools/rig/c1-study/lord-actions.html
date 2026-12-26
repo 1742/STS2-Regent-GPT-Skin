@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · 动作对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101522;color:#dde5f8;font:16px/1.5 "Microsoft YaHei",sans-serif}main{margin:auto;max-width:min(1540px,calc(176vh - 193px));padding:12px}
+header,section{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0}header strong{font-size:20px;margin-right:auto}canvas{width:100%;display:block;background:#1d2438;border-radius:8px;margin:8px 0}
+button,select{font:inherit;color:inherit;cursor:pointer;padding:5px 12px;border:1px solid #434f67;border-radius:7px;background:#242d42}button:hover{border-color:#f5d598}
+button[aria-pressed=true],#play{background:#f5d598;color:#20273a}input{flex:1;min-width:120px;accent-color:#f5d598}output{font:15px monospace}small{color:#acb8d4}video{display:none}
+@media(max-width:680px){body{font-size:14px}button,select{padding:4px 7px}main{padding:7px;max-width:100%}header strong{width:100%}}
+</style>
+<main>
+<header><strong>Lord　动作对照</strong><button id="hurt">受击</button><button id="power">能力</button><button id="full">全身</button><button id="arms">双臂与手腕</button><button id="lower">裙摆与尾巴</button><button id="guide" aria-pressed="false">位置参考线</button></header>
+<video id="src" muted loop playsinline preload="auto"></video><canvas id="screen"></canvas>
+<section><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button><input aria-label="时间" type="range" min="0" max="99" step="1" value="0" id="slider"><output id="status"></output><select id="rate" aria-label="速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="1.5">1.5 ×</option></select></section>
+<small>左侧原版，右侧新版。F025 起动。空格播放或暂停，方向键逐帧查看。参考线标出脚底和站姿重心位置。</small>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('src'),c=$('screen'),g=c.getContext('2d')
+const clips={hurt:{n:100,w:740,h:840,x:448,y:800,s:.46},power:{n:155,w:1040,h:800,x:562,y:765,s:.4}}
+let clip,zoom='full',lines=false
+const frame=()=>Math.min(clip.n-1,Math.floor(v.currentTime*50+.0001))
+function refresh(){
+ if(v.readyState<2)return
+ const {w,h,x,y,s}=clip,f=frame(),half=c.width/2
+ $('status').textContent='F'+String(f).padStart(3,'0')+'  '+((f-25)/50).toFixed(2)+' s'
+ $('slider').value=f
+ const [left,top,width,height]=zoom==='full'?[0,0,w,h]:zoom==='arms'?[x-806*s,y-1500*s,1420*s,972*s]:[x-940*s,y-865*s,1380*s,920*s]
+ const pad=zoom==='full'?0:54
+ g.fillStyle='#181e30';g.fillRect(0,0,c.width,c.height)
+ for(let j=0;j<2;j++){
+  g.drawImage(v,j*w+left,top,width,height,j*half,pad,half,c.height-pad)
+  if(pad){
+   g.font='bold 25px Microsoft YaHei';g.textAlign='center';g.fillStyle=j?'#f5d598':'#cad4ed'
+   g.fillText(j?'新版':'原版',half*(j+.5),37)
+  }
+  if(lines){
+   g.save();g.translate(half*j,pad);g.scale(half/width,(c.height-pad)/height)
+   g.lineWidth=1.2;g.setLineDash([6,5]);g.strokeStyle='#9fddecac';g.beginPath()
+   g.moveTo(0,y-top);g.lineTo(width,y-top)
+   g.moveTo(x-44*s-left,0);g.lineTo(x-44*s-left,height);g.stroke();g.restore()
+  }
+ }
+}
+function view(z){
+ zoom=z
+ c.width=z==='full'?clip.w*2:1680;c.height=z==='full'?clip.h:z==='arms'?629:614
+ for(const k of ['full','arms','lower'])$(k).setAttribute('aria-pressed',z===k)
+ refresh()
+}
+function change(k){
+ clip=clips[k];$('slider').max=clip.n-1
+ for(const n of Object.keys(clips))$(n).setAttribute('aria-pressed',n===k)
+ v.src=k+'.mp4';v.defaultPlaybackRate=v.playbackRate=+$('rate').value
+ view(zoom);v.play().catch(refresh)
+}
+for(const n of Object.keys(clips))$(n).onclick=()=>change(n)
+for(const z of ['full','arms','lower'])$(z).onclick=()=>view(z)
+$('guide').onclick=()=>{lines=!lines;$('guide').setAttribute('aria-pressed',lines);refresh()}
+function seek(f){v.pause();v.currentTime=((f+clip.n)%clip.n+.1)/50}
+function step(d){seek(frame()+d)}
+$('slider').oninput=e=>seek(+e.target.value)
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('rate').onchange=e=>v.playbackRate=+e.target.value
+$('play').onclick=c.onclick=()=>v.paused?v.play():v.pause()
+v.onpause=()=>{$('play').textContent='播放';refresh()}
+v.onplay=()=>{$('play').textContent='暂停';requestAnimationFrame(tick)}
+v.onseeked=v.onloadeddata=refresh
+function tick(){refresh();if(!v.paused)requestAnimationFrame(tick)}
+window.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Space'].includes(e.code)){e.preventDefault();if(e.code==='Space')$('play').click();else step(e.code==='ArrowRight'?1:-1)}}
+change('hurt')
+</script></html>

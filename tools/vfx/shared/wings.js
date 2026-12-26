@@ -1,7 +1,8 @@
 // Seconds. One pair on opposite membranes represents one free play.
 function voidScene(g,make,wing,orbit,growth,images,falling=false,bake=null){
  const {arena,blade,idle,...clips}=images;
- const swords=!bake&&orbit(g,arena,null,null),tex=!bake&&growth(make,arena,null,blade,null)(g).project(1.6);
+ const scene=!bake&&!images.wingsOnly;
+ const swords=scene&&orbit(g,arena,null,null),tex=scene&&growth(make,arena,null,blade,null)(g).project(1.6);
  const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,f)=>a+(b-a)*f;
  const ease=x=>(x=clamp(x),x*x*(3-2*x)),tau=Math.PI*2;
  const layer=make(1300,960),w=layer.getContext('2d');
@@ -128,8 +129,8 @@ function voidScene(g,make,wing,orbit,growth,images,falling=false,bake=null){
   }
   g.restore()
  }
- if(bake)return (t,charge,cast,spread)=>{
-  bake.points=[];
+ if(!scene)return (t,charge,cast,spread)=>{
+  if(bake)bake.points=[];
   for(const side of [1,-1])paint(t,charge,cast,side,charge,spread)
  };
  return function draw(t,{count=null,motion='auto',five=false,zoom=false,spend=false}={}){

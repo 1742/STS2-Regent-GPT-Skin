@@ -1,4 +1,5 @@
 import {character,rigBase,motionDir} from '../rig/paths.mjs';
+import {sampleWing} from './wing-socket.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {orb} from '../vfx/orrery-orb.mjs';
@@ -108,6 +109,7 @@ for(const i of frames){
  const lag=high?.09-.08*curve(a,-.08,0,.07,1,.69,1,.87,0):.09;
  const [x,y]=pose(t-lag,a-lag);
  pose(t,a);assert.deepEqual(feet(),fixed);
+ if(sampleWing(i,bone))continue;
  const swap=point?a>=.10&&a<.66:snap&&a>=.24&&a<.78;
  sk.findSlot('near_hand').color.a=swap?0:1;
  if(process.env.GPT_FRAME_DIR)g.clearRect(0,0,c.width,c.height);else{g.fillStyle='#343d42';g.fillRect(0,0,640,816);}

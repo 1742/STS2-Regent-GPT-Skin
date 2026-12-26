@@ -1,0 +1,280 @@
+#if COMBAT_TEST || C1_LOCAL
+using Godot;
+using System.Text.Json;
+using static System.MathF;
+namespace GPTRegent;
+internal sealed partial class Motions {
+    const float Rad=PI/180;
+    readonly string[] slots={"tail","hair","far","lining","farLeg","nearLeg","body","panel","near"};
+    readonly Sprite2D[] pieces=new Sprite2D[9];
+    readonly ShaderMaterial[] materials=new ShaderMaterial[9];
+#if !C1_LOCAL
+    readonly Dictionary<string,ImageTexture> images=new();
+    readonly Dictionary<string,float[][]> tracks=JsonSerializer.Deserialize<Dictionary<string,float[][]>>(File.ReadAllText(Path.Combine(folder,"../bones.json")))!;
+#endif
+    readonly float[] poseNow=new float[14],fromPose=new float[14],nextPose=new float[15],restPose=new float[25],p=new float[14];
+    readonly Vector4[] hinges=new Vector4[7];
+    string prior=""; float priorAge,elapsed,weight,entryWeight,delay,filteredX,filteredY;
+    bool prepared;
+    Node2D? bones;
+    float lastDeath;
+    Sprite2D? mantle;
+#if !C1_LOCAL
+    readonly Dictionary<string,Vector4> regions=new();
+    StreamWriter? log;
+    ImageTexture Part(string name){
+        if(images.TryGetValue(name,out var image))return image;
+        bool fx=name.StartsWith("fx-");
+        using var im=Image.LoadFromFile(Path.GetFullPath(Path.Combine(folder,fx?"":"../../parts",name+".png")).Replace('\\','/'));
+        if(im==null||im.IsEmpty())throw new IOException(name);
+        im.Convert(Image.Format.Rgba8);
+        if(fx||char.IsDigit(name[^1])){
+            var area=im.GetUsedRect().Grow(5).Intersection(new Rect2I(0,0,im.GetWidth(),im.GetHeight()));
+            regions[name]=new Vector4(area.Position.X,area.Position.Y,area.Size.X,area.Size.Y);
+            using var cut=im.GetRegion(area);
+            cut.FixAlphaEdges();cut.GenerateMipmaps();
+            return images[name]=ImageTexture.CreateFromImage(cut);
+        }
+        im.FixAlphaEdges();im.GenerateMipmaps();
+        return images[name]=ImageTexture.CreateFromImage(im);
+    }
+#endif
+    void Effect(Sprite2D sprite,string name,Vector2 shift,bool child=false){
+        sprite.Texture=Part(name);
+        var box=regions[name];
+        sprite.RegionEnabled=false;sprite.Centered=false;
+        sprite.Scale=Vector2.One*(child?2:2*bodyScale);
+        sprite.Offset=new Vector2(box.X-297,box.Y-420.5f)+(child?shift:lift+shift)/sprite.Scale;
+        sprite.TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps;
+    }
+    void SetupBones(){
+#if C1_LOCAL
+        var shader=Bundle.Shader;
+#else
+        var shader=new Shader{Code=File.ReadAllText(Path.Combine(folder,"../bones.gdshader"))};
+#endif
+        bones=new Node2D{Name="C1Bones",Scale=Vector2.One*bodyScale,Position=lift};
+#if !C1_LOCAL
+        GD.Print("[fit] scale=",bodyScale," lift=",lift.Y," head=",fit?1.05f:1f);
+#endif
+        var parent=body.GetParent();
+        parent.AddChild(bones);parent.MoveChild(bones,body.GetIndex()+1);
+        mantle=new Sprite2D{Name="C1Wings",Visible=false,Centered=false,Scale=Vector2.One*2,Offset=new(-297,-420.5f)};
+        bones.AddChild(mantle);
+#if C1_LOCAL
+        var erosion=Part("erosion");
+#else
+        var erosion=Part("../live/frames/erosion");
+#endif
+        for(int k=0;k<9;k++){
+            var mat=materials[k]=new ShaderMaterial{Shader=shader};
+            mat.SetShaderParameter("slot",k);
+            mat.SetShaderParameter("head_scale",fit?1.05f:1f);
+            mat.SetShaderParameter("erosion",erosion);
+            mat.SetShaderParameter("sheet",new Vector4(0,0,512,768));
+            pieces[k]=new Sprite2D{Name=slots[k],Centered=false,Texture=Part(slots[k]),Material=mat,TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps};
+            bones.AddChild(pieces[k]);
+        }
+        Part("half");Part("closed");Part("openHand");Part("cuff");
+#if !C1_LOCAL
+        for(int i=1;i<=50;i++)Part("decree"+i);
+        for(int i=2;i<=65;i++){Part("wheel-far"+i);Part("wheel-near"+i);}
+        foreach(var mode in new[]{"guard","command","dispatch","sweep","power","death"}){
+            for(int i=0;i<tracks[mode].Length;i++){
+                Part("fx-"+mode+i);
+                switch(mode){
+                    case "command":Part("snap"+i);break;
+                    case "sweep":Part("sweep"+i);break;
+                    case "dispatch":Part("dispatch-near"+i);Part("dispatch-far"+i);break;
+                    case "power":Part("fx-wings"+i);break;
+                    case "death":Part("drift"+i);break;
+                }
+            }
+        }
+        log=new StreamWriter(Path.Combine(System.Environment.GetEnvironmentVariable("GPT_REGENT_CAPTURE")!,"bones.csv"));
+        log.WriteLine("clock,dt,mode,age,hipX,hipY,kneeX,kneeY,footX,footY,tailX,tailY,tipX,tipY,maxLengthError");
+        // The defeat scene reparents the layer. Retain its live rig through the tween.
+        bones.TreeExiting+=()=>Callable.From(()=>{
+            if(GodotObject.IsInstanceValid(bones)&&bones.IsInsideTree())return;
+            log?.Dispose();log=null;
+            foreach(var tex in images.Values)tex.Dispose();images.Clear();
+            c1Texture?.Dispose();
+        }).CallDeferred();
+#endif
+    }
+    static float Q(float u){u=Math.Clamp(u,0,1);return u*u*(3-2*u);}
+    void Sample(string name,float frame,float[] dst){
+        var arr=tracks[name];frame=Math.Clamp(frame,0,arr.Length-1);
+        int i=(int)frame;var a=arr[i];var b=arr[Math.Min(i+1,arr.Length-1)];
+        for(int j=0;j<dst.Length;j++)dst[j]=a[j]+(b[j]-a[j])*(frame-i);
+    }
+    void Arm(int slot,string mode,int index){
+        bool near=slot==8;
+        int a=near?6:8;
+        float x=p[a],y=p[a+1],best=x*x+y*y;
+        string name=slots[slot];
+        Vector4 bind=default,sheet=new(0,0,512,768);
+        float rx=0,ry=0;
+        // Select the nearest painted fold, then bind it to the actual interpolated elbow.
+        if(index<0&&near&&x< -12)mode="skill";
+        if(index<0&&!near&&y>28&&x> -18)mode="skill";
+        if(index>=0){
+            var b=tracks[mode][index];
+            if(near&&mode=="power"&&b[17]>.23f)name="openHand";
+            if(!near&&mode=="guard"&&b[17]>.015f)name="cuff";
+            string? painted=mode switch{
+                "command" when near=>"snap",
+                "dispatch"=>near?"dispatch-near":"dispatch-far",
+                "sweep" when near=>"sweep",
+                "death" when !near=>"drift",_=>null};
+            if(painted!=null){
+                name=painted+index;rx=b[a];ry=b[a+1];
+                bind=new(b[0],b[1],b[2]*Rad,0);
+                sheet=mode switch{
+                    "command"=>new(0,0,500,480),"sweep"=>new(-50,0,500,480),
+                    "death"=>new(300,0,320,480),_=>new(100,0,500,480)};
+            }
+        }else if(mode=="skill"||(!near&&mode=="attack")){
+            bool attack=mode=="attack";
+            for(int i=attack?1:near?3:2;i<=(attack?50:near?62:65);i++){
+                var b=tracks[mode][i];float u=x-b[a],v=y-b[a+1],cost=u*u+v*v;
+                if(cost>=best)continue;
+                best=cost;rx=b[a];ry=b[a+1];
+                bind=new(b[0],b[1],b[2]*Rad,0);
+                sheet=attack?new(250,-96,400,440):new(100,0,500,480);
+                name=(attack?"decree":near?"wheel-near":"wheel-far")+i;
+            }
+        }
+        pieces[slot].Texture=Part(name);
+        if(regions.TryGetValue(name,out var area))sheet=new Vector4(sheet.X+area.X,sheet.Y+area.Y,area.Z,area.W);
+        materials[slot].SetShaderParameter("limb",new Vector4(x,y,rx,ry)*Rad);
+        materials[slot].SetShaderParameter("source_pose",bind);
+        materials[slot].SetShaderParameter("sheet",sheet);
+    }
+    void Mix(float dt,bool hurt,float rate,Sprite2D? deathSprite=null,float deathTime=0){
+        if(bones==null)SetupBones();
+        bool dying=deathSprite!=null;
+        bool special=dying||current!=null;
+        float rise=dying?Q((deathTime-.26f)/1.76f):0;
+        float ascent=114*rise+19*Q((deathTime-2)/2.6f)+4*Sin((deathTime-1.4f)*2.6f)*Q((deathTime-.64f)/1.76f);
+        bones!.Position=lift-new Vector2(0,ascent*bodyScale);
+        bones.Visible=!dying||deathTime<4.21f;
+        mantle!.Hide();
+        idleAge=(idleAge+dt)%24;
+        Sample("idle",idleAge*30,restPose);
+        bool acting=!special&&live&&actor!=null&&action.Visible;
+        string mode=dying?"death":current=="powerBody"?"power":current??(acting?(actor==skillActor?"skill":"attack"):hurt?"hurt":"idle");
+        string phase=acting?actor!.Phase:mode;
+        float age=dying?deathTime:special?this.age:acting?actor!.Age:hurt?hurtAge:0;
+        if(hurt)hurtAge+=dt*rate;else hurtAge=0;
+        string id=mode+"-"+phase;
+        if(id!=prior||age+.0001f<priorAge){
+            prepared=prior==mode+"-aim"&&weight>.8f;
+            Array.Copy(poseNow,fromPose,14);entryWeight=weight;elapsed=0;
+#if !C1_LOCAL
+            GD.Print("[blend] ",prior," -> ",id," idle=",idleAge," age=",age);
+#endif
+            prior=id;
+        }
+        priorAge=age;elapsed+=dt;
+        float gain=1,targetWeight=0;
+        Array.Clear(nextPose);
+        int index=-1;
+        if(special){
+            var samples=tracks[mode];
+            float u=dying?deathTime/5.4f:action.GetMeta("frame").AsInt32()/(float)(Clips[current!].Count-1);
+            float f=Math.Clamp(dying?deathTime*30:u*(samples.Length-1),0,samples.Length-1);
+            index=(int)Round(f);
+            Sample(mode,f,nextPose);
+            targetWeight=Q(u*10)*(dying?1:Q((1-u)*8));
+            if(entryWeight>0)gain=Q(elapsed/.12f);
+        }else if(acting){
+            bool skill=mode=="skill";
+            float t;
+            if(phase=="aim"){
+                t=(skill?.65f:.56f)*Math.Min(1,age/actor!.BlendDuration);
+                if(entryWeight>.15f){t=skill?.65f:.56f;gain=Q(age/actor.BlendDuration);}
+                targetWeight=Q(t/.2f);
+            }else if(phase=="fire"){
+                t=skill?1.22f+1.04f*age/.91f:.63f+1.13f*age/1.085f;
+                gain=Q(age/(prepared?.065f:actor!.BlendDuration));
+                targetWeight=1-Q((age-(skill?.65f:.81f))/.25f);
+            }else{
+                t=0;gain=Q(age/actor!.BlendDuration);
+            }
+            Sample(mode,t*30,nextPose);
+        }else if(hurt)Sample(mode,age*30,nextPose);
+        else gain=Q(elapsed/.14f);
+        weight=entryWeight+(targetWeight-entryWeight)*gain;
+        for(int k=0;k<14;k++){
+            poseNow[k]=fromPose[k]+(nextPose[k]-fromPose[k])*gain;
+            p[k]=restPose[k]*(k>=6&&k<10?1-weight:1)+poseNow[k];
+        }
+        // Filter pelvis translation in physical time. Knee and tail consume this same result.
+        float smooth=1-Exp(-dt/.043f);
+        filteredX+=(poseNow[0]-filteredX)*smooth;filteredY+=(poseNow[1]-filteredY)*smooth;
+        p[0]=restPose[0]+filteredX;p[1]=restPose[1]+filteredY;
+        if(!hurt&&!dying){p[10]=restPose[10]+filteredX*.45f;p[11]=restPose[11]+filteredY*.42f;}
+        delay+=(poseNow[5]-delay)*(1-Exp(-dt/.085f));
+        float angle=0,prev=0,error=0;
+        var root=new Vector2(212+p[0],458+p[1]);var tip=root;
+        for(int i=0;i<7;i++){
+            var b=tracks["tail"][i];float turn=restPose[18+i]+delay*(1+2.3f*i)*Rad;
+            float delta=turn-prev;
+            hinges[i]=new Vector4(b[0],b[1],(angle+b[2]+delta)*.5f,delta);
+            var joint=tip+Vector2.FromAngle(b[2]+turn)*b[3];
+            error=Max(error,Abs(joint.DistanceTo(tip)-b[3]));tip=joint;
+            prev=turn;angle=b[2];
+        }
+        materials[0].SetShaderParameter("links",hinges);
+        var trunk=new Vector4(p[0],p[1],p[2]*Rad,p[3]*Rad);
+        var cloth=new Vector4(p[4],p[5],restPose[17],0);
+        for(int k=0;k<9;k++){
+            var m=materials[k];
+            m.SetShaderParameter("trunk",trunk);m.SetShaderParameter("cloth",cloth);
+            m.SetShaderParameter("fall",new Vector4(deathTime,ascent,rise,dying?poseNow[5]:0));
+            if(k==3||k==6||k==7){
+                float lag=restPose[15]-(k==3?.97f:.68f);
+                m.SetShaderParameter("skirt",new Vector4(-14*Sin(lag)-4*Sin(2*lag-.43f),10*Sin(lag-.68f)+5*Sin(5*restPose[16]-.24f),8*Sin(lag),6*Cos(2*lag)));
+            }
+        }
+        var farLeg=new Vector4(-6*restPose[17],restPose[1]*.42f-1.5f*restPose[17],0,0);
+        if(dying){
+            var b=tracks["death"][index];
+            farLeg+=new Vector4(b[18],b[19],b[20],b[21]);
+        }else farLeg.Y+=filteredY*.42f;
+        materials[4].SetShaderParameter("limb",farLeg);
+        materials[5].SetShaderParameter("limb",new Vector4(p[10],p[11],p[12],p[13]));
+        pieces[6].Texture=Part(Max(restPose[14],nextPose[14]) switch{>1.5f=>"closed",>.5f=>"half",_=>"body"});
+        Arm(2,mode,index);Arm(8,mode,index);
+        Vector2 elbow=new(393,251),shoulder=new(354,193),hip=new(309,310);
+        Vector2 wrist=elbow+(new Vector2(431,183)-elbow).Rotated(p[9]*Rad);
+        wrist=shoulder+(wrist-shoulder).Rotated(p[8]*Rad);
+        wrist=(hip+(wrist-hip).Rotated(trunk.Z)+new Vector2(p[0]-284,p[1]-751))*bodyScale+lift;
+        if(special){
+            var sprite=deathSprite??action;
+            var b=tracks[mode][index];
+            var offset=wrist-lift-new Vector2(b[15]-284,b[16]-751)*bodyScale;
+            if(dying)offset*=1-Q((deathTime-.26f)/.53f);
+            Effect(sprite,"fx-"+mode+index,offset);
+            if(current=="power"){
+                Effect(mantle,"fx-wings"+index,new Vector2(p[0]-b[0],p[1]-b[1]),true);
+                mantle.Show();
+            }
+        }else if(acting){
+            bool skill=actor==skillActor;
+            var anchor=skill?actor!.Point("far_hand",60,38):actor!.Point("far_hand");
+            float grip=actor.Ready*(1-actor.Pulse);
+            var correction=skill?new Vector2(32+15*grip,-19-6*grip):Vector2.Zero;
+            var shift=wrist+correction*bodyScale-new Vector2(anchor.X,-anchor.Y)*.205f;
+            action.Offset=new Vector2(-actor.canvas.Origin.X,-actor.canvas.Origin.Y)+shift/action.Scale;
+        }else{
+            orb.SetMeta("c1_wrist",wrist);
+            orb.Position=wrist+new Vector2(30,-88+3*Sin(idleAge*PI/2))*bodyScale;
+        }
+#if !C1_LOCAL
+        log?.WriteLine(FormattableString.Invariant($"{idleAge:F5},{dt:F6},{id},{age:F4},{p[0]:F4},{p[1]:F4},{p[10]:F4},{p[11]:F4},{p[12]},{p[13]},{root.X:F4},{root.Y:F4},{tip.X:F4},{tip.Y:F4},{error:F7}"));
+#endif
+    }
+}
+#endif

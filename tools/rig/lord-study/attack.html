@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · {{title}}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101522;color:#dde5f8;font:16px/1.5 "Microsoft YaHei",sans-serif}main{margin:auto;max-width:clamp(780px,calc(182vh - 392px),1540px);padding:12px}
+header,section{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0}header strong{font-size:20px;margin-right:auto}canvas{width:100%;display:block;background:#1d2438;border-radius:8px;margin:8px 0}
+button,select{font:inherit;color:inherit;cursor:pointer;padding:5px 12px;border:1px solid #434f67;border-radius:7px;background:#242d42}button:hover{border-color:#f5d598}
+button[aria-pressed=true],#play{background:#f5d598;color:#20273a}input{flex:1;min-width:120px;accent-color:#f5d598}output{font:15px monospace}small{color:#acb8d4}video{display:none}
+@media(max-width:780px){body{font-size:14px}button,select{padding:4px 7px}main{padding:7px;max-width:100%}header strong{width:100%}}
+</style>
+<main>
+<header><strong>Lord　{{title}}</strong><button id="full">全身</button><button id="arms">{{gesture}}与星象仪</button><button id="cape">披肩</button><button id="locks">侧发与裙褶</button><button id="lower">裙摆与尾巴</button><button id="guide" aria-pressed="false">位置参考线</button></header>
+<video id="src" src="{{clip}}.mp4" muted loop playsinline preload="auto"></video><canvas id="screen"></canvas>
+<section><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button><input aria-label="时间" type="range" min="0" max="{{last}}" step="1" value="0" id="slider"><output id="status"></output><select id="rate" aria-label="速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="1.5">1.5 ×</option></select></section>
+
+<section id="cue">{{cues}}</section>
+<small>左侧原版，右侧新版。{{fps}} 帧 / 秒。空格播放或暂停，左右方向键逐帧查看。时间以{{zero}}为零点。</small>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('src'),c=$('screen'),g=c.getContext('2d')
+const crops={full:[0,0,860,940],arms:{{arms}},cape:{{cape}},locks:[114,298,418,373],lower:[125,418,530,504]}
+const fps={{fps}},count={{last}}+1,zero={{origin}}
+let zoom='full',lines=false
+const frame=()=>Math.min(count-1,Math.floor(v.currentTime*fps+.0001))
+function refresh(){
+ if(v.readyState<2)return
+ const f=frame(),half=c.width/2,[x,y,w,h]=crops[zoom],pad=zoom==='full'?0:50
+ $('status').textContent='F'+String(f).padStart(3,'0')+'  '+((f-zero)/fps).toFixed(2)+' s'
+ $('slider').value=f
+ g.fillStyle='#181e30';g.fillRect(0,0,c.width,c.height)
+ for(let j=0;j<2;j++){
+  g.drawImage(v,j*860+x,y,w,h,j*half,pad,half,c.height-pad)
+  if(pad){
+   g.font='bold 24px Microsoft YaHei';g.textAlign='center';g.fillStyle=j?'#f5d598':'#cad4ed'
+   g.fillText(j?'新版':'原版',half*(j+.5),35)
+  }
+  if(lines){
+   g.save();g.translate(j*half,pad);g.scale(half/w,(c.height-pad)/h)
+   g.lineWidth=1;g.setLineDash([6,5]);g.strokeStyle='#9fddecac';g.beginPath()
+   for(const line of [230,390,887])if(line>=y&&line<=y+h){g.moveTo(0,line-y);g.lineTo(w,line-y)}
+   g.moveTo(418-x,0);g.lineTo(418-x,h);g.stroke();g.restore()
+  }
+ }
+}
+function view(z){
+ zoom=z
+ const [,,w,h]=crops[z]
+ c.width=z==='full'?1720:1400;c.height=z==='full'?940:Math.round(700*h/w)+50
+ for(const key of Object.keys(crops))$(key).setAttribute('aria-pressed',z===key)
+ refresh()
+}
+for(const n of Object.keys(crops))$(n).onclick=()=>view(n)
+for(const b of document.querySelectorAll('[data-frame]'))b.onclick=()=>seek(+b.dataset.frame)
+$('guide').onclick=()=>{lines=!lines;$('guide').setAttribute('aria-pressed',lines);refresh()}
+function seek(f){v.pause();v.currentTime=((f+count)%count+.1)/fps}
+function step(d){seek(frame()+d)}
+$('slider').oninput=e=>seek(+e.target.value)
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('rate').onchange=e=>v.playbackRate=+e.target.value
+$('play').onclick=c.onclick=()=>v.paused?v.play():v.pause()
+v.onpause=()=>{$('play').textContent='播放';refresh()}
+v.onplay=()=>{$('play').textContent='暂停';requestAnimationFrame(tick)}
+v.onseeked=v.onloadeddata=refresh
+function tick(){refresh();if(!v.paused)requestAnimationFrame(tick)}
+window.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Space'].includes(e.code)){e.preventDefault();if(e.code==='Space')$('play').click();else step(e.code==='ArrowRight'?1:-1)}}
+
+view('full')
+v.play().catch(refresh)
+</script></html>

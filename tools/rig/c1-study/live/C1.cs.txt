@@ -1,0 +1,94 @@
+#if COMBAT_TEST
+using Godot;
+namespace GPTRegent;
+internal sealed partial class Motions {
+#if !C1_CHAIN
+    Sprite2D? preview;
+    bool held;
+#endif
+    ImageTexture? c1Texture;
+    string lastFrame="",lastMode="";
+    float idleAge,hurtAge;
+    static readonly string folder=System.Environment.GetEnvironmentVariable("C1_FRAMES")!;
+    static readonly bool fit=System.Environment.GetEnvironmentVariable("C1_FIT")=="1";
+    static readonly float bodyScale=.41f*(fit?.98f:1f);
+    static readonly Vector2 lift=fit?new Vector2(0,-7.5f):Vector2.Zero;
+    void Paint(Sprite2D sprite,string mode,int index){
+        string key=mode+index;
+        if(lastFrame!=key){
+            using var image=Image.LoadFromFile(Path.Combine(folder,key+".png").Replace('\\','/'));
+            if(image==null||image.IsEmpty())throw new IOException(key);
+            image.Convert(Image.Format.Rgba8);
+            image.GenerateMipmaps();
+            if(c1Texture==null)c1Texture=ImageTexture.CreateFromImage(image);
+            else c1Texture.Update(image);
+            lastFrame=key;
+        }
+        if(mode!=lastMode){
+            GD.Print("[c1] ",mode," ",index);
+            lastMode=mode;
+        }
+        sprite.Texture=c1Texture;
+        sprite.RegionEnabled=false;
+        sprite.Centered=false;
+        sprite.Scale=Vector2.One*(2*bodyScale);
+        sprite.Offset=new Vector2(-297,-420.5f)+lift/sprite.Scale;
+        sprite.TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps;
+    }
+    internal void C1Death(Sprite2D deathSprite,float fraction){
+#if C1_CHAIN
+        float t=5.4f*fraction;
+        Mix(Math.Clamp(t-lastDeath,0,.08f),false,1,deathSprite,t);
+        lastDeath=t;
+        if(fraction>=1)bones?.Hide();
+#else
+        preview?.Hide();
+        Paint(deathSprite,"death",Math.Clamp((int)(fraction*162),0,161));
+#endif
+    }
+    internal void C1(bool hurt,float dt,float rate){
+#if C1_CHAIN
+        body.Modulate=Colors.Transparent;
+        lastDeath=0;
+        Mix(dt,hurt,rate);
+#else
+        if(preview==null){
+            preview=new Sprite2D{Name="C1Study"};
+            body.GetParent().AddChild(preview);
+            body.GetParent().MoveChild(preview,body.GetIndex()+1);
+        }
+        body.Modulate=Colors.Transparent;
+        orb.SelfModulate=Colors.Transparent;
+        idleAge=(idleAge+dt)%24;
+        preview.Visible=!action.Visible&&body.Visible;
+        if(!hurt)hurtAge=0;
+        if(action.Visible&&live&&actor!=null){
+            bool skill=actor==skillActor;
+            string mode=skill?"qskill":"qattack";
+            float age=actor.Age;
+            int i=(int)(age*30);
+            if(actor.Phase=="aim"){held=true;i=18+Math.Min(i,24);}
+            else if(actor.Phase=="cancel"||actor.Phase=="recoil"){
+                i=43+Math.Min(i,skill?10:13);
+            }else{
+                i=(held?199:76)+Math.Min(i,skill?27:32);
+            }
+            idleAge=(i+(skill?270:0))/30f;
+            Paint(action,mode,i);
+            return;
+        }
+        held=false;
+        if(action.Visible&&current!=null){
+            string mode=current=="powerBody"?"plain":current;
+            int count=mode switch {"guard"=>39,"power" or "plain"=>60,"command"=>35,"dispatch"=>26,"sweep"=>45,_=>0};
+            if(count==0)return;
+            float u=action.GetMeta("frame").AsInt32()/(float)Clips[current].Count;
+            Paint(action,mode,Math.Clamp((int)(u*count),0,count-1));
+        }else if(hurt){
+            Paint(preview,"hurt",Math.Min(25,(int)(hurtAge*30)));
+            hurtAge+=rate*dt;
+        }else if(preview.Visible)Paint(preview,"idle",(int)(idleAge*30)%720);
+#endif
+    }
+}
+#endif

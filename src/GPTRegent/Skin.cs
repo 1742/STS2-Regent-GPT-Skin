@@ -66,17 +66,26 @@ public static class Skin
     }
 
     private static GodotObject IdleData(){
+#if C1_LOCAL
+        // The shared Spine clock handles hurt tracks and events. C1 supplies the artwork.
+        const string path="res://gpt_regent/regent-study";
+#else
         var path=SkinSettings.ActorRoot+"regent-study";
+#endif
         if(!rigs.TryGetValue(path,out var data))rigs[path]=data=Load(path);
         return data;
     }
 
     internal static void RefreshPreviews(){
+#if !C1_LOCAL
+        // C1 shares a single Spine body across outfits. Rebinding it would
+        // invalidate the palm bone held by the preview's orrery.
         foreach(var body in previews.ToArray()){
             if(!GodotObject.IsInstanceValid(body)||!body.IsInsideTree())continue;
             body.Call("set_skeleton_data_res",IdleData());
             body.Call("get_animation_state").AsGodotObject().Call("set_animation","idle_loop",true,0);
         }
+#endif
     }
 
     internal static void AttachIdle(NCreatureVisuals root, NCreature? creature = null,bool preview=false)
@@ -120,8 +129,12 @@ public static class Skin
             original.Modulate = Colors.Transparent;
             GD.Print("[GPTRegent] attached ",body.GetPath());
             if(preview){
+#if C1_LOCAL
+                Motions.AttachRoomC1(layer,body,true);
+#else
                 previews.Add(body);
                 body.TreeExiting+=()=>previews.Remove(body);
+#endif
             }
             else if (creature != null)
             {
@@ -132,6 +145,9 @@ public static class Skin
             {
                 // Keep the feet anchored below the fake merchant's dialogue bubble.
                 layer.Scale = Vector2.One * .84f;
+#if C1_LOCAL
+                if(SkinSettings.Alternate){Motions.AttachRoomC1(layer,body,false);return;}
+#endif
                 var motions = new Motions(layer,body);
                 var tree = layer.GetTree();
                 void Tick() => motions.Step((float)body.GetProcessDeltaTime(),1);

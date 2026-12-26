@@ -143,17 +143,27 @@ internal sealed partial class Actor {
     }
     internal void Draw(bool props=true){
         Solve();canvas.Clear();
+#if C1_LOCAL
+        if(!C1InstrumentOnly){
+#endif
         if(Round>=3){
             float fade=Q(Settle,0,.22f);
             if(fade<1){Body(false);if(fade>0){canvas.SaveLayer();canvas.Clear();}}
             if(fade>0){Body(true);if(fade<1)canvas.Cross(fade);}
         }else Body(Settle>.03f);
+#if C1_LOCAL
+        }
+#endif
         if(props){
             if(Round==1)Instrument();
             else if(Round==2)Sky();
             else Constellation();
         }
     }
+#if C1_LOCAL
+    internal bool C1InstrumentOnly;
+    internal float BlendDuration=>Duration;
+#endif
     void LordBody(bool open){
         bool raised=RaisedTail&&open;
         Paint("tail_root");

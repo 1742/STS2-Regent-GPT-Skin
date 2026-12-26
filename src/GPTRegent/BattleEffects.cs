@@ -25,6 +25,11 @@ internal sealed partial class BattleEffects
     private readonly List<Animation> playing = new();
     private readonly Creature owner;
     private readonly Motions motions;
+#if C1_LOCAL
+    private Node2D Artwork=>motions.Artwork;
+#else
+    private Node2D Artwork=>body;
+#endif
     private readonly bool effectsEnabled=SkinSettings.Enabled(SkinSettings.Effects);
     private VoidWings? wings;
     private CardPlayStartedEntry? lastPlay;
@@ -115,6 +120,12 @@ internal sealed partial class BattleEffects
         this.owner=owner;this.layer=layer;this.body=body;
         Face(owner.GetPower<SurroundedPower>()?.Facing??SurroundedPower.Direction.Right);
         motions=new Motions(layer,body);
+#if C1_LOCAL
+        if(SkinSettings.Alternate)motions.EnableC1();
+#if LORD_LOCAL
+        else motions.EnableLord(layer);
+#endif
+#endif
         try{if(effectsEnabled)wings=new VoidWings(owner,layer,body);}
         catch(Exception e){GD.PushError("[GPTRegent] keeping original Void Form ",e);}
         back=new Node2D{Name="SkyBack",Scale=Vector2.One*Scale};
@@ -488,6 +499,9 @@ internal sealed partial class BattleEffects
     {
         if(!Live(death)||!death!.Visible)return;
         Motions.DeathFrame(death,deathTime);
+#if C1_LOCAL
+        motions.DeathC1(death,deathTime/DeathDuration);
+#endif
         layer.GetNode<Polygon2D>("Shadow").Modulate=new Color(1,1,1,1-Mathf.SmoothStep(.26f,3.92f,deathTime));
         if(deathTime>=DeathDuration){death.Hide();Trace("death end");}
     }
@@ -505,6 +519,9 @@ internal sealed partial class BattleEffects
             float dt=(float)layer.GetProcessDeltaTime();
             motions.Step(dt,Rate);
             motions.Aim(owner,dt,Rate,hurting,effectsEnabled);
+#if C1_LOCAL
+            motions.StepC1(dt,hurting,Rate);
+#endif
         }
         bool hadEffects=playing.Count!=0;
         float light=0;
@@ -521,8 +538,11 @@ internal sealed partial class BattleEffects
             fx.Free();playing.RemoveAt(i);
         }
         if(hadEffects)body.SelfModulate=new Color(1+light*.16f,1+light*.10f,1+light*.17f,1);
+#if C1_LOCAL
+        motions.TintC1(light);
+#endif
         if(death==null&&wings!=null){
-            try{wings.Step((float)layer.GetProcessDeltaTime(),Rate);}
+            try{wings.Step((float)layer.GetProcessDeltaTime(),Rate,motions);}
             catch(Exception e){wings.Hide(fallback:true);wings=null;GD.PushError("[GPTRegent] Void Form ",e);}
         }
     }

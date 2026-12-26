@@ -51,7 +51,7 @@ internal sealed partial class BattleEffects
             host.transformed?.Release();
             host.motions.Clear();
             host.transformed=this;
-            bodyTint=host.body.Modulate;orbTint=orb.Modulate;shadowTint=shadow.Modulate;
+            bodyTint=host.Artwork.Modulate;orbTint=orb.Modulate;shadowTint=shadow.Modulate;
             Trace($"breath start far={far} target={pos} ground={ground} stretch={stretch}");
             Step(0);
         }
@@ -59,7 +59,7 @@ internal sealed partial class BattleEffects
             if(host.transformed!=this)return;
             host.transformed=null;
             if(Live(caster))caster.Hide();
-            if(Live(host.body))host.body.Modulate=bodyTint;
+            if(Live(host.Artwork))host.Artwork.Modulate=bodyTint;
             if(Live(orb))orb.Modulate=orbTint;
             if(Live(shadow))shadow.Modulate=shadowTint;
         }
@@ -96,7 +96,7 @@ internal sealed partial class BattleEffects
             Part(flash,far,100+i,468,1600,sign*start,y,sign*stretch);
             if(host.transformed==this){
                 float show=1-Mathf.SmoothStep(.008f,.12f,t)+Mathf.SmoothStep(.88f,1.1f,t);
-                host.body.Modulate=new Color(bodyTint,bodyTint.A*show);
+                host.Artwork.Modulate=new Color(bodyTint,bodyTint.A*show);
                 orb.Modulate=new Color(orbTint,orbTint.A*show);
                 shadow.Modulate=new Color(shadowTint,shadowTint.A*show);
                 Part(caster,false,200+i,0,1280,-310*sign,-490,sign);

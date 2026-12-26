@@ -6,6 +6,10 @@
 
 ## 商店
 
+Lord 本机 0.2.81 由 [rooms.mjs](../../tools/rig/lord-study/rooms.mjs) 读取已定稿的战斗待机。商店与战斗共用一张纹理，商店隐藏战斗双臂，沿用托肘、抚颏和地面阴影三块素材。双臂挂在胸骨上，保留抚颏节奏、0.306 缩放和 24 秒循环。导出时逐帧检查两脚位置、七节尾骨长度和退场透明度。[商店录像](../../build/lord-081/checks/shop.mp4) · [假商人](../../build/lord-081/checks/fake-merchant.png) · [进入战斗](../../build/lord-081/checks/fake-fight.png)。篝火保留独立坐姿。
+
+本机 C1 版使用 [Astra v006](../../assets/character/astra/merchant/v006/export/)，使用新版身体、眼睑、头发、裙摆和七节尾骨，手臂与袖口按托肘抚颏姿势重画。保留 0.306 缩放、24 秒循环与淡出退场。[商店实机](../../build/c1-local/checks/shop.png) · [动画对照](../../build/c1-motion/shop/shop.mp4)。从项目根目录运行 `node tools/rig/c1-study/shop.mjs --video` 可在 build/c1-motion/shop 重建三份 Spine 文件和预览。打包读取已确认的 v006 导出。下方 v005 仍供历史版本复建。
+
 Astra 商店 v005 使用 [C 版底图](../../assets/character/astra/merchant/v005/source/idle.png) 和 v041 的纹理布局，保留 v042 的遮挡区补画。托腮露出的发丝和袖口已适配。篝火 v003 单独重绘坐姿并匹配眼睑，火光由房间控制。[两处新旧对照](../../design/character/rooms/lineup-c.png)。
 
 [双外观演示](../../design/character/rooms/merchant.mp4) · [托肘姿势](../../assets/character/lord/merchant/v002/source/thinking.png) · [生成器](../../tools/game/shop.mjs)

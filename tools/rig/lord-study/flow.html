@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · 连续动作衔接</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1321;color:#ebeffb;font:15px/1.4 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:12px 16px}nav,header,section,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding-bottom:10px}header strong{font-size:20px;letter-spacing:.5px;margin-right:auto}button,select{background:#212b42;color:inherit;font:inherit;border:1px solid #394762;border-radius:7px;padding:5px 11px;cursor:pointer}
+button:hover,select:hover{border-color:#ffda9e}button[aria-pressed=true],#play{background:#f4d39e;color:#221f29;border-color:#f4d39e}
+#stage{display:flex;justify-content:center;align-items:center;height:clamp(300px,calc(100dvh - 254px),930px);background:#151c2f;border-radius:10px;overflow:hidden}
+canvas{display:block;max-width:100%;max-height:100%;cursor:pointer}video{display:none}nav{padding-top:10px}
+input{flex:1;accent-color:#efcc95;min-width:120px}output{font:15px Consolas,monospace;min-width:118px;text-align:center}
+section{padding:7px 0 0;gap:5px}#cues button{font-size:14px;padding:4px 8px}#cues button span{opacity:.72;font:13px Consolas,monospace}
+footer{margin-top:8px;color:#aebad6;font-size:13px}#action{color:#ffe1ac;font-weight:600;margin-right:auto}#clock{font-variant-numeric:tabular-nums}
+#range{color:#ffd995}#legend{color:#8ae7dc}
+@media(max-width:760px){main{padding:8px}header strong{width:100%}#stage{height:auto}body{font-size:13px}button,select{padding:5px 7px}#bar{order:-1;flex-basis:100%}}
+</style>
+<main>
+<header><strong>Lord　连续动作衔接</strong>
+<div id="modes"><button id="full">全身</button> <button id="legs">腰胯与双腿</button> <button id="tail">尾巴</button></div>
+<button id="rig" aria-pressed="false">骨架</button><button id="path" aria-pressed="false">尾尖轨迹</button><button id="ground" aria-pressed="false">落脚参考线</button>
+</header>
+<div id="stage"><video id="src" muted playsinline preload="auto" src="flow.mp4"></video><canvas id="screen" width="1320" height="1040"></canvas></div>
+<nav><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button><input type="range" id="bar" aria-label="帧" min="0" step="1" value="0"><output id="position"></output><select id="rate" aria-label="速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option selected value="1">1 ×</option><option value="1.5">1.5 ×</option></select></nav>
+<section id="cues"></section>
+<section id="joins"><b>衔接循环</b><button data-range="100,131">攻击 → 防御</button><button data-range="162,206">受击 → 施法</button><button data-range="247,314">施法 → 号令 → 遣使</button><button data-range="362,399">能力 → 君王之剑</button><button data-range="477,526">攻击 → 受击</button><button data-range="521,620">待机 → 死亡</button><button data-range="">整段</button></section>
+<footer><span id="action"></span><span id="clock"></span><span id="range"></span><span id="legend">青色为尾骨，金色为双腿</span><span>空格播放或暂停，← → 逐帧</span></footer>
+</main>
+<script>
+const {fps,N,events,tracks,phase,battle}={{DATA}}
+const $=id=>document.getElementById(id),v=$('src'),c=$('screen'),g=c.getContext('2d')
+const crops=battle?{full:[0,0,1280,720],legs:[90,166,448,368],tail:[148,324,258,194]}:{full:[0,0,1320,1040],legs:[182,392,782,628],tail:[162,466,640,544]}
+let mode='full',range=null,raf=0
+const frame=()=>Math.max(0,Math.min(N-1,Math.floor(v.currentTime*fps+.0001)))
+const label=f=>'F'+String(f).padStart(3,'0')
+const on=id=>$(id).getAttribute('aria-pressed')==='true'
+const press=(el,flag)=>el.setAttribute('aria-pressed',String(flag))
+function draw(){
+ if(v.readyState<2||v.seeking)return
+ const f=frame(),p=tracks[f],a=events.filter(ev=>ev.at<=f&&f<=ev.end)
+ $('position').textContent=label(f)+'  '+(f/fps).toFixed(2)+' s'
+ $('clock').textContent='待机相位 '+(battle?.clock?.[f]??((phase+f/fps)%24)).toFixed(2)+' s'
+ $('action').textContent=a.map(ev=>ev.label).join(' → ')||'待机'
+ $('bar').value=f
+ for(const btn of $('cues').children)press(btn,a.some(ev=>ev.at===+btn.dataset.f)||(!a.length&&!+btn.dataset.f))
+ const [x,y,w,h]=crops[mode]
+ g.drawImage(v,x,y,w,h,0,0,c.width,c.height)
+ g.save();g.scale(c.width/w,c.height/h);g.translate(-x,-y)
+ if(battle&&!battle.clock){
+  const {x0,y0,scale}=battle
+  g.translate(x0,y0);g.scale(scale,scale);g.translate(-700,-974)
+ }
+ g.lineJoin='round';g.lineCap='round'
+ function line(points,color,width=2){
+  g.strokeStyle=color;g.lineWidth=width;g.beginPath();for(const q of points)g.lineTo(...q);g.stroke()
+ }
+ function dot(q,color,r=4){
+  g.fillStyle=color;g.beginPath();g.arc(...q,r,0,Math.PI*2);g.fill()
+ }
+ if(on('ground')){
+  g.setLineDash([6,6])
+  const live=battle?.clock
+  for(const i of [3,6]){
+   const [a,b]=tracks[0][i],r=live?15:44
+   line([[a,live?330:438],[a,live?493:994]],'#a4cbfaa1',1.5);line([[a-r,b],[a+r,b]],'#b2d6ff',1.5)
+  }
+  line(live?[[170,488],[430,488]]:[[236,972],[947,972]],'#afdcffa1',1.5);g.setLineDash([])
+ }
+ if(events.at(-1).id!=='death'||f<events.at(-1).at+fps*4.1){
+  if(on('path')){
+   for(let i=Math.max(f-17,1);i<=f;i++){
+    g.globalAlpha=(i-f+18)/18
+    line([tracks[i-1][14],tracks[i][14]],'#94fff2',2);dot(tracks[i][14],'#a4fff7',2.2)
+   }
+   g.globalAlpha=1;dot(p[14],'#81ffdd',5)
+  }
+  if(on('rig')){
+   if(p[15]){
+    line([p[0],p[15]],'#e4c4ff',2)
+    dot(p[15],'#201534',7);dot(p[15],'#edbcff',4)
+   }
+   for(const [indices,color] of [[[0,1,2,3],'#ffc061'],[[0,4,5,6],'#ffde94'],[[0,7,8,9,10,11,12,13,14],'#68f6db']]){
+    const points=indices.map(i=>p[i])
+    line(points,'#142338b0',5);line(points,color,2)
+    for(const q of points){dot(q,'#142338',5);dot(q,color,3.5)}
+   }
+  }
+ }
+ g.restore()
+}
+function setMode(m){
+ mode=m;const [,,w,h]=crops[m],zoom=battle&&m!=='full'?3:1
+ c.width=w*zoom;c.height=h*zoom;c.style.width='100%';c.style.height='auto'
+ c.style.maxWidth='min(100%, '+($('stage').clientHeight*w/h)+'px)'
+ for(const k of Object.keys(crops))press($(k),m===k)
+ draw()
+}
+function setRange(r){
+ range=r;v.loop=!r
+ for(const b of document.querySelectorAll('[data-range]'))press(b,b.dataset.range===(r?r.join(','):''))
+ $('range').textContent=r?label(r[0])+' – '+label(r[1]):''
+}
+function seek(f,stop=true){
+ if(stop)v.pause()
+ if(range&&(f<range[0]||f>range[1]))setRange(null)
+ v.currentTime=((f+N)%N+.05)/fps
+}
+function tick(){
+ if(range&&!v.seeking&&frame()>range[1])seek(range[0],false)
+ draw();if(!v.paused)raf=requestAnimationFrame(tick)
+}
+for(const k of Object.keys(crops))$(k).onclick=()=>setMode(k)
+for(const k of ['rig','path','ground'])$(k).onclick=()=>{press($(k),!on(k));draw()}
+for(const {at,label:name} of [{at:0,label:'待机'},...events]){
+ const b=document.createElement('button');b.dataset.f=at;b.innerHTML=name+' <span>'+String(at).padStart(3,'0')+'</span>'
+ b.onclick=()=>{setRange(null);seek(at)};$('cues').appendChild(b)
+}
+for(const b of document.querySelectorAll('[data-range]'))b.onclick=()=>{
+ const r=b.dataset.range;setRange(r?r.split(',').map(Number):null)
+ if(range)seek(range[0],false)
+ v.play().catch(draw)
+}
+$('bar').max=N-1;$('bar').oninput=()=>seek(+$('bar').value)
+$('rate').onchange=()=>v.playbackRate=+$('rate').value
+$('play').onclick=c.onclick=()=>v.paused?v.play():v.pause()
+$('prev').onclick=()=>seek(frame()-1);$('next').onclick=()=>seek(frame()+1)
+v.onloadeddata=v.onseeked=draw
+v.onplay=()=>{cancelAnimationFrame(raf);$('play').textContent='暂停';tick()}
+v.onpause=()=>{cancelAnimationFrame(raf);$('play').textContent='播放';draw()}
+window.onkeydown=e=>{
+ if(!['Space','ArrowLeft','ArrowRight'].includes(e.code))return
+ e.preventDefault()
+ if(e.code==='Space')$('play').click()
+ else seek(frame()+(e.code==='ArrowLeft'?-1:1))
+}
+window.onresize=()=>setMode(mode)
+setMode('full');setRange(null);v.play().catch(draw)
+</script></html>

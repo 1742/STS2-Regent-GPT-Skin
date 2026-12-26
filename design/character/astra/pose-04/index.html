@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · 04 站姿研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px 3%;max-width:1380px;font:14px "Microsoft YaHei",sans-serif;color:#42375f;background:#f1eff5}header,nav,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:23px;margin:0 auto 0 0}small{color:#7a699d;letter-spacing:3px}main{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}section{background:#fffcfc;border:1px solid #ded8e6;border-radius:16px;overflow:hidden}h2{font-size:17px;margin:16px 18px 4px}p{margin:0 18px;color:#776e8b}canvas{display:block;width:100%;height:min(66vh,58vw);touch-action:none;cursor:crosshair}nav{padding:10px 14px;justify-content:center;gap:6px}button{border:1px solid #ddd5e9;border-radius:7px;background:white;padding:7px 12px;color:inherit;cursor:pointer}button:hover,button:last-child{background:#58467e;color:white}input{accent-color:#694e94}footer{font-size:13px;line-height:1.8}#status{color:#007879}@media(max-width:760px){main{grid-template-columns:1fr}canvas{height:130vw}}
+</style>
+<header><h1><small>ASTRA　/　04</small>　战斗站姿</h1>
+<label><input id="rig" type="checkbox" checked>关节</label><label><input id="guide" type="checkbox" checked>辅助线</label><label><input id="ref" type="checkbox">叠加 04 稿</label><label><input id="sync" type="checkbox" checked>同步上身</label></header>
+<main></main>
+<footer>Ctrl + Z 撤销。拖动圆点调整姿势，头部圆点绕颈根旋转。拖骨盆会带动两髋，脚踝控制鞋底落点。金线为颈根垂线。<span id="status"></span></footer>
+<script src="pose.js"></script><script>
+const $=id=>document.getElementById(id),img=new Image(),historyStack=[],views=[]
+function render(){views.forEach(v=>v())}
+img.onload=render
+img.onerror=()=>{$('status').textContent='未找到 04 原图，叠图不可用'}
+img.src='../../../../assets/character/astra/battle/studies/design-04/astra.png'
+function snapshot(){historyStack.push(JSON.stringify(poses));if(historyStack.length>100)historyStack.shift()}
+function undo(){if(historyStack.length)poses.splice(0,3,...JSON.parse(historyStack.pop()));render()}
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='z'){e.preventDefault();undo()}})
+poses.forEach((_,j)=>{
+ const panel=document.createElement('section'),id='ABC'[j]
+ panel.innerHTML='<h2>'+id+'　'+names[j]+'</h2><p>'+desc[j]+'</p><canvas></canvas><nav><button>复位</button><button>回正头部</button><button>导出 PNG</button></nav>'
+ document.querySelector('main').append(panel)
+ const cv=panel.querySelector('canvas'),ctx=cv.getContext('2d'),[reset,straight,save]=panel.querySelectorAll('button')
+ let active='',scale,dx,dy
+ function redraw(){
+  const W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2
+  scale=Math.min(W/360,H/684);dx=W/2-scale*276;dy=H/2-scale*340
+  ctx.setTransform(scale,0,0,scale,dx,dy)
+  draw(ctx,poses[j],$('rig').checked,$('guide').checked,active,$('ref').checked&&img.naturalWidth?img:null)
+ }
+ views.push(redraw)
+ const xy=e=>{const r=cv.getBoundingClientRect();return [((e.clientX-r.left)*2-dx)/scale,((e.clientY-r.top)*2-dy)/scale]}
+ const targets=key=>$('sync').checked&&'head neck chest waist s e w f g u'.split(' ').includes(key)?poses:[poses[j]]
+ cv.onpointerdown=e=>{
+  if(!$('rig').checked)return
+  const [x,y]=xy(e);let dist=16
+  for(const [key,[a,b]] of Object.entries(poses[j])){let n=Math.hypot(x-a,y-b);if(n<dist){active=key;dist=n}}
+  if(active){snapshot();cv.setPointerCapture(e.pointerId);redraw()}
+ }
+ cv.onpointermove=e=>{
+  if(!active)return
+  const [x,y]=xy(e)
+  for(const p of targets(active)){
+   if(active==='head'){
+    const t=Math.max(-.55,Math.min(.55,Math.atan2(x-p.neck[0],p.neck[1]-y)))
+    p.head=[p.neck[0]+59*Math.sin(t),p.neck[1]-59*Math.cos(t)]
+   }else{
+    for(const key of active==='hip'?['a','d']:active==='neck'?['head']:[]){
+     p[key][0]+=x-p[active][0];p[key][1]+=y-p[active][1]
+    }
+    p[active]=[x,y]
+   }
+  }
+  $('status').textContent=id+' · '+labels[active]+'　'+poses[j][active].map(n=>Math.round(n*1536/680)).join(', ')
+  render()
+ }
+ cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>{active='';render()}
+ reset.onclick=()=>{snapshot();poses[j]=preset(j);render()}
+ straight.onclick=()=>{snapshot();for(const p of targets('head'))p.head=[p.neck[0],p.neck[1]-59];render()}
+ save.onclick=()=>{
+  const out=document.createElement('canvas');out.width=1024;out.height=1536
+  const k=out.getContext('2d');k.scale(1536/680,1536/680);draw(k,poses[j],false,false)
+  const a=document.createElement('a');a.href=out.toDataURL();a.download='astra-04-'+id+'.png';a.click()
+ }
+})
+document.querySelectorAll('input').forEach(el=>el.onchange=render)
+window.onresize=render;render()
+</script></html>

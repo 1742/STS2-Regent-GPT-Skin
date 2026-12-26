@@ -30,6 +30,9 @@ internal sealed partial class BattleEffects
     internal static async Task CheckStorage(SceneTree tree){
         int total=0;
         foreach(string group in "pulse breath landing mass rain seven blade meteor lunar lance star hammer rift dot caster".Split(' ')){
+#if C1_LOCAL
+            if(group=="caster")continue;
+#endif
             var frames=ReadFrames(group,group=="caster"?"res://gpt_regent/alternate/":"res://gpt_regent/");
             foreach(var entry in frames.Values){
                 var tex=entry.Texture;
@@ -38,7 +41,14 @@ internal sealed partial class BattleEffects
                 if(++total%32==0)await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
             }
         }
-        if(total!=2738)throw new IOException("Frame count "+total);
+#if LORD_PACKED
+        const int expected=2738-2*12;
+#elif C1_LOCAL
+        const int expected=2738-12;
+#else
+        const int expected=2738;
+#endif
+        if(total!=expected)throw new IOException("Frame count "+total);
         GD.Print("[test] storage verified ",total);
         FrameCache.Clear();
     }

@@ -17,6 +17,9 @@
         "src/GPTRegent/Motions.cs",
         "src/GPTRegent/Skin.cs",
         "tools/game/atlas.mjs",
+        "tools/game/CharacterGallery.cs",
+        "tools/game/character-gallery.ps1",
+        "tools/game/check-character.cjs",
         "tools/game/build.ps1",
         "tools/game/motions.mjs",
         "tools/game/pack.gd",
@@ -36,6 +39,8 @@
       ],
       "preview": [
         "design/character/index.html",
+        "design/character/081/*.mp4",
+        "design/character/081/astra.png",
         "design/character/current/idle.mp4",
         "design/character/current/hurt.mp4",
         "design/character/current/attack.mp4",

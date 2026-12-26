@@ -1,3 +1,4 @@
+import {sampleWing} from './wing-socket.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const alternate=process.argv.includes('--v046');
@@ -42,6 +43,7 @@ pose(8,-1);const feet=()=>[...xy('near_foot'),...xy('far_foot')],fixed=feet();
 for(const i of frames.length?frames:Array.from({length:200},(_,i)=>i)){
  const t=8+i/50,a=(i%200-40)/50,lag=pose(t-.09,a-.09),{open}=pose(t,a);
  assert.deepEqual(feet(),fixed);
+ if(sampleWing(i,bone))continue;
  const arm=curve(a,.23,0,.64,1,.85,.97,1.06,.95,1.57,0);
  const fan=curve(a,.31,0,.72,1,.91,.98,1.02,.97,1.49,0);
  const alpha=curve(a,.21,0,.37,1,1.27,1,1.57,0);

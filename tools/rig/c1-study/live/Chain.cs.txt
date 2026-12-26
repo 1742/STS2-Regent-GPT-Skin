@@ -1,0 +1,52 @@
+                    async Task Fill<T>(int count) where T:CardModel{
+                        while(hand.Cards.OfType<T>().Count()<count){
+                            int n=hand.Cards.Count;
+                            await Add<T>();if(hand.Cards.Count==n)throw new Exception("Hand full");
+                        }
+                    }
+                    async Task AutoWheel(){
+                        var model=hand.Cards.OfType<Venerate>().First();
+                        await CardCmd.AutoPlay(new ThrowingPlayerChoiceContext(),model,null);
+                    }
+                    async Task Strike(){
+                        var model=hand.Cards.OfType<StrikeRegent>().First();
+                        var victim=combat.HittableEnemies.OrderByDescending(x=>x.CurrentHp).First();
+                        int hp=victim.CurrentHp;
+                        if(!model.TryManualPlay(victim))throw new Exception("Rejected chain strike");
+                        for(int i=0;i<50&&victim.CurrentHp==hp;i++)await Wait(.025);
+                        if(victim.CurrentHp>=hp)throw new Exception("Strike failed");
+                        GD.Print("[chain] hit ",hp-victim.CurrentHp);
+                    }
+                    foreach(bool automatic in new[]{false,true}){
+                        await Fill<Venerate>(3);await Wait(.68);
+                        int stars=player.PlayerCombatState!.Stars;
+                        var chain=hand.Cards.OfType<Venerate>().Take(3).ToArray();
+                        for(int n=0;n<3;n++){
+                            if(automatic){await AutoWheel();continue;}
+                            var h=ui.ActiveHolders.First(h=>h.CardNode?.Model==chain[n]);
+                            var pos=h.Hitbox.GetGlobalTransformWithCanvas()*(h.Hitbox.Size*.5f);
+                            var dest=new Vector2(884,325);
+                            c1Zone=false;MoveTo(pos);await Wait(.06);
+                            Click(pos,true);await Wait(.035);
+                            if(!ui.InCardPlay)ui.Call("StartCardPlay",h,false);
+                            c1Zone=true;MoveTo(dest);await Wait(n==0?.68:.22);
+                            if(!action.Visible||action.GetMeta("clip").AsString()!="aim")throw new Exception("Pickup "+n);
+                            Click(dest,false);await Wait(n==0?.32:.24);
+                        }
+                        await Wait(1.28);
+                        int gain=player.PlayerCombatState.Stars-stars;
+                        GD.Print("[chain] auto=",automatic," gain=",gain);
+                        if(gain!=6||chain.Any(c=>hand.Cards.Contains(c)))throw new Exception("Payment");
+                    }
+                    probe.UnpatchAll("gpt.c1.offline.mouse");
+                    await Fill<StrikeRegent>(4);await Wait(.6);
+                    for(int n=0;n<3;n++){await Strike();await Wait(.15);}
+                    await Wait(1.35);
+                    await Fill<Venerate>(2);await Fill<StrikeRegent>(3);await Wait(.6);
+                    int before=player.PlayerCombatState!.Stars;
+                    for(int n=0;n<2;n++){await Strike();await Wait(.14);await AutoWheel();await Wait(.25);}
+                    await Wait(1.4);
+                    if(player.PlayerCombatState.Stars-before!=4)throw new Exception("Mixed payment");
+                    GD.Print("[chain] mixed passed");
+                    chainEnd=BattleEffects.Events.Count;
+                }

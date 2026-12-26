@@ -1,0 +1,72 @@
+<!doctype html><meta charset="utf-8"><title>Astra · C1 连续动作</title>
+<style>
+body{background:#111424;color:#eeeaff;font:15px system-ui;text-align:center;margin:12px}
+canvas{display:block;margin:auto;max-width:100%;max-height:calc(100vh - 155px);border-radius:14px}
+button,select{font:inherit;background:#272c47;color:inherit;border:1px solid #525879;border-radius:7px;padding:6px 10px;cursor:pointer}
+input{accent-color:#cab0ff;vertical-align:middle}#bar{width:min(70vw,760px)}div{margin:9px}output{display:inline-block;min-width:190px}
+</style>
+<canvas id="view" width="1248" height="900"></canvas>
+<div><input id="bar" type="range" value="0" min="0"><output id="info"></output></div>
+<div><button id="play">暂停</button> <button onclick="jump(i-1)">−1 帧</button> <button onclick="jump(i+1)">+1 帧</button>
+<select id="speed"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<label><input type="checkbox" id="zoom">下半身</label> <label><input type="checkbox" id="bones">骨架</label></div>
+<div id="chapters">起手前 0.5 秒　<button onclick="jump(30)">前倾 · 攻击</button> <button onclick="jump(135)">后移 · 受击</button> <button onclick="jump(220)">换重心 · 施法</button></div>
+<script>
+const frames=/*frames*/,ctx=view.getContext('2d'),N=frames.length,cache=new Map()
+let i=0,playing=true,last=performance.now(),partial=0
+bar.max=N-1
+const queuePass=frames.some(a=>a.phase)
+if(queuePass){
+ chapters.replaceChildren()
+ for(const [k,label] of [[3,'攻击取消'],[61,'自动攻击'],[112,'攻击连打'],[273,'施法取消'],[331,'自动施法'],[382,'施法连打']]){
+  const b=document.createElement('button')
+  b.textContent=label;b.onclick=()=>jump(k);chapters.append(b,' ')
+ }
+}
+function image(k){
+ if(!cache.has(k)){
+  const a=frames[k],im=new Image()
+  im.onload=()=>{if(k===i)draw()}
+  cache.set(k,im)
+  im.src=(a.mode==='idle'?'../':'')+'stage/'+a.mode+a.i+'.jpg'
+ }
+ return cache.get(k)
+}
+function draw(){
+ const a=frames[i],im=image(i)
+ if(!im.naturalWidth)return
+ bar.value=i
+ info.value='F'+i+' · '+(i/30).toFixed(2)+' s · '+({attack:'叠轨敕落',hurt:'受击',skill:'拨轮',idle:'待机'})[a.mode]
+ if(a.phase)info.value+=' · '+({aim:'拖牌',cancel:'取消',fire:a.i<127?'自动':'释放'})[a.phase]
+ ctx.save()
+ if(zoom.checked){ctx.scale(1.66,1.66);ctx.translate(-142,-357)}
+ ctx.drawImage(im,0,0)
+ if(bones.checked){
+  ctx.translate(310,90)
+  for(const chain of ['nf nk nh hip fh fk ff','hip tail tail1 tail2 tail3 tail4 tail5 tail6 tip']){
+   ctx.strokeStyle=ctx.fillStyle=chain.startsWith('nf')?'#6cffee':'#ffd569'
+   ctx.lineWidth=2
+   const pts=chain.split(' ').map(k=>a.j[k])
+   ctx.beginPath();for(const p of pts)ctx.lineTo(...p);ctx.stroke()
+   for(const p of pts){ctx.beginPath();ctx.arc(...p,4,0,7);ctx.fill()}
+  }
+ }
+ ctx.restore()
+ for(let k=i+1;k<Math.min(i+10,N);k++)image(k)
+ for(const k of cache.keys())if(Math.abs(k-i)>13)cache.delete(k)
+}
+function run(b){playing=b;play.textContent=b?'暂停':i===N-1?'重播':'播放';partial=0}
+function jump(k){i=Math.max(0,Math.min(N-1,k));run(false);draw()}
+play.onclick=()=>{if(i===N-1)i=0;run(!playing);draw()}
+bar.oninput=()=>jump(+bar.value)
+bones.onchange=zoom.onchange=draw
+onkeydown=e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')play.click();else jump(i+(e.key==='ArrowLeft'?-1:1))}}
+function tick(now){
+ if(playing&&image(i).naturalWidth){
+  partial+=Math.min(70,now-last)*.03*speed.value
+  if(partial>=1){partial-=1;i=Math.min(i+1,N-1);draw();if(i===N-1)run(false)}
+ }
+ last=now;requestAnimationFrame(tick)
+}
+draw();requestAnimationFrame(tick)
+</script>

@@ -48,6 +48,8 @@
 
 - **格挡天球 v004** 按实际正数得盾分前后两层绘制。仅手动打出防御类牌并直接给自己正数格挡时翻掌，掌前环和天球约在 0.16 秒成形。被动、延迟、自动获得格挡时只播天球。完全格挡不触发受击。
 - **虚空形态 v001** 普通能力用原展翼帧。首次开启及形态内施法用无翼人物帧和独立星翼，重复施放复用翼层。深紫星云、翼缘尘点和两侧星尘保持缓动。免费次数由内向外点亮，每次从外向内熄灭一对，最多四对。用尽后收窄、变暗，保留星空。化龙时随人淡出，死亡隐藏。升级游戏后复核 `VoidFormPower.Amount`、`cardsPlayedThisTurn` 和原版特效节点。
+  - [常驻翼根](../../src/GPTRegent/VoidWings.cs)在角色更新后读取当前上背位置，跟随一半躯干倾角。Astra C1 与躯干着色器共用混合后的髋位移和躯干角。现行 Lord 按显示层使用 Spine 胸骨、实时 Actor 胸骨或动作帧的胸骨采样。改动逐帧动作或裁段后运行 `node tools/game/wing-sockets.mjs` 更新 [WingTracks.g.cs](../../src/GPTRegent/WingTracks.g.cs)。翻掌按实际显示帧取样，形态内能力沿用 power 轨道。
+  - 隔离副本设置 `GPT_REGENT_VOID=1`，分别用 `GPT_REGENT_OUTFIT=alternate` 和 `lord` 跑 Smoke。检查各自的 `wings.csv` 和日志中六项 wing travel。保留截图时可用 `node tools/game/wing-review.mjs <Astra记录目录> <Lord记录目录>` 对齐实机片段。
 - **仆从白星 v001** 仆从打击走低弧快扑，仆从俯冲走高弧翻滚。分别替换原版斩痕和俯冲节点，保留抽牌时机。仆从捐躯只随实际格挡播天球。三张号令仅用响指召令。
 
 ### 君王之剑

@@ -28,14 +28,19 @@ internal sealed partial class Motions
     private static Dictionary<string,List<Frame>> Clips=new();
     private static string? loadedRoot;
     private static void Load(){
+        #if C1_LOCAL
+        // Both outfits share the same clip timing and orrery.
+        const string root="res://gpt_regent/";
+#else
         var root=SkinSettings.ActorRoot;
+#endif
         if(root==loadedRoot)return;
         var pages=new Dictionary<(string,int),ImageTexture>();
         var clips=ReadClips(root);
-        if(SkinSettings.Alternate)clips["orb"]=ReadClips("res://gpt_regent/")["orb"];
+        if(SkinSettings.Alternate&&root!="res://gpt_regent/")clips["orb"]=ReadClips("res://gpt_regent/")["orb"];
         foreach(var name in new[]{"orb","guard","power","powerBody","command","dispatch","sweep","death"})
             if(!clips.ContainsKey(name))throw new IOException("Missing motion "+name);
-        foreach(var (folder,page) in clips.Values.SelectMany(c=>c).Select(f=>(f.Root,f.Page)).Distinct()){
+        foreach(var (folder,page) in clips.Values.SelectMany(c=>c).Where(f=>f.Page>=0).Select(f=>(f.Root,f.Page)).Distinct()){
             using var stream=Godot.FileAccess.OpenCompressed($"{folder}motion{page}.sheet.bc7",
                 Godot.FileAccess.ModeFlags.Read,Godot.FileAccess.CompressionMode.Zstd);
             if(stream==null||stream.GetLength()!=4194304)throw new IOException("Motion page "+page);
@@ -51,6 +56,13 @@ internal sealed partial class Motions
             int I(int i)=>int.Parse(a[i],CultureInfo.InvariantCulture);
             float F(int i)=>float.Parse(a[i],CultureInfo.InvariantCulture);
             if(!clips.TryGetValue(a[0],out var frames))clips[a[0]]=frames=new();
+#if LORD_PACKED
+            // Body clips keep only timing. The orrery is the sole raster track.
+            if(a.Length==3&&a[0]!="orb"){
+                frames.AddRange(Enumerable.Repeat(new Frame(root,I(1),-1,default,default,1),I(2)));
+                continue;
+            }
+#endif
             frames.Add(new(root,I(1),I(2),new(I(3),I(4),I(5),I(6)),new(F(7),F(8)),F(9)));
         }
         return clips;
@@ -72,6 +84,22 @@ internal sealed partial class Motions
     private static void Show(Sprite2D sprite,string name,float t){
         var frames=Clips[name];
         var i=Math.Clamp((int)(t*frames[0].Fps),0,frames.Count-1);
+#if LORD_PACKED
+        if(name!="orb"){
+            sprite.SetMeta("frame",i);sprite.Texture=null;return;
+        }
+#elif LORD_LOCAL
+        if(name!="orb"&&sprite.HasMeta("lord_live")){
+            sprite.SetMeta("frame",i);sprite.Texture=null;return;
+        }
+#endif
+#if C1_LOCAL
+        if(SkinSettings.Alternate && name!="orb"){
+            sprite.SetMeta("frame",i);
+            sprite.Texture=null;
+            return;
+        }
+#endif
         var f=frames[i];
         sprite.Texture=Pages[(f.Root,f.Page)];sprite.RegionRect=f.Region;sprite.Offset=f.Offset;
         sprite.Scale=Vector2.One*(.41f/f.Scale);
@@ -109,8 +137,14 @@ internal sealed partial class Motions
                 int first=current switch {"sweep"=>28,"command" or "dispatch"=>30,_=>40};
                 clock=first/50f+Duration(current);
                 Clear();
+#if LORD_LOCAL
+                if(lord==null){
+#endif
                 State.Call("get_current",0).AsGodotObject().Call("set_track_time",8f+clock);
                 body.Call("update_skeleton",0f);
+#if LORD_LOCAL
+                }
+#endif
                 resumed=true;
             }
             else Show(action,current,time);
@@ -126,6 +160,12 @@ internal sealed partial class Motions
     internal Sprite2D? StrikePose=>DisplayStrike?action:null;
     internal Sprite2D StartDeath(Node2D layer){
         ResetAim();current=null;action.Hide();body.Hide();orb.Hide();
+#if LORD_LOCAL
+        if(lord!=null){
+            var marker=Sprite("Death");layer.AddChild(marker);marker.SetMeta("lord_live",true);
+            marker.SetMeta("frame",0);return marker;
+        }
+#endif
         return CreateDeath(layer);
     }
     internal static Sprite2D CreateDeath(Node2D layer){

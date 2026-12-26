@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup Condition="'$(C1Chain)'=='true'">
+    <DefineConstants>$(DefineConstants);C1_CHAIN</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)'=='GPTRegent'">
+    <Compile Remove="BattleEffects.cs;../../tools/game/CombatTest.cs"/>
+    <Compile Include="$(C1Work)/BattleEffects.cs;$(C1Work)/C1.cs;$(C1Work)/CombatTest.cs"/>
+    <Compile Condition="'$(C1Chain)'=='true'" Remove="Puppet.cs"/>
+    <Compile Condition="'$(C1Chain)'=='true'" Include="$(C1Work)/Puppet.cs;$(C1Work)/Mix.cs"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · 待机对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101522;color:#dde5f8;font:16px/1.5 "Microsoft YaHei",sans-serif}main{margin:auto;max-width:min(1180px,145vh);padding:12px}
+header,section{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0}header strong{font-size:20px;margin-right:auto}canvas{width:100%;display:block;background:#1d2438;border-radius:8px;margin:8px 0}
+button,select{font:inherit;color:inherit;cursor:pointer;padding:5px 12px;border:1px solid #434f67;border-radius:7px;background:#242d42}button:hover{border-color:#f5d598}
+button[aria-pressed=true],#play{background:#f5d598;color:#20273a}input{flex:1;min-width:120px;accent-color:#f5d598}output{font:15px monospace}small{color:#acb8d4}video{display:none}
+@media(max-width:680px){body{font-size:14px}button,select{padding:4px 7px}main{padding:7px}header strong{width:100%}}
+</style>
+<main>
+<header><strong>Lord　待机对照</strong><button id="full" aria-pressed="true">全身</button><button id="lower" aria-pressed="false">裙摆与尾巴</button><button id="guide" aria-pressed="false">位置参考线</button></header>
+<video id="src" src="comparison.mp4" muted loop playsinline preload="auto"></video><canvas id="screen" width="1200" height="800"></canvas>
+<section><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button><input aria-label="时间" type="range" min="0" max="719" step="1" value="0" id="slider"><output id="status"></output><select id="rate" aria-label="速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="1.5">1.5 ×</option></select></section>
+<small>左边是原版，右边是新版。两边共用时间轴和地面基准。空格播放或暂停，方向键逐帧查看。参考线标出脚底、脚踝和原始腰胯横坐标。</small>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('src'),c=$('screen'),g=c.getContext('2d')
+let zoom=false,lines=false
+function refresh(){
+ if(v.readyState<2)return
+ const f=Math.min(719,Math.floor(v.currentTime*30+.0001))
+ $('status').textContent='F'+String(f).padStart(3,'0')+'  '+v.currentTime.toFixed(2)+' s'
+ $('slider').value=f
+ if(!zoom)g.drawImage(v,0,0)
+ else{
+  g.fillStyle='#161d2e';g.fillRect(0,0,1200,650)
+  g.font='bold 23px Microsoft YaHei';g.textAlign='center'
+  for(let j=0;j<2;j++){
+   g.drawImage(v,600*j+76,392,400,400,600*j,50,600,600)
+   g.fillStyle=j?'#f5d598':'#cad4ed';g.fillText(j?'新版待机':'原版待机',300+600*j,34)
+  }
+ }
+ if(lines){
+  for(let j=0;j<2;j++){
+   g.save();g.translate(600*j,0);if(zoom){g.translate(0,50);g.scale(1.5,1.5);g.translate(-76,-392)}
+   g.lineWidth=1;g.setLineDash([6,5]);g.strokeStyle='#9fddecac';g.beginPath()
+   for(const y of [760,687.1]){g.moveTo(zoom?76:10,y);g.lineTo(zoom?476:590,y)}
+   g.moveTo(312.2,zoom?392:312);g.lineTo(312.2,760);g.stroke();g.restore()
+  }
+ }
+}
+function change(z){zoom=z;c.height=zoom?650:800;$('full').setAttribute('aria-pressed',!zoom);$('lower').setAttribute('aria-pressed',zoom);refresh()}
+$('lower').onclick=()=>change(true);$('full').onclick=()=>change(false)
+$('guide').onclick=()=>{lines=!lines;$('guide').setAttribute('aria-pressed',lines);refresh()}
+function seek(f){v.pause();v.currentTime=((f+720)%720+.1)/30}
+function step(d){seek(Math.floor(v.currentTime*30+.0001)+d)}
+$('slider').oninput=e=>seek(+e.target.value)
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('rate').onchange=e=>v.playbackRate=+e.target.value
+$('play').onclick=c.onclick=()=>v.paused?v.play():v.pause()
+v.onpause=()=>{$('play').textContent='播放';refresh()}
+v.onplay=()=>{$('play').textContent='暂停';requestAnimationFrame(tick)}
+v.onseeked=v.onloadeddata=refresh
+function tick(){refresh();if(!v.paused)requestAnimationFrame(tick)}
+window.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Space'].includes(e.code)){e.preventDefault();if(e.code==='Space')$('play').click();else step(e.code==='ArrowRight'?1:-1)}}
+v.play().catch(()=>refresh())
+</script></html>

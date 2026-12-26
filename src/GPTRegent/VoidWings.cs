@@ -6,6 +6,46 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace GPTRegent;
 
+internal sealed partial class Motions
+{
+    private GodotObject? wingChest,wingNeck;
+
+    // Return the visible chest in the common creature layer. Mirroring and
+    // scaling of the entire creature are inherited once by both siblings.
+    internal (Vector2 position,float pitch) WingPose(){
+#if LORD_LOCAL
+        if(lord!=null)return lord.Wing;
+#endif
+#if C1_LOCAL
+        if(bones!=null){
+            // Forward transform of the bodice in bones.gdshader. p already
+            // contains idle, recoil, action blending and pelvis filtering.
+            var hip=new Vector2(309,310);
+            float angle=p[2]*Rad;
+            var chest=hip+(new Vector2(318,208)-hip).Rotated(angle);
+            return (bones.Transform*(chest+new Vector2(p[0]-284,p[1]-751)),angle);
+        }
+#endif
+        if(current!=null){
+            // Use the displayed index, including the accelerated guard ramp.
+            var samples=WingTrack(current=="powerBody"?"power":current,SkinSettings.Alternate);
+            int i=action.GetMeta("frame").AsInt32()*3;
+            return (new Vector2(samples[i],-samples[i+1])*(.205f/16),samples[i+2]*.001f);
+        }
+        if(live&&actor!=null&&action.Visible){
+            var point=actor.Point("chest");
+            var axis=actor.Point("chest",100,0)-point;
+            return (new Vector2(point.X,-point.Y)*.205f,-MathF.Atan2(axis.Y,axis.X));
+        }
+        GodotObject Find(string name)=>body.Call("get_skeleton").AsGodotObject().Call("find_bone",name).AsGodotObject();
+        static Vector2 Read(GodotObject joint)=>new(joint.Call("get_world_x").AsSingle(),-Math.Abs(joint.Call("get_world_y").AsSingle()));
+        var origin=Read(wingChest??=Find("chest"));
+        var up=Read(wingNeck??=Find("neck"))-origin;
+        // The setup neck sits 10 units forward and 88 above the chest.
+        return (body.Transform*origin,new Vector2(10,-88).AngleTo(up));
+    }
+}
+
 internal sealed partial class BattleEffects
 {
     // Read the game's own counter. This includes auto-play, repeated plays,
@@ -71,7 +111,7 @@ internal sealed partial class BattleEffects
             hidden=null;
         }
         private static float Smooth(float a,float b,float t)=>Mathf.SmoothStep(a,b,t);
-        internal void Step(float dt,float rate){
+        internal void Step(float dt,float rate,Motions motions){
             var power=owner.GetPower<VoidFormPower>();
             clock+=dt;cast+=dt*rate;
             if(power!=null)pending=false;
@@ -108,7 +148,10 @@ internal sealed partial class BattleEffects
             else{key=lit>0?"idle1":"idle0";u=1-Math.Abs(clock%4.6f/2.3f-1);}
             var frames=Clips[key];
             frame=frames[Math.Clamp((int)MathF.Round(u*(frames.Count-1)),0,frames.Count-1)];
-            node.Position=new Vector2(0,(-535-10*MathF.Sin(clock*1.55f))*.41f);
+            var (position,pitch)=motions.WingPose();
+            node.Position=position;
+            // Let the tips yield to the torso without swinging the full span.
+            node.Rotation=pitch*.5f;
             // Both dragon transformations already fade the ground shadow.
             node.Modulate=new Color(1,1,1,shadow.Modulate.A);
             node.Show();node.QueueRedraw();

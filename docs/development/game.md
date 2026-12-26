@@ -4,6 +4,18 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.78 顶栏头像和统一设置更新](../../build/workshop-078-unified/SHA256SUMS.txt)，包含默认关闭的多人提前处决。最低游戏版本为 0.114.0，已有 0.115.0 单人离线验证。联机和实体音频设备仍待实测。
 
+## 本机版 0.2.81
+
+以 [0.2.80 四包目录](../../build/c1-local/content/) 及同级的 C1 骨架数据为基底，保留 [Lord 连续动作导出](../../build/lord-flow-c1/export/)。在项目根目录依次运行下列命令。第一步生成共用图集、商店和新版人物包，编译隔离测试 DLL。第二步编译不含测试入口的 DLL。最后一步校验两个构建使用相同 PCK，复核与上版的文件差异并回读 ZIP。
+
+```powershell
+./tools/rig/lord-study/local.ps1 -Rebuild -Smoke
+./tools/rig/lord-study/local.ps1
+python tools/rig/lord-study/package.py
+```
+
+隔离测试使用 `tools/game/smoke.ps1 -Game (Resolve-Path build/grip-live/game) -TestFolder lord-081`，离线档 40004。测试目录和正式安装目录分开。[本机升级脚本](../../tools/rig/lord-study/install.ps1) 仅用于已有 0.2.80 备份且当前安装与该备份一致的机器。关闭游戏后核对 20 项，只替换人物包 PCK、DLL 和清单，随后复核所有文件。
+
 ## 运行入口
 
 [Skin.Init](../../src/GPTRegent/Skin.cs) 注册选人、房间、牌框和战斗界面。在储君的战斗节点就绪后装配骨架，战斗特效与处决分别监听事件。优先沿用原生节点的挂载、目标位置、朝向与结算。接入新表现时核对以下边界。
@@ -40,6 +52,8 @@
 普通构建后用项目 Python 执行 `tools/game/bundle.py .godot/game-build/skin build/local-four`，输出路径必须是新目录。生成四个单包、一个合集和 SHA256SUMS.txt，按白名单收集文件并验证 ZIP。不要对外分发带 COMBAT_TEST 的测试构建。跑 smoke 时先在隔离副本启用待测扩展，smoke 脚本只接管主包。界面开关测试需要同版 UI、RitsuLib，语言测试需要文本包。
 
 ### 工坊更新与中英文文案
+
+2026-12-26 [Astra C1](../../build/workshop-080-c1/workshop.json) 已更新原条目 3854309228，ManifestID 4722360582588448830。Steam 客户端回查简中与英文标题、简介均未变。相对 0.2.78 统一设置版仅替换 GPTRegent.dll、GPTRegent.pck 和 GPTRegent.json，四包合计 259,292,452 字节。使用 [C1 专项构建](../../tools/rig/c1-study/local/build.ps1) 和 [README 重建说明](../../README.md)。[清理记录](../../build/workshop-080-c1/cleanup.csv) 列出已删除的中间试稿和过期测试输出。
 
 2026-12-25 [统一设置版](../../build/workshop-078-unified/workshop.json) 已上传至 3854309228，ManifestID 8747381687595015987。正式构建保留 `-p:GpuActors=true -p:GpuFxCache=true -p:Smoke=false`。本机四包与上传目录一致，仅人物 PCK 和人物、界面、卡面三个 DLL 有变动。Steam 客户端查询的简中、英文名称与简介均与上传前一致。
 

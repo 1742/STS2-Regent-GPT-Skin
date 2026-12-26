@@ -6,7 +6,85 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
-## Astra 战斗立绘试稿
+## Lord 战斗与商店 · 本机 0.2.81
+
+[皮肤切换器选人实机](build/lord-081/checks/preview.mp4) · [Lord](build/lord-081/checks/preview-lord.png) · [Astra](build/lord-081/checks/preview-astra.png)。0.2.81 本机包已补上 Lord 选人预览的掌心星象仪。两套外观共用星象仪动画，切换时重新对齐各自的手掌。使用皮肤切换器 1.0.48 优先加载，在隔离档 40004 验证了往返切换、重选角色和快速切回。仅更新人物 DLL，[修正前备份](backups/installations/before-lord-081-preview/)。
+
+[本机四包](build/lord-081/GPTRegent-0.2.81-local.zip) · [校验清单](build/lord-081/SHA256SUMS.txt) · [安装前备份](backups/installations/before-lord-081/) · [重建步骤](docs/development/game.md)。2026-12-26 已安装，20 个文件校验通过。仅更新人物包的 DLL、PCK 和 JSON，卡图、界面、文本保留 0.2.78。四包解压后从 247.28 MiB 降至 226.52 MiB。工坊仍为 0.2.80，保留原上传目录和 dist 发布文件。
+
+[商店实机](build/lord-081/checks/shop.mp4) · [假商人](build/lord-081/checks/fake-merchant.png) · [转入战斗](build/lord-081/checks/fake-fight.png) · [虚空形态连续出牌](build/lord-081/checks/f00545.jpg)。Lord 商店保留托肘抚颏，身体、头发、裙摆和七节尾骨共用新版待机。战斗与商店共用图集。已移除旧站姿和动作序列，单独保留星象仪。Astra 与 Lord 的常驻星翼均随上背运动。
+
+用同一份 PCK 和隔离测试 DLL 在 0.115.0 离线档 40004 通过 Lord 十动作、连续出牌、月光投影、普通商店、假商人转战斗与两套虚空形态检查。首轮房间检查结束后从篝火返回菜单时出现一次 `RestSiteSynchronizer.LocalOptionHovered` 越界，复测未重现。日常 Mod 组合、联机和右侧站位待实测。
+
+## 人物演示与复建
+
+[人物与动作](design/character/index.html) 默认播放 0.2.81。Lord 与 Astra 同屏展示十个战斗动作和商店待机，支持逐帧、变速和历史版切换。实机区收录两套虚空形态、选人预览与普通商店。制作过程见[人物手册](docs/character/README.md)。
+
+Lord 使用 [LordRig](src/GPTRegent/LordRig.cs) 的 62 个关节和 68 个网格或贴片。24 秒待机连续运行，攻击和施法叠加实时动作，披肩随左上臂抬起，七节尾骨等长。死亡时从髋部带动屈膝，靴子与小腿同向。常驻星翼跟随上背，倾角取躯干的一半。
+
+保留 [Lord 定稿导出](build/lord-flow-c1/export/)、[衔接检查](build/lord-flow-c1/check.json)、[连续出牌测量](build/lord-live/chain.json)和逐项制作脚本。2026-12-26 在独立目录重建并核对了 Spine 三文件、lord.bin、rig.json.gz 和人物 PCK，随后移除淘汰稿和临时演示。已发布的 Astra 资源与旧包备份保持原样。
+
+## Astra C1 · 0.2.80 工坊更新
+
+[四包合集](build/c1-local/GPTRegent-0.2.80-C1-local.zip) · [20 个文件校验清单](build/workshop-080-c1/SHA256SUMS.txt) · [安装前 0.2.79 备份](backups/installations/before-c1-080/)。2026-12-26 已安装并更新[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，ManifestID 4722360582588448830。人物包 0.2.80，另三包仍为 0.2.78。四包内容从 264.40 MiB 降至 247.28 MiB。保留上次发布版 Astra 资源及[原上传目录](build/workshop-078-unified/)，未替换 dist 发布文件。
+
+商店已选定 [v006 托肘抚颏](assets/character/astra/merchant/v006/export/)。[普通商店](build/c1-local/checks/shop.png) · [假商人](build/c1-local/checks/fake-merchant.png) · [开场待机](build/c1-local/checks/f00001.jpg) · [号令回位](build/c1-local/checks/f00709.jpg)。隔离副本 40004 同源测试构建通过房间、假商人转战斗、选人切换、十动作、白龙迫降和月光检查。正式 DLL 不含测试入口。
+
+0.2.79 的旧立绘子图层会与 C1 重叠。新 PCK [移除 28 个旧条目](build/c1-local/removed.txt)，替换商店图集及骨架。DLL 去掉旧 Astra 图集与网格，保留星象仪定位数据。C1 与 Lord 共用动画时钟和星象仪帧，Astra 使用 C1 图层，白龙入场直接淡出 C1，月光地面投影使用 C1 轮廓。保留历史源稿和备份。
+
+本机重建从 build/unified/content 与 build/c1-motion 的 parts、live 导出开始。在项目根目录按顺序执行 [resources.py](tools/rig/c1-study/local/resources.py) 加 `--prepare`、Godot 4.5.1 `--headless --path build/c1-local/import --import`、无参数 resources.py、[pack.py](tools/rig/c1-study/local/pack.py)（OpenCV）、[build.ps1](tools/rig/c1-study/local/build.ps1) 和 [package.py](tools/rig/c1-study/local/package.py)。隔离检查另用 build.ps1 -Smoke。默认发布构建不启用 C1。
+
+C1 已选定[调整后比例](build/c1-motion/live/fit/before-after.png)。整体缩至 98%，以 720p 为基准上移 5 px，头部相对身体放大 5%。十个动作共用实时骨架和脚底锚点。保持待机时钟连续，双膝跟随腰胯，尾巴使用七节等长骨。双袖和手势使用拆件，星象仪、翼与消散粒子分层显示。未改发布包。
+
+[切换前后半速对照](build/c1-motion/live/returns/comparison.mp4) · [实机原速](build/c1-motion/live/returns/full.mp4) · [角色近景](build/c1-motion/live/returns/close.mp4) · [捕获记录](.godot/game-build/run-20261226-003536/bones.csv)。隔离副本离线档 40004 通过连打及十动作检查。防御、能力、君王之剑、号令、遣使回位时右膝和尾尖相邻骨架更新的最大位移分别约为 0.05 和 0.14 px（720p）。死亡不再应用预览构图的 0.8 倍缩放，沿用原比例上浮并消散。退出仍有资源释放警告，长局、快速模式和多人待验证。
+
+保留单动作拆件及舞台输入，运行 `python tools/rig/c1-study/live/bones.py`、`./tools/rig/c1-study/live/build.ps1` 和 `./tools/rig/c1-study/live/record.ps1`。在 [live](tools/rig/c1-study/live/) 下使用 check_chain.py、check_returns.py 检查录制目录，export.py 传入录制目录和 --returns 导出原速及近景，returns.py 依次传入 [旧录制](.godot/game-build/run-20261226-002624/) 和新录制目录生成对照。只用于本机测试。
+
+[上一阶段实时混合连打](build/c1-motion/live/chain/full.mp4) · [角色近景](build/c1-motion/live/chain/close.mp4) · [下半身半速](build/c1-motion/live/chain/legs.mp4) · [比例试调实机](build/c1-motion/live/fit/full.mp4)。三人并排参考只留本机。
+
+[C1 实机录像](build/c1-motion/live/full.mp4) · [角色近景](build/c1-motion/live/close.mp4) · [捕获日志](.godot/game-build/run-20261226-000708/game.log)。v0.115.0 隔离副本、离线档 40004，使用本机 0.2.78 测试资源。游戏状态驱动 C1 临时透明序列，十动作检查通过。测试脚本模拟拖牌区域和输入，崇拜取消保留卡牌且不加星，手动与自动各加 2 星。完全格挡不触发受击，部分格挡实扣 3 血后触发。退出时有资源未释放日志，原因待查。任意时点连打、实时骨架混合和长期性能待验证，正式包未改。
+
+复测前先生成上述临时骨架所需的单动作和出牌衔接帧，在根目录运行 `node tools/rig/c1-study/stage.mjs idle guard command power dispatch sweep death hurt --live` 和 `node tools/rig/c1-study/stage.mjs queue --live`。使用 [测试构建](tools/rig/c1-study/live/build.ps1) 和 [隔离录制](tools/rig/c1-study/live/record.ps1)，再用 [导出脚本](tools/rig/c1-study/live/export.py) 传入录制目录。测试 DLL 依赖本机帧目录，不可发布。
+
+已选定 C1 待机第四稿。十种人物动作均有预览，化龙不另做人物动作，保留白龙特效。预览器中的「迫降施法」仅作旧试验留档。正式接入时检查迫降、下砸的入场人物帧，避免闪回旧立绘。当前发布包不变。
+
+[出牌衔接试验](build/c1-motion/queue/index.html) · [全身原速](build/c1-motion/queue/full.mp4) · [下半身半速](build/c1-motion/queue/legs.mp4)。攻击与施法分别预演拖牌取消、自动释放和同类三连。用现有 v069、v080 的状态和星象仪驱动 C1 临时骨架，按试设的正常速度时间表触发。510 帧双脚均与同期待机重合，尾骨等长。尚未实机验证，未覆盖异类切换和快速模式。生成单动作后运行 `python tools/rig/c1-study/sequence.py` 重建。
+
+已认可[连续动作试验](build/c1-motion/flow/index.html) · [全身原速](build/c1-motion/flow/full.mp4) · [下半身半速](build/c1-motion/flow/legs.mp4)。前倾时攻击、后移时受击、转移重心时施法。把待机重心和七节等长尾骨延续到三段动作，保留受击撤步。六个起止帧的腰胯、双膝、脚位和尾尖均与同期待机关节重合。生成单动作后运行 `python tools/rig/c1-study/flow.py` 重建。
+
+[待机第四稿](build/c1-motion/idle.mp4)仅调整龙尾。用[七节等长尾骨](tools/rig/c1-study/idle_tail.py)沿鳞片中心布置关节，尾根跟随腰胯，逐节延迟旋转。为避开裙摆略抬尾根。预览器勾选「关节与脚位」可查看骨链。[第三、四稿局部对照](build/c1-motion/idle-tail.gif) · [全身对照](build/c1-motion/idle-tail.mp4) · [骨架对照](build/c1-motion/idle-tail-rig.mp4) · [检查脚本](tools/rig/c1-study/compare-tail.py)。未接入游戏。
+
+[待机第三稿](build/c1-motion/idle-v3.mp4)让肩胸与腰胯同向前移，头部跟随，保留第二稿的下半身轨迹。24 秒循环内腰胯、胸部和头部横向总行程分别约为 29、32 和 35 像素。[第二、三稿原速对照](build/c1-motion/idle-v2-v3.mp4) · [肩腰局部](build/c1-motion/idle-follow.gif) · [导出和轨迹检查](tools/rig/c1-study/compare-follow.py)。仍为预览。
+
+死亡动作已选悬浮消散第三稿。[待机第二稿](build/c1-motion/idle-v2.mp4)在 24 秒循环内安排三轮左右重心转移和五次呼吸，膝盖先于腰胯移动，外裙与内衬错开跟随，尾尖延迟摆动。720 帧中双脚关节固定，预览坐标下腰胯横向总行程约 29 像素。[第一、二稿对照](build/c1-motion/idle-v1-v2.mp4) · [下半身对照](build/c1-motion/idle-legs.gif) · [导出和循环检查](tools/rig/c1-study/compare-idle.py)。待机仍为试稿，未接入游戏。
+
+[悬浮消散第三稿](build/c1-motion/death.mp4)将左腕末段转角减小 22°。[第二、三稿左腕对照](build/c1-motion/death-left-wrist.gif)。沿用 Astra C v042 的 162 帧、30 fps 时序。受击后闭眼后仰，双腕放松，发梢和裙摆随离地动作错开飘动。星象仪提前离掌，星环先碎，人物从脚边向上消散。[原速对照](build/c1-motion/death-v042.mp4) · [袖口与手腕慢放](build/c1-motion/death-wrists.gif) · [左臂](tools/rig/c1-study/drift.mjs) · [消散与粒子](tools/rig/c1-study/dissolve.mjs)。仅供预览，未接入游戏。
+
+[君王之剑第二稿](build/c1-motion/sweep.mp4)按 Astra C v049 的 45 帧、50 fps 制作。右手收至胸前再向外拂出，手掌和手环保持原尺寸，前臂与袖口沿臂轴缩短。左手持续托住八环星象仪。[同步对照](build/c1-motion/sweep-v049.mp4) · [右臂慢放](build/c1-motion/sweep-hand.gif) · [直掌与袖口脚本](tools/rig/c1-study/sweep.mjs)。仅供预览，未接入游戏。
+
+[前指遣使第二稿](build/c1-motion/dispatch.mp4)按 Astra C v048 改为右手屈肘后从胸前指出，左手托举星象仪。左袖向外抬起，右袖在前，右手环沿用待机裁片。C1 临时骨架为 30 fps，未接入游戏。[原速对照](build/c1-motion/dispatch-v048.mp4) · [双袖和手环慢放](build/c1-motion/dispatch-sleeves.gif) · [对照导出脚本](tools/rig/c1-study/compare-dispatch.py)。
+
+[响指召令第二稿](build/c1-motion/command.mp4)按 Astra C v047 由右手在肩侧捏合、弹开，左掌持续托住星象仪。复用原版手型和 C1 常态手环，[右袖脚本](tools/rig/c1-study/snap.mjs)分开绘制袖口前片和内衬。[原速对照](build/c1-motion/command-v047.mp4) · [右手慢放](build/c1-motion/command-wrist.gif)。C1 以 30 fps 在 F15 显示弹开，原版为 50 fps、起手后 0.48 秒。仅作动作预览。
+
+[防御第二稿](build/c1-motion/guard.mp4)只换用 v044 翻掌和八环成盾，39 帧关节位置与初稿一致。[防御对照](build/c1-motion/guard-v044.mp4)。[叠轨敕落第五稿](build/c1-motion/attack.mp4)保留第四稿人物动作，直接用原版 v069 第 27 轮星象仪相对手腕的位置和绘制结果。[攻击对照](build/c1-motion/decree-v069.mp4)按 C1 时长缩短原版蓄力。重建攻击特效与拨轮共用 Dial.cs 和原版 Astra C 数据。两段均为预览。
+
+[拨轮第四稿](build/c1-motion/skill.mp4)调整左袖前片与内衬，保留第三稿右袖。[星象仪](tools/rig/c1-study/Dial.cs)直接调用原版 v080 绘制代码，按原预览 60 fps 时间表在 1.25 秒松手，改用 C1 左掌定位。重建含施法的舞台需要 .NET 10 和 build/astra-c 下的 rig.json 与 atlas.rgba。导出后运行 [compare-wheel.py](tools/rig/c1-study/compare-wheel.py) 更新[原速对照](build/c1-motion/wheel-v080.mp4)和[慢放](build/c1-motion/wheel-v080.gif)。[第二、三稿右袖对照](build/c1-motion/wheel-sleeve.gif) · [双臂与手势](tools/rig/c1-study/wheel.mjs)。仅预览单次手动施法，未接入游戏。
+
+[叠轨敕落第四稿](build/c1-motion/attack-v4.mp4)直接沿用待机手环，保留第三稿袖口滑动和第二稿关节轨迹。[第二、三稿手袖对比](build/c1-motion/sleeve.gif)。[原版 v069 与第二稿的分段同步慢放](build/c1-motion/attack-v069.gif)。蓄力略后仰，落掌前送，左手由[独立手袖绘制脚本](tools/rig/c1-study/decree.mjs)控制。预览器 F19–27 可检查收指与翻腕。动作试稿尚未接入游戏。
+
+已选定 C1 平涂第三版第六轮外裙配色。保留本机 [第六轮源文件备份](build/c1-motion-v6/source/) 和 [原始立绘](build/astra-04-c1-flat-03/astra.png)。[全动作预览](build/c1-motion/index.html)提供 10 种主动作、能力无翼版和白龙迫降施法段。[六种出牌并排](build/c1-motion/cards.gif) · [出牌及死亡连播](build/c1-motion/sequence.mp4) · [24 秒待机](build/c1-motion/idle.mp4)。新增动作由 [临时动作参数](tools/rig/c1-study/actions.py) 和 [骨架脚本](tools/rig/c1-study/rig.py) 驱动。按下方三步不带参数运行即可完整重建。迫降只预览人物 26 帧，尚未接白龙。新增出牌为单次演出试稿，未接拖牌取消、连续出牌或实机结算。游戏沿用战斗 C 版。
+
+[第六轮外裙调色](build/c1-motion/tone.jpg)左为第四轮，右为当前试稿。恢复第四轮裙片与摆动，降低紫色明暗反差，金边从腰扣向裙角渐暗。逐帧预览和动作视频已更新，未接入游戏。
+
+[第五轮对比](build/c1-motion/no-panel.jpg)左为第四轮，右为去掉近侧外裙片的试稿。保留腰扣和垂褶内衬，补全外露尾根。下方逐帧预览及动作视频已更新。
+
+[第四轮裙摆对照](build/c1-motion/hem.jpg)左旧右新。B 方案外裙片的金边改为弧形，内衬下沿加垂褶并延迟摆动。[服装动作](build/c1-motion/garment.mp4)与下方逐帧预览已更新。
+
+[第三轮 B 方案](build/c1-motion/panel.jpg)将近侧外裙片挂在腰间金扣下，末端独立摆动。[预览器](build/c1-motion/index.html)勾选「服装检查」可在原帧隐藏头部、双臂、龙尾和特效。领肩遮挡处用临时补画。[常态、受击和展臂](build/c1-motion/garment.png) · [服装动作对照](build/c1-motion/garment.mp4)。仅用于检查裁片，未定稿。
+
+[C1 平涂第三版](build/astra-04-c1-flat-03/astra.png)进入粗拆件与临时骨架试验。[逐帧看受击和能力](build/c1-motion/index.html) · [并排预览](build/c1-motion/preview.gif) · [无翼展臂](build/c1-motion/plain.mp4)。[第二轮前后对照](build/c1-motion/review.jpg)从左到右为受击 F06、F09 和能力 F32，上旧下新。[原尺寸拆件](tools/rig/c1-study/parts.mjs)补全裙下腿部和内衬，重画眼睑、肩袖、后发与尾尖。独立二维关节按半尺寸坐标驱动，复用星翼与星象仪绘制程序，未接入游戏。保留本机 build 下的原图，在根目录依次用项目 Python 运行 [rig.py](tools/rig/c1-study/rig.py)、Node 运行 [stage.mjs](tools/rig/c1-study/stage.mjs)、项目 Python 运行 [export.py](tools/rig/c1-study/export.py)。
+
+[04 稿二维站姿草模](design/character/astra/pose-04/index.html)提供均衡站立、前后错步和偏胯微屈三种方案，头部回正，隐藏长发和裙摆以便看清关节。可在浏览器拖动、叠加原图、导出透明 PNG。关节位置按原画估算，尚未绑定。运行 `node design/character/astra/pose-04/preview.cjs` 可重建[三姿对比](design/character/astra/pose-04/compare.png)。
 
 保留仅以[设定图](design/character/astra/design.png)生成的[第 04 稿](assets/character/astra/battle/studies/design-04/astra.png)和[提示词](docs/character/astra-04-prompt.txt)。目前仅供静态参考，游戏仍使用战斗 C 版及原有骨架与动作。
 
