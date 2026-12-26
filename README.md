@@ -208,7 +208,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 **[Lord《碎星开天》v334 发布版](docs/execution/lord-redesign.md)**　[放映室逐帧观看](design/execution/index.html#v334) · [完整有声剪辑](design/execution/lord/v334/Marquee.mp4)（本机，18.125 秒）· [制作素材](assets/execution/lord/v334/redesign/)。可分别查看终幕拼贴、开天命中与云开海报。放映室使用样例数据，本机游戏包使用当局数据。
 
-[早期命中试剪](assets/execution/lord/v334/studies/horizon/README.md) · [《天隙》候选](assets/execution/lord/v334/studies/horizon/show/encore/bow.mp4) · [三版精剪](assets/execution/lord/v334/studies/horizon/show/encore/three.mp4) · [初轮六版](assets/execution/lord/v334/studies/horizon/show/compare.mp4)
+早期命中试剪的对照视频、试映稿和两份独立工程压缩包已清理。保留[后续镜湖试剪](assets/execution/lord/v334/studies/impact-peak/mirror/)使用的素材、音轨和脚本。重建时仍需保留 [Horizon 着色器](assets/execution/lord/v334/studies/horizon/)。
 
 **[处决解码 A / B / C 实验](tools/game/ffmpeg/README.md)** 仅供本机 Windows x64 对照。A 版复用 H.264 影片和精简 FFmpeg 库，B 版用 dav1d 解码 AV1，C 版用 Godot 原生播放器解码 Theora。[性能与画质对照](tools/game/ffmpeg/theora.md)。本地默认构建已选 A 版，需随包携带解码库和许可文件。默认启用 [43 张接触帧 JPEG 优化](tools/game/ffmpeg/contacts.md)，用 `-OptimizeContacts:$false` 输出原图对照。0.2.74 随附 FFmpeg 许可和源码，处决不再依赖 Media Foundation。
 
