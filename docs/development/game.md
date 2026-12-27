@@ -2,9 +2,15 @@
 
 [制作流程](README.md) · [资产清单与恢复](assets.md) · [运行代码](../../src/GPTRegent/) · [测试入口](../../tools/game/CombatTest.cs)
 
-当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.81 四包](../../build/workshop-081-lord/SHA256SUMS.txt)，包含 Lord 更新和联机选人换装修复。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
+当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
-## 本机版 0.2.81
+## 本机版 0.2.82
+
+2026-12-28 本机安装和[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)更新已完成。[Steam 回执](../../build/workshop-082-vfx/steam-confirmation.log)为 ManifestID 884958349828129556。英、简中标题与简介保持不变，四包 252,763,160 字节。只更新人物包的 DLL、PCK、JSON 和卡面包的 PCK、JSON。界面和文本包保留原版本。安装后复核 20 个文件，未启动游戏。
+
+[四包目录](../../build/workshop-082-vfx/content/)以 0.2.81 工坊版为基础，使用正式人物 DLL、三组重新压缩并回读的 BC7 特效和 95 对卡图。回退时退出游戏，从[更新前备份](../../backups/installations/before-082-vfx/)按相对路径恢复变更文件并按该目录 SHA256SUMS.txt 复核。不要将备份清单复制到 mods。
+
+## 0.2.81 构建记录
 
 [定稿目录](../../assets/execution/lord/v334/selected/)包含打包用的 lord.layers 与 lord.start.ogv。复核人物层时，在项目根目录使用制作环境运行 `python -B tools/execution/settlement/layers.py --lord-only build/c1-local/content/GPTRegent/GPTRegent.pck --output build/lord-blade/selected`。输出目录须为新目录，已有目录时先在别处重建再核对。此步骤只取 lord.layers，人物 PCK 由下方构建生成。另用同一 Python 执行 `python -B tools/execution/settlement/landing.py` 重绘 F200–242，保留前 200 帧原始 Ogg 页。复剪输出在 build/lord-blade 下。pack.mjs 直接读取 assets 中的定稿并校验两项摘要。
 

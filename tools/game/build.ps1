@@ -51,6 +51,10 @@ node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Effect sheets failed'}
 node "$PSScriptRoot/meteor.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Meteor export failed'}
+node "$PSScriptRoot/meteor.mjs" "$project/gpt_regent" --comet
+if($LASTEXITCODE){throw 'Comet export failed'}
+node "$PSScriptRoot/../vfx/bombard/v006/export.mjs" "$project/gpt_regent"
+if($LASTEXITCODE){throw 'Bombardment export failed'}
 Push-Location $root
 try {
     node tools/game/void.mjs "$project/gpt_regent"
@@ -59,7 +63,7 @@ try {
     if($LASTEXITCODE){throw "Supermassive export failed"}
     node tools/game/lunar.mjs "$project/gpt_regent"
     if($LASTEXITCODE){throw 'Lunar Blast export failed'}
-    node tools/vfx/seven-stars-v001.mjs --game "$project/gpt_regent"
+    node tools/vfx/seven-stars/v006/export.mjs --game "$project/gpt_regent"
     if($LASTEXITCODE){throw "Seven Stars export failed"}
     node tools/vfx/minion-v001.mjs --game "$project/gpt_regent"
     if($LASTEXITCODE){throw "Dot export failed"}
@@ -79,7 +83,7 @@ try {
     if($LASTEXITCODE){throw 'Rift export failed'}
     node "$PSScriptRoot/starlight.mjs" "$project/gpt_regent"
     if($LASTEXITCODE){throw 'Starlight export failed'}
-    node "$PSScriptRoot/../vfx/meteor-shower-v001.mjs" --game "$project/gpt_regent"
+    node "$PSScriptRoot/../vfx/meteor-shower/v002/export.mjs" --game "$project/gpt_regent"
     if($LASTEXITCODE){throw 'Meteor shower export failed'}
     node "$PSScriptRoot/../vfx/landing-preview.mjs" --v011 --game "$project/gpt_regent"
     if($LASTEXITCODE){throw 'Crash Landing export failed'}
@@ -106,7 +110,7 @@ try {
     if($LASTEXITCODE){throw 'Astra C cut failed'}
     node tools/game/motions.mjs $alt --alternate @reuse
     if($LASTEXITCODE){throw 'Alternate motion sheets failed'}
-    node tools/vfx/landing-preview.mjs --v011 --game $alt --alternate
+    node tools/vfx/landing-preview.mjs --game $alt --alternate
     if($LASTEXITCODE){throw 'Alternate caster frames failed'}
 } finally { Pop-Location }
 node "$PSScriptRoot/select-animated.cjs" "$project"

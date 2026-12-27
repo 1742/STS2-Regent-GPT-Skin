@@ -9,10 +9,18 @@
     "tools/vfx/meteor/light.js",
     "tools/vfx/meteor/meteor.js",
     "tools/vfx/meteor/orbit.js",
-    "tools/vfx/meteor/paint.js"
+    "tools/vfx/meteor/paint.js",
+    "src/GPTRegent/BattleEffects.cs",
+    "tools/game/CombatTest.cs"
   ],
   "preview": [
-    "design/vfx/strike/near.mp4",
-    "design/vfx/strike/far.mp4"
+    "design/vfx/strike/v021/astra/near.mp4",
+    "design/vfx/strike/v021/astra/far.mp4",
+    "design/vfx/strike/v021/lord/near.mp4",
+    "design/vfx/strike/v021/lord/far.mp4"
+  ],
+  "requires": [
+    "vfx.meteor.surface.v001",
+    "vfx.strike.light.v003"
   ]
 }

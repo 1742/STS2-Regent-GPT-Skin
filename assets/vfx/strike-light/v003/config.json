@@ -1,0 +1,10 @@
+{
+  "effect": "vfx.strike.light.v003",
+  "inputs": [],
+  "tools": [
+    "src/GPTRegent/MeteorLight.cs",
+    "src/GPTRegent/LordRig.cs",
+    "tools/game/CombatTest.cs"
+  ],
+  "preview": []
+}

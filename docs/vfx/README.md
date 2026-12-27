@@ -4,7 +4,7 @@
 
 ## 战场背景
 
-当前源码已移除超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射的战场压暗层。流星雨、七星、月面射击、单颗陨石和君王之剑群攻仍保留夜幕。0.2.72 普通包与双外观实录均已采用这一改动。
+当前源码已移除超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射的战场压暗层。流星雨、七星、月面射击、单颗陨石、彗星和君王之剑群攻仍保留夜幕。
 
 ## 游戏内存储
 
@@ -21,6 +21,35 @@
 ## 美术与运动
 
 以下为当前选用的效果。目录名对应 [assets/vfx](../../assets/vfx/)，代码和完整输入见各版本 `config.json` 与清单。画廊为离线档 40004 的游戏实录。旧版合成命令用于检查素材，不能用影片长度推算游戏结算。
+
+### 落星与陨石系列
+
+这四项已随 0.2.82 安装并上传工坊。[画廊](../../design/vfx/index.html)可切换 Astra、Lord 和播放速度。打击实录早于卡面「敕落」v006。单颗陨石录制时由打击触发，当前触发牌以[逐卡表](mapping.md)为准。
+
+| 效果与触发牌 | 选版与素材 | 运动和命中 |
+| --- | --- | --- |
+| 打击「落星」 | [v002](../../assets/vfx/star-drop/v002/config.json) · [四角星特写](../../design/vfx/star-drop/v002/flight.gif) | [StarDrop](../../src/GPTRegent/StarDrop.cs) 调用掌心星象仪的 [Canvas.Star](../../src/GPTRegent/Canvas.cs)。小星从目标上方的屏幕外落下，星屑在各自出生的高度悬停，命中时迸出金光。 |
+| 陨星、碰撞轨迹 | [单颗陨石 v021](../../assets/vfx/strike/v021/config.json) · [近端](../../design/vfx/strike/v021/astra/near.mp4) | 沿左倾椭圆轨道压向目标。接触后仍下沉，掀起的结晶和本体按各自时钟碎裂。目录名 strike 沿用旧工程标识。 |
+| 彗星「长夜贯星」 | [v004](../../assets/vfx/comet/v004/config.json) · [远端](../../design/vfx/comet/v004/lord/far.mp4) | 沿用 v021 的轨迹、椭圆轨道和碎晶时钟。[晶核与彗尾](../../tools/vfx/comet/v004/paint.js)的亮芯从落点方向[逐段断开](../../tools/vfx/comet/v004/release.js)，[DrawCometThreads](../../src/GPTRegent/Meteor.cs) 接续 16 条光丝。星屑先散开再减速，四芒星最后熄灭。 |
+| 轰击「天降重炮」 | [v006](../../assets/vfx/bombard/v006/config.json) · [手动](../../design/vfx/bombard/v006/astra/manual.mp4) · [自动](../../design/vfx/bombard/v006/lord/turn.mp4) | [熔岩陨石](../../tools/vfx/bombard/v006/rock.mjs)从左上角直线冲击，保留长尾、下压惯性与延迟碎裂。[右侧三块岩板](../../tools/vfx/bombard/v006/ground.mjs)的长、厚均取基准的 70%，水平初速为 1.3 倍，离地后的上升幅度为 9%。近端实录中板尖约在 720p 画面的 y=290。 |
+
+### 本体光照 v001
+
+[三种本体双外观实录](../../design/vfx/meteor-surface/v001/preview.mp4) · [烘焙时钟](../../tools/vfx/meteor-surface/v001/surface.js)
+
+单颗陨石沿月坑扫过银白反光，彗星晶面错开亮起，轰击沿迎风面与主、支裂缝依次发热。光照直接烘入帧内，接触后沿碎片淡出，从落地第 6 帧起归零。单颗陨石 107 帧、彗星 68 帧、轰击 92 帧。彗星后段共用单颗陨石的碎晶。
+
+### 人物受光 v003
+
+[MeteorCast](../../src/GPTRegent/MeteorLight.cs) 只在施法者轮廓内提亮迎光面和手部，背光侧投影随轨迹变化。彗星为冷蓝白光，轰击为琥珀光。落星实时绘制，受光较弱。人物前方不放独立光斑。
+
+### 文件分工与验证
+
+- `assets/vfx/<效果>/<版本>/config.json` 记录定稿依赖。程序绘制的特效没有额外原画。原始卡图与选定提示词在 [strike_regent/v006/source](../../assets/cards/basic/strike_regent/v006/source/)，游戏用大小图在 `assets/cards/game/`。
+- `tools/vfx/<效果>/<版本>/` 放专用绘制脚本。[共享陨石绘制](../../tools/vfx/meteor/)还供白龙、流星雨、七星等特效使用。运行时代码在 [src/GPTRegent](../../src/GPTRegent/)。[选版清单](../../tools/inventory/vfx.json)列出全部文件。
+- `design/vfx/<效果>/<版本>/<astra|lord>/` 只放定稿实录。光照随对应招式验收。其余未改版特效仍在 `design/vfx/<外观>/<效果>/`。构建不读取画廊视频。
+- 使用 [meteor-preview.ps1](../../tools/game/meteor-preview.ps1) 加 `-Compile`，在本机已有的 Lord 081 测试底包上生成 `.godot/game-build/meteor-preview/GPTRegent/`。常规构建和隔离重建都默认使用定稿光照。
+- 整理前，离线档 40004 已录制双外观近远目标及轰击手动、自动出牌。Astra 轰击测试在主菜单出现过一次旧版也有的 `Invalid Task ID`，随后完成战斗测试。整理后，重建的 267 张贴图和 3 份索引与选定版逐字节一致，BC7 回读通过。未重新进游戏。
 
 ### 天体和晶体
 
@@ -80,7 +109,7 @@ node tools/vfx/preview.mjs strike dragon-breath lunar
 
 | 场景 | 独立复剪入口 |
 |---|---|
-| 流星雨、七星 | `node tools/vfx/meteor-shower-v001.mjs`、`node tools/vfx/seven-stars-v001.mjs` |
+| 流星雨、七星 | `node tools/vfx/meteor-shower/v002/export.mjs`、`node tools/vfx/seven-stars/v006/export.mjs` |
 | 星尘、仆从 | `node tools/vfx/celestial/stardust.mjs`、`node tools/vfx/minion-v001.mjs` |
 | 白龙坠击 | `node tools/vfx/landing-preview.mjs`，加 `--stills` 查关键帧，加 `--alternate` 看 Astra |
 | 剑阵、铸造 | `node tools/vfx/sovereign/preview.mjs`、`node tools/vfx/blade-forge.mjs` |
@@ -88,11 +117,17 @@ node tools/vfx/preview.mjs strike dragon-breath lunar
 
 [共享场地](../../assets/vfx/shared/arena/v001/export/) 中的 `arena.png` 和 `poses.png`、[剑阵源图](../../assets/vfx/sovereign/orbit/v002/source/) 中的六张待机图集均为已选样张。重新提取场地用 `node tools/vfx/shared/arena.mjs`，重新提取剑和人物用 `node tools/vfx/sovereign/sprites.mjs`，只提剑加 `--texture`。当前人物动作重绘的图集与样张存在差异，核对后再换。星矛去底与对齐用 `node tools/vfx/lance/concept.mjs`。这些命令只写入构建区。
 
-游戏导出按 [build.ps1](../../tools/game/build.ps1) 的调用顺序执行。脚本名中的起始编号不决定选版。先由铸造脚本创建剑帧索引，再导出单体和群攻追加到同一索引。游戏资源从透明分层、帧表和实时绘制代码构建。离线 MP4、场地截图和外部参考都不能直接打包。
+游戏导出按 [build.ps1](../../tools/game/build.ps1) 的调用顺序执行。流星雨 v002、七星 v006 已迁入各自的版本目录。白龙迫降固定使用 v011 的双足晶簇和裂隙，不再需要选版参数。先由铸造脚本创建剑帧索引，再导出单体和群攻追加到同一索引。游戏资源从透明分层、帧表和实时绘制代码构建。离线 MP4、场地截图和外部参考都不能直接打包。
+
+### 旧版清理验证
+
+已移除单颗陨石的早期绘制、流星雨的旧落点、七星的旧时序、白龙迫降的旧姿态与地面、蓝色仆从、君王之剑旧配色和早期群攻。场地和星翼复剪仍会调用 [legacyFrames](../../tools/vfx/shared/legacy.mjs)，需保留它和动作输入。
+
+本机离线重建覆盖两套白龙迫降施法帧、陨石系列和上述特效。1,544 张透明贴图、10 份索引及 42 个预览文件与清理前逐字节一致。[清理记录与输出摘要](../../backups/production/vfx-20261228/README.md)保存在本机。本次没有重新录制战斗。
 
 ## 双外观画廊复录
 
-使用同版本的测试 DLL 和普通包 PCK，指定独立游戏副本。下面的命令以 Astra 为例。Lord 改用 `lord`，两个流程依次运行。每次用脚本打印的实际目录替换 `run-日期-时间`。
+使用同版本的测试 DLL 和普通包 PCK，指定独立游戏副本。下面的命令以 Astra 为例。Lord 改用 `lord`，两个流程依次运行。每场记下脚本打印的目录，按下表传给编码工具。
 
 ```powershell
 $env:GPT_REGENT_GALLERY='1'
@@ -103,10 +138,20 @@ try {
     $env:GPT_REGENT_GALLERY=$null
     $env:GPT_REGENT_OUTFIT=$null
 }
-node tools/vfx/gallery.mjs astra .godot/game-build/run-日期-时间
+# 各目录为下列四次录制实际生成的路径
+node tools/vfx/gallery.mjs astra $main $meteor $comet $bombard
 ```
 
-录制使用离线档 40004、固定 40 帧和 1280 × 720 画面。测试脚本通过正常出牌队列演示，调整了生命、费用和铸造量。按 `clips.csv` 的起止帧切片。如需单独补录星翼，在录制前设 `GPT_REGENT_WINGS_ONLY=1`，录完清空。将补录目录作为第二个目录参数传给编码工具，后面的完整片段优先。核对日志、画面和全部 29 段的解码结果，再将 `build/vfx/gallery/` 下的两套目录同步到 `design/vfx/`。
+每套外观均使用离线档 40004、固定 40 帧和 1280 × 720 画面。先录常规场次（包含打击），再分别单独设置下表的一项环境变量并复录。每场结束清空对应变量。使用新隔离包时在 smoke.ps1 后加 `-TestFolder meteor-preview`。
+
+| 录制目录 | 额外变量 | 标记 |
+| --- | --- | --- |
+| $main | 无 | 常规 29 段，含 star-drop/near、star-drop/far |
+| $meteor | GPT_REGENT_SINGLE_METEOR_ONLY=1 | strike/near、strike/far，分别由陨星和碰撞轨迹触发 |
+| $comet | GPT_REGENT_COMET_ONLY=1 | comet/near、comet/far |
+| $bombard | GPT_REGENT_BOMBARD_ONLY=1 | bombard/manual、bombard/turn |
+
+[编码工具](../../tools/vfx/gallery.mjs)按 clips.csv 切片，后传入的同名片段优先。星翼可用 `GPT_REGENT_WINGS_ONLY=1` 补录。核验每套 35 段后，将 `build/vfx/gallery/` 中对应的文件按相对路径同步到 `design/vfx/`。轰击的自动段保留标记结束前最多 103 帧，跳过等待回合的空档。
 
 ## 参考与验收
 

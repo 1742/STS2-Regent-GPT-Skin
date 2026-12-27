@@ -1,0 +1,22 @@
+{
+  "effect": "vfx.strike.drop.v002",
+  "inputs": [],
+  "tools": [
+    "src/GPTRegent/StarDrop.cs",
+    "src/GPTRegent/Canvas.cs",
+    "src/GPTRegent/BattleEffects.cs",
+    "tools/game/CombatTest.cs"
+  ],
+  "preview": [
+    "design/vfx/star-drop/v002/astra/near.mp4",
+    "design/vfx/star-drop/v002/astra/far.mp4",
+    "design/vfx/star-drop/v002/lord/near.mp4",
+    "design/vfx/star-drop/v002/lord/far.mp4",
+    "design/vfx/star-drop/v002/preview.mp4",
+    "design/vfx/star-drop/v002/slow.mp4",
+    "design/vfx/star-drop/v002/flight.gif"
+  ],
+  "requires": [
+    "vfx.strike.light.v003"
+  ]
+}

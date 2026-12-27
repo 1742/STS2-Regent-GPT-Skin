@@ -70,7 +70,7 @@ export async function battlefield(dir,rapid){
  for(const id of new Set(playsHere.map(p=>p[2])))cards[id]=await loadImage('design/cards/frames/'+id+'.jpg')
  const meteor=require('../../vfx/meteor/meteor.js')(g,null,null,require('../../vfx/meteor/orbit.js').orbitGeometry,
   ctx=>require('../../vfx/meteor/crystal.js')(ctx,true,require('../../vfx/meteor/shatter.js')),
-  {clock:t=>t,illuminate:require('../../vfx/meteor/light.js')},true)
+  {clock:t=>t,illuminate:require('../../vfx/meteor/light.js')})
  g.imageSmoothingQuality='high';h.imageSmoothingQuality='high'
  return (f,actor,X,Y,s)=>{
   g.drawImage(arena,0,0)

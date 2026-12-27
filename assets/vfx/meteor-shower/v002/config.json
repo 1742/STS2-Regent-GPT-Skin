@@ -4,12 +4,12 @@
   "tools": [
     "src/GPTRegent/Shower.cs",
     "tools/vfx/meteor/crystal.js",
-    "tools/vfx/meteor-shower-v001.mjs",
-    "tools/vfx/meteor/orbit.js",
+    "tools/vfx/meteor-shower/v002/export.mjs",
     "tools/vfx/meteor/paint.js",
-    "tools/vfx/meteor/shower.mjs"
+    "tools/vfx/meteor-shower/v002/shower.mjs"
   ],
   "preview": [
-    "design/vfx/meteor-shower/preview.mp4"
+    "design/vfx/astra/meteor-shower/preview.mp4",
+    "design/vfx/lord/meteor-shower/preview.mp4"
   ]
 }

@@ -8,9 +8,10 @@
     "tools/vfx/meteor/light.js",
     "tools/vfx/meteor/meteor.js",
     "tools/vfx/meteor/paint.js",
-    "tools/vfx/seven-stars-v001.mjs"
+    "tools/vfx/seven-stars/v006/export.mjs"
   ],
   "preview": [
-    "design/vfx/seven-stars/combat.mp4"
+    "design/vfx/astra/seven-stars/combat.mp4",
+    "design/vfx/lord/seven-stars/combat.mp4"
   ]
 }

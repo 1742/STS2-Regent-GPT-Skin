@@ -10,6 +10,7 @@
     "tools/vfx/sovereign/orbit.js"
   ],
   "preview": [
-    "design/vfx/sovereign/forge/forge.mp4"
+    "design/vfx/astra/sovereign/forge/forge.mp4",
+    "design/vfx/lord/sovereign/forge/forge.mp4"
   ]
 }

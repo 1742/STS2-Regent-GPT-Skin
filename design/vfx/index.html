@@ -36,7 +36,7 @@ header small{color:var(--muted);font-size:13px}
 </style>
 <header>
   <h1><span>✧</span> 储君 · 战斗特效</h1>
-  <div><small>0.2.72　·　21 项实机演示</small><a href="../../docs/vfx/README.md">制作手册</a><a href="../../docs/vfx/mapping.md">逐卡映射</a></div>
+  <div><small>双外观　·　24 项实机演示</small><a href="../../docs/vfx/README.md">制作手册</a><a href="../../docs/vfx/mapping.md">逐卡映射</a></div>
 </header>
 <main>
   <nav aria-label="特效列表"></nav>
@@ -58,7 +58,10 @@ header small{color:var(--muted);font-size:13px}
 <script>
 const entries=[
 ["sovereign/orbit", "v002", "剑阵环绕", "君王之剑随铸造累积增至五把，沿水平轨道环绕。", ["growth"]],
-["strike", "v021", "单颗陨石", "打击、陨星、彗星、碰撞轨迹、轰击", ["near", "far"]],
+["star-drop", "v002", "打击 · 落星", "星象仪四角星从屏幕外落下，星屑悬停。录制时尚未换上「敕落」卡面。", ["near", "far"]],
+["strike", "v021", "单颗陨石", "陨星、碰撞轨迹　·　沿椭圆轨道下压，结晶分层碎裂。录制时由打击触发。", ["near", "far"]],
+["comet", "v004", "彗星 · 长夜贯星", "蓝白反光扫过晶核，命中后光丝和星屑沿轨道缓慢散去。", ["near", "far"]],
+["bombard", "v006", "轰击 · 天降重炮", "左上方直线冲击，右侧岩板向外低飞后碎裂。自动出牌片段从回合开始的攻击前切入。", ["manual", "turn"]],
 ["guard", "v004", "格挡天球", "角色实际获得格挡时触发。检查天球前后层与角色的遮挡。", ["guard"]],
 ["meteor-shower", "v002", "区域落星", "流星雨", ["preview"]],
 ["starlight", "v004", "星光连射", "明耀打击、太阳打击、引导之星、如此甚好、天穹之力", ["single", "triple", "quad"]],
@@ -80,7 +83,7 @@ const entries=[
 ["minion", "v001", "仆从白星", "仆从打击、仆从俯冲", ["star"]]
 ];
 const $=s=>document.querySelector(s), video=$('video'),speed=$('select');
-const labels={near:'近端',far:'远端',single:'单段',double:'双段',triple:'三段',quad:'四段',eight:'八段'};
+const labels={manual:'手动出牌',turn:'回合开始自动出牌',near:'近端',far:'远端',single:'单段',double:'双段',triple:'三段',quad:'四段',eight:'八段'};
 function choice(parent,label,action){
   const b=document.createElement('button');
   b.textContent=label;
@@ -91,11 +94,11 @@ function choice(parent,label,action){
   parent.appendChild(b);
   return b;
 }
-let outfit='astra', clip='';
+let outfit='astra', clip='', folder='';
 function loadClip(keepPosition=false){
   const resume=!video.paused || !video.hasAttribute('src');
   const position=keepPosition ? video.currentTime : 0;
-  const path=outfit+'/'+clip+'.mp4';
+  const path=folder+outfit+'/'+clip+'.mp4';
   $('#msg').textContent='';
   $('#file').href=path;
   video.onloadedmetadata=()=>{
@@ -118,10 +121,11 @@ function review([key,version,title,description,files]){
   $('h2').textContent=title;
   const clear=['supermassive','pulse','radiate','rift','hammer','lance','starlight'].includes(key);
   $('#note').textContent=description+(clear?'　·　保留战场原亮度':'');
+  folder=['star-drop','strike','comet','bombard'].includes(key) ? key+'/'+version+'/' : '';
   $('#options').replaceChildren();
   for(const variant of files){
     const b=choice($('#options'),labels[variant]||'演示',()=>{
-      clip=key+'/'+variant;
+      clip=folder ? variant : key+'/'+variant;
       loadClip();
     });
     b.hidden=files.length===1;

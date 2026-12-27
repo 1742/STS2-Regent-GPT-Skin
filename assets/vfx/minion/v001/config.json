@@ -6,6 +6,7 @@
     "tools/vfx/minion-v001.mjs"
   ],
   "preview": [
-    "design/vfx/minion/star.mp4"
+    "design/vfx/astra/minion/star.mp4",
+    "design/vfx/lord/minion/star.mp4"
   ]
 }

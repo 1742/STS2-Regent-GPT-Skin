@@ -1,19 +1,7 @@
 // Seeking Edge preview. One sequence per play, independent of hit count.
-module.exports=function({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,shard,s,sat,list,firstArea,contact,artOnly}){
+module.exports=function({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,s,sat,list,artOnly}){
  const W='#ffffff',ice='#e6ebf7',finish=.545;
  // Onset, centre, angle, reach on either side, shear, sweep direction.
- const original=[
-  [.205,805,396,-.56,338,487,9,1],
-  [.247,1022,419,.79,434,268,-8,-1],
-  [.284,902,404,.26,460,477,8,1],
-  [.322,801,410,1.16,364,218,-7,1],
-  [.346,1017,408,-1.01,210,416,10,-1],
-  [.374,930,365,-.22,366,430,-6,-1],
-  [.405,875,390,.64,448,323,7,1],
-  [.427,1082,388,-.48,357,291,5,1],
-  [.447,740,374,-1.13,249,328,-5,-1],
-  [finish,910,411,.058,486,530,19,1]
- ];
  // Spread intersections across the opposing half independently of target positions.
  const field=[
   [.205,555,405,1160,108,9,1],
@@ -30,7 +18,7 @@ module.exports=function({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,sh
   const half=Math.hypot(u-x,v-y)/2;
   return [t,(x+u)/2,(y+v)/2,Math.atan2(v-y,u-x),half,half,k,dir]
  });
- const strokes=(firstArea?original:field).map(([time,x,y,a,l,r,k,dir])=>({time,x,y,a,l,r,k,dir,c:Math.cos(a),b:Math.sin(a),last:time===finish}));
+ const strokes=field.map(([time,x,y,a,l,r,k,dir])=>({time,x,y,a,l,r,k,dir,c:Math.cos(a),b:Math.sin(a),last:time===finish}));
  // One continuous veil across the arena and both UI bands. Feather it out
  // above the cards, and keep the whole enemy field readable through it.
  const veil=C(1280,720),v=veil.getContext('2d');
@@ -49,7 +37,7 @@ module.exports=function({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,sh
  const tile=C(704,480),h=tile.getContext('2d'),im=h.createImageData(704,480),dst=new Uint32Array(im.data.buffer);
  const mask=new Float32Array(dst.length);
  for(let y=64,j=0;y<544;y++)for(let x=576;x<1280;x++,j++)
-  mask[j]=s((x-576)/138)*s((1280-x)/95)*s((y-64)/(firstArea?185:62))*s((544-y)/67);
+  mask[j]=s((x-576)/138)*s((1280-x)/95)*s((y-64)/62)*s((544-y)/67);
  function split(t,jx=0,jy=0){
   const close=1-s((t-.70)/.19);
   if(t<.22||!close)return;
@@ -87,22 +75,6 @@ module.exports=function({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,sh
    }
   })
  }
- function burst(t){
-  const age=t-finish;if(age<0)return;
-  const flash=1-s(age/.135);
-  for(const [x,y] of [[806,406],[1023,419]]){
-   glow(x,y,184,105,ice,.5*flash);
-   at(x,y,.058,flash,()=>star(0,0,125,36));
-   for(let i=0;i<34;i++){
-    const v=sat((age-i%5*.007)/(.27+(i%8)*.043)),a=i*2.4+x,d=(1-(1-v)**3)*(43+i*31%124);
-    at(x+d*Math.cos(a),y+.74*d*Math.sin(a)+55*v*v,a,s(v/.08)*(1-s((v-.32)/.68)),()=>{
-     const w=(3+i*11%15)*(1-.64*v);
-     if(i%7===0)star(0,0,w,w*.38);
-     else shard(0,0,v*2.7,w,w*.29,ice,'#838da6')
-    })
-   }
-  }
- }
  return function draw(clock,n){
   const raw=clock-.72,t=raw-.055*sat((raw-finish-.038)/.059);
   const dark=s((t+.02)/.19)*(1-s((t-.65)/.43));
@@ -117,7 +89,7 @@ module.exports=function({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,sh
    at(x,y,0,1,()=>{
     if(home>=0){
      const p=s(home/.31),light=4*p*(1-p);
-     dust(home,true,i);glow(-45,0,27,27,W,light*.7);star(-45,0,15*light,19*light);sword(0,light,p);return
+     dust(home,i);glow(-45,0,27,27,W,light*.7);star(-45,0,15*light,19*light);sword(0,light,p);return
     }
     if(t>.22)return;
     const light=s(t/.095)*(1-s((t-.115)/.09));
@@ -127,31 +99,12 @@ module.exports=function({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,sh
   }
   g.save();g.imageSmoothingQuality='high';g.drawImage(bg,0,0);
   const jx=shake*Math.cos(115*raw),jy=.6*shake*Math.sin(148*raw);
-  if(!firstArea){
-   g.drawImage(rift.plate,0,0);split(t,jx,jy);
-   at(0,0,0,dark,()=>g.drawImage(veil,0,0));
-   blades.filter(b=>b.back).forEach(blade);
-   actor(t,clock);
-   blades.filter(b=>!b.back).forEach(blade);
-   at(jx,jy,0,1,()=>{for(const q of strokes)slash(q,t);if(contact)burst(t)});
-   g.drawImage(rift.labels,0,0);g.restore();return
-  }
-  g.save();g.beginPath();g.rect(0,55,1280,489);g.clip();
-  g.translate(shake*Math.cos(115*raw),.6*shake*Math.sin(148*raw));
-  g.drawImage(rift.plate,0,0);split(t);
-  const shade=g.createRadialGradient(915,409,65,915,409,338);
-  shade.addColorStop(0,'rgba(6,5,20,'+dark*.41+')');
-  shade.addColorStop(1,'rgba(6,5,20,'+dark*.78+')');
-  g.fillStyle=shade;g.fillRect(-10,0,1300,720);
-  glow(920,400,423,235,'#8086aa',dark*.16);
+  g.drawImage(rift.plate,0,0);split(t,jx,jy);
+  at(0,0,0,dark,()=>g.drawImage(veil,0,0));
   blades.filter(b=>b.back).forEach(blade);
   actor(t,clock);
   blades.filter(b=>!b.back).forEach(blade);
-  for(const q of strokes)slash(q,t);
-  burst(t);g.restore();
-  g.drawImage(rift.labels,0,0);
-  // Keep the interface fixed while the battle area shakes.
-  g.fillStyle='rgba(6,5,20,'+dark*.48+')';g.fillRect(0,0,1280,55);g.fillRect(0,544,1280,176);
-  g.restore()
+  at(jx,jy,0,1,()=>{for(const q of strokes)slash(q,t)});
+  g.drawImage(rift.labels,0,0);g.restore()
  }
 }

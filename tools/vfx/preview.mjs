@@ -68,9 +68,14 @@ async function wingClips(){
 const cuts={
   strike(g){
     const fx=req('./shared/impact.js')(C,{},true,req('./meteor/light.js'));
-    const paint=ctx=>req('./meteor/crystal.js')(ctx,true,req('./meteor/shatter.js'));
-    const draw=req('./meteor/meteor.js')(g,bg,poses,req('./meteor/orbit.js').orbitGeometry,paint,fx,true);
-    return distances((t,far)=>draw(t,far,false));
+    const surface=req('./meteor-surface/v001/surface.js')(15);
+    const paint=ctx=>req('./meteor/crystal.js')({...ctx,surface},true,req('./meteor/shatter.js'));
+    const draw=req('./meteor/meteor.js')(g,bg,poses,req('./meteor/orbit.js').orbitGeometry,paint,fx);
+    return distances((t,far)=>{
+      const u=fx.clock(t)-270;
+      surface.frame(Math.max(-15,u<0 ? u/10 : u*.06));
+      return draw(t,far,false);
+    });
   },
   async guard(g){
     const {guard}=effects(g,true);

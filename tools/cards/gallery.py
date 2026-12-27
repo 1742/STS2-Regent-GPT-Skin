@@ -19,7 +19,7 @@ html = ['''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>卡面画廊 · GPT 储君美化</title>
 <link rel="stylesheet" href="gallery.css">
-<header><nav><a href="../index.html">← 设计总览</a><a href="overview.jpg">整套总览 ↗</a><a href="frames/hand.png">战斗手牌 ↗</a></nav>
+<header><nav><a href="../index.html">← 设计总览</a><a href="overview.jpg">整套总览 ↗</a><a href="frames/hand.png">历史手牌 ↗</a></nav>
 <h1>卡面画廊</h1><p>储君牌池 91 张，衍生牌 4 张。点击卡面可查看原图、实机套框和游戏用大小图。</p></header>
 <section aria-label="筛选卡面">
 <input type="search" aria-label="搜索卡名、卡牌 ID 或版本" placeholder="搜索卡名、ID 或版本">
@@ -39,12 +39,18 @@ for i, c in enumerate(cards, 1):
     key, version = c['id'], c['version']
     source = '../../' + c['source']
     frame = 'frames/' + c['frame']
+    old = c.get('frameVersion', version) != version
+    if old:
+        frame = f'../../assets/cards/game/{key}.small.webp'
+    note = ' · 待实机套框' if old else ''
+    shot = '手牌图（待实机套框）' if old else '套框'
+    target = frame if old else '../../design/cards/' + frame
     if not all((gallery / p).is_file() for p in (source, frame)):
         raise FileNotFoundError(label)
     html.append(f'''<a href="{source}" id="{key}" data-frame="{frame}" data-theme="{theme}" data-kind="{kind}">
 <img loading="lazy" src="{source}" alt="{label}">
-<strong>{i:02}　{label}</strong><small>{theme} · {version} · {kind}</small></a>''')
-    md.append(f"| {i:02} | [{label}](composition.md#card-{key.replace('_','')}) | {key} | {kind} | [{version}]({source}) | [套框](../../design/cards/{frame}) |")
+<strong>{i:02}　{label}</strong><small>{theme} · {version} · {kind}{note}</small></a>''')
+    md.append(f"| {i:02} | [{label}](composition.md#card-{key.replace('_','')}) | {key} | {kind} | [{version}]({source}) | [{shot}]({target}) |")
 
 html.append('''</main>
 <p id="empty" hidden>没有符合条件的卡面。<button id="clear">重置筛选</button></p>

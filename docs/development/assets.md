@@ -144,6 +144,10 @@ try {
 
 ## 保留与清理
 
+战斗特效的旧绘制分支和已替代的六套特效测试缓存已清理。[核对记录](../../backups/production/vfx-20261228/README.md)包含改动前的脚本、缓存清单和重建校验摘要。重建当前陨石测试包用 [meteor-preview.ps1](../../tools/game/meteor-preview.ps1) 加 -Compile。
+
+本轮[落星与陨石系列](../vfx/README.md#落星与陨石系列)按效果和版本归档。制作目录只保留选定版本、共享依赖与实机留样。定稿原画和配置归 assets，成片和画廊归 design，绘制脚本归 tools。退役试作与修改前文件在本机 [2026-12-28 整理记录](../../backups/production/meteor-20261228/README.md)，不参与构建。
+
 - [0.2.76](../../dist/0.2.76/) 为当前普通包，使用[工坊四包构建](game.md#0276-工坊构建)。[0.2.74](../../backups/releases/0.2.74/) 已归档，[0.2.71](../../backups/releases/0.2.71/) 供回退。
 - 旧包的清理范围见本机 [构建文件表](../../backups/projects/0.2.67/old-builds.csv) 和 [旧测试副本中的 Mod](../../backups/projects/0.2.67/test-mod-051.csv)。游戏安装目录和存档独立于这些路径。
 - 人物、特效、卡面和界面的历史路径见本机[退役文件表](../../backups/projects/0.2.67/phase2-retired.csv)，处决见[处决退役表](../../backups/projects/0.2.67/phase3-retired.csv)。旧卷已移除，能否恢复以各版快照和共享对象为准。

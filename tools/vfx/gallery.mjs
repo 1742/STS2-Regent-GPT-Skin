@@ -14,15 +14,29 @@ for(const run of runs){
     const [key,from]=rows[i].split(','),[end,to]=rows[i+1].split(',');
     if(!/^[a-z-]+(?:\/[a-z-]+)+$/.test(key)||end!=='end'||!(+to>+from))
       throw Error('Invalid capture range '+rows[i]);
-    clips.set(key,{run,from,count:to-from});
+    // CombatTest waits 1.75 s after contact. Keep the approach and impact,
+    // skipping the variable delay while the previous turn finishes.
+    const start=key==='bombard/turn' ? Math.max(+from,+to-103) : +from;
+    clips.set(key,{run,from:String(start),count:to-start});
   }
 }
-const expected=JSON.parse(readFileSync('tools/inventory/vfx.json','utf8')).groups
-  .flatMap(group=>group.preview||[]).filter(p=>p.startsWith('design/vfx/'+outfit+'/'));
-if(!expected.length || expected.length!==clips.size)throw Error('Incomplete recording');
+// Older groups live under <outfit>/<key>. New groups keep both outfits
+// under <key>/<version>. Resolve each marker against the selected inventory.
+const expected=new Map();
+for(const path of JSON.parse(readFileSync('tools/inventory/vfx.json','utf8')).groups.flatMap(g=>g.preview||[])){
+  const rel=path.replace(/^design\/vfx\//,'');
+  const [folder,file]=('/'+rel).split('/'+outfit+'/');
+  if(!file?.endsWith('.mp4'))continue;
+  const prefix=folder ? folder.slice(1).replace(/\/v\d+$/,'/') : '';
+  const key=prefix+file.slice(0,-4);
+  if(expected.has(key))throw Error('Duplicate gallery key '+key);
+  expected.set(key,rel);
+}
+const missing=[...expected.keys()].filter(key=>!clips.has(key));
+if(!expected.size || missing.length)throw Error('Missing recordings: '+missing.join(', '));
 for(const [key,{run,from,count}] of clips){
-  if(!expected.includes('design/vfx/'+outfit+'/'+key+'.mp4'))throw Error(key);
-  const out=join('build/vfx/gallery',outfit,key+'.mp4');
+  if(!expected.has(key))throw Error(key);
+  const out=join('build/vfx/gallery',expected.get(key));
   mkdirSync(dirname(out),{recursive:true});
   if(!existsSync(join(run,'f'+String(+from+count-1).padStart(5,'0')+'.jpg')))throw Error(key);
   execFileSync(ffmpeg,['-v','error','-y','-framerate','40','-start_number',from,

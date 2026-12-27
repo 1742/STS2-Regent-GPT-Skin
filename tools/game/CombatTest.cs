@@ -1115,6 +1115,12 @@ internal static class CombatTest
                 for(int i=0;i<(dustTest?1600:lanceTest?600:100) && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
                 await Wait(2.1);
+                if(card is Comet && victim!=null && System.Environment.GetEnvironmentVariable("GPT_REGENT_COMET_ONLY")=="1"){
+                    GD.Print($"[test] comet HP {prior} -> {victim.CurrentHp}");
+                    if(prior-victim.CurrentHp!=card.DynamicVars.Damage.IntValue || layer.FindChild("MeteorSky",true,false)!=null ||
+                       layer.FindChild("MeteorFigure",true,false)!=null)
+                        throw new Exception("Comet damage or cleanup");
+                }
                 if(hammerTest&&victim!=null){
                     GD.Print($"[test] hammer {card.Id.Entry} hp={prior}->{victim.CurrentHp}");
                     if(prior-victim.CurrentHp!=card.DynamicVars.Damage.IntValue||layer.FindChild("HammerSky",true,false)!=null)
@@ -1381,6 +1387,67 @@ internal static class CombatTest
                     if(wings.GetMeta("remaining").AsInt32()!=0)throw new Exception("Wing consumption failed");
                     Mark("end");
                 }
+                if(meteorTest){
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_HIDE_PLAYED")=="1")
+                        MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.Ui.PlayContainer.Modulate=Colors.Transparent;
+                    await PlayerCmd.SetEnergy(3,player);
+                    await Cast<StrikeRegent>("star-drop/near",true,0);
+                    await Cast<StrikeRegent>("star-drop/far",true,1);
+                    if(BattleEffects.Events.Count(e=>e.Name.StartsWith("star drop contact"))!=2 ||
+                       layer.FindChild("StarDrop",true,false)!=null ||
+                       layer.FindChild("MeteorSky",true,false)!=null ||
+                       layer.FindChild("MeteorFigure",true,false)!=null)
+                        throw new Exception("Meteor lighting or contact cleanup");
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    GD.Print("[test] gallery passed");
+                    return;
+                }
+                if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SINGLE_METEOR_ONLY")=="1"){
+                    await PlayerCmd.SetEnergy(10,player);
+                    await PlayerCmd.SetStars(10,player);
+                    await Cast<FallingStar>("strike/near",true,0);
+                    await Cast<CollisionCourse>("strike/far",true,1);
+                    if(BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=2 ||
+                       layer.FindChild("MeteorFigure",true,false)!=null)
+                        throw new Exception("Meteor contact or cleanup");
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    GD.Print("[test] gallery passed");
+                    return;
+                }
+                if(System.Environment.GetEnvironmentVariable("GPT_REGENT_BOMBARD_ONLY")=="1"){
+                    await PlayerCmd.SetEnergy(3,player);
+                    var foes=combat.HittableEnemies.ToArray();
+                    await Add<Bombardment>();
+                    var bomb=hand.Cards.OfType<Bombardment>().Single();
+                    await Cast<Bombardment>("bombard/manual",true,SkinSettings.Alternate?0:1);
+                    if(foes.Sum(n=>999-n.CurrentHp)!=18||bomb.Pile?.Type!=PileType.Exhaust)
+                        throw new Exception("Manual bombardment");
+                    Mark("bombard/turn");
+                    PlayerCmd.EndTurn(player,false);
+                    for(int i=0;i<240&&BattleEffects.Events.Count(e=>e.Name.StartsWith("bombardment contact"))<2;i++)await Wait(.05);
+                    GD.Print("[test] bombardment replay frame ",frame);
+                    await Wait(1.75);
+                    Mark("end");
+                    GD.Print("[test] bombardment HP ",string.Join(",",foes.Select(n=>n.CurrentHp)));
+                    if(BattleEffects.Events.Count(e=>e.Name.StartsWith("bombardment contact"))!=2||
+                       BattleEffects.Events.Count(e=>e.Name=="bombardment missile hidden")!=2||
+                       BattleEffects.Events.Count(e=>e.Name=="bombardment blunt replaced")!=2||
+                       bomb.Pile?.Type!=PileType.Exhaust||layer.FindChild("Bombard",true,false)!=null||
+                       layer.FindChild("BombardTrail",true,false)!=null||layer.FindChild("MeteorFigure",true,false)!=null)
+                        throw new Exception("Bombardment replay or cleanup");
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    GD.Print("[test] gallery passed");
+                    return;
+                }
+                if(System.Environment.GetEnvironmentVariable("GPT_REGENT_COMET_ONLY")=="1"){
+                    await PlayerCmd.SetStars(30,player);
+                    await PlayerCmd.SetEnergy(20,player);
+                    await Cast<Comet>("comet/near",true,0);
+                    await Cast<Comet>("comet/far",true,1);
+                    NHoverTipSet.shouldBlockHoverTips=false;
+                    GD.Print("[test] gallery passed");
+                    return;
+                }
                 if(System.Environment.GetEnvironmentVariable("GPT_REGENT_WINGS_ONLY")=="1"){
                     await Wings();
                     NHoverTipSet.shouldBlockHoverTips=false;
@@ -1391,8 +1458,8 @@ internal static class CombatTest
                 await Cast<Radiate>("radiate/burst",false);
                 await PlayerCmd.SetStars(30,player);
                 await Cast<DefendRegent>("guard/guard",false);
-                await Cast<StrikeRegent>("strike/near",true,0);
-                await Cast<StrikeRegent>("strike/far",true,1);
+                await Cast<StrikeRegent>("star-drop/near",true,0);
+                await Cast<StrikeRegent>("star-drop/far",true,1);
                 await Cast<MeteorShower>("meteor-shower/preview",false);
                 await Cast<ShiningStrike>("starlight/single");
                 await Cast<CelestialMight>("starlight/triple");
@@ -2026,10 +2093,10 @@ internal static class CombatTest
                     GD.Print("[test] rift after next turn hp=",foes[0].CurrentHp,",",foes[1].CurrentHp);
                     if(BattleEffects.Events.Count(e=>e.Name=="bombardment missile hidden")!=2||
                        BattleEffects.Events.Count(e=>e.Name=="bombardment blunt replaced")!=2||
-                       BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=2||
+                       BattleEffects.Events.Count(e=>e.Name.StartsWith("bombardment contact"))!=2||
                        BattleEffects.Events.Count(e=>e.Name.StartsWith("rift contact"))!=2||
                        foes.Sum(n=>n.CurrentHp)>=359||bomb.Pile?.Type!=PileType.Exhaust||layer.FindChild("RiftSky",true,false)!=null||
-                       layer.FindChild("Meteor",true,false)!=null||!body.Visible||!orb.Visible||action.Visible)
+                       layer.FindChild("Bombard",true,false)!=null||!body.Visible||!orb.Visible||action.Visible)
                         throw new Exception("Replay, count or cleanup");
                     NHoverTipSet.shouldBlockHoverTips=false;
                     return;
@@ -2124,7 +2191,8 @@ internal static class CombatTest
                     await CreatureCmd.Kill(b);await Wait(.8);
                     await Add<MeteorShower>();await Play<MeteorShower>();
                     var events=BattleEffects.Events;
-                    Check(a.CurrentHp==142&&events.Count(e=>e.Name.StartsWith("meteor contact"))==4&&
+                    Check(a.CurrentHp==142&&events.Count(e=>e.Name.StartsWith("meteor contact"))==3&&
+                        events.Count(e=>e.Name.StartsWith("star drop contact"))==1&&
                         events.Count(e=>e.Name=="comet missile hidden")==1&&
                         events.Count(e=>e.Name.StartsWith("shower enemies="))==2&&
                         layer.FindChild("RainSky",true,false)==null&&layer.FindChild("Meteor",true,false)==null,"single and cleanup");
@@ -2135,7 +2203,7 @@ internal static class CombatTest
                     await Add<StrikeRegent>();
                     await Play<StrikeRegent>(true,true);
                     await Play<DefendRegent>();
-                    if(hero.Block!=5||BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=2||
+                    if(hero.Block!=5||BattleEffects.Events.Count(e=>e.Name.StartsWith("star drop contact"))!=2||
                        BattleEffects.Events.Count(e=>e.Name.StartsWith("hit "))!=2)throw new Exception("Strike or guard mismatch");
                     return;
                 }

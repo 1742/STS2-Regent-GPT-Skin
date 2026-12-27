@@ -1,0 +1,24 @@
+{
+  "effect": "vfx.bombard.v006",
+  "inputs": [],
+  "tools": [
+    "src/GPTRegent/Bombard.cs",
+    "src/GPTRegent/CometEffect.cs",
+    "tools/vfx/bombard/v006/export.mjs",
+    "tools/vfx/bombard/v006/rock.mjs",
+    "tools/vfx/bombard/v006/ground.mjs",
+    "src/GPTRegent/BattleEffects.cs",
+    "tools/game/CombatTest.cs"
+  ],
+  "preview": [
+    "design/vfx/bombard/v006/astra/manual.mp4",
+    "design/vfx/bombard/v006/astra/turn.mp4",
+    "design/vfx/bombard/v006/lord/manual.mp4",
+    "design/vfx/bombard/v006/lord/turn.mp4"
+  ],
+  "requires": [
+    "vfx.strike.v021",
+    "vfx.meteor.surface.v001",
+    "vfx.strike.light.v003"
+  ]
+}

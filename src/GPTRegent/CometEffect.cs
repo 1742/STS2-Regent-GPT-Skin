@@ -14,7 +14,6 @@ internal sealed partial class BattleEffects
 {
     // Only wrap missiles created inside the three matching cards. Keep the original node alive
     // for its wait and shake, leaving other users of the factory untouched.
-    private CardPlay? bombardment;
     private static bool cometPatched;
     private static void PatchComet(){
         PatchMissile(typeof(Comet));
@@ -42,13 +41,11 @@ internal sealed partial class BattleEffects
     private static NLargeMagicMissileVfx? ReplaceLarge(NLargeMagicMissileVfx? missile,CardPlay play){
         if(Execution.Replacing(play)){missile?.Hide();return missile;}
         try{
-            if(missile!=null&&play.Card is Bombardment&&Strike.Ready&&play.Target is {} target&&
+            if(missile!=null&&play.Card is Bombardment&&Bombard.Ready&&play.Target is {} target&&
                 Active.TryGetValue(play.Player.Creature,out var host)&&host.effectsEnabled&&Live(host.layer)&&host.death==null&&
                 NCombatRoom.Instance?.GetCreatureNode(target) is {} victim&&Live(victim)){
-                var fx=new Strike(host,victim);
+                var fx=new Bombard(host,victim,play,missile.WaitTime);
                 host.playing.Add(fx);
-                fx.Hit(target);
-                host.bombardment=play;
                 missile.Hide();
                 Trace("bombardment missile hidden");
             }
@@ -69,7 +66,7 @@ internal sealed partial class BattleEffects
                 Active.TryGetValue(play.Player.Creature,out var host)&&host.effectsEnabled&&Live(host.layer)&&host.death==null&&
                 NCombatRoom.Instance?.GetCreatureNode(target) is {} victim&&Live(victim)){
                 host.motions.Commit(play.Card);
-                var fx=new Strike(host,victim);
+                var fx=new Strike(host,victim,comet:true);
                 host.playing.Add(fx);
                 fx.Hit(target);
                 missile.Hide();

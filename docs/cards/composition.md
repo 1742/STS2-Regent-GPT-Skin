@@ -7,9 +7,9 @@
 ## 基础动作
 
 <a id="card-strikeregent"></a>
-### 01　[打击](../../assets/cards/basic/strike_regent/v001/source/art.png) · [v001](../../design/cards/frames/strike.jpg)
+### 01　[打击](../../assets/cards/basic/strike_regent/v006/source/art.png) · [v006 手牌图](../../assets/cards/game/strike_regent.small.webp)
 
-低机位把脸和握拳放在左侧，月岩从右上切入。拳与岩之间隔一块暗红，指缝只露短促的金光。
+选用 A「敕落」。俯视镜头下，Lord 左肩的白披肩向上扬起，视线和落掌动作指向右下的金色四角星。指尖与星芒之间留出暗红色空隙。实机套框待核验。
 
 <a id="card-defendregent"></a>
 ### 02　[防御](../../assets/cards/basic/defend_regent/v001/source/art.png) · [v001](../../design/cards/frames/defend.jpg)

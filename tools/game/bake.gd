@@ -3,7 +3,7 @@ extends SceneTree
 
 const ROOT = "res://gpt_regent/"
 const EFFECTS = ["blade", "breath", "dot", "hammer", "lance", "landing", "lunar",
-    "mass", "meteor", "pulse", "rain", "rift", "seven", "star", "alternate/caster"]
+    "mass", "meteor", "comet", "bombard", "pulse", "rain", "rift", "seven", "star", "alternate/caster"]
 
 func bake(sheet: String, size: Vector2i) -> bool:
     var image = Image.new()
@@ -20,7 +20,9 @@ func bake(sheet: String, size: Vector2i) -> bool:
 
 func _initialize():
     var sources = PackedStringArray()
+    var preview = OS.get_cmdline_user_args().has("--comet")
     for effect in EFFECTS:
+        if preview and not OS.get_cmdline_user_args().has("--" + effect): continue
         var index: String = effect + ".tsv"
         var lines = FileAccess.get_file_as_string(ROOT + index).split("\n", false)
         assert(not lines.is_empty(), index)
@@ -31,6 +33,7 @@ func _initialize():
             assert(bake(folder.path_join(a[2]), Vector2i(int(a[7]), int(a[8]))), line)
         sources.append(index)
     for folder in ["", "alternate/"]:
+        if preview: break
         var pages = {}
         for line in FileAccess.get_file_as_string(ROOT + folder + "motion.tsv").split("\n", false):
             pages[line.split("\t")[2]] = true

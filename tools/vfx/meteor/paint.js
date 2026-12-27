@@ -1,6 +1,6 @@
-// The artwork uses local coordinates. Only the broad sky wash has a gradient.
+// The artwork uses local coordinates. The default trail uses flat fills.
 // The moon is painted as one illustration, then cut along the moving fracture masks.
-function paintedMeteor({g,at,fill,line,star,r,out,rand,slabs,mix},contact=null,ownDebris=false){
+function paintedMeteor({g,at,fill,line,star,r,out,rand,slabs,mix,trailPalette,surface},contact=null,ownDebris=false){
  const Path=typeof Path2D==='undefined'?require('../../../.godot/rig-analysis/node_modules/@napi-rs/canvas').Path2D:Path2D;
  const paths=new Map(),ink='#362c42',shade='#54465f',mauve='#88768e',lilac='#b6a6bb',rose='#e2ccd1',ivory='#fff1db',sun='#ffdb94',hot='#fffaf0';
  function shape(d,c,edge,w=1){
@@ -29,7 +29,12 @@ function paintedMeteor({g,at,fill,line,star,r,out,rand,slabs,mix},contact=null,o
    g.scale(s,s);
    shape('M-22 0Q-18-14 0-15L15-10 23-2Q22 12 4 15L-12 11Z',light?mauve:shade);
    shape('M-18 0Q-9-12 7-10L19-4 14 3Q10-4 1-4L-7-2 -12 4Z',light?shade:ink);
-   shape('M-23 2L-13 9Q4 18 23-2L19 8 5 16-10 14Z',light?ivory:lilac);
+   const lip='M-23 2L-13 9Q4 18 23-2L19 8 5 16-10 14Z';
+   shape(lip,light?ivory:lilac);
+   if(surface?.gain){
+    const d=(x+.53*y+89-161*surface.progress)/34;
+    at(0,0,0,surface.gain*Math.exp(-d*d),()=>shape(lip,'#f7ffff'))
+   }
    shape('M-10-16L-3-19 9-17 1-17Z',light?rose:mauve);
   })
  }
@@ -46,6 +51,16 @@ function paintedMeteor({g,at,fill,line,star,r,out,rand,slabs,mix},contact=null,o
   shape('M69-37L79-25 75-15 81-22 82-4 73 10 77-7Z',lilac);
   shape('M-44 46L-23 49-1 42-9 50 11 46-10 57-32 57Z',mauve);
   shape('M8 69L30 58 22 66 47 53 34 66Z',lilac);
+  // A curved reflection below the crater rims and the inked fractures.
+  if(surface?.gain)at(0,0,.49,surface.gain,()=>{
+   const x=-89+161*surface.progress;
+   const sheen=g.createRadialGradient(x-126,0,78,x-126,0,179);
+   sheen.addColorStop(0,'#a2caff00');sheen.addColorStop(.36,'#bbdcff69');
+   sheen.addColorStop(.5,'#e6f8ffaa');sheen.addColorStop(.73,'#b0d5ff48');
+   sheen.addColorStop(1,'#aacfff00');
+   g.globalCompositeOperation='screen';g.fillStyle=sheen;g.fillRect(-105,-105,210,210);
+   at(x,0,0,.66,()=>shape('M-20-68Q1-36 0-11L-4-16Q-2-39-20-68ZM0-3Q1 22-11 51Q-6 31-5 10Z','#f5ffff'))
+  });
   hollow(-36,-35,-.55,1.08,false);hollow(-56,-6,-.35,.37,false);
   hollow(39,4,-1.08,.57,true);hollow(29,12,-1,.18,true);
   hollow(37,-45,.95,.49,true);hollow(-49,39,.55,.47,false);
@@ -73,7 +88,9 @@ function paintedMeteor({g,at,fill,line,star,r,out,rand,slabs,mix},contact=null,o
   shape('M56-86Q108-54 102 7Q101 35 78 63Q113 5 83-53Z',sun);
   shape('M104-50Q126-13 111 29M94 60L82 74',null,ivory,1.5)
  }
+ const wake=trailPalette??{shade,mauve,lilac,rose,ivory,sun};
  function trail(o,a,t){
+  const {shade,mauve,lilac,rose,ivory,sun}=wake;
   const u=t-270,p=out((u-50)/295);
   // Draw the flame as separate brush-shaped tongues along the curved orbit.
   // Each entry is distance behind the head, then signed offset from the orbit.

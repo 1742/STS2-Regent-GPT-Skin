@@ -13,6 +13,7 @@
     "tools/vfx/celestial/rift.js"
   ],
   "preview": [
-    "design/vfx/sovereign/attack/rift.mp4"
+    "design/vfx/astra/sovereign/attack/rift.mp4",
+    "design/vfx/lord/sovereign/attack/rift.mp4"
   ]
 }

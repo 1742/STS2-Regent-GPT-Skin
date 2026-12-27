@@ -15,6 +15,7 @@
     "tools/vfx/meteor/paint.js"
   ],
   "preview": [
-    "design/vfx/crash-landing/preview.mp4"
+    "design/vfx/astra/crash-landing/preview.mp4",
+    "design/vfx/lord/crash-landing/preview.mp4"
   ]
 }

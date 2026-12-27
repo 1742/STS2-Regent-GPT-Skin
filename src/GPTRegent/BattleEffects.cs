@@ -106,6 +106,7 @@ internal sealed partial class BattleEffects
             try{Rift.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original cuts ",e);}
             try{Starlight.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original stars ",e);}
             try{Strike.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock slash ",e);}
+            try{Bombard.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock bombardment ",e);}
             try{Shower.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original shower ",e);}
             try{Landing.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original landing ",e);}
             Active[actor.Entity]=new BattleEffects(actor.Entity,layer,body);
@@ -328,8 +329,13 @@ internal sealed partial class BattleEffects
                 vfx=null;
                 return;
             }
-            if(play.Card is Bombardment && ReferenceEquals(host.bombardment,play) && vfx=="vfx/vfx_attack_blunt"){
-                host.bombardment=null;
+            if(play.Card is Bombardment && vfx=="vfx/vfx_attack_blunt" &&
+                host.playing.OfType<Bombard>().FirstOrDefault(f=>ReferenceEquals(f.Play,play)) is {} bomb){
+                __instance.WithHitVfxNode(actual=>{
+                    try{if(host.playing.Contains(bomb))bomb.Contact(actual);}
+                    catch(Exception e){GD.PushError("[GPTRegent] bombardment impact ",e);}
+                    return null;
+                });
                 vfx=null;
                 Trace("bombardment blunt replaced");
                 return;
@@ -391,8 +397,21 @@ internal sealed partial class BattleEffects
                 }
                 return;
             }
+            if(play.Card is StrikeRegent && vfx=="vfx/vfx_attack_slash" &&
+               play.Target is {} strikeTarget && NCombatRoom.Instance?.GetCreatureNode(strikeTarget) is {} strikeNode && Live(strikeNode)){
+                void BindStrike(Animation effect,Action<Creature> hit){
+                    host.playing.Add(effect);
+                    __instance.WithHitVfxNode(actual=>{
+                        try{if(host.playing.Contains(effect))hit(actual);}
+                        catch(Exception e){GD.PushError("[GPTRegent] strike impact ",e);}
+                        return null;
+                    });
+                }
+                Trace("launch");
+                var drop=new StarDrop(host,strikeNode);
+                BindStrike(drop,drop.Hit);vfx=null;return;
+            }
             string? stock=play.Card switch {
-                StrikeRegent=>"vfx/vfx_attack_slash",
                 FallingStar=>"vfx/vfx_starry_impact",
                 CollisionCourse=>"vfx/vfx_attack_blunt",
                 _=>null

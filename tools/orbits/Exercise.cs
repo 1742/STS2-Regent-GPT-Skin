@@ -264,7 +264,7 @@
                         await Drag("decline",true,466,true);
                         await Frames(25);CheckIdle();
                         if(initial-near.CurrentHp!=6||other!=far.CurrentHp||
-                           BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=1||
+                           BattleEffects.Events.Count(e=>e.Name.StartsWith("star drop contact"))!=1||
                            BattleEffects.Events.Count(e=>e.Name.StartsWith("hit "))!=1)throw new Exception("Survey hit");
                         GD.Print("[study] survey passed hp=",near.CurrentHp," / ",far.CurrentHp," cost=1 contacts=1");
                         return;
@@ -286,7 +286,7 @@
                         await Frames(112);CheckIdle();
                         if(initial-near.CurrentHp!=18||other-far.CurrentHp!=12||stock-hand.Cards.Count!=4||
                            energy-player.PlayerCombatState!.Energy!=4||
-                           BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=5||
+                           BattleEffects.Events.Count(e=>e.Name.StartsWith("star drop contact"))!=5||
                            BattleEffects.Events.Count(e=>e.Name.StartsWith("hit "))!=5)
                             throw new Exception("Rapid input, spent cards, energy or effect count");
                         GD.Print("[study] rush passed hp=",near.CurrentHp," / ",far.CurrentHp," cost=4 cards=4 contacts=5");
@@ -316,7 +316,7 @@
                     await Add<StrikeRegent>();await Frames(35);
                     await Drag("interrupt",true,42,false,true);
                     await Play<DefendRegent>();
-                    if(hero.Block!=5||BattleEffects.Events.Count(e=>e.Name.StartsWith("meteor contact"))!=count||
+                    if(hero.Block!=5||BattleEffects.Events.Count(e=>e.Name.StartsWith("star drop contact"))!=count||
                         BattleEffects.Events.Count(e=>e.Name.StartsWith("hit "))!=count)throw new Exception("Strike or guard mismatch");
                     GD.Print("[study] guard passed contacts=",count);
                     return;

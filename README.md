@@ -6,7 +6,28 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
-## 0.2.81 · 本机已安装，Steam 工坊已上传
+## 0.2.82 · 本机已安装，Steam 工坊已上传
+
+2026-12-28 已更新[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，[Steam 回执](build/workshop-082-vfx/steam-confirmation.log)的 ManifestID 为 884958349828129556。本机 20 个文件与上传目录一致，客户端回查公开可见性、大小和中英文标题、简介均符合预期。[更新说明](build/workshop-082-vfx/workshop.json) · [本机更新前备份](backups/installations/before-082-vfx/)
+
+[完整四包 ZIP](build/GPTRegent-0.2.82.zip) · [20 个文件校验清单](build/workshop-082-vfx/SHA256SUMS.txt) · [ZIP 校验值](build/workshop-082-vfx/zip.sha256)
+
+沿用 0.2.81 四包结构和 ZIP 压缩级别。压缩后 244,120,238 字节，比上一版增加 14,723,584 字节（6.42%）。解压后 252,763,160 字节。人物和卡面更新至 0.2.82，界面和文本沿用上一包。ZIP 回读、95 对卡图与 267 帧特效校验通过，尚未实机试玩此包。
+
+[战斗特效画廊](design/vfx/index.html) · [打击原画「敕落」v006](assets/cards/basic/strike_regent/v006/source/art.png) · [卡面画廊](design/cards/index.html#strike_regent) · [定稿与重建](docs/vfx/README.md#落星与陨石系列)
+
+| 触发牌 | 定稿 | 画面 |
+| --- | --- | --- |
+| 打击 | 落星 v002 | 星象仪四角星从目标正上方的屏幕外落下，沿途留下悬浮星屑 |
+| 陨星、碰撞轨迹 | 单颗陨石 v021 | 椭圆轨道、落地后继续下压、结晶分层崩解 |
+| 彗星 | 长夜贯星 v004 | 蓝白晶核沿原轨道飞行，光丝与星屑延迟消散 |
+| 轰击 | 天降重炮 v006 | 左上方直线冲击，熔金长尾，右侧岩板向外低飞后碎裂 |
+
+后三种共用本体光照 v001 和人物受光 v003。打击使用较弱的人物受光。卡面选用 A「敕落」，[手牌图](assets/cards/game/strike_regent.small.webp)和[详情图](assets/cards/game/strike_regent.big.webp)已导出，实机套框待核验。
+
+[旧版特效清理与重建核对](docs/vfx/README.md#旧版清理验证)已完成，当前画廊与选定效果保持一致。
+
+## 0.2.81 · 上一版安装与上传记录
 
 [完整四包](build/GPTRegent-0.2.81.zip) · [20 个文件校验清单](build/workshop-081-lord/SHA256SUMS.txt) · [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228) · [本次安装前备份](backups/installations/before-081-lobby/) · [旧备份核对](build/workshop-081-lord/backup-review.md)
 
@@ -198,7 +219,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 **历史版本 0.2.74 处决兼容性** 仅 Windows x64 游戏进程尝试播放处决。其他平台自动跳过处决预加载和预判。若随包的 `GPTRegentVideo.dll` 无法加载、解码失败或取帧超时，本次游戏会停用处决，重启后重试，保留玩家设置。致命攻击时若视频尚未就绪，该次使用常规战斗表现。Windows 隔离测试已验证两套处决完整播放、结算和奖励领取，跨平台实机表现待验证。
 
-**[0.2.72 战斗特效实录](design/vfx/index.html)**　Astra 与 Lord 各 29 段，可切换外观对照。超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射已移除战场压暗层。保留流星雨、七星、月面射击、单颗陨石和君王之剑群攻的夜幕。
+**[战斗特效实录](design/vfx/index.html)**　24 项，Astra 与 Lord 各 35 段，可切换外观对照。超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射已移除战场压暗层。保留流星雨、七星、月面射击、单颗陨石和君王之剑群攻的夜幕。
 
 **开发构建默认使用 H.264。发布时另按[工坊构建](docs/development/game.md#0276-工坊构建)打包。** 在仓库根目录运行 `./tools/game/build.ps1`，四包并列输出至 `.godot/game-build/skin/`。战斗资源默认使用[三项存储优化](docs/development/assets.md#战斗资源存储)。动作图集逐页压缩，特效贴图分段压缩，播放时按需加载并复用纹理。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，构建时优化 43 张接触 JPEG，保留全部原图、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.76/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
 

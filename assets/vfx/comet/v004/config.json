@@ -1,0 +1,24 @@
+{
+  "effect": "vfx.comet.v004",
+  "inputs": [],
+  "tools": [
+    "src/GPTRegent/Meteor.cs",
+    "src/GPTRegent/CometEffect.cs",
+    "tools/game/meteor.mjs",
+    "tools/vfx/comet/v004/paint.js",
+    "tools/vfx/comet/v004/release.js",
+    "src/GPTRegent/BattleEffects.cs",
+    "tools/game/CombatTest.cs"
+  ],
+  "preview": [
+    "design/vfx/comet/v004/astra/near.mp4",
+    "design/vfx/comet/v004/astra/far.mp4",
+    "design/vfx/comet/v004/lord/near.mp4",
+    "design/vfx/comet/v004/lord/far.mp4"
+  ],
+  "requires": [
+    "vfx.strike.v021",
+    "vfx.meteor.surface.v001",
+    "vfx.strike.light.v003"
+  ]
+}

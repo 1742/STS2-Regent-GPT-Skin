@@ -61,9 +61,11 @@ internal sealed partial class BattleEffects
             nodes.Add(node);parent.AddChild(node);return node;
         }
     }
-    private sealed class Strike:LayeredEffect
+    private sealed class Strike:MeteorCast
     {
         private static Dictionary<(bool,int),FrameData> frames=new();
+        private static Dictionary<(bool,int),FrameData>? cometFrames;
+        private readonly bool useComet;
         internal static bool Ready=>frames.Count!=0;
         internal static void Load(){
             if(Ready)return;
@@ -71,24 +73,29 @@ internal sealed partial class BattleEffects
             for(int i=-15;i<=57;i++)
                 if(!loaded.ContainsKey((false,i))||i<=18&&!loaded.ContainsKey((true,i)))throw new IOException("Missing meteor frame "+i);
             frames=loaded;
+            // Older packs only contain the base meteor. Keep all five cards usable.
+            if(!Godot.FileAccess.FileExists("res://gpt_regent/comet.tsv"))return;
+            var variant=ReadFrames("comet");
+            for(int i=-15;i<=18;i++)
+                if(!variant.ContainsKey((false,i))||!variant.ContainsKey((true,i)))throw new IOException("Missing comet frame "+i);
+            cometFrames=variant;
         }
 
-        private readonly BattleEffects host;
         private NCreature victim;
         private readonly Node2D sky;
-        private readonly Sprite2D meteor,shadow,rim;
+        private readonly Sprite2D meteor;
         private float age,t,axis,start,hit,sign;
         private bool resolved,landed,far;
         private Vector2 end;
-        private static readonly Vector2 Center=new(0,-103);
         private const float Tilt=.4886922f,Ratio=.45f;
-        public Strike(BattleEffects host,NCreature victim){
-            this.host=host;this.victim=victim;
+        public Strike(BattleEffects host,NCreature victim,bool comet=false):base(host){
+            this.victim=victim;
+            useComet=comet && cometFrames!=null;
+            if(useComet)Trace("comet v004");
             sky=Add(host.back,new Node2D{Name="MeteorSky"});
             sky.Draw+=DrawSky;
-            shadow=Add(host.back,new Sprite2D{Centered=false,RegionEnabled=true,RegionFilterClipEnabled=true});
-            rim=Add(host.front,new Sprite2D{Centered=false,RegionEnabled=true,RegionFilterClipEnabled=true,
-                Material=new CanvasItemMaterial{BlendMode=CanvasItemMaterial.BlendModeEnum.Add}});
+            if(useComet)SetupLight(new Vector3(.70f,.82f,1),new Vector3(.88f,.82f,1));
+            else SetupLight();
             meteor=Add(host.front,new Sprite2D{Name="Meteor",Centered=false,ZIndex=1,Visible=false,
                 TextureFilter=CanvasItem.TextureFilterEnum.Linear});
             Aim();Step(0);
@@ -128,33 +135,90 @@ internal sealed partial class BattleEffects
             float q=Ramp(t,110,270),a=Mathf.Lerp(start,hit,.74f*q+.26f*q*q*q*q);
             var head=Point(a);
             sky.QueueRedraw();
-            LightPose(head);
+            UpdateLight(t,head,end);
             meteor.Visible=t>=116;
             if(!meteor.Visible)return true;
             int index=landed?Math.Clamp(Mathf.RoundToInt((t-270)*.06f),0,57):Math.Clamp(Mathf.RoundToInt((t-270)/10),-15,-1);
-            var f=frames[(far&&index<=18,index)];
+            var bank=useComet && index<=18 ? cometFrames! : frames;
+            var f=bank[(far&&index<=18,index)];
             meteor.Texture=f.Texture;meteor.Offset=f.Offset/f.Scale;
             meteor.Position=landed?end:head;
             meteor.Scale=new(sign*f.Scale,f.Scale);
             meteor.Rotation=landed?0:sign*Mathf.Wrap(Tangent(a)-f.Angle,-Mathf.Pi,Mathf.Pi);
             return true;
         }
-        private void LightPose(Vector2 head){
-            var pose=host.motions.StrikePose;
-            float u=age*1000-270,travel=Ramp(t,115,152)*MathF.Pow(1-Ramp(u,30,435),1.5f);
-            shadow.Visible=rim.Visible=pose!=null&&travel>0;
-            if(!rim.Visible||pose==null)return;
-            foreach(var copy in new[]{shadow,rim}){
-                copy.Texture=pose.Texture;copy.RegionRect=pose.RegionRect;copy.Offset=pose.Offset;
+        private static float Noise(int i){
+            uint x=(uint)(i+11)*2654435761u;
+            x=(x^(x>>16))*2246822519u;
+            return (x>>8)/16777216f;
+        }
+        // Pick up the two edges as the baked tail opens. The ribbons keep
+        // moving independently of the impact frames and the orbital markings.
+        private void DrawCometThreads(float u){
+            if(u<=88 || u>=760)return;
+            const int count=36;
+            var points=new Vector2[count];
+            var colors=new Color[count];
+            for(int i=0;i<16;i++){
+                float side=i%2==0?1:-1;
+                float lifetime=490+Noise(i+37)*260;
+                float fade=Ramp(u,88,187)*(1-Ramp(u,lifetime-258,lifetime));
+                if(fade<=0)continue;
+                float phase=Noise(i+78)*Mathf.Tau;
+                float width=1.2f+Noise(i+65)*1.55f;
+                float offset=37+Noise(i+102)*66;
+                float drift=Ramp(u,88,lifetime);
+                float start=.04f+.16f*Noise(i+64)+.15f*drift*drift;
+                float length=.35f+.4f*Noise(i+19);
+                var tint=i%4<2?new Color(1,.87f,.62f):
+                    side<0?new Color(.57f,.82f,1):new Color(.81f,.67f,1);
+                for(int j=0;j<count;j++){
+                    float s=(float)j/(count-1),f=start+s*length;
+                    float a=hit-1.14f*f;
+                    var normal=Mirror(Vector2.Right.Rotated(Tangent(a)).Orthogonal());
+                    float wave=phase+f*11+drift*2.5f;
+                    float y=side*(offset*(1-.45f*f)+drift*30)+
+                        (12+10*f)*MathF.Sin(wave)+6*MathF.Cos(2.3f*wave);
+                    points[j]=Point(a)+normal*y+Vector2.Up*(drift*drift*23);
+                    float taper=Ramp(s,0,.18f)*(1-Ramp(s,.65f,1));
+                    float glint=.65f+.29f*MathF.Cos(wave*1.8f-drift*6);
+                    colors[j]=new Color(tint,taper*glint*fade);
+                }
+                sky.DrawPolylineColors(points,colors,width,true);
             }
-            float scale=pose.Scale.X/Scale;
-            var dir=(head-Center).Normalized();
-            float slope=1.24f*MathF.Tanh(.85f*head.X/Math.Max(130,-head.Y));
-            shadow.Transform=new Transform2D(new(scale,0),new(scale*slope,scale*(.27f-.14f*Ramp(head.Y,-458,-128))),Vector2.Zero);
-            shadow.Modulate=new Color(.07f,.05f,.13f,.76f*travel);
-            float flash=u<0?0:MathF.Pow(1-Ramp(u,48,340),2);
-            rim.Scale=Vector2.One*scale;rim.Position=dir*1.6f;
-            rim.Modulate=new Color(1,.82f,.64f,(host.motions.SoftRim?.135f:.29f)*(.36f*travel+.64f*flash));
+        }
+        // Fixed seeds keep the fragments attached to their own points at any speed.
+        private void DrawCometDust(float u){
+            if(u<32 || u>940)return;
+            for(int i=0;i<180;i++){
+                float f=.04f+.85f*Noise(i),side=i%2==0?1:-1;
+                bool star=i%9==0;
+                float delay=33+171*f+Noise(i+200)*62;
+                // Keep the initial release brisk, then let bright particles coast.
+                float duration=354+Noise(i+400)*236+(star?171:0);
+                float elapsed=u-delay;
+                float q=.32f*Ramp(elapsed,0,85)+.68f*Ramp(elapsed,85,Math.Min(duration,935-delay));
+                if(q<=0||q>=1)continue;
+                float a=hit-1.14f*f;
+                var dir=Vector2.Right.Rotated(Tangent(a));
+                float spread=side*((16+Noise(i+600)*70)*(1-.45f*f)+q*(18+Noise(i+800)*65));
+                float drift=(1-(1-q)*(1-q))*(14+Noise(i+1000)*61);
+                var p=Point(a)+Mirror(dir.Orthogonal()*spread-dir*drift)+Vector2.Up*(42*q*q);
+                float flash=MathF.Sin(Mathf.Pi*MathF.Pow(q,.82f));
+                var tint=i%3==0?new Color(1,.82f,.48f):new Color(.68f,.78f,1);
+                if(!star){
+                    float length=1+(1-q)*(1-q)*(7+Noise(i+1200)*36);
+                    sky.DrawLine(p,p+Mirror(dir)*length,new Color(tint,flash),1+Noise(i+1400)*2,true);
+                    continue;
+                }
+                float size=flash*(7+Noise(i+1600)*14);
+                if(size<1)continue;
+                var x=Vector2.Right.Rotated(side*(.16f+q*.39f))*size;
+                var y=x.Orthogonal()*.8f;
+                sky.DrawCircle(p,size*.58f,new Color(tint,.2f*flash));
+                sky.DrawColoredPolygon([p+x,p+(x+y)*.14f,p+y,p+(y-x)*.14f,p-x,p-(x+y)*.14f,p-y,p+(x-y)*.14f],
+                    new Color(tint.Lerp(Colors.White,.58f),flash));
+            }
         }
         private void DrawSky(){
             float night=(1-MathF.Pow(1-Ramp(t,0,165),3))*(1-Ramp(t,370,850));
@@ -165,6 +229,10 @@ internal sealed partial class BattleEffects
             var bottom=new Vector2(0,rect.Size.Y*.65f);
             sky.DrawPolygon(new[]{inv*Vector2.Zero,inv*new Vector2(rect.Size.X,0),inv*(bottom+new Vector2(rect.Size.X,0)),inv*bottom},
                 new[]{top,top,clear,clear});
+            if(useComet){
+                DrawCometThreads(t-270);
+                DrawCometDust(t-270);
+            }
             float alpha=Ramp(t,78,111)*(1-Ramp(t,295,735));
             if(alpha<=0)return;
             var line=new Color(.957f,.937f,1,alpha);

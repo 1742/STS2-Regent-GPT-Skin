@@ -3,14 +3,13 @@ import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 const req=createRequire(import.meta.url),{createCanvas:C,loadImage}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const legacy=false,cut=true,fine=true,silver=true,firstArea=false,areaVersion='v003';
 const aoe=process.argv.includes('--aoe');
 const dir='assets/vfx/sovereign/orbit/v002/source/',out='build/vfx/sovereign/'+(aoe?'aoe/':'attack/');
 if(!process.argv.includes('--game'))fs.mkdirSync(out,{recursive:true});
 const list=(n,f)=>Array.from({length:n},(_,i)=>f(i));
 const [bg,small,large,idle,...frames]=process.argv.includes('--game')?[null,null,await loadImage(dir+'sprite-large.png'),null]:await Promise.all(['assets/vfx/shared/arena/v001/export/arena.png',dir+'sprite.png',dir+'sprite-large.png',dir+'idle0.png',...list(45,i=>'.godot/game-build/motion-frames/sweep/'+(28+i)+'.png')].map(x=>loadImage(x)));
 const c=C(1280,720),g=c.getContext('2d'),orbit=req('./sovereign/float.js')(g,bg,small,[idle]);
-const rift=cut&&!process.argv.includes('--game')?req('./celestial/rift.js')(g,bg,null,C,true):null;
+const rift=!process.argv.includes('--game')?req('./celestial/rift.js')(g,bg,null,C,true):null;
 const tex=req('./sovereign/growth.js')(C,bg,small,large,[idle])(g).project(1.6);
 const sat=x=>Math.max(0,Math.min(1,x)),s=x=>sat(x)**2*(3-2*sat(x)),lerp=(a,b,u)=>a+(b-a)*u;
 const W='#fffffc',L='#d2b5ff',P='#9260db',G='#fff2d9',X=803,Y=406;
@@ -30,7 +29,7 @@ const cuts=[-100,323,454,720],pieces=list(3,i=>{
  return [m,lit]
 });
 function sword(lock,light,form=1,flying=false){
- glow(5,0,109,24,flying&&silver?'#f4f7ff':L,(flying&&silver ? 0.25:.34)*light);
+ glow(5,0,109,24,flying?'#f4f7ff':L,(flying ? 0.25:.34)*light);
  for(let j=0;j<3;j++){
   const p=s((form-.12*j)/.76),x=-75-2.8*j*lock+(1-p)*j*9;
   at(x,(1-p)*[0,-15,17][j],0,p,()=>{
@@ -38,26 +37,26 @@ function sword(lock,light,form=1,flying=false){
    g.globalAlpha*=sat(.46*light+1-p);g.drawImage(pieces[j][1],0,-21.57,150,43.14)
   })
  }
- at(0,0,0,light,()=>{for(const x of [-45,3,33]){glow(x,0,18,18,flying&&silver?W:G,.77);star(x,0,12,10)}})
+ at(0,0,0,light,()=>{for(const x of [-45,3,33]){glow(x,0,18,18,flying?W:G,.77);star(x,0,12,10)}})
 }
 function shard(x,y,r,w,h,col,shade=P){
  at(x,y,r,1,()=>{poly([[-w,0],[0,-h],[w*.72,0],[-w*.3,h*.65]],col);poly([[-w,0],[0,-h],[w*.72,0]],W);poly([[-w,0],[0,0],[-w*.3,h*.65]],shade)})
 }
-function dust(age,inward,seed){
+function dust(age,seed){
  for(let i=0;i<18;i++){
-  const u=sat((age-i%4*.012)/(.23+i%5*.029)),a=i*2.4+seed,d=(inward?(1-u)**2:1-(1-u)**3)*(17+i*13%54);
+  const u=sat((age-i%4*.012)/(.23+i%5*.029)),a=i*2.4+seed,d=(1-u)**2*(17+i*13%54);
   at((i*37%118)-56+d*Math.cos(a),d*Math.sin(a),a,Math.sin(Math.PI*u),()=>{
    if(i%4)shard(0,0,u*2,4,2,L);else star(0,0,6,3,G)
   })
  }
 }
-const rim=silver?'#edf1f8':L,shine=silver?'#ffffff':G;
+const rim='#edf1f8',shine='#ffffff';
 function trail(start,end,k,wide){
  if(end<=start||k<=0)return;
  at(end,0,0,k,()=>{
   const d=end-start,w=wide;
-  glow(-d*.36,0,d*.66,w*3.5,silver?'#f5f7ff':P,silver ? 0.21:.43);
-  poly([[-d,0],[-d*.19,-w],[0,0],[-d*.26,w*.85]],silver?'#e3e9f66b':'#9461e19a');
+  glow(-d*.36,0,d*.66,w*3.5,'#f5f7ff',.21);
+  poly([[-d,0],[-d*.19,-w],[0,0],[-d*.26,w*.85]],'#e3e9f66b');
   poly([[-d*.92,0],[-d*.12,-w*.55],[0,0],[-d*.23,w*.35]],rim);
   poly([[-d*.85,0],[-d*.09,-w*.23],[0,0],[-d*.16,w*.18]],W);
   poly([[-d*.75,-w*.9],[-d*.27,-w*.69],[-d*.09,-w*.55]],W);
@@ -69,7 +68,7 @@ function impact(u,n){
  const big=n===5?1.13:1,flash=1-s(u/.15),p=1-(1-sat(u/.32))**3;
  at(X,Y,0,1,()=>{
   g.scale(big,big);
-  glow(0,0,183,152,rim,(silver ? 0.55:.72)*(1-s(u/.39)));glow(0,0,100,87,W,flash);
+  glow(0,0,183,152,rim,.55*(1-s(u/.39)));glow(0,0,100,87,W,flash);
   // A broken, expanding ellipse normal to the incoming streaks.
   at(0,0,.18,1-s(u/.29),()=>{
    g.scale(.44,1);const r=24+83*p;
@@ -84,7 +83,7 @@ function impact(u,n){
    at(x,y,0,s(v/.068)*(1-s((v-.4)/.6)),()=>{
     const size=(1-v*.75)*(3+i*7%12);
     if(i%5===0)star(0,0,size,size*.7,shine);
-    else shard(0,0,a+v*(i%2?4:-4),size,size*.42,i%3?rim:shine,silver?'#a5acc0':P)
+    else shard(0,0,a+v*(i%2?4:-4),size,size*.42,i%3?rim:shine,'#a5acc0')
    })
   }
   glow(0,0,32,25,W,flash);
@@ -127,54 +126,43 @@ function draw(clock,n){
  });
  // One cut follows an actual blade even when five arrive together.
  const axis=items[n===1?0:1].angle,ms=(u-.047)*1000;
- if(cut)rift.displace(X,Y,19*(1-(1-sat((ms+8)/53))**3)*(1-s((ms-139)/163)),axis);
+ rift.displace(X,Y,19*(1-(1-sat((ms+8)/53))**3)*(1-s((ms-139)/163)),axis);
  g.fillStyle='rgba(19,13,39,'+dim+')';g.fillRect(0,0,1280,720);
  function fly({i,x,y,angle,d,launch,hit}){
   const age=t-hit,home=t-.68-i*.022;
   if(home>=0){
    const p=s(home/.32),light=4*p*(1-p);
-   at(x,y,0,1,()=>{dust(home,true,i);glow(-45,0,27,27,G,light*.7);star(-45,0,15*light,19*light);sword(0,light,p)});
+   at(x,y,0,1,()=>{dust(home,i);glow(-45,0,27,27,G,light*.7);star(-45,0,15*light,19*light);sword(0,light,p)});
    return
   }
   at(x,y,angle*turn,1,()=>{
    if(t<launch){at(-pull,0,0,1,()=>sword(release,.55*turn+.45*release));return}
-   const v=sat((t-launch)/(hit-launch)),post=sat(age/.16);
-   if(!legacy){
-    // Keep moving until the entire sprite clears the viewport. The trace
-    // stays anchored in world space as its trailing edge catches up.
-    const edge=Math.min((1280-X)/Math.cos(angle),Math.sin(angle)>0?(720-Y)/Math.sin(angle):-Y/Math.sin(angle));
-    const speed=Math.max(4200,(d-14)*1.45/(hit-launch));
-    const head=age<0?lerp(-34,d-48,v**1.45):d-48+speed*age;
-    const end=Math.min(head+45,d+edge+115);
-    trail(lerp(-75,d+edge+115,s((age-.018)/.32)),end,1-s((age-.04)/.27),n===1?15:10);
-    if(head<d+edge+100)at(head,0,0,1,()=>sword(1,.86,1,true));
-    return
-   }
-   const head=age<0?lerp(-34,d-48,v**1.45):d-48+158*(1-(1-post)**3);
-   const fade=1-s((age-.035)/.26),tail=lerp(-75,d+110,s((age-.014)/.29));
-   trail(tail,head+45,fade,n===1?15:10);
-   at(head,0,0,1-s((age-.035)/.105),()=>sword(1,.86,1,true));
-   if(age>.036)at(head,0,0,1,()=>dust(age-.036,false,i))
+   const v=sat((t-launch)/(hit-launch));
+   // Keep moving until the entire sprite clears the viewport. The trace
+   // stays anchored in world space as its trailing edge catches up.
+   const edge=Math.min((1280-X)/Math.cos(angle),Math.sin(angle)>0?(720-Y)/Math.sin(angle):-Y/Math.sin(angle));
+   const speed=Math.max(4200,(d-14)*1.45/(hit-launch));
+   const head=age<0?lerp(-34,d-48,v**1.45):d-48+speed*age;
+   const end=Math.min(head+45,d+edge+115);
+   trail(lerp(-75,d+edge+115,s((age-.018)/.32)),end,1-s((age-.04)/.27),n===1?15:10);
+   if(head<d+edge+100)at(head,0,0,1,()=>sword(1,.86,1,true));
   })
  }
  items.filter(b=>b.back).forEach(fly);actor(t,clock);items.filter(b=>!b.back).forEach(fly);
  if(u>=0){
   g.save();g.globalCompositeOperation='screen';
-  glow(X,Y,310,245,rim,(silver ? 0.29:.39)*(1-s(u/.27)));glow(351,363,134,162,shine,.19*(1-s(u/.16)));g.restore()
+  glow(X,Y,310,245,rim,.29*(1-s(u/.27)));glow(351,363,134,162,shine,.19*(1-s(u/.16)));g.restore()
  }
  impact(u,n);
- if(cut){
-  if(ms>=-60&&ms<670)at(X,Y,axis,1,()=>{
-   if(fine)seam(ms);
-   else {g.scale(.67,.72);rift.cut(ms)}
-  });
-  g.drawImage(rift.labels,0,0)
- }
+ if(ms>=-60&&ms<670)at(X,Y,axis,1,()=>{
+  seam(ms);
+ });
+ g.drawImage(rift.labels,0,0)
  g.restore()
 }
 const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe';
-const area=aoe?req('./sovereign/aoe.js')({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,shard,s,sat,list,firstArea,contact:areaVersion==='v002'}):null;
-const name=aoe?'dimension':legacy?'attack':cut?'rift':'plain';
+const area=aoe?req('./sovereign/aoe.js')({C,g,bg,rift,orbit,actor,sword,dust,at,poly,glow,star,s,sat,list}):null;
+const name=aoe?'dimension':'rift';
 if(process.argv.includes('--game')){
  const {writer}=await import('../game/blade-frames.mjs');
  const dir=process.argv.at(-1),save=writer(dir,C,c,false);
@@ -184,7 +172,7 @@ if(process.argv.includes('--game')){
  for(let i=0;i<=43;i++)save(300+i,0,0,()=>impact(i/60,1),X,Y);
  for(let i=0;i<=20;i++)save(400+i,640,360,()=>{
   const t=i/60,p=s(t/.32),light=4*p*(1-p);
-  dust(t,true,0);glow(-45,0,27,27,W,light*.7);star(-45,0,15*light,19*light);sword(0,light,p)
+  dust(t,0);glow(-45,0,27,27,W,light*.7);star(-45,0,15*light,19*light);sword(0,light,p)
  });
  for(let i=0;i<=12;i++)save(210+i,640,360,()=>sword(i/12,i/12,1,true));
  save(230,640,360,()=>sword(1,.86,1,true));
@@ -199,7 +187,7 @@ const enc=spawn(ff,['-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','
 const done=once(enc,'close');
 for(const n of (aoe?[5]:[1,5]))for(let i=0;i<180;i++){
  if(aoe)area(i/60,n);else draw(i/60,n);
- if(n===5&&(aoe?[69,82,94]:legacy?[59,65,68,76,96]:[74,79]).includes(i))fs.writeFileSync(out+(legacy?'':name)+i+'.png',c.toBuffer('image/png'));
+ if(n===5&&(aoe?[69,82,94]:[74,79]).includes(i))fs.writeFileSync(out+name+i+'.png',c.toBuffer('image/png'));
  if(!enc.stdin.write(c.data()))await once(enc.stdin,'drain')
 }
 enc.stdin.end();if((await done)[0])throw Error('encode');

@@ -1,11 +1,11 @@
-// Seven Stars v001–v006. Preview timings only. Every contact represents one area hit.
+// Seven Stars v006. Preview timings only. Every contact represents one area hit.
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
-const req=createRequire(import.meta.url),{createCanvas,loadImage}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
+const req=createRequire(import.meta.url),{createCanvas,loadImage}=req('../../../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
 const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe';
-const game=process.argv.indexOf('--game'),shortFinish=true,chain=true,linger=true,largeImpact=true,compact=true;
+const game=process.argv.indexOf('--game');
 const out='build/vfx/seven-stars/',base='assets/vfx/shared/arena/v001/export/';
 if(game<0)fs.mkdirSync(out,{recursive:true});
 const bg=game<0&&await loadImage(base+'arena.png'),poses=game<0&&await loadImage(base+'poses.png');
@@ -47,18 +47,15 @@ function release(i,root,dx,j,rand){
  }};
 }
 function impactArt(ctx,i){
- const crystal=req('./meteor/crystal.js'),crush=req('./meteor/shatter.js');
- if(!largeImpact)return crystal(ctx,true,crush);
+ const crystal=req('../../meteor/crystal.js'),crush=req('../../meteor/shatter.js');
  const {rand,out:ease}=ctx;
  // Pivot on the ground seam. The incoming body, wake and collapsing rock keep
  // their v002 dimensions, even on the larger final hit.
- if(linger){
-  // Give rooted facets their own clock. Dust, flying chips and the flash
-  // still run at full speed and expire independently.
-  const plateImpulse=chain&&i<6?(root,dx,j)=>release(i,root,dx,j,rand):undefined;
-  plates[i]=crystal({...ctx,platesOnly:true,plateImpulse},true,crush).crystalBurst;
- }
- const art=crystal(linger?{...ctx,contactPlates:[]}:ctx,true,(context,burst)=>crush(context,(u,flight)=>{
+ // Give rooted facets their own clock. Dust, flying chips and the flash
+ // still run at full speed and expire independently.
+ const plateImpulse=i<6?(root,dx,j)=>release(i,root,dx,j,rand):undefined;
+ plates[i]=crystal({...ctx,platesOnly:true,plateImpulse},true,crush).crystalBurst;
+ const art=crystal({...ctx,contactPlates:[]},true,(context,burst)=>crush(context,(u,flight)=>{
   g.save();clusterSpace(i);
   burst(u,flight);g.restore();
  }));
@@ -84,17 +81,14 @@ function orbit([x,y,deg,q,size],i){
  const u=dx*h+dy*v,w=(-dx*v+dy*h)/q,a=Math.hypot(u,w),b=a*q,end=Math.atan2(w,u);
  const point=t=>[320+a*h*C(t)-b*v*S(t),385+a*v*C(t)+b*h*S(t)];
  const tangent=t=>Math.atan2(-a*v*S(t)+b*h*C(t),-a*h*S(t)-b*v*C(t));
- if(compact)size*=.65;
+ size*=.65;
  const speed=390*size/Math.hypot(a*S(end),b*C(end));
- // Only v001 starts at a visible seed. In v002 follow the orbit in from above.
- const entry=end-[1.00,.20,.73,.205,1.12,.89,.52][i];
- const offset=compact?0:point(entry)[1]-20*size;
- const local={x:x/size,y:(y-offset)/size,a:a/size,end:0,
-  point:t=>{const [x,y]=point(end+t*speed);return [x/size,(y-offset)/size]},tangent:t=>tangent(end+t*speed)};
- const draw=req('./meteor/meteor.js')(g,null,null,()=>local,
+ const local={x:x/size,y:y/size,a:a/size,end:0,
+  point:t=>{const [x,y]=point(end+t*speed);return [x/size,y/size]},tangent:t=>tangent(end+t*speed)};
+ const draw=req('../../meteor/meteor.js')(g,null,null,()=>local,
   ctx=>impactArt(ctx,i),
-  {clock:t=>t,illuminate:req('./meteor/light.js')},true);
- return {x,y,angle,a,b,end,point,tangent,size,draw,entry,offset,hit:470+205*i};
+  {clock:t=>t,illuminate:req('../../meteor/light.js')});
+ return {x,y,angle,a,b,end,point,tangent,size,draw,hit:470+205*i};
 }
 const paths=[
  [795,424,27,.45,.54],[1052,444,-32,.38,.52],[891,436,6,.62,.49],
@@ -116,17 +110,6 @@ function rail(o,i,t){
     else g.fillRect(0,3,1,k%6?2:6+hot*3);
    });
   }
-  if(compact)return;
-  // A moving point lights each orbit before its meteor enters.
-  const a=o.entry-.04*(1-r(t,105,o.hit-245));
-  at(...o.point(a),0,1-r(u,-228,-183),()=>{
-   const radius=12+3*C(t*.01+i)+9*hot;
-   const halo=g.createRadialGradient(0,0,0,0,0,43);
-   halo.addColorStop(0,'#ffe5a3bb');halo.addColorStop(1,'#e3a4ff00');
-   g.fillStyle=halo;g.fillRect(-44,-44,88,88);
-   g.beginPath();g.arc(0,0,radius*.77,0,tau);g.strokeStyle='#ffe5ad';g.lineWidth=1.4;g.stroke();
-   g.fillStyle='#fff6d0';glint(0,0,radius);
-  });
  });
 }
 function wave(o,u){
@@ -155,19 +138,17 @@ function frame(t){
  const f=Math.min(68,Math.round(10*r(t,0,15)+8*r(t,15,45)+7*r(t,45,70)+7*r(t,70,270)+Math.max(0,t-270)/20));
  g.drawImage(poses,f%10*352,Math.floor(f/10)*450,352,450,226,273,176,225);
  for(const [i,o] of paths.entries()){
-  const u=t-o.hit;if(u< -245||u>(linger?1540:960))continue;
+  const u=t-o.hit;if(u< -245||u>1540)continue;
   wave(o,u);
-  g.save();g.translate(0,o.offset);g.scale(o.size,o.size);
+  g.save();g.scale(o.size,o.size);
   const speed=i===6?1:1.48;
-  if(linger&&u>=0){
+  if(u>=0){
    // Rise at the original speed, settle slowly, then fracture in landing order.
-   const hold=shortFinish&&i===6?120:560,age=u*speed,elapsed=Math.min(hold,Math.max(0,u-115/speed));
-   const clock=chain&&i<6?age:age-elapsed*speed+18*elapsed/hold;
-   g.save();g.translate(o.x/o.size,(o.y-o.offset)/o.size);
-   if(chain){
-    const k=paths.at(-1).size/o.size;
-    g.translate(0,34);g.scale(k,k);g.translate(0,-34);
-   }
+   const hold=i===6?120:560,age=u*speed,elapsed=Math.min(hold,Math.max(0,u-115/speed));
+   const clock=i<6?age:age-elapsed*speed+18*elapsed/hold;
+   g.save();g.translate(o.x/o.size,o.y/o.size);
+   const k=paths.at(-1).size/o.size;
+   g.translate(0,34);g.scale(k,k);g.translate(0,-34);
    clusterSpace(i);
    plates[i](clock);g.restore();
   }
@@ -231,13 +212,13 @@ if(game>=0){
  console.log('Seven Stars frames',rows.length);
  process.exit(0);
 }
-for(const t of [180,380,610,835,1120,1510,1640,1760,...(linger?[1900,2150,2470,2870]:[]),...(chain?[670,715,765]:[]),...(shortFinish?[1960,2050,2270]:[])]){
+for(const t of [180,380,610,835,1120,1510,1640,1760,1900,2150,2470,2870,670,715,765,1960,2050,2270]){
  frame(t);fs.writeFileSync(out+t+'.jpg',c.toBuffer('image/jpeg',94));
 }
 if(process.argv.includes('--still'))process.exit(0);
 const enc=spawn(ff,['-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','60','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',out+'combat.mp4'],{stdio:['pipe','inherit','inherit']});
 const done=once(enc,'close');
-for(let i=-24;i<(shortFinish?184:linger?208:184);i++){
+for(let i=-24;i<184;i++){
  frame(i*1000/60);
  if(!enc.stdin.write(c.data()))await once(enc.stdin,'drain');
 }

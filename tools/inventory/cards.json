@@ -29,6 +29,13 @@
         "design/cards/frames/hand.png"
       ],
       "notes": "原画按下方 cards 的 source 选取，导出集中在 game，供 DLL 和处决预览共用。inset 为详情图上边距，单位为像素。"
+    },
+    {
+      "id": "cards.strike.v006",
+      "source": [
+        "assets/cards/basic/strike_regent/v006/source/prompt.md"
+      ],
+      "notes": "打击 A「敕落」的原画生成记录。游戏导出使用 cards 中选定的 art.png。"
     }
   ],
   "cards": [
@@ -37,8 +44,9 @@
       "name": "打击",
       "theme": "基础动作",
       "scope": "池内",
-      "version": "v001",
-      "source": "assets/cards/basic/strike_regent/v001/source/art.png",
+      "version": "v006",
+      "source": "assets/cards/basic/strike_regent/v006/source/art.png",
+      "frameVersion": "v001",
       "frame": "strike.jpg"
     },
     {

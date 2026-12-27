@@ -28,6 +28,10 @@ function show(card) {
   $('#art').src = $('#raw').href = card.href;
   $('#framed').src = $('#shot').href = card.dataset.frame;
   for (const size of ['small', 'big']) $('#'+size).href = '../../assets/cards/game/' + card.id + '.' + size + '.webp';
+  const pending = card.dataset.frame.endsWith('.small.webp');
+  $('#framed').alt = pending ? '手牌图，待实机套框' : '实机套框';
+  $('#shot').hidden = pending;
+  if (pending) $('#title').textContent += ' · 待实机套框，右侧为手牌图';
   if (!viewer.open) viewer.showModal();
 }
 for (const card of all) card.onclick = e => {

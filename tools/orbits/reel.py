@@ -37,7 +37,7 @@ def inspect(p,burst=False,survey=False):
               afterTest=re.findall(r'^(?:ERROR:|WARNING:).*',exitlog,re.M))
     assert all(s=='ERROR: Invalid Task ID' for s in diag['beforeRoom']),diag['beforeRoom']
     hits=[round(float(s)*1000,2) for s in re.findall(r'hit .*?lead=([\d.]+)',events)]
-    touch=[round(float(s)*1000,2) for s in re.findall(r'meteor contact .*?age=([\d.]+)',events)]
+    touch=[round(float(s)*1000,2) for s in re.findall(r'(?:star drop|meteor) contact .*?age=([\d.]+)',events)]
     assert len(hits)==len(touch)==(1 if survey else 5)
     main=next(i for i,name,n in clips if name in ('attack','strike'))
     if survey:

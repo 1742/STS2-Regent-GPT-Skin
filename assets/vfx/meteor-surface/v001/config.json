@@ -1,0 +1,15 @@
+{
+  "effect": "vfx.meteor.surface.v001",
+  "inputs": [],
+  "tools": [
+    "tools/vfx/meteor-surface/v001/surface.js",
+    "tools/game/meteor-preview.ps1",
+    "tools/game/bake.gd",
+    "tools/game/verify-storage.gd",
+    "tools/game/storage.cjs",
+    "tools/game/workshop_fx.py"
+  ],
+  "preview": [
+    "design/vfx/meteor-surface/v001/preview.mp4"
+  ]
+}

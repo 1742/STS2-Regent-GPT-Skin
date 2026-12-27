@@ -124,7 +124,15 @@ internal sealed partial class Motions {
             display[index]=parts[(index,name)];
         }
         void Draw(){
-            var rid=Node.GetCanvasItem();
+            DrawMeshes(Node.GetCanvasItem());
+            if(guard>0){
+                var hand=world[joints["far_hand"]];
+                Node.DrawSetTransformMatrix(new Transform2D(Screen(hand.X),-Screen(hand.Y),Screen(hand.Origin)));
+                Node.DrawTexture(images["hand"+Mathf.RoundToInt(guard*24)],new Vector2(-85,-200));
+                Node.DrawSetTransformMatrix(Transform2D.Identity);
+            }
+        }
+        internal void DrawMeshes(Rid rid){
             var atlas=images["atlas"].GetRid();
             for(int i=data.slots.Length;i<display.Length;i++){
                 int k=display[display[i]];
@@ -141,12 +149,6 @@ internal sealed partial class Motions {
                     mesh.Points[j]=Screen(v);
                 }
                 RenderingServer.CanvasItemAddTriangleArray(rid,mesh.indices,mesh.Points,white,mesh.UV,texture:atlas);
-            }
-            if(guard>0){
-                var hand=world[joints["far_hand"]];
-                Node.DrawSetTransformMatrix(new Transform2D(Screen(hand.X),-Screen(hand.Y),Screen(hand.Origin)));
-                Node.DrawTexture(images["hand"+Mathf.RoundToInt(guard*24)],new Vector2(-85,-200));
-                Node.DrawSetTransformMatrix(Transform2D.Identity);
             }
         }
         // Store elapsed seconds, not render frames. Sample the lag at the same

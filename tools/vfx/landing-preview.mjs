@@ -3,10 +3,8 @@ import {createRequire} from 'node:module';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 import './dragon/arena.js';
-import {puppet,joints as blend,original} from './dragon/motion.mjs';
+import {puppet,joints} from './dragon/motion.mjs';
 const req=createRequire(import.meta.url),{createCanvas,loadImage,Path2D}=req('../../.godot/rig-analysis/node_modules/@napi-rs/canvas');
-const lowCrouch=false,keys=original;
-const joints=(a,b,q)=>blend(a,b,q,0,keys);
 const ff='.godot/rig-analysis/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe',dir='build/vfx/crash-landing/';
 const [bg,human]=await Promise.all(['arena','poses'].map(n=>loadImage('assets/vfx/shared/arena/v001/export/'+n+'.png')));
 const alternate=process.argv.includes('--alternate');
@@ -26,9 +24,8 @@ if(alternate){
   poses.drawImage(frame,i%10*352,Math.floor(i/10)*450,352,450);
  }
 }
-const fissures=true,varied=true,crystals=true;
 const sourceDir='assets/vfx/crash-landing/v011/source/';
-const dragon=await Promise.all(['03.png','04.png','06.png'].map(async(f,i)=>puppet(createCanvas,await loadImage(sourceDir+f),i,keys)));
+const dragon=await Promise.all(['03.png','04.png','06.png'].map(async(f,i)=>puppet(createCanvas,await loadImage(sourceDir+f),i)));
 const c=createCanvas(1280,720),g=c.getContext('2d'),cl=x=>Math.min(1,Math.max(0,x)),r=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-cl(x))**3,S=x=>cl(x)**2*(3-2*cl(x)),rand=i=>(Math.sin(i*31.17+2)*43758.5%1+1)%1;
 function at(x,y,a,o,f){if(o<=0)return;g.save();g.translate(x,y);g.rotate(a);g.globalAlpha*=cl(o);f();g.restore()}
 function path(p){g.beginPath();for(const [x,y] of p)g.lineTo(x,y);g.closePath()}
@@ -43,7 +40,6 @@ function fanAt(x,y,angle,opacity,draw){
  g.save();g.translate(0,32);g.scale(.64,.52);g.translate(0,-32);
  at(x,y,angle,opacity,draw);g.restore()
 }
-const crystalBurst=crystals && req('./meteor/crystal.js')({g,at:fanAt,fill,r,out,rand},true,req('./meteor/shatter.js')).crystalBurst;
 // Local negative X points away from the space between the feet.
 // Root, height, lean, width, rise delay, travel multiplier, fracture age.
 // Stagger the breaks independently while both ground seams strike together.
@@ -65,7 +61,7 @@ const profiles=[
   [101,48,69,17,46,1.06,105]
  ]
 ];
-const sprays=varied && profiles.map((contactPlates,i)=>req('./meteor/crystal.js')({
+const sprays=profiles.map((contactPlates,i)=>req('./meteor/crystal.js')({
  g,at:fanAt,fill,r,out,contactPlates,chipReach:i?1.19:.88,
  rand:n=>rand(n+137+i*311)
 },true,req('./meteor/shatter.js')).crystalBurst);
@@ -75,7 +71,7 @@ function footCrystals(u,x,side){
  at(x,442,0,1,()=>{
   g.scale(side<0?1:-.91,sy);
   g.translate(0,-32);
-  const spray=varied?sprays[side<0?0:1]:crystalBurst;
+  const spray=sprays[side<0?0:1];
   spray(u*(side<0?1:1.07)+32)
  })
 }
@@ -86,7 +82,7 @@ function hero(t,liveReturn=false){
  glow(316,394,145,177,'#ad8cff',.55*Math.sin(Math.PI*p));
  // In the game the live Spine rig fades in. The offline preview uses the
  // idle reference at the same anchor because it has no Spine runtime.
- if(fissures && t>=1100){
+ if(t>=1100){
   if(!liveReturn)at(0,0,0,S(r(t,1250,1490)),()=>g.drawImage(casterPoses,0,0,352,450,226,273,176,225))
  }else at(0,0,0,1,()=>{
   g.beginPath();
@@ -106,7 +102,7 @@ function burst(t,x,y,size,hit){
   glow(0,-19,248,172,'#ffddaf',hit*.93*(1-r(t,20,226)));
   for(let d of [-1,1])at(0,0,0,1,()=>{
    g.scale(d,1);
-   at(0,0,0,(crystals&&hit ? .42 : 1)*(1-r(t,55,345)),()=>{
+   at(0,0,0,(hit ? .42 : 1)*(1-r(t,55,345)),()=>{
     for(let j=0;j<3;j++){
      const w=(395+j*38)*q;
      g.fillStyle=j===0?'#fff5d8':'#dfc9ff99';
@@ -115,18 +111,7 @@ function burst(t,x,y,size,hit){
    });
    for(let j=0;j<18;j++){
     let i=j+(d+1)*29+x,b=rand(i),u=r(t,12*j,690+j*13);
-    if(u>0&&u<1)cloud(20+out(u)*(89+340*b),-8-u*(18+rand(i+70)*90), (17+rand(i+37)*47)*out(u*6),1,u,i,(1-u)**1.4*(lowCrouch ? .67 : crystals&&hit ? .53 : 1));
-    if(!hit||crystals)continue;
-    let a=r(t,0,165),l=(36+b*215)*out(a*3),h=(18+rand(i+71)**3*175)*out(a*3);
-    at(0,0,0,1-a,()=>fill([[l*a,-h*a],[l,-h],[l*a+18,-h*a+6]],j%2?'#fff8df':'#e7c6ff'));
-    let v=t/(380+rand(i+35)*490);
-    if(v>1)continue;
-    at(25+v*(110+410*b),-4*v*(1-v)*(35+rand(i+21)*192),v*(j-8),1-r(v,.65,1),()=>{
-     let s=2+rand(i+8)**3*15;g.scale(s,s);
-     fill([[-1,0],[-.3,-.85],[.83,-.3],[.56,.6],[-.43,.76]],'#493a50');
-     fill([[-1,0],[-.3,-.85],[.83,-.3],[-.13,.1]],'#b397ab');
-     fill([[-1,0],[-.3,-.85],[.12,-.63]],'#ffe0ac')
-    })
+    if(u>0&&u<1)cloud(20+out(u)*(89+340*b),-8-u*(18+rand(i+70)*90), (17+rand(i+37)*47)*out(u*6),1,u,i,(1-u)**1.4*(hit ? .53 : 1));
    }
   })
  })
@@ -154,21 +139,8 @@ function body(t){
  const fall=r(t,115,300)**1.7,sink=S(r(t,354,535)),jump=S(r(t,795,1000)),fly=r(t,975,1310)**1.45;
  const dx=-176*(1-fall)+305*fly,dy=-428*(1-fall)-28*jump-715*fly;
  let id=sink<.45?0:jump<.48?1:2;
- let pts=jump?joints(1,2,id===1?jump*.76:1-(1-jump)*.67):joints(0,1,id===0?sink*.78:1-(1-sink)*.68);
- if(lowCrouch){
-  // Align each drawing before interpolation so the loaded toes stay planted.
-  const pose=k=>keys[k].map(([x,y],i)=>{
-   if(i<10)return [x,y];
-   const toe=14+(i-10)%4,ground=toe<16?(k===0?0:1):(k===2?2:0);
-   const [u,v]=original[ground][toe],weight=i<14 ? .76 : 1;
-   return [x+(u-keys[k][toe][0])*weight,y+(v+(k===2&&toe<16?16:0)-keys[k][toe][1])*weight]
-  });
-  const a=pose(jump?1:0),b=pose(jump?2:1),q=jump||sink;
-  pts=a.map(([x,y],i)=>{
-   const f=i>=14?q:id===(jump?1:0)?q*.8:1-(1-q)*.72;
-   return [x+(b[i][0]-x)*f,y+(b[i][1]-y)*f]
-  });
- } const breathe=Math.sin(Math.PI*r(t,535,775));
+ const pts=jump?joints(1,2,id===1?jump*.76:1-(1-jump)*.67):joints(0,1,id===0?sink*.78:1-(1-sink)*.68);
+ const breathe=Math.sin(Math.PI*r(t,535,775));
  pts.forEach((p,i)=>{
   if(i<10)p[1]-=breathe*(i<2?17:8);
   if(i<2)p[1]+=fly*(i?65:190)+9*Math.sin(t/72);
@@ -184,23 +156,14 @@ function field(t,night){
  glow(761,425,537,60,'#110818',night*.94);
  // The dragon and enemies are composited separately. Draw the unmasked
  // meteor floor below them, with a longer rock fade but the original light decay.
- if(fissures && u>=0){
+ if(u>=0){
   const age=u+22,fadeTime=360+(u-1030)*535/540;
   at(774,438,-.035,1,()=>{g.scale(1.47,1.39);ground(age,false,true,fadeTime)});
   at(1076,442,.046,1,()=>{g.scale(-1.14,1.18);ground(age*.94,true,true,fadeTime+54)})
  }
- if(!fissures)for(let x of [775,1074]){
-  at(x,438,0,r(u,0,40)*(1-r(t,1130,1810)),()=>{
-   for(let i=0;i<18;i++){
-    let a=i*2.4,b=66+133*rand(i),X=Math.cos(a)*b,Y=Math.sin(a)*b*.24;
-    fill([[0,-11],[X*.58,Y*.5-5],[X,Y],[X*.55,Y*.5+2],[0,14]],'#22182c');
-    fill([[0,0],[X*.58,Y*.5-4],[X,Y],[X*.58,Y*.5-2]],u<115?'#ffe2aa':'#a383ad')
-   }
-  })
- }
  body(t);
  if(u>=0)burst(u+30,775,438,1,1);if(u>=0)burst(u+30,1074,438,.91,1);
- if(crystals){footCrystals(u,775,-1);footCrystals(u,1074,1)}
+ footCrystals(u,775,-1);footCrystals(u,1074,1)
  burst(t-493,524,414,.49,0);burst(t-958,620,424,1.33,0);
 }
 function frame(t){
@@ -208,7 +171,6 @@ function frame(t){
  g.drawImage(bg,0,0);g.save();g.beginPath();g.rect(0,53,1280,486);g.clip();
  g.translate(7*Math.sin(u*.18)*shake,9*Math.cos(u*.124)*shake);
  g.drawImage(bg,0,53,1280,399,0,53,1280,399);
- if(!fissures)glow(670,15,1270,650,'#201335',night*.88);
  hero(t);
  field(t,night);
  const {bugs,intent}=globalThis.landingMasks;
@@ -231,7 +193,6 @@ function frame(t){
 // caster's feet. No screenshot, HUD, fake damage numbers or camera shake.
 const game=process.argv.indexOf('--game');
 if(game>=0){
- if(!fissures)throw Error('Game export requires --v011');
  const dest=process.argv[game+1],rows=[];
  for(const caster of [false,true])for(let i=0;i<=114;i++){
   if(alternate&&(!caster||i>10))continue;

@@ -52,6 +52,62 @@
       "notes": "游戏内先运行 blade-forge 创建索引，再运行 blade-attack 追加单体与群攻帧。"
     },
     {
+      "id": "vfx.strike.light.v003",
+      "build": [],
+      "source": [
+        "assets/vfx/strike-light/v003/config.json"
+      ],
+      "tools": [
+        "src/GPTRegent/MeteorLight.cs",
+        "src/GPTRegent/LordRig.cs",
+        "tools/game/CombatTest.cs"
+      ],
+      "preview": [],
+      "notes": "施法者轮廓内受光与背光侧投影，落星使用较弱的光。随各招式实录验收。"
+    },
+    {
+      "id": "vfx.meteor.surface.v001",
+      "build": [],
+      "source": [
+        "assets/vfx/meteor-surface/v001/config.json"
+      ],
+      "tools": [
+        "tools/vfx/meteor-surface/v001/surface.js",
+        "tools/game/meteor-preview.ps1",
+        "tools/game/bake.gd",
+        "tools/game/verify-storage.gd",
+        "tools/game/storage.cjs",
+        "tools/game/workshop_fx.py"
+      ],
+      "preview": [
+        "design/vfx/meteor-surface/v001/preview.mp4"
+      ],
+      "notes": "三种本体反光烘入贴图，落地第 6 帧起归零。"
+    },
+    {
+      "id": "vfx.strike.drop.v002",
+      "build": [],
+      "source": [
+        "assets/vfx/star-drop/v002/config.json"
+      ],
+      "tools": [
+        "src/GPTRegent/StarDrop.cs",
+        "src/GPTRegent/Canvas.cs",
+        "src/GPTRegent/BattleEffects.cs",
+        "tools/game/CombatTest.cs"
+      ],
+      "preview": [
+        "design/vfx/star-drop/v002/astra/near.mp4",
+        "design/vfx/star-drop/v002/astra/far.mp4",
+        "design/vfx/star-drop/v002/lord/near.mp4",
+        "design/vfx/star-drop/v002/lord/far.mp4",
+        "design/vfx/star-drop/v002/preview.mp4",
+        "design/vfx/star-drop/v002/slow.mp4",
+        "design/vfx/star-drop/v002/flight.gif"
+      ],
+      "notes": "打击。星象仪四角星自屏幕上方落下，星屑在空中停留。实时绘制。"
+    },
+    {
       "id": "vfx.strike.v021",
       "build": [],
       "source": [
@@ -65,14 +121,63 @@
         "tools/vfx/meteor/light.js",
         "tools/vfx/meteor/meteor.js",
         "tools/vfx/meteor/orbit.js",
-        "tools/vfx/meteor/paint.js"
+        "tools/vfx/meteor/paint.js",
+        "src/GPTRegent/BattleEffects.cs",
+        "tools/game/CombatTest.cs"
       ],
       "preview": [
-        "design/vfx/astra/strike/near.mp4",
-        "design/vfx/lord/strike/near.mp4",
-        "design/vfx/astra/strike/far.mp4",
-        "design/vfx/lord/strike/far.mp4"
-      ]
+        "design/vfx/strike/v021/astra/near.mp4",
+        "design/vfx/strike/v021/astra/far.mp4",
+        "design/vfx/strike/v021/lord/near.mp4",
+        "design/vfx/strike/v021/lord/far.mp4"
+      ],
+      "notes": "陨星与碰撞轨迹。单颗陨石沿椭圆轨道下压，分层崩解。历史实录由打击触发。"
+    },
+    {
+      "id": "vfx.comet.v004",
+      "build": [],
+      "source": [
+        "assets/vfx/comet/v004/config.json"
+      ],
+      "tools": [
+        "src/GPTRegent/Meteor.cs",
+        "src/GPTRegent/CometEffect.cs",
+        "tools/game/meteor.mjs",
+        "tools/vfx/comet/v004/paint.js",
+        "tools/vfx/comet/v004/release.js",
+        "src/GPTRegent/BattleEffects.cs",
+        "tools/game/CombatTest.cs"
+      ],
+      "preview": [
+        "design/vfx/comet/v004/astra/near.mp4",
+        "design/vfx/comet/v004/astra/far.mp4",
+        "design/vfx/comet/v004/lord/near.mp4",
+        "design/vfx/comet/v004/lord/far.mp4"
+      ],
+      "notes": "彗星「长夜贯星」。沿用单颗陨石轨迹，冷蓝晶核和彗尾，16 条光丝与星屑延迟消散。"
+    },
+    {
+      "id": "vfx.bombard.v006",
+      "build": [],
+      "source": [
+        "assets/vfx/bombard/v006/config.json"
+      ],
+      "tools": [
+        "src/GPTRegent/Bombard.cs",
+        "src/GPTRegent/CometEffect.cs",
+        "tools/vfx/bombard/v006/export.mjs",
+        "tools/vfx/bombard/v006/rock.mjs",
+        "tools/vfx/bombard/v006/ground.mjs",
+        "src/GPTRegent/BattleEffects.cs",
+        "tools/game/CombatTest.cs"
+      ],
+      "preview": [
+        "design/vfx/bombard/v006/astra/manual.mp4",
+        "design/vfx/bombard/v006/astra/turn.mp4",
+        "design/vfx/bombard/v006/lord/manual.mp4",
+        "design/vfx/bombard/v006/lord/turn.mp4"
+      ],
+      "notes": "轰击「天降重炮」。左上直线下冲，熔金长尾和低飞岩板。覆盖手动与回合开始自动出牌。"
     },
     {
       "id": "vfx.guard.v004",
@@ -99,10 +204,9 @@
       "tools": [
         "src/GPTRegent/Shower.cs",
         "tools/vfx/meteor/crystal.js",
-        "tools/vfx/meteor-shower-v001.mjs",
-        "tools/vfx/meteor/orbit.js",
+        "tools/vfx/meteor-shower/v002/export.mjs",
         "tools/vfx/meteor/paint.js",
-        "tools/vfx/meteor/shower.mjs"
+        "tools/vfx/meteor-shower/v002/shower.mjs"
       ],
       "preview": [
         "design/vfx/astra/meteor-shower/preview.mp4",
@@ -367,7 +471,7 @@
         "tools/vfx/meteor/light.js",
         "tools/vfx/meteor/meteor.js",
         "tools/vfx/meteor/paint.js",
-        "tools/vfx/seven-stars-v001.mjs"
+        "tools/vfx/seven-stars/v006/export.mjs"
       ],
       "preview": [
         "design/vfx/astra/seven-stars/combat.mp4",

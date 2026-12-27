@@ -6,7 +6,7 @@
 
 | 序号 | 卡名 | 游戏 ID | 来源 | 原画 | 实机 |
 | ---: | --- | --- | --- | --- | --- |
-| 01 | [打击](composition.md#card-strikeregent) | strike_regent | 池内 | [v001](../../assets/cards/basic/strike_regent/v001/source/art.png) | [套框](../../design/cards/frames/strike.jpg) |
+| 01 | [打击](composition.md#card-strikeregent) | strike_regent | 池内 | [v006](../../assets/cards/basic/strike_regent/v006/source/art.png) | [手牌图（待实机套框）](../../assets/cards/game/strike_regent.small.webp) |
 | 02 | [防御](composition.md#card-defendregent) | defend_regent | 池内 | [v001](../../assets/cards/basic/defend_regent/v001/source/art.png) | [套框](../../design/cards/frames/defend.jpg) |
 | 03 | [下去！](composition.md#card-begone) | begone | 池内 | [v001](../../assets/cards/commands/begone/v001/source/art.png) | [套框](../../design/cards/frames/begone.jpg) |
 | 04 | [冲锋！！](composition.md#card-charge) | charge | 池内 | [v001](../../assets/cards/commands/charge/v001/source/art.png) | [套框](../../design/cards/frames/charge.jpg) |
