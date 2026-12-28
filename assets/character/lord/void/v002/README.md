@@ -1,0 +1,30 @@
+# 回眸 · 左肩校正与平涂试色 v002
+
+[三稿对照](../../../../../design/character/void-lord/v002/index.html) · [第一轮 D](../v001/source/D.png) · [用户提供的本机风格参考](../../../../../references/void-lord-v002/style.png)
+
+双剑术试拍选用 [D2 电光紫](source/D2.png)，延续原有配色。背身时左手垂剑，右手架剑，披肩与结徽固定在人物左肩。转身后跟随左臂，双侧白袖口和四角星剑格保留。无翼，浅藤长发，暖白无面。背景为看稿用色。
+
+D0 校正首轮披肩方向。D1 初稿缺右袖口，D1b 补齐后用于青绿对照。青绿仅留作历史试色。原图按工程约定保存在本机，见[人物清单](../../../../../tools/inventory/character.json)的 character.lord.void 组。
+
+内置 image_gen。D0 输入第一轮 D，D1 和 D2 依次输入第一轮 D 与用户参考截图。三者使用以下共用段加各自的附加段。D1b 仅输入 D2，独立使用末尾提示词。
+
+## 共用段
+
+Reference 1 is the character and exact pose to redraw, our original Lord the white dragon swordswoman. Create ONE clean full-length illustration only, portrait 2:3. Keep the pose, silhouette, proportions, camera and both sword directions of ref 1: clearly a BACK VIEW with the shoulder blades and back of her narrow high-collared dress visible to the viewer, head turned toward screen RIGHT over her right shoulder. The raised arm on the RIGHT SIDE OF THE PICTURE holds a long straight sword resting on her right shoulder with blade extending left behind her hair. The lowered arm on the LEFT SIDE OF THE PICTURE holds a second sword diagonally down to the right. Crossed ankles, elegant heeled boots, long flowing hair streaming to the left and single white scaled dragon tail sweeping around her calves. Two striped upturned curved horns, curled forelock, knotted rosette hairclip and tassel, pointed ears. Exactly two long crystal straight swords with four-point star guards and two diagonal separation slits. WINGLESS. No orb.
+MANDATORY COSTUME CORRECTION relative to image 1: MOVE the single short ivory capelet and its dark rosette insignia FROM THE RIGHT SIDE OF THE IMAGE TO THE LEFT SIDE OF THE IMAGE. On the viewer's LEFT, at the top of the arm that hangs DOWN, clearly draw the wide ivory triangular shoulder flap with a black woven knot emblem, in front of the flowing hair. Let the wind lift it outward to picture left, fully visible. On the viewer's RIGHT, above the bent elbow of the RAISED arm at the sword, there is ONLY plain tight black sleeve from neck to elbow. No white panel, no badge, no epaulet there. Show a plain dark back. Do NOT flip the picture. Give her a single crisp asymmetrical white skirt over a black star-patterned underskirt. Entire figure visible including both sword tips and both boots with comfortable 5% margins. No text or characters, labels, UI, lettering, watermark, framing, floor, shadow or scenery.
+
+## [D1 淡藤 · 青绿](source/D1.png)
+
+Image 2 is a STYLE sample only. Match the flat, faceless cut-paper silhouette art in the THIRD portrait in the TOP row of image 2. Do not reproduce its layout, interface or typography. Strongly simplify ref 1 into this radically flat graphic style: crisp perfectly flat solid fills edge-to-edge, NO outlines, NO ink strokes, NO interior linework, NO screentone, no texture anywhere, NO highlights, NO shading, NO gradients, NO glow. Bold negative shapes cut into the edges of flat masses to separate a few pointed tufts of hair. Hair, horns and tail are one flat soft silver lilac, with a few cutouts in the dark background color. The smooth featureless face and ears are one flat light warm cream, with a subtle pointed chin under her bangs. Absolutely NO eyes, eyebrows, marks, nose or mouth. Dress, sleeves and boots nearly black, warm off-white cloth, pale lavender hair, plain solid very dark desaturated green background as in the third portrait. Keep her recognizable and refined with very few colors. Two crisp solid fluorescent mint green swords. An almost monochrome silhouette with the two mint blades as the only vivid accent.
+
+## [D2 淡藤 · 电紫](source/D2.png)
+
+Image 2 is a STYLE sample only. Match the flat, faceless cut-paper silhouette art in the THIRD portrait in the TOP row of image 2. Do not reproduce its layout, interface or typography. Strongly simplify ref 1 into this radically flat graphic style: crisp perfectly flat solid fills edge-to-edge, NO outlines, NO ink strokes, NO interior linework, NO screentone, no texture anywhere, NO highlights, NO shading, NO gradients, NO glow. Bold negative shapes cut into the edges of flat masses to separate a few pointed tufts of hair. Hair, horns and tail are one flat soft silver lilac, with a few cutouts in the dark background color. The smooth featureless face and ears are one flat light warm cream, with a subtle pointed chin under her bangs. Absolutely NO eyes, eyebrows, marks, nose or mouth. Dress, sleeves and boots nearly black, warm off-white cloth, pale lavender hair, plain solid very dark desaturated green background as in the third portrait. Keep her recognizable and refined with very few colors. Use a midnight plum solid background instead of green. Both blades are bright saturated electric purple, tiny pale star cutouts. Let the sweeping hair and tail form an elegant clear S-shaped design, minimal rhythmic shapes, graphic and quiet.
+
+## [D0 黑白 · 校正](source/D0.png)
+
+Match the original rendering style and same middle neutral grey backdrop as reference 1 exactly. Keep her face a completely empty solid pure BLACK shape without any facial features whatsoever. Keep the pure white hair, black and white screen tone dress, mint green sword blades, stark ink contrast, same pose. Make the LEFT-side capelet correction the only visible design change.
+
+## [D1b 淡藤 · 青绿双袖口](source/D1b.png)
+
+Recolor the supplied Lord full-length faceless cut-paper character illustration. Change only the purple of BOTH swords (including guards, pommels and handles) to vivid fluorescent green mint #00ffaf, preserving the dark four-point star holes, diagonal breaks, and the cutouts of the guards. Change the plum background to a solid muted deep forest green #17332d. Preserve all character shapes, light lavender hair, empty featureless warm cream face, shoulder capelet with dark rosette on the LEFT of the picture, TWO ivory wrist cuffs, outfit, crossed ankles, horns, head angle, tail, hands and silhouette exactly. Flat matte fills. Uncropped identical 2:3 portrait composition. No new elements. No text.

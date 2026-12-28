@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · 虚空形态 | 无翼站姿 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101015;color:#f4f4fa;font:16px "Microsoft YaHei",sans-serif}article{width:min(100%,1560px);margin:auto;padding:22px 28px}header,footer,nav{display:flex;align-items:center;gap:16px}
+h1{font-size:23px;margin:0 0 0 2px}header{margin-bottom:20px}em{font:700 24px Georgia;letter-spacing:.13em}span,small,nav{color:#bfbfce;font-size:14px}span,small{margin-left:auto}main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}a{color:inherit;text-decoration:none;display:block;background:#212127;--ink:#c697ff}
+a.mint{--ink:#48ffc9}a:hover,a:focus-visible{outline:2px solid var(--ink)}
+div{height:clamp(245px,29vw,452px);background:#818187;display:grid;place-items:center;overflow:hidden}
+img{width:100%;height:100%;min-height:0;object-fit:contain}footer{padding:10px 18px;font-weight:bold;font-size:18px;letter-spacing:.1em}
+b{color:var(--ink);font:700 22px monospace}small{font-weight:400}nav{margin:0 0 18px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #555563;color:white;background:#212127;padding:7px 12px}button[aria-pressed=true]{background:white;color:black}
+.compact div{height:210px}.compact main{grid-template-columns:repeat(auto-fit,minmax(min(100%,405px),1fr))}.compact article{max-width:1370px}
+@media(max-width:900px){main{grid-template-columns:repeat(2,1fr)}article{padding:14px}header{flex-wrap:wrap}span{margin:0}}
+@media(max-width:560px){main{grid-template-columns:1fr}div{height:90vw}h1,em{font-size:18px}}
+</style>
+<article>
+<header><em>LORD</em><h1>虚空形态　/　无翼站姿</h1><span>01　　电光紫　×　荧光青绿</span></header>
+<nav><button aria-pressed="true">六稿对照</button><button aria-pressed="false">缩略对照</button>点击立绘查看原图。缩略模式按整张画布高 210 像素预览，人物比例未校准。</nav>
+<nav><a href="../v002/index.html">D 初稿披肩方向有误，查看左肩校正与平涂试色 →</a></nav>
+<main>
+<a href="../../../../assets/character/lord/void/v001/source/A.png" class="purple"><div><img src="../../../../assets/character/lord/void/v001/source/A.png" alt="Lord 垂星无翼全身稿"></div><footer><b>A</b>垂星<small>双剑低垂</small></footer></a>
+<a href="../../../../assets/character/lord/void/v001/source/C.png" class="purple"><div><img src="../../../../assets/character/lord/void/v001/source/C.png" alt="Lord 交点无翼全身稿"></div><footer><b>C</b>交点<small>正面交剑</small></footer></a>
+<a href="../../../../assets/character/lord/void/v001/source/E.png" class="purple"><div><img src="../../../../assets/character/lord/void/v001/source/E.png" alt="Lord 断层无翼全身稿"></div><footer><b>E</b>断层<small>直角双刃</small></footer></a>
+<a href="../../../../assets/character/lord/void/v001/source/B.png" class="mint"><div><img src="../../../../assets/character/lord/void/v001/source/B.png" alt="Lord 平移无翼全身稿"></div><footer><b>B</b>平移<small>低身后掠</small></footer></a>
+<a href="../../../../assets/character/lord/void/v001/source/D.png" class="mint"><div><img src="../../../../assets/character/lord/void/v001/source/D.png" alt="Lord 回眸无翼全身稿"></div><footer><b>D</b>回眸<small>背身架剑</small></footer></a>
+<a href="../../../../assets/character/lord/void/v001/source/F.png" class="mint"><div><img src="../../../../assets/character/lord/void/v001/source/F.png" alt="Lord 悬弦无翼全身稿"></div><footer><b>F</b>悬弦<small>凌空指剑</small></footer></a>
+</main>
+</article>
+<script>
+const buttons=document.querySelectorAll('button')
+buttons.forEach((button,i)=>button.onclick=()=>{
+ document.body.classList.toggle('compact',i===1)
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+})
+</script>
+</html>

@@ -51,6 +51,7 @@ design/character/*.jpg
 !/assets/select/*/*/export/*.gdshaderinc
 !/assets/vfx/**/config.json
 !/assets/character/**/config/clip.json
+!/assets/character/lord/void/*/README.md
 
 # Local .NET build outputs
 /src/*/bin/

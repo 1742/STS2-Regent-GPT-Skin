@@ -57,6 +57,30 @@
       "notes": "两套动作、房间和特效使用公共工具。Node 依赖装在 .godot/rig-analysis，需保留到迁出或验证重装。首次完整重建不能启用 -ReuseSheets，Astra 迫降在 motions.mjs 之后读刚生成的 40 到 65 号攻击帧。"
     },
     {
+      "id": "character.lord.void",
+      "build": [],
+      "source": [
+        "assets/character/lord/void/v001/README.md",
+        "assets/character/lord/void/v001/source/*.png",
+        "assets/character/lord/void/v002/README.md",
+        "assets/character/lord/void/v002/source/D0.png",
+        "assets/character/lord/void/v002/source/D1.png",
+        "assets/character/lord/void/v002/source/D1b.png",
+        "assets/character/lord/void/v002/source/D2.png"
+      ],
+      "preview": [
+        "design/character/void-lord/v001/index.html",
+        "design/character/void-lord/v001/overview.png",
+        "design/character/void-lord/v002/index.html",
+        "design/character/void-lord/v002/overview.png"
+      ],
+      "selected": {
+        "pose": "assets/character/lord/void/v002/source/D2.png",
+        "sha256": "1c4dd9f3aaef53b63785846ecf71a0f9f2b3c2fcdb48a1a610da7a5e0101bef8"
+      },
+      "notes": "虚空形态双剑试拍用 D2 回眸，电光紫、无翼、左肩披肩。仅制作使用，未替换游戏人物。"
+    },
+    {
       "id": "character.lord.battle",
       "build": [
         "assets/character/lord/rig/v023/idle/export/regent-study.json",

@@ -6,6 +6,12 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
+## 制作中 · Lord 虚空形态
+
+双剑术试拍选用 [D2「回眸」电光紫](assets/character/lord/void/v002/source/D2.png)。浅藤色长发、暖白无面、无翼，双剑沿用原有紫色系。背身朝右，右手架剑，左手垂剑，披肩和结徽在人物左肩。[左肩校正与平涂试色](design/character/void-lord/v002/index.html) · [制作记录](assets/character/lord/void/v002/README.md) · [首轮六稿](design/character/void-lord/v001/index.html)
+
+计划从常态 Astra 在虚空形态生效后切到双持君王之剑的 Lord。近身连招从剑术过渡到几何变换，负片特写表现剪影隐藏的神情。目前尚未接入游戏，0.2.86 仍保留双服装与星翼。
+
 ## 0.2.86 · 单人战斗悬浮换装
 
 [完整四包 ZIP](build/compat086/GPTRegent-0.2.86.zip) · [20 项校验](build/compat086/SHA256SUMS.txt) · [ZIP 校验](build/compat086/zip.sha256) · [构建、实测与回退](docs/development/game.md#本机版-0286)
