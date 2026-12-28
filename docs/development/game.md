@@ -6,7 +6,7 @@
 
 ## D2 双剑实机验证
 
-[实测与复测方法](../../design/character/void-lord/duet-live-v001/README.md) · [分段回放](../../design/character/void-lord/duet-live-v001/index.html) · [测试工具](../../tools/game/duet/)。仅 Smoke 编译双剑控制器，由离线 40004 测试入口和 GPT_DUET_POSES 启用。实验素材在 build/duet-test，独立于本机版与发布包。手动练习使用独立临时档，结束回合即退出。
+[实测与复测方法](../../design/character/void-lord/duet-live-v001/README.md) · [测试工具](../../tools/game/duet/)。仅 Smoke 编译双剑控制器，由离线 40004 测试入口和 GPT_DUET_POSES 启用。旧试拍影像和姿态帧已清理，复测前须恢复素材。手动练习使用独立临时档，结束回合即退出。
 
 ## 本机版 0.2.86
 

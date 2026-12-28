@@ -61,16 +61,8 @@
       "build": [],
       "source": [
         "assets/character/lord/void/v001/README.md",
-        "assets/character/lord/void/v001/source/*.png",
         "assets/character/lord/void/v002/README.md",
-        "assets/character/lord/void/v002/source/D0.png",
-        "assets/character/lord/void/v002/source/D1.png",
-        "assets/character/lord/void/v002/source/D1b.png",
-        "assets/character/lord/void/v002/source/D2.png",
-        "assets/character/lord/void/v002/source/D2b.png",
-        "assets/character/lord/void/v003/source/*.png",
-        "assets/character/lord/void/v003/prompts/*.json",
-        "docs/phase-02-void-lord.md"
+        "assets/character/lord/void/v003/prompts/*.json"
       ],
       "tools": [
         "design/character/void-lord/duet-v001/*.cjs",
@@ -82,70 +74,36 @@
         "design/character/void-lord/duet-live-v001/README.md"
       ],
       "preview": [
-        "design/character/void-lord/v001/index.html",
-        "design/character/void-lord/v001/overview.png",
-        "design/character/void-lord/v002/index.html",
-        "design/character/void-lord/v002/overview.png",
-        "design/character/void-lord/v002/skin.html",
-        "design/character/void-lord/v002/skin.png",
-        "design/character/void-lord/v003/review-field.png",
-        "design/character/void-lord/v003/review-light.png",
-        "design/character/void-lord/duet-v001/index.html",
-        "design/character/void-lord/duet-v001/film/poses.png",
-        "design/character/void-lord/duet-v001/film/*.mp4",
-        "design/character/void-lord/duet-live-v001/index.html",
-        "design/character/void-lord/duet-live-v001/clips.js",
-        "design/character/void-lord/duet-live-v001/*.mp4",
         "design/character/void-lord/duet-live-v001/*.csv",
         "design/character/void-lord/duet-live-v001/results.txt"
       ],
-      "selected": {
-        "pose": "assets/character/lord/void/v002/source/D2.png",
-        "sha256": "1c4dd9f3aaef53b63785846ecf71a0f9f2b3c2fcdb48a1a610da7a5e0101bef8"
-      },
-      "notes": "虚空形态双剑试拍用 D2 回眸，电光紫、无翼、左肩披肩。仅制作和隔离 Smoke 实测使用，未替换发布包人物。"
+      "notes": "历史制作记录。选稿与试拍媒体已清理，重放须另行恢复素材。"
     },
     {
       "id": "character.lord.void.design004",
       "build": [],
       "source": [
-        "docs/phase-01-void-lord.md",
         "docs/character/void-lord-v004.md",
         "assets/character/lord/void/v004/README.md",
-        "assets/character/lord/void/v004/source/*.png",
         "assets/character/lord/void/v004/prompts/*.json",
-        "assets/character/lord/void/v004/master/*.png",
-        "assets/character/lord/void/v004/stage/*.png",
-        "assets/character/lord/void/v004/stage/*.jpg",
         "assets/character/lord/void/v004/stage/*.json",
         "design/character/lord/design.png",
         "design/character/astra/design.png",
         "assets/character/lord/battle/v016/source/idle.png",
-        "assets/vfx/sovereign/design/v002/shattered-star.png",
-        "assets/character/lord/void/v002/source/D2.png"
+        "assets/vfx/sovereign/design/v002/shattered-star.png"
       ],
       "tools": [
         "tools/rig/void-lord-v004/*.cjs",
         "tools/rig/void-lord-v004/*.json",
         "tools/rig/void-lord-v004/*.ps1"
       ],
-      "preview": [
-        "design/character/void-lord/v004/*.html",
-        "design/character/void-lord/v004/*.js",
-        "design/character/void-lord/v004/*.css",
-        "design/character/void-lord/v004/overview.png",
-        "design/character/void-lord/v004/field/*.png",
-        "design/character/void-lord/v004/focus/*.png",
-        "design/character/void-lord/v004/scale/*.png",
-        "design/character/void-lord/v004/near/*.png",
-        "design/character/void-lord/v004/proof/*.png"
-      ],
+      "preview": [],
       "references": [
         "references/void-lord-v002/style.png",
         "references/game-assets/scenes/creature_visuals/regent.tscn",
         "references/game-assets/images/rooms/hive/"
       ],
-      "notes": "独立视觉选稿。42 份原稿，4 姿各 2 色。首推 A07，尚待作者选择。模拟图与透明母稿只供制作，旧 D2 试拍选择和现行游戏输入保持不变。"
+      "notes": "历史制作记录。选稿与试拍媒体已清理，重放须另行恢复素材。"
     },
     {
       "id": "character.lord.battle",

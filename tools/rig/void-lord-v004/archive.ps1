@@ -17,7 +17,7 @@ foreach ($candidate in @($archive,"$archive.sha256",$recovery)) {
 }
 $prefixes = @('design/character/void-lord/v004/','assets/character/lord/void/v004/','tools/rig/void-lord-v004/')
 $fixed = @(
-    'docs/phase-01-void-lord.md', 'docs/character/void-lord-v004.md',
+    'docs/character/void-lord-v004.md',
     'design/character/lord/design.png', 'design/character/astra/design.png',
     'assets/character/lord/battle/v016/source/idle.png', 'assets/vfx/sovereign/design/v002/shattered-star.png',
     'assets/character/lord/void/v002/source/D2.png', 'references/void-lord-v002/style.png'
