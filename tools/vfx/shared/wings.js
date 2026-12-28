@@ -65,7 +65,7 @@ function voidScene(g,make,wing,orbit,growth,images,falling=false,bake=null){
     const grad=c.createLinearGradient(...wrist,...ends[2]);
     grad.addColorStop(0,'#463c69');grad.addColorStop(.34,'#15112d');
     grad.addColorStop(.7,'#24193e');grad.addColorStop(1,'#745b98');
-    c.fillStyle=grad;c.fillRect(-30,-400,680,740);
+    c.fillStyle=grad;c.fillRect(images.paintWing?-260:-30,-400,images.paintWing?910:680,images.paintWing?860:740);
     const [x,y]=wrist;
     c.translate(x,y);c.scale(.47+.53*fan,.65+.35*arm);
     glow(c,27+drift*16,135,154,'#7854cf75');
@@ -109,6 +109,8 @@ function voidScene(g,make,wing,orbit,growth,images,falling=false,bake=null){
     c.restore()
    }
   };
+  // A guard can supply its own joint motion while using only the nebula material.
+  if(images.paintWing){images.paintWing(side,sky);return}
   wing(w,650,400,side,arm,fan,breath*.48,reveal,lit,sky);
   // Feather only the outer fringe, leaving the shoulder solid.
   const sign=side<0?-1:.91,edge=125+439*fan;

@@ -1,0 +1,15 @@
+{
+  "id": "cosmic",
+  "version": "v002",
+  "selection": "低头批阅 · A 版，分层，收招对齐实时待机",
+  "renderer": "tools/vfx/cosmic/export.mjs",
+  "fps": 30,
+  "sourceTicksPerSecond": 60,
+  "duration": 1.85,
+  "banks": {
+    "cosmic": 112,
+    "dome": 100
+  },
+  "sheets": 212,
+  "sha256": "8a9bcd0b17081ba00a04f2d5d855f4a5e4c13554b6539baaf2c2439d82e49b7e"
+}

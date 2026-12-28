@@ -6,9 +6,27 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
-## 0.2.82 · 本机已安装，Steam 工坊已上传
+## 0.2.83 · 防御动作与特效，已安装到本机
 
-2026-12-28 已更新[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，[Steam 回执](build/workshop-082-vfx/steam-confirmation.log)的 ManifestID 为 884958349828129556。本机 20 个文件与上传目录一致，客户端回查公开可见性、大小和中英文标题、简介均符合预期。[更新说明](build/workshop-082-vfx/workshop.json) · [本机更新前备份](backups/installations/before-082-vfx/)
+[完整四包 ZIP](build/defense-083/GPTRegent-0.2.83.zip) · [文件校验](build/defense-083/SHA256SUMS.txt) · [压缩包校验](build/defense-083/zip.sha256) · [双外观画廊](design/vfx/index.html#particle-wall) · [构建和复测](docs/development/game.md#本机版-0283)
+
+五张专属防御牌已定稿。宇宙冷漠采用 30 帧 A 版，Astra C1 和 Lord 各自保留执笔动作，共用护罩和碎岩。两套外观都已在隔离游戏里验证收招和星象仪衔接。基础防御、群星斗篷、收集光辉、流光溢彩、君权自授和星星点点沿用天球。
+
+修正虚空形态的合翼衔接后，ZIP 为 261,376,105 字节，比上一版候选包增加 868,122 字节，比 0.2.82 四包增加 17,255,867 字节（7.07%）。2026-12-28 已安装到本机，四包 20 个文件通过 SHA-256 核对。[安装前备份](backups/installations/before-083-defense/)保留了 0.2.82。工坊仍为 0.2.82，普通发布包与回退包未改动。
+
+| 防御牌 | 选定表现 | 双外观素材 |
+| --- | --- | --- |
+| [粒子墙](design/vfx/index.html#particle-wall) | 棱晶重壁 B，保留人物青光和星象仪层级修正 | [Astra 实录](design/vfx/particle-wall/v001/astra/preview.mp4) · [Lord 实录](design/vfx/particle-wall/v001/lord/preview.mp4) |
+| [铸墙](design/vfx/index.html#bulwark) | 逆向斜列 A2，整齐晶刃与增强暖光 | [Astra 实录](design/vfx/bulwark/v002/astra/preview.mp4) · [Lord 实录](design/vfx/bulwark/v002/lord/preview.mp4) |
+| [倒映](design/vfx/index.html#reflect) | 碎镜留影 E，星尘四芒星沿弧线返回 | [双外观实录](design/vfx/reflect/v001/E-star-pair.mp4) |
+| [所向无敌](design/vfx/index.html#invincible) | 星翼环护第八轮，保持待机，翼膜在腰前交叠。虚空形态由常驻翼展开和收回 | [Astra 虚空实录](design/vfx/invincible/v002/astra/void.mp4) · [Lord 虚空实录](design/vfx/invincible/v002/lord/void.mp4) · [三种触发并排慢放](design/vfx/invincible/v002/pair-replay.mp4) |
+| [宇宙冷漠](design/vfx/index.html#cosmic) | 低头批阅 v002 · A 版，取纸落笔，护罩挡住碎岩 | [Astra 实录](design/vfx/cosmic/v002/astra/preview.mp4) · [Lord 实录](design/vfx/cosmic/v002/lord/preview.mp4) · [收招慢放](design/vfx/cosmic/v002/return.mp4) |
+
+四组素材共 481 张贴图、5 份索引，已从制作源逐字节重建。倒映实时绘制。画廊 29 项均为双外观实录。所向无敌用 0.2.83 的 PCK 和测试 DLL 在隔离游戏中验证了手动出牌、升级牌自动打出和虚空形态。正式 DLL 已编译，完整 ZIP 已回读校验。本机安装后尚未启动游戏试玩。
+
+## 0.2.82 · Steam 工坊当前版本
+
+2026-12-28 已更新[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)，[Steam 回执](build/workshop-082-vfx/steam-confirmation.log)的 ManifestID 为 884958349828129556。上传时本机 20 个文件与上传目录一致，客户端回查公开可见性、大小和中英文标题、简介均符合预期。[更新说明](build/workshop-082-vfx/workshop.json) · [本机更新前备份](backups/installations/before-082-vfx/)
 
 [完整四包 ZIP](build/GPTRegent-0.2.82.zip) · [20 个文件校验清单](build/workshop-082-vfx/SHA256SUMS.txt) · [ZIP 校验值](build/workshop-082-vfx/zip.sha256)
 
@@ -219,7 +237,7 @@ RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 
 
 **历史版本 0.2.74 处决兼容性** 仅 Windows x64 游戏进程尝试播放处决。其他平台自动跳过处决预加载和预判。若随包的 `GPTRegentVideo.dll` 无法加载、解码失败或取帧超时，本次游戏会停用处决，重启后重试，保留玩家设置。致命攻击时若视频尚未就绪，该次使用常规战斗表现。Windows 隔离测试已验证两套处决完整播放、结算和奖励领取，跨平台实机表现待验证。
 
-**[战斗特效实录](design/vfx/index.html)**　24 项，Astra 与 Lord 各 35 段，可切换外观对照。超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射已移除战场压暗层。保留流星雨、七星、月面射击、单颗陨石和君王之剑群攻的夜幕。
+**[战斗特效画廊](design/vfx/index.html)**　29 项，Astra 与 Lord 各 42 段，可切换外观对照。超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射已移除战场压暗层。保留流星雨、七星、月面射击、单颗陨石和君王之剑群攻的夜幕。
 
 **开发构建默认使用 H.264。发布时另按[工坊构建](docs/development/game.md#0276-工坊构建)打包。** 在仓库根目录运行 `./tools/game/build.ps1`，四包并列输出至 `.godot/game-build/skin/`。战斗资源默认使用[三项存储优化](docs/development/assets.md#战斗资源存储)。动作图集逐页压缩，特效贴图分段压缩，播放时按需加载并复用纹理。两套处决默认使用 [H.264 高画质方案](docs/execution/review.md#打包前核对)，1080p、24 fps、CRF 16，构建时优化 43 张接触 JPEG，保留全部原图、动态敌影、结算卡与回星交互。Lord 仍用 v333。两套外观通用攻击和技能只走实时动作，图集省去 276 帧。[安装文件摘要](dist/0.2.76/SHA256SUMS.txt) · [独立重建与比对](docs/development/assets.md#隔离重建)
 

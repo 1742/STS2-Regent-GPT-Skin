@@ -97,6 +97,9 @@ internal sealed partial class BattleEffects
                 Sheets.Add(name,LoadEffectSheet(name));
             }
             try{Breath.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original breath cards ",e);}
+            CrystalWall.Load();
+            Mantle.Load();
+            LoadWriting();
             try{Lance.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original lance ",e);}
             try{Hammer.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original hammer ",e);}
             try{Mass.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original Supermassive ",e);}
@@ -197,21 +200,26 @@ internal sealed partial class BattleEffects
                     Trace($"damage hp={result.UnblockedDamage} blocked={result.BlockedDamage}");
                     if(death==null && owner.IsAlive && result.UnblockedDamage>0 && !result.WasFullyBlocked && damage.Dealer!=owner &&
                        !result.Props.HasFlag(ValueProp.SkipHurtAnim))PlayHurt();
+                    if(effectsEnabled && death==null && result.BlockedDamage>0 && result.Props.IsPoweredAttack() &&
+                       damage.Dealer is {} dealer && owner.GetPower<ReflectPower>()!=null)
+                        ShowReflection(dealer);
                 }
                 // Delayed, passive and allied block may have no local card play.
                 if(latest is BlockGainedEntry block && block!=lastBlock && block.Receiver==owner && block.Amount>0 && death==null)
                 {
                     lastBlock=block;
                     bool manual=pendingGuard!=null&&block.CardPlay==pendingGuard.CardPlay;
+                    bool write=manual && effectsEnabled && writing!=null && block.CardPlay?.Card is CosmicIndifference;
                     if(manual){
                         pendingGuard=null;
                         transformed?.Release();
-                        motions.Play("guard");
-                        Trace("play guard "+block.CardPlay!.Card.GetType().Name);
+                        motions.Play(write?"writing":"guard");
+                        Trace((write?"play writing ":"play guard ")+block.CardPlay!.Card.GetType().Name);
                     }
                     if(!effectsEnabled)return;
-                    if(playing.OfType<Guard>().FirstOrDefault() is {} active)active.Refresh(manual);
-                    else playing.Add(new Guard(this,manual));
+                    if(write){
+                        if(playing.OfType<Guard>().FirstOrDefault() is {} sphere){sphere.Free();playing.Remove(sphere);}
+                    }else ShowGuard(manual,block);
                     var actor=NCombatRoom.Instance?.GetCreatureNode(owner);
                     if(shieldFrame==Engine.GetProcessFrames() && Live(shield) && Live(actor) &&
                        shield!.GetParent()==owner.GetVfxContainer() &&
@@ -544,12 +552,14 @@ internal sealed partial class BattleEffects
         }
         bool hadEffects=playing.Count!=0;
         float light=0;
+        int mantleTick=-1;
         for(int i=playing.Count-1;i>=0;i--)
         {
             var fx=playing[i];
             try
             {
                 if(fx.Step((float)layer.GetProcessDeltaTime())){
+                    if(fx is Mantle mantle)mantleTick=mantle.VoidTick;
                     light=Math.Max(light,fx.Light);continue;
                 }
             }
@@ -561,7 +571,7 @@ internal sealed partial class BattleEffects
         motions.TintC1(light);
 #endif
         if(death==null&&wings!=null){
-            try{wings.Step((float)layer.GetProcessDeltaTime(),Rate,motions);}
+            try{wings.Step((float)layer.GetProcessDeltaTime(),Rate,motions,mantleTick);}
             catch(Exception e){wings.Hide(fallback:true);wings=null;GD.PushError("[GPTRegent] Void Form ",e);}
         }
     }
@@ -598,6 +608,109 @@ internal sealed partial class BattleEffects
             :image.LoadPngFromBuffer(bytes);
         if(error!=Error.Ok)throw new IOException(name);
         return ImageTexture.CreateFromImage(image);
+    }
+
+    private void ShowGuard(bool manual,BlockGainedEntry block){
+        var sphere=playing.OfType<Guard>().FirstOrDefault();
+        var crystal=playing.OfType<CrystalWall>().FirstOrDefault();
+        var card=block.CardPlay?.Card;
+        if(card is IAmInvincible && card.Owner.Creature==owner && Mantle.Ready){
+            if(sphere!=null){sphere.Free();playing.Remove(sphere);}
+            var guard=playing.OfType<Mantle>().FirstOrDefault();
+            if(guard==null)playing.Add(new Mantle(this));
+            else guard.Restart();
+            Trace(block.CardPlay!.IsAutoPlay?"mantle automatic":"mantle manual");
+            return;
+        }
+        if(card is Reflect && card.Owner.Creature==owner){
+            ShowReflection(null);
+            return;
+        }
+        if(playing.OfType<Mirror>().FirstOrDefault() is {} mirror){
+            if(!manual && card is not (ParticleWall or Bulwark))return;
+            mirror.Free();playing.Remove(mirror);
+        }
+        bool forged=card is Bulwark;
+        if(card is ParticleWall or Bulwark && card.Owner.Creature==owner && CrystalWall.Ready(forged)){
+            // Spending stars may already have started a passive shield on this actor.
+            if(sphere!=null){sphere.Free();playing.Remove(sphere);}
+            if(crystal!=null && crystal.Forged==forged)crystal.Restart();
+            else{
+                if(crystal!=null){crystal.Free();playing.Remove(crystal);}
+                playing.Add(new CrystalWall(this,forged));
+            }
+            Trace(forged?"bulwark A2":"particle wall B");
+            return;
+        }
+        if(crystal!=null){
+            if(!manual)return;
+            crystal.Free();playing.Remove(crystal);
+        }
+        if(sphere!=null)sphere.Refresh(manual);
+        else playing.Add(new Guard(this,manual));
+    }
+
+    private sealed class CrystalWall:LitCast
+    {
+        private static Dictionary<(bool,int),FrameData>? particle,bulwark;
+        internal static bool Ready(bool forged)=>(forged?bulwark:particle)!=null;
+        internal static void Load(){
+            particle??=LoadWall("particlewall",true);
+            bulwark??=LoadWall("bulwark",false);
+        }
+        private static Dictionary<(bool,int),FrameData>? LoadWall(string name,bool layered){
+            try{
+                if(!Godot.FileAccess.FileExists($"res://gpt_regent/{name}.tsv"))return null;
+                var loaded=ReadFrames(name);
+                if(!loaded.ContainsKey((false,10)) || (layered && !loaded.ContainsKey((true,10))))
+                    throw new IOException("Missing wall layer");
+                return loaded;
+            }catch(Exception e){GD.PushError($"[GPTRegent] using standard guard for {name} ",e);return null;}
+        }
+        internal bool Forged{get;}
+        private readonly Dictionary<(bool,int),FrameData> frames;
+        private readonly Sprite2D? rear;
+        private readonly Sprite2D face;
+        private float age;
+        internal CrystalWall(BattleEffects host,bool forged):base(host){
+            Forged=forged;
+            frames=(forged?bulwark:particle)!;
+            if(!forged)rear=Add(host.back,new Sprite2D{Name="ParticleWallBack",Centered=false,Visible=false});
+            // The raised orrery is part of the action on Astra and a separate sprite on Lord.
+            // Keep both wall layers behind it, with the crystal edge just beyond the palm.
+            face=Add(host.back,new Sprite2D{Name=forged?"BulwarkFront":"ParticleWallFront",Centered=false,Visible=false});
+            if(forged)SetupLight(new Vector3(1,.53f,.21f),new Vector3(1,.83f,.51f),wall:true);
+            else SetupLight(new Vector3(.015f,.91f,1),new Vector3(.38f,1,.94f),wall:true);
+        }
+        internal void Restart(){age=0;}
+        public override bool Step(float delta){
+            age+=delta*Rate;
+            int i=Mathf.RoundToInt(age*60);
+            if(i>(Forged?63:48))return false;
+            void Draw(Sprite2D sprite,bool back){
+                if(!frames.TryGetValue((back,i),out var frame)){sprite.Hide();return;}
+                sprite.Texture=frame.Texture;
+                sprite.Position=Forged?frame.Offset:frame.Offset+new Vector2(28,0);
+                sprite.Scale=Vector2.One*frame.Scale;
+                sprite.Show();
+            }
+            if(rear!=null)Draw(rear,true);
+            Draw(face,false);
+            // Same clock as the 60 Hz wall, including fast mode and replay.
+            if(Forged){
+                float pulse=(age-.208f)/.094f;
+                float flash=MathF.Exp(-pulse*pulse);
+                float light=Mathf.SmoothStep(.028f,.208f,age)*(.52f+.48f*flash)*(1-Mathf.SmoothStep(.42f,.84f,age));
+                Illuminate(host.motions.GuardPose,new Vector2(1,-.12f).Normalized(),
+                    new Vector3(0,light,light*flash),light,.40f);
+                return true;
+            }
+            float spill=Mathf.SmoothStep(.042f,.163f,age)*(1-Mathf.SmoothStep(.32f,.605f,age));
+            float glint=Mathf.SmoothStep(.11f,.18f,age)*(1-Mathf.SmoothStep(.18f,.33f,age));
+            Illuminate(host.motions.GuardPose,new Vector2(1,.10f).Normalized(),
+                new Vector3(0,spill,glint),spill,.40f);
+            return true;
+        }
     }
 
     private sealed class Guard:Animation

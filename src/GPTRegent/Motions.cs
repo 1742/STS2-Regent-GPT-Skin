@@ -14,12 +14,12 @@ internal sealed partial class Motions
         "Begone" or "Charge" or "Guards"=>"command",
         "MinionStrike" or "MinionDiveBomb" or "MinionSacrifice"=>"dispatch",
         "Bulwark" or "CloakOfStars" or "CosmicIndifference" or "DefendRegent" or
-        "GatherLight" or "Glitterstream" or "IAmInvincible" or "ManifestAuthority" or
+        "GatherLight" or "Glitterstream" or "ManifestAuthority" or
         "ParticleWall" or "Patter" or "Reflect" or "Equilibrium" or
         "Finesse" or "Intercept" or "Mimic" or "PanicButton" or
         "Rally" or "TheGambit" or "UltimateDefend"=>"guard",
         "TheBomb"=>"attack",
-        "Debris"=>null,
+        "Debris" or "IAmInvincible"=>null,
         _=>card.Type switch {CardType.Attack=>"attack",CardType.Skill=>"skill",CardType.Power=>"power",_=>null}
     };
 
@@ -75,13 +75,14 @@ internal sealed partial class Motions
     private string? current;
     // v029 aligns the palm rings at frame 20. Match that pose to the sphere peak.
     internal const float GuardPeak=.16f;
-    internal static float Duration(string name)=>Clips[name].Count/(float)Clips[name][0].Fps;
+    internal static float Duration(string name)=>name=="writing"?BattleEffects.WritingCount/60f:Clips[name].Count/(float)Clips[name][0].Fps;
     private static Sprite2D Sprite(string name)=>new(){Name=name,Centered=false,RegionEnabled=true,
         RegionFilterClipEnabled=true,TextureFilter=CanvasItem.TextureFilterEnum.Linear};
 #if COMBAT_TEST
     internal static void Sample(Sprite2D sprite,string name,float t)=>Show(sprite,name,t);
 #endif
     private static void Show(Sprite2D sprite,string name,float t){
+        if(name=="writing"){BattleEffects.ShowWriting(sprite,t);return;}
         var frames=Clips[name];
         var i=Math.Clamp((int)(t*frames[0].Fps),0,frames.Count-1);
 #if LORD_PACKED
@@ -116,12 +117,25 @@ internal sealed partial class Motions
         Step(0,0);
     }
     private GodotObject State=>body.Call("get_animation_state").AsGodotObject();
+    private void EndWriting(){
+        if(current!="writing")return;
+        BattleEffects.ClearWritingLayers(action);
+        action.Texture=null;action.Offset=Vector2.Zero;action.Scale=Vector2.One;
+#if C1_LOCAL
+        Artwork.Show();
+#endif
+    }
     internal void Clear(){
+        EndWriting();
         ResetAim();current=null;action.Hide();body.Show();orb.Show();
     }
     internal void Play(string name){
+        EndWriting();
         ResetAim();current=name;age=0;
         action.SetMeta("clip",name);Show(action,name,0);
+#if C1_LOCAL
+        if(name=="writing")Artwork.Hide();
+#endif
         body.Hide();orb.Hide();action.Show();
     }
     internal void Step(float delta,float rate){
@@ -134,8 +148,15 @@ internal sealed partial class Motions
             if(time>=Duration(current)){
                 // First source frame in tools/game/motions.mjs. The renders
                 // and the orb loop both sample idle starting at eight seconds.
-                int first=current switch {"sweep"=>28,"command" or "dispatch"=>30,_=>40};
+                int first=current switch {"writing"=>10,"sweep"=>28,"command" or "dispatch"=>30,_=>40};
                 clock=first/50f+Duration(current);
+#if C1_LOCAL
+                if(current=="writing" && BattleEffects.SplitWriting){
+                    // The body and orb share a clock on each live outfit. Match
+                    // the sampled source time, including any fractional overrun.
+                    clock=ResumeWritingIdle(time);
+                }
+#endif
                 Clear();
 #if LORD_LOCAL
                 if(lord==null){
@@ -158,7 +179,9 @@ internal sealed partial class Motions
     internal static float Ramp(float t,float a,float b)=>Math.Clamp((t-a)/(b-a),0,1);
     internal static float StrikeClock(float t)=>t-Math.Clamp(t-280,0,62)*(1-Ramp(t,342,720));
     internal Sprite2D? StrikePose=>DisplayStrike?action:null;
+    internal Sprite2D? GuardPose=>current=="guard"&&action.Visible?action:null;
     internal Sprite2D StartDeath(Node2D layer){
+        EndWriting();
         ResetAim();current=null;action.Hide();body.Hide();orb.Hide();
 #if LORD_LOCAL
         if(lord!=null){

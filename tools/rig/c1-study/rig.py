@@ -8,13 +8,15 @@ cv.setNumThreads(1)
 import subprocess
 from actions import controls,knee_offset
 import idle_tail
-subprocess.run(['node',str(Path(__file__).with_name('parts.mjs'))],check=True)
 parts={}
-for name in 'cuff press palm point pinch release panel dress tail hair lining farLeg nearLeg far body near openHand closed half'.split()+['grip'+str(i) for i in range(11)]:
-    im=cv.imread(str(out/'parts'/f'{name}.png'),-1)
-    im[im[:,:,3]<12]=0
-    im[:,:,:3]=cv.multiply(im[:,:,:3],cv.cvtColor(im[:,:,3],cv.COLOR_GRAY2BGR),scale=1/255)
-    parts[name]=im
+def load_parts():
+    subprocess.run(['node',str(Path(__file__).with_name('parts.mjs'))],check=True)
+    for name in 'cuff press palm point pinch release panel dress tail hair lining farLeg nearLeg far body near openHand closed half'.split()+['grip'+str(i) for i in range(11)]:
+        im=cv.imread(str(out/'parts'/f'{name}.png'),-1)
+        im[im[:,:,3]<12]=0
+        im[:,:,:3]=cv.multiply(im[:,:,:3],cv.cvtColor(im[:,:,3],cv.COLOR_GRAY2BGR),scale=1/255)
+        parts[name]=im
+if '--packed-parts' not in sys.argv:load_parts()
 J=dict(hip=(309,310),chest=(318,208),neck=(307,150),head=(309,98),ns=(260,188),ne=(232,282),nw=(208,369),fs=(354,193),fe=(393,251),fw=(431,183),nh=(295,325),nk=(309,500),nf=(237,680),fh=(331,325),fk=(330,512),ff=(331,686),tail=(212,458),tip=(76,675))
 chains=['head neck chest hip','nw ne ns chest fs fe fw','nf nk nh hip fh fk ff','hip tail tip']
 def smooth(x):
@@ -132,8 +134,8 @@ def pose(mode,t,base=None):
     return locals()
 # Inverse skinning per slot. Joint angles blend across elbows, neck and waist.
 Y,X=np.mgrid[-96:800,-160:672].astype('f')
-def render(task,base=None):
-    mode,i=task;t=i/(50 if mode in ('landing','sweep') else 30);d=pose(mode,base.get('sample',t) if base else t,base);P=d['P']
+def render(task,base=None,*,writing=None):
+    mode,i=task;t=i/(50 if mode in ('landing','sweep') else 30);d=writing or pose(mode,base.get('sample',t) if base else t,base);P=d['P']
     queued=base and 'motion' in base
     source=out/'queue' if queued else out
     def attach(im,side,x,y):
@@ -146,7 +148,13 @@ def render(task,base=None):
     canvas=np.zeros((*X.shape,4),np.uint8)
     dress=np.zeros_like(canvas)
     def layer(name,x,y,roi,target=canvas):
-        r=target[roi];im=cv.remap(parts[name],(2*x+.5).astype('f'),(2*y+.5).astype('f'),cv.INTER_LINEAR,borderMode=cv.BORDER_CONSTANT)
+        if writing and name=='dress':return
+        if writing and name in ('hair','body','closed','half'):
+            w=smooth((178-y)/35)*smooth((175-np.abs(x-307))/95)*(1/1.05-1)
+            x,y=x+(x-307)*w,y+(y-150)*w
+        source_part=writing['near'] if writing and name=='near' else parts[name]
+        r=target[roi];im=cv.remap(source_part,(2*x+.5).astype('f'),(2*y+.5).astype('f'),cv.INTER_LINEAR,borderMode=cv.BORDER_CONSTANT)
+        if writing and name=='near':r=dress[roi]
         if name=='cuff':
             # A tight elbow fold can sample the shoulder twice across the bisector.
             n,labels,stats,_=cv.connectedComponentsWithStats((im[:,:,3]>40).astype('uint8'))
@@ -259,9 +267,11 @@ def render(task,base=None):
                 elif d['half'] or (mode=='hurt' and i in (1,7)) or (mode=='power' and i in (3,22)):name='half'
         if name=='near' and d['op']>.23:
             name='openHand'
-        if name in ('lining','nearLeg','farLeg','panel'):
+        if not writing and name in ('lining','nearLeg','farLeg','panel'):
             layer(name,x,y,sl,dress)
-        if name=='far' and d['hand']:
+        if name=='far' and writing and d['hold']:
+            layer('cuff',x,y,sl)
+        elif name=='far' and d['hand']:
             layer('cuff',x,y,sl)
             if mode!='guard':
                 u,v=rot(X[sl],Y[sl],P['fw'],-d['angle'])
@@ -269,9 +279,10 @@ def render(task,base=None):
         else:
             layer(name,x,y,sl)
     dress[:,:,:3]=cv.divide(dress[:,:,:3],cv.cvtColor(dress[:,:,3],cv.COLOR_GRAY2BGR),scale=255)
-    if not base:cv.imwrite(str(out/'body'/f'dress{mode}{i}.png'),dress,[cv.IMWRITE_PNG_COMPRESSION,2])
+    if not base and not writing:cv.imwrite(str(out/'body'/f'dress{mode}{i}.png'),dress,[cv.IMWRITE_PNG_COMPRESSION,2])
     a=canvas[:,:,3]
     canvas[:,:,:3]=cv.divide(canvas[:,:,:3],cv.cvtColor(a,cv.COLOR_GRAY2BGR),scale=255)
+    if writing:return canvas,dress
     folder=source/'body' if queued or not base else out/'flow'/'body'
     cv.imwrite(str(folder/f'{mode}{i}.png'),canvas,[cv.IMWRITE_PNG_COMPRESSION,2])
     frame=dict(mode=mode,i=i,t=t,j=P,open=d['op'])

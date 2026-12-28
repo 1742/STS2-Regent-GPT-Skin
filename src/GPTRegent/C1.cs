@@ -121,7 +121,28 @@ internal sealed partial class Motions {
         // Keep the fade set by the dragon effects independent of the flash.
         bones.Modulate=new Color(1+light*.16f,1+light*.10f,1+light*.17f,bones.Modulate.A);
     }
+    private bool resumedWriting;
+    private float ResumeWritingIdle(float time){
+        // StepC1 was suspended while the paper and hands were baked. Discard
+        // any residual aim or card offsets from before the writing pose.
+        resumedWriting=true;
+#if LORD_LOCAL
+        if(lord!=null){
+            lord.ResumeWritingIdle(8.2f+time);
+            return 8.2f+time;
+        }
+#endif
+        idleAge=time;
+        prior="";
+        weight=entryWeight=delay=filteredX=filteredY=0;
+        Array.Clear(poseNow);
+        return time;
+    }
     internal void StepC1(float dt,bool hurt,float rate){
+        if(current=="writing")return;
+        // The completion tick was already included by Motions.Step. Zero dt
+        // also places Lord's orb at the new anchor without a previous-pose lag.
+        if(resumedWriting){dt=0;resumedWriting=false;}
 #if LORD_LOCAL
         if(lord!=null){lastDeath=0;lord.Step(dt,hurt,rate);return;}
 #endif

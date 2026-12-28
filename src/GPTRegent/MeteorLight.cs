@@ -6,16 +6,15 @@ namespace GPTRegent;
 #if C1_LOCAL
 internal sealed partial class Motions
 {
-    // In a live outfit the attack sprite contains the instrument alone.
-    // Render the same body pose into a small transparent texture for lighting.
+    // Render the current body pose into a transparent texture for directional light.
     // Share deformation data, never advance the actor a second time.
-    internal Action? MirrorStrikeBody(Node2D target){
+    internal Action? MirrorBody(Node2D target){
 #if LORD_LOCAL
         if(lord is {} rig){
             target.Transform=rig.Node.Transform;
             target.Material=rig.Node.Material;
             target.TextureFilter=rig.Node.TextureFilter;
-            target.Draw+=()=>rig.DrawMeshes(target.GetCanvasItem());
+            target.Draw+=()=>rig.DrawFigure(target);
             return target.QueueRedraw;
         }
 #endif
@@ -31,12 +30,25 @@ internal sealed partial class Motions
             for(int i=0;i<copies.Length;i++)copies[i].Texture=pieces[i].Texture;
         };
     }
+    // Astra's raised fingers are painted separately from the cuff.
+    internal Action MirrorGuardHand(SubViewport view,Vector2 origin,Action refresh){
+        var hand=new Sprite2D{Centered=false,TextureFilter=action.TextureFilter};
+        view.AddChild(hand);
+        return ()=>{
+            refresh();
+            hand.Visible=GuardPose!=null;
+            hand.Texture=action.Texture;
+            hand.Position=origin+action.Position;
+            hand.Offset=action.Offset;
+            hand.Scale=action.Scale;
+        };
+    }
 }
 #endif
 
 internal sealed partial class BattleEffects
 {
-    private abstract class MeteorCast(BattleEffects caster):LayeredEffect
+    private abstract class LitCast(BattleEffects caster):LayeredEffect
     {
         protected readonly BattleEffects host=caster;
         protected static readonly Vector2 Center=new(0,-103);
@@ -50,6 +62,7 @@ internal sealed partial class BattleEffects
             uniform vec3 travel_tint = vec3(1.0,0.89,0.85);
             uniform vec3 contact_tint = vec3(1.0,0.67,0.40);
             uniform float unit;
+            uniform bool wall = false;
             varying vec2 pos;
             void vertex(){ pos=VERTEX*unit; }
             void fragment(){
@@ -68,6 +81,21 @@ internal sealed partial class BattleEffects
                 float wrap=reflectance*(0.045+0.16*side)*(1.0-0.65*smoothstep(0.68,0.98,value));
                 float rim=(edge*0.48+fringe*0.095)*(0.48+0.52*side);
                 COLOR=vec4(radiance*(wrap+rim),tex.a);
+                if(wall){
+                    // The source spans the crystal face. Keep the back of the hair dark
+                    // and taper the spill before it reaches the gold rings on Astra.
+                    float facing=smoothstep(-45.0,44.0,pos.x);
+                    float focus=1.0-smoothstep(27.0,142.0,abs(pos.y+132.0));
+                    float reach=(0.18+0.82*facing)*(0.40+0.60*focus);
+                    float border=max(edge,1.0-texture(TEXTURE,UV+step_uv*1.15).a);
+                    // Limit each channel separately so face and white trim retain their shading.
+                    vec3 room=clamp((1.0-tex.rgb)*1.65,vec3(0.10),vec3(1.0));
+                    vec3 soft=room*(0.12+0.88*reflectance);
+                    vec3 facet=(0.39*border+0.085*fringe)*(0.30+0.70*room);
+                    vec3 spill=travel_tint*pass*(0.26*soft+facet);
+                    vec3 glint=contact_tint*hit*(0.075*soft+0.43*facet);
+                    COLOR=vec4((spill+glint)*reach,tex.a*(1.0-smoothstep(52.0,58.0,pos.x)));
+                }
             }
             """};
         private static readonly Shader CastShader=new(){Code="""
@@ -88,31 +116,61 @@ internal sealed partial class BattleEffects
         private readonly Sprite2D shadow=new(){Centered=false,RegionEnabled=true,RegionFilterClipEnabled=true};
         private readonly Sprite2D rim=new(){Centered=false,RegionEnabled=true,RegionFilterClipEnabled=true};
         private Action? refreshBody=null;
-        protected void SetupLight(Vector3? travel=null,Vector3? contact=null){
+        protected void SetupLight(Vector3? travel=null,Vector3? contact=null,bool wall=false){
             Add(host.back,shadow);
             Add(host.front,rim);
             shadow.Material=new ShaderMaterial{Shader=CastShader};
             rim.Material=figure;
+            if(wall)figure.SetShaderParameter("wall",true);
             if(travel is {} fly)figure.SetShaderParameter("travel_tint",fly);
             if(contact is {} hit)figure.SetShaderParameter("contact_tint",hit);
 #if C1_LOCAL
             var body=new Node2D();
-            refreshBody=host.motions.MirrorStrikeBody(body);
+            refreshBody=host.motions.MirrorBody(body);
             if(refreshBody==null){body.Free();return;}
             // The live rig uses layer units. SkyFront and SkyBack use Scale
             // times those units, so keep the mask at native rig resolution.
             var origin=new Vector2(264,410);
             var view=Add(host.back,new SubViewport{
-                Name="MeteorFigure",Size=new Vector2I(528,452),TransparentBg=true,Disable3D=true,
+                Name=wall?"WallFigure":"MeteorFigure",Size=new Vector2I(528,452),TransparentBg=true,Disable3D=true,
                 RenderTargetUpdateMode=SubViewport.UpdateMode.WhenVisible
             });
             body.Position+=origin;
             view.AddChild(body);
+            if(wall && SkinSettings.Alternate)
+                refreshBody=host.motions.MirrorGuardHand(view,origin,refreshBody);
             rim.RegionEnabled=shadow.RegionEnabled=false;
             rim.Texture=shadow.Texture=view.GetTexture();
             rim.Offset=shadow.Offset=-origin;
 #endif
         }
+        protected Texture2D? Portrait=>refreshBody==null?null:rim.Texture;
+        protected Vector2 PortraitOrigin=>-rim.Offset;
+        protected void Illuminate(Sprite2D? pose,Vector2 direction,Vector3 intensity,float power,float cast,bool reflect=false){
+            // A mirror also needs the live silhouette between flashes, even at idle.
+            if(reflect)refreshBody?.Invoke();
+            shadow.Visible=rim.Visible=(pose!=null||reflect&&Portrait!=null)&&power>.002f;
+            if(!rim.Visible)return;
+            float scale=1/Scale;
+            if(refreshBody!=null){if(!reflect)refreshBody();}
+            else if(pose!=null){
+                rim.Texture=shadow.Texture=pose.Texture;
+                rim.RegionRect=shadow.RegionRect=pose.RegionRect;
+                rim.Offset=shadow.Offset=pose.Offset;
+                scale=pose.Scale.X/Scale;
+            }
+            rim.Scale=Vector2.One*scale;
+            figure.SetShaderParameter("unit",scale);
+            figure.SetShaderParameter("source",direction);
+            figure.SetShaderParameter("intensity",intensity);
+            float reach=direction.X*(.44f+.61f*power);
+            shadow.Transform=new Transform2D(new(scale,0),new(scale*reach,scale*.17f),new(0,-6));
+            ((ShaderMaterial)shadow.Material).SetShaderParameter("strength",cast*power);
+        }
+    }
+
+    private abstract class MeteorCast(BattleEffects caster):LitCast(caster)
+    {
         // Use each projectile's real position. Only the light envelope shares
         // the v021 clock (contact at 270 ms).
         protected void UpdateLight(float t,Vector2 head,Vector2 end,Vector3? weights=null){
@@ -127,23 +185,7 @@ internal sealed partial class BattleEffects
             var direction=new Vector2(.72f,-.69f).Lerp((head-Center).Normalized(),Ramp(t,82,145));
             direction=direction.Lerp((end+new Vector2(0,34)-Center).Normalized(),Ramp(u,-20,14)).Normalized();
             float power=Math.Min(1,.52f*palm+.84f*pass+hit);
-            shadow.Visible=rim.Visible=pose!=null&&power>.002f;
-            if(!rim.Visible||pose==null)return;
-            float scale=1/Scale;
-            if(refreshBody!=null)refreshBody();
-            else{
-                rim.Texture=shadow.Texture=pose.Texture;
-                rim.RegionRect=shadow.RegionRect=pose.RegionRect;
-                rim.Offset=shadow.Offset=pose.Offset;
-                scale=pose.Scale.X/Scale;
-            }
-            rim.Scale=Vector2.One*scale;
-            figure.SetShaderParameter("unit",scale);
-            figure.SetShaderParameter("source",direction);
-            figure.SetShaderParameter("intensity",intensity);
-            float reach=direction.X*(.44f+.61f*power);
-            shadow.Transform=new Transform2D(new(scale,0),new(scale*reach,scale*.17f),new(0,-6));
-            ((ShaderMaterial)shadow.Material).SetShaderParameter("strength",.91f*power);
+            Illuminate(pose,direction,intensity,power,.91f);
         }
     }
 }

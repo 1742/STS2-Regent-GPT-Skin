@@ -49,6 +49,8 @@ foreach($locale in 'eng','zhs'){
 Copy-Item "$root/assets/character/lord/rig/current/export/regent-study.*" "$project/gpt_regent"
 node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Effect sheets failed'}
+& $ExecutionPython -B "$PSScriptRoot/../vfx/defense/selected.py" "$project/gpt_regent"
+if($LASTEXITCODE){throw 'Defense sheets failed'}
 node "$PSScriptRoot/meteor.mjs" "$project/gpt_regent"
 if($LASTEXITCODE){throw 'Meteor export failed'}
 node "$PSScriptRoot/meteor.mjs" "$project/gpt_regent" --comet

@@ -1,0 +1,10 @@
+{
+  "id": "bulwark",
+  "version": "v002",
+  "selection": "A2 · 逆向斜列 · 暖光增强",
+  "renderer": "tools/vfx/bulwark/export.mjs",
+  "bank": "bulwark",
+  "fps": 60,
+  "sheets": 61,
+  "sha256": "1dfaafb39768cfd19bef1c00603f5e26bb7362f7f72ab200458106f78543c735"
+}

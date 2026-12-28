@@ -75,7 +75,28 @@
 
 ### 格挡、常驻与仆从
 
-- **格挡天球 v004** 按实际正数得盾分前后两层绘制。仅手动打出防御类牌并直接给自己正数格挡时翻掌，掌前环和天球约在 0.16 秒成形。被动、延迟、自动获得格挡时只播天球。完全格挡不触发受击。
+五张防御牌定稿见[双外观画廊](../../design/vfx/index.html#particle-wall)和[资产恢复说明](../development/assets.md#防御牌定稿)。其余六张继续使用天球。各牌保留原版结算。
+
+- **宇宙冷漠 v002「低头批阅」** 选定 30 帧 A 版。手动直接得盾时人物取纸写字，星象仪随手抬起，碎岩撞上护罩。笔尖跟随墨迹，腕部由笔尖反算。保留原版格挡及弃牌置顶。自动出牌不翻掌，关闭特效或缺资源时沿用通用路径。
+  - [分层导出](../../tools/vfx/cosmic/export.mjs)按 60 Hz 源时间轴每隔两帧采样，时长 1.85 秒。cosmic 存放 Astra C1 和 Lord 各 56 张人物、星象仪与纸笔合成图，dome 存放共用护罩后景、撞击前景各 50 张。[运行代码](../../src/GPTRegent/Writing.cs)按手动动作的时间组合三层，结束或打断时清理。
+  - 收笔后按各自待机时间继续。Astra C1 从 0 秒起，Lord 从 8.2 秒起。星象仪图集起点另加 8 秒。源帧 100 到 108 恢复人物贴图尺寸，见[原速与四分之一速对照](../../design/vfx/cosmic/v002/return.mp4)。
+  - [定稿素材与重建](../development/assets.md#防御牌定稿) · [双外观实录](../../design/vfx/index.html#cosmic)。重新剪辑时用 `node tools/vfx/cosmic/gallery.mjs ASTRA_RUN LORD_RUN` 读取两个隔离录制目录，按动作时间对齐，输出 1280 × 720、40 帧/秒的实机片段。
+- **所向无敌 v002「星翼环护」** 手动与自动打出都保持待机，直接得盾时由[翼腕和翼指](../../tools/vfx/invincible/mantle.mjs)先抬高再收拢。星云翼膜保留展开时的折角，收拢时鼓起，远翼先拢，近翼盖在上面。身前交叠护住腰腹，脸和星象仪留空。普通状态沿用第八轮定稿的 107 张贴图。
+  - 虚空形态下，[环翼](../../src/GPTRegent/Mantle.cs)和[常驻翼](../../src/GPTRegent/VoidWings.cs)按实时胸骨定位，共用同一展翼姿势。以每秒 60 帧、从 0 开始计，第 0–7 帧由常驻翼展开，第 8–12 帧接入环翼，第 13–45 帧共用原合翼，第 46–52 帧回到展翼，第 53–63 帧由常驻翼收回。两组过渡共 12 张，放在背层索引 64 加对应帧号处。翼膜始终只绘制一套，星点按剩余次数重新点亮。
+  - 用[双外观实录](../../design/vfx/index.html#invincible)检查手动、升级牌自动打出和虚空形态。可在[并排慢放](../../design/vfx/invincible/v002/pair-replay.mp4)中对照翼尖和星象仪。`motion.mjs` 仅用于离线研究合翼，使用旧待机立绘。
+
+- **倒映 v001「碎镜留影」** 选定第二轮 E。直接获得正数格挡时翻掌立镜，自动打出只立镜。九片镜面从人物受光视口采样同一帧，最上方镜片保留面部。镜子位于星象仪后方。倒映生效时按原版 `ReflectPower` 的条件检查格挡量、攻击属性和来源。挡下有来源的攻击时散镜，按攻击者实际位置绘制回光。实际反伤、次数和持续回合由原版结算。
+  - 反弹使用[星尘](../../src/GPTRegent/Dust.cs)的金色四芒星、拖尾和命中星芒。从镜面闪光处出发，以攻击者受击时的 `VfxSpawnPosition` 为终点，沿三次贝塞尔曲线上抛再落下。飞行 0.205 秒，随游戏速度缩放。原版即时反伤，数字先于落点出现。
+  - [实时绘制](../../src/GPTRegent/ReflectEffect.cs)不另打包人物贴图。隔离测试用 `./tools/vfx/particle-wall/test-build.ps1 -Reflect`，目录 `reflect-star`，设置 `GPT_REGENT_GUARD=1` 和 `GPT_REGENT_REFLECT=1`。
+
+- **铸墙 v002「逆向斜列」暖光增强版** 用户选定整齐的 A2 斜列和[暖光增强画法](../../tools/vfx/bulwark/painted.mjs)。八刃从掌前向敌阵延伸，远端逐片变矮，保留硬边晶面和深色描边，暖光集中在刃口、根部和移动的高光点。剑墙在人物与星象仪后方。人物受光跟随翻掌，0.208 秒最亮，0.42 至 0.84 秒渐退。普通版和升级版直接给自己正数格挡时替换天球，自动打出不翻掌，缺资源回退天球。铸造和君王之剑独立结算。
+  - [游戏导出](../../tools/vfx/bulwark/export.mjs)按 60 Hz 生成 61 张非空贴图。用 `./tools/vfx/particle-wall/test-build.ps1 -Bulwark` 构建隔离包，测试目录 `bulwark-warm`，设置 `GPT_REGENT_GUARD=1` 和 `GPT_REGENT_BULWARK=1`。
+
+- **粒子墙 v001「棱晶重壁」** 用户选定第一轮 B。菱形厚晶块拼合，中心星芒亮起后向外解体。不加入第二轮的流光与回收。只在粒子墙直接给使用者正数格挡时替换天球。沿用翻掌条件，自动打出只播墙。耗星先触发群星之子时，用墙接替已出现的天球。缺少专属资源时仍用天球。实机将晶墙两层一起向人物面朝方向移 28 个预览单位，按背光、晶块、人物和掌前星环的顺序绘制。
+  - **人物受光 v002，已定稿**。参考 [Claude 研究笔记](../development/claude.md)中的同步骨骼副本、迎光轮廓和投影方法。复用[人物受光代码](../../src/GPTRegent/MeteorLight.cs)，补齐两套翻掌手指，按颜色通道限制浅色区域增亮。晶墙从 0.042 秒开始照亮人物，0.18 秒星芒最亮，0.32 至 0.605 秒渐退。只跟随翻掌，打断动作时隐藏。自动得盾不额外打光。
+  - 游戏[导出](../../tools/vfx/particle-wall/export.mjs)固定使用 B，前后层按 60 Hz 裁边。人物受光和星象仪位置以实机为准。隔离测试用 `./tools/vfx/particle-wall/test-build.ps1`，以 0.2.82 工坊包的本地副本为底，使用 `particle-b` 测试目录和 `GPT_REGENT_GUARD=1`。
+
+- **格挡天球 v004** 按实际正数得盾分前后两层绘制。仅手动打出带翻掌动作的防御牌并直接给自己正数格挡时翻掌，掌前环和天球约在 0.16 秒成形。除上述专属效果的触发条件外，被动、延迟、自动获得格挡时只播天球。完全格挡不触发受击。
 - **虚空形态 v001** 普通能力用原展翼帧。首次开启及形态内施法用无翼人物帧和独立星翼，重复施放复用翼层。深紫星云、翼缘尘点和两侧星尘保持缓动。免费次数由内向外点亮，每次从外向内熄灭一对，最多四对。用尽后收窄、变暗，保留星空。化龙时随人淡出，死亡隐藏。升级游戏后复核 `VoidFormPower.Amount`、`cardsPlayedThisTurn` 和原版特效节点。
   - [常驻翼根](../../src/GPTRegent/VoidWings.cs)在角色更新后读取当前上背位置，跟随一半躯干倾角。Astra C1 与躯干着色器共用混合后的髋位移和躯干角。现行 Lord 按显示层使用 Spine 胸骨、实时 Actor 胸骨或动作帧的胸骨采样。改动逐帧动作或裁段后运行 `node tools/game/wing-sockets.mjs` 更新 [WingTracks.g.cs](../../src/GPTRegent/WingTracks.g.cs)。翻掌按实际显示帧取样，形态内能力沿用 power 轨道。
   - 隔离副本设置 `GPT_REGENT_VOID=1`，分别用 `GPT_REGENT_OUTFIT=alternate` 和 `lord` 跑 Smoke。检查各自的 `wings.csv` 和日志中六项 wing travel。保留截图时可用 `node tools/game/wing-review.mjs <Astra记录目录> <Lord记录目录>` 对齐实机片段。
@@ -105,7 +126,7 @@ node tools/vfx/preview.mjs --still
 node tools/vfx/preview.mjs strike dragon-breath lunar
 ```
 
-[统一复剪工具](../../tools/vfx/preview.mjs) 还支持 `guard hammer starlight lance rift pulse radiate supermassive void`。不写效果名时处理全部十二类。加 `--still` 只输出采样图。独立场景用下表的命令，产物统一进入 `build/vfx/`。请将合成片留在制作目录，画廊使用下述游戏实录。
+[统一复剪工具](../../tools/vfx/preview.mjs) 还支持 `guard hammer starlight lance rift pulse radiate supermassive void`。不写效果名时处理全部十二类。加 `--still` 只输出采样图。独立场景用下表的命令，产物统一进入 `build/vfx/`。画廊使用下述游戏实录。
 
 | 场景 | 独立复剪入口 |
 |---|---|
@@ -126,6 +147,10 @@ node tools/vfx/preview.mjs strike dragon-breath lunar
 本机离线重建覆盖两套白龙迫降施法帧、陨石系列和上述特效。1,544 张透明贴图、10 份索引及 42 个预览文件与清理前逐字节一致。[清理记录与输出摘要](../../backups/production/vfx-20261228/README.md)保存在本机。本次没有重新录制战斗。
 
 ## 双外观画廊复录
+
+画廊共 29 项，每套外观 42 段实录。35 段来自常规录制，另有 7 段专属防御演示，独立存放在各牌版本下。
+
+所向无敌按[防御牌复测步骤](../development/game.md#本机版-0283)单独录制。运行 `node tools/vfx/invincible/gallery.mjs $astraRun $lordRun`，传入两场含 game.log、motions.csv 和原始帧的目录。工具核对触发顺序与格挡数值，再以得盾首帧对齐，每段保留得盾前 22 帧，共 100 帧。生成六段原速实录、并排原速与半速回放，以及普通状态分帧和动图。
 
 使用同版本的测试 DLL 和普通包 PCK，指定独立游戏副本。下面的命令以 Astra 为例。Lord 改用 `lord`，两个流程依次运行。每场记下脚本打印的目录，按下表传给编码工具。
 
@@ -151,7 +176,7 @@ node tools/vfx/gallery.mjs astra $main $meteor $comet $bombard
 | $comet | GPT_REGENT_COMET_ONLY=1 | comet/near、comet/far |
 | $bombard | GPT_REGENT_BOMBARD_ONLY=1 | bombard/manual、bombard/turn |
 
-[编码工具](../../tools/vfx/gallery.mjs)按 clips.csv 切片，后传入的同名片段优先。星翼可用 `GPT_REGENT_WINGS_ONLY=1` 补录。核验每套 35 段后，将 `build/vfx/gallery/` 中对应的文件按相对路径同步到 `design/vfx/`。轰击的自动段保留标记结束前最多 103 帧，跳过等待回合的空档。
+[编码工具](../../tools/vfx/gallery.mjs)按 clips.csv 切片，后传入的同名片段优先。星翼可用 `GPT_REGENT_WINGS_ONLY=1` 补录。核验每套 35 段常规录制后，将 `build/vfx/gallery/` 中对应的文件按相对路径同步到 `design/vfx/`。轰击的自动段保留标记结束前最多 103 帧，跳过等待回合的空档。
 
 ## 参考与验收
 

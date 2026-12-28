@@ -26,7 +26,7 @@ internal sealed partial class Motions
             return (bones.Transform*(chest+new Vector2(p[0]-284,p[1]-751)),angle);
         }
 #endif
-        if(current!=null){
+        if(current!=null&&current!="writing"){
             // Use the displayed index, including the accelerated guard ramp.
             var samples=WingTrack(current=="powerBody"?"power":current,SkinSettings.Alternate);
             int i=action.GetMeta("frame").AsInt32()*3;
@@ -84,6 +84,8 @@ internal sealed partial class BattleEffects
         private float clock,cast=10,charge,from,transition=1;
         private int remaining=-1;
         private bool first,pending;
+        private float markings=1;
+        internal bool Active=>pending||owner.GetPower<VoidFormPower>()!=null;
         internal VoidWings(Creature owner,Node2D layer,Node2D body){
             Prepare();
             this.owner=owner;
@@ -111,7 +113,7 @@ internal sealed partial class BattleEffects
             hidden=null;
         }
         private static float Smooth(float a,float b,float t)=>Mathf.SmoothStep(a,b,t);
-        internal void Step(float dt,float rate,Motions motions){
+        internal void Step(float dt,float rate,Motions motions,int mantleTick){
             var power=owner.GetPower<VoidFormPower>();
             clock+=dt;cast+=dt*rate;
             if(power!=null)pending=false;
@@ -134,11 +136,15 @@ internal sealed partial class BattleEffects
             }
             transition=Math.Min(1,transition+dt*rate/(remaining>from?.54f:.34f));
             charge=Mathf.Lerp(from,Math.Min(4,n),Smooth(0,1,transition));
-            if(first&&cast<.22f){node.Hide();return;}
+            if(mantleTick<0&&first&&cast<.22f){node.Hide();return;}
             float lit=Math.Min(1,charge);
             float spread=Smooth(.23f,.72f,cast)*(1-Smooth(1.01f,1.69f,cast));
             string key;float u;
-            if(first&&cast<1.70f){key="enter";u=(cast-.22f)/1.48f;}
+            // Meet the folded sequence at full extension. Only the charge
+            // markings crossfade. The two membranes never overlap.
+            if(mantleTick>=0)spread=Smooth(0,7,mantleTick)*(1-Smooth(53,63,mantleTick));
+            markings=mantleTick<0?1:1-spread;
+            if(mantleTick<0&&first&&cast<1.70f){key="enter";u=(cast-.22f)/1.48f;}
             else if(spread>0&&lit>=1){key="open1";u=spread;}
             else if(spread>0){
                 // Spend the last charge during a cast without snapping the
@@ -153,13 +159,13 @@ internal sealed partial class BattleEffects
             // Let the tips yield to the torso without swinging the full span.
             node.Rotation=pitch*.5f;
             // Both dragon transformations already fade the ground shadow.
-            node.Modulate=new Color(1,1,1,shadow.Modulate.A);
+            node.Modulate=new Color(1,1,1,mantleTick is >=8 and <=52?0:shadow.Modulate.A);
             node.Show();node.QueueRedraw();
         }
         private void Draw(){
             if(frame==null)return;
             node.DrawTextureRectRegion(frame.Sheet,new Rect2(-625,-368.75f,1250,675),frame.Region);
-            float night=first?Smooth(.59f,1.06f,cast):1,lit=Math.Min(1,charge);
+            float night=markings*(first?Smooth(.59f,1.06f,cast):1),lit=Math.Min(1,charge);
             if(night<=0)return;
             for(int side=0;side<2;side++){
                 int start=8*side;

@@ -69,7 +69,8 @@ internal sealed partial class BattleEffects
             """};
         readonly BattleEffects host;
         readonly Node2D back,front;
-        readonly Sprite2D rim;
+        readonly Sprite2D? rim;
+        readonly bool reflected;
         readonly Vector2 p,a,b;
         static readonly Vector2 Guide=new(600,-80);
         Vector2 end=Guide;
@@ -83,16 +84,29 @@ internal sealed partial class BattleEffects
         float age;
         static float Rand()=>Random.Shared.NextSingle();
         static Vector2 Jitter(float w,float h)=>new((Rand()-.5f)*w,(Rand()-.5f)*h);
-        Dust(BattleEffects host,int lane,int tint,int number){
+        internal static void ReturnFromMirror(BattleEffects host,Vector2 origin,Vector2 target){
+            host.playing.Add(new Dust(host,0,0,0,(origin,target)));
+        }
+        Dust(BattleEffects host,int lane,int tint,int number,(Vector2 Origin,Vector2 Target)? reflection=null){
             this.host=host;this.number=number;
-            (int x,int y,int ax,int ay,int bx,int by)=lane switch{
-                0=>(244,299,329,75,-134,111),1=>(212,405,110,244,-215,106),
-                2=>(227,355,431,506,-224,287),3=>(266,261,479,167,-190,462),
-                _=>(236,435,342,494,-148,211)};
-            p=new Vector2(x-320,y-488)+Jitter(37,41);
-            a=new Vector2(ax-320,ay-488)+Jitter(110,85);
-            age=number==1?-.09f:0;
-            b=new Vector2(end.X+bx,by-488)+Jitter(110,100);
+            if(reflection is {} bounce){
+                // The attacking creature is already known. Leave the glass in a high
+                // arc and descend directly to the attacker without target jitter.
+                reflected=aimed=true;
+                p=bounce.Origin;end=bounce.Target;
+                float height=Math.Clamp(p.DistanceTo(end)*.41f,74,172);
+                a=p.Lerp(end,.25f)+Vector2.Up*height;
+                b=p.Lerp(end,.74f)+Vector2.Up*height*.92f;
+            }else{
+                (int x,int y,int ax,int ay,int bx,int by)=lane switch{
+                    0=>(244,299,329,75,-134,111),1=>(212,405,110,244,-215,106),
+                    2=>(227,355,431,506,-224,287),3=>(266,261,479,167,-190,462),
+                    _=>(236,435,342,494,-148,211)};
+                p=new Vector2(x-320,y-488)+Jitter(37,41);
+                a=new Vector2(ax-320,ay-488)+Jitter(110,85);
+                age=number==1?-.09f:0;
+                b=new Vector2(end.X+bx,by-488)+Jitter(110,100);
+            }
             (face,side,edge)=tint switch{
                 0 or 2=>(new Color("ffd475"),new Color("bf764d"),new Color("fff3b6")),
                 3=>(Lilac,new Color("8565ae"),new Color("f9eaff")),
@@ -105,7 +119,7 @@ internal sealed partial class BattleEffects
             }
             ShowBars(true);
             back=Add(host.back,new Node2D{Name="DustTrail"});back.Draw+=Trail;
-            rim=Add(host.front,new Sprite2D{Centered=false,RegionEnabled=true,Material=new ShaderMaterial{Shader=Edge}});
+            if(!reflected)rim=Add(host.front,new Sprite2D{Centered=false,RegionEnabled=true,Material=new ShaderMaterial{Shader=Edge}});
             front=Add(host.front,new Node2D{Name="DustImpact",ZIndex=1});front.Draw+=Impact;
         }
         public override bool Step(float delta){
@@ -117,9 +131,11 @@ internal sealed partial class BattleEffects
                 age=Math.Min(.12f,age+dt*(1-.9f*Ramp(age,.085f,.12f)));
             }else age+=dt;
             if(age<0)return true;
-            if(!launched){launched=true;Trace($"dust launch {number}");}
-            if(previous<Flight&&age>=Flight)Trace($"dust contact {number}");
-            if(age>Flight+.36f){Trace($"dust cleanup {number}");return false;}
+            if(!launched){launched=true;Trace(reflected?"reflect star launch":$"dust launch {number}");}
+            if(previous<Flight&&age>=Flight)Trace(reflected?"reflect star contact":$"dust contact {number}");
+            if(age>Flight+.36f){Trace(reflected?"reflect star cleanup":$"dust cleanup {number}");return false;}
+            back.QueueRedraw();front.QueueRedraw();
+            if(rim==null)return true;
             var pose=host.motions.StrikePose;
             // The live rig has no frozen silhouette to use for the rim.
             Light=pose==null?.45f*(1-Ramp(age,.026f,.155f)):0;
@@ -129,9 +145,10 @@ internal sealed partial class BattleEffects
                 rim.Scale=pose.Scale/Scale;rim.Modulate=face*(.44f*(1-Ramp(age,.026f,.155f)));
                 rim.Modulate=new Color(rim.Modulate,1);
             }
-            back.QueueRedraw();front.QueueRedraw();return true;
+            return true;
         }
-        Vector2 Point(float t)=>p.BezierInterpolate(a,b,Guide,t)+(end-Guide)*Mathf.SmoothStep(Progress(.12f),1,t);
+        Vector2 Point(float t)=>reflected?p.BezierInterpolate(a,b,end,t):
+            p.BezierInterpolate(a,b,Guide,t)+(end-Guide)*Mathf.SmoothStep(Progress(.12f),1,t);
         Vector2 Dir(float t)=>(Point(t+.001f)-Point(t-.001f)).Normalized();
         static float Progress(float t){float f=Ramp(t,0,Flight);return f*(.46f+.54f*f);}
         static void Glow(Node2D n,Vector2 at,Vector2 r,Color c,float alpha)=>

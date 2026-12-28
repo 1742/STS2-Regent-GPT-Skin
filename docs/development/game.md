@@ -4,7 +4,39 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
-## 本机版 0.2.82
+## 本机版 0.2.83
+
+2026-12-28 已将五张防御牌的定稿安装到本机 Steam 游戏目录。只替换了 `mods/GPTRegent/` 下的 GPTRegent.pck、GPTRegent.dll 和 GPTRegent.json。安装后四包共 20 个文件与[构建清单](../../build/defense-083/SHA256SUMS.txt)逐一核对一致，尚未启动本机游戏。工坊保留 0.2.82。
+
+回退到 0.2.82 时先退出游戏，从[安装前备份](../../backups/installations/before-083-defense/)按相对路径恢复上述三个文件，再按备份内的 SHA256SUMS.txt 核对四包。校验清单留在备份目录。
+
+[四包 ZIP](../../build/defense-083/GPTRegent-0.2.83.zip)从已核对摘要的 0.2.82 工坊四包生成。运行 `./tools/vfx/defense/package.ps1` 恢复定稿，按 BC7 和 Zstd 压缩、编译正式人物 DLL、回读 PCK 和 ZIP。输出目录 `build/defense-083` 应为空缺，重建前先保留已有候选。构建脚本只生成本地文件，不会自动安装或上传。
+
+| 项目 | 0.2.82 | 0.2.83 | 增加 |
+| --- | ---: | ---: | ---: |
+| ZIP 字节 | 244,120,238 | 261,376,105 | 17,255,867 |
+| 解压字节 | 252,763,160 | 270,104,480 | 17,341,320 |
+
+20 个文件仅人物包 DLL、PCK、JSON 变化。四组素材在 PCK 内的索引与压缩块分别为粒子墙 3,945,855、铸墙 4,464,261、所向无敌 5,267,766、宇宙冷漠 3,642,862 字节（两套人物 2,409,197，共用护罩及碎岩 1,233,665）。倒映由代码生成。测试入口未编入候选 DLL。
+
+隔离复测使用离线档 40004。宇宙冷漠可用 `./tools/vfx/particle-wall/test-build.ps1 -Cosmic` 与测试目录 `cosmic-writing`，设置 `GPT_REGENT_GUARD=1` 和 `GPT_REGENT_COSMIC=1`。A 版两套均通过手动得盾测试，格挡增加 6，弃牌放回抽牌堆顶，收笔后恢复待机及星象仪。Astra 录制于 142357，Lord 录制于 142422，见[归档](../../backups/production/cosmic-30-20261228/README.md)。
+
+所向无敌双外观复录使用 0.2.83 的 PCK 和同一套角色资源编译的测试 DLL。仅测试 DLL 包含 `CombatTest`。隔离目录为 `.godot/game-build/invincible-083-gallery/GPTRegent`，启动脚本结束后恢复隔离副本原文件。用单独的 PowerShell 会话执行下列命令。固定 40 帧录制按游戏帧号写入时间，避免受抓图耗时影响。
+
+```powershell
+$env:GPT_REGENT_GUARD='1'
+$env:GPT_REGENT_GUARD_CAPTURE='1'
+$env:GPT_REGENT_INVINCIBLE='1'
+$env:GPT_REGENT_INVINCIBLE_VOID='1'
+foreach($skin in 'alternate','lord'){
+    $env:GPT_REGENT_OUTFIT=$skin
+    ./tools/game/smoke.ps1 -Game (Resolve-Path build/grip-live/game) -TestFolder invincible-083-gallery
+}
+```
+
+手动得盾 10，升级牌自动触发后累计 23。虚空形态剩余次数从 2 降为 1，合翼前后持续检查环翼背层与常驻翼是否恰好显示一套，结束后检查星象仪、常驻翼和临时节点清理。见[录制与校验记录](../../backups/production/invincible-live-20261228/README.md)和[收翼半速对照](../../design/vfx/invincible/v002/void-return.mp4)。正式 DLL 编译通过，ZIP 全部 20 个文件已回读校验。
+
+## 工坊版 0.2.82
 
 2026-12-28 本机安装和[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)更新已完成。[Steam 回执](../../build/workshop-082-vfx/steam-confirmation.log)为 ManifestID 884958349828129556。英、简中标题与简介保持不变，四包 252,763,160 字节。只更新人物包的 DLL、PCK、JSON 和卡面包的 PCK、JSON。界面和文本包保留原版本。安装后复核 20 个文件，未启动游戏。
 

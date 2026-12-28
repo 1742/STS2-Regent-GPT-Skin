@@ -1832,8 +1832,109 @@ internal static class CombatTest
                     void Check(string stage,int count,int amount){
                         GD.Print($"[test] guard {stage} events={Count("guard")} matched={Count("matched block sprite")} block={hero.Block}");
                         if(Count("guard")!=count||Count("matched block sprite")!=count||hero.Block!=amount||
-                           layer.FindChild("GuardFront",true,false)!=null||layer.FindChild("GuardBack",true,false)!=null)
+                           layer.FindChild("GuardFront",true,false)!=null||layer.FindChild("GuardBack",true,false)!=null||
+                           layer.FindChild("ParticleWallFront",true,false)!=null||layer.FindChild("ParticleWallBack",true,false)!=null||
+                           layer.FindChild("ReflectGlass",true,false)!=null||layer.FindChild("ReflectRay",true,false)!=null||
+                           layer.FindChild("BulwarkFront",true,false)!=null||layer.FindChild("WallFigure",true,false)!=null)
                             throw new Exception("Guard mismatch "+stage);
+                    }
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_COSMIC")=="1"){
+                        var top=combat.CreateCard<Finesse>(player);
+                        await CardPileCmd.AddGeneratedCardToCombat(top,PileType.Discard,player);
+                        await Add<CosmicIndifference>();await Play<CosmicIndifference>();
+                        Check("cosmic",1,6);
+                        foreach(var name in new[]{"WritingFront","WritingRear"})
+                            if(action.GetNodeOrNull<Sprite2D>(name) is {} fx && (fx.Visible||fx.Texture!=null))
+                                throw new Exception("Writing FX not cleared "+name);
+                        if(Count("play writing CosmicIndifference")!=1||Count("play guard CosmicIndifference")!=0||
+                           !orb.Visible||action.Visible||player.PlayerCombatState!.DrawPile.Cards.First()!=top)
+                            throw new Exception("Cosmic Indifference writing or draw pile");
+                        GD.Print("[test] cosmic restored orrery and placed Finesse on top");
+                        NHoverTipSet.shouldBlockHoverTips=false;
+                        return;
+                    }
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_INVINCIBLE")=="1"){
+                        void CheckWings(){
+                            if(Count("play guard IAmInvincible")!=0||!orb.Visible||action.Visible||
+                               layer.FindChild("MantleBack",true,false)!=null||layer.FindChild("MantleFront",true,false)!=null)
+                                throw new Exception("IAmInvincible motion or cleanup");
+                        }
+                        await Add<IAmInvincible>();await Play<IAmInvincible>();
+                        Check("invincible",1,10);CheckWings();
+                        await Add<IAmInvincible>();
+                        var auto=hand.Cards.OfType<IAmInvincible>().Single();
+                        CardCmd.Upgrade(auto);
+                        await CardPileCmd.Add(auto,PileType.Draw,CardPilePosition.Top);
+                        await auto.AfterAutoPostPlayPhaseEntered(new ThrowingPlayerChoiceContext(),player);
+                        await Wait(2.1);Check("invincible automatic",2,23);CheckWings();
+                        if(Count("mantle manual")!=1||Count("mantle automatic")!=1)
+                            throw new Exception("IAmInvincible dispatch");
+                        if(System.Environment.GetEnvironmentVariable("GPT_REGENT_INVINCIBLE_VOID")=="1"){
+                            await PlayerCmd.GainEnergy(5,player);
+                            int startRound=combat.RoundNumber;
+                            await Add<VoidForm>();await Play<VoidForm>();
+                            var persistent=layer.GetNode<Node2D>("VoidWings");
+                            for(int i=0;i<180&&(combat.RoundNumber==startRound||!persistent.Visible);i++)await Wait(.1);
+                            await Wait(1.6);
+                            int left=persistent.GetMeta("remaining").AsInt32();
+                            if(left!=2)throw new Exception("Void Form not ready");
+                            await Add<IAmInvincible>();await Play<IAmInvincible>();CheckWings();
+                            if(Count("mantle manual")!=2||!persistent.Visible||persistent.Modulate.A<.99f||
+                               persistent.GetMeta("remaining").AsInt32()!=left-1)
+                                throw new Exception("Void Form did not resume after mantle");
+                            GD.Print("[test] mantle restored Void Form 2 -> 1");
+                        }
+                        NHoverTipSet.shouldBlockHoverTips=false;
+                        return;
+                    }
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_REFLECT")=="1"){
+                        await PlayerCmd.GainStars(6,player);
+                        var source=combat.HittableEnemies.First();
+                        int hpBefore=hero.CurrentHp,enemyBefore=source.CurrentHp;
+                        await Add<Reflect>();await Play<Reflect>();Check("reflect",1,15);
+                        if(Count("reflect E")!=1||Count("reflect return")!=0||!hero.HasPower<ReflectPower>())
+                            throw new Exception("Reflect cast");
+                        await Damage(6);await Wait(.83);Check("reflected full",1,9);
+                        if(Count("reflect return")!=1||Count("hurt")!=0||hero.CurrentHp!=hpBefore||source.CurrentHp!=enemyBefore-6)
+                            throw new Exception("Reflect full block");
+                        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(),hero,2,ValueProp.Unpowered,source);
+                        await Wait(.6);Check("unpowered",1,7);
+                        if(Count("reflect return")!=1||source.CurrentHp!=enemyBefore-6)throw new Exception("False reflect");
+                        await Damage(10);await Wait(1.2);Check("reflected partial",1,0);
+                        if(Count("reflect return")!=2||hero.CurrentHp!=hpBefore-3||source.CurrentHp!=enemyBefore-13)
+                            throw new Exception("Reflect partial block");
+                        await Add<Reflect>();CardCmd.Upgrade(hand.Cards.OfType<Reflect>().First());
+                        await Play<Reflect>();Check("reflect plus",2,20);
+                        await Damage(2);await Damage(3);await Wait(.8);Check("reflect twice",2,15);
+                        if(Count("reflect return")!=4||source.CurrentHp!=enemyBefore-18||Count("play guard Reflect")!=2)
+                            throw new Exception("Reflect consecutive");
+                        await PowerCmd.Remove<ReflectPower>(hero);await Damage(2);await Wait(.65);
+                        Check("after reflect",2,13);
+                        if(Count("reflect return")!=4||Count("reflect star launch")!=4||Count("reflect star contact")!=4||
+                           Count("reflect star cleanup")!=4||layer.FindChild("DustTrail",true,false)!=null||
+                           layer.FindChild("DustImpact",true,false)!=null)throw new Exception("Reflected star lifecycle");
+                        NHoverTipSet.shouldBlockHoverTips=false;
+                        return;
+                    }
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_BULWARK")=="1"){
+                        await PlayerCmd.SetEnergy(6,player);
+                        for(int n=1;n<=2;n++){
+                            await Add<Bulwark>();
+                            if(n==2)CardCmd.Upgrade(hand.Cards.OfType<Bulwark>().First());
+                            await Play<Bulwark>();
+                            Check("bulwark "+n,n,n==1?12:27);
+                            int expectedDamage=n==1?20:33;
+                            if(Count("bulwark A2")!=n||Count("play guard Bulwark")!=n||
+                               hand.Cards.OfType<SovereignBlade>().Single().DynamicVars.Damage.IntValue!=expectedDamage||
+                               Count($"blade forge damage={expectedDamage} count={n}")==0)
+                                throw new Exception("Bulwark dispatch or forge "+n);
+                        }
+                        await PlayerCmd.GainStars(2,player);
+                        await Add<ParticleWall>();await Play<ParticleWall>();Check("particle after bulwark",3,36);
+                        await Play<DefendRegent>();Check("basic after walls",4,41);
+                        if(Count("particle wall B")!=1||Count("bulwark A2")!=2)throw new Exception("Guard dispatch");
+                        NHoverTipSet.shouldBlockHoverTips=false;
+                        return;
                     }
                     await PlayerCmd.GainStars(10,player);
                     await Play<DefendRegent>();Check("basic",1,5);
@@ -1863,6 +1964,15 @@ internal static class CombatTest
                     if(!poses.SequenceEqual(new[]{"play guard DefendRegent","play guard GatherLight","play power ChildOfTheStars",
                         "play attack GuidingStar","play guard CloakOfStars","play dispatch MinionSacrifice","play guard Glitterstream"}))
                         throw new Exception("Unexpected guard actions "+string.Join(", ",poses));
+                    await PlayerCmd.GainStars(4,player);
+                    await Add<ParticleWall>();
+                    for(int n=1;n<=2;n++){
+                        await Play<ParticleWall>();
+                        // 9 direct plus 2 per star spent from Child of the Stars.
+                        Check("particle wall "+n,9+2*n,10+13*n);
+                        if(Count("particle wall B")!=n||Count("play guard ParticleWall")!=n||
+                           !hand.Cards.OfType<ParticleWall>().Any())throw new Exception("Particle wall dispatch or return");
+                    }
                     NHoverTipSet.shouldBlockHoverTips=false;
                     return;
                 }
@@ -2249,6 +2359,8 @@ internal static class CombatTest
             float Axis(string bone,string axis)=>skeleton.Call("find_bone",bone).AsGodotObject().Call("get_world_"+axis).AsSingle();
             bool captureFrames=System.Environment.GetEnvironmentVariable("GPT_REGENT_NO_JPG")!="1";
             var cadence=new List<ulong>();
+            bool guardCapture=guardTest&&System.Environment.GetEnvironmentVariable("GPT_REGENT_GUARD_CAPTURE")=="1";
+            int foldedFrames=0;
             var run=Exercise();
             string previousClip="";
             while(!run.IsCompleted){
@@ -2256,7 +2368,14 @@ internal static class CombatTest
                 cadence.Add(Time.GetTicksUsec());
                 double t=(Time.GetTicksMsec()-start)/1000.0;
                 if(t>(gallery?220:80))throw new Exception("Timed out");
-                if(!gallery && t<frame/40.0)continue;
+                if(guardCapture)t=frame/40.0;
+                else if(!gallery && t<frame/40.0)continue;
+                if(guardTest && layer.GetNodeOrNull<Node2D>("VoidWings") is {Visible:true} persistent &&
+                   layer.FindChild("MantleBack",true,false) is Sprite2D rear){
+                    if(rear.Visible==(persistent.Modulate.A>0))
+                        throw new Exception("Overlapping or missing Void Form wings at "+frame);
+                    if(rear.Visible)foldedFrames++;
+                }
                 var death=layer.GetNodeOrNull<Sprite2D>("Death");
                 string clip="idle";int index=-1;
 #if C1_LOCAL
@@ -2276,6 +2395,14 @@ internal static class CombatTest
                         throw new Exception("Live idle missing on return");}
                 else if(action.Visible){
                     clip=action.GetMeta("clip").AsString();index=action.GetMeta("frame").AsInt32();
+                    if(guardTest && clip=="writing" && index is >=12 and <=84 &&
+                       Godot.FileAccess.FileExists("res://gpt_regent/dome.tsv")){
+                        foreach(var name in new[]{"WritingFront","WritingRear"}){
+                            var fx=action.GetNode<Sprite2D>(name);
+                            if(!fx.IsVisibleInTree()||fx.Texture==null||fx.ShowBehindParent!=(name=="WritingRear"))
+                                throw new Exception("Missing or misplaced "+name+" at "+index);
+                        }
+                    }
                     if(clip is "strike" or "skill"){
                         if(action.GetMeta("orbit_actor").AsInt32()!=(clip=="strike"?69:80))
                             throw new Exception("Wrong real-time actor for "+clip);
@@ -2284,6 +2411,21 @@ internal static class CombatTest
                     shown.Add(clip=="strike"?"attack":clip);
                 }
                 else if(state.Call("get_num_tracks").AsInt32()>2 && state.Call("get_current",2).AsGodotObject()!=null)clip="hurt";
+#if LORD_PACKED
+                if(guardTest && clip=="guard" && index>=3){
+                    var instrument=SkinSettings.Alternate?action:orb;
+                    if(!instrument.IsVisibleInTree()||instrument.Texture==null)
+                        throw new Exception("Missing guard orrery at "+index);
+                    if(!SkinSettings.Alternate && !orb.RegionEnabled){
+                        var size=orb.Texture.GetSize();
+                        if((orb.Offset+size*.5f).Length()>.1f||size.X*orb.Scale.X>123)
+                            throw new Exception("Guard orrery origin or size at "+index);
+                    }
+                    if((layer.FindChild("ParticleWallFront",true,false)??layer.FindChild("BulwarkFront",true,false)??
+                       layer.FindChild("ReflectGlass",true,false)) is CanvasItem wall &&
+                       !instrument.IsGreaterThan(wall))throw new Exception("Wall covers orrery at "+index);
+                }
+#endif
                 float expectedTime=previousClip switch {
                     "guard"=>10.08f,"power" or "powerBody"=>10.78f,
                     "command"=>9.74f,"dispatch"=>9.40f,"sweep"=>9.46f,_=>0
@@ -2306,6 +2448,16 @@ internal static class CombatTest
                     var drift=wingLayer.Visible?wingLayer.Position.DistanceTo(chest):0;
                     rigLog.WriteLine(FormattableString.Invariant($"{frame},{t:F4},{clip},{pos.X},{pos.Y},{pos.Z},{pos.W},{step.X},{step.Y},{step.Z},{step.W},{chest.X},{chest.Y},{drift}"));
                     if(drift>.01f||step.Y>.01f||!pos.IsFinite())throw new Exception($"Disconnected Lord rig {frame} {step} {drift}");
+                }
+#endif
+#if LORD_PACKED
+                if(guardTest && clip=="idle" && previousClip=="writing" && BattleEffects.SplitWriting){
+                    float writingPhase=Motions.Duration("writing")+(SkinSettings.Alternate?0:8.2f);
+                    float phase=orb.GetMeta("frame").AsInt32()/20f;
+                    if(!orb.Visible||action.Visible||!combatArt.Visible||Math.Abs(phase-writingPhase)>.10f||
+                       (!SkinSettings.Alternate&&Math.Abs(combatArt.GetMeta("lord_clock").AsSingle()-writingPhase)>.10f))
+                        throw new Exception($"Writing handoff at {phase}, expected {writingPhase}");
+                    GD.Print($"[test] writing returned to idle at {phase}, orb {orb.Position}");
                 }
 #endif
                 if(clip=="idle" && expectedTime>0 && action.GetMeta("frame").AsInt32()>=Motions.Duration(previousClip)*50-6){
@@ -2333,6 +2485,11 @@ internal static class CombatTest
                 frame++;
             }
             await run;
+            if(guardTest && System.Environment.GetEnvironmentVariable("GPT_REGENT_INVINCIBLE_VOID")=="1" &&
+               System.Environment.GetEnvironmentVariable("GPT_REGENT_INVINCIBLE")=="1"){
+                if(foldedFrames==0)throw new Exception("Missing Void Form fold");
+                GD.Print("[test] exclusive mantle frames ",foldedFrames);
+            }
             if(voidTest){
                 foreach(var name in new[]{"idle","powerBody","guard","strike","skill","hurt"}){
                     var size=wingBounds.GetValueOrDefault(name).Size;

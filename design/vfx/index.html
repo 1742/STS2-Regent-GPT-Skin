@@ -36,7 +36,7 @@ header small{color:var(--muted);font-size:13px}
 </style>
 <header>
   <h1><span>✧</span> 储君 · 战斗特效</h1>
-  <div><small>双外观　·　24 项实机演示</small><a href="../../docs/vfx/README.md">制作手册</a><a href="../../docs/vfx/mapping.md">逐卡映射</a></div>
+  <div><small>双外观　·　29 项实录　·　每套 42 段</small><a href="../../docs/vfx/README.md">制作手册</a><a href="../../docs/vfx/mapping.md">逐卡映射</a></div>
 </header>
 <main>
   <nav aria-label="特效列表"></nav>
@@ -52,7 +52,7 @@ header small{color:var(--muted);font-size:13px}
       <a id="file">打开原片</a>
     </div>
     <p id="msg" role="alert"></p>
-    <p>离线实录 · 1280 × 720 · 40 帧/秒　切换外观可对照同一招式。录制时调高了敌人生命和出牌资源，方便连续演示。</p>
+    <p id="capture"></p>
   </section>
 </main>
 <script>
@@ -62,7 +62,12 @@ const entries=[
 ["strike", "v021", "单颗陨石", "陨星、碰撞轨迹　·　沿椭圆轨道下压，结晶分层碎裂。录制时由打击触发。", ["near", "far"]],
 ["comet", "v004", "彗星 · 长夜贯星", "蓝白反光扫过晶核，命中后光丝和星屑沿轨道缓慢散去。", ["near", "far"]],
 ["bombard", "v006", "轰击 · 天降重炮", "左上方直线冲击，右侧岩板向外低飞后碎裂。自动出牌片段从回合开始的攻击前切入。", ["manual", "turn"]],
-["guard", "v004", "格挡天球", "角色实际获得格挡时触发。检查天球前后层与角色的遮挡。", ["guard"]],
+["guard", "v004", "格挡天球", "基础防御等六张牌沿用通用天球。被动得盾不重复翻掌。", ["guard"]],
+["particle-wall", "v001", "粒子墙", "棱晶重壁 · 翻掌立起厚晶块，青光映在衣袖上，星象仪始终在晶墙前。", ["preview"]],
+["bulwark", "v002", "铸墙", "逆向斜列 · 晶刃沿地面依次升起，暖光扫过刃口。", ["preview"]],
+["reflect", "v001", "倒映", "碎镜留影 · 九片镜面映出施法动作。格挡攻击后，四芒星沿弧线飞向攻击者。", ["preview"]],
+["invincible", "v002", "所向无敌", "星翼环护 · 翼膜弯曲，交叠护住腰腹。虚空形态下从常驻翼展开，环护后顺势收回。", ["preview","automatic","void"]],
+["cosmic", "v002", "宇宙冷漠", "低头批阅 · 碎岩撞上护罩，她取纸写下星图，收笔后星象仪回到掌心。", ["preview"]],
 ["meteor-shower", "v002", "区域落星", "流星雨", ["preview"]],
 ["starlight", "v004", "星光连射", "明耀打击、太阳打击、引导之星、如此甚好、天穹之力", ["single", "triple", "quad"]],
 ["rift", "v001", "空间裂隙", "光子切割、伽马爆破", ["near", "far"]],
@@ -83,7 +88,7 @@ const entries=[
 ["minion", "v001", "仆从白星", "仆从打击、仆从俯冲", ["star"]]
 ];
 const $=s=>document.querySelector(s), video=$('video'),speed=$('select');
-const labels={manual:'手动出牌',turn:'回合开始自动出牌',near:'近端',far:'远端',single:'单段',double:'双段',triple:'三段',quad:'四段',eight:'八段'};
+const labels={manual:'手动出牌',automatic:'升级牌自动打出',void:'虚空形态',turn:'回合开始自动出牌',near:'近端',far:'远端',single:'单段',double:'双段',triple:'三段',quad:'四段',eight:'八段'};
 function choice(parent,label,action){
   const b=document.createElement('button');
   b.textContent=label;
@@ -121,10 +126,13 @@ function review([key,version,title,description,files]){
   $('h2').textContent=title;
   const clear=['supermassive','pulse','radiate','rift','hammer','lance','starlight'].includes(key);
   $('#note').textContent=description+(clear?'　·　保留战场原亮度':'');
-  folder=['star-drop','strike','comet','bombard'].includes(key) ? key+'/'+version+'/' : '';
+  $('#capture').textContent='离线实机录像 · 1280 × 720 · 40 帧/秒　测试时调高了敌人生命和出牌资源。';
+  folder=['star-drop','strike','comet','bombard','particle-wall','bulwark','reflect','invincible','cosmic'].includes(key) ? key+'/'+version+'/' : '';
+  if(location.hash.slice(1)!==key)history.replaceState(null,'','#'+key);
   $('#options').replaceChildren();
   for(const variant of files){
-    const b=choice($('#options'),labels[variant]||'演示',()=>{
+    const label=key==='invincible'&&variant==='preview'?labels.manual:labels[variant];
+    const b=choice($('#options'),label||'演示',()=>{
       clip=folder ? variant : key+'/'+variant;
       loadClip();
     });
@@ -142,6 +150,7 @@ for(const entry of entries){
   small.textContent=entry[1];
   b.appendChild(small);
 }
-$('nav').children[1].click();
+const requested=entries.findIndex(e=>e[0]===location.hash.slice(1));
+$('nav').children[requested<0?6:requested].click();
 </script>
 </html>

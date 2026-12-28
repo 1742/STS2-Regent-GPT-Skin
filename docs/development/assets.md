@@ -4,6 +4,33 @@
 
 项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 决定。当前 0.2.76 的选版入口为 `catalog.json` 的 `current`。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
+## 防御牌定稿
+
+本轮定稿按效果和版本存放。四份 `export/frames.zip` 各自包含裁边 PNG 数据和对应的九列索引，共 481 张贴图和 5 份索引，摘要见同目录上一级的 `config.json`。正常构建由 [selected.py](../../tools/vfx/defense/selected.py) 校验和恢复，不依赖试画目录。倒映实时采样人物，只有选版配置和运行代码，没有离线贴图。
+
+| 定稿 | 制作输入 | 展示和验证 |
+| --- | --- | --- |
+| 粒子墙 B | [棱晶重壁](../../assets/vfx/particle-wall/v001/) · 89 张 | [双外观实录](../../design/vfx/index.html#particle-wall)，含人物光和星象仪修正 |
+| 铸墙 A2 | [逆向斜列](../../assets/vfx/bulwark/v002/) · 61 张 | [双外观实录](../../design/vfx/index.html#bulwark)，含升级版 |
+| 倒映 E | [选版](../../assets/vfx/reflect/v001/config.json) · [九片镜面](../../src/GPTRegent/ReflectEffect.cs) | [实录](../../design/vfx/index.html#reflect)，星尘沿弧线返回 |
+| 所向无敌第八轮 | [星翼环护 v002](../../assets/vfx/invincible/v002/) · 前后层 107 张，虚空形态过渡 12 张 | [双外观实录](../../design/vfx/index.html#invincible) · [并排慢放](../../design/vfx/invincible/v002/pair-replay.mp4) · [录制记录](../../backups/production/invincible-live-20261228/README.md) |
+| 宇宙冷漠 A 版 | [低头批阅 v002](../../assets/vfx/cosmic/v002/) · 人物 112 张，共用前后景 100 张 | [双外观实录](../../design/vfx/index.html#cosmic) · [收招慢放](../../design/vfx/cosmic/v002/return.mp4) |
+
+宇宙冷漠按 30 帧导出。人物层使用 [Astra C1 拆件与待机轨道](../../assets/vfx/cosmic/v002/source/astra-c1/)和 [Lord 0.2.81 骨架图集](../../assets/vfx/cosmic/v002/source/lord-081/)。[人物导出](../../tools/vfx/cosmic/current.mjs)可通过 GPT_PYTHON 指定含 OpenCV 和 NumPy 的 Python。前后景使用[护罩与碎岩绘制脚本](../../tools/vfx/cosmic/quiet.mjs)。原 C 版、落选试包和旧脚本见[整理记录](../../backups/production/cosmic-30-20261228/README.md)。
+
+复剪另需两套外观原有的动作和死亡补绘、星象仪工具以及本机 Spine、Canvas 依赖。以下命令从根目录重新绘制，再与选定档逐字节核对。输出目录与定稿分开。画廊不参与打包。
+
+```powershell
+$out=(New-Item -ItemType Directory -Force build/vfx/defense/check).FullName
+foreach($id in 'particle-wall','bulwark','invincible','cosmic'){
+    node "tools/vfx/$id/export.mjs" $out
+    if($LASTEXITCODE){ throw $id }
+}
+python -B tools/vfx/defense/selected.py $out --check
+```
+
+0.2.83 的构建步骤见[游戏接入](game.md#本机版-0283)。旧稿、试验脚本、旧隔离包与整理前的文档见[防御整理记录](../../backups/production/defense-20261228/README.md)。本轮单独保存资产摘要，保留项目原发布基线。
+
 ## 找到制作资产
 
 人物清单的 `character.current` 组保存 [Lord 与 Astra C 动作定稿](../../tools/orbits/README.md)。两套分别使用各自的 `rig/current` 和 `motions/orbits`。归档时同时保存本机素材与 [展示目录](../../design/character/current/)，Git 源码不能替代这两项。运行 `node tools/orbits/current.mjs --check` 可从原始输入重建并比对定稿。普通构建直接复制两套定稿骨架，将四份动作压缩数据嵌入 DLL。专属动作继续使用各自的 `battle` 组，Astra C 从 style-c 原图和 v041 模板重建。白龙俯冲的 26 张施法帧按发布版单独从 v043 生成，不依赖旧的 alternate-frames 缓存。

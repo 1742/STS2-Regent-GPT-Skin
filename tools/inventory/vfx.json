@@ -15,6 +15,8 @@
         "src/GPTRegent/CrushEffect.cs",
         "src/GPTRegent/DyingStarEffect.cs",
         "tools/vfx/shared/arena.mjs",
+        "tools/vfx/shared/export-wall.mjs",
+        "tools/vfx/shared/guard-paint.mjs",
         "tools/vfx/shared/legacy.mjs",
         "tools/vfx/preview.mjs",
         "tools/vfx/gallery.mjs"
@@ -178,6 +180,153 @@
         "design/vfx/bombard/v006/lord/turn.mp4"
       ],
       "notes": "轰击「天降重炮」。左上直线下冲，熔金长尾和低飞岩板。覆盖手动与回合开始自动出牌。"
+    },
+    {
+      "id": "vfx.cosmic.v002",
+      "build": [
+        "assets/vfx/cosmic/v002/config.json",
+        "assets/vfx/cosmic/v002/export/frames.zip"
+      ],
+      "source": [
+        "assets/vfx/cosmic/v002/source/astra-c1/*.png",
+        "assets/vfx/cosmic/v002/source/astra-c1/idle.json",
+        "assets/vfx/cosmic/v002/source/lord-081/regent-study.*"
+      ],
+      "tools": [
+        "tools/vfx/cosmic/*.mjs",
+        "tools/vfx/cosmic/astra-c1.py",
+        "tools/rig/c1-study/rig.py",
+        "tools/rig/c1-study/idle_tail.py",
+        "tools/rig/c1-study/actions.py",
+        "tools/rig/raster.mjs",
+        "tools/vfx/orrery-orb.mjs",
+        "tools/vfx/shared/export-wall.mjs",
+        "tools/vfx/shared/guard-paint.mjs",
+        "tools/vfx/particle-wall/test-build.ps1",
+        "tools/vfx/defense/selected.py",
+        "tools/vfx/defense/package.ps1",
+        "tools/vfx/defense/package.py",
+        "tools/game/bake.gd",
+        "tools/game/storage.cjs",
+        "src/GPTRegent/Writing.cs",
+        "src/GPTRegent/BattleEffects.cs",
+        "src/GPTRegent/Motions.cs",
+        "src/GPTRegent/C1.cs",
+        "src/GPTRegent/LordRig.cs"
+      ],
+      "preview": [
+        "design/vfx/cosmic/v002/astra/preview.mp4",
+        "design/vfx/cosmic/v002/lord/preview.mp4",
+        "design/vfx/cosmic/v002/return.mp4"
+      ],
+      "notes": "低头批阅 30 帧 A 版。Astra C1 和 Lord 0.2.81 使用独立人物层，共用护罩与碎岩。收招接回各自的实时待机。"
+    },
+    {
+      "id": "vfx.invincible.v002",
+      "build": [
+        "assets/vfx/invincible/v002/config.json",
+        "assets/vfx/invincible/v002/export/frames.zip"
+      ],
+      "source": [],
+      "tools": [
+        "src/GPTRegent/Mantle.cs",
+        "src/GPTRegent/BattleEffects.cs",
+        "src/GPTRegent/Motions.cs",
+        "src/GPTRegent/VoidWings.cs",
+        "tools/rig/wings-v032.mjs",
+        "tools/vfx/shared/wings.js",
+        "tools/vfx/shared/export-wall.mjs",
+        "tools/vfx/shared/guard-paint.mjs",
+        "tools/vfx/invincible/*.mjs",
+        "tools/vfx/shared/idle.mjs",
+        "tools/vfx/particle-wall/test-build.ps1",
+        "tools/vfx/defense/selected.py",
+        "tools/vfx/defense/package.ps1",
+        "tools/vfx/defense/package.py"
+      ],
+      "preview": [
+        "design/vfx/invincible/v002/astra/preview.mp4",
+        "design/vfx/invincible/v002/astra/automatic.mp4",
+        "design/vfx/invincible/v002/astra/void.mp4",
+        "design/vfx/invincible/v002/lord/preview.mp4",
+        "design/vfx/invincible/v002/lord/automatic.mp4",
+        "design/vfx/invincible/v002/lord/void.mp4",
+        "design/vfx/invincible/v002/void-return.mp4",
+        "design/vfx/invincible/v002/pair-replay.mp4"
+      ],
+      "notes": "星翼环护。保留普通前后层 107 张，虚空形态增加 12 张展翼过渡。两套均实录手动、升级牌自动触发与虚空形态。"
+    },
+    {
+      "id": "vfx.reflect.v001",
+      "build": [],
+      "source": [
+        "assets/vfx/reflect/v001/config.json"
+      ],
+      "tools": [
+        "src/GPTRegent/ReflectEffect.cs",
+        "src/GPTRegent/Dust.cs",
+        "src/GPTRegent/BattleEffects.cs",
+        "src/GPTRegent/MeteorLight.cs",
+        "tools/vfx/particle-wall/test-build.ps1"
+      ],
+      "preview": [
+        "design/vfx/reflect/v001/astra/preview.mp4",
+        "design/vfx/reflect/v001/lord/preview.mp4"
+      ],
+      "notes": "碎镜留影。九片实时镜面，格挡攻击时四芒星沿弧线返回。"
+    },
+    {
+      "id": "vfx.bulwark.v002",
+      "build": [
+        "assets/vfx/bulwark/v002/config.json",
+        "assets/vfx/bulwark/v002/export/frames.zip"
+      ],
+      "source": [],
+      "tools": [
+        "src/GPTRegent/BattleEffects.cs",
+        "src/GPTRegent/MeteorLight.cs",
+        "tools/vfx/bulwark/forge.mjs",
+        "tools/vfx/bulwark/painted.mjs",
+        "tools/vfx/bulwark/rampart.mjs",
+        "tools/vfx/bulwark/export.mjs",
+        "tools/vfx/particle-wall/test-build.ps1",
+        "tools/vfx/defense/selected.py",
+        "tools/vfx/defense/package.ps1",
+        "tools/vfx/defense/package.py",
+        "tools/vfx/shared/export-wall.mjs",
+        "tools/vfx/shared/guard-paint.mjs"
+      ],
+      "preview": [
+        "design/vfx/bulwark/v002/astra/preview.mp4",
+        "design/vfx/bulwark/v002/lord/preview.mp4"
+      ],
+      "notes": "逆向斜列。整齐 A2 阵列和暖光增强。"
+    },
+    {
+      "id": "vfx.particle-wall.v001",
+      "build": [
+        "assets/vfx/particle-wall/v001/config.json",
+        "assets/vfx/particle-wall/v001/export/frames.zip"
+      ],
+      "source": [],
+      "tools": [
+        "src/GPTRegent/MeteorLight.cs",
+        "src/GPTRegent/BattleEffects.cs",
+        "src/GPTRegent/LordRig.cs",
+        "src/GPTRegent/Motions.cs",
+        "tools/vfx/particle-wall/wall.mjs",
+        "tools/vfx/particle-wall/export.mjs",
+        "tools/vfx/particle-wall/test-build.ps1",
+        "tools/vfx/defense/selected.py",
+        "tools/vfx/defense/package.ps1",
+        "tools/vfx/defense/package.py",
+        "tools/vfx/shared/export-wall.mjs"
+      ],
+      "preview": [
+        "design/vfx/particle-wall/v001/astra/preview.mp4",
+        "design/vfx/particle-wall/v001/lord/preview.mp4"
+      ],
+      "notes": "棱晶重壁。翻掌星象仪在晶墙前，青光照亮人物。"
     },
     {
       "id": "vfx.guard.v004",

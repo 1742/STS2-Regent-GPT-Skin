@@ -3,7 +3,7 @@ extends SceneTree
 
 const ROOT = "res://gpt_regent/"
 const EFFECTS = ["blade", "breath", "dot", "hammer", "lance", "landing", "lunar",
-    "mass", "meteor", "comet", "bombard", "pulse", "rain", "rift", "seven", "star", "alternate/caster"]
+    "mass", "meteor", "comet", "bombard", "particlewall", "bulwark", "invincible", "cosmic", "dome", "pulse", "rain", "rift", "seven", "star", "alternate/caster"]
 
 func bake(sheet: String, size: Vector2i) -> bool:
     var image = Image.new()
@@ -20,7 +20,7 @@ func bake(sheet: String, size: Vector2i) -> bool:
 
 func _initialize():
     var sources = PackedStringArray()
-    var preview = OS.get_cmdline_user_args().has("--comet")
+    var preview = EFFECTS.any(func(effect): return OS.get_cmdline_user_args().has("--" + effect))
     for effect in EFFECTS:
         if preview and not OS.get_cmdline_user_args().has("--" + effect): continue
         var index: String = effect + ".tsv"

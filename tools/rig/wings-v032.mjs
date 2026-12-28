@@ -24,22 +24,22 @@ function rim(near,fan,settle){
  }};
 }
 wing.rim=rim;
-export function wing(g,x,y,side,arm,fan,settle,alpha,light,sky=null){
+export function wing(g,x,y,side,arm,fan,settle,alpha,light,sky=null,pose=null){
  if(alpha<=0)return;
  const near=side<0;
  g.save();g.translate(x,y);g.scale(near?-1:.91,near?1:.94);
  g.globalAlpha=alpha*(near?1:.85);
- const root=[0,12],{base,ends,edge}=rim(near,fan,settle);
- const elbow=lerp([49,38],[138,-74],arm);
- const wrist=add(lerp([76,-69],[281,-246],arm),0,settle*13+(near?0:-9)*arm);
- const tip=add(wrist,20+15*fan,-47-12*fan);
- const bend=[[466,-170],[410,-85],[322,-42],[220,-8]].map(([a,b],i)=>
+ const root=[0,12],{base,ends,edge}=pose??rim(near,fan,settle);
+ const elbow=pose?.elbow??lerp([49,38],[138,-74],arm);
+ const wrist=pose?.wrist??add(lerp([76,-69],[281,-246],arm),0,settle*13+(near?0:-9)*arm);
+ const tip=pose?.tip??add(wrist,20+15*fan,-47-12*fan);
+ const bend=pose?.bend??[[466,-170],[410,-85],[322,-42],[220,-8]].map(([a,b],i)=>
   lerp(add(wrist,33-i*13,65+i*9),[a,b+settle*16],fan));
  const ridge=add(wrist,42*fan,-6*fan);
  const fill=(color,draw)=>{g.beginPath();draw();g.closePath();g.fillStyle=color;g.fill()};
  function web(){
   g.beginPath();g.moveTo(...root);g.lineTo(...elbow);g.quadraticCurveTo(...add(wrist,-36,7),...wrist);
-  g.quadraticCurveTo(...ridge,...bend[0]);g.quadraticCurveTo(...add(bend[0],49*fan,56),...ends[0]);
+  g.quadraticCurveTo(...ridge,...bend[0]);g.quadraticCurveTo(...(pose?.outer??add(bend[0],49*fan,56)),...ends[0]);
   for(let i=0;i<4;i++)g.quadraticCurveTo(...edge(i),...(ends[i+1]??base));
   g.closePath();
  }
@@ -47,7 +47,7 @@ export function wing(g,x,y,side,arm,fan,settle,alpha,light,sky=null){
  const grad=g.createLinearGradient(...wrist,...ends[2]);
  grad.addColorStop(0,'#b79ccddd');grad.addColorStop(.29,'#75628edb');
  grad.addColorStop(.71,'#443750d2');grad.addColorStop(1,'#987cadb9');
- g.fillStyle=grad;g.fillRect(-20,-400,660,730);
+ g.fillStyle=grad;g.fillRect(-20,-400,660,pose?860:730);
  for(let i=0;i<4;i++){
   const end=ends[i],next=ends[i+1]??base;
   fill('#221e3e55',()=>{g.moveTo(...wrist);g.lineTo(...bend[i]);g.lineTo(...end);
@@ -86,8 +86,14 @@ export function wing(g,x,y,side,arm,fan,settle,alpha,light,sky=null){
  for(let i=3;i>0;i--)spar(wrist,bend[i],ends[i],10-i,false);
  spar(wrist,bend[0],ends[0],18,true);
  spar(root,elbow,add(wrist,5,-7),18,true);
- spar(add(elbow,-7,4),lerp(elbow,wrist,.64),tip,14,true);
- spar(add(wrist,-6,6),add(wrist,21,-24),tip,12,true);
+ if(pose){
+  // The thumb turns inward independently of the forearm on a closing beat.
+  spar(add(elbow,-7,4),lerp(elbow,wrist,.64),wrist,14,true);
+  spar(add(wrist,0,6),add(lerp(wrist,tip,.43),5,-6),tip,13,true);
+ }else{
+  spar(add(elbow,-7,4),lerp(elbow,wrist,.64),tip,14,true);
+  spar(add(wrist,-6,6),add(wrist,21,-24),tip,12,true);
+ }
  const gem=add(wrist,1,3);
  g.fillStyle='#473449';star(g,...gem,13);
  g.fillStyle=light>.4?'#fff6cd':'#f1c983';star(g,...gem,8);

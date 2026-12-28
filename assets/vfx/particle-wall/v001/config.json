@@ -1,0 +1,10 @@
+{
+  "id": "particle-wall",
+  "version": "v001",
+  "selection": "B · 棱晶重壁",
+  "renderer": "tools/vfx/particle-wall/export.mjs",
+  "bank": "particlewall",
+  "fps": 60,
+  "sheets": 89,
+  "sha256": "668f49eb089e8f89d8090cc7ec5f8fd9a981308d8db9c5d44f2b360335e0c894"
+}

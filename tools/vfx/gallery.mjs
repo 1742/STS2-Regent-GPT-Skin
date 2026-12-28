@@ -25,6 +25,8 @@ for(const run of runs){
 const expected=new Map();
 for(const path of JSON.parse(readFileSync('tools/inventory/vfx.json','utf8')).groups.flatMap(g=>g.preview||[])){
   const rel=path.replace(/^design\/vfx\//,'');
+  // Dedicated guard captures and rendered poses do not use the gallery run markers.
+  if(/^(particle-wall|bulwark|reflect|invincible|cosmic)\//.test(rel))continue;
   const [folder,file]=('/'+rel).split('/'+outfit+'/');
   if(!file?.endsWith('.mp4'))continue;
   const prefix=folder ? folder.slice(1).replace(/\/v\d+$/,'/') : '';

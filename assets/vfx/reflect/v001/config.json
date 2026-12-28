@@ -1,0 +1,8 @@
+{
+  "id": "reflect",
+  "version": "v001",
+  "selection": "E · 碎镜留影 · 星尘弧线",
+  "renderer": "src/GPTRegent/ReflectEffect.cs",
+  "facets": 9,
+  "returnEffect": "src/GPTRegent/Dust.cs"
+}

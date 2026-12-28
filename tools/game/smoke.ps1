@@ -26,7 +26,7 @@ try{
  $env:GPT_REGENT_CAPTURE=$cap
  $launch=@('--force-steam=off','--clientId=40004','--windowed','--resolution','1280x720','--audio-driver','Dummy','--log-file',('"'+$cap+'\game.log"'))
  if($env:GPT_REGENT_BUBBLE -eq '1'){$launch+='--fixed-fps','60'}
- if($env:GPT_REGENT_GALLERY -eq '1'){$launch+='--fixed-fps','40'}
+ if($env:GPT_REGENT_GALLERY -eq '1' -or $env:GPT_REGENT_GUARD_CAPTURE -eq '1'){$launch+='--fixed-fps','40'}
  $proc=Start-Process -FilePath "$Game/SlayTheSpire2.exe" -WorkingDirectory $Game -WindowStyle Hidden -ArgumentList $launch -PassThru
  $timeout=if($env:GPT_REGENT_SHRINK -eq '1' -or $env:GPT_REGENT_ART -eq '1'){300000}else{140000}
  if($env:GPT_REGENT_GALLERY -eq '1'){$timeout=420000}

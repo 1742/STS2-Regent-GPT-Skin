@@ -123,13 +123,14 @@ internal sealed partial class Motions {
             int index=slots[slot];
             display[index]=parts[(index,name)];
         }
-        void Draw(){
-            DrawMeshes(Node.GetCanvasItem());
+        void Draw()=>DrawFigure(Node);
+        internal void DrawFigure(Node2D target){
+            DrawMeshes(target.GetCanvasItem());
             if(guard>0){
                 var hand=world[joints["far_hand"]];
-                Node.DrawSetTransformMatrix(new Transform2D(Screen(hand.X),-Screen(hand.Y),Screen(hand.Origin)));
-                Node.DrawTexture(images["hand"+Mathf.RoundToInt(guard*24)],new Vector2(-85,-200));
-                Node.DrawSetTransformMatrix(Transform2D.Identity);
+                target.DrawSetTransformMatrix(new Transform2D(Screen(hand.X),-Screen(hand.Y),Screen(hand.Origin)));
+                target.DrawTexture(images["hand"+Mathf.RoundToInt(guard*24)],new Vector2(-85,-200));
+                target.DrawSetTransformMatrix(Transform2D.Identity);
             }
         }
         internal void DrawMeshes(Rid rid){
@@ -221,6 +222,12 @@ internal sealed partial class Motions {
         }
         static readonly string[] open=["lock","bodice","near_upper","near_sleeve","near_cuff"];
 
+        internal void ResumeWritingIdle(float phase){
+            time=phase;
+            last="";
+            Array.Clear(offset);
+            Array.Clear(history);
+        }
         internal void Step(float dt,bool hurt,float rate,float dying=-1){
             bool dead=dying>=0;
             if(dead!=(death>=0))Node.Material=dead?dissolve:Skin.Detail;
@@ -332,8 +339,10 @@ internal sealed partial class Motions {
                 float k=Ease(t,.015f,.30f)*(1-Ease(t,.72f,1.16f));
                 orb.Position=palm.Lerp(wrist+new Vector2(91,-32)*.41f,k)+new Vector2(19,-18)*(.41f*MathF.Sin(MathF.PI*k));
                 orb.RegionEnabled=false;orb.Texture=images["guard"+Math.Min(36,Mathf.RoundToInt(t*30))];
-                orb.Offset=new Vector2(-84,-84);
-                orb.Scale=Vector2.One*.41f*(1+.78f*Ease(t,.08f,.39f)*(1-Ease(t,.69f,1.15f)));
+                // Guard uses the full-resolution orbit render. Idle is baked at 168 px.
+                var size=orb.Texture.GetSize();
+                orb.Offset=-size*.5f;
+                orb.Scale=Vector2.One*(168f/size.X)*.41f*(1+.78f*Ease(t,.08f,.39f)*(1-Ease(t,.69f,1.15f)));
             }else if(mode=="death"){
                 float k=Ease(t,.26f,.79f);
                 orb.Position=palm.Lerp(new Vector2(177-32*Ease(t,.48f,2.78f),-612-121*Ease(t,.4f,2.63f)-18*Ease(t,2.63f,4f))*.41f,k);

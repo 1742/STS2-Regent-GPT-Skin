@@ -1,0 +1,10 @@
+{
+  "id": "invincible",
+  "version": "v002",
+  "selection": "第八轮 · 星翼环护，虚空形态共用展翼姿势",
+  "renderer": "tools/vfx/invincible/export.mjs",
+  "bank": "invincible",
+  "fps": 60,
+  "sheets": 119,
+  "sha256": "a30b07a1c54766f875d05d520bcd295d56dc7d51f11b7a6f4545637d0e904d5e"
+}
