@@ -4,6 +4,8 @@
 
 Astra 穿紫白礼装，Lord 穿黑白原装。两套共用动作节奏、掌心星象仪、白龙形态和游戏逻辑，拆件与补画按各自衣形制作。演示页可以直接在本机打开，左侧是 Lord，右侧是 Astra。
 
+虚空 Lord 按 [v005 双长剑同姿转绘任务书](../phase-02-void-lord.md) 重新探索。保留 [v004 四姿八稿](../../design/character/void-lord/v004/index.html)与[选稿交接](void-lord-v004.md)作为对照。D2 仍是旧双剑时序试拍用稿，正式包继续使用现有两套人物。
+
 ## 0.2.81 人物演示
 
 默认片源在 [081](../../design/character/081/)。战斗与商店由 [CharacterGallery.cs](../../tools/game/CharacterGallery.cs) 在游戏的独立视口中按每秒 30 帧录制。两套外观各自运行待机与动作，按相同时间发出指令。展翼时拉远镜头，攻击、施法、受击、翻掌与死亡各自留出动作空间。实机区单独展示离线档 40004 的原始游戏画面。历史片源 `current/` 对应 Astra C，`astra/` 对应 0.2.67。
