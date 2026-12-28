@@ -16,8 +16,18 @@ internal sealed class Counters
     private readonly Font font;
     private float time;
 
+    internal static void Refresh(Node parent,bool active){
+        foreach(var root in parent.GetChildren().OfType<NEnergyCounter>()){
+            if(active&&root.SceneFilePath.EndsWith("/regent_energy_counter.tscn",StringComparison.Ordinal))Attach(root);
+            else if(!active&&root.GetNodeOrNull<Node>("GPTCounters") is {} old){
+                root.RemoveChild(old);
+                old.QueueFree();
+            }
+        }
+    }
+
     internal static void Attach(NEnergyCounter root){
-        if(!SkinSettings.Enabled(SkinSettings.Hud) || !GodotObject.IsInstanceValid(root)||!root.IsInsideTree()||root.HasNode("GPTCounters"))return;
+        if(!GPTRegent.AppearanceOwner.Active() || !SkinSettings.Enabled(SkinSettings.Hud) || !GodotObject.IsInstanceValid(root)||!root.IsInsideTree()||root.HasNode("GPTCounters"))return;
         try{
             if(atlas==null){
                 using var stream=typeof(Counters).Assembly.GetManifestResourceStream("GPTRegent.Counters.png")!;
@@ -42,6 +52,10 @@ internal sealed class Counters
             root.GetNode<CanvasItem>("EnergyVfxFront"),star.GetNode<CanvasItem>("Icon"),energy,stars};
         layer.Position=root.Size/2;
         // Move the native hit areas with the art, leaving the game's slide tween intact.
+        var pivot=root.PivotOffset;
+        var scale=root.Scale;
+        var starPos=star.Position;
+        var shown=art.Where(item=>item.Visible).ToArray();
         root.PivotOffset=layer.Position;
         root.Scale=Vector2.One*1.22f;
         var container=root.GetParent<Control>();
@@ -53,7 +67,19 @@ internal sealed class Counters
         // Leave both native controls, count interpolation, hover tips and combat signals alive.
         star.Position+=layer.Position+StarCenter*Unit-star.GetTransform()*(star.Size/2);
         // RefreshLabel resets the stock layer tint whenever combat state changes.
+        var moved=star.Position;
         foreach(var item in art)item.Hide();
+        layer.TreeExiting+=()=>{
+            if(GodotObject.IsInstanceValid(container)&&container.HasMeta("gpt_counter_offset")){
+                container.Position-=new Vector2(20*Unit,0);
+                container.RemoveMeta("gpt_counter_offset");
+            }
+            if(!GodotObject.IsInstanceValid(root)||root.IsQueuedForDeletion())return;
+            if(root.Scale==Vector2.One*1.22f)root.Scale=scale;
+            if(root.PivotOffset==layer.Position)root.PivotOffset=pivot;
+            if(GodotObject.IsInstanceValid(star)&&star.Position==moved)star.Position=starPos;
+            foreach(var item in shown)if(GodotObject.IsInstanceValid(item))item.Show();
+        };
         layer.Draw+=Draw;
         var tree=root.GetTree();
         void Tick(){

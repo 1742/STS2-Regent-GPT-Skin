@@ -125,6 +125,7 @@ internal static class HoverFace
         var bubble=new Bubble("RegentHover",40);
         var face=bubble.Face;
         hero.AddChild(face);
+        hero.Visuals.TreeExiting+=()=>{if(GodotObject.IsInstanceValid(face))face.QueueFree();};
         bool showingHero=false;
         void Tick()
         {

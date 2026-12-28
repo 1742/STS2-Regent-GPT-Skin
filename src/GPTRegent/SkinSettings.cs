@@ -12,7 +12,9 @@ internal static partial class SkinSettings
     internal static bool CoopEnabled=>Read(CoopExecution,false);
     internal const string Never="never", ByCard="byCard", Eclipse="eclipse", Daybreak="daybreak";
     internal const int MaxDamageThreshold=500;
-    internal static bool Alternate=>Enabled("alternateOutfit");
+    // Transient solo combat override. Never serialize it into either outfit preference.
+    internal static bool? LocalLook {get;set;}
+    internal static bool Alternate=>LocalLook ?? (AppearanceOwner.Managed ? AppearanceSettings.Current.Outfit==Outfit.Astra : Enabled("alternateOutfit"));
     internal static string Animation {
         get=>Read(ExecutionMode,ByCard) switch {Never=>Never,Eclipse=>Eclipse,Daybreak=>Daybreak,_=>ByCard};
         set=>values[ExecutionMode]=value;

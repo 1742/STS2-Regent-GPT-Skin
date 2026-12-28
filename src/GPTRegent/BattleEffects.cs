@@ -24,7 +24,7 @@ internal sealed partial class BattleEffects
     private readonly Node2D layer,body,back,front;
     private readonly List<Animation> playing = new();
     private readonly Creature owner;
-    private readonly Motions motions;
+    private Motions motions;
 #if C1_LOCAL
     private Node2D Artwork=>motions.Artwork;
 #else
@@ -114,7 +114,10 @@ internal sealed partial class BattleEffects
             try{Landing.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping original landing ",e);}
             Active[actor.Entity]=new BattleEffects(actor.Entity,layer,body);
             Execution.WarmUp(actor.Entity,layer);
-            try{Blades.Load();}catch(Exception e){GD.PushError("[GPTRegent] keeping stock blades ",e);}
+            try{
+                Blades.Load();
+                if(AppearanceOwner.Managed)Blades.Restore(actor);
+            }catch(Exception e){GD.PushError("[GPTRegent] keeping stock blades ",e);}
         }
         catch(Exception e){ GD.PushError("[GPTRegent] FX unavailable ",e); throw; }
     }
@@ -129,6 +132,9 @@ internal sealed partial class BattleEffects
 #if LORD_LOCAL
         else motions.EnableLord(layer);
 #endif
+#endif
+#if WARDROBE
+        PrepareSecond();
 #endif
         try{if(effectsEnabled)wings=new VoidWings(owner,layer,body);}
         catch(Exception e){GD.PushError("[GPTRegent] keeping original Void Form ",e);}
@@ -243,7 +249,7 @@ internal sealed partial class BattleEffects
             history.Changed-=Changed;
             tree.NodeAdded-=Added;
             tree.ProcessFrame-=Update;
-            wings?.Hide();
+            wings?.Hide(AppearanceOwner.Managed && death==null);
             if(Active.GetValueOrDefault(owner)==this)Active.Remove(owner);
             foreach(var fx in playing)fx.Free();
             playing.Clear();

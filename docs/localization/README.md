@@ -47,7 +47,7 @@ Astra 与 Lord 共用 GPT 的称呼、选人介绍、事件台词和[先古之�
 
 ## 打包与核对
 
-[构建脚本](../../tools/game/build.ps1)复制两个语种的 `characters.json` 和 `ancients.json`。[PCK 打包脚本](../../tools/game/pack.gd)将它们写入 `res://GPTRegentText/localization/`。0.2.75 中仅文本包挂载这些表，[加载逻辑](../../src/GPTRegentText/Dialogue.cs) 在游戏通知界面刷新语言前合并已启用的 GPT 文本。每张表的两种语言应使用同一组键，角色各 16 项，先古之民各 34 条。对照[工程清单](../../tools/inventory/project.json)核实数量，并检查换行、标签配对和占位符。按[离线测试](../development/game.md#离线测试)切换语言，检查选人长文、设置项和事件文本，联机专用分支另行验收。
+[构建脚本](../../tools/game/build.ps1)复制两个语种的 `characters.json` 和 `ancients.json`。[PCK 打包脚本](../../tools/game/pack.gd)从 0.2.84 起将它们写入私有目录 `res://GPTRegentText/dialogue/`，避开游戏自动合并语言表的路径。[加载逻辑](../../src/GPTRegentText/Dialogue.cs) 缓存各语种的两张表，在读取现有键时检查当前人物，保留游戏共享表。升级时须同时替换文本 DLL 和 PCK。每张表的两种语言应使用同一组键，角色各 16 项，先古之民各 34 条。对照[工程清单](../../tools/inventory/project.json)核实数量，并检查换行、标签配对和占位符。按[离线测试](../development/game.md#离线测试)切换语言，检查选人长文、设置项和事件文本，联机专用分支另行验收。
 
 ## 开发版验证记录
 

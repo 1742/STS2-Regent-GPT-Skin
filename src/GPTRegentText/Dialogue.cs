@@ -15,16 +15,9 @@ public static class Dialogue
 {
     public static void Init()
     {
-        // Character skins can load another Regent table after the standalone
-        // pack. Resolve conflicts before UI listeners refresh their labels.
-        var notify = AccessTools.Method(typeof(LocManager), "TriggerLocaleChange");
-        if (notify == null) {
-            GD.PushWarning("[GPTRegentText] Using normal game localization order.");
-            return;
-        }
         var hooks = new Harmony("gpt.regent.text");
-        hooks.Patch(notify,
-            prefix: new HarmonyMethod(typeof(Dialogue), nameof(Apply)));
+        hooks.Patch(AccessTools.Method(typeof(LocTable), nameof(LocTable.GetRawText)),
+            postfix: new HarmonyMethod(typeof(Dialogue), nameof(Translate)) { priority = Priority.Last });
         hooks.Patch(AccessTools.Method(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter)),
             prefix: new HarmonyMethod(typeof(Dialogue), nameof(LayoutDescription)));
     }
@@ -40,7 +33,7 @@ public static class Dialogue
             restore();
             Restore.Remove(label);
         }
-        if (__0.IsRandom || __0.IsLocked || __0.Character is not Regent ||
+        if (!GPTRegent.AppearanceOwner.Active() || __0.IsRandom || __0.IsLocked || __0.Character is not Regent ||
             LocManager.Instance?.Language is not ("eng" or "zhs")) return;
 
         var minimum = label.CustomMinimumSize;
@@ -67,19 +60,25 @@ public static class Dialogue
         label.MouseFilter = Control.MouseFilterEnum.Stop;
     }
 
-    private static void Apply(LocManager __instance)
+    // Never merge into the shared table. A skin switch can reuse it without a locale reload.
+    private static readonly Dictionary<(string, string), Dictionary<string, string>> Tables = new();
+
+    private static void Translate(string ____name, string __0, ref string __result)
     {
-        var lang = __instance.Language;
+        if (____name is not ("characters" or "ancients")) return;
+        var lang = LocManager.Instance?.Language;
         if (lang is not ("eng" or "zhs")) return;
-        foreach (var name in new[] { "characters", "ancients" }) {
+        if (!Tables.TryGetValue((lang, ____name), out var entries)) {
             try {
-                var path = $"res://GPTRegentText/localization/{lang}/{name}.json";
-                var json = Godot.FileAccess.GetFileAsString(path);
-                var entries = JsonSerializer.Deserialize<Dictionary<string, string>>(json);
-                if (entries != null) __instance.GetTable(name).MergeWith(entries);
+                var path = $"res://GPTRegentText/dialogue/{lang}/{____name}.json";
+                entries = JsonSerializer.Deserialize<Dictionary<string, string>>(Godot.FileAccess.GetFileAsString(path)) ?? new();
             } catch (Exception e) {
-                GD.PushWarning($"[GPTRegentText] {lang}/{name}: {e.Message}");
+                GD.PushWarning($"[GPTRegentText] {lang}/{____name}: {e.Message}");
+                entries = new();
             }
+            Tables[(lang, ____name)] = entries;
         }
+        if (entries.TryGetValue(__0, out var value) && GPTRegent.AppearanceOwner.Active())
+            __result = value;
     }
 }

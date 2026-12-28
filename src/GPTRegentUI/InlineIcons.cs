@@ -35,7 +35,7 @@ internal static class InlineIcons
     // The factory already resolved the local character. Preserve its localized
     // text and tip ID by updating only the icon on the boxed HoverTip struct.
     private static void ReplaceEnergyTip(IHoverTip __result){
-        if(energyTipIcon is not null && __result is HoverTip tip && tip.Icon?.ResourcePath==EnergyIconHelper.GetPath("regent"))
+        if(GPTRegent.AppearanceOwner.Active() && energyTipIcon is not null && __result is HoverTip tip && tip.Icon?.ResourcePath==EnergyIconHelper.GetPath("regent"))
             AccessTools.PropertySetter(typeof(HoverTip),nameof(HoverTip.Icon)).Invoke(__result,new object[]{energyTipIcon});
     }
 
@@ -43,7 +43,7 @@ internal static class InlineIcons
         if(!__result.Contains(Stock,StringComparison.Ordinal))return;
         // The star sprite is shared across characters. Use the game's owner/pool
         // selection and change only image tags, preserving counts and formatting.
-        if(EnergyIconHelper.GetPrefix(__instance)!="regent")return;
+        if(EnergyIconHelper.GetPrefix(__instance)!="regent" || !GPTRegent.AppearanceOwner.Active())return;
         __result=__result.Replace("[img]"+Stock+"regent_energy_icon.png[/img]","[img]"+Energy+"[/img]")
             .Replace("[img]"+Stock+"star_icon.png[/img]","[img]"+Star+"[/img]");
     }

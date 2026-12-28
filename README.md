@@ -6,7 +6,33 @@
 
 [选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
-## 0.2.83 · 防御动作与特效，已安装到本机
+## 0.2.86 · 单人战斗悬浮换装
+
+[完整四包 ZIP](build/compat086/GPTRegent-0.2.86.zip) · [20 项校验](build/compat086/SHA256SUMS.txt) · [ZIP 校验](build/compat086/zip.sha256) · [构建、实测与回退](docs/development/game.md#本机版-0286)
+
+单人战斗时，把鼠标移到 GPT 储君身上，点击角色右上方的拼贴按钮。按钮显示即将换上的 Astra 或 Lord。动作没播完时会显示 WAIT，再点一次可以取消。选牌瞄准、暂停或处决时按钮隐藏，不占用 Alt 快捷键。
+
+选择只在本场生效。下一战仍按选人页或皮肤切换器的设置开场。切到哈基米或游戏默认后，GPT 的按钮随人物撤下。支持有、无切换器两种配置。动作贴图在打包时预处理，Lord 防御和能力附图按需读取。
+
+本机已安装 0.2.86，保留 [0.2.85 安装备份](backups/installations/before-086-wardrobe/)及[回退 ZIP](build/compat085/GPTRegent-0.2.85.zip)。工坊仍为 0.2.82。
+
+## 0.2.85 · 双外观局内切换
+
+[完整四包 ZIP](build/compat085/GPTRegent-0.2.85.zip) · [20 项校验](build/compat085/SHA256SUMS.txt) · [ZIP 校验](build/compat085/zip.sha256) · [构建与实测](docs/development/game.md#本机版-0285)
+
+启用 Skin Changer 后，在选人页或局内暂停菜单的角色外观中直接选择 Astra 或 Lord，原换装按钮隐藏。旧的 GPT 人物项对应 Astra。关闭切换器后恢复原换装按钮、淡场与独立偏好。卡图仍按切换器的分组选择。
+
+局内切换重新挂接战斗人物、星翼和环绕剑。切到哈基米或游戏默认时，撤回 GPT 的牌框、费用角标、计数器、牌堆和结束回合按钮。未增加新形态。2026-12-28 已安装本机，四包 20 个文件通过 SHA-256 核对。[安装前备份](backups/installations/before-085-compat/)保留 0.2.84。工坊仍为 0.2.82。
+
+## 0.2.84 · 皮肤切换器兼容
+
+[完整四包 ZIP](build/compat084/GPTRegent-0.2.84.zip) · [20 项校验](build/compat084/SHA256SUMS.txt) · [ZIP 校验](build/compat084/zip.sha256) · [复测记录](docs/development/game.md#本机版-0284)
+
+在皮肤切换器里选择 GPT 人物时，已启用的 GPT 文本与界面生效。切到哈基米、游戏默认或其他储君皮肤时，GPT 让出称呼、介绍、对白、牌框、费用角标、正文图标和战斗界面。卡图仍按切换器的分组选择。没有启用切换器时，两个扩展仍可独立使用。
+
+本版仅更新文本和界面扩展，人物与卡面沿用 0.2.83 四包中的文件。2026-12-28 已安装本机，20 个文件通过 SHA-256 校验。[安装前备份](backups/installations/before-084-compat/)保留 0.2.83。工坊仍为 0.2.82。
+
+## 0.2.83 · 防御动作与特效
 
 [完整四包 ZIP](build/defense-083/GPTRegent-0.2.83.zip) · [文件校验](build/defense-083/SHA256SUMS.txt) · [压缩包校验](build/defense-083/zip.sha256) · [双外观画廊](design/vfx/index.html#particle-wall) · [构建和复测](docs/development/game.md#本机版-0283)
 
@@ -218,9 +244,9 @@ Astra 和 Lord 的[商店立绘](docs/character/rooms.md#商店)缩放从 0.324 
 | [GPTRegentUI](src/GPTRegentUI/GPTRegentUI.json) | 牌框与角标、正文图标、能量和星辉、三个牌堆、结束回合按钮 |
 | [GPTRegentText](src/GPTRegentText/GPTRegentText.json) | 每种语言 16 项角色文本、34 条先古对白。简中和英文，历史线沿用原文 |
 
-使用皮肤切换器时，人物和卡图分开选。完整卡图要在储君、其他（misc）和先古（ancients）组选择「GPT 储君 · 卡面」。界面和文本通过游戏 Mod 列表单独启停，改完重启。想保留其他角色的称呼和对白时关闭 GPT 文本。没有切换器时建议同时只启用一套人物。
+使用皮肤切换器时，人物和卡图分开选。完整卡图要在储君、其他（misc）和先古（ancients）组选择「GPT 储君 · 卡面」。界面和文本通过游戏 Mod 列表单独启停，改完重启。从 0.2.84 起，切换储君人物时两个扩展自动跟随。没有切换器时建议同时只启用一套人物。
 
-**双立绘不需要 Skin Changer。** 使用切换器时，先选「GPT 储君 · 人物」，再用上方的「外观」切换 Astra / Lord。小人预览跟随换装，只播放待机。
+**双立绘不需要 Skin Changer。** 0.2.85 启用切换器时直接选择 Astra / Lord，关闭时使用选人页的「外观」按钮。小人预览跟随换装，只播放待机。
 
 RitsuLib 可选。「GPT 储君美化」管理悬停、特效和处决，「GPT 储君界面」管理牌框和战斗界面。[兼容性测试与构建](docs/development/game.md#四包测试版)
 

@@ -4,6 +4,32 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
+## 本机版 0.2.86
+
+在项目根目录运行 `./tools/game/build.ps1 -LocalWardrobe`。本机分支使用 [Theora、GPU 人物与特效缓存配置](../../tools/game/wardrobe/release.ps1)，不带 Smoke 或探针。保留 build/c1-local、build/lord-081 两套人物数据和 [0.2.85 回退包](../../build/compat085/GPTRegent-0.2.85.zip)。[打包脚本](../../tools/game/wardrobe/package.py)先校验回退 ZIP，只替换人物 DLL 和四份清单，最后回读全部 20 个文件。[完整四包](../../build/compat086/GPTRegent-0.2.86.zip)共 266,502,412 字节。
+
+[换装逻辑](../../src/GPTRegent/Wardrobe.cs)在单人战斗准备两套 Motions，共用角色、Spine 时钟、战斗监听和特效。攻击、防御、受击、活动特效或动作队列未结束时暂存点击，回到待机后交接星象仪和立绘。再次点击可撤销请求。本场选择随人物离场清除，不写入原生设置或切换器偏好。联机沿用原有方案。
+
+[预处理](../../tools/game/wardrobe/bake.py)调用本机 Godot，按原有步骤处理 14 张 Astra 贴图和 106 张 Lord 附图，逐张压缩并移除重复载荷。[纹理读取](../../src/GPTRegent/WardrobeAtlas.cs)复用三组同尺寸解压缓冲区，Lord 保留最近 12 个附图键。[隔离计时](../../build/wardrobe-perf/README.md)中首场两套动作准备由 2,451–2,471 ms 降至 330–405 ms。该计时仅覆盖动作构建，正式包不带计时日志。
+
+0.115.0 离线档 40004 使用正式四包分别从 [Skin Changer 1.0.48 的 Lord 选项](../../build/compat086/reverseRelease.log)及[关闭切换器的 Lord](../../build/compat086/reverseNative.log)开局。两轮各点击按钮 12 次，覆盖连切、取消、打击、防御、受击、剑圣、瞄准、商店与下一场。前者还切过哈基米 0.3.3、游戏默认及 GPT。两轮均未重现旧版抽牌时的三条句柄异常，根因仍未确认。前者进战前记录一次 Invalid Task ID，两轮退出时有引擎资源清理提示。实际长局和联机仍待验证。
+
+游戏退出后运行 `./tools/game/wardrobe/install.ps1` 安装，使用 `./tools/game/wardrobe/install.ps1 -Rollback` 回退。安装前先核对现有 0.2.85 和待安装 0.2.86，再保留[完整四包备份](../../backups/installations/before-086-wardrobe/)。本机安装与备份各 20 项校验通过。已在隔离目录回退至 .85 并重新安装 .86，两次均校验通过。未上传工坊。
+
+## 本机版 0.2.85
+
+[四包目录](../../build/compat085/content/)沿用 0.2.84 的卡面、文本、界面 PCK 与人物演出资源。四份清单统一为 0.2.85。在项目根目录运行[正式编译](../../build/compat085/compile.ps1)，用项目 Python 执行[打包脚本](../../build/compat085/package.py)时需使用空的 content 和 ZIP 输出位置。采用 0.2.83 的 Theora、GPU 角色与缓存参数，关闭 Smoke，使用 C1 和 Lord v081 的人物数据。人物 PCK 只增加 [regent.tscn](../../src/GPTRegent/regent.tscn)，274 项资源经读回核对。四包 ZIP 有 20 个文件，261,381,699 字节。
+
+[变体声明](../../src/GPTRegent/Variant.cs)用显式默认值让 Skin Changer 1.0.48 将 GPTRegent 映射为 Astra，GPTRegent::variant:1 映射为 Lord。不要将枚举值直接当成切换器下标。托管选择与原有 alternateOutfit 分开。战斗中只替换视觉节点时，根据当前玩家重新挂接人物和已有的剑，迁移虚空形态时更新骨骼跟随目标。界面扩展保留原贴图及按钮缓存，离开 GPT 时撤回自身修改，重绘现有手牌。
+
+[隔离验证](../../build/variant-lab/phase2/README.md)覆盖启用及关闭切换器、哈基米 0.3.3、游戏默认和两套衣装。正式包[复测日志](../../build/compat085/releaseBase.log)使用 0.115.0 和离线档 40004，测试探针独立于四包。Astra → Lord → 哈基米 → Astra → 游戏默认，继续并结束回合后检查[第二回合](../../build/compat085/releaseBase-next.png)，7 个检查点通过。引擎退出时仍有资源提示。真实联机和长时间运行待验证。[安装脚本](../../build/compat085/install.ps1)先核对并备份 0.2.84，再替换 7 个变更文件，本机和备份各 20 项校验通过。
+
+## 本机版 0.2.84
+
+[四包](../../build/compat084/content/)以 0.2.83 为基底，仅替换 GPTRegentText 的 DLL、PCK、清单及 GPTRegentUI 的 DLL、清单。两个扩展分别编入 [AppearanceOwner](../../src/GPTRegent/AppearanceOwner.cs)，按切换器的 regent 选择决定是否写入，不依赖人物 DLL。切换器返回空值时让出界面与文本。未启用切换器时沿用独立扩展行为。语言表只在取值时替换，选人介绍框先撤回自身的排版，再判断当前人物。卡图优先级由切换器管理。
+
+0.115.0 离线档 40004，Skin Changer 1.0.48 与哈基米 0.3.3。[旧版](../../build/compat084/before.log)选默认或哈基米仍显示白龙介绍。[新版](../../build/compat084/after.log)两轮切换均通过选人名称、介绍、先古对白、打击牌框、费用角标和正文图标检查。哈基米显示「哈基米」与「群星王座的继承人。」。战斗检查按 GPT 实际材质和纹理对象比对，其他皮肤可自行替换牌框。见[哈基米](../../build/compat084/hajimi.log)、[GPT](../../build/compat084/managed.log)和[关闭切换器](../../build/compat084/native.log)。真实联机未测。
+
 ## 本机版 0.2.83
 
 2026-12-28 已将五张防御牌的定稿安装到本机 Steam 游戏目录。只替换了 `mods/GPTRegent/` 下的 GPTRegent.pck、GPTRegent.dll 和 GPTRegent.json。安装后四包共 20 个文件与[构建清单](../../build/defense-083/SHA256SUMS.txt)逐一核对一致，尚未启动本机游戏。工坊保留 0.2.82。

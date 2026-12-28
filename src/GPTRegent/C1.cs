@@ -35,6 +35,14 @@ internal sealed partial class Motions {
     static Dictionary<string,Vector4> regions=>Bundle.Regions;
     static ImageTexture Part(string name){
         if(Bundle.Images.TryGetValue(name,out var tex))return tex;
+#if WARDROBE
+        if(WardrobeAtlas.Has("A"+name)){
+            tex=WardrobeAtlas.Texture("A"+name);
+            Bundle.Images.Add(name,tex);
+            Bundle.Png.Remove(name);
+            return tex;
+        }
+#endif
         using var im=new Image();
         if(im.LoadPngFromBuffer(Bundle.Png[name])!=Error.Ok)throw new IOException(name);
         im.Convert(Image.Format.Rgba8);

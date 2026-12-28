@@ -29,6 +29,22 @@ public static class Skin
         RoomSkin.Init(tree);
         tree.NodeAdded += node =>
         {
+            // Skin Changer replaces Visuals without creating a new NCreature.
+            if(node is NCreatureVisuals visual && AppearanceOwner.Managed)
+                Callable.From(()=>{
+                    if(!GodotObject.IsInstanceValid(visual)||!visual.IsInsideTree())return;
+                    for(Node? p=visual.GetParent();p!=null;p=p.GetParent())
+                        if(p is NCreature owner){
+                            if(owner.Visuals==visual&&owner.Entity?.Player?.Character is Regent){
+                                if(visual.SpineBody!=null)
+                                    foreach(var f in visual.FindChildren("*","",true,false).OfType<MegaCrit.Sts2.Core.Nodes.Vfx.Utilities.NSpineSpriteBoneFollower>()){
+                                        f.SetSpineSprite(visual.SpineBody,f.Get("_boneName").AsString());
+                                    }
+                                Attach(owner);
+                            }
+                            break;
+                        }
+                }).CallDeferred();
             if (node is NCreature creature && creature.Entity?.Player?.Character is Regent)
                 Callable.From(() => Attach(creature)).CallDeferred();
         };
@@ -140,6 +156,9 @@ public static class Skin
             {
                 BattleEffects.Attach(creature,layer,body);
                 HoverFace.Attach(creature);
+#if WARDROBE
+                Wardrobe.Attach(creature);
+#endif
             }
             else
             {

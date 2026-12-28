@@ -1,11 +1,12 @@
 {
   "version": "0.2.76",
-  "build_version": "0.2.78",
+  "build_version": "0.2.86",
   "groups": [
     {
       "id": "project.runtime",
       "build": [
         "src/GPTRegent/*.cs",
+        "src/GPTRegent/regent.tscn",
         "src/GPTRegentUI/*.cs",
         "src/GPTRegentUI/GPTRegentUI.csproj",
         "src/GPTRegentUI/GPTRegentUI.json",
@@ -21,6 +22,16 @@
       ],
       "tools": [
         "tools/game/build.ps1",
+        "tools/game/wardrobe/*.py",
+        "tools/game/wardrobe/*.ps1",
+        "tools/game/wardrobe/prepare.gd",
+        "build/c1-local/c1.bin",
+        "build/c1-local/rig.json.gz",
+        "build/lord-081/lord.bin",
+        "build/lord-081/rig.json.gz",
+        "build/compat085/GPTRegent-0.2.85.zip",
+        "build/compat085/SHA256SUMS.txt",
+        "build/compat085/zip.sha256",
         "tools/game/bundle.py",
         "tools/game/h264.py",
         "tools/game/ffmpeg/native.sh",

@@ -108,6 +108,11 @@ internal sealed partial class BattleEffects
                 __0=_=>null;
             }
         }
+        // Reattach the existing sword without issuing a new forge command.
+        internal static void Restore(NCreature actor){
+            foreach(var n in actor.GetTree().Root.FindChildren("*","",true,false).OfType<NSovereignBladeVfx>())
+                if(n.Card?.Owner?.Creature==actor.Entity)Forged(n);
+        }
         private static void Forged(NSovereignBladeVfx __instance){
             if(shader==null||__instance.Card?.Owner?.Creature is not {} who||
                 !Active.TryGetValue(who,out var host)||!host.effectsEnabled||!Live(host.layer)||host.death!=null)return;

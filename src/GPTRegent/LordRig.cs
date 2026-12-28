@@ -54,7 +54,7 @@ internal sealed partial class Motions {
         static readonly Dictionary<(int,string),int> parts=new();
         static readonly Dictionary<string,Texture2D> images=new();
 #if LORD_PACKED
-        internal static Texture2D Floor=>images["floor"];
+        internal static Texture2D Floor=>Frame("floor");
 #endif
         static readonly Color[] white=[Colors.White];
         static readonly string[] tail=["tail1","tail2","tail3","tail4","tail5","tail6","tail7","tail_tip"];
@@ -70,6 +70,7 @@ internal sealed partial class Motions {
             for(int i=0;i<data.joints.Length;i++)joints[data.joints[i]]=i;
             for(int i=0;i<data.slots.Length;i++)slots[data.slots[i]]=i;
             for(int i=0;i<data.meshes.Length;i++)parts[(data.meshes[i].slot,data.meshes[i].name)]=i;
+#if !WARDROBE
             while(true){
                 var key=System.Text.Encoding.UTF8.GetString(Read());
                 if(key.Length==0)break;
@@ -78,7 +79,23 @@ internal sealed partial class Motions {
                 im.Convert(Image.Format.Rgba8);im.FixAlphaEdges();im.GenerateMipmaps();
                 images[key]=ImageTexture.CreateFromImage(im);
             }
+#endif
         }
+
+#if WARDROBE
+        // Keep the atlas resident and upload a bounded window of transient frames.
+        private static readonly Queue<string> recent=new();
+        private static Texture2D Frame(string name){
+            if(images.TryGetValue(name,out var texture))return texture;
+            texture=WardrobeAtlas.Texture("L"+name);
+            if(recent.Count==12)images.Remove(recent.Dequeue());
+            recent.Enqueue(name);
+            images.Add(name,texture);
+            return texture;
+        }
+#else
+        private static Texture2D Frame(string name)=>images[name];
+#endif
         const float Scale=.205f;
         readonly Motions owner;
         internal readonly Node2D Node;
@@ -129,7 +146,7 @@ internal sealed partial class Motions {
             if(guard>0){
                 var hand=world[joints["far_hand"]];
                 target.DrawSetTransformMatrix(new Transform2D(Screen(hand.X),-Screen(hand.Y),Screen(hand.Origin)));
-                target.DrawTexture(images["hand"+Mathf.RoundToInt(guard*24)],new Vector2(-85,-200));
+                target.DrawTexture(Frame("hand"+Mathf.RoundToInt(guard*24)),new Vector2(-85,-200));
                 target.DrawSetTransformMatrix(Transform2D.Identity);
             }
         }
@@ -331,14 +348,14 @@ internal sealed partial class Motions {
                 orb.Scale*=1+.08f*fan;
                 if(owner.current=="power"&&t>.21f&&t<1.57f){
                     mantle.Position=At("chest");
-                    mantle.Texture=images["power"+Mathf.RoundToInt(t*30)];
+                    mantle.Texture=Frame("power"+Mathf.RoundToInt(t*30));
                     mantle.Modulate=new Color(1,1,1,Ease(t,.21f,.37f)*(1-Ease(t,1.27f,1.57f)));
                     mantle.Show();
                 }
             }else if(mode=="guard"){
                 float k=Ease(t,.015f,.30f)*(1-Ease(t,.72f,1.16f));
                 orb.Position=palm.Lerp(wrist+new Vector2(91,-32)*.41f,k)+new Vector2(19,-18)*(.41f*MathF.Sin(MathF.PI*k));
-                orb.RegionEnabled=false;orb.Texture=images["guard"+Math.Min(36,Mathf.RoundToInt(t*30))];
+                orb.RegionEnabled=false;orb.Texture=Frame("guard"+Math.Min(36,Mathf.RoundToInt(t*30)));
                 // Guard uses the full-resolution orbit render. Idle is baked at 168 px.
                 var size=orb.Texture.GetSize();
                 orb.Offset=-size*.5f;

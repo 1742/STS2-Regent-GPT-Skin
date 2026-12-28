@@ -42,6 +42,10 @@ internal static class AppearanceSelect
         Node? parent=bg;
         while(parent!=null && parent is not NCharacterSelectScreen)parent=parent.GetParent();
         if(parent is not Control screen || bg.Material is not ShaderMaterial shader)return;
+        if(AppearanceOwner.Managed){
+            shader.SetShaderParameter("alternate",SkinSettings.Alternate);
+            return;
+        }
         var panel=screen.GetNode<Control>("InfoPanel");
         var button=new Button{Name="GPTAppearance",CustomMinimumSize=new Vector2(230,54)};
         button.AddThemeFontSizeOverride("font_size",28);
@@ -51,26 +55,15 @@ internal static class AppearanceSelect
         bool multiplayer=screen.GetNodeOrNull<Control>("RemotePlayerContainer")?.Visible==true;
         (multiplayer ? screen : panel).AddChild(button);
         var plate=panel.GetNode<Control>("NinePatchRect");
-        // Skin Changer may create or hide its selector after the background attaches.
         var tree=screen.GetTree();
-        var dropdownPath=new NodePath("STS2SkinSelector/SkinDropdown");
         void PositionButton(){
             if(!button.IsVisibleInTree())return;
-            Vector2 target;
-            if(screen.GetNodeOrNull<Control>(dropdownPath) is {} dropdown && dropdown.IsVisibleInTree()){
-                var rect=dropdown.GetGlobalRect();
-                target=new Vector2(rect.GetCenter().X-button.Size.X/2,rect.Position.Y-12-button.Size.Y);
-            }else{
-                // The nine-patch has a transparent gutter before its visible left edge.
-                target=plate.GlobalPosition+new Vector2(10,-4-button.Size.Y);
-            }
+            // The nine-patch has a transparent gutter before its visible left edge.
+            var target=plate.GlobalPosition+new Vector2(10,-4-button.Size.Y);
             if(!button.GlobalPosition.IsEqualApprox(target))button.GlobalPosition=target;
         }
         tree.ProcessFrame+=PositionButton;
-        button.TreeExiting+=()=>{
-            tree.ProcessFrame-=PositionButton;
-            dropdownPath.Dispose();
-        };
+        button.TreeExiting+=()=>tree.ProcessFrame-=PositionButton;
         void Label(bool alt){
             bool zh=LocManager.Instance?.Language is "zhs" or "zht";
             var name=alt?"Astra":"Lord";

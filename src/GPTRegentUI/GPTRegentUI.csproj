@@ -11,6 +11,7 @@
   </PropertyGroup>
   <Import Project="$(RitsuLibRoot)/RitsuLib.References.props" />
   <ItemGroup>
+    <Compile Include="../GPTRegent/AppearanceOwner.cs" Link="AppearanceOwner.cs" />
     <Compile Include="../GPTRegent/SettingsStore.cs" Link="SettingsStore.cs" />
     <EmbeddedResource Include="../../assets/ui/piles/v005/export/*.png" LogicalName="GPTRegent.Piles.%(Filename).png" />
     <EmbeddedResource Include="../../assets/ui/costs/v003/export/sol.png" LogicalName="GPTRegent.sol.png" />

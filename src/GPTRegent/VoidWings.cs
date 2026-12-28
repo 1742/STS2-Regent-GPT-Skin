@@ -126,6 +126,20 @@ internal sealed partial class BattleEffects
                 if(Data!.GetValue(power) is object data && Played!.GetValue(data) is int used)
                     n=Math.Max(0,power.Amount-used);
                 if(Stock!.GetValue(power) is CanvasItem original && Live(original)){
+                    if(AppearanceOwner.Managed&&hidden!=original&&!original.HasMeta("gpt_void_rebind")){
+                        original.SetMeta("gpt_void_rebind",true);
+                        foreach(var follower in original.FindChildren("*","",true,false).OfType<MegaCrit.Sts2.Core.Nodes.Vfx.Utilities.NSpineSpriteBoneFollower>()){
+                            follower.TreeEntered+=()=>{
+                                for(Node? n=follower.GetParent();n!=null;n=n.GetParent())
+                                    if(n is MegaCrit.Sts2.Core.Nodes.Combat.NCreatureVisuals v){
+                                        if(v.SpineBody!=null){
+                                            follower.SetSpineSprite(v.SpineBody,follower.Get("_boneName").AsString());
+                                        }
+                                        break;
+                                    }
+                            };
+                        }
+                    }
                     hidden=original;
                     if(original.Visible)original.Hide();
                 }

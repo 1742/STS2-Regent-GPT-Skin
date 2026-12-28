@@ -47,13 +47,24 @@ internal static class CardFrames
         }catch(Exception e){GD.PushError("[GPTRegentUI] card frames ",e);}
     }
 
+    internal static void Refresh(Node hand){
+        foreach(var card in hand.FindChildren("*","",true,false).OfType<NCard>()){
+            if(!card.IsNodeReady()||card.Model==null)continue;
+            Apply(card);
+            if(card.Model.VisualCardPool is RegentCardPool)
+                card.UpdateVisuals(card.DisplayingPile,MegaCrit.Sts2.Core.Entities.Cards.CardPreviewMode.Normal);
+        }
+    }
     private static void Apply(NCard __instance){
         if(!__instance.IsNodeReady() || __instance.Model==null)return;
         var star=__instance.GetNode<TextureRect>("%StarIcon");
         var energy=__instance.GetNode<TextureRect>("%EnergyIcon");
         // Reload already resets energy and frame. Restore the scene's star on pooled cards.
-        if(!SkinSettings.Enabled(SkinSettings.Frames) || __instance.Model.VisualCardPool is not RegentCardPool){
+        if(!GPTRegent.AppearanceOwner.Active() || !SkinSettings.Enabled(SkinSettings.Frames) || __instance.Model.VisualCardPool is not RegentCardPool){
             if(originals.TryGetValue(__instance,out var old)){
+                var frame=__instance.GetNode<TextureRect>("%Frame");
+                if(frame.Material==gold)frame.Material=__instance.Model.FrameMaterial;
+                if(energy.Texture==sol)energy.Texture=__instance.Model.EnergyIcon;
                 if(star.Texture==luna)star.Texture=old.Star;
                 energy.TextureFilter=old.EnergyFilter;
                 star.TextureFilter=old.StarFilter;

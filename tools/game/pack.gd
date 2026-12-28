@@ -10,6 +10,8 @@ func _initialize():
     var destination = OS.get_cmdline_user_args()[0].get_base_dir()
     assert(pack_ui(destination))
     assert(pack_text(destination))
+    var actor = "res://scenes/creature_visuals/regent.tscn"
+    assert(pack.add_file(actor,ProjectSettings.globalize_path(actor)) == OK)
     var scene = "res://scenes/screens/char_select/char_select_bg_regent.tscn"
     assert(pack.add_file(scene,ProjectSettings.globalize_path(scene)) == OK)
     for name in DirAccess.get_files_at("res://gpt_regent/select"):
@@ -105,6 +107,6 @@ func pack_text(folder: String) -> bool:
     assert(add_icon(pack, "GPTRegentText"))
     for locale in ["eng", "zhs"]:
         for table in ["characters", "ancients"]:
-            var path = "res://GPTRegentText/localization/" + locale + "/" + table + ".json"
+            var path = "res://GPTRegentText/dialogue/" + locale + "/" + table + ".json"
             assert(pack.add_file(path, ProjectSettings.globalize_path(path)) == OK)
     return pack.flush() == OK

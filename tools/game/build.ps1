@@ -1,9 +1,14 @@
-param([switch]$Smoke,[switch]$ReuseSheets,[switch]$OptimizeContacts=$true,
+param([switch]$Smoke,[switch]$LocalWardrobe,[switch]$ReuseSheets,[switch]$OptimizeContacts=$true,
     [string]$ExecutionPython='F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe',
     [string]$Game='F:\Steam\steamapps\common\Slay the Spire 2',
     [string]$Godot='F:\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64_console.exe')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
+if($LocalWardrobe){
+    if($Smoke){throw "LocalWardrobe builds the four release packs without test hooks"}
+    & "$PSScriptRoot/wardrobe/release.ps1" -Game $Game -Godot $Godot -Python $ExecutionPython
+    return
+}
 $work="$root/.godot/game-build"
 $flavor=if($Smoke){'test'}else{'skin'}
 if(!$OptimizeContacts){$flavor+='-original'}
@@ -41,10 +46,12 @@ foreach($id in 'GPTRegent','GPTRegentUI','GPTRegentText'){
     Copy-Item "$root/assets/ui/mod-icons/$id.png" "$project/$id/mod_image.png"
 }
 'config_version=5' | Set-Content "$project/project.godot" -Encoding ascii
+New-Item -ItemType Directory -Force "$project/scenes/creature_visuals" | Out-Null
+Copy-Item "$root/src/GPTRegent/regent.tscn" "$project/scenes/creature_visuals/regent.tscn"
 Copy-Item "$PSScriptRoot/pack.gd","$PSScriptRoot/bake.gd","$PSScriptRoot/verify-storage.gd" $project
 foreach($locale in 'eng','zhs'){
-    New-Item -ItemType Directory -Force "$project/GPTRegentText/localization/$locale" | Out-Null
-    Copy-Item "$root/src/GPTRegentText/localization/$locale/characters.json","$root/src/GPTRegentText/localization/$locale/ancients.json" "$project/GPTRegentText/localization/$locale"
+    New-Item -ItemType Directory -Force "$project/GPTRegentText/dialogue/$locale" | Out-Null
+    Copy-Item "$root/src/GPTRegentText/localization/$locale/characters.json","$root/src/GPTRegentText/localization/$locale/ancients.json" "$project/GPTRegentText/dialogue/$locale"
 }
 Copy-Item "$root/assets/character/lord/rig/current/export/regent-study.*" "$project/gpt_regent"
 node "$PSScriptRoot/effects.mjs" "$project/gpt_regent"

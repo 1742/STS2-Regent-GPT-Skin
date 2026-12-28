@@ -7,7 +7,7 @@ using AstraStudy;
 using MegaCrit.Sts2.Core.Models;
 namespace GPTRegent;
 internal sealed partial class Motions {
-    static Rig? cachedRig;
+    static readonly Rig?[] rigsByOutfit=new Rig?[2];
     Actor? actor,strikeActor,skillActor;
     ImageTexture? frame;
     NCardPlay? dragging;
@@ -40,7 +40,8 @@ internal sealed partial class Motions {
 #endif
     void LoadAim(Node2D layer){
         bool lord=!SkinSettings.Alternate;
-        if(cachedRig==null || cachedRig.lord!=lord)
+        ref var cachedRig=ref rigsByOutfit[lord?1:0];
+        if(cachedRig==null)
             cachedRig=Rig.Load(lord?"lord":"astra",deferCpu:DeferCpu);
         var artwork=cachedRig;
         const int id=69,round=27;
