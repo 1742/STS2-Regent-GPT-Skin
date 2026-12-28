@@ -1,0 +1,12 @@
+single sequence=1 hp=6 absorbed=0 shield=0 swings=1 contacts=1 aborts=0 relink=0 returns=1 idle=True
+pair sequence=12 hp=12 absorbed=0 shield=0 swings=2 contacts=2 aborts=0 relink=0 returns=1 idle=True
+triple sequence=123 hp=18 absorbed=0 shield=0 swings=3 contacts=3 aborts=0 relink=0 returns=1 idle=True
+guard sequence=11 hp=12 absorbed=0 shield=5 swings=2 contacts=2 aborts=1 relink=0 returns=2 idle=True
+guard2 sequence=12 hp=12 absorbed=0 shield=5 swings=2 contacts=2 aborts=1 relink=0 returns=1 idle=True
+resume sequence=12 hp=12 absorbed=0 shield=0 swings=2 contacts=2 aborts=0 relink=1 returns=1 idle=True
+late sequence=11 hp=12 absorbed=0 shield=0 swings=2 contacts=2 aborts=0 relink=0 returns=2 idle=True
+switch sequence=121 hp=12 absorbed=6 shield=0 swings=3 contacts=3 aborts=0 relink=0 returns=1 idle=True
+fast sequence=123 hp=18 absorbed=0 shield=0 swings=3 contacts=3 aborts=0 relink=0 returns=1 idle=True
+queue sequence=121 hp=18 absorbed=0 shield=5 swings=3 contacts=3 aborts=1 relink=0 returns=2 idle=True
+seven sequence=1 hp=97 absorbed=1 shield=0 swings=1 contacts=14 aborts=0 relink=0 returns=1 idle=True
+dust sequence=1 hp=20 absorbed=0 shield=0 swings=1 contacts=4 aborts=0 relink=0 returns=1 idle=True

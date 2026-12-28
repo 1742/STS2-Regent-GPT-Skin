@@ -4,6 +4,10 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
+## D2 双剑实机验证
+
+[实测与复测方法](../../design/character/void-lord/duet-live-v001/README.md) · [分段回放](../../design/character/void-lord/duet-live-v001/index.html) · [测试工具](../../tools/game/duet/)。仅 Smoke 编译双剑控制器，由离线 40004 测试入口和 GPT_DUET_POSES 启用。实验素材在 build/duet-test，独立于本机版与发布包。手动练习使用独立临时档，结束回合即退出。
+
 ## 本机版 0.2.86
 
 在项目根目录运行 `./tools/game/build.ps1 -LocalWardrobe`。本机分支使用 [Theora、GPU 人物与特效缓存配置](../../tools/game/wardrobe/release.ps1)，不带 Smoke 或探针。保留 build/c1-local、build/lord-081 两套人物数据和 [0.2.85 回退包](../../build/compat085/GPTRegent-0.2.85.zip)。[打包脚本](../../tools/game/wardrobe/package.py)先校验回退 ZIP，只替换人物 DLL 和四份清单，最后回读全部 20 个文件。[完整四包](../../build/compat086/GPTRegent-0.2.86.zip)共 266,502,412 字节。

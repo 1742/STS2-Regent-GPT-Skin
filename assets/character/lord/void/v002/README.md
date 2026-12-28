@@ -1,5 +1,15 @@
 # 回眸 · 左肩校正与平涂试色 v002
 
+[D2 与 D2b 肤色对照](../../../../../design/character/void-lord/v002/skin.html)。[双剑术试拍 01](../../../../../design/character/void-lord/duet-v001/index.html)采用原 D2 黑色双手和小腿。D2b 为未选用的暖肤色对照，内置 image_gen 仅输入 D2。
+
+<details>
+<summary>D2b 提示词</summary>
+
+Edit this exact original Lord D2 concept art. Local color correction only. Preserve the entire composition and silhouette pixel-faithfully. Recolor ONLY the exposed skin areas that are currently filled near-black: BOTH hands from their ivory cuffs to fingertips gripping the swords, plus BOTH short visible lower leg areas between the skirt hem and the V-shaped tops of the boots. All exposed skin should be the SAME smooth, uniform light warm peach skin tone as the existing blank face and pointed ear. No gloves and no stockings.
+Specifically: 1) the raised fist ON THE RIGHT gripping the horizontal violet sword at the shoulder, with its wrist just above its pale cuff. 2) The lowered relaxed fist ON THE LEFT gripping the diagonal purple sword just below the other cuff. Keep simple clear silhouette of curled fingers around each hilt, only a couple of subtle finger divisions. 3) The two small crossed calf sections behind the lavender tail near the bottom center, including the short areas above and below the tail between the current long skirt hem and black boots. The tail crosses IN FRONT of the legs, intact. Keep skirt exactly as long and covering the same areas. Preserve the star-patterned BLACK fabric of the skirt, boots with white trim, high collar, black torso and black long sleeves all the way to the white cuffs. All clothes unchanged. Preserve the left shoulder capelet and emblem on the LEFT of the picture. Keep original faceless blank profile with absolutely NO eyes or marks, horn stripes, hair, tassel and exact sword designs. Do not add details, outlines or shading. Identical clean flat graphic cut-paper shapes, identical purple blades and flat dark plum background, no wings. No crop, no text. Output one matching full-length 1024 by 1536 portrait.
+
+</details>
+
 [三稿对照](../../../../../design/character/void-lord/v002/index.html) · [第一轮 D](../v001/source/D.png) · [用户提供的本机风格参考](../../../../../references/void-lord-v002/style.png)
 
 双剑术试拍选用 [D2 电光紫](source/D2.png)，延续原有配色。背身时左手垂剑，右手架剑，披肩与结徽固定在人物左肩。转身后跟随左臂，双侧白袖口和四角星剑格保留。无翼，浅藤长发，暖白无面。背景为看稿用色。

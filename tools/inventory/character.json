@@ -66,19 +66,39 @@
         "assets/character/lord/void/v002/source/D0.png",
         "assets/character/lord/void/v002/source/D1.png",
         "assets/character/lord/void/v002/source/D1b.png",
-        "assets/character/lord/void/v002/source/D2.png"
+        "assets/character/lord/void/v002/source/D2.png",
+        "assets/character/lord/void/v002/source/D2b.png"
+      ],
+      "tools": [
+        "design/character/void-lord/duet-v001/*.cjs",
+        "design/character/void-lord/duet-v001/README.md",
+        "tools/game/duet/*.cs",
+        "tools/game/duet/*.ps1",
+        "tools/game/duet/*.cjs",
+        "tools/game/duet/practice.cmd",
+        "design/character/void-lord/duet-live-v001/README.md"
       ],
       "preview": [
         "design/character/void-lord/v001/index.html",
         "design/character/void-lord/v001/overview.png",
         "design/character/void-lord/v002/index.html",
-        "design/character/void-lord/v002/overview.png"
+        "design/character/void-lord/v002/overview.png",
+        "design/character/void-lord/v002/skin.html",
+        "design/character/void-lord/v002/skin.png",
+        "design/character/void-lord/duet-v001/index.html",
+        "design/character/void-lord/duet-v001/film/poses.png",
+        "design/character/void-lord/duet-v001/film/*.mp4",
+        "design/character/void-lord/duet-live-v001/index.html",
+        "design/character/void-lord/duet-live-v001/clips.js",
+        "design/character/void-lord/duet-live-v001/*.mp4",
+        "design/character/void-lord/duet-live-v001/*.csv",
+        "design/character/void-lord/duet-live-v001/results.txt"
       ],
       "selected": {
         "pose": "assets/character/lord/void/v002/source/D2.png",
         "sha256": "1c4dd9f3aaef53b63785846ecf71a0f9f2b3c2fcdb48a1a610da7a5e0101bef8"
       },
-      "notes": "虚空形态双剑试拍用 D2 回眸，电光紫、无翼、左肩披肩。仅制作使用，未替换游戏人物。"
+      "notes": "虚空形态双剑试拍用 D2 回眸，电光紫、无翼、左肩披肩。仅制作和隔离 Smoke 实测使用，未替换发布包人物。"
     },
     {
       "id": "character.lord.battle",

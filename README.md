@@ -8,9 +8,15 @@
 
 ## 制作中 · Lord 虚空形态
 
+[D2 实机验证 01](design/character/void-lord/duet-live-v001/index.html) · [连招与中断短片](design/character/void-lord/duet-live-v001/combo.mp4) · [手动练习与实测记录](design/character/void-lord/duet-live-v001/README.md)。隔离副本里打出虚空形态切换到双剑试拍人物。12 组脚本出牌验证了续招、插防、换靶和多段命中。
+
+技术验证已完成。实机尺寸下，D2 极简剪影难以辨认，试拍待机和动作也过于抽象。下一步重新探索虚空形态的局内立绘，先看战场原尺寸，再决定正式待机循环和双剑动作的制作方向。D2 保留为对照稿。
+
+[双剑术离线试拍 01](design/character/void-lord/duet-v001/index.html) · [原速三连斩](design/character/void-lord/duet-v001/film/triple.mp4) · [四倍慢放](design/character/void-lord/duet-v001/film/slow.mp4) · [分镜与复拍](design/character/void-lord/duet-v001/README.md)。选用 D2 黑色双手和小腿，[肤色稿 D2b](design/character/void-lord/v002/skin.html)仅供对照。右剑斜切、左剑反撩、腾空交剪在同一模拟目标上完成，进退场各一次。
+
 双剑术试拍选用 [D2「回眸」电光紫](assets/character/lord/void/v002/source/D2.png)。浅藤色长发、暖白无面、无翼，双剑沿用原有紫色系。背身朝右，右手架剑，左手垂剑，披肩和结徽在人物左肩。[左肩校正与平涂试色](design/character/void-lord/v002/index.html) · [制作记录](assets/character/lord/void/v002/README.md) · [首轮六稿](design/character/void-lord/v001/index.html)
 
-计划从常态 Astra 在虚空形态生效后切到双持君王之剑的 Lord。近身连招从剑术过渡到几何变换，负片特写表现剪影隐藏的神情。目前尚未接入游戏，0.2.86 仍保留双服装与星翼。
+计划从常态 Astra 在虚空形态生效后切到双持君王之剑的 Lord。近身连招从剑术过渡到几何变换，负片特写表现剪影隐藏的神情。当前仅在隔离测试版验证剑术时序，0.2.86 仍保留双服装与星翼。
 
 ## 0.2.86 · 单人战斗悬浮换装
 
