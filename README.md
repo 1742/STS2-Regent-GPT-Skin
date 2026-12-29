@@ -8,7 +8,9 @@
 
 ## Lord 虚空形态
 
-虚空 Lord 美术探索已暂停。v001 至 v005 原画、画廊及 D2 双剑试拍影像已清理。保留双剑验证代码和文字记录，正式服装与战斗逻辑不变。
+[原位变身](design/character/void-lord/g3-v001/entry.html) · [9 秒样片](design/character/void-lord/g3-v001/entry-direct.mp4) · [待机与随机闪现](design/character/void-lord/g3-v001/glimpse.html) · [30 秒样片](design/character/void-lord/g3-v001/glimpse-shift.mp4) · [原画和制作源](assets/character/lord/void/g3-v001/README.md)
+
+虚空形态选用无翼双剑 G3。掌星聚光后，Astra 在原脚点通过青红错位切成 G3，全程保留战场。待机以 G3 为主，A 双镜和 B 隙中眼偶尔闪现，D 只作切换。[制作与复测](docs/character/void-anomaly.md)记录当前样片和待验证项。现阶段为独立预览，游戏仍保留两套服装。
 
 ## 0.2.86 · 单人战斗悬浮换装
 

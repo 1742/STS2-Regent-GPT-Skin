@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虚空 · G3 待机与随机闪现</title><link rel="stylesheet" href="study.css">
+<style>
+.wrap{width:min(94%,1200px)}.mast{padding:16px 0}h1{font-size:clamp(26px,3vw,38px)}
+#screen{width:100%;max-width:calc(58vh * 16 / 9);display:block;margin:auto;background:#09080c}
+#stage{position:relative;background:#0b0911}
+#timeline{position:relative;padding:16px 0 0}
+#seek{display:block;width:100%;margin:0}#track{position:absolute;inset:7px 8px auto;height:4px;pointer-events:none}
+#track i{position:absolute;height:100%;border-radius:1px}
+#play{color:#14111c;background:#ebdfff;min-width:72px}
+#time{font:14px Consolas;color:#eee5ff;width:auto;white-space:nowrap}#now{color:var(--accent);font-size:15px}
+.bottom,.extra{padding:12px 0;border-bottom:1px solid var(--line)}.extra{font-size:14px}.extra p{margin:0;color:var(--mute)}
+select{padding:6px}.cluster{gap:6px}.tip{padding:8px 0}button{padding:6px 11px}
+#events button{font:14px Consolas;color:var(--tone);padding:5px 8px}
+#events{padding:6px 0}#events button[aria-current=true]{border-color:var(--tone)}
+@media(max-width:740px){.mast{padding:10px 0}.bottom,.extra{gap:8px}#time{font-size:12px}.tip{font-size:12px}button{padding:5px 8px}header .bar{font-size:12px}.cluster{gap:5px}}
+</style></head><body>
+<header><div class="wrap bar"><a href="../../../../assets/character/lord/void/g3-v001/source/figure.png">✧　G3 原画</a><a href="entry.html">Astra 进入虚空</a><a href="glimpse-shift.mp4">30 秒待机视频 ↗</a></div></header>
+<main class="wrap">
+<div class="mast bar"><div><small>VOID LORD　 /　G3</small><h1>待机与随机闪现</h1></div>
+<div class="cluster"><div id="floors" class="cluster"><button value="dark">暗林</button><button value="sand">明沙</button></div>
+<div id="framing" class="cluster"><button value="near">近景</button><button value="full">完整战场</button></div></div></div>
+<div id="stage"><canvas id="screen" width="1280" height="720" aria-label="G3 待机中偶尔出现双镜和隙中眼，失同步用于转场"></canvas></div>
+<div id="timeline"><div id="track" hidden></div><input type="range" id="seek" aria-label="本段进度" min="0" max="899" step="1" value="0"></div>
+<div class="bar bottom"><div class="cluster"><button id="play">播放</button><button id="back" aria-label="上一帧">◂</button><button id="next" aria-label="下一帧">▸</button><output id="time"></output></div>
+<strong id="now">正在准备战场</strong>
+<div class="cluster"><label>频率<select id="density"><option value="rare">更稀疏</option><option value="usual" selected>偶发</option><option value="often">较频繁</option></select></label>
+<label>速度<select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div></div>
+<div class="bar extra"><div class="cluster"><button id="new">重抽</button><button id="replay">从头回放</button><label><input type="checkbox" id="locked">循环本段</label></div>
+<label><input id="motion" type="checkbox" checked>待机动作</label><label><input id="markers" type="checkbox">显示闪现时刻</label><p id="stats"></p></div>
+<div id="events" class="cluster" hidden></div>
+<div class="tip bar"><span>仅 A、B 随机闪现，D 切入、退出各 0.2～0.3 秒。空格暂停，左右键逐帧。</span><span>30 fps</span></div>
+</main>
+<script src="../../../../assets/character/lord/void/g3-v001/derived/inputs.js"></script>
+<script src="paint.js"></script><script src="space.js"></script><script src="render.js"></script><script src="phase.js"></script><script src="../../../../assets/character/lord/void/g3-v001/derived/idle-tracks.js"></script><script src="idle.js"></script><script src="glimpse.js"></script>
+</body></html>

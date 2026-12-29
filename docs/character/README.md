@@ -1,10 +1,12 @@
 # 储君人物制作手册
 
+[G3 原位变身](../../design/character/void-lord/g3-v001/entry.html) · [双剑待机与随机闪现](../../design/character/void-lord/g3-v001/glimpse.html) · [制作与复测](void-anomaly.md) · [素材目录](../../assets/character/lord/void/g3-v001/README.md)
+
 [人物演示与设定图](../../design/character/index.html) · [资产清单](../../tools/inventory/character.json) · [项目入口](../../README.md)
 
 Astra 穿紫白礼装，Lord 穿黑白原装。两套共用动作节奏、掌心星象仪、白龙形态和游戏逻辑，拆件与补画按各自衣形制作。演示页可以直接在本机打开，左侧是 Lord，右侧是 Astra。
 
-虚空 Lord 美术探索已暂停。v001 至 v005 原画、画廊及 D2 双剑试拍影像已清理。保留双剑验证代码和文字记录，正式服装与战斗逻辑不变。
+虚空 G3 暂限独立预览。旧 D2 试拍的[双剑验证记录](../../design/character/void-lord/duet-live-v001/README.md)仍可供动作设计参考。
 
 ## 0.2.81 人物演示
 

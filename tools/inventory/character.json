@@ -106,6 +106,40 @@
       "notes": "历史制作记录。选稿与试拍媒体已清理，重放须另行恢复素材。"
     },
     {
+      "id": "character.lord.void.g3",
+      "build": [],
+      "source": [
+        "docs/character/void-anomaly.md",
+        "assets/character/lord/void/g3-v001/README.md",
+        "assets/character/lord/void/g3-v001/source/figure.png",
+        "assets/character/lord/void/g3-v001/source/request.json",
+        "assets/character/lord/void/g3-v001/lineage/*/figure.png",
+        "assets/character/lord/void/g3-v001/lineage/*/request.json",
+        "assets/expressions/hand/v004/export/divine.png",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/g3-v001/*.cjs",
+        "design/character/void-lord/g3-v001/*.mjs",
+        "design/character/void-lord/g3-v001/*.js",
+        "design/character/void-lord/g3-v001/*.css"
+      ],
+      "preview": [
+        "design/character/void-lord/g3-v001/entry.html",
+        "design/character/void-lord/g3-v001/glimpse.html",
+        "design/character/void-lord/g3-v001/entry-direct.jpg",
+        "design/character/void-lord/g3-v001/entry-direct.mp4",
+        "design/character/void-lord/g3-v001/glimpse-shift.mp4"
+      ],
+      "references": [
+        "references/void-fitting-v001/sand.png",
+        "references/void-fitting-v001/scene.png",
+        "references/Rellana/",
+        "references/ai girls/无面 ai 娘-再改需求是修狗.png"
+      ],
+      "notes": "仅供离线预览。运行 prepare.cjs 和 prepare-entry.mjs 从原画和现役骨架恢复 derived/。"
+    },
+    {
       "id": "character.lord.battle",
       "build": [
         "assets/character/lord/rig/v023/idle/export/regent-study.json",

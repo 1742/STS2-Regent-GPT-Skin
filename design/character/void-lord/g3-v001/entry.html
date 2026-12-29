@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虚空形态 · 原位显形</title><link rel="stylesheet" href="study.css">
+<style>
+.wrap{width:min(94%,1240px)}.mast{padding:12px 0}h1{font-size:clamp(24px,3vw,35px)}
+#screen{width:100%;max-width:calc(62vh * 16 / 9);display:block;margin:auto}
+#stage{position:relative;background:#08070d}#loading{position:absolute;top:45%;text-align:center;width:100%}
+#seek{display:block;width:100%;margin:12px 0;accent-color:#d4b9ff}
+#start{color:#21162d;background:#ecdfff;border-color:#ecdfff}
+#time{font:14px Consolas;color:#eee5ff;white-space:nowrap}#now{color:#ffda88;font-size:15px}
+.row{padding:8px 0 12px;border-bottom:1px solid var(--line)}.row+.row{padding-top:12px}
+select{padding:6px}.cluster{gap:6px}.tip{padding:9px 0;color:var(--mute)}button{padding:6px 10px}
+#shots button{font-size:13px}#shots button[aria-pressed=true]{background:#37284e;color:#f3e6ff;border-color:#ac81fc}
+@media(max-width:750px){.bar{gap:8px}.row{gap:9px}.tip{font-size:12px}button{padding:4px 7px}header .bar{font-size:12px}.cluster{gap:4px}}
+</style></head><body>
+<header><div class="wrap bar"><a href="../../../../assets/character/lord/void/g3-v001/source/figure.png">✧　G3 原画</a><a href="glimpse.html">G3 待机与闪现</a><a href="entry-direct.jpg">分镜 ↗</a><a href="entry-direct.mp4">原位样片 ↗</a></div></header>
+<main class="wrap">
+<div class="mast bar"><div><small>ASTRA　 /　VOID LORD</small><h1>虚空形态 · 原位显形</h1></div>
+<div class="cluster"><div id="floors" class="cluster"><button value="dark" aria-pressed="true">暗林</button><button value="sand">明沙</button></div>
+<div id="framing" class="cluster"><button value="full" aria-pressed="true">完整战场</button><button value="near">近景</button></div></div></div>
+<div id="stage"><canvas id="screen" width="1280" height="720" aria-label="Astra 掌星聚光，青红错位后双剑与无面 G3 原位显形"></canvas><div id="loading">正在准备两套待机…</div></div>
+<input type="range" id="seek" min="0" max="269" value="0" aria-label="演出进度">
+<div class="bar row"><div class="cluster"><button id="start">进入虚空</button><button id="replay">从头回放</button><button id="play">播放</button><button id="back" aria-label="上一帧">◂</button><button id="next" aria-label="下一帧">▸</button><output id="time"></output></div>
+<strong id="now">准备中</strong>
+<div class="cluster"><label><input type="checkbox" id="loop" checked>循环</label><label>速度<select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div></div>
+<div class="bar row"><div class="cluster" id="shots"><button value="0">Astra</button><button value="45">聚星</button><button value="60">失同步</button><button value="70">双剑</button><button value="86">G3</button></div>
+<label><input id="echo" type="checkbox">待机时演示一次 B 闪现</label></div>
+<div class="tip bar"><span>空格暂停，左右键逐帧。点击分镜可停在对应画面。</span><span>9 秒　·　30 fps　·　无声预览</span></div>
+</main>
+<script src="../../../../assets/character/lord/void/g3-v001/derived/inputs.js"></script>
+<script src="../../../../assets/character/lord/void/g3-v001/derived/idle-tracks.js"></script>
+<script src="../../../../assets/character/lord/void/g3-v001/derived/astra-entry.js"></script>
+<script src="paint.js"></script><script src="space.js"></script><script src="render.js"></script><script src="phase.js"></script><script src="idle.js"></script><script src="entry.js"></script>
+</body></html>
