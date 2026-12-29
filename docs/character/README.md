@@ -6,7 +6,7 @@
 
 Astra 穿紫白礼装，Lord 穿黑白原装。两套共用动作节奏、掌心星象仪、白龙形态和游戏逻辑，拆件与补画按各自衣形制作。演示页可以直接在本机打开，左侧是 Lord，右侧是 Astra。
 
-虚空 G3 暂限独立预览。旧 D2 试拍的[双剑验证记录](../../design/character/void-lord/duet-live-v001/README.md)仍可供动作设计参考。
+虚空 G3 暂限独立预览。[双剑连段试拍](../../design/character/void-lord/combo-v001/index.html)可在战场上逐帧看瞬身横扫、反撩、头顶交剑和双剑重劈。[动作与复测](../../design/character/void-lord/combo-v001/README.md)记录时间点和试拍边界。旧 D2 试拍的[双剑验证记录](../../design/character/void-lord/duet-live-v001/README.md)仍可供动作设计参考。
 
 ## 0.2.81 人物演示
 
