@@ -1,11 +1,16 @@
-param([string]$Game='F:\Steam\steamapps\common\Slay the Spire 2',[string]$TestFolder='test')
+param(
+ [string]$Game="$PSScriptRoot/../../build/grip-live/game",
+ [string]$TestFolder='test',
+ [switch]$CaptureFrames,
+ [switch]$KeepPackage
+)
 $ErrorActionPreference='Stop'
 if(!$env:GPT_REGENT_EXECUTION){$env:GPT_REGENT_EXECUTION=$null}
 if(Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue){throw 'Exit the game before testing'}
 $work=(Resolve-Path "$PSScriptRoot/../../.godot/game-build").Path
-$cap=(New-Item -ItemType Directory "$work/run-$(Get-Date -Format yyyyMMdd-HHmmss)").FullName
-$dest=Join-Path (Resolve-Path "$Game/mods").Path 'GPTRegent'
-New-Item -ItemType Directory -Force $dest,"$cap/original","$cap/test" | Out-Null
+$Game=(Resolve-Path -LiteralPath $Game).Path
+if(!(Test-Path -LiteralPath "$Game/SlayTheSpire2.exe" -PathType Leaf)){throw "Missing game in $Game"}
+$dest=Join-Path (Resolve-Path -LiteralPath "$Game/mods").Path 'GPTRegent'
 $files='GPTRegent.dll','GPTRegent.json','GPTRegent.pck'
 if(Test-Path -LiteralPath "$work/$TestFolder/GPTRegent/astra.start.ogv"){
  $files+='astra.start.ogv','astra.loop.ogv','lord.start.ogv','lord.loop.ogv'
@@ -13,17 +18,33 @@ if(Test-Path -LiteralPath "$work/$TestFolder/GPTRegent/astra.start.ogv"){
 if(Test-Path -LiteralPath "$work/$TestFolder/GPTRegent/GPTRegentVideo.dll"){$files+='GPTRegentVideo.dll'}
 if(Test-Path -LiteralPath "$work/$TestFolder/GPTRegent/libdav1d.dll"){$files+='libdav1d.dll'}
 foreach($f in $files){
- if(Test-Path -LiteralPath "$dest/$f"){Copy-Item -LiteralPath "$dest/$f" -Destination "$cap/original"}
+ if(!(Test-Path -LiteralPath "$work/$TestFolder/GPTRegent/$f" -PathType Leaf)){throw "Missing $TestFolder/GPTRegent/$f"}
 }
+foreach($path in @($Game,"$Game/mods",$dest)+@($files | ForEach-Object {"$dest/$_"})){
+ if((Test-Path -LiteralPath $path) -and (Get-Item -Force -LiteralPath $path).LinkType){throw "Expected an isolated copy, found link at $path"}
+}
+$cap=(New-Item -ItemType Directory "$work/run-$(Get-Date -Format yyyyMMdd-HHmmss)").FullName
+New-Item -ItemType Directory -Force $dest,"$cap/original" | Out-Null
+if($KeepPackage){New-Item -ItemType Directory "$cap/test" | Out-Null}
+$files | ForEach-Object {
+ $digest=(Get-FileHash -LiteralPath "$work/$TestFolder/GPTRegent/$_" -Algorithm SHA256).Hash
+ "$digest  $_"
+} | Set-Content -LiteralPath "$cap/package.sha256" -Encoding ascii
 $installed=@()
 $previous=$env:GPT_REGENT_CAPTURE
+$previousJpg=$env:GPT_REGENT_NO_JPG
 Write-Output $cap
 try{
  foreach($f in $files){
-  Copy-Item -LiteralPath "$work/$TestFolder/GPTRegent/$f" -Destination $dest -Force
+  if(Test-Path -LiteralPath "$dest/$f"){
+   Move-Item -LiteralPath "$dest/$f" -Destination "$cap/original/$f"
+  }
   $installed+=$f
+  Copy-Item -LiteralPath "$work/$TestFolder/GPTRegent/$f" -Destination $dest
  }
  $env:GPT_REGENT_CAPTURE=$cap
+ if($CaptureFrames){$env:GPT_REGENT_NO_JPG='0'}
+ elseif(!$previousJpg -and $env:GPT_REGENT_GUARD_CAPTURE -ne '1'){$env:GPT_REGENT_NO_JPG='1'}
  $launch=@('--force-steam=off','--clientId=40004','--windowed','--resolution','1280x720','--audio-driver','Dummy','--log-file',('"'+$cap+'\game.log"'))
  if($env:GPT_REGENT_BUBBLE -eq '1'){$launch+='--fixed-fps','60'}
  if($env:GPT_REGENT_GALLERY -eq '1' -or $env:GPT_REGENT_GUARD_CAPTURE -eq '1'){$launch+='--fixed-fps','40'}
@@ -67,8 +88,16 @@ try{
  if($proc.ExitCode -ne 0 -or !(Select-String -LiteralPath "$cap/game.log" -SimpleMatch $passed)){throw "Check $cap/game.log (exit $($proc.ExitCode))"}
 }finally{
  $env:GPT_REGENT_CAPTURE=$previous
+ $env:GPT_REGENT_NO_JPG=$previousJpg
+ $cleanupErrors=@()
  foreach($f in $installed){
-  Move-Item -LiteralPath "$dest/$f" -Destination "$cap/test"
-  if(Test-Path -LiteralPath "$cap/original/$f"){Copy-Item -LiteralPath "$cap/original/$f" -Destination $dest}
+  try{
+   if(Test-Path -LiteralPath "$dest/$f" -PathType Leaf){
+    if($KeepPackage){Move-Item -LiteralPath "$dest/$f" -Destination "$cap/test/$f"}
+    else{Remove-Item -LiteralPath "$dest/$f" -Force}
+   }
+   if(Test-Path -LiteralPath "$cap/original/$f"){Move-Item -LiteralPath "$cap/original/$f" -Destination $dest}
+  }catch{$cleanupErrors+="${f}: $_"}
  }
+ if($cleanupErrors){throw "Check $cap/original and $dest. $($cleanupErrors -join ', ')"}
 }

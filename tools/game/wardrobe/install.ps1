@@ -1,9 +1,9 @@
-param([switch]$Rollback, [string]$Game='F:/Steam/steamapps/common/Slay the Spire 2')
+param([switch]$Rollback, [string]$Game='F:/Steam/steamapps/common/Slay the Spire 2', [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../../..").Path
-$mods="$Game/mods"
+$mods=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath("$Game/mods")
 $backup="$root/backups/installations/before-086-wardrobe"
-$content="$root/build/compat086/content"
+$archive="$root/build/compat086/GPTRegent-0.2.86.zip"
 
 function Read-RegentHashes($version){
     $hashes=@{}
@@ -25,7 +25,7 @@ function Assert-RegentFiles($folder,$hashes){
     }
 }
 
-if(Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue){throw 'Game running'}
+if(!$CheckOnly -and (Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue)){throw 'Game running'}
 $old=Read-RegentHashes '085'
 $new=Read-RegentHashes '086'
 $changed=@($new.Keys | Where-Object {$old[$_] -ne $new[$_]})
@@ -34,7 +34,33 @@ foreach($id in 'GPTRegent','GPTRegentCards','GPTRegentUI','GPTRegentText'){$expe
 if((Compare-Object @($new.Keys) @($old.Keys)) -or (Compare-Object $changed $expected)){
     throw 'Unexpected package layout'
 }
-Assert-RegentFiles $content $new
+# The expanded content directory is a disposable build output. Verify all ZIP
+# members and keep only the five replacement files for install or recovery.
+$payload=@{}
+$zip=[IO.Compression.ZipFile]::OpenRead($archive)
+try{
+    if($zip.Entries.Count -ne $new.Count){throw 'Unexpected ZIP entry count'}
+    foreach($name in $new.Keys){
+        $entry=$zip.GetEntry($name)
+        if(!$entry){throw "Missing ZIP entry $name"}
+        $stream=$entry.Open()
+        try{
+            if($name -in $changed){
+                $buffer=[IO.MemoryStream]::new()
+                try{
+                    $stream.CopyTo($buffer)
+                    $payload[$name]=$buffer.ToArray()
+                    $buffer.Position=0
+                    $hash=(Get-FileHash -InputStream $buffer -Algorithm SHA256).Hash
+                }finally{$buffer.Dispose()}
+            }else{
+                $hash=(Get-FileHash -InputStream $stream -Algorithm SHA256).Hash
+            }
+            if($hash -ne $new[$name]){throw "ZIP mismatch $name"}
+        }finally{$stream.Dispose()}
+    }
+}finally{$zip.Dispose()}
+if($CheckOnly){Write-Output "0.2.86 ZIP verified 20/20. Replacement files: $($payload.Count)";return}
 if($Rollback){
     Assert-RegentFiles $mods $new
 }else{
@@ -47,17 +73,21 @@ if($Rollback){
     }
 }
 Assert-RegentFiles $backup $old
-$src,$undo,$target,$prior=$content,$backup,$new,$old
-if($Rollback){$src,$undo,$target,$prior=$backup,$content,$old,$new}
+$target,$prior=$new,$old
+if($Rollback){$target,$prior=$old,$new}
+function Copy-RegentVersion([string]$Relative,[bool]$UseBackup){
+    if($UseBackup){Copy-Item -LiteralPath "$backup/$Relative" -Destination "$mods/$Relative" -Force}
+    else{[IO.File]::WriteAllBytes("$mods/$Relative",$payload[$Relative])}
+}
 if(Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue){throw 'Game started during verification'}
 try{
     foreach($name in $changed){
-        Copy-Item -LiteralPath "$src/$name" -Destination "$mods/$name" -Force
+        Copy-RegentVersion $name $Rollback.IsPresent
     }
     Assert-RegentFiles $mods $target
 }catch{
     foreach($name in $changed){
-        Copy-Item -LiteralPath "$undo/$name" -Destination "$mods/$name" -Force
+        Copy-RegentVersion $name (!$Rollback)
     }
     Assert-RegentFiles $mods $prior
     throw

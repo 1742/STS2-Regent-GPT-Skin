@@ -9,4 +9,4 @@ $game=(Resolve-Path build/grip-live/game).Path
 if(Get-ChildItem "$game/mods" -File -Recurse -Force){throw 'Test game already has mods'}
 $env:GPT_REGENT_OUTFIT='alternate'
 $env:C1_FRAMES=(Resolve-Path build/c1-motion/live/frames).Path
-& ./tools/game/smoke.ps1 -Game $game -TestFolder c1-study
+& ./tools/game/smoke.ps1 -Game $game -TestFolder c1-study -CaptureFrames

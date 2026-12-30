@@ -56,7 +56,8 @@
         "tools/game/verify-storage.gd",
         "tools/game/CombatTest.cs",
         "tools/game/CombatPerf.cs",
-        "tools/game/smoke.ps1"
+        "tools/game/smoke.ps1",
+        "tools/game/restore-test.ps1"
       ],
       "source": [
         "tools/game/ffmpeg/*.md",

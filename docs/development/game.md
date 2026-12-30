@@ -14,7 +14,7 @@
 
 0.115.0 离线档 40004 使用正式四包分别从 [Skin Changer 1.0.48 的 Lord 选项](../../build/compat086/reverseRelease.log)及[关闭切换器的 Lord](../../build/compat086/reverseNative.log)开局。两轮各点击按钮 12 次，覆盖连切、取消、打击、防御、受击、剑圣、瞄准、商店与下一场。前者还切过哈基米 0.3.3、游戏默认及 GPT。两轮均未重现旧版抽牌时的三条句柄异常，根因仍未确认。前者进战前记录一次 Invalid Task ID，两轮退出时有引擎资源清理提示。实际长局和联机仍待验证。
 
-游戏退出后运行 `./tools/game/wardrobe/install.ps1` 安装，使用 `./tools/game/wardrobe/install.ps1 -Rollback` 回退。安装前先核对现有 0.2.85 和待安装 0.2.86，再保留[完整四包备份](../../backups/installations/before-086-wardrobe/)。本机安装与备份各 20 项校验通过。已在隔离目录回退至 .85 并重新安装 .86，两次均校验通过。未上传工坊。
+游戏退出后运行 `./tools/game/wardrobe/install.ps1` 安装，使用 `./tools/game/wardrobe/install.ps1 -Rollback` 回退。安装脚本直接读四包 ZIP，核对 20 项摘要后只替换 5 项。`-CheckOnly` 可单独检查 ZIP。安装前还会核对现有 0.2.85，保留[完整四包备份](../../backups/installations/before-086-wardrobe/)。已在隔离目录验证 .85 → .86 → .85，往返各 20 项校验通过。未上传工坊。
 
 ## 本机版 0.2.85
 
@@ -227,16 +227,23 @@ python tools/rig/lord-study/package.py
 
 ### 离线测试
 
-检查缓存时设置 `$env:GPT_REGENT_STORAGE='1'`，遍历全部特效纹理后继续动作测试。日志应有 `[test] storage verified 2738` 与 `[storage] released bytes=0 banks=0`。测帧间隔时设置 `$env:GPT_REGENT_NO_JPG='1'`，避免同步写图。更换用例前清空对应变量。
+检查缓存时设置 `$env:GPT_REGENT_STORAGE='1'`，遍历全部特效纹理后继续动作测试。日志应有 `[test] storage verified 2738` 与 `[storage] released bytes=0 banks=0`。更换用例前清空对应变量。
 
-用完整、独立的游戏副本和离线档 40004。退出正在运行的游戏。先生成普通包，再在同一项目副本构建测试包。将下列路径换成实际隔离游戏目录。避免让测试脚本默认指向日常安装。
+使用离线档 40004。退出正在运行的游戏，先生成普通包，再在同一项目副本构建测试包。项目复用两套隔离环境，版本切换时只准备新的 Mod 包和日志目录。
+
+- `build/grip-live/game` 用于单包回归，是 [smoke.ps1](../../tools/game/smoke.ps1) 的默认游戏目录。缺少副本时会报错，不会回退到 Steam 安装。
+- `build/compat086/game` 用于四包、皮肤切换器及其他 Mod 共存测试。沿用对应的探针和设置恢复脚本，保留原有 Mod 和配置。单包回归不能替代四包测试。
 
 ```powershell
 ./tools/game/build.ps1 -Smoke -ReuseSheets
-./tools/game/smoke.ps1 -Game 'F:/独立游戏副本'
+./tools/game/smoke.ps1
 ```
 
-[smoke.ps1](../../tools/game/smoke.ps1) 将副本内的现有模组保存到本次 run 目录的 original/，换入测试包并在结束后恢复。强制终止时先核对原文件。运行中的设置与存档可能被写回。按 [CombatTest.cs](../../tools/game/CombatTest.cs) 选择测试条件，检查 game.log 的通过标记、画面和奖励流程。仅将普通包内的清单、DLL、PCK 用于安装。
+默认保留 `game.log`、`package.sha256`、统计和用例截图。加 `-CaptureFrames` 录制动作逐帧 JPEG，加 `-KeepPackage` 留下整套测试文件。专门录制防御动作时 `GPT_REGENT_GUARD_CAPTURE=1` 仍启用逐帧图。测帧间隔可显式设 `GPT_REGENT_NO_JPG=1`。按 [CombatTest.cs](../../tools/game/CombatTest.cs) 选择测试条件，检查通过标记和画面。仅将正式包用于安装。
+
+测试时同名原文件暂存于本次 `run-*/original/`，成功或报错都会尝试恢复。强制终止后先核对原文件。运行中的设置与存档可能被写回。
+
+2026-12-30 已对旧的 `run-*/test` 和六个旧游戏目录去重。复现旧脚本前，按需使用 [restore-test.ps1](../../tools/game/restore-test.ps1) 补齐对应目录，例如 `./tools/game/restore-test.ps1 -Name variant-lab` 或 `-Name run-20261228-144558`。旧构建、实录和 MiniMax 输出的保留范围见[本机去重与复剪](assets.md#本机去重与复剪)。
 
 ### 连续出牌性能对照
 

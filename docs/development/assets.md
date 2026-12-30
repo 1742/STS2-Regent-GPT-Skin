@@ -4,6 +4,23 @@
 
 项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 决定。当前 0.2.76 的选版入口为 `catalog.json` 的 `current`。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
+## 本机去重与复剪
+
+2026-12-30 整理了本机试包、历史构建和重复录制。日常流程见[离线测试](game.md#离线测试)。复现历史版本前，先在项目根目录按需补齐文件。恢复会重新占用空间，脚本检查 SHA-256 并拒绝覆盖不同内容。
+
+| 使用场景 | 恢复命令 |
+| --- | --- |
+| 校验所有去重来源 | `./tools/game/restore-test.ps1 -CheckOnly` |
+| 旧游戏环境和单次测试包 | `-Name variant-lab` 或 `-Name run-20261228-144558` |
+| 历史构建目录 | `-Build variant-lab`，与同名的游戏环境分开恢复 |
+| 防御牌重打包与测试 | `-Build workshop-082-vfx`，使用 0.2.83 片源时再执行 `-Build defense-083` |
+| 旧处决合成与人物打包 | 按脚本输入分别用 `-Build workshop-080-c1`、`-Build c1-local`、`-Build lord-081` |
+| 单个 MiniMax 任务的重复输入图 | `-Job` 后接任务目录名 |
+
+表中短参数均接在 `./tools/game/restore-test.ps1` 后。保留本机 `build/test-dedup/` 中的 `duplicates.csv`、`build.csv` 和两表 Source 列指向的文件。索引不含文件内容。历史 `content/` 目录可能不完整，安装和分发使用已校验的 ZIP。LLVM 工具别名和旧处决录制内的少数重复帧使用硬链接，见 `shared.csv`，修改时应先另存。
+
+保留 C1 对照、处决、陨石系列和防御牌等复剪所用录制及测试日志。已删除的连续帧见 `retired-frames.csv`。MiniMax 的 155 组输出已按帧数和画面核对视频，未匹配到已有成片的任务按原始编码参数导出到对应的 `output/result.mp4`。路径见 `encoded.tsv`。MP4 为有损成片，不能逐字节恢复已清理的 PNG。
+
 ## 防御牌定稿
 
 本轮定稿按效果和版本存放。四份 `export/frames.zip` 各自包含裁边 PNG 数据和对应的九列索引，共 481 张贴图和 5 份索引，摘要见同目录上一级的 `config.json`。正常构建由 [selected.py](../../tools/vfx/defense/selected.py) 校验和恢复，不依赖试画目录。倒映实时采样人物，只有选版配置和运行代码，没有离线贴图。
