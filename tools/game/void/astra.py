@@ -91,6 +91,32 @@ process.stdout.write(buf);"""
     files[table] = b"".join(b"\t".join(row)+b"\n" for row in rows)
 
 
+def add_drawings(files, data):
+    # Store the compact index and use the same native Zstd cache as the other FX.
+    r = BytesIO(data)
+
+    def number():
+        return struct.unpack("<I", r.read(4))[0]
+
+    assert r.read(4) == b"INK2"
+    r.seek(1024 + 240 * 8, 1)
+    for _ in range(number()):
+        r.seek(number(), 1)
+        first, last = struct.unpack("<ii", r.read(8))
+        r.seek(16 + 12 * (last-first+1), 1)
+    count = number()
+    index = bytearray(data[:r.tell()])
+    for i in range(count):
+        size, length = number(), number()
+        payload = r.read(length)
+        assert len(payload) == length and 0 < size <= 704 * 1024
+        index.extend(struct.pack("<I", size))
+        files[f"gpt_regent/ink/{i}.zst"] = (
+            struct.pack("<4sIIII", b"GCPF", 2, size+1, size, length) + payload + b"GCPF")
+    assert r.tell() == len(data)
+    files["gpt_regent/ink/index.bin"] = bytes(index)
+
+
 def build(archive, target):
     with ZipFile(archive) as old:
         header, files = unpack(BytesIO(old.read("GPTRegent/GPTRegent.pck")))
@@ -110,6 +136,7 @@ def build(archive, target):
                            if k in ("idle_loop", "hurt")}
     files["gpt_regent/regent-study.spine-json"] = json.dumps(clock, separators=(",", ":")).encode()
     trim_writing(files)
+    add_drawings(files, (target.parent / "assets/ink.bin").read_bytes())
     pack(target, header, files)
     print("Verified Astra PCK", len(files), target.stat().st_size)
 

@@ -33,7 +33,7 @@
   </PropertyGroup>
   <Import Project="$(RitsuLibRoot)/RitsuLib.References.props" />
   <ItemGroup Condition="'$(C1Bundle)'!=''">
-    <EmbeddedResource Condition="'$(VoidBundle)'!=''" Include="$(VoidBundle)/*.png;$(VoidBundle)/field.bin;$(VoidBundle)/ink.bin;Void/*.gdshader" LogicalName="GPTRegent.Void.%(Filename)%(Extension)" />
+    <EmbeddedResource Condition="'$(VoidBundle)'!=''" Include="$(VoidBundle)/*.png;$(VoidBundle)/field.bin;Void/*.gdshader" LogicalName="GPTRegent.Void.%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(C1Bundle)" LogicalName="GPTRegent.C1.bin" />
     <Compile Remove="WingTracks.g.cs" />
     <Compile Include="../../tools/rig/c1-study/live/Mix.cs.txt" />

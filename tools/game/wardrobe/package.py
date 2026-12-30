@@ -15,11 +15,11 @@ DLL = "GPTRegent/GPTRegent.dll"
 PCK = "GPTRegent/GPTRegent.pck"
 ACTORS = OUT / "actors"
 VOID = "--void" in sys.argv
-VERSION = "0.2.89" if VOID else "0.2.86"
+VERSION = "0.2.90" if VOID else "0.2.86"
 if VOID:
     BASE = OUT / "GPTRegent-0.2.86.zip"
     BASE_SHA = "ec7d846aefe1a3e3461eddc2e719f9914a4e3995dc84e62be2d7d8cf0ce774cd"
-    OUT = ROOT / "build/void-089"
+    OUT = ROOT / "build/void-090"
 
 
 def digest(path):
@@ -44,11 +44,12 @@ def verify_character(path):
         require(all(name.encode(enc) not in data for enc in ("ascii", "utf-16le")), name)
     if VOID:
         for removed in ("GPTRegent.Lord.bin", "GPTRegent.Rig.lord", "GPTRegent.Wardrobe.bin",
-                        "VoidWings", "GPTAppearance", "LordRig"):
+                        "VoidWings", "GPTAppearance", "LordRig", "GPTRegent.Void.ink.bin"):
             require(all(removed.encode(enc) not in data for enc in ("ascii", "utf-16le")), removed)
         for token in ("Genesis", "SwordSage", "TheSealedThrone", "VoidScene", "TryForm", "InkBook", "GPTRegent.Void.ink.gdshader", "GPTRegent.Void.actor.gdshader", "GPTRegent.Void.spread.gdshader"):
             require(token.encode() in data, token)
-        for name in ("e2.png", "proof.png", "paper.png", "field.bin", "ink.bin"):
+        require("res://gpt_regent/ink/index.bin".encode("utf-16le") in data, "Expected PCK ink index")
+        for name in ("e2.png", "proof.png", "paper.png", "field.bin"):
             require((OUT / "assets" / name).read_bytes() in data, name)
         for src in ("c1.bin", "rig.json.gz"):
             require((ROOT / "build/c1-local" / src).read_bytes() in data, src)

@@ -63,6 +63,12 @@ internal static class CombatTest
             GD.Print("[test] starting offline combat");
             while (NGame.Instance == null) await Wait(.1);
             await NGame.Instance.GameStartupComplete;
+#if VOID_LORD
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_INK_CHECK") is {Length:>0} originalInk){
+                BattleEffects.CheckInk(originalInk);
+                NGame.Instance.Quit();return;
+            }
+#endif
 #if LORD_PACKED
             if(System.Environment.GetEnvironmentVariable("GPT_CHARACTER_GALLERY") is {Length:>0} clips){
                 await Motions.Gallery(tree,path,clips);

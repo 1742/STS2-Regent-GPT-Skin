@@ -4,6 +4,16 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
+## 本地测试版 0.2.90
+
+[四包 ZIP](../../build/void-090/GPTRegent-0.2.90.zip) · [20 项校验](../../build/void-090/SHA256SUMS.txt) · [作图格式](../vfx/void-lord.md#runtime)
+
+构建用 `./tools/game/build.ps1 -VoidLord`。中间数据为 build/void-090/plates/ink.bin，压缩后写到 assets/ink.bin，再由 astra.py 拆成 PCK 内的索引和 Zstd 块。加 `-ReuseSheets` 可复用未变的作图，每次仍会解压核对全部像素与元数据。此次直接复用 0.2.89 原始图层。人物包必须成对更新 DLL 和 PCK。用 `./tools/game/wardrobe/install.ps1 -Compact -CheckOnly` 复核四包。安装和回退入口以本机 0.2.87 为基线。
+
+在 0.115.0 隔离副本使用离线档 40004。先构建 `-VoidLord -Smoke`，再将 `GPT_REGENT_INK_CHECK` 设为原版图层文件的绝对路径，运行 `./tools/game/smoke.ps1 -TestFolder void-090`。清除这个环境变量，设 `GPT_REGENT_VOID=1` 和 `GPT_REGENT_GUARD_CAPTURE=1` 后再跑一次验证实战。此次 1,930 帧顺序和 386 次逆向隔帧读取全部与旧版逐字节一致。连续出牌、七组衔接、跨回合及清场通过。
+
+本机单次读取测试包含文件访问、解压和像素还原，不含纹理上传。顺序平均耗时由 0.264 降至 0.251 ms，95 分位由 1.045 升至 1.083 ms，逆向每五帧抽一帧的平均耗时由 0.267 升至 0.504 ms。较大分块能再节省约 2.2 MiB，顺序读取的 95 分位上升到 1.581 ms，因此选用小分块。
+
 ## 本地测试版 0.2.89
 
 [四包 ZIP](../../build/void-089/GPTRegent-0.2.89.zip) · [20 项校验](../../build/void-089/SHA256SUMS.txt) · [触发与持续时间](../vfx/void-lord.md#runtime)

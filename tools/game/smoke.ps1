@@ -66,6 +66,7 @@ try{
  if($env:GPT_REGENT_ART -eq '1'){$passed='[test] portraits passed'}
  if($env:GPT_REGENT_FRAMES -eq '1'){$passed='[test] frames captured'}
  if($env:GPT_REGENT_PILES -eq '1'){$passed='[test] piles passed'}
+ if($env:GPT_REGENT_INK_CHECK){$passed='[test] ink passed'}
  if($env:GPT_REGENT_SELECT -eq '1'){$passed='[test] select passed'}
  if($env:GPT_CHARACTER_GALLERY){$passed='[test] character gallery passed'}
  if($env:GPT_REGENT_EVENT_SHOTS -eq '1'){$passed='[test] event screenshots passed'}
