@@ -1065,6 +1065,7 @@ internal static class CombatTest
             bool landingTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_LANDING")=="1";
             bool rainTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_RAIN")=="1";
             bool meteorTest=System.Environment.GetEnvironmentVariable("GPT_REGENT_METEOR")=="1";
+            bool longHits=voidTest&&System.Environment.GetEnvironmentVariable("GPT_REGENT_LONG_HITS")=="1";
             int strikes=0;
             async Task Play<T>(bool target=false,bool other=false) where T:CardModel {
                 var card=hand.Cards.OfType<T>().First();
@@ -1096,7 +1097,7 @@ internal static class CombatTest
                     if(player.PlayerCombatState!.DrawPile.Cards.First()!=selected)throw new Exception("Photon top card");
                     GD.Print("[test] rift put back ",selected.Id.Entry);
                 }
-                for(int i=0;i<(dustTest?1600:lanceTest?600:100) && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
+                for(int i=0;i<(dustTest||longHits?1600:lanceTest?600:100) && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
 #if VOID_LORD
                 if(voidTest)await Wait(!BattleEffects.InForm(hero)||card is VoidForm?2.1:card.Type==CardType.Attack?.64:1.10);
@@ -1626,6 +1627,63 @@ internal static class CombatTest
                         GD.Print("[test] E2 amount ",amount);
                     }
                     CheckE2(2);
+                    BattleEffects.CheckShapeBags();
+                    if(longHits){
+                        const int count=50;
+                        var foes=combat.HittableEnemies.ToArray();
+                        foreach(var foe in foes){
+                            await CreatureCmd.SetMaxHp(foe,1200);await CreatureCmd.SetCurrentHp(foe,1200);
+                        }
+                        async Task CheckChain<T>(int perHit,int targets,bool aimed=false) where T:CardModel {
+                            var before=foes.Select(f=>f.CurrentHp+f.Block).ToArray();
+                            int start=BattleEffects.Events.Count;
+                            await Play<T>(aimed);
+                            var sequence=BattleEffects.Events.Skip(start).Select(e=>e.Name)
+                                .Where(n=>n.StartsWith("E2 impact ")).ToArray();
+                            var damage=foes.Select((f,i)=>before[i]-f.CurrentHp-f.Block).ToArray();
+                            GD.Print($"[test] long {typeof(T).Name} contacts={sequence.Length} damage={string.Join(",",damage)}");
+                            if(!sequence.SequenceEqual(Enumerable.Range(1,count).SelectMany(i=>Enumerable.Repeat("E2 impact "+i,targets)))||
+                                damage.Sum()!=count*targets*perHit||damage.Any(d=>d%perHit!=0)||
+                                (targets>1&&damage.Any(d=>d!=count*perHit))||(aimed&&damage.Max()!=count*perHit))
+                                throw new Exception("Long chain mismatch "+typeof(T).Name);
+                            if(aimed)await PlayerCmd.GainEnergy(2,player);
+                            await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                        }
+                        await PlayerCmd.SetStars(count,player);
+                        await Add<Stardust>();await CheckChain<Stardust>(5,1);
+                        await Add<Radiate>();
+                        var hits=(MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar)hand.Cards.OfType<Radiate>().Single().DynamicVars["CalculatedHits"];
+                        int need=count-(int)hits.Calculate(null);
+                        if(need>0)await PlayerCmd.GainStars(need,player);
+                        if(hits.Calculate(null)!=count)throw new Exception("Radiate setup "+hits.Calculate(null));
+                        await CheckChain<Radiate>(3,foes.Length);
+                        int firstDrill=BattleEffects.Events.Count;
+                        for(int test=0;test<3;test++){
+                            await PlayerCmd.SetEnergy(count/2,player);
+                            await Add<HeavenlyDrill>();await CheckChain<HeavenlyDrill>(8,1,true);
+                        }
+                        var moves=BattleEffects.Events.Skip(firstDrill).Select(e=>e.Name).ToArray();
+                        foreach(string move in new[]{"E2 Ellipse","E2 Newton","E2 spin","E2 spin end 50"})
+                            if(moves.Count(name=>name==move)!=1)throw new Exception("Drill rotation "+move);
+                        await Wait(2.8);CheckE2(2);
+                        NHoverTipSet.shouldBlockHoverTips=false;
+                        GD.Print("[test] E2 long chains passed");
+                        return;
+                    }
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_DRAFTS")=="1"){
+                        // Give all six compositions the same five foreground strokes.
+                        for(int sheet=0;sheet<6;sheet++){
+                            for(int i=0;i<5;i++){
+                                await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                            }
+                            await Wait(sheet==2?2.7:.58);
+                        }
+                        var names=BattleEffects.Events.Where(e=>e.Name.StartsWith("E2 draft ")).Select(e=>e.Name).ToArray();
+                        if(names.Length!=6||names.Distinct().Count()!=6)throw new Exception("Repeated draft sheet");
+                        GD.Print("[test] six drafts passed");
+                        NHoverTipSet.shouldBlockHoverTips=false;
+                        return;
+                    }
                     var priorHp=combat.HittableEnemies.Sum(c=>c.CurrentHp);
                     for(int i=0;i<5;i++){await Add<StrikeRegent>();await Play<StrikeRegent>(true);}
                     if(combat.HittableEnemies.Sum(c=>c.CurrentHp)>=priorHp)throw new Exception("No damage");
@@ -1642,12 +1700,18 @@ internal static class CombatTest
                     await Add<SevenStars>();await Play<SevenStars>();
                     await Add<StrikeRegent>();await Play<StrikeRegent>(true);
                     await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                    await Add<CelestialMight>();await Play<CelestialMight>(true);
                     await PlayerCmd.GainEnergy(20,player);
+                    int groupStart=BattleEffects.Events.Count;
                     for(int i=0;i<3;i++){
                         await Add<Venerate>();await Play<Venerate>();
                         await Add<DefendRegent>();await Play<DefendRegent>();
                         await Add<ChildOfTheStars>();await Play<ChildOfTheStars>();
                     }
+                    var drawn=BattleEffects.Events.Skip(groupStart).Select(e=>e.Name).ToArray();
+                    foreach(string id in new[]{"Mobius","Inverse","Bezier","Envelope","Potential","Norm","Basis","Symmetry","Disk"})
+                        if(drawn.Count(e=>e=="E2 "+id)!=1)throw new Exception("Missing or repeated "+id);
+                    if(!BattleEffects.Events.Any(e=>e.Name=="E2 join Open"))throw new Exception("Missed ellipse handoff");
                     if(hero.Block<=0)throw new Exception("No block");
                     await ForgeCmd.Forge(10,player,null);await Wait(.55);
                     await Play<SovereignBlade>(true);
@@ -2475,7 +2539,7 @@ internal static class CombatTest
                 BattleEffects.InkSample(frame,tree.Root.GetViewportRid());
 #endif
                 double t=(Time.GetTicksMsec()-start)/1000.0;
-                if(t>(gallery?220:80))throw new Exception("Timed out");
+                if(t>(gallery||longHits?220:80))throw new Exception("Timed out");
 #if VOID_LORD
                 if(voidTest&&System.Environment.GetEnvironmentVariable("GPT_REGENT_GUARD_CAPTURE")=="1")t=frame/40.0;
                 else

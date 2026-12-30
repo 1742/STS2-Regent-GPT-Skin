@@ -4,6 +4,24 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
+## 本机版 0.2.93
+
+[四包 ZIP](../../build/void-093/GPTRegent-0.2.93.zip) · [20 项校验](../../build/void-093/SHA256SUMS.txt) · [选效与长连段](../vfx/void-lord.md#selection)
+
+- 用 `./tools/game/build.ps1 -VoidLord -ReuseSheets` 构建到 build/void-093。可先从 0.2.92 复制 plates/ink.bin 到新版本同一相对路径。人物 PCK 与 0.2.92 的 SHA-256 一致。
+- 加 `-Smoke` 构建隔离包，设 `GPT_REGENT_VOID=1`、`GPT_REGENT_GUARD_CAPTURE=1`、`GPT_REGENT_NO_JPG=1` 后用 `./tools/game/smoke.ps1 -TestFolder void-093`。新测试检查 2,000 轮选效、6 种前序对应的优先项、三组技能类作图、回合切换和清场。不要把 Smoke 包装入 Steam。
+- 加 `GPT_REGENT_LONG_HITS=1` 并给上述测试命令加 `-CaptureFrames`。两只敌人各 1,200 血，星尘用 50 星、辐射 50 波、连续三张天际钻头各用 25 能量。每张后接打击。检查 300 个伤害落点、含格挡的伤害总量和三种单体多段各一次。结束后清除长连段开关。[实机节选](../../build/void-093/long.mp4)
+- 用 `./tools/game/wardrobe/install.ps1 -Chains -CheckOnly` 核对四包。关闭游戏后去掉 `-CheckOnly` 从 0.2.92 安装。备份在 backups/installations/before-093-chains，回退用 `./tools/game/wardrobe/install.ps1 -Chains -Rollback`。只更换人物 DLL 和四份版本清单。
+
+## 本机版 0.2.92
+
+[四包 ZIP](../../build/void-092/GPTRegent-0.2.92.zip) · [20 项校验](../../build/void-092/SHA256SUMS.txt) · [六套草稿](../vfx/void-lord.md#drafts)
+
+- 构建用 `./tools/game/build.ps1 -VoidLord -ReuseSheets`。输出在 build/void-092，人物 PCK 与 0.2.91 相同。0.2.91 构建入口见提交 5a85481。
+- 加 `-Smoke` 构建隔离测试版。设 `GPT_REGENT_VOID=1`、`GPT_REGENT_GUARD_CAPTURE=1`、`GPT_REGENT_DRAFTS=1`，执行 `./tools/game/smoke.ps1 -TestFolder void-092 -CaptureFrames`。离线档 40004 连打六组相同的五张打击，第三组后停 2.7 秒，检查六套草稿依次显现。清除 `GPT_REGENT_DRAFTS` 后再跑常规出牌、随机换页和清场。正式包不含固定顺序的测试开关。
+- 长连段回归使用相同的隔离测试版。清除 `GPT_REGENT_DRAFTS`，保留 `GPT_REGENT_VOID=1` 和 `GPT_REGENT_GUARD_CAPTURE=1`，加 `GPT_REGENT_LONG_HITS=1` 后运行上面的录像命令。两只敌人各 1,200 血，星尘用 50 星，辐射补至本回合 50 次，天际钻头用 25 能量。每张后接一次打击。三张牌分别核对 50、100、50 次命中及掉血与消耗格挡之和。此次实测三张牌分别造成 250、300、400 点伤害，均不计后接打击。[0.2.92 实机](../../build/void-092/long.mp4)
+- `./tools/game/wardrobe/install.ps1 -Drafts -CheckOnly` 校验四包。关闭游戏后去掉 `-CheckOnly` 从本机 0.2.91 安装，备份在 backups/installations/before-092-drafts。只更新人物 DLL 和四份版本清单。回退用 `./tools/game/wardrobe/install.ps1 -Drafts -Rollback`。
+
 ## 本机版 0.2.91
 
 [四包 ZIP](../../build/void-091/GPTRegent-0.2.91.zip) · [20 项校验](../../build/void-091/SHA256SUMS.txt) · [实测](live-ink.md) · [作图格式](../vfx/void-lord.md#runtime)

@@ -11,7 +11,6 @@ internal sealed partial class BattleEffects {
         internal record Page(int Start,int End,Vector2 Offset,int Width,int Height,Slot[] At);
         private readonly Dictionary<string,Page> pages=new();
         internal static Stream Index()=>new MemoryStream(Godot.FileAccess.GetFileAsBytes("res://gpt_regent/ink/index.bin"),false);
-        private readonly Vector2[] orbit=new Vector2[240];
         internal readonly ShaderMaterial flat=new(),soft=new();
         internal InkBook(){
             LivePlot.Warm();
@@ -25,7 +24,7 @@ internal sealed partial class BattleEffects {
             flat.Shader=soft.Shader=new(){Code=reader.ReadToEnd()};
             foreach(var m in new[]{flat,soft})m.SetShaderParameter("palette",palette);
             soft.SetShaderParameter("feather",true);
-            for(int i=0;i<orbit.Length;i++)orbit[i]=new(r.ReadSingle(),r.ReadSingle());
+            source.Position+=240*8; // INK3 legacy orbit. Targets now use the live tangent.
             int count=r.ReadInt32();
             for(int j=0;j<count;j++){
                 string id=System.Text.Encoding.ASCII.GetString(r.ReadBytes(r.ReadInt32()));
@@ -43,10 +42,6 @@ internal sealed partial class BattleEffects {
             if(source.Position!=source.Length)throw new InvalidDataException("Drawing index");
         }
         internal Page this[string name]=>pages[name];
-        internal (Vector2,Vector2) Head(int frame){
-            int k=Math.Clamp(frame-17,0,119)*2;
-            return (orbit[k],orbit[k+1]);
-        }
         internal void Read(Slot frame,Span<byte> data){
             var block=blocks[frame.Block];
             var file=FrameCache.Open(block.Path,block.Size);
@@ -138,20 +133,33 @@ internal sealed partial class BattleEffects {
         LivePlot? live;
         internal void Hide(){sprite.Hide();live?.Hide();}
         internal LivePlot Drawing=>live??=new LivePlot(sprite);
+        static readonly string[] proofIds=["Proof0","Proof1","Proof2","Proof3","Proof4"];
+        internal void ShowDraft(Draft sheet,int layer,Transform2D map,float opacity){
+            // The baked arcade already has lighter pencil strokes than the vector pages.
+            if(sheet==Draft.Arcade){Show(proofIds[layer],0,map,opacity*.76f);return;}
+            opacity*=.62f;
+            if(opacity<.003f){Hide();return;}
+#if COMBAT_TEST
+            using var timer=new InkTimer(proofIds[layer],0);
+#endif
+            sprite.Hide();
+            Drawing.DraftLayer(sheet,layer,map,opacity);
+        }
         internal void Show(string id,float frame,Transform2D map,float opacity){
             if(opacity<.003f){Hide();return;}
             var page=book[id];
-            int index=Math.Clamp(Mathf.RoundToInt(frame),page.Start,page.End)-page.Start;
+            int f=Mathf.RoundToInt(frame);
+            if(id is not ("Ellipse" or "Chladni" or "Lorenz"))f=Math.Clamp(f,page.Start,page.End);
 #if COMBAT_TEST
-            using var timer=new InkTimer(id,index+page.Start);
+            using var timer=new InkTimer(id,f);
 #endif
-            if(page.At[index].Block<0){
+            if(page.At[0].Block<0){
                 sprite.Hide();
-                Drawing.Render(id,index+page.Start,map,opacity);
+                Drawing.Render(id,f,map,opacity);
                 return;
             }
             live?.Hide();
-            var at=page.At[index];
+            var at=page.At[f-page.Start];
             bool resize=image==null||image.GetWidth()!=page.Width||image.GetHeight()!=page.Height;
             if(resize||at!=current){
                 if(resize)data=new byte[page.Width*page.Height];

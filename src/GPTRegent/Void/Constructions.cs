@@ -22,14 +22,14 @@ internal sealed partial class BattleEffects {
             }
             stroke.Time=0;
             stroke.Bolt=p.Kind==Shape.Lorenz;
-            if(p.Kind<=Shape.Singularity){
+            if(!p.Spin&&p.Kind<=Shape.Singularity){
                 stroke.Id="Hit"+p.Name;
                 stroke.Map=Align(Pin,Foci[p.Side],point);
             }else{
                 stroke.Id=p.Kind==Shape.Voronoi?"Both":"Spark"+((p.Hits-1)%7);
                 stroke.Map=new(0,point-new Vector2(120,120));
                 if(stroke.Bolt){
-                    var (q,r)=book.Head((int)p.Frame);
+                    var (q,r)=LivePlot.Tangent(Mathf.RoundToInt(p.Frame));
                     stroke.A=Arena*q;stroke.C=point;
                     stroke.B=stroke.A+(r-q).Normalized()*Min(82,point.DistanceTo(stroke.A)*.36f);
                 }

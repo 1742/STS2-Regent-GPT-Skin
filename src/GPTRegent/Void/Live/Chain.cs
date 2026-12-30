@@ -5,6 +5,29 @@ using static System.MathF;
 namespace GPTRegent;
 internal sealed partial class BattleEffects {
     sealed partial class LivePlot {
+        internal void SpinVortex(string id,Transform2D map,float age,float phase,float since,float close,float opacity){
+            node.Transform=map;node.Modulate=new Color(1,1,1,opacity);node.ZIndex=close>.18f?2:0;node.Show();
+            if(disk.IsValid)RenderingServer.CanvasItemSetVisible(disk,false);
+            if(sand.IsValid)RenderingServer.CanvasItemSetVisible(sand,false);
+            last="SpinVortex";Clear();
+            float pinch=since<0?0:S(since,0,.065f)*(1-S(since,.065f,.29f));
+            Chain(id,Min(32,-15+age*59),phase,pinch,close);
+            V target=id[^1]=='1'?U:T;
+            if(close>.17f){
+                alpha=S(close,.17f,.34f)*(1-S(close,.50f,.68f));
+                float q=S(close,.34f,.56f);
+                float r=29*(1-.86f*q);
+                Dot(target,r+3,W);Dot(target,r,K);
+                Arc(target,r+6,R,2.8f,-phase,-phase+4);
+                if(close>.32f){
+                    alpha*=1-q;
+                    Star(target,47+35*q,-phase*.2f);
+                    Dot(target,5,W);
+                    Arc(target,35+89*q,K,1.6f);
+                }
+            }
+            Submit();
+        }
         static V Center(V t){
             V n=(t-P).Normalized().Rotated(PI/2);
             return (P+t)/2+n*((269-t.Y)/(2*n.Y));
@@ -53,12 +76,16 @@ internal sealed partial class BattleEffects {
             alpha=up*fade;Label(P+new V(10,-16),"P");Arc(P,9,R,1.6f);Star(P,10);
         }
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
-        void Chain(string id,float f){
+        void Chain(string id,float f,float? angle=null,float squeeze=0,float release=0){
             bool far=id[^1]=='1';
             V t=far?U:T,m=Center(t),b=(P+t)/2,n=b+(t-P).Normalized().Rotated(PI/2)*(far?-30:-101);
             if(id[0]=='C'){Compass(t,m,n,f,id[1]=='h',1);return;}
             float h=f+(id[0]=='H'?0:id[0]=='V'?27:54),u=h-27,v=id[0]=='S'?f:f-55;
             float bend=S(u,-15,-2),yaw=S(v,-18,-3),fall=S(v,-14,0);
+            if(angle.HasValue){
+                yaw=S(f,-2,29)*.14f+.86f*S(release,0,.32f);
+                fall=S(release,.09f,.42f);
+            }
             float opacity=1-.78f*S(h,-15,-4)-.22f*bend;
             if(opacity>.001f)Compass(t,m,n,h+27,true,opacity);
             V Pair(float y,int side)=>new(m.X+side*Sqrt(P.DistanceSquaredTo(m)-(y-m.Y)*(y-m.Y)),y);
@@ -89,9 +116,15 @@ internal sealed partial class BattleEffects {
             alpha=S(bend,0,.3f);
             float twist=1.12f+1.32f*S(u,-14,3)+1.04f*yaw,spin=-(u+9)*.16f-.003f*Max(0,u)*Max(0,u)-2.1f*fall;
             float radius=111*(1-.21f*S(u,-5,2))*(1+.47f*yaw)*(1-fall),length=1-S(v,-16,-1);
+            if(angle.HasValue){
+                spin=-1.15f-angle.Value;
+                radius*=1-.21f*squeeze;
+                length=(1-S(release,.01f,.40f));
+                twist+=.09f*squeeze+.09f*Sin(angle.Value*.47f);
+            }
             V Coil(int j,float x,float off){
                 float w=1-x,a=spin+j*PI+Tau*twist*(.74f*x+.26f*x*x)+off;
-                float r=radius*(1-Exp(-x*17)*(1-yaw))*Pow(w,.72f);
+                float r=radius*(1-Exp(-x*17)*(1-(angle.HasValue?S(release,.01f,.3f):yaw)))*Pow(w,.72f);
                 V p=t.Lerp(P,length*w)+new V(r*(.76f+.24f*yaw)*Cos(a),-Sin(PI*x)*60*length+r*Sin(a));
                 return Point(j,x).Lerp(p,bend);
             }

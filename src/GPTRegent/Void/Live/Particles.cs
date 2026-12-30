@@ -21,12 +21,14 @@ internal sealed partial class BattleEffects {
             void vertex(){
                 int i=int(VERTEX.x+.5);
                 float x=float(i),f=phase.x;
-                int j=int(phase.y);
-                vec2 p=mix(texelFetch(cloud,ivec2(i,j),0).xy,texelFetch(cloud,ivec2(i,j+1),0).xy,phase.z);
-                p=mix(p,texelFetch(cloud,ivec2(i,7),0).xy,phase.w);
+                // The last three rows store scattered grains, ordering and partition seeds.
+                int modes=textureSize(cloud,0).y-3;
+                int j=int(phase.y),next=(j+1)%modes;
+                vec2 p=mix(texelFetch(cloud,ivec2(i,j),0).xy,texelFetch(cloud,ivec2(i,next),0).xy,phase.z);
+                p=mix(p,texelFetch(cloud,ivec2(i,modes),0).xy,phase.w);
                 p+=shape.x*vec2(sin(x*5.8+f*.31),cos(x*3.1+f*.37));
                 if(guard.x>0.){
-                    float u=texelFetch(cloud,ivec2(i,8),0).x;
+                    float u=texelFetch(cloud,ivec2(i,modes+1),0).x;
                     float r=float(i%137)/137.;
                     float a=smoothstep(0.,1.,guard.y*1.45-.45*r);
                     float b=smoothstep(0.,1.,guard.z*1.36-.36*r);
@@ -43,7 +45,7 @@ internal sealed partial class BattleEffects {
                     }
                     p=mix(p,q+vec2(cos(x),sin(x*7.))*5.,a);
                     p.y-=sin(PI*a)*(47.+153.*r)+sin(b*PI)*112.*(r-.34);
-                    p=mix(p,texelFetch(cloud,ivec2(i%10,9),0).xy,b);
+                    p=mix(p,texelFetch(cloud,ivec2(i%10,modes+2),0).xy,b);
                 }
                 radius=.5*VERTEX.y*(1.-.28*phase.w);
                 coord=UV*(radius+1.);

@@ -115,7 +115,7 @@ internal sealed partial class BattleEffects {
         }
         internal void Hide()=>node.Hide();
         internal void Render(string id,int f,Transform2D map,float opacity){
-            node.Transform=map;node.Modulate=new Color(1,1,1,opacity);node.Show();
+            node.ZIndex=0;node.Transform=map;node.Modulate=new Color(1,1,1,opacity);node.Show();
             if(last==id&&frame==f)return;
             last=id;frame=f;
             Clear();

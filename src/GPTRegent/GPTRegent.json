@@ -3,7 +3,7 @@
   "name": "GPT 储君 · 人物 / Character",
   "author": "GPT Regent project",
   "description": "常态 Astra。单人战斗首次打出虚空形态、创世纪、封印王座或剑圣进入 Lord，持续到战斗结束。含快速闪烁，可在 RitsuLib 关闭变身。卡图、界面和文本另选。In solo combat, playing Void Form, Genesis, The Sealed Throne or Sword Sage transforms Astra into Lord until combat ends. Includes rapid flashes. Transformation can be disabled in RitsuLib. Card art, UI and text are optional.",
-  "version": "0.2.91",
+  "version": "0.2.93",
   "min_game_version": "0.114.0",
   "has_pck": true,
   "has_dll": true,

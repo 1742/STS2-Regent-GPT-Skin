@@ -201,6 +201,7 @@ internal sealed partial class BattleEffects
                     Trace("mass damage "+hit.Result.UnblockedDamage);
 #endif
 #if VOID_LORD
+                if(latest is CardPlayFinishedEntry resolved)form?.EndSpin(resolved);
                 if(form!=null && latest is DamageReceivedEntry impact && impact.Dealer==owner && impact.Receiver!=owner)
                     form.Impact(impact);
 #endif

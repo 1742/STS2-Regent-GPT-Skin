@@ -7,8 +7,17 @@ internal sealed partial class BattleEffects {
     sealed partial class LivePlot {
         Rid sand;
         const int Count=7600;
-        static readonly (int m,int n,int sign)[] modes=[(1,2,-1),(1,3,1),(2,3,-1),(1,4,-1),(3,5,1),(2,6,-1),(4,7,1)];
-        static readonly V[] cloud=new V[Count*10];
+        static readonly (int m,int n,int sign)[] modes=[
+            (1,2,-1),(1,3,1),(2,3,-1),(1,4,-1),
+            (3,5,1),(2,6,-1),(4,7,1),(3,4,1),
+            (3,7,-1),(4,6,-1),(2,5,1),(1,5,-1),
+            (1,7,1),(5,7,-1),(4,8,1),(3,8,-1),
+            (2,8,-1),(2,4,1),(2,7,1),(5,6,-1),
+            (5,8,1),(6,8,-1),(4,7,-1),(1,6,1),
+            (2,6,1),(3,6,-1),(3,5,-1),(1,3,-1),
+            (1,4,1),(3,4,-1),(2,3,1),(1,2,1)
+        ];
+        static readonly V[] cloud=new V[Count*(modes.Length+3)];
         static Task? prepare;
         internal static void Warm(){
             prepare??=Task.Run(()=>{
@@ -29,11 +38,11 @@ internal sealed partial class BattleEffects {
                     double x=Next(),y=Next(),dx=(Next()-.5)*(Next()<.8?6:24),dy=(Next()-.5)*(Next()<.8?6:24);
                     Color c=Next()<.09?R:Next()<.67?K:new Color(K,.57f);
                     GrainQuad(i,(float)(.87+Next()*1.82),c);
-                    cloud[Count*8+i]=new((float)(i*.61803399%1),0);
-                    if(i<10)cloud[Count*9+i]=seeds[i];
-                    for(int j=0;j<8;j++){
+                    cloud[Count*(modes.Length+1)+i]=new((float)(i*.61803399%1),0);
+                    if(i<10)cloud[Count*(modes.Length+2)+i]=seeds[i];
+                    for(int j=0;j<=modes.Length;j++){
                         double u=x,v=y;
-                        if(j<7){
+                        if(j<modes.Length){
                             var (m,n,sign)=modes[j];
                             for(int k=0;k<9;k++){
                                 double a=m*Math.PI*u,b=n*Math.PI*v,e=n*Math.PI*u,d=m*Math.PI*v;
@@ -147,9 +156,9 @@ internal sealed partial class BattleEffects {
                 if(id=="Envelope")Envelope(f);else if(id=="Norm")Norm(f,n);else Potential(f);
             }
             float k=guard?Min(108,48+(f-16)*10/6):f;
-            float cycle=Math.Clamp((k-48)/10,0,6),start=S(k,18,44);
-            int j=Math.Min(5,(int)cycle);
-            float t=S(cycle-j,.28f,1),rest=Max(1-start,S(k,112,135)),agitation=Sin(t*PI)*13+rest*32;
+            float cycle=Max(0,(k-48)/10),start=S(k,18,44);
+            int j=(int)cycle;
+            float t=S(cycle-j,.28f,1),rest=1-start,agitation=Sin(t*PI)*13+rest*32;
             alpha=guard?1-S(f,52,62):1;
             if(alpha>0){
                 Line(P,P.Lerp(new(578,315),start),K,1.6f);
@@ -158,10 +167,10 @@ internal sealed partial class BattleEffects {
                 Path(edges,G,1,true,12);foreach(var p in edges)Pin(p,K,5);
                 float z=S(Abs(k-48-Round(cycle)*10),0,6);
                 foreach(var p in new[]{T,U})Arc(p,12+58*z,R,2.5f*(1-z)+.35f,0,Tau,18);
-                var mode=modes[j+(t>.5f?1:0)];Label(new(602,106),$"{mode.m} , {mode.n}");
+                var mode=modes[(j+(t>.5f?1:0))%modes.Length];Label(new(602,106),$"{mode.m} , {mode.n}");
             }
             alpha=guard?(1-S(f,96,119))*(1-.81f*arrive+.31f*leave):1;
-            dust!.SetShaderParameter("phase",new Vector4(k,j,t,rest));
+            dust!.SetShaderParameter("phase",new Vector4(k,j%modes.Length,t,rest));
             dust.SetShaderParameter("guard",new Vector4(id=="Envelope"?1:id=="Potential"?2:id=="Norm"?3:0,arrive,leave,n));
             dust.SetShaderParameter("shape",new Vector4(agitation,Parabola(0,f).X,f-54,alpha));
         }

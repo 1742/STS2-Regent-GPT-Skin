@@ -4,7 +4,15 @@
 
 ## Lord 虚空形态
 
-**本机版 0.2.91**　[完整四包](build/void-091/GPTRegent-0.2.91.zip) · [校验表](build/void-091/SHA256SUMS.txt) · [实机录像](build/void-091/E2-game.mp4) · [构建、安装和回退](docs/development/game.md#本机版-0291)
+**本机版 0.2.93**　[完整四包](build/void-093/GPTRegent-0.2.93.zip) · [校验表](build/void-093/SHA256SUMS.txt) · [长连段实机](build/void-093/long.mp4) · [安装和回退](docs/development/game.md#本机版-0293)
+
+Lord 的单体多段、普通技能、主动防御和能力各有三种[候选作图](docs/vfx/void-lord.md#selection)。同组每轮各用一次，优先衔接前一笔，跨轮避免连出同一种。单体单段保留从定圆到奇点的演化。单体多段新增持续涡线，星尘的洛伦兹轨迹、辐射的振型和大椭圆反射都能延续到长连段后半程。四包 ZIP 为 250.22 MiB。
+
+**0.2.92**　[完整四包](build/void-092/GPTRegent-0.2.92.zip) · [校验表](build/void-092/SHA256SUMS.txt) · [六套草稿对比](build/void-092/drafts.png) · [出牌实机](build/void-092/drafts.mp4) · [构建、安装和回退](docs/development/game.md#本机版-0292)
+
+Lord 的白纸拱廊上会随机浮现六套[数学草稿](docs/vfx/void-lord.md#drafts)。连牌逐层显稿，画满五层后下一笔换页，中断后再起笔也会换页。每轮六套不重复，上一轮最后一页和下一轮第一页也会错开。草稿颜色已调浅，前景作图和变身保持原样。
+
+**0.2.91**　[完整四包](build/void-091/GPTRegent-0.2.91.zip) · [校验表](build/void-091/SHA256SUMS.txt) · [实机录像](build/void-091/E2-game.mp4) · [构建、安装和回退](docs/development/game.md#本机版-0291)
 
 Lord 的 19 种主作图在游戏内实时绘制，命中、过渡与草稿按需读取。J 变身时分步准备首笔，双曲圆盘和 7,600 粒砂复用固定网格。人物 PCK 内的作图资源约 5.21 MiB，四包 ZIP 为 250.21 MiB，解压后 256.51 MiB。[优化与实测](docs/development/live-ink.md) · [数学特效与衔接](docs/vfx/void-lord.md)
 

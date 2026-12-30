@@ -1,13 +1,13 @@
-param([switch]$Live,[switch]$Compact,[switch]$Astra,[switch]$Ink,[switch]$VoidLord,[switch]$Rollback, [string]$Game='F:/Steam/steamapps/common/Slay the Spire 2', [switch]$CheckOnly)
+param([switch]$Chains,[switch]$Drafts,[switch]$Live,[switch]$Compact,[switch]$Astra,[switch]$Ink,[switch]$VoidLord,[switch]$Rollback, [string]$Game='F:/Steam/steamapps/common/Slay the Spire 2', [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../../..").Path
 $mods=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath("$Game/mods")
-$backup=if($Live){"$root/backups/installations/before-091-live"}elseif($Compact){"$root/backups/installations/before-090-compact"}elseif($Astra){"$root/backups/installations/before-089-astra"}elseif($Ink){"$root/backups/installations/before-088-ink"}elseif($VoidLord){"$root/backups/installations/before-087-void"}else{"$root/backups/installations/before-086-wardrobe"}
-$archive=if($Live){"$root/build/void-091/GPTRegent-0.2.91.zip"}elseif($Compact){"$root/build/void-090/GPTRegent-0.2.90.zip"}elseif($Astra){"$root/build/void-089/GPTRegent-0.2.89.zip"}elseif($Ink){"$root/build/void-088/GPTRegent-0.2.88.zip"}elseif($VoidLord){"$root/build/void-087/GPTRegent-0.2.87.zip"}else{"$root/build/compat086/GPTRegent-0.2.86.zip"}
+$backup=if($Chains){"$root/backups/installations/before-093-chains"}elseif($Drafts){"$root/backups/installations/before-092-drafts"}elseif($Live){"$root/backups/installations/before-091-live"}elseif($Compact){"$root/backups/installations/before-090-compact"}elseif($Astra){"$root/backups/installations/before-089-astra"}elseif($Ink){"$root/backups/installations/before-088-ink"}elseif($VoidLord){"$root/backups/installations/before-087-void"}else{"$root/backups/installations/before-086-wardrobe"}
+$archive=if($Chains){"$root/build/void-093/GPTRegent-0.2.93.zip"}elseif($Drafts){"$root/build/void-092/GPTRegent-0.2.92.zip"}elseif($Live){"$root/build/void-091/GPTRegent-0.2.91.zip"}elseif($Compact){"$root/build/void-090/GPTRegent-0.2.90.zip"}elseif($Astra){"$root/build/void-089/GPTRegent-0.2.89.zip"}elseif($Ink){"$root/build/void-088/GPTRegent-0.2.88.zip"}elseif($VoidLord){"$root/build/void-087/GPTRegent-0.2.87.zip"}else{"$root/build/compat086/GPTRegent-0.2.86.zip"}
 
 function Read-RegentHashes($version){
     $hashes=@{}
-    $folder=if($version -in '087','088','089','090','091'){"void-$version"}else{"compat$version"}
+    $folder=if($version -in '087','088','089','090','091','092','093'){"void-$version"}else{"compat$version"}
     foreach($line in Get-Content -LiteralPath "$root/build/$folder/SHA256SUMS.txt"){
         if($line -notmatch '^([a-f0-9]{64})  (GPTRegent(?:UI|Cards|Text)?/[\w-][\w.-]*)$'){
             throw "Bad checksum entry $line"
@@ -27,7 +27,13 @@ function Assert-RegentFiles($folder,$hashes){
 }
 
 if(!$CheckOnly -and (Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue)){throw 'Game running'}
-if($Live){
+if($Chains){
+    $old=Read-RegentHashes '092'
+    $new=Read-RegentHashes '093'
+}elseif($Drafts){
+    $old=Read-RegentHashes '091'
+    $new=Read-RegentHashes '092'
+}elseif($Live){
     $old=Read-RegentHashes '087'
     $new=Read-RegentHashes '091'
 }elseif($Compact){

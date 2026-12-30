@@ -25,13 +25,15 @@ internal sealed partial class BattleEffects {
             internal string Name="",Join="";
             internal bool Fresh=true;
             internal int Hits;
-            internal CardModel? Source;
+            internal CardPlayStartedEntry? Play;
+            internal bool Spin;
+            internal float Angle,Finish=-1,Kick;
             internal readonly HashSet<Creature> Wave=new();
             internal readonly List<Vector2> Sites=new();
             internal bool Attack=>Kind<=Shape.Lorenz;
         }
         Plot? plot;
-        int singles,multi,skills,defenses,powers;
+        int singles;
         float last=-10;
         DamageReceivedEntry? previousHit;
         Vector2 Position(Creature? creature){
@@ -53,35 +55,44 @@ internal sealed partial class BattleEffects {
         internal void Cast(CardPlayStartedEntry entry){
             var play=entry.CardPlay;var c=play.Card;
             if(clock-last>3)singles=0;
-            if(c.Type==CardType.Power)Start(Shape.Basis+powers++%3);
+            if(c.Type==CardType.Power)Start(DrawFrom(powers));
             else if(c.Type==CardType.Skill){
-                if(Motions.Select(c)!="guard")Start(Shape.Mobius+skills++%3);
+                if(Motions.Select(c)!="guard")Start(DrawFrom(skills));
             }else if(c.Type==CardType.Attack){
                 bool all=c.TargetType==TargetType.AllEnemies;
                 bool repeated=c is SovereignBlade && c.DynamicVars.HitCount.IntValue>1;
+                bool targetedMulti=!all&&play.Target!=null&&(repeated||
+                    c is CelestialMight or LunarBlast or HeavenlyDrill||c.GetType().Name=="MyShinies");
                 Shape shape=c switch{
                     Stardust=>Shape.Lorenz,
                     SevenStars or Radiate or AstralPulse=>Shape.Chladni,
                     _ when all=>repeated?Shape.Chladni:Shape.Voronoi,
                     _ when play.Target==null=>Shape.Lorenz,
-                    _ when repeated||c is CelestialMight or LunarBlast or HeavenlyDrill||c.GetType().Name=="MyShinies"
-                        =>multi++%2==0?Shape.Ellipse:Shape.Newton,
-                    _ when plot?.Kind==Shape.Newton=>Shape.Chord,
-                    _ when plot?.Kind==Shape.Chladni=>Shape.Vortex,
-                    _ when plot?.Kind is Shape.Lorenz or Shape.Vortex=>Shape.Singularity,
+                    _ when targetedMulti=>DrawFrom(multi),
+                    _ when Previous==Shape.Newton=>Shape.Chord,
+                    _ when Previous==Shape.Chladni=>Shape.Vortex,
+                    _ when Previous is Shape.Lorenz or Shape.Vortex=>Shape.Singularity,
                     _=>(Shape)(singles%5)
                 };
-                if(shape<=Shape.Singularity)singles=(int)shape+1;
+                if(!targetedMulti&&shape<=Shape.Singularity)singles=(int)shape+1;
                 Start(shape,play.Target);
-                plot!.Source=c;
+                plot!.Play=entry;
+                plot.Spin=targetedMulti&&shape==Shape.Vortex;
+                if(plot.Spin)Trace("E2 spin");
             }
         }
         internal void Block(bool manual){
-            if(manual)Start(Shape.Envelope+defenses++%3);
+            if(manual)Start(DrawFrom(defenses));
             shieldAge=0;
         }
+        internal void EndSpin(CardPlayFinishedEntry ended){
+            if(plot is {Spin:true, Finish:<0} p && p.Play?.CardPlay==ended.CardPlay){
+                p.Finish=p.Age;
+                Trace("E2 spin end "+p.Hits);
+            }
+        }
         internal void Impact(DamageReceivedEntry hit){
-            if(hit==previousHit||plot is not {Attack:true} p||hit.CardSource!=p.Source)return;
+            if(hit==previousHit||plot is not {Attack:true} p||hit.CardSource!=p.Play?.CardPlay.Card)return;
             previousHit=hit;
             // A long seven-hit play still hands its final stroke to the next card.
             last=clock;
@@ -92,7 +103,13 @@ internal sealed partial class BattleEffects {
                 if(p.Wave.Count==0)p.Hits++;
                 p.Wave.Add(hit.Receiver);
             }else{p.Target=t;p.Hits++;}
-            if(p.Hits>1&&p.Kind<=Shape.Singularity){p.Kind=Shape.Ellipse;SetMap(p);}
+            // An unfamiliar targeted attack may only reveal its extra hits here.
+            if(!p.Spin&&p.Hits==2&&p.Kind<=Shape.Singularity){
+                p.Kind=DrawFrom(multi);
+                p.Spin=p.Kind==Shape.Vortex;
+                SetMap(p);
+            }
+            if(p.Spin)p.Kick=1;
             if(p.Kind is not Shape.Voronoi and not Shape.Chladni||p.Wave.Count==1)p.LastHit=p.Age;
             StrikeAt(p,t);
             Trace("E2 impact "+p.Hits);
@@ -102,8 +119,11 @@ internal sealed partial class BattleEffects {
         readonly InkBook book=SharedInk??=new();
         static InkBook? SharedInk;
         readonly Node2D flashes=new(){Name="InkContacts",ZIndex=2};
-        readonly Plate[] graphite=new Plate[5];
-        readonly float[] reveal=new float[5];
+        readonly Plate[] graphite=new Plate[10];
+        readonly float[] reveal=new float[10];
+        readonly Draft[] sheets=new Draft[2];
+        int front=1;
+        Draft? opening;
         Plate main=null!,remnant=null!;
         Plot? prior;
         float shieldAge=1;
@@ -124,7 +144,7 @@ internal sealed partial class BattleEffects {
             return new Vector2(978-506,666-1525)*(205f/1513)+Sample(clock*15%360)+(hand>0?Sample(hand):Vector2.Zero);
         }
         void BindInk(){
-            for(int i=0;i<5;i++)graphite[i]=new(book,paper,"Graphite"+i);
+            for(int i=0;i<graphite.Length;i++)graphite[i]=new(book,paper,"Graphite"+i);
             main=new(book,root,"Stroke");
             remnant=new(book,root,"Underlay");
             root.AddChild(flashes);
@@ -179,24 +199,47 @@ internal sealed partial class BattleEffects {
                 }else p.Map=new(0,a-Foci[0]);
             }
         }
+        // Cosmetic only. Keep this independent of the game's and the glitch's RNG.
+        static readonly Draft[] bag=Enum.GetValues<Draft>();
+        static readonly Random draftRandom=new();
+        static int cursor=bag.Length;
+        static bool shuffled;
+        static Draft NextDraft(){
+            if(cursor==bag.Length){
+                var previous=bag[^1];
+                cursor=0;
+#if COMBAT_TEST
+                if(System.Environment.GetEnvironmentVariable("GPT_REGENT_DRAFTS")=="1")
+                    return bag[cursor++];
+#endif
+                draftRandom.Shuffle(bag);
+                if(shuffled&&bag[0]==previous){
+                    int k=draftRandom.Next(1,bag.Length);
+                    (bag[0],bag[k])=(bag[k],bag[0]);
+                }
+                shuffled=true;
+            }
+            return bag[cursor++];
+        }
         void BeginStroke(Plot p,Plot? old){
             SetMap(p);
-            if(old==null)depth=0;
-            depth=Math.Min(5,depth+1);
+            if(old==null||depth==5){
+                front^=1;
+                // A very fast second handoff can reuse a still-fading bank.
+                for(int i=front*5;i<front*5+5;i++){
+                    if(reveal[i]>0)graphite[i].Hide();
+                    reveal[i]=0;
+                }
+                sheets[front]=opening??NextDraft();
+                opening=null;
+                depth=0;
+                Trace("E2 draft "+sheets[front]);
+            }
+            depth++;
             (main,remnant)=(remnant,main);main.Hide();
             prior=old;
             if(old==null){remnant.Hide();return;}
-            p.Join=(old.Kind,p.Kind) switch {
-                (Shape.Circle or Shape.Chord,Shape.Ellipse)=>"Open",
-                (Shape.Ellipse,Shape.Voronoi)=>"Partition",
-                (Shape.Voronoi,Shape.Lorenz)=>"Chaos",
-                (Shape.Lorenz,Shape.Singularity)=>"Collapse",
-                (Shape.Newton,Shape.Chord)=>"Iterate",
-                (Shape.Chord,Shape.Chladni)=>"Grain",
-                (Shape.Chladni,Shape.Vortex)=>"Roll",
-                (>=Shape.Mobius and <=Shape.Bezier,Shape.Ellipse)=>"Bridge"+(old.Kind-Shape.Mobius),
-                _=>""
-            };
+            p.Join=Transition(old.Kind,p.Kind);
             if(p.Join!="")Trace("E2 join "+p.Join);
         }
         // Prepare only while the transformation is idle. If a card arrives
@@ -206,7 +249,8 @@ internal sealed partial class BattleEffects {
             if(warmStage>=10||age<.12f+warmStage*.065f||!LivePlot.Ready)return;
             int stage=warmStage++;
             if(stage==3){
-                graphite[0].Show("Proof0",0,Transform2D.Identity,1);
+                opening=NextDraft();
+                graphite[0].ShowDraft(opening.Value,0,Transform2D.Identity,1);
                 graphite[0].Hide();
                 return;
             }
@@ -232,10 +276,13 @@ internal sealed partial class BattleEffects {
             float since=clock-last;
             FadeCard(Max(1-S(1.5f,2.1f,age),1-S(1.47f,1.76f,since)));
             var paperScale=Transform2D.Identity.Scaled(assets.Paper.GetSize()/new Vector2(1280,720));
-            for(int i=0;i<5;i++){
-                bool active=i<depth&&since<1.26f+(4-i)*.12f;
-                reveal[i]=Mathf.MoveToward(reveal[i],active?1:0,dt*(active?2.1f:1.42f));
-                graphite[i].Show("Proof"+i,0,paperScale,reveal[i]);
+            for(int j=0;j<graphite.Length;j++){
+                int bank=j/5,i=j%5;
+                bool active=bank==front&&i<depth&&since<1.26f+(4-i)*.12f;
+                if(!active&&reveal[j]==0)continue;
+                float speed=active?2.1f:bank==front?1.42f:1.85f+i*.24f;
+                reveal[j]=Mathf.MoveToward(reveal[j],active?1:0,dt*speed);
+                graphite[j].ShowDraft(sheets[bank],i,paperScale,reveal[j]);
             }
             if(plot is {} p){
                 p.Age+=dt;
@@ -247,22 +294,42 @@ internal sealed partial class BattleEffects {
                         var page=book[p.Join];
                         remnant.Show(p.Join,Mathf.Lerp(page.Start,page.End,S(0,.45f,p.Age)),Arena,join);
                         alpha*=S(.13f,.39f,p.Age);
-                    }else remnant.Show(prior.Name,prior.Frame,prior.Map,join*.32f);
+                    }else if(prior.Spin)remnant.Hide();
+                    else remnant.Show(prior.Name,prior.Frame,prior.Map,join*.32f);
                 }else{remnant.Hide();prior=null;}
-                p.Frame=Sample(p);
-                main.Show(p.Name,p.Frame,p.Map,alpha);
-                if(elapsed>2.5f)plot=null;
+                if(p.Spin)AdvanceSpin(p,dt,elapsed,alpha);
+                else{
+                    p.Frame=Sample(p);
+                    main.Show(p.Name,p.Frame,p.Map,alpha);
+                    if(elapsed>2.5f)plot=null;
+                }
             }
             lines.QueueRedraw();
+        }
+        void AdvanceSpin(Plot p,float dt,float elapsed,float opacity){
+            // Integrate rather than resetting the phase on each impact. Release
+            // at card completion, including a miss or an early lethal hit.
+            if(p.Finish<0&&elapsed>2.5f)p.Finish=p.Age;
+            float close=p.Finish<0?0:p.Age-p.Finish;
+            p.Angle+=dt*(4.3f+3.1f*p.Kick+8*S(.04f,.38f,close));
+            p.Kick*=Exp(-dt*8);
+            if(close<.68f){
+#if COMBAT_TEST
+                using var meter=new InkTimer("Spin",(int)(p.Angle*100));
+#endif
+                main.Drawing.SpinVortex(p.Name,p.Map,p.Age,p.Angle,p.LastHit<0?-1:elapsed,close,opacity);
+            }else main.Hide();
+            if(close>2.5f)plot=null;
         }
         float Sample(Plot p){
             var page=book[p.Name];
             if(!p.Attack)return Mathf.Lerp(page.Start,page.End,Math.Clamp(p.Age/1.42f,0,1));
-            if(p.Kind==Shape.Lorenz)return 17+Min(119,p.Age*31);
+            if(p.Kind==Shape.Lorenz)return 17+p.Age*31;
             float contact=p.Kind switch {
-                Shape.Ellipse or Shape.Newton=>48+20*(Max(0,p.Hits-1)%4),
+                Shape.Ellipse=>48+20*Max(0,p.Hits-1),
+                Shape.Newton=>48+20*(Max(0,p.Hits-1)%4),
                 Shape.Voronoi=>78,
-                Shape.Chladni=>48+10*(Max(0,p.Hits-1)%7),
+                Shape.Chladni=>48+10*Max(0,p.Hits-1),
                 _=>0
             };
             if(p.LastHit<0)return Mathf.Lerp(page.Start,contact-3,S(0,.37f,p.Age));
@@ -271,6 +338,11 @@ internal sealed partial class BattleEffects {
                 p.Frame=Min(contact,Max(p.Frame,contact-(p.Hits==1?7:14)));
                 p.Fresh=false;
             }
+            if(p.Kind==Shape.Chladni){
+                if(p.Hits>1)return contact-10+10*S(0,.26f,u);
+                return Mathf.Lerp(p.Frame,contact,S(0,.085f,u));
+            }
+            if(p.Kind==Shape.Ellipse&&p.Hits>4)return contact-16+20*S(0,.32f,u);
             float snap=p.Kind==Shape.Singularity?.3f:p.Kind<=Shape.Singularity?.12f:.085f;
             return u<snap?Mathf.Lerp(p.Frame,contact,S(0,snap,u)):Min(contact+8,contact+(u-snap)*30);
         }

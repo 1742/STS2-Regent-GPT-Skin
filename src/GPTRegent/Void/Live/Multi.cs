@@ -10,7 +10,7 @@ internal sealed partial class BattleEffects {
             internal State Step(State v,double a)=>new(X+a*.007*v.X,Y+a*.007*v.Y,Z+a*.007*v.Z);
         }
         static readonly Lazy<V[]> orbit=new(()=>{
-            V[] path=new V[6800];State p=new(1,1,1);
+            V[] path=new V[42000];State p=new(1,1,1);
             static double Next(double x,double a,double b,double c,double d)=>x+.007*(a+2*b+2*c+d)/6;
             for(int i=0;i<path.Length;i++){
                 State a=p.F(),b=p.Step(a,.5).F(),c=p.Step(b,.5).F(),d=p.Step(c,1).F();
@@ -23,10 +23,16 @@ internal sealed partial class BattleEffects {
             if(t<=0)return;
             V b=p.Lerp(q,Min(1,t));Line(p,b,c,w);if(t<1)Star(b,12);
         }
+        // Keep the 1,680-point tail in bounds even after two minutes of one card.
+        static int OrbitIndex(int f)=>4725+(Math.Max(0,f-17)%3727)*10;
+        internal static (V,V) Tangent(int f){
+            int k=OrbitIndex(f);
+            return (orbit.Value[k],orbit.Value[k+1]);
+        }
         void Multi(string id,int f){
             if(id=="Lorenz"){
                 V[] points=orbit.Value;
-                int k=4875+(f-32)*10,tail=Math.Clamp((f-19)*10,0,660);
+                int k=OrbitIndex(f),tail=Math.Clamp((f-19)*10,0,660);
                 Line(P,P.Lerp(points[4745],S(f,17,25)),K,1.65f);
                 alpha=.75f*S(f,18,39);Path(points.AsSpan(k-1680,1681),G,1.1f);alpha=1;
                 for(int i=tail;i>0;i-=12){
@@ -46,9 +52,18 @@ internal sealed partial class BattleEffects {
                 Pin(m,K);Label(m+new V(10,-10),"O");Label(new(394,352),"F₁");Label(new(863,370),"F₂");
                 for(int i=0;i<100;i++){V v=E(Tau*i/100);Line(v,v.Lerp(m,i%5==0?-.05f:-.018f),K);}
                 ReadOnlySpan<float> mirrors=[4.01f,5.66f,3.48f,5.22f];
-                for(int i=0;i<4;i++){
+                // Retain the four illustrated bounces, then advance by the golden angle.
+                int newest=(f-32)/20;
+                for(int i=Math.Max(0,newest-16);i<=newest;i++){
                     float u=f-48-i*20;if(u< -16)continue;
-                    V q=E(mirrors[i]);float l=P.DistanceTo(q),t=S(u,-15,0)*2*a;
+                    float angle=i<4?mirrors[i]:4.01f+i*2.39996323f;
+                    V q=E(angle);
+                    if(u>=24){
+                        alpha=.34f*(1-S(u,22,318));
+                        Path([P,q,T],K,1.8f);Pin(q,R,3);
+                        continue;
+                    }
+                    float l=P.DistanceTo(q),t=S(u,-15,0)*2*a;
                     alpha=1-.74f*S(u,3,9);
                     V dir=((P-q).Normalized()+(T-q).Normalized()).Normalized(),v=new V(-dir.Y,dir.X)*39;
                     Line(q-v,q+v,K,1.7f);Line(q,q+dir*62,G,1,5);Pin(q,R);
@@ -68,7 +83,7 @@ internal sealed partial class BattleEffects {
                 Label(new(478,102),"f (x)");Label(new(1198,215),"x");Line(new(817,95),T,G,1,6);
                 Pin(B(0),R);Label(new(797,211),"0");
                 for(int i=0;i<4;i++){
-                    float u=f-48-i*20;if(u< -16)break;
+                    float u=f-48-i*20;if(u< -16)continue;if(u< -16)break;
                     V p=B(x),q=A(x);x-=(1+k*k*x*x)*Atan(k*x)/k;V v=B(x);
                     alpha=1-.61f*S(u,4,12);Stroke(p,q,S(u,-16,-11),K,2.2f);
                     Pin(p,K);Label(p-new V(8,16),"x"+"₀₁₂₃"[i]);
