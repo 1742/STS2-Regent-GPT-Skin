@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白纸拱廊 · Lord 第二形态</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eeeae1;color:#212123;font:16px/1.7 "Microsoft YaHei",sans-serif}
+main{width:min(1180px,91%);margin:auto;padding:26px 0 52px}
+a{color:inherit;text-underline-offset:.32em;text-decoration-color:#989189}
+a:hover,button:hover{color:#9c2f30}
+nav,footer,.title,.line{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav,footer{font-size:14px;padding:12px 0;border-block-end:1px solid #494749}
+b,small,.num{font:600 13px/1.5 Georgia,serif;letter-spacing:.12em}
+h1,h2{font-family:Georgia,"Songti SC",STSong,serif;margin:0;line-height:1.25}
+h1{font-size:clamp(34px,4.8vw,64px)}h2{font-size:26px}
+.title{margin:28px 0 24px}small{color:#993838}p{margin:6px 0;font-size:15px;color:#56524f}
+.watch{display:grid;grid-template-columns:2.6fr 1fr;background:#1e1d20;color:#eeeae1}
+video{align-self:center;display:block;width:100%;aspect-ratio:16/9;background:#141319}
+aside{padding:clamp(16px,2vw,30px);display:flex;flex-direction:column;justify-content:center}
+aside a{color:#f6ded2}aside p{color:#c5c1bb;font-size:14px;margin:10px 0 0}
+button{background:none;border:none;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 0;border-bottom:1px solid #ffffff30}
+button:hover,button[aria-pressed=true],aside a:hover{color:#ffb3a9}
+button[aria-pressed=true]:after{content:"◆";float:right;font-size:.8em}
+.num{margin-right:12px}aside b{color:#c2bbb2}
+.line{border-bottom:1px solid #a39e96;padding-bottom:12px;margin:36px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.grid a{font-size:19px;font-weight:600;text-decoration:none}
+.grid img,.grid video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:12px;background:#ded9ce;transition:opacity .2s}
+.grid a:hover :is(img,video){opacity:.8}
+.grid p a,.grid p{font-size:14px;font-weight:400}
+.grid p a{text-decoration:underline}
+.paper{width:100%;display:block}footer{margin-top:24px;border-top:1px solid #494749;border-bottom:0}
+@media(max-width:930px){.watch{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}aside p,aside b{grid-column:1/-1}button{font-size:14px;padding:6px 0}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){aside{display:flex;align-items:stretch}.title{margin:20px 0}.grid{gap:16px}.grid a{font-size:16px}.line{margin-top:26px}h2{font-size:22px}}
+</style>
+<main>
+<nav><a href="../../../index.html">← 设计总览</a><b>GPT REGENT　 /　 0.2.93</b><a href="../../../../docs/vfx/void-lord.md">数学作图与衔接 ↗</a></nav>
+<div class="title"><div><small>ASTRA　→　LORD　 /　 E2</small><h1>白纸拱廊</h1></div>
+<div><div>单人战斗首次打出虚空形态、创世纪、封印王座或剑圣，进入 Lord。</div>
+<p>变身持续到战斗结束。变身与失同步含快速闪烁。</p></div></div>
+<div class="watch">
+<video id="film" src="media/long.mp4#t=0.5" aria-label="实机录像" muted controls playsinline preload="metadata"></video>
+<aside><b>IN GAME　 /　 实机录像</b>
+<button data-clip="long" aria-pressed="true"><span class="num">01</span>多段连击</button>
+<button data-clip="drafts" aria-pressed="false"><span class="num">02</span>草稿浮现</button>
+<button data-clip="mixed" aria-pressed="false"><span class="num">03</span>混合出牌</button>
+<p id="note" aria-live="polite">0.2.93　星尘、辐射和三轮天际钻头，观察长连段后半程的轨迹与收笔。</p>
+<p><a id="download" href="media/long.mp4">打开原片 ↗</a></p></aside></div>
+<div class="line"><h2>逐帧预览</h2><p>设计演示 · 可暂停、拖动时间轴和调整速度</p></div>
+<div class="grid">
+<div><a href="entry.html"><img src="media/idle.png" alt="黑白剪影与分色">J　异常扩散 ↗</a><p>掌心改写战场，接入待机和随机失同步。</p><p><a href="media/idle.gif">待机循环</a>　<a href="../../../../assets/character/lord/void/v093/source/E2.png">E2 立绘</a></p></div>
+<div><a href="chain.html"><video src="media/singularity-arena.mp4#t=4" preload="metadata" muted playsinline></video>单体演化 ↗</a><p>定圆、共弦圆、凸包、涡线，最后收成奇点。</p><p><a href="media/chord.mp4">共弦圆</a>　<a href="media/singularity-slow.mp4">慢放</a>　<a href="media/singularity-frames.png">分镜</a></p></div>
+<div><a href="relay.html"><video src="media/relay-arena.mp4#t=6" preload="metadata" muted playsinline></video>攻击衔接 ↗</a><p>切换目标和段数，观察上一笔如何变成下一笔的起点。</p><p><a href="media/relay-slow.mp4">八处慢放</a>　<a href="media/relay-frames.png">分镜</a></p></div>
+<div><a href="rules.html"><video src="media/rules-arena.mp4#t=9" preload="metadata" muted playsinline></video>技能、防御与能力 ↗</a><p>三类各三种作图，查看手势、起笔和命中。</p><p><a href="media/rules-compare.mp4">同步慢放</a>　<a href="media/rules-frames.png">分镜</a></p></div>
+</div>
+<div class="line"><h2>六页草稿</h2><p>连牌逐层显稿，叠满五层后下一笔换页。点图查看原尺寸。</p></div>
+<a href="media/drafts.png"><img class="paper" loading="lazy" src="media/drafts.png" alt="白纸拱廊六套草稿实机对比"></a>
+<footer><a href="../../../../docs/character/void-anomaly.md">人物与变身</a><a href="../../../../assets/character/lord/void/v093/README.md">原件与复建</a><a href="../../../../docs/development/game.md#本机版-0293">游戏接入</a></footer>
+</main>
+<script>
+const film=document.querySelector('#film'),note=document.querySelector('#note'),links=document.querySelectorAll('[data-clip]')
+const captions={long:note.textContent,drafts:'0.2.92　连牌时逐层显稿，留意淡墨草稿与前景作图的明暗。',mixed:'0.2.91　实时作图接入实机，观察变身、出牌和目标切换。'}
+for(const link of links)link.onclick=()=>{
+ const id=link.dataset.clip
+ for(const el of links)el.setAttribute('aria-pressed',String(el===link))
+ film.src=document.querySelector('#download').href='media/'+id+'.mp4'
+ note.textContent=captions[id]
+ film.play().catch(()=>{})
+}
+</script>
+</html>

@@ -4,6 +4,15 @@
 
 项目按单项美术定稿选版。安装包版本由 [GPTRegent.json](../../src/GPTRegent/GPTRegent.json) 决定。当前 0.2.76 的选版入口为 `catalog.json` 的 `current`。制作入口见[分类演示](../../design/index.html)、[制作流程与目录约定](README.md)。
 
+## 本机 0.2.93 · 白纸拱廊
+
+[展示页](../../design/character/void-lord/v093/index.html) · [人物与变身](../character/void-anomaly.md) · [原件说明](../../assets/character/lord/void/v093/README.md) · [构建回归](game.md#本机版-0293)
+
+- 版本组 `character.lord.void.v093` 固定 J、E2、白纸拱廊、作图与验收图层。0.2.76 普通包、工坊历史版与本机版分别记录。早期双套装的输入仍用于恢复历史版本。
+- `assets/character/lord/void/v093/` 存 source、base 和可再生成的 derived。`design/character/void-lord/v093/` 存演示页面、共用脚本和媒体。开发机还需要 Node.js、Chrome、.NET、Python、游戏和 RitsuLib。共用的渲染器、依赖和其他版本的已选音频、悬停图由清单按原路径携带。
+- 先运行 `python tools/inventory/check.py`。迁移全套展示时连同 preview、source 和被 Git 忽略的二进制文件一起复制。只验证制作输入时可用 `--stage 新目录名`，在新目录执行本机版构建。
+- 旧版试作已逐文件核对并移入[本机归档](../../backups/production/lord-093/README.md)。[校验表](../../backups/production/lord-093/retired.sha256)记录原相对路径。保留处决复剪与受击对照仍在读取的 studies。归档不进入发布包。
+
 ## 本机去重与复剪
 
 2026-12-30 整理了本机试包、历史构建和重复录制。日常流程见[离线测试](game.md#离线测试)。复现历史版本前，先在项目根目录按需补齐文件。恢复会重新占用空间，脚本检查 SHA-256 并拒绝覆盖不同内容。

@@ -1,7 +1,7 @@
 // Render the original drawing passes, without enemies, player, interface or demonstration text.
 // Ink coverage is indexed before compression. Each frame can be sought independently.
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url')
-const root=path.resolve(__dirname,'../../..'),design=path.join(root,'design/character/void-lord')
+const root=path.resolve(__dirname,'../../..'),design=path.join(root,'design/character/void-lord/v093')
 const {chromium}=require(path.join(root,'.godot/character-check/node_modules/playwright-core'))
 
 function prepare(){
@@ -102,15 +102,26 @@ function prepare(){
 // Runtime strokes need only the timing and coordinate window. Retain the
 // original renderers above because the handoffs reference their geometry.
 const live=/^(?:(?:Circle|Chord|Hull|Vortex|Singularity)[01]|Ellipse|Newton|Chladni|Lorenz|Voronoi|Mobius|Inverse|Bezier|Envelope|Potential|Norm|Basis|Symmetry|Disk)$/
+// Only reuse the approved raster with the exact drawing inputs that produced it.
+// Normalize line endings so Git's checkout settings do not invalidate a match.
+function fingerprint(){
+ const {createHash}=require('node:crypto'),sum=createHash('sha256')
+ const files=[__filename,path.join(design,'rules.html'),path.join(design,'study.css')]
+ for(const dir of [path.join(design,'js'),path.join(root,'assets/character/lord/void/v093/derived')])
+  for(const file of fs.readdirSync(dir).filter(n=>n.endsWith('.js')).sort())files.push(path.join(dir,file))
+ for(const file of files)sum.update(path.basename(file)+'\0').update(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n')).update('\0')
+ return sum.digest('hex')
+}
 async function main(){
+ if(process.argv[2]==='--fingerprint'){console.log(fingerprint());return}
  const out=path.resolve(process.argv[2]);fs.mkdirSync(out,{recursive:true})
  const browser=await chromium.launch({channel:'chrome',headless:true})
  try{
   const p=await browser.newPage({reducedMotion:'reduce'})
   p.on('pageerror',e=>console.log(e.message))
-  await p.goto(pathToFileURL(path.join(design,'rules-v001/index.html')).href)
+  await p.goto(pathToFileURL(path.join(design,'rules.html')).href)
   await p.waitForSelector('body[data-ready]')
-  for(const file of ['singularity-v001/singularity.js','relay-v001/score.js','relay-v001/transitions.js'])
+  for(const file of ['js/singularity.js','js/score.js','js/transitions.js'])
    await p.addScriptTag({path:path.join(design,file)})
   const {palette,orbit,jobs}=await p.evaluate(prepare)
   if(jobs.filter(job=>live.test(job.id)).length!==24)throw Error('Live geometry list changed')

@@ -1,7 +1,0 @@
-const fs=require('node:fs'),path=require('node:path')
-const root=path.resolve(__dirname,'../../../../assets/character/lord/void')
-const png=fs.readFileSync(path.join(root,'forms-v003/source/E2.png'))
-if(png.readUInt32BE(16)!==1024||png.readUInt32BE(20)!==1536)throw Error('Check E2 anchors')
-const dir=path.join(root,'e2-v001/derived')
-fs.mkdirSync(dir,{recursive:true})
-fs.writeFileSync(path.join(dir,'actors.js'),'window.lordInputs='+JSON.stringify({E2:'data:image/png;base64,'+png.toString('base64')})+';\n')

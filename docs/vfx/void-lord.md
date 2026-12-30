@@ -1,6 +1,6 @@
 # 虚空 Lord · 数学特效与连牌衔接
 
-[项目入口](../../README.md#lord-虚空形态) · [现役逐卡映射](mapping.md) · [单体演化](../../design/character/void-lord/singularity-v001/index.html) · [混合攻击](../../design/character/void-lord/relay-v001/index.html) · [技能、防御与能力](../../design/character/void-lord/rules-v001/index.html)
+[项目入口](../../README.md#lord-虚空形态) · [现役逐卡映射](mapping.md) · [单体演化](../../design/character/void-lord/v093/chain.html) · [混合攻击](../../design/character/void-lord/v093/relay.html) · [技能、防御与能力](../../design/character/void-lord/v093/rules.html)
 
 **先查下一张能接什么，见[相邻出牌速查](#pairs)。** 现有样片包含 19 种表现和 30 对有方向的衔接。按两张牌的出场顺序计数，重复演示只算一次。下文把定圆和共弦圆分开，把后续共弦圆归为同一类。
 
@@ -10,7 +10,7 @@
 
 ## 0.2.93 选效与长连段
 
-[分类与衔接](../../src/GPTRegent/Void/Selection.cs) · [出牌和命中](../../src/GPTRegent/Void/Geometry.cs) · [实机节选](../../build/void-093/long.mp4)
+[分类与衔接](../../src/GPTRegent/Void/Selection.cs) · [出牌和命中](../../src/GPTRegent/Void/Geometry.cs) · [实机节选](../../design/character/void-lord/v093/media/long.mp4)
 
 单人战斗首次打出虚空形态、创世纪、封印王座或剑圣时触发 J，后续出牌才进入下面的选效逻辑。四组候选分别计数，每组三种各用一次。启用新一轮时避开本组上次的选择。优先从本轮余下的候选中选择能接上前一笔的作图，同等条件下随机。外观随机数独立于游戏、草稿与失同步。换战斗重新开始。
 
@@ -31,7 +31,7 @@
 
 ## 0.2.92 六套草稿
 
-[实机图](../../build/void-092/drafts.png) · [连牌录像](../../build/void-092/drafts.mp4) · [绘制](../../src/GPTRegent/Void/Live/Drafts.cs) · [换页](../../src/GPTRegent/Void/Geometry.cs)
+[实机图](../../design/character/void-lord/v093/media/drafts.png) · [连牌录像](../../design/character/void-lord/v093/media/drafts.mp4) · [绘制](../../src/GPTRegent/Void/Live/Drafts.cs) · [换页](../../src/GPTRegent/Void/Geometry.cs)
 
 | 主题 | 画面 |
 | --- | --- |
@@ -92,11 +92,11 @@
 
 ## 当前取舍
 
-- **变身**　选定 [J「异常扩散」](../../assets/character/lord/void/residue-v001/README.md)。E2 先显形，故障从掌心向外扩散，旧景逐块素描化，再换成白纸拱廊。变身结束后收净过渡线稿，留给后续出牌逐层显稿。[默认预览 J](../../design/character/void-lord/residue-v001/index.html)
+- **变身**　选定 [J「异常扩散」](../../assets/character/lord/void/v093/README.md)。E2 先显形，故障从掌心向外扩散，旧景逐块素描化，再换成白纸拱廊。变身结束后收净过渡线稿，留给后续出牌逐层显稿。[默认预览 J](../../design/character/void-lord/v093/entry.html)
 
-- **角色与场景**　常态 Astra，虚空形态使用 E2 黑白无面平涂。人物留在场上，手势叠加在待机上。沿用第二轮 C 白纸拱廊，依次显出透视、轴线、拱券、花窗和尺寸注记。八色失同步随机抽取，避开攻击命中。早期 [G3 双剑](../character/void-anomaly.md) 保留作历史试验。
-- **攻击**　沿用五步演化和 A+、B、D、F、G。按目标范围与段数选择表现，不绑定具体牌名。涡线目前演过单体单段，也适合试单体多段。
-- **技能、防御、能力**　各三种均保留为候选，尚未选版。防御在这里指主动直接给自己格挡的演出。被动格挡、带防御收益的攻击等仍按[逐卡规则](mapping.md#分派规则)区分。
+- **角色与场景**　常态 Astra，虚空形态使用 E2 黑白无面平涂。人物留在场上，手势叠加在待机上。沿用第二轮 C 白纸拱廊，依次显出透视、轴线、拱券、花窗和尺寸注记。八色失同步随机抽取，避开攻击命中。详见[人物与变身](../character/void-anomaly.md)。
+- **攻击**　沿用五步演化和 A+、B、D、F、G。按目标范围与段数选择表现，不绑定具体牌名。单体多段可用持续涡线。
+- **技能、防御、能力**　各三种均已接入，按衔接优先、组内去重的规则抽取。防御在这里指主动直接给自己格挡的演出。被动格挡、带防御收益的攻击等仍按[逐卡规则](mapping.md#分派规则)区分。
 - **动作与反馈**　同一张攻击只在首击落笔一次，其余段跟随目标分别反馈。转场图形不增加出牌或伤害。技能转腕、防御扬掌、能力缓抬悬停，三者在本轮均不触发敌人受击。
 
 ## 特效目录
@@ -116,7 +116,6 @@
 | F 克拉德尼图形 | 群体七段 | 7,600 颗墨粒在七种振型的节点线之间重排，每段同时命中两敌。 |
 | G 洛伦兹吸引子 | 随机七段 | 双翼轨迹持续运动，逐段从当前切向引出分支，落到当段目标，可追击或换敌。 |
 
-[尺规切线原型](../../design/character/void-lord/tangent-v001/index.html)保留早期消隐对照。[A–F 对比](../../design/character/void-lord/six-v001/index.html)中的原尺寸 A、C 拉格朗日插值、E 驻波，以及 [G/H 对比](../../design/character/void-lord/wander-v001/index.html)中的 H 布朗桥均留作备选，不计入上述目录。攻击 G 与早期人物异常 G 是不同试验。
 
 ### 技能、防御与能力
 
@@ -134,7 +133,7 @@
 
 D 单独出现指群攻分区，D1、D2、D3 指三种防御。样片使用数学作图与动画插值，涡线和奇点为视觉设计。
 
-![技能、防御、能力三行九种作图](../../design/character/void-lord/rules-v001/frames.png)
+![技能、防御、能力三行九种作图](../../design/character/void-lord/v093/media/rules-frames.png)
 
 <a id="pairs"></a>
 ## 相邻出牌速查
@@ -158,9 +157,9 @@ D 单独出现指群攻分区，D1、D2、D3 指三种防御。样片使用数�
 
 ### 攻击接攻击 · 12 对
 
-**连续单体**　[共弦圆五连](../../design/character/void-lord/chord-v001/arena.mp4)固定两端反复换圆心，演过「定圆 → 共弦圆」与「共弦圆 → 共弦圆」。[演化五连慢放](../../design/character/void-lord/singularity-v001/slow.mp4)在第二圆后改走「共弦圆 → 凸包 → 涡线 → 奇点」。第三张取圆上的点，第四张扭转凸包边，最后一张将两股线收至目标。
+**连续单体**　[共弦圆五连](../../design/character/void-lord/v093/media/chord.mp4)固定两端反复换圆心，演过「定圆 → 共弦圆」与「共弦圆 → 共弦圆」。[演化五连慢放](../../design/character/void-lord/v093/media/singularity-slow.mp4)在第二圆后改走「共弦圆 → 凸包 → 涡线 → 奇点」。第三张取圆上的点，第四张扭转凸包边，最后一张将两股线收至目标。
 
-**混合攻击**　[完整双轮](../../design/character/void-lord/relay-v001/arena.mp4) · [八处慢放](../../design/character/void-lord/relay-v001/slow.mp4) · [时序与选敌](../../assets/character/lord/void/relay-v001/README.md) · [过渡实现](../../design/character/void-lord/relay-v001/transitions.js)
+**混合攻击**　[完整双轮](../../design/character/void-lord/v093/media/relay-arena.mp4) · [八处慢放](../../design/character/void-lord/v093/media/relay-slow.mp4) · [时序与选敌](../../design/character/void-lord/v093/js/score.js) · [过渡实现](../../design/character/void-lord/v093/js/transitions.js)
 
 下表帧号取自 30 fps 完整双轮，从前牌末击到后牌首击。两轮都用到「涡线 → 奇点」的画面，其中只有第二轮把涡线作为独立攻击牌打出。
 
@@ -177,7 +176,7 @@ D 单独出现指群攻分区，D1、D2、D3 指三种防御。样片使用数�
 
 ### 攻击与非攻击交替 · 18 对
 
-[54 秒原速](../../design/character/void-lord/rules-v001/arena.mp4) · [三路同步慢放](../../design/character/void-lord/rules-v001/compare.mp4) · [手势与时序](../../assets/character/lord/void/rules-v001/README.md) · [播放实现](../../design/character/void-lord/rules-v001/arena.js)
+[54 秒原速](../../design/character/void-lord/v093/media/rules-arena.mp4) · [三路同步慢放](../../design/character/void-lord/v093/media/rules-compare.mp4) · [手势与时序](../../design/character/void-lord/v093/js/rules.js) · [播放实现](../../design/character/void-lord/v093/js/rules-player.js)
 
 每行演示两次换牌。时间为完整原速视频的起点，每段 6 秒。技能组共用圆环向大椭圆展开的过渡，防御组复用同一批墨粒，能力组将纸面底纹压淡并引出分区种子。
 
@@ -196,5 +195,5 @@ D 单独出现指群攻分区，D1、D2、D3 指三种防御。样片使用数�
 ## 待验证
 
 - **尚未试过的衔接**　共弦圆 → D1 可以借用末笔切线，D2 → D3 可以保留嵌套轮廓，S3 → P1 → G 可以先让控制点随坐标基移动，再从变换后的坐标系引出轨迹。这些想法未计入上表。
-- **跨牌进度**　建议由攻击推进五步演化，技能、防御和能力只改变当前画面。样片按固定顺序播放，尚未测试任意插牌、连打能力、连打防御、长停顿或跨回合的保留与清空。
-- **实际结算**　接入时需核对可变段数、零段、击杀后换敌、被动格挡、自动出牌和多人站位。样片的四段、七段和双敌布局只供看节奏，不能据此改变原版结算。
+- **跨牌进度**　实机选效和回合切换见[当前规则](#selection)。逐镜演示采用固定顺序，任意插牌、连续能力和长停顿仍需结合实战观察。
+- **实际结算**　后续回归需核对可变段数、零段、击杀后换敌、被动格挡、自动出牌和多人站位。样片的四段、七段和双敌布局只供看节奏，不能据此改变原版结算。

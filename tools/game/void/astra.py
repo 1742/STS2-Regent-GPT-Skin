@@ -129,7 +129,7 @@ def build(archive, target):
     scene = "scenes/screens/char_select/char_select_bg_regent.tscn"
     files[scene] = terrace(files[scene])
     # Keep Astra's bone clock and orb anchor for Spine events, never render a second body.
-    source = Path("assets/character/astra/rig/current/export/regent-study.spine-json")
+    source = Path("assets/character/lord/void/v093/source/astra/regent-study.spine-json")
     rig = json.loads(source.read_bytes())
     clock = {k: rig[k] for k in ("skeleton", "bones")}
     clock["animations"] = {k: {"bones": v["bones"]} for k, v in rig["animations"].items()

@@ -20,18 +20,32 @@ section{margin-top:14px}section>a{font-size:14px;color:var(--gold)}
 h2{font-size:23px}small{margin-right:12px}
 p{margin:.35em 0 0;color:var(--soft);font-size:15px}
 footer{margin-top:44px;border-top:1px solid #ffffff24;padding-top:20px}
+.feature{background:linear-gradient(95deg,#f0ece3 15%,#f0ece3cf 42%,transparent 77%),url(../assets/character/lord/void/v093/source/arcade.png) center/cover;color:#1b1924;display:flex;align-items:center;position:relative;overflow:hidden;isolation:isolate;border-radius:10px;padding:clamp(22px,4vw,60px);margin-bottom:40px;min-height:244px}
+.feature img{position:absolute;right:6%;height:94%;width:36%;top:4%;background:none;object-fit:contain;z-index:-1}
+.feature h2{font:600 clamp(32px,5vw,64px)/1.2 Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+.feature small,.feature a:hover{color:#893531}.feature p{max-width:28em;color:#423d44;margin:12px 0 22px}
+.feature a{display:inline-block;font-size:15px;font-weight:600;margin:5px 16px 0 0}
+.feature .watch,.feature .watch:hover{background:#252331;color:#fff;padding:9px 18px;border-radius:4px}
+@media(max-width:780px){.feature p{max-width:62%}.feature img{right:0;width:38%}.feature{background-color:#eeeae1}.feature h2{font-size:clamp(22px,5.8vw,40px)}.feature a{font-size:14px;margin-right:10px}.feature small{letter-spacing:.04em}}
+@media(max-width:510px){.feature{padding-top:220px;background:linear-gradient(transparent 28%,#eeeae1 51%),url(../assets/character/lord/void/v093/source/arcade.png) top center/auto 245px no-repeat,#eeeae1}.feature img{inset:8px 0 auto;width:100%;height:204px}.feature p{max-width:none;margin-bottom:12px}.feature h2{font-size:32px}}
 </style>
-<header><strong>✦　GPT REGENT　 /　0.2.67</strong><a href="../README.md">项目说明 ↗</a></header>
+<header><strong>✦　GPT REGENT　 /　本机 0.2.94</strong><a href="../README.md">项目说明 ↗</a></header>
 <h1>储君美化 · 设计总览</h1>
+<div class="feature">
+<img src="../assets/character/lord/void/v093/source/E2.png" alt="Lord 无面剪影">
+<div><small>第二形态　/　白纸拱廊</small><h2>Astra → Lord</h2>
+<p>掌心的异常向外扩散，战场换作白纸。十九种数学作图随出牌衔接，六套草稿在背后逐层浮现。</p>
+<a class="watch" href="character/void-lord/v093/index.html">进入展厅　↗</a><a href="character/void-lord/v093/entry.html">变身逐帧</a><a href="../docs/vfx/void-lord.md">作图目录</a></div>
+</div>
 <main>
 <article>
 <a href="character/index.html" aria-label="查看人物演示"><img src="character/astra/design.png" alt=""></a>
 <section><h2><a href="character/index.html"><small>01</small>人物</a></h2><a href="../docs/character/README.md">制作手册 ↗</a></section>
-<p>两套服装的动作、房间造型与手势。</p></article>
+<p>Astra 与 E2 · 房间、手势及历史双装对照。</p></article>
 <article>
 <a href="vfx/index.html" aria-label="查看战斗特效演示"><video src="vfx/comet/v004/astra/near.mp4#t=0.8" preload="metadata" muted playsinline></video></a>
 <section><h2><a href="vfx/index.html"><small>02</small>战斗特效</a></h2><a href="../docs/vfx/README.md">制作手册 ↗</a></section>
-<p>29 项双外观实录，每套 42 段。<a href="vfx/index.html#invincible">所向无敌</a>可对照手动出牌、升级牌自动打出和虚空形态。</p></article>
+<p>历史双装实录 · 29 项。<a href="vfx/index.html#invincible">所向无敌</a>可对照手动出牌、升级牌自动打出和虚空形态。</p></article>
 <article>
 <a href="cards/index.html" aria-label="查看卡面演示"><img src="../assets/cards/gravity/seven_stars/v003/source/art.png" alt=""></a>
 <section><h2><a href="cards/index.html"><small>03</small>卡面</a></h2><a href="../docs/cards/README.md">制作手册 ↗</a></section>
@@ -39,7 +53,7 @@ footer{margin-top:44px;border-top:1px solid #ffffff24;padding-top:20px}
 <article>
 <a href="select/index.html" aria-label="查看选人演示"><video src="select/transition.mp4#t=0.8" preload="metadata" muted playsinline></video></a>
 <section><h2><a href="select/index.html"><small>04</small>选人</a></h2><a href="../docs/select/README.md">制作手册 ↗</a></section>
-<p>王城露台与日蚀圣所的分层和过场</p></article>
+<p>王城露台分层 · 日蚀圣所与换装过场存档</p></article>
 <article>
 <a href="ui/index.html" aria-label="查看战斗界面演示"><img src="ui/battle.png" alt=""></a>
 <section><h2><a href="ui/index.html"><small>05</small>战斗界面</a></h2><a href="../docs/ui/README.md">制作手册 ↗</a></section>
@@ -47,7 +61,7 @@ footer{margin-top:44px;border-top:1px solid #ffffff24;padding-top:20px}
 <article>
 <a href="expressions/index.html" aria-label="查看悬停插画与篝火重置"><img src="expressions/hp-quota-v001.png" alt="储君四档额度表情"></a>
 <section><h2><a href="expressions/index.html"><small>06</small>悬停插画</a></h2><a href="../docs/expressions/README.md">制作手册 ↗</a></section>
-<p>血量、手牌与日常插画 · <a href="expressions/quota-live.html">双语重置实测 ↗</a></p></article>
+<p>Astra 血量、手牌与日常插画 · <a href="expressions/quota-live.html">双语重置实测 ↗</a></p></article>
 <article style="grid-column:1/-1;border-top:1px solid #ffffff24;padding-top:16px">
 <section><h2><a href="execution/index.html"><small>07</small>单人处决 · 放映室</a></h2><a href="../docs/execution/README.md">制作手册 ↗</a></section>
 <p><a href="execution/index.html#lord"><small>V334</small>《碎星开天》有声全片 ↗</a>　终幕拼贴、开天命中与云开海报 · 18.125 秒</p>

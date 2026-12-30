@@ -8,7 +8,7 @@ async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true})
  try{
   const p=await browser.newPage({reducedMotion:'reduce'})
-  await p.goto(pathToFileURL(path.join(root,'design/character/void-lord/residue-v001/index.html')).href)
+  await p.goto(pathToFileURL(path.join(root,'design/character/void-lord/v093/entry.html')).href)
   await p.waitForSelector('body[data-ready]')
   const data=await p.evaluate(()=>{
    const png=g=>g.canvas.toDataURL().split(',')[1]
@@ -36,7 +36,7 @@ async function run(){
   for(const [name,s] of Object.entries(data))fs.writeFileSync(path.join(out,name),Buffer.from(s,'base64'))
   // Sample the actual wrist tracks used by the attack, skill, defence and power previews.
   // Subtract the matching idle pose, so replaying a gesture never resets the idle clock.
-  await p.goto(pathToFileURL(path.join(root,'design/character/void-lord/rules-v001/index.html')).href)
+  await p.goto(pathToFileURL(path.join(root,'design/character/void-lord/v093/rules.html')).href)
   await p.waitForSelector('body[data-ready]')
   const deltas=await p.evaluate(()=>{
    const rows=45,grid=33*49,field=new Float32Array(4*rows*grid*2)

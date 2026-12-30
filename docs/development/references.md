@@ -4,12 +4,16 @@
 
 [Claude 愚者皮肤](claude.md)的原始包、解包资源和反编译代码单独保存在同级目录 [地方法](../../../sts-2-fool-claude-skin-references/)，需单独备份。实机截图、拆帧和动作对照仍在本项目。其余参考按画面和用途归类。原版、其他作品及同屏对照留在本机 `references/`，不进入发布包。单独展示本 Mod 的实机截图和视频放在 `design/`，原图和制作输入放在 `assets/`。`studies/` 下是历史试作，当前选版以 [inventory](../../tools/inventory/) 为准。
 
+## v093 选版归档
+
+旧版试作的原路径见[归档清单](../../backups/production/lord-093/retired.sha256)。下表记录当时的迁移数量，链接指向现存位置。
+
 ## 2026-12-22 整理结果
 
 | 去向 | 文件数 | 内容 |
 | --- | ---: | --- |
-| assets | 38 | [卡面 v001 试作与工作流](../../assets/cards/studies/v001/)、[Astra A、B 两稿](../../assets/character/astra/battle/studies/)、人物和界面试稿、悬停原图 |
-| design | 443 | [房间对照](../../design/character/rooms/lineup-c.png)、[画风比较](../../design/character/studies/style/compare.png)、[动作帧](../../design/character/studies/motion-067/)、[悬停录像](../../design/expressions/hover-bubble/)、[表情框初选](../../design/expressions/frame-study/index.html)与 [A2 试选](../../design/expressions/frame-study/a2/index.html)、[卡面](../../design/cards/studies/)和 [UI](../../design/ui/studies/) 检查图 |
+| assets | 38 | [卡面 v001 试作与工作流](../../backups/production/lord-093/retired/assets/cards/studies/v001/)、[Astra A、B 两稿](../../backups/production/lord-093/retired/assets/character/astra/battle/studies/)、人物和界面试稿、悬停原图 |
+| design | 443 | [房间对照](../../design/character/rooms/lineup-c.png)、[画风比较](../../backups/production/lord-093/retired/design/character/studies/style/compare.png)、[动作帧](../../design/character/studies/motion-067/)、[悬停录像](../../design/expressions/hover-bubble/)、[表情框初选](../../backups/production/lord-093/retired/design/expressions/frame-study/index.html)与 [A2 试选](../../backups/production/lord-093/retired/design/expressions/frame-study/a2/index.html)、[卡面](../../backups/production/lord-093/retired/design/cards/studies/)和 [UI](../../backups/production/lord-093/retired/design/ui/studies/) 检查图 |
 | references 内归组 | 118 | 初次归组包括打击与动作对照、[锤击](../../references/hammer/)、[处决拆帧](../../references/execution/claude/boards/)及原版卡面、手势和选人参考。后续清理见下文 |
 | build | 202 | 旧浏览器测试配置 8.33 MiB，迁移后已全部删除 |
 | backups | 28 | [原样归档](../../backups/maintenance/references-20261222/retired/)的 C 稿副本、8 个握姿试验文件和 19 个旧卡面脚本与日志 |

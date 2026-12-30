@@ -1569,6 +1569,38 @@ internal static class CombatTest
                         throw new Exception("Automatic finisher mapping");
                     if(System.Environment.GetEnvironmentVariable("GPT_REGENT_TRIGGER") is {} trigger){
                         await PlayerCmd.SetStars(10,player);
+                        if(trigger=="hover"){
+                            var face=(Sprite2D)tree.Root.FindChild("RegentHover",true,false)!;
+                            var view=face.GetViewport();
+                            var portrait=body.GetGlobalTransformWithCanvas().Origin-new Vector2(0,view.GetVisibleRect().Size.Y*.13f);
+                            var cursor=portrait;
+                            void Move()=>view.PushInput(new InputEventMouseMotion{Position=cursor,GlobalPosition=cursor},true);
+                            async Task CheckHover(bool card,bool lord){
+                                var hit=card?tree.Root.FindChildren("*","",true,false)
+                                    .OfType<MegaCrit.Sts2.Core.Nodes.Cards.Holders.NHandCardHolder>()
+                                    .First(h=>h.IsVisibleInTree() && h.CardModel is Arsenal).Hitbox
+                                    : MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.Instance!.GetCreatureNode(hero)!.Hitbox;
+                                cursor=card?hit.GetGlobalTransformWithCanvas()*(hit.Size*.5f):portrait;
+                                if(card)cursor.Y=view.GetVisibleRect().Size.Y*.94f;
+                                await Wait(.55);
+                                var over=view.GuiGetHoveredControl();
+                                if(over==null||(over!=hit&&!hit.IsAncestorOf(over)))throw new Exception("Missed hover target "+over?.GetPath());
+                                if(BattleEffects.InForm(hero)!=lord||face.Visible==lord||
+                                   (!lord&&(card?face.Texture.ResourceName!="smug":!face.Texture.ResourceName.StartsWith("hp-"))))
+                                    throw new Exception($"Unexpected hover card={card} lord={lord}");
+                            }
+                            await CardPileCmd.RemoveFromCombat(hand.Cards.ToList());
+                            await Add<Arsenal>();await Add<Genesis>();await Wait(.9);
+                            tree.ProcessFrame+=Move;
+                            try{
+                                await CheckHover(true,false);await CheckHover(false,false);
+                                await Play<Genesis>();
+                                await CheckHover(false,true);await CheckHover(true,true);
+                                if(!SkinSettings.Enabled(SkinSettings.CombatHover))throw new Exception("Hover setting changed");
+                            }finally{tree.ProcessFrame-=Move;}
+                            GD.Print("[test] E2 hover passed");
+                            return;
+                        }
                         if(trigger is "blade" or "normal" or "form"){
                             await Add<Genesis>();await Play<Genesis>();await Wait(1.3);
                             if(BattleEffects.InForm(hero)!=(trigger=="form"))throw new Exception("Form toggle");

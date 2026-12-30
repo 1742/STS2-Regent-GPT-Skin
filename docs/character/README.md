@@ -1,12 +1,8 @@
 # 储君人物制作手册
 
-[G3 原位变身](../../design/character/void-lord/g3-v001/entry.html) · [双剑待机与随机闪现](../../design/character/void-lord/g3-v001/glimpse.html) · [制作与复测](void-anomaly.md) · [素材目录](../../assets/character/lord/void/g3-v001/README.md)
+[当前展厅](../../design/character/void-lord/v093/index.html) · [变身与待机](void-anomaly.md) · [人物演示与设定图](../../design/character/index.html) · [资产清单](../../tools/inventory/character.json) · [项目入口](../../README.md)
 
-[人物演示与设定图](../../design/character/index.html) · [资产清单](../../tools/inventory/character.json) · [项目入口](../../README.md)
-
-Astra 穿紫白礼装，Lord 穿黑白原装。两套共用动作节奏、掌心星象仪、白龙形态和游戏逻辑，拆件与补画按各自衣形制作。演示页可以直接在本机打开，左侧是 Lord，右侧是 Astra。
-
-虚空 G3 当前保留原位变身、双剑待机和随机闪现的独立预览。
+本机 0.2.93 常态使用 Astra，单人战斗触发 J 后切换为 E2。制作输入集中在 [v093](../../assets/character/lord/void/v093/README.md)。下文记录双套装时期的人物制作与动作复建，旧 Lord 与 E2 分开维护。
 
 ## 0.2.81 人物演示
 

@@ -15,11 +15,12 @@ DLL = "GPTRegent/GPTRegent.dll"
 PCK = "GPTRegent/GPTRegent.pck"
 ACTORS = OUT / "actors"
 VOID = "--void" in sys.argv
-VERSION = "0.2.93" if VOID else "0.2.86"
+VERSION = "0.2.94" if VOID else "0.2.86"
 if VOID:
-    BASE = OUT / "GPTRegent-0.2.86.zip"
+    INPUT = ROOT / "assets/character/lord/void/v093/base"
+    BASE = INPUT / "GPTRegent-0.2.86.zip"
     BASE_SHA = "ec7d846aefe1a3e3461eddc2e719f9914a4e3995dc84e62be2d7d8cf0ce774cd"
-    OUT = ROOT / "build/void-093"
+    OUT = ROOT / "build/void-094"
 
 
 def digest(path):
@@ -52,7 +53,7 @@ def verify_character(path):
         for name in ("e2.png", "proof.png", "paper.png", "field.bin"):
             require((OUT / "assets" / name).read_bytes() in data, name)
         for src in ("c1.bin", "rig.json.gz"):
-            require((ROOT / "build/c1-local" / src).read_bytes() in data, src)
+            require((INPUT / src).read_bytes() in data, src)
         return
     for src in [ACTORS / name for name in ("A.bin", "L.bin", "wardrobe.bin")] + [
             ROOT / "build/c1-local/rig.json.gz", ROOT / "build/lord-081/rig.json.gz"]:

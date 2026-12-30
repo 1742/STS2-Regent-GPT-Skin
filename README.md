@@ -2,17 +2,23 @@
 
 《杀戮尖塔 2》储君（Regent）的纯外观 Mod。常态为托着星象仪的紫白礼装 Astra，战斗中可变成无面剪影 Lord（E2）。保留原版玩法与结算。
 
+[设计总览](design/index.html) · [白纸拱廊展厅](design/character/void-lord/v093/index.html) · [资产清单与恢复](docs/development/assets.md) · [游戏接入](docs/development/game.md)
+
 ## Lord 虚空形态
 
-**本机版 0.2.93**　[完整四包](build/void-093/GPTRegent-0.2.93.zip) · [校验表](build/void-093/SHA256SUMS.txt) · [长连段实机](build/void-093/long.mp4) · [安装和回退](docs/development/game.md#本机版-0293)
+**本机版 0.2.94**　[完整四包](build/void-094/GPTRegent-0.2.94.zip) · [校验表](build/void-094/SHA256SUMS.txt) · [安装和回退](docs/development/game.md#本机版-0294)
+
+进入 Lord 后自动收起角色血量和手牌悬停表情，离开形态后继续遵循原有设置。原版提示、商店和篝火插画保持不变。
+
+**选效与长连段 · 0.2.93**　[完整四包](build/void-093/GPTRegent-0.2.93.zip) · [校验表](build/void-093/SHA256SUMS.txt) · [长连段实机](design/character/void-lord/v093/media/long.mp4) · [安装和回退](docs/development/game.md#本机版-0293)
 
 Lord 的单体多段、普通技能、主动防御和能力各有三种[候选作图](docs/vfx/void-lord.md#selection)。同组每轮各用一次，优先衔接前一笔，跨轮避免连出同一种。单体单段保留从定圆到奇点的演化。单体多段新增持续涡线，星尘的洛伦兹轨迹、辐射的振型和大椭圆反射都能延续到长连段后半程。四包 ZIP 为 250.22 MiB。
 
-**0.2.92**　[完整四包](build/void-092/GPTRegent-0.2.92.zip) · [校验表](build/void-092/SHA256SUMS.txt) · [六套草稿对比](build/void-092/drafts.png) · [出牌实机](build/void-092/drafts.mp4) · [构建、安装和回退](docs/development/game.md#本机版-0292)
+**六套草稿 · 0.2.92**　[完整四包](build/void-092/GPTRegent-0.2.92.zip) · [校验表](build/void-092/SHA256SUMS.txt) · [六套草稿对比](design/character/void-lord/v093/media/drafts.png) · [出牌实机](design/character/void-lord/v093/media/drafts.mp4) · [构建、安装和回退](docs/development/game.md#本机版-0292)
 
 Lord 的白纸拱廊上会随机浮现六套[数学草稿](docs/vfx/void-lord.md#drafts)。连牌逐层显稿，画满五层后下一笔换页，中断后再起笔也会换页。每轮六套不重复，上一轮最后一页和下一轮第一页也会错开。草稿颜色已调浅，前景作图和变身保持原样。
 
-**0.2.91**　[完整四包](build/void-091/GPTRegent-0.2.91.zip) · [校验表](build/void-091/SHA256SUMS.txt) · [实机录像](build/void-091/E2-game.mp4) · [构建、安装和回退](docs/development/game.md#本机版-0291)
+**实时绘制 · 0.2.91**　[完整四包](build/void-091/GPTRegent-0.2.91.zip) · [校验表](build/void-091/SHA256SUMS.txt) · [实机录像](design/character/void-lord/v093/media/mixed.mp4) · [构建、安装和回退](docs/development/game.md#本机版-0291)
 
 Lord 的 19 种主作图在游戏内实时绘制，命中、过渡与草稿按需读取。J 变身时分步准备首笔，双曲圆盘和 7,600 粒砂复用固定网格。人物 PCK 内的作图资源约 5.21 MiB，四包 ZIP 为 250.21 MiB，解压后 256.51 MiB。[优化与实测](docs/development/live-ink.md) · [数学特效与衔接](docs/vfx/void-lord.md)
 
@@ -20,101 +26,17 @@ Lord 的 19 种主作图在游戏内实时绘制，命中、过渡与草稿按�
 
 RitsuLib 的「GPT 储君美化 → 外观 → Lord 第二形态」默认开启，需同时开启「自定义战斗特效」，下场战斗生效。变身和随机失同步含快速闪烁。常态下「按攻击牌」让君王之剑、锻打成型、战火铸就使用《碎星开天》，其余攻击使用《执月遮幕》。仍可固定或关闭处决。Lord 形态暂不播放处决。
 
-### 历史版本与设计对照
+### 选版与复建
 
-**0.2.90 分块播放版**　[完整四包](build/void-090/GPTRegent-0.2.90.zip) · [校验表](build/void-090/SHA256SUMS.txt) · [构建与验证](docs/development/game.md#本地测试版-0290) · [与早期实时试验的同帧对比](build/void-live/compare.mp4)
+[J 变身、待机与失同步](design/character/void-lord/v093/entry.html) · [单体演化](design/character/void-lord/v093/chain.html) · [混合攻击](design/character/void-lord/v093/relay.html) · [技能、防御与能力](design/character/void-lord/v093/rules.html)
 
-[双套装旧版选人录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
+选中的人物、场景、骨架、图层和四包基底收在 [v093 原件](assets/character/lord/void/v093/README.md)。运行 `./tools/game/build.ps1 -VoidLord -ReuseSheets` 可从该版输入复建四包。完整重绘、离线测试及回退步骤见[本机版 0.2.94](docs/development/game.md#本机版-0294)。
 
-**0.2.88 试验版 · 演示作图回接**　[左侧演示、右侧实机，按动作对齐](build/void-088/compare.mp4) · [约 62 秒完整实机原速](build/void-088/E2-game.mp4) · [试验四包](build/void-088/GPTRegent-0.2.88.zip) · [实测和回退](docs/development/game.md#试验版-0288)
+### 历史版本与发布记录
 
-现在从原演示程序分层导出作图、墨粒、命中星芒与衔接，游戏根据真实目标和伤害事件组合。恢复四套手势、尺规刻度和五层显稿。演示中的段数和落点仅作对照。含局部快速闪烁。
+本机开发版与工坊、普通版分别维护。下方双套装、外观切换与旧版处决说明仅适用于各自标注的版本。
 
-**本机版 0.2.87**　[实机录像，约 46 秒，无声](build/void-087/E2-game.mp4) · [完整四包](build/void-087/GPTRegent-0.2.87.zip) · [20 项校验](build/void-087/SHA256SUMS.txt) · [构建、实测与回退](docs/development/game.md#本机版-0287)
-
-单人战斗开启人物特效后，Astra 和 Lord 都能在打出「虚空形态」时触发 J「异常扩散」。E2、白纸拱廊和数学作图持续到本场结束。再次打出照常叠加原版效果，场景不重播。形态内隐藏换装按钮，下场沿用原有外观设置。联机保留星翼。变身与随机失同步含局部快速闪烁。
-
-以下为历轮设计和离线对照。不同版本的范围、段数和过渡见[实机映射](docs/vfx/void-lord.md#runtime)。
-
-**Astra → E2 · 素描与失同步**　[同帧切换](design/character/void-lord/residue-v001/index.html) · [六路同步](design/character/void-lord/residue-v001/six.mp4) · [原版对照慢放](design/character/void-lord/residue-v001/compare.mp4) · [四版近景](design/character/void-lord/residue-v001/near.mp4) · [36 秒完整战场](design/character/void-lord/residue-v001/arena.mp4) · [分镜](design/character/void-lord/residue-v001/frames.png) · [时序与复测](assets/character/lord/void/residue-v001/README.md)
-
-**选定 J「异常扩散」**。Astra 先切换为 E2，故障从掌心向外扩散，沿途的暗林先变成素描，再显出白纸拱廊。交互预览默认循环 J，完整战场的 00:30 起为 J。实机前景离线合成，含局部快速闪烁。
-
-**Astra → E2 · 六种变身**　[同帧切换与近景](design/character/void-lord/rewrite-v001/index.html) · [六路同步](design/character/void-lord/rewrite-v001/six.mp4) · [分组慢放](design/character/void-lord/rewrite-v001/compare.mp4) · [36 秒完整战场](design/character/void-lord/rewrite-v001/arena.mp4) · [分镜](design/character/void-lord/rewrite-v001/frames.png) · [制作与复测](assets/character/lord/void/rewrite-v001/README.md)
-
-首轮 A–F 对照。从暗林中的 Astra 与掌心八环切到白纸拱廊，接 E2 待机和八色随机失同步。每版变身 2 秒，固定战场机位。C 和 D 保留作下一轮的对照。
-
-[数学特效目录](docs/vfx/void-lord.md) · [相邻出牌速查](docs/vfx/void-lord.md#pairs)　按出牌方向整理 19 种表现、30 对已演示衔接，附样片时间与过渡画法。
-
-**技能、防御与能力 · 九种作图**　[同帧切换](design/character/void-lord/rules-v001/index.html) · [三路同步慢放](design/character/void-lord/rules-v001/compare.mp4) · [54 秒战场](design/character/void-lord/rules-v001/arena.mp4) · [九宫格](design/character/void-lord/rules-v001/frames.png) · [时序与复测](assets/character/lord/void/rules-v001/README.md)
-
-每组三种候选共用相同的前后攻击。技能改变曲线，防御收拢墨粒，能力改变草稿的空间结构。沿用 E2 待机与随机失同步。实机前景合成，含局部快速闪烁。
-
-**混合出牌 · 从共弦到奇点**　[按牌预览](design/character/void-lord/relay-v001/index.html) · [24 秒战场](design/character/void-lord/relay-v001/arena.mp4) · [八处衔接慢放](design/character/void-lord/relay-v001/slow.mp4) · [分镜](design/character/void-lord/relay-v001/frames.png) · [时序与复测](assets/character/lord/void/relay-v001/README.md)
-
-两轮各五张。第一轮让 A+ 椭圆经 D 分区转成 G 洛伦兹轨迹，第二轮把 B 牛顿迭代接回共弦圆，凸包散成 F 墨粒后再卷入涡线。每张只落笔一次，末尾收至奇点。实机前景合成，含局部快速闪烁。
-
-**随机多段 G / H 与椭圆放大 A+**　[同帧切换](design/character/void-lord/wander-v001/index.html) · [两组随机七段](design/character/void-lord/wander-v001/pairs.mp4) · [椭圆大小对照](design/character/void-lord/wander-v001/ellipse.mp4) · [36 秒完整战场](design/character/void-lord/wander-v001/arena.mp4) · [分镜](design/character/void-lord/wander-v001/frames.png) · [复测](assets/character/lord/void/wander-v001/README.md)
-
-G 从洛伦兹吸引子引出轨迹，H 从上一击落点接出布朗桥。两版共用选敌次序，保留 E2 手势、待机、随机失同步和逐层显稿。A+ 将短半轴从 148 增至 358 像素。实机前景合成，含局部快速闪烁。
-
-**数学演出 A–F · 单体多段与群攻**　[同帧切换](design/character/void-lord/six-v001/index.html) · [18 秒上下对比](design/character/void-lord/six-v001/pairs.mp4) · [36 秒完整战场](design/character/void-lord/six-v001/arena.mp4) · [分镜](design/character/void-lord/six-v001/frames.png) · [时序与复测](assets/character/lord/void/six-v001/README.md)
-
-单体四段比较椭圆反射和牛顿迭代，群体单段比较拉格朗日插值和沃罗诺伊分区，群体七段比较驻波和克拉德尼图形。各组共用同一段 E2 手势、待机、随机失同步与草稿场景。含局部快速闪烁，实机前景合成。
-
-**白纸拱廊 · 从共弦圆到奇点**　[交互对比](design/character/void-lord/singularity-v001/index.html) · [24 秒战场](design/character/void-lord/singularity-v001/arena.mp4) · [首轮慢放](design/character/void-lord/singularity-v001/slow.mp4) · [分镜](design/character/void-lord/singularity-v001/frames.png) · [时序与复测](assets/character/lord/void/singularity-v001/README.md)
-
-前两张共弦作圆，第三张连点成凸包，第四张卷成涡线，第五张收束至目标。沿用 E2 手势、逐层显稿和随机失同步。暂停后切换「演化至奇点」即可对比纯画圆版。含局部快速闪烁，实机前景合成。
-
-**白纸拱廊 · 共弦圆连续作图**　[交互预览](design/character/void-lord/chord-v001/index.html) · [24 秒战场](design/character/void-lord/chord-v001/arena.mp4) · [手部半速](design/character/void-lord/chord-v001/slow.mp4) · [分镜](design/character/void-lord/chord-v001/frames.png) · [时序与复测](assets/character/lord/void/chord-v001/README.md)
-
-E2 保持在场，抬腕作圆、落笔命中。连续出牌时共用指尖和敌人两个定点，白纸上逐层显出透视网格、拱券、花窗和尺寸注记。可切换手部近景、草稿和随机失同步。实机前景合成，含局部快速闪烁。
-
-**白纸拱廊 · 尺规作图攻击**　[交互预览](design/character/void-lord/tangent-v001/index.html) · [24 秒战场](design/character/void-lord/tangent-v001/arena.mp4) · [半速回放](design/character/void-lord/tangent-v001/slow.mp4) · [分镜](design/character/void-lord/tangent-v001/frames.png) · [时序与复测](assets/character/lord/void/tangent-v001/README.md)
-
-本轮试验第二轮 C 的指尖切线，搭配 E2 待机与随机失同步。近、远目标轮换，可关闭出手消隐，含局部快速闪烁。实机前景合成。
-
-**第二轮战场试色**　[六版对照](design/character/void-lord/scenes-v002/index.html) · [待机](design/character/void-lord/scenes-v002/idle.png) · [失同步](design/character/void-lord/scenes-v002/glitch.png) · [C 尺规作图示意](design/character/void-lord/scenes-v002/construction.png) · [原画与复测](assets/character/lord/void/scenes-v002/README.md)
-
-本轮比较深红、深蓝、白纸草稿、黄昏、青绿与原景暗林。白纸版另试用拱廊的辅助线作圆，从指尖引切线命中敌人。均为静态试稿，未选版。
-
-**C 被覆写的现实 · 随机局部异变**　[交互预览](design/character/void-lord/c-v001/index.html) · [24 秒战场](design/character/void-lord/c-v001/arena.mp4) · [四种局部变形](design/character/void-lord/c-v001/details.png) · [制作与复测](assets/character/lord/void/c-v001/README.md)
-
-上一轮 C 的暗林试验。八个区域随机出现横向错位、重复折叠、原景回流或局部折射，主要变形避开 E2 失同步。含局部快速闪烁。试验参数未定稿。
-
-**变身场景试稿**　[四版战场](design/character/void-lord/scenes-v001/index.html) · [E2 待机](design/character/void-lord/scenes-v001/idle.png) · [D6 失同步](design/character/void-lord/scenes-v001/glitch.png) · [场景源图和动态设想](assets/character/lord/void/scenes-v001/README.md)
-
-变身时切换战场的静态选景。无限回廊、静止之海、被覆写的现实和空白王庭共用同一帧 E2 与战斗前景。场景及后续动态尚未定稿。
-
-**E2 平涂待机与随机失同步**　[交互预览](design/character/void-lord/e2-v001/index.html) · [24 秒完整战场](design/character/void-lord/e2-v001/arena.mp4) · [同步近景](design/character/void-lord/e2-v001/near.mp4) · [暗林分镜](design/character/void-lord/e2-v001/dark.png) · [明沙分镜](design/character/void-lord/e2-v001/sand.png) · [时序与复测](assets/character/lord/void/e2-v001/README.md)
-
-选用 E2 原版平涂。沿用 Lord 待机轨道，在 E2 自身轮廓上做 D 的八色随机失同步。样片前 12 秒为暗林，后 12 秒为明沙，含局部快速闪烁。样片使用实机背景合成。
-
-**E 系列画风试装**　[战场四版对照](design/character/void-lord/forms-v003/index.html) · [720p 原尺寸](design/character/void-lord/forms-v003/scale.png) · [暗林](design/character/void-lord/forms-v003/dark-line.png) · [明沙](design/character/void-lord/forms-v003/sand-line.png) · [原画与复测](assets/character/lord/void/forms-v003/README.md)
-
-保留 E 的造型和站姿，分别试画 E2 原版平涂、E3 黑白剪纸、E4 极简矢量。四版静态对照与上一轮 E 动态试稿保留供比较。
-
-**E 黑白待机与随机闪现**　[交互预览](design/character/void-lord/e-v001/index.html) · [24 秒完整战场](design/character/void-lord/e-v001/arena.mp4) · [同步近景](design/character/void-lord/e-v001/near.mp4) · [暗林分镜](design/character/void-lord/e-v001/dark.png) · [明沙分镜](design/character/void-lord/e-v001/sand.png) · [时序与复测](assets/character/lord/void/e-v001/README.md)
-
-上一轮使用 E 作为第二形态的常驻立绘。双脚落地，呼吸、发束、双臂、衣摆与尾巴连续运动。只闪现 D 失同步，每次从八种配色中随机抽取一种。F 空间断层和 G 正负反演保留在静态试稿。实机背景合成，含局部快速闪烁。可调频率、慢放或只看 E。未改游戏或发布包。
-
-**D 失同步配色**　[八版同步对照](design/character/void-lord/e-v001/colors/index.html) · [双背景半速视频](design/character/void-lord/e-v001/colors/compare.mp4) · [战场原速连播](design/character/void-lord/e-v001/colors/arena.mp4) · [暗林定格](design/character/void-lord/e-v001/colors/dark.png) · [明沙定格](design/character/void-lord/e-v001/colors/sand.png)
-
-对照页用同一段 16 帧失同步试色，仍可指定 D1–D8 单独查看。D6 为连续光谱，D8 为分段变色。
-
-**第二轮黑白试稿 E–H**　[战场试装](design/character/void-lord/forms-v002/index.html) · [720p 原尺寸对照](design/character/void-lord/forms-v002/scale.png) · [暗林](design/character/void-lord/forms-v002/dark-line.png) · [明沙](design/character/void-lord/forms-v002/sand-line.png) · [原画和复测](assets/character/lord/void/forms-v002/README.md)
-
-Lord 的主题转向操控时空与规则。以前轮 D 去掉故障色后的造型为基础，试画 E 绝对黑白、F 空间断层、G 正负反演和 H 无重力。D 的错色留作短暂闪现，B 的斜切可供动态特效参考。新稿采用实机背景静态合成，未定稿，未接入游戏。
-
-**第一轮立绘试稿 A–D**　[四版战场对照](design/character/void-lord/forms-v001/index.html) · [720p 原尺寸对照](design/character/void-lord/forms-v001/scale.png) · [暗林近景](design/character/void-lord/forms-v001/dark-line.png) · [明沙近景](design/character/void-lord/forms-v001/sand-line.png) · [透明原画与复测](assets/character/lord/void/forms-v001/README.md)
-
-以 Astra 为常态，试画无面剪影 Lord 的四个方向。A 黑日、B 切线、C 空洞、D 失同步均未定稿。B 把双剑抽象成两道切面。对照页使用实机背景静态合成，可切回 Astra 或 G3。尚未决定双剑去留和变身条件，游戏与发布包保持原样。
-
-**上一轮 G3 动态预览**
-
-[原位变身](design/character/void-lord/g3-v001/entry.html) · [9 秒样片](design/character/void-lord/g3-v001/entry-direct.mp4) · [待机与随机闪现](design/character/void-lord/g3-v001/glimpse.html) · [30 秒样片](design/character/void-lord/g3-v001/glimpse-shift.mp4) · [原画和制作源](assets/character/lord/void/g3-v001/README.md)
-
-原位变身样片使用无翼双剑 G3。掌星聚光后，Astra 在原脚点通过青红错位切成 G3，全程保留战场。待机以 G3 为主，A 双镜和 B 隙中眼偶尔闪现，D 只作切换。[制作与复测](docs/character/void-anomaly.md)记录这版样片和待验证项。闪现代号沿用旧版，与本轮试稿分别编号。
+[早期接入记录](docs/development/game.md#试验版-0288) · [双套装选人录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
 ## 0.2.86 · 单人战斗悬浮换装
 

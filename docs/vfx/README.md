@@ -2,7 +2,7 @@
 
 [逐卡映射](mapping.md) · [离线画廊](../../design/vfx/index.html) · [选版与依赖清单](../../tools/inventory/vfx.json) · [资产恢复](../development/assets.md)
 
-虚空 Lord 的离线方案单列在[数学特效目录](void-lord.md)与[连牌衔接速查](void-lord.md#pairs)，尚未接入现役逐卡映射。
+本机 0.2.93 进入 Lord 后使用[数学作图](void-lord.md)，按牌型、目标和段数选效。查看[连牌衔接](void-lord.md#pairs)与[实机展厅](../../design/character/void-lord/v093/index.html)。下文双套装素材保留供历史版本复建。
 
 ## 战场背景
 

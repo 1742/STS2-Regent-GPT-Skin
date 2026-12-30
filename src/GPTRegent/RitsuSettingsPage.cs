@@ -68,7 +68,7 @@ internal static class RitsuSettingsPage
                 switch(key){
                     case "combatHover":
                         Toggle(key,Text("战斗悬停表情","Combat hover expressions"),
-                            Text("指向储君或对应手牌时显示插画。","Show an illustration when hovering over the Regent or a supported card in hand."));
+                            Text("指向储君或对应手牌时显示插画。Lord 形态下自动隐藏。","Show an illustration when hovering over the Regent or a supported card in hand. Hidden in Lord form."));
                         break;
                     case "roomHover":
                         Toggle(key,Text("商店与篝火悬停插画","Shop and rest site hover art"),

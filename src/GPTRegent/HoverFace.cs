@@ -129,6 +129,11 @@ internal static class HoverFace
         bool showingHero=false;
         void Tick()
         {
+#if VOID_LORD
+            if(BattleEffects.InForm(hero.Entity)){
+                bubble.Reset();return;
+            }
+#endif
             var hp=hero.Entity.CurrentHp;
             var max=hero.Entity.MaxHp;
             if(!SkinSettings.Enabled(SkinSettings.CombatHover) || hp<=0 || max<=0 || !hero.IsVisibleInTree() || Input.IsMouseButtonPressed(MouseButton.Left)){

@@ -4,13 +4,22 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
+## 本机版 0.2.94
+
+[完整四包](../../build/void-094/GPTRegent-0.2.94.zip) · [20 项校验](../../build/void-094/SHA256SUMS.txt) · [悬停表情](../expressions/README.md)
+
+- 沿用 v093 的人物与场景输入。运行 `./tools/game/build.ps1 -VoidLord -ReuseSheets` 输出到 build/void-094。与 0.2.93 相比只更新人物 DLL 与四份版本清单。
+- 加 `-Smoke` 构建隔离测试包。设置 `GPT_REGENT_VOID=1`、`GPT_REGENT_GUARD_CAPTURE=1`、`GPT_REGENT_NO_JPG=1`、`GPT_REGENT_TRIGGER=hover`，运行 `./tools/game/smoke.ps1 -TestFolder void-094`。检查打出创世纪前后的人物与手牌悬停。清除触发变量后重复运行可检查连牌、回合切换与清场。
+- 使用 `./tools/game/wardrobe/install.ps1 -QuietLord -CheckOnly` 核对 ZIP。关闭游戏后去掉 `-CheckOnly` 从 0.2.93 升级。备份在 backups/installations/before-094-hover，回退使用 `./tools/game/wardrobe/install.ps1 -QuietLord -Rollback`。
+
 ## 本机版 0.2.93
 
 [四包 ZIP](../../build/void-093/GPTRegent-0.2.93.zip) · [20 项校验](../../build/void-093/SHA256SUMS.txt) · [选效与长连段](../vfx/void-lord.md#selection)
 
-- 用 `./tools/game/build.ps1 -VoidLord -ReuseSheets` 构建到 build/void-093。可先从 0.2.92 复制 plates/ink.bin 到新版本同一相对路径。人物 PCK 与 0.2.92 的 SHA-256 一致。
+- 在仓库根目录运行 `./tools/game/build.ps1 -VoidLord -ReuseSheets`，输出到 build/void-093。先从 [v093 原件](../../assets/character/lord/void/v093/README.md) 生成角色与场景输入，核对脚本指纹和辅助图层 SHA-256 后复用验收版。无需预先生成其他版本的 build 目录。
+- 去掉 `-ReuseSheets` 可从绘图脚本完整重绘。脚本有变化时即使指定复用，也会按新指纹生成或读取对应缓存。重绘只写 build，正式验收的 base/ink.bin 与 ink.json 需成对维护。Chrome 光栅化可能有微小差异，本次隔离重绘在 Iterate 的第 457 和 458 帧共差 3 个索引像素。复用验收图层后 PCK 与本机 0.2.93 一致。
 - 加 `-Smoke` 构建隔离包，设 `GPT_REGENT_VOID=1`、`GPT_REGENT_GUARD_CAPTURE=1`、`GPT_REGENT_NO_JPG=1` 后用 `./tools/game/smoke.ps1 -TestFolder void-093`。新测试检查 2,000 轮选效、6 种前序对应的优先项、三组技能类作图、回合切换和清场。不要把 Smoke 包装入 Steam。
-- 加 `GPT_REGENT_LONG_HITS=1` 并给上述测试命令加 `-CaptureFrames`。两只敌人各 1,200 血，星尘用 50 星、辐射 50 波、连续三张天际钻头各用 25 能量。每张后接打击。检查 300 个伤害落点、含格挡的伤害总量和三种单体多段各一次。结束后清除长连段开关。[实机节选](../../build/void-093/long.mp4)
+- 加 `GPT_REGENT_LONG_HITS=1` 并给上述测试命令加 `-CaptureFrames`。两只敌人各 1,200 血，星尘用 50 星、辐射 50 波、连续三张天际钻头各用 25 能量。每张后接打击。检查 300 个伤害落点、含格挡的伤害总量和三种单体多段各一次。结束后清除长连段开关。[实机节选](../../design/character/void-lord/v093/media/long.mp4)
 - 用 `./tools/game/wardrobe/install.ps1 -Chains -CheckOnly` 核对四包。关闭游戏后去掉 `-CheckOnly` 从 0.2.92 安装。备份在 backups/installations/before-093-chains，回退用 `./tools/game/wardrobe/install.ps1 -Chains -Rollback`。只更换人物 DLL 和四份版本清单。
 
 ## 本机版 0.2.92
