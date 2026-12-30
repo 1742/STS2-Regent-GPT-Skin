@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · 数学演出 · 六版试装</title>
+<link rel="stylesheet" href="../g3-v001/study.css">
+<style>
+:root{--accent:#ffc5c6;--paper:#e4e6da;--line:#45424b;--mute:#bcb5c2}
+body{background:#161519}.wrap{max-width:1280px}.mast{padding:17px 0}
+h1{font-size:clamp(25px,3vw,38px)}button,select{background:#23212b;border:1px solid var(--line);border-radius:4px}
+#screen{width:100%;max-width:calc(60vh * 16 / 9);display:block;margin:auto}
+.frame{background:#080b09}#play{min-width:68px;background:var(--accent);color:#12200d}
+#rail{position:relative;height:26px;margin:6px 8px 0}
+#rail i{position:absolute;height:3px;top:3px;background:#f7818c}
+#rail i.actor{top:8px;background:#bea8ed}
+#seek{width:calc(100% + 16px);position:absolute;left:-8px;bottom:0;margin:0}
+.bar{padding:10px 0}.sep{border-bottom:1px solid var(--line)}#now{font-size:15px;color:var(--accent)}
+#time{font:14px Consolas;color:var(--paper)}.tip{font-size:13px}.cluster{gap:8px}
+@media(max-width:640px){button,select{padding:5px 7px}.bar{gap:8px}.cluster{gap:5px}.mast{padding-top:15px}}
+
+#directions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-bottom:12px}
+#directions button{padding:7px 3px;font-size:14px}
+#directions b{font:17px Georgia;margin-right:8px}
+#directions span{display:block;font-size:12px;opacity:.76}
+#rail i{height:6px;width:4px;top:1px}
+#rail i.actor{height:3px}
+@media(max-width:840px){#directions{grid-template-columns:repeat(3,1fr)}#directions button{font-size:13px}}
+@media(max-width:490px){#directions{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main class="wrap">
+<div class="bar mast"><div><small>VOID LORD　 /　 C　 /　 04</small><h1>数学演出 · 六版试装</h1></div>
+<div class="cluster"><a href="../singularity-v001/index.html">单体单段</a>　<a href="pairs.mp4">两版同屏 ↗</a>　<a href="arena.mp4">战场连播 ↗</a></div></div>
+<div id="directions" role="group" aria-label="同帧切换数学演出"></div>
+<div class="frame"><canvas id="screen" width="1280" height="720" aria-label="E2 白纸拱廊战斗演示"></canvas></div>
+<div id="rail"><div id="marks"></div><input type="range" id="seek" min="0" max="179" value="0" aria-label="当前片段时间"></div>
+<div class="bar sep"><div class="cluster"><button id="play">播放</button><button id="start">重播本版</button><button id="next">下次命中</button><span id="time"></span></div><strong id="now">载入战场中</strong>
+<div class="cluster"><label>速度<select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option></select></label>
+<label><input type="checkbox" id="locked">循环本版</label></div></div>
+<div class="bar"><div class="cluster"><button id="swap">同组切换</button><button id="sample">六版连播</button><button id="again">重抽失同步</button></div>
+<div class="cluster"><label><input id="sketch" type="checkbox" checked>显现草稿</label><label><input id="bursts" type="checkbox" checked>随机失同步</label></div></div>
+<div class="bar tip"><span>红色为每段命中，紫色为失同步。实机前景合成，含局部快速闪烁。</span><span>A–F 同帧切换 · 空格暂停 · 左右逐帧</span></div>
+<input hidden id="ink" value="random">
+</main>
+<script src="../../../../assets/character/lord/void/e2-v001/derived/actors.js"></script>
+<script src="../../../../assets/character/lord/void/g3-v001/derived/idle-tracks.js"></script>
+<script src="../../../../assets/character/lord/void/tangent-v001/derived/stage.js"></script>
+<script src="../g3-v001/paint.js"></script><script src="../e2-v001/flat.js"></script>
+<script src="../e-v001/rig.js"></script><script src="../e-v001/stage.js"></script><script src="../e-v001/colors/palette.js"></script>
+<script src="../scenes-v001/foreground.js"></script><script src="../tangent-v001/compass.js"></script><script src="../tangent-v001/arena.js"></script>
+<script src="../chord-v001/sequence.js"></script><script src="../chord-v001/paper.js"></script><script src="geometry.js"></script><script src="modes.js"></script><script src="scene.js"></script><script src="play.js"></script>
+</body></html>

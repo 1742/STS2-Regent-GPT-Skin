@@ -2,6 +2,8 @@
 
 [逐卡映射](mapping.md) · [离线画廊](../../design/vfx/index.html) · [选版与依赖清单](../../tools/inventory/vfx.json) · [资产恢复](../development/assets.md)
 
+虚空 Lord 的离线方案单列在[数学特效目录](void-lord.md)与[连牌衔接速查](void-lord.md#pairs)，尚未接入现役逐卡映射。
+
 ## 战场背景
 
 当前源码已移除超质量体、星界脉冲（含星灭、辐射）、空间裂隙、碎星重锤、螺旋长矛和星光连射的战场压暗层。流星雨、七星、月面射击、单颗陨石、彗星和君王之剑群攻仍保留夜幕。

@@ -62,6 +62,7 @@ const rig=(()=>{
   for(const [i,[x,y]] of [[298,927],[171,985],[79,1103],[58,1307]].entries()){
    parent=b['t'+i]=joint(parent,x,y,-1.22*track('tail'+(i+1)))
   }
+  if(gesture)gesture(f,b,joint,point)
   return b
  }
  function weights(x,y){
@@ -86,7 +87,9 @@ const rig=(()=>{
   add('root',ramp(1160,1310,y)*ramp(285,352,x)*ramp(794,679,x))
   return Object.entries(m).filter(([,w])=>w>.000001)
  }
- function init(){
+ let gesture
+ function init(overlay){
+  gesture=overlay
   parts.E=bind('E')
   parts.D=window.flatLord?{...parts.E,out:surface(240,260,2.5)}:bind('D')
   const step=16,stride=65

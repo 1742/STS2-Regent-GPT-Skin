@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · 六种战场色调</title>
+<style>
+*{box-sizing:border-box}
+body{color:#f4f4fc;background:#101119;margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1800px;width:94%;margin:26px auto}
+header,nav,figcaption,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font:500 clamp(22px,3vw,36px) SimSun,serif;letter-spacing:.08em;margin:3px 0 0}
+small,b{font:600 14px Consolas,monospace;color:#b4b9ee;letter-spacing:.08em}
+nav{gap:6px;margin:6px 0}
+button,a{font:inherit;cursor:pointer;text-decoration:none;color:inherit}
+nav button{background:transparent;border:1px solid #424154;border-radius:5px;padding:6px 12px}
+nav button[aria-pressed=true]{background:#dbdbfb;border-color:#dbdbfb;color:#121521}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px auto}
+section.single{display:block;max-width:1280px}
+figure{margin:0}
+figure button{display:block;border:none;padding:0;width:100%;background:transparent;cursor:zoom-in}
+.single figure button{cursor:zoom-out}
+img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding:9px 2px;gap:6px;font-size:16px}
+a,footer{font-size:14px;color:#b1b4ce}
+a:hover{color:white}
+footer{border-top:1px solid #333445;padding-top:14px}
+@media(max-width:830px){section{display:block}main{margin:14px auto}nav button{font-size:14px;padding:5px 8px}header{gap:6px}}
+</style></head>
+<body><main><header>
+<div><small>VOID LORD　 /　 01 – 06</small><h1>虚空形态 · 战场试色</h1></div>
+<nav id="choices" aria-label="场景"></nav>
+<a href="construction.png" style="color:#dfc2ae">C　尺规作图试演 ↗</a><nav id="modes" aria-label="画面"><button value="idle">E2 待机</button><button value="glitch">D6 失同步</button><button value="art">纯场景</button></nav>
+</header><section></section>
+<footer><span>实机前景合成 · 点击画面放大或返回 · ← → 切换场景 · Esc 并排</span><a href="../e2-v001/index.html">E2 动态试装 ↗</a></footer>
+</main>
+<script>
+const names=['深红 · 赤湖','深蓝 · 静城','苍白 · 几何草稿','黄昏 · 暮野','青绿 · 潜庭','原景 · 暗林']
+const folder='scenes-v002'
+</script><script src="../scenes-v001/gallery.js"></script></body></html>

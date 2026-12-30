@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · 技能、防御与能力 · 九种作图</title>
+<link rel="stylesheet" href="../g3-v001/study.css">
+<style>
+:root{--accent:#ffc5c6;--paper:#e4e6da;--line:#45424b;--mute:#bcb5c2}
+body{background:#161519}.wrap{max-width:1280px}.mast{padding:17px 0}
+h1{font-size:clamp(25px,3vw,38px)}button,select{background:#23212b;border:1px solid var(--line);border-radius:4px}
+#screen{width:100%;max-width:calc(54vh * 16 / 9);display:block;margin:auto}
+.frame{background:#080b09}#play{min-width:68px;background:var(--accent);color:#12200d}
+#rail{position:relative;height:26px;margin:6px 8px 0}
+#rail i{position:absolute;height:3px;top:3px;background:#f7818c}
+#rail i.actor{top:8px;background:#bea8ed}
+#seek{width:calc(100% + 16px);position:absolute;left:-8px;bottom:0;margin:0}
+.bar{padding:10px 0}.sep{border-bottom:1px solid var(--line)}#now{font-size:15px;color:var(--accent)}
+#time{font:14px Consolas;color:var(--paper)}.tip{font-size:13px}.cluster{gap:8px}
+@media(max-width:640px){button,select{padding:5px 7px}.bar{gap:8px}.cluster{gap:5px}.mast{padding-top:15px}}
+
+
+#directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 0 10px}
+#directions button{font-size:14px;padding:6px 3px}
+#directions small{font-size:12px;display:block;color:inherit;letter-spacing:0}
+#rail i{height:6px;width:3px}
+#rail i.actor{height:3px;top:10px}
+#rail i.batch{background:#cdc9d44d;height:8px;top:2px}
+@media(max-width:750px){#directions{grid-template-columns:repeat(3,1fr)}.mast h1{font-size:22px}}
+</style></head><body><main class="wrap">
+<div class="bar mast"><div><small>VOID LORD　 /　 C　 /　 07</small><h1>技能、防御与能力 · 九种作图</h1></div>
+<div class="cluster"><a href="../relay-v001/index.html">攻击组</a>　<a href="compare.mp4">三路对比 ↗</a>　<a href="arena.mp4">完整战场 ↗</a></div></div>
+<div id="directions" role="group" aria-label="点选方案，在当前帧切换"></div>
+<div class="frame"><canvas id="screen" width="1280" height="720" aria-label="E2 攻击之间穿插九种非攻击效果"></canvas></div>
+<div id="rail"><div id="marks"></div><input type="range" id="seek" min="0" max="179" value="0" aria-label="时间"></div>
+<div class="bar sep"><div class="cluster"><button id="play">播放</button><button id="next">关键帧</button><button id="slow">重播衔接</button><span id="time"></span></div><strong id="now">载入战场中</strong>
+<div class="cluster"><label>速度<select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div></div>
+<div class="bar"><div class="cluster"><label><input type="checkbox" id="auto" checked>依次播放</label><button id="sample">样片时序</button><button id="again">重抽失同步</button></div>
+<div class="cluster"><label><input id="caption" type="checkbox" checked>顶栏提示</label><label><input id="sketch" type="checkbox" checked>显现草稿</label><label><input id="bursts" type="checkbox" checked>随机失同步</label></div></div>
+<div class="bar tip"><span id="route"></span><span>实机前景合成，含局部快速闪烁。空格暂停 · 左右逐帧</span></div>
+<input hidden id="ink" value="random">
+</main>
+<script src="../../../../assets/character/lord/void/e2-v001/derived/actors.js"></script>
+<script src="../../../../assets/character/lord/void/g3-v001/derived/idle-tracks.js"></script>
+<script src="../../../../assets/character/lord/void/tangent-v001/derived/stage.js"></script>
+<script src="../g3-v001/paint.js"></script><script src="../e2-v001/flat.js"></script>
+<script src="../e-v001/rig.js"></script><script src="../e-v001/stage.js"></script><script src="../e-v001/colors/palette.js"></script>
+<script src="../scenes-v001/foreground.js"></script><script src="../tangent-v001/compass.js"></script><script src="../tangent-v001/arena.js"></script>
+<script src="../chord-v001/sequence.js"></script><script src="../chord-v001/paper.js"></script><script src="../six-v001/geometry.js"></script><script src="../six-v001/modes.js"></script><script src="../wander-v001/paths.js"></script><script src="../six-v001/scene.js"></script><script src="../chord-v001/chord.js"></script>
+<script src="skills.js"></script><script src="guard.js"></script><script src="powers.js"></script><script src="arena.js"></script><script src="play.js"></script>
+</body></html>

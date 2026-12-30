@@ -57,6 +57,420 @@
       "notes": "两套动作、房间和特效使用公共工具。Node 依赖装在 .godot/rig-analysis，需保留到迁出或验证重装。首次完整重建不能启用 -ReuseSheets，Astra 迫降在 motions.mjs 之后读刚生成的 40 到 65 号攻击帧。"
     },
     {
+      "id": "character.lord.void.residue-v001",
+      "source": [
+        "assets/character/lord/void/residue-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/character/astra/rig/current/export/regent-study.*",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/residue-v001/*.js",
+        "design/character/void-lord/residue-v001/check.cjs",
+        "design/character/void-lord/rewrite-v001/stage.js",
+        "design/character/void-lord/rewrite-v001/tensor.js",
+        "design/character/void-lord/rewrite-v001/zero.js",
+        "design/character/void-lord/rewrite-v001/orbit.js",
+        "design/character/void-lord/g3-v001/prepare-entry.mjs",
+        "design/character/void-lord/g3-v001/study.css",
+        "tools/vfx/orrery-orb.mjs",
+        "tools/rig/raster.mjs",
+        "design/character/void-lord/chord-v001/sequence.js",
+        "design/character/void-lord/chord-v001/paper.js",
+        "design/character/void-lord/tangent-v001/prepare.cjs",
+        "design/character/void-lord/tangent-v001/arena.js",
+        "design/character/void-lord/tangent-v001/compass.js",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/residue-v001/index.html",
+        "design/character/void-lord/residue-v001/arena.mp4",
+        "design/character/void-lord/residue-v001/compare.mp4",
+        "design/character/void-lord/residue-v001/six.mp4",
+        "design/character/void-lord/residue-v001/near.mp4",
+        "design/character/void-lord/residue-v001/frames.png"
+      ],
+      "notes": "选定 J「异常扩散」。E2 先显形，故障从掌心向外扩散，暗林转为素描和白纸拱廊。其余五版保留对照，尚未接入游戏。"
+    },
+    {
+      "id": "character.lord.void.rewrite-v001",
+      "source": [
+        "assets/character/lord/void/rewrite-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/character/astra/rig/current/export/regent-study.*",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/rewrite-v001/*.js",
+        "design/character/void-lord/rewrite-v001/check.cjs",
+        "design/character/void-lord/g3-v001/prepare-entry.mjs",
+        "design/character/void-lord/g3-v001/study.css",
+        "tools/vfx/orrery-orb.mjs",
+        "tools/rig/raster.mjs",
+        "design/character/void-lord/chord-v001/sequence.js",
+        "design/character/void-lord/chord-v001/paper.js",
+        "design/character/void-lord/tangent-v001/prepare.cjs",
+        "design/character/void-lord/tangent-v001/arena.js",
+        "design/character/void-lord/tangent-v001/compass.js",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/rewrite-v001/index.html",
+        "design/character/void-lord/rewrite-v001/arena.mp4",
+        "design/character/void-lord/rewrite-v001/compare.mp4",
+        "design/character/void-lord/rewrite-v001/six.mp4",
+        "design/character/void-lord/rewrite-v001/frames.png"
+      ],
+      "notes": "Astra 掌星切换虚空 E2 与白纸拱廊，六种变身接待机和随机失同步。离线试验，未定稿。"
+    },
+    {
+      "id": "character.lord.void.rules-v001",
+      "source": [
+        "assets/character/lord/void/rules-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/rules-v001/*.js",
+        "design/character/void-lord/rules-v001/check.cjs",
+        "design/character/void-lord/wander-v001/paths.js",
+        "design/character/void-lord/six-v001/modes.js",
+        "design/character/void-lord/chord-v001/chord.js",
+        "design/character/void-lord/six-v001/geometry.js",
+        "design/character/void-lord/six-v001/scene.js",
+        "design/character/void-lord/chord-v001/sequence.js",
+        "design/character/void-lord/chord-v001/paper.js",
+        "design/character/void-lord/tangent-v001/prepare.cjs",
+        "design/character/void-lord/tangent-v001/arena.js",
+        "design/character/void-lord/tangent-v001/compass.js",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/rules-v001/index.html",
+        "design/character/void-lord/rules-v001/arena.mp4",
+        "design/character/void-lord/rules-v001/compare.mp4",
+        "design/character/void-lord/rules-v001/frames.png"
+      ],
+      "notes": "技能、防御、能力各三种数学作图，前后接已有攻击。同组同步对照，仅供离线预览。"
+    },
+    {
+      "id": "character.lord.void.relay-v001",
+      "source": [
+        "assets/character/lord/void/relay-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/relay-v001/*.js",
+        "design/character/void-lord/relay-v001/check.cjs",
+        "design/character/void-lord/wander-v001/paths.js",
+        "design/character/void-lord/singularity-v001/singularity.js",
+        "design/character/void-lord/six-v001/modes.js",
+        "design/character/void-lord/chord-v001/chord.js",
+        "design/character/void-lord/six-v001/geometry.js",
+        "design/character/void-lord/six-v001/scene.js",
+        "design/character/void-lord/chord-v001/sequence.js",
+        "design/character/void-lord/chord-v001/paper.js",
+        "design/character/void-lord/tangent-v001/prepare.cjs",
+        "design/character/void-lord/tangent-v001/arena.js",
+        "design/character/void-lord/tangent-v001/compass.js",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/relay-v001/index.html",
+        "design/character/void-lord/relay-v001/arena.mp4",
+        "design/character/void-lord/relay-v001/slow.mp4",
+        "design/character/void-lord/relay-v001/frames.png"
+      ],
+      "notes": "两轮五张混合连牌，组合单体演化与 A+、B、D、F、G。仅供离线预览。"
+    },
+    {
+      "id": "character.lord.void.wander-v001",
+      "source": [
+        "assets/character/lord/void/wander-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/wander-v001/*.js",
+        "design/character/void-lord/wander-v001/check.cjs",
+        "design/character/void-lord/six-v001/geometry.js",
+        "design/character/void-lord/six-v001/scene.js",
+        "design/character/void-lord/chord-v001/sequence.js",
+        "design/character/void-lord/chord-v001/paper.js",
+        "design/character/void-lord/tangent-v001/prepare.cjs",
+        "design/character/void-lord/tangent-v001/arena.js",
+        "design/character/void-lord/tangent-v001/compass.js",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/wander-v001/index.html",
+        "design/character/void-lord/wander-v001/arena.mp4",
+        "design/character/void-lord/wander-v001/pairs.mp4",
+        "design/character/void-lord/wander-v001/ellipse.mp4",
+        "design/character/void-lord/wander-v001/frames.png"
+      ],
+      "notes": "G 洛伦兹吸引子、H 布朗桥两组随机七段与 A+ 放大椭圆四段。仅供离线预览。"
+    },
+    {
+      "id": "character.lord.void.six-v001",
+      "source": [
+        "assets/character/lord/void/six-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/six-v001/*.js",
+        "design/character/void-lord/six-v001/check.cjs",
+        "design/character/void-lord/chord-v001/sequence.js",
+        "design/character/void-lord/chord-v001/paper.js",
+        "design/character/void-lord/tangent-v001/prepare.cjs",
+        "design/character/void-lord/tangent-v001/arena.js",
+        "design/character/void-lord/tangent-v001/compass.js",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/six-v001/index.html",
+        "design/character/void-lord/six-v001/arena.mp4",
+        "design/character/void-lord/six-v001/pairs.mp4",
+        "design/character/void-lord/six-v001/frames.png"
+      ],
+      "notes": "单体四段、群体单段和群体七段各两种数学演出。E2 手势、逐层显稿与同组同帧对照。仅供离线预览。"
+    },
+    {
+      "id": "character.lord.void.singularity-v001",
+      "source": [
+        "assets/character/lord/void/singularity-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/singularity-v001/*.js",
+        "design/character/void-lord/singularity-v001/check.cjs",
+        "design/character/void-lord/chord-v001/*.js",
+        "design/character/void-lord/chord-v001/check.cjs",
+        "design/character/void-lord/tangent-v001/prepare.cjs",
+        "design/character/void-lord/tangent-v001/arena.js",
+        "design/character/void-lord/tangent-v001/compass.js",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/singularity-v001/index.html",
+        "design/character/void-lord/singularity-v001/arena.mp4",
+        "design/character/void-lord/singularity-v001/slow.mp4",
+        "design/character/void-lord/singularity-v001/frames.png"
+      ],
+      "notes": "共弦圆、凸包、涡线到奇点的五连试稿，与纯画圆版同帧比较。仅供离线预览。"
+    },
+    {
+      "id": "character.lord.void.chord-v001",
+      "source": [
+        "assets/character/lord/void/chord-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/chord-v001/*.js",
+        "design/character/void-lord/chord-v001/check.cjs",
+        "design/character/void-lord/tangent-v001/prepare.cjs",
+        "design/character/void-lord/tangent-v001/arena.js",
+        "design/character/void-lord/tangent-v001/compass.js",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/chord-v001/index.html",
+        "design/character/void-lord/chord-v001/arena.mp4",
+        "design/character/void-lord/chord-v001/slow.mp4",
+        "design/character/void-lord/chord-v001/frames.png"
+      ],
+      "notes": "白纸拱廊共弦圆连牌与逐层显稿。E2 在待机上加手势，随机失同步。仅供离线预览。"
+    },
+    {
+      "id": "character.lord.void.tangent-v001",
+      "source": [
+        "assets/character/lord/void/tangent-v001/README.md",
+        "assets/character/lord/void/scenes-v002/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/tangent-v001/*.js",
+        "design/character/void-lord/tangent-v001/*.cjs",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/tangent-v001/index.html",
+        "design/character/void-lord/tangent-v001/arena.mp4",
+        "design/character/void-lord/tangent-v001/slow.mp4",
+        "design/character/void-lord/tangent-v001/frames.png"
+      ],
+      "notes": "第二轮 C 白纸拱廊的切线演出。E2 待机和随机失同步沿用前轮。仅供离线预览。"
+    },
+    {
+      "id": "character.lord.void.scenes-v002",
+      "source": [
+        "assets/character/lord/void/scenes-v002/README.md",
+        "assets/character/lord/void/scenes-v002/source/prompts.json",
+        "assets/character/lord/void/scenes-v002/source/[ABCDEF].png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/scenes-v002/*.cjs",
+        "design/character/void-lord/scenes-v001/*.cjs",
+        "design/character/void-lord/scenes-v001/*.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/scenes-v002/index.html",
+        "design/character/void-lord/scenes-v002/*.png"
+      ],
+      "notes": "六版战场试色与 C 尺规作图示意。E2、D6 与上一轮共用时刻和界面。仅供预览。"
+    },
+    {
+      "id": "character.lord.void.c-v001",
+      "source": [
+        "assets/character/lord/void/c-v001/README.md",
+        "assets/character/lord/void/scenes-v001/source/C.png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/c-v001/*.js",
+        "design/character/void-lord/c-v001/*.cjs",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/c-v001/index.html",
+        "design/character/void-lord/c-v001/arena.mp4",
+        "design/character/void-lord/c-v001/details.png"
+      ],
+      "notes": "C 暗林背景的八区随机异变，使用已选 E2 待机和八色失同步。仅供预览。"
+    },
+    {
+      "id": "character.lord.void.scenes-v001",
+      "source": [
+        "assets/character/lord/void/scenes-v001/README.md",
+        "assets/character/lord/void/scenes-v001/source/prompts.json",
+        "assets/character/lord/void/scenes-v001/source/[ABCD].png",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/scenes-v001/*.cjs",
+        "design/character/void-lord/scenes-v001/foreground.js",
+        "design/character/void-lord/scenes-v001/gallery.js",
+        "design/character/void-lord/e2-v001/prepare.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/rig.js",
+        "design/character/void-lord/e-v001/stage.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js"
+      ],
+      "preview": [
+        "design/character/void-lord/scenes-v001/index.html",
+        "design/character/void-lord/scenes-v001/*.png"
+      ],
+      "notes": "变身场景四版静态试装。复用 E2 与 D6 同帧，通过战斗截图合成界面及敌人，未接入游戏。"
+    },
+    {
       "id": "character.lord.void.e2-v001",
       "source": [
         "assets/character/lord/void/e2-v001/README.md",
