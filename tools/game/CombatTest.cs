@@ -1114,6 +1114,10 @@ internal static class CombatTest
                 }
                 for(int i=0;i<(dustTest?1600:lanceTest?600:100) && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
+#if VOID_LORD
+                if(voidTest)await Wait(card is VoidForm?2.1:card.Type==CardType.Attack?.64:1.10);
+                else
+#endif
                 await Wait(2.1);
                 if(card is Comet && victim!=null && System.Environment.GetEnvironmentVariable("GPT_REGENT_COMET_ONLY")=="1"){
                     GD.Print($"[test] comet HP {prior} -> {victim.CurrentHp}");
@@ -1559,6 +1563,66 @@ internal static class CombatTest
 #endif
                 if(voidTest){
                     NHoverTipSet.Clear();NHoverTipSet.shouldBlockHoverTips=true;
+#if VOID_LORD
+                    async Task NextRound(int old){
+                        for(int i=0;i<200&&combat.RoundNumber==old;i++)await Wait(.1);
+                        await Wait(1.3);
+                        if(combat.RoundNumber==old)throw new Exception("Void Form turn did not resolve");
+                        await CardPileCmd.RemoveFromCombat(hand.Cards.ToList());
+                        await PlayerCmd.GainEnergy(30,player);
+                    }
+                    foreach(var foe in combat.HittableEnemies.ToArray()){
+                        await CreatureCmd.SetMaxHp(foe,400);await CreatureCmd.SetCurrentHp(foe,400);
+                    }
+                    if(layer.HasNode("VoidLord"))throw new Exception("Early E2");
+                    int round=combat.RoundNumber;
+                    await Add<VoidForm>();await Play<VoidForm>();await NextRound(round);
+                    var e2=layer.GetNode<Node2D>("VoidLord");
+                    var paper=e2.GetTree().Root.FindChildren("VoidDraft","",true,false).Single();
+                    void CheckE2(int amount){
+                        if(hero.GetPowerAmount<VoidFormPower>()!=amount||layer.GetNodeOrNull<Node2D>("VoidLord")!=e2||
+                            !paper.IsInsideTree()||layer.GetNode<Node2D>("VoidWings").Visible||
+                            orb.Modulate.A>.01f||combatArt.Modulate.A>.01f)throw new Exception("Wrong E2 state");
+                        GD.Print("[test] E2 amount ",amount);
+                    }
+                    CheckE2(2);
+                    var priorHp=combat.HittableEnemies.Sum(c=>c.CurrentHp);
+                    for(int i=0;i<5;i++){await Add<StrikeRegent>();await Play<StrikeRegent>(true);}
+                    if(combat.HittableEnemies.Sum(c=>c.CurrentHp)>=priorHp)throw new Exception("No damage");
+                    // Repeat the two illustrated relay routes using real combat actions.
+                    await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                    await Add<CelestialMight>();await Play<CelestialMight>(true);
+                    await Add<CrushUnder>();await Play<CrushUnder>();
+                    await PlayerCmd.SetStars(7,player);
+                    await Add<Stardust>();await Play<Stardust>();
+                    await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                    await Add<CelestialMight>();await Play<CelestialMight>(true);
+                    await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                    await PlayerCmd.SetStars(7,player);
+                    await Add<SevenStars>();await Play<SevenStars>();
+                    await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                    await Add<StrikeRegent>();await Play<StrikeRegent>(true);
+                    await PlayerCmd.GainEnergy(20,player);
+                    for(int i=0;i<3;i++){
+                        await Add<Venerate>();await Play<Venerate>();
+                        await Add<DefendRegent>();await Play<DefendRegent>();
+                        await Add<ChildOfTheStars>();await Play<ChildOfTheStars>();
+                    }
+                    if(hero.Block<=0)throw new Exception("No block");
+                    await ForgeCmd.Forge(10,player,null);await Wait(.55);
+                    await Play<SovereignBlade>(true);
+                    await Damage(hero.Block+2);await Wait(.5);
+                    CheckE2(2);
+                    round=combat.RoundNumber;
+                    await Add<VoidForm>();await Play<VoidForm>();await NextRound(round);CheckE2(4);
+                    await PowerCmd.Remove<VoidFormPower>(hero);await Wait(.6);CheckE2(0);
+                    foreach(var foe in combat.HittableEnemies.ToArray())await CreatureCmd.Kill(foe);
+                    for(int i=0;i<160&&CombatManager.Instance.IsInProgress;i++)await Wait(.05);
+                    await Wait(.25);
+                    if(CombatManager.Instance.IsInProgress||GodotObject.IsInstanceValid(paper)||GodotObject.IsInstanceValid(e2))
+                        throw new Exception("E2 did not leave the arena");
+                    GD.Print("[test] E2 cleanup passed");
+#else
                     var wings=layer.GetNode<Node2D>("VoidWings");
                     void Check(int n){
                         int actual=wings.Visible?wings.GetMeta("remaining").AsInt32():-1;
@@ -1594,6 +1658,7 @@ internal static class CombatTest
                     await Damage(hero.Block+2);await Wait(1.2);
                     await PowerCmd.Remove<VoidFormPower>(hero);await Wait(1.2);Check(-1);
                     if(GodotObject.IsInstanceValid(stock)&&stock.Visible)throw new Exception("Stock rays returned after removal");
+#endif
                     NHoverTipSet.shouldBlockHoverTips=false;
                     return;
                 }
@@ -2368,6 +2433,10 @@ internal static class CombatTest
                 cadence.Add(Time.GetTicksUsec());
                 double t=(Time.GetTicksMsec()-start)/1000.0;
                 if(t>(gallery?220:80))throw new Exception("Timed out");
+#if VOID_LORD
+                if(voidTest&&System.Environment.GetEnvironmentVariable("GPT_REGENT_GUARD_CAPTURE")=="1")t=frame/40.0;
+                else
+#endif
                 if(guardCapture)t=frame/40.0;
                 else if(!gallery && t<frame/40.0)continue;
                 if(guardTest && layer.GetNodeOrNull<Node2D>("VoidWings") is {Visible:true} persistent &&
@@ -2490,6 +2559,7 @@ internal static class CombatTest
                 if(foldedFrames==0)throw new Exception("Missing Void Form fold");
                 GD.Print("[test] exclusive mantle frames ",foldedFrames);
             }
+#if !VOID_LORD
             if(voidTest){
                 foreach(var name in new[]{"idle","powerBody","guard","strike","skill","hurt"}){
                     var size=wingBounds.GetValueOrDefault(name).Size;
@@ -2497,6 +2567,7 @@ internal static class CombatTest
                     if(size.X<.05f || size.Y<.05f)throw new Exception("Stationary wings on "+name);
                 }
             }
+#endif
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"cadence.csv"),cadence.Select(x=>x.ToString()));
             File.WriteAllLines(Path.Combine(path,"events.txt"),BattleEffects.Events.Select(e=>$"{e.Time-start} {e.Name}"));

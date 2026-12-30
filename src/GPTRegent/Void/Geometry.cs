@@ -1,0 +1,252 @@
+#if VOID_LORD
+using Godot;
+using MegaCrit.Sts2.Core.Combat.History.Entries;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Cards;
+using static System.MathF;
+
+namespace GPTRegent;
+internal sealed partial class BattleEffects {
+    private sealed partial class VoidScene {
+        enum Shape { Circle,Chord,Hull,Vortex,Singularity,Ellipse,Newton,Voronoi,Chladni,Lorenz,
+                     Mobius,Inverse,Bezier,Envelope,Potential,Norm,Basis,Symmetry,Disk }
+        static readonly Vector2 Palm=new(66,-117),Body=new(0,-107);
+        static readonly Color Ink=new("191525"),Red=new("ef1640"),Gold=new("b08844"),Ivory=new("fff9ed");
+        sealed class Plot(Shape shape,Vector2 target) {
+            internal Shape Kind=shape;
+            internal Vector2 Target=target;
+            internal float Age,LastHit=-1,Frame;
+            internal int Side;
+            internal Transform2D Map;
+            internal string Name="",Join="";
+            internal bool Fresh=true;
+            internal int Hits;
+            internal CardModel? Source;
+            internal readonly HashSet<Creature> Wave=new();
+            internal readonly List<Vector2> Sites=new();
+            internal bool Attack=>Kind<=Shape.Lorenz;
+        }
+        Plot? plot;
+        int singles,multi,skills,defenses,powers;
+        float last=-10;
+        DamageReceivedEntry? previousHit;
+        Vector2 Position(Creature? creature){
+            if(creature!=null&&NCombatRoom.Instance?.GetCreatureNode(creature) is {} node && Live(node))
+                return lines.ToLocal(node.VfxSpawnPosition);
+            return new(540,-95);
+        }
+        void Start(Shape shape,Creature? target=null){
+            var old=clock-last<2.5f?plot:null;
+            last=clock;
+            plot=new(shape,Position(target));
+            if(shape is Shape.Voronoi or Shape.Chladni or Shape.Lorenz){
+                foreach(var foe in host.owner.CombatState!.HittableEnemies)plot.Sites.Add(Position(foe));
+                if(plot.Sites.Count>0)plot.Target=plot.Sites.Aggregate(Vector2.Zero,(v,p)=>v+p)/plot.Sites.Count;
+            }
+            BeginStroke(plot,old);
+            Trace("E2 "+shape);
+        }
+        internal void Cast(CardPlayStartedEntry entry){
+            var play=entry.CardPlay;var c=play.Card;
+            if(clock-last>3)singles=0;
+            if(c.Type==CardType.Power)Start(Shape.Basis+powers++%3);
+            else if(c.Type==CardType.Skill){
+                if(Motions.Select(c)!="guard")Start(Shape.Mobius+skills++%3);
+            }else if(c.Type==CardType.Attack){
+                bool all=c.TargetType==TargetType.AllEnemies;
+                bool repeated=c is SovereignBlade && c.DynamicVars.HitCount.IntValue>1;
+                Shape shape=c switch{
+                    Stardust=>Shape.Lorenz,
+                    SevenStars or Radiate or AstralPulse=>Shape.Chladni,
+                    _ when all=>repeated?Shape.Chladni:Shape.Voronoi,
+                    _ when play.Target==null=>Shape.Lorenz,
+                    _ when repeated||c is CelestialMight or LunarBlast or HeavenlyDrill||c.GetType().Name=="MyShinies"
+                        =>multi++%2==0?Shape.Ellipse:Shape.Newton,
+                    _ when plot?.Kind==Shape.Newton=>Shape.Chord,
+                    _ when plot?.Kind==Shape.Chladni=>Shape.Vortex,
+                    _ when plot?.Kind is Shape.Lorenz or Shape.Vortex=>Shape.Singularity,
+                    _=>(Shape)(singles%5)
+                };
+                if(shape<=Shape.Singularity)singles=(int)shape+1;
+                Start(shape,play.Target);
+                plot!.Source=c;
+            }
+        }
+        internal void Block(bool manual){
+            if(manual)Start(Shape.Envelope+defenses++%3);
+            shieldAge=0;
+        }
+        internal void Impact(DamageReceivedEntry hit){
+            if(hit==previousHit||plot is not {Attack:true} p||hit.CardSource!=p.Source)return;
+            previousHit=hit;
+            // A long seven-hit play still hands its final stroke to the next card.
+            last=clock;
+            var t=Position(hit.Receiver);
+            if(p.Kind is Shape.Voronoi or Shape.Chladni){
+                // Multiple history entries from the same area hit share one wave.
+                if(p.Wave.Contains(hit.Receiver)){p.Wave.Clear();p.Kind=Shape.Chladni;}
+                if(p.Wave.Count==0)p.Hits++;
+                p.Wave.Add(hit.Receiver);
+            }else{p.Target=t;p.Hits++;}
+            if(p.Hits>1&&p.Kind<=Shape.Singularity){p.Kind=Shape.Ellipse;SetMap(p);}
+            if(p.Kind is not Shape.Voronoi and not Shape.Chladni||p.Wave.Count==1)p.LastHit=p.Age;
+            StrikeAt(p,t);
+            Trace("E2 impact "+p.Hits);
+        }
+        static readonly Vector2 Pin=new(386,371);
+        static readonly Vector2[] Foci=[new(817,406),new(1026,427)];
+        readonly InkBook book=SharedInk??=new();
+        static InkBook? SharedInk;
+        readonly Node2D flashes=new(){Name="InkContacts",ZIndex=2};
+        readonly Plate[] graphite=new Plate[5];
+        readonly float[] reveal=new float[5];
+        Plate main=null!,remnant=null!;
+        Plot? prior;
+        float shieldAge=1;
+        int depth;
+        readonly List<(NCard node,CardModel source,Color tint,bool visible)> falling=new();
+        float HandFrame(){
+            if(plot is not {} p)return 0;
+            int type=p.Attack?0:p.Kind<Shape.Envelope?1:p.Kind<Shape.Basis?2:3;
+            float phase=p.Attack?p.Age/.90f:p.Age/1.39f;
+            return phase>=1?0:361+45*type+44*phase;
+        }
+        Vector2 Tip(){
+            Vector2 Sample(float f){
+                int i=(int)f;
+                return assets.Tip[i].Lerp(assets.Tip[Math.Min(540,i+1)],f-i);
+            }
+            float hand=HandFrame();
+            return new Vector2(978-506,666-1525)*(205f/1513)+Sample(clock*15%360)+(hand>0?Sample(hand):Vector2.Zero);
+        }
+        void BindInk(){
+            for(int i=0;i<5;i++)graphite[i]=new(book,paper,"Graphite"+i);
+            main=new(book,root,"Stroke");
+            remnant=new(book,root,"Underlay");
+            root.AddChild(flashes);
+
+        }
+        // Preserve cards in the hand, the targeting cursor and all queue choices.
+        // Attenuate only the resolved card display while the drawing crosses it.
+        void FadeCard(float amount){
+            var model=host.lastPlay?.CardPlay.Card;
+            if(amount>0&&model!=null&&NCombatRoom.Instance?.Ui.GetCardFromPlayContainer(model) is {} node&&
+                !falling.Any(item=>item.node==node))falling.Add((node,model,node.Modulate,node.Body.Visible));
+            for(int i=falling.Count-1;i>=0;i--){
+                var (card,source,tint,wasVisible)=falling[i];
+                if(!Live(card)||card.Model!=source){falling.RemoveAt(i);continue;}
+                if(amount<=0||source.Pile?.Type==PileType.Hand){
+                    card.Modulate=tint;card.Body.Visible=wasVisible;falling.RemoveAt(i);
+                }else if(source.Pile?.Type is PileType.Discard or PileType.Exhaust){
+                    // CardPileCmd reparents the same view into the flight layer and
+                    // overwrites its colour. Let the flight complete behind the ink.
+                    card.Body.Hide();
+                }else card.Modulate=new(tint,tint.A*(1-.98f*amount));
+            }
+        }
+        static Transform2D Align(Vector2 from,Vector2 to,Vector2 target){
+            var d=target-Palm;
+            var x=d.Normalized().Rotated(-(to-from).Angle());
+            float mag=d.Length()/from.DistanceTo(to);
+            var y=new Vector2(-x.Y,x.X);
+            var basis=new Transform2D(x*mag,y*mag,Vector2.Zero);
+            basis.Origin=Palm-basis*from;
+            return basis;
+        }
+        static readonly Transform2D Arena=new(0,new Vector2(-320,-488));
+        void SetMap(Plot p){
+            p.Side=p.Target.DistanceTo(Palm)>538?1:0;
+            p.Name=p.Kind.ToString();
+            p.Map=Arena;
+            if(p.Kind<=Shape.Singularity){
+                p.Name+=p.Side;
+                p.Map=Align(Pin,Foci[p.Side],p.Target);
+            }else if(p.Kind is Shape.Ellipse or Shape.Newton){
+                var d=p.Target-Palm;
+                Vector2 x=new(d.X/431,(d.Y-35)/431);
+                p.Map=new(x,Vector2.Down,Palm-x*386-Vector2.Down*371);
+            }else if(p.Kind is Shape.Voronoi or Shape.Chladni && p.Sites.Count>0){
+                // Register the plate on the living group. Additional targets receive
+                // their own foreground marks at the actual damage positions.
+                var a=p.Sites.MinBy(v=>v.X);var b=p.Sites.MaxBy(v=>v.X);
+                if(b.X-a.X>120){
+                    float sx=Math.Clamp((b.X-a.X)/209,.8f,1.38f);
+                    p.Map=new(Vector2.Right*sx,Vector2.Down,(a+b)*.5f-new Vector2(921.5f*sx,416.5f));
+                }else p.Map=new(0,a-Foci[0]);
+            }
+        }
+        void BeginStroke(Plot p,Plot? old){
+            SetMap(p);
+            if(old==null)depth=0;
+            depth=Math.Min(5,depth+1);
+            (main,remnant)=(remnant,main);main.Hide();
+            prior=old;
+            if(old==null){remnant.Hide();return;}
+            p.Join=(old.Kind,p.Kind) switch {
+                (Shape.Circle or Shape.Chord,Shape.Ellipse)=>"Open",
+                (Shape.Ellipse,Shape.Voronoi)=>"Partition",
+                (Shape.Voronoi,Shape.Lorenz)=>"Chaos",
+                (Shape.Lorenz,Shape.Singularity)=>"Collapse",
+                (Shape.Newton,Shape.Chord)=>"Iterate",
+                (Shape.Chord,Shape.Chladni)=>"Grain",
+                (Shape.Chladni,Shape.Vortex)=>"Roll",
+                (>=Shape.Mobius and <=Shape.Bezier,Shape.Ellipse)=>"Bridge"+(old.Kind-Shape.Mobius),
+                _=>""
+            };
+            if(p.Join!="")Trace("E2 join "+p.Join);
+        }
+        void Advance(float dt){
+            shieldAge+=dt;
+            UpdateStrikes(dt);
+            float since=clock-last;
+            FadeCard(Max(1-S(1.5f,2.1f,age),1-S(1.47f,1.76f,since)));
+            var paperScale=Transform2D.Identity.Scaled(assets.Paper.GetSize()/new Vector2(1280,720));
+            for(int i=0;i<5;i++){
+                bool active=i<depth&&since<1.26f+(4-i)*.12f;
+                reveal[i]=Mathf.MoveToward(reveal[i],active?1:0,dt*(active?2.1f:1.42f));
+                graphite[i].Show("Proof"+i,0,paperScale,reveal[i]);
+            }
+            if(plot is {} p){
+                p.Age+=dt;
+                float elapsed=p.Age-Max(0,p.LastHit);
+                float alpha=p.Attack?1-S(.58f,1.13f,elapsed):S(0,.16f,p.Age)*(1-S(1.03f,1.42f,p.Age));
+                float join=1-S(.22f,.45f,p.Age);
+                if(prior!=null&&join>0){
+                    if(p.Join!=""){
+                        var page=book[p.Join];
+                        remnant.Show(p.Join,Mathf.Lerp(page.Start,page.End,S(0,.45f,p.Age)),Arena,join);
+                        alpha*=S(.13f,.39f,p.Age);
+                    }else remnant.Show(prior.Name,prior.Frame,prior.Map,join*.32f);
+                }else{remnant.Hide();prior=null;}
+                p.Frame=Sample(p);
+                main.Show(p.Name,p.Frame,p.Map,alpha);
+                if(elapsed>2.5f)plot=null;
+            }
+            lines.QueueRedraw();
+        }
+        float Sample(Plot p){
+            var page=book[p.Name];
+            if(!p.Attack)return Mathf.Lerp(page.Start,page.End,Math.Clamp(p.Age/1.42f,0,1));
+            if(p.Kind==Shape.Lorenz)return 17+Min(119,p.Age*31);
+            float contact=p.Kind switch {
+                Shape.Ellipse or Shape.Newton=>48+20*(Max(0,p.Hits-1)%4),
+                Shape.Voronoi=>78,
+                Shape.Chladni=>48+10*(Max(0,p.Hits-1)%7),
+                _=>0
+            };
+            if(p.LastHit<0)return Mathf.Lerp(page.Start,contact-3,S(0,.37f,p.Age));
+            float u=p.Age-p.LastHit;
+            if(p.Fresh){
+                p.Frame=Min(contact,Max(p.Frame,contact-(p.Hits==1?7:14)));
+                p.Fresh=false;
+            }
+            float snap=p.Kind==Shape.Singularity?.3f:p.Kind<=Shape.Singularity?.12f:.085f;
+            return u<snap?Mathf.Lerp(p.Frame,contact,S(0,snap,u)):Min(contact+8,contact+(u-snap)*30);
+        }
+    }
+}
+#endif

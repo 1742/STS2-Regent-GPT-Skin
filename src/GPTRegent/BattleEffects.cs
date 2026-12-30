@@ -30,7 +30,12 @@ internal sealed partial class BattleEffects
 #else
     private Node2D Artwork=>body;
 #endif
-    private readonly bool effectsEnabled=SkinSettings.Enabled(SkinSettings.Effects);
+    private readonly bool useEffects=SkinSettings.Enabled(SkinSettings.Effects);
+#if VOID_LORD
+    private bool effectsEnabled=>useEffects && form==null;
+#else
+    private bool effectsEnabled=>useEffects;
+#endif
     private VoidWings? wings;
     private CardPlayStartedEntry? lastPlay;
     private bool hurting,closingEyes;
@@ -163,6 +168,12 @@ internal sealed partial class BattleEffects
                 if(latest is CardPlayStartedEntry play && play!=lastPlay && death==null && play.CardPlay.Player.Creature==owner){
                     lastPlay=play;
                     void StartVisuals(){
+#if VOID_LORD
+                        if(TryForm(play)){
+                            pendingGuard=Motions.Select(play.CardPlay.Card)=="guard"&&!play.CardPlay.IsAutoPlay&&play.CardPlay.IsFirstInSeries ? play : null;
+                            return;
+                        }
+#endif
                         if(play.CardPlay.Card is SovereignBlade && blades!=null){
                             if(!play.CardPlay.IsFirstInSeries){Trace("blade replay");return;}
                             blades.Launch(play.CardPlay.Target);
@@ -187,7 +198,7 @@ internal sealed partial class BattleEffects
                             Trace("play "+(dragon?"landing":clip)+" "+card.GetType().Name);
                         }
                     }
-                    if(!effectsEnabled || !Execution.TakePlay(play.CardPlay,StartVisuals))StartVisuals();
+                    if(!useEffects || !Execution.TakePlay(play.CardPlay,StartVisuals))StartVisuals();
                 }
                 if(latest is CardPlayFinishedEntry finished)Execution.Finished(finished.CardPlay);
                 if(latest is CardPlayFinishedEntry lunarEnd && lunarEnd.CardPlay.Card is LunarBlast)
@@ -199,13 +210,22 @@ internal sealed partial class BattleEffects
                 if(latest is DamageReceivedEntry hit && hit.Dealer==owner && playing.OfType<Mass>().Any(f=>f.Play.Target==hit.Receiver))
                     Trace("mass damage "+hit.Result.UnblockedDamage);
 #endif
+#if VOID_LORD
+                if(form!=null && latest is DamageReceivedEntry impact && impact.Dealer==owner && impact.Receiver!=owner)
+                    form.Impact(impact);
+#endif
                 if(latest is DamageReceivedEntry damage && damage.Receiver==owner && damage!=lastDamage)
                 {
                     lastDamage=damage;
                     var result=damage.Result;
                     Trace($"damage hp={result.UnblockedDamage} blocked={result.BlockedDamage}");
                     if(death==null && owner.IsAlive && result.UnblockedDamage>0 && !result.WasFullyBlocked && damage.Dealer!=owner &&
-                       !result.Props.HasFlag(ValueProp.SkipHurtAnim))PlayHurt();
+                       !result.Props.HasFlag(ValueProp.SkipHurtAnim)){
+#if VOID_LORD
+                        if(form!=null)form.Hurt();else
+#endif
+                        PlayHurt();
+                    }
                     if(effectsEnabled && death==null && result.BlockedDamage>0 && result.Props.IsPoweredAttack() &&
                        damage.Dealer is {} dealer && owner.GetPower<ReflectPower>()!=null)
                         ShowReflection(dealer);
@@ -215,17 +235,25 @@ internal sealed partial class BattleEffects
                 {
                     lastBlock=block;
                     bool manual=pendingGuard!=null&&block.CardPlay==pendingGuard.CardPlay;
-                    bool write=manual && effectsEnabled && writing!=null && block.CardPlay?.Card is CosmicIndifference;
-                    if(manual){
-                        pendingGuard=null;
-                        transformed?.Release();
-                        motions.Play(write?"writing":"guard");
-                        Trace((write?"play writing ":"play guard ")+block.CardPlay!.Card.GetType().Name);
+#if VOID_LORD
+                    if(form!=null){
+                        if(manual)pendingGuard=null;
+                        form.Block(manual);
+                    }else
+#endif
+                    {
+                        bool write=manual && effectsEnabled && writing!=null && block.CardPlay?.Card is CosmicIndifference;
+                        if(manual){
+                            pendingGuard=null;
+                            transformed?.Release();
+                            motions.Play(write?"writing":"guard");
+                            Trace((write?"play writing ":"play guard ")+block.CardPlay!.Card.GetType().Name);
+                        }
+                        if(!effectsEnabled)return;
+                        if(write){
+                            if(playing.OfType<Guard>().FirstOrDefault() is {} sphere){sphere.Free();playing.Remove(sphere);}
+                        }else ShowGuard(manual,block);
                     }
-                    if(!effectsEnabled)return;
-                    if(write){
-                        if(playing.OfType<Guard>().FirstOrDefault() is {} sphere){sphere.Free();playing.Remove(sphere);}
-                    }else ShowGuard(manual,block);
                     var actor=NCombatRoom.Instance?.GetCreatureNode(owner);
                     if(shieldFrame==Engine.GetProcessFrames() && Live(shield) && Live(actor) &&
                        shield!.GetParent()==owner.GetVfxContainer() &&
@@ -249,6 +277,9 @@ internal sealed partial class BattleEffects
             history.Changed-=Changed;
             tree.NodeAdded-=Added;
             tree.ProcessFrame-=Update;
+#if VOID_LORD
+            EndForm();
+#endif
             wings?.Hide(AppearanceOwner.Managed && death==null);
             if(Active.GetValueOrDefault(owner)==this)Active.Remove(owner);
             foreach(var fx in playing)fx.Free();
@@ -265,9 +296,12 @@ internal sealed partial class BattleEffects
         try
         {
             if(__instance.CardPlay is not {} play || __instance.ModelSource!=play.Card ||
-               !Active.TryGetValue(play.Player.Creature,out var host) || !host.effectsEnabled || !Live(host.layer))return;
+               !Active.TryGetValue(play.Player.Creature,out var host) || !host.useEffects || !Live(host.layer))return;
             if(Execution.Waiting(play))return;
             if(Execution.Replacing(play)){vfx=sfx=tmpSfx=null;return;}
+#if VOID_LORD
+            if(host.form!=null){vfx=null;return;}
+#endif
             if(play.Card is Supermassive && vfx=="vfx/vfx_attack_slash" && host.playing.OfType<Mass>().Any(f=>f.Play==play)){
                 vfx=null;Trace("mass replace slash");return;
             }
@@ -503,6 +537,9 @@ internal sealed partial class BattleEffects
         try
         {
             host.transformed?.Release();
+#if VOID_LORD
+            host.EndForm();
+#endif
             host.wings?.Hide();
             host.death=host.motions.StartDeath(host.layer);
             // The combat history is detached on defeat. Bind playback to the
@@ -543,6 +580,9 @@ internal sealed partial class BattleEffects
     {
         if(death!=null && owner.IsAlive)Restore();
         if(CombatManager.Instance.IsPaused || layer.GetTree().Paused)return;
+#if VOID_LORD
+        if(UpdateForm())return;
+#endif
         if((hurting||closingEyes)&&Live(body)){
             var state=body.Call("get_animation_state").AsGodotObject();
             Finish(state,3,ref closingEyes);

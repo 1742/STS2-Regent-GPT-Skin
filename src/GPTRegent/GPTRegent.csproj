@@ -10,6 +10,7 @@
     <DefineConstants Condition="'$(LordBundle)'!='' and '$(C1Bundle)'!=''">$(DefineConstants);LORD_LOCAL</DefineConstants>
     <DefineConstants Condition="'$(LordRig)'!='' and '$(LordBundle)'!='' and '$(C1Bundle)'!=''">$(DefineConstants);LORD_PACKED</DefineConstants>
     <DefineConstants Condition="'$(WardrobeBundle)'!=''">$(DefineConstants);WARDROBE</DefineConstants>
+    <DefineConstants Condition="'$(VoidBundle)'!=''">$(DefineConstants);VOID_LORD</DefineConstants>
     <DefineConstants Condition="'$(Smoke)'=='true'">$(DefineConstants);COMBAT_TEST</DefineConstants>
     <DefineConstants Condition="'$(GpuActors)'=='true'">$(DefineConstants);GPU_ACTORS</DefineConstants>
     <DefineConstants Condition="'$(GpuFxCache)'=='true'">$(DefineConstants);GPU_FX_CACHE</DefineConstants>
@@ -35,6 +36,7 @@
   </PropertyGroup>
   <Import Project="$(RitsuLibRoot)/RitsuLib.References.props" />
   <ItemGroup Condition="'$(C1Bundle)'!=''">
+    <EmbeddedResource Condition="'$(VoidBundle)'!=''" Include="$(VoidBundle)/*.png;$(VoidBundle)/field.bin;$(VoidBundle)/ink.bin;Void/*.gdshader" LogicalName="GPTRegent.Void.%(Filename)%(Extension)" />
     <EmbeddedResource Condition="'$(WardrobeBundle)'!=''" Include="$(WardrobeBundle)" LogicalName="GPTRegent.Wardrobe.bin" />
     <EmbeddedResource Include="$(C1Bundle)" LogicalName="GPTRegent.C1.bin" />
     <EmbeddedResource Condition="'$(LordBundle)'!=''" Include="$(LordBundle)" LogicalName="GPTRegent.Lord.bin" />

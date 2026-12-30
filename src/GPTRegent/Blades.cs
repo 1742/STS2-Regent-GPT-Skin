@@ -94,6 +94,9 @@ internal sealed partial class BattleEffects
         }
         private static NHitSparkVfx? Spark(Creature target,bool interactable,CardModel? source){
             if(Execution.ReplacingCard(source))return null;
+#if VOID_LORD
+            if(source?.Owner?.Creature is {} who && InForm(who))return null;
+#endif
             if(source is SovereignBlade && Active.TryGetValue(source.Owner.Creature,out var host)&&host.blades!=null){
                 Trace("blade spark replaced");return null;
             }
@@ -101,7 +104,12 @@ internal sealed partial class BattleEffects
         }
         private static void Filter(AttackCommand __instance,ref Func<Creature,Node2D?> __0){
             if(__instance.CardPlay is not {} play||play.Card is not SovereignBlade||
-                !Active.TryGetValue(play.Player.Creature,out var host)||host.blades==null)return;
+                !Active.TryGetValue(play.Player.Creature,out var host))return;
+#if VOID_LORD
+            if(host.form==null&&host.blades==null)return;
+#else
+            if(host.blades==null)return;
+#endif
             var type=__0.Method.DeclaringType;
             if(type==typeof(NBigSlashVfx)||type==typeof(NBigSlashImpactVfx)){
                 Trace("blade replace "+type.Name);
@@ -115,7 +123,10 @@ internal sealed partial class BattleEffects
         }
         private static void Forged(NSovereignBladeVfx __instance){
             if(shader==null||__instance.Card?.Owner?.Creature is not {} who||
-                !Active.TryGetValue(who,out var host)||!host.effectsEnabled||!Live(host.layer)||host.death!=null)return;
+                !Active.TryGetValue(who,out var host)||!host.useEffects||!Live(host.layer)||host.death!=null)return;
+#if VOID_LORD
+            if(host.form!=null){host.form.HideBlade(__instance);return;}
+#endif
             try{
                 if(host.blades==null)host.playing.Add(host.blades=new Blades(host));
                 host.blades.Bind(__instance);

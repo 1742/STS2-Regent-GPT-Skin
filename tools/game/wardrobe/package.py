@@ -1,9 +1,10 @@
-"""Assemble the local 0.2.86 update from the verified 0.2.85 four-pack."""
+"""Verify the previous local release and assemble the selected four-pack."""
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import json
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "build/compat085/GPTRegent-0.2.85.zip"
@@ -11,6 +12,13 @@ BASE_SHA = "1de579562ede8704b23007dd3c1e2cb32215622f56b3d1964d234aca24e2160f"
 OUT = ROOT / "build/compat086"
 PACKS = ["GPTRegent", "GPTRegentCards", "GPTRegentUI", "GPTRegentText"]
 DLL = "GPTRegent/GPTRegent.dll"
+ACTORS = OUT / "actors"
+VOID = "--void" in sys.argv
+VERSION = "0.2.88" if VOID else "0.2.86"
+if VOID:
+    BASE = OUT / "GPTRegent-0.2.86.zip"
+    BASE_SHA = "ec7d846aefe1a3e3461eddc2e719f9914a4e3995dc84e62be2d7d8cf0ce774cd"
+    OUT = ROOT / "build/void-088"
 
 
 def digest(path):
@@ -33,16 +41,21 @@ def verify_character(path):
     for name in ["CombatTest", "CombatPerf", "GPT_REGENT_CAPTURE", "[look]", "[perf]",
                  "[load]", "[probe]", "[lab]", "PROBE_OUT", "HajimiRegentCode"]:
         require(all(name.encode(enc) not in data for enc in ("ascii", "utf-16le")), name)
-    for src in [OUT / "actors" / name for name in ("A.bin", "L.bin", "wardrobe.bin")] + [
+    if VOID:
+        for token in ("VoidScene", "TryForm", "InkBook", "GPTRegent.Void.ink.gdshader", "GPTRegent.Void.actor.gdshader", "GPTRegent.Void.spread.gdshader"):
+            require(token.encode() in data, token)
+        for name in ("e2.png", "proof.png", "paper.png", "field.bin", "ink.bin"):
+            require((OUT / "assets" / name).read_bytes() in data, name)
+    for src in [ACTORS / name for name in ("A.bin", "L.bin", "wardrobe.bin")] + [
             ROOT / "build/c1-local/rig.json.gz", ROOT / "build/lord-081/rig.json.gz"]:
         require(src.read_bytes() in data, src.name)
 
 
 def package():
     content = OUT / "content"
-    archive = OUT / "GPTRegent-0.2.86.zip"
+    archive = OUT / f"GPTRegent-{VERSION}.zip"
     dll = OUT / "art/bin/GPTRegent/release/GPTRegent.dll"
-    require(digest(BASE) == BASE_SHA, "Unexpected 0.2.85 rollback ZIP")
+    require(digest(BASE) == BASE_SHA, f"Unexpected rollback ZIP {BASE}")
     verify_character(dll)
     manifests = {f"{m}/{m}.json" for m in PACKS}
     with ZipFile(BASE) as old:
@@ -54,7 +67,7 @@ def package():
             if name in manifests:
                 src = ROOT / "src" / name
                 info = json.loads(src.read_text(encoding="utf8"))
-                require(info["id"] == target.parent.name and info["version"] == "0.2.86"
+                require(info["id"] == target.parent.name and info["version"] == VERSION
                         and not info["affects_gameplay"], name)
                 shutil.copyfile(src, target)
             elif name == DLL:

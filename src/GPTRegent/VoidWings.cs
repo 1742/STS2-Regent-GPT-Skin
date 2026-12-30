@@ -113,7 +113,7 @@ internal sealed partial class BattleEffects
             hidden=null;
         }
         private static float Smooth(float a,float b,float t)=>Mathf.SmoothStep(a,b,t);
-        internal void Step(float dt,float rate,Motions motions,int mantleTick){
+        internal void Step(float dt,float rate,Motions motions,int mantleTick,bool suppress=false){
             var power=owner.GetPower<VoidFormPower>();
             clock+=dt;cast+=dt*rate;
             if(power!=null)pending=false;
@@ -144,6 +144,7 @@ internal sealed partial class BattleEffects
                     if(original.Visible)original.Hide();
                 }
             }
+            if(suppress){node.Hide();return;}
             if(n!=remaining){
                 from=charge;remaining=n;transition=0;
                 node.SetMeta("remaining",n);Trace("wings remaining "+n);

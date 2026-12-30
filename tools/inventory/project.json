@@ -1,11 +1,13 @@
 {
   "version": "0.2.76",
-  "build_version": "0.2.86",
+  "build_version": "0.2.88",
   "groups": [
     {
       "id": "project.runtime",
       "build": [
         "src/GPTRegent/*.cs",
+        "src/GPTRegent/Void/*.cs",
+        "src/GPTRegent/Void/*.gdshader",
         "src/GPTRegent/regent.tscn",
         "src/GPTRegentUI/*.cs",
         "src/GPTRegentUI/GPTRegentUI.csproj",
@@ -25,6 +27,14 @@
         "tools/game/wardrobe/*.py",
         "tools/game/wardrobe/*.ps1",
         "tools/game/wardrobe/prepare.gd",
+        "tools/game/void/*.cjs",
+        "tools/game/void/*.ps1",
+        "build/compat086/GPTRegent-0.2.86.zip",
+        "build/compat086/SHA256SUMS.txt",
+        "build/compat086/actors/*.bin",
+        "build/void-087/GPTRegent-0.2.87.zip",
+        "build/void-087/SHA256SUMS.txt",
+        "build/lord-v334-local/dawn.wav",
         "build/c1-local/c1.bin",
         "build/c1-local/rig.json.gz",
         "build/lord-081/lord.bin",
@@ -137,6 +147,9 @@
         "tools/game/select-study.mjs"
       ],
       "preview": [
+        "build/void-087/E2-game.mp4",
+        "build/void-088/E2-game.mp4",
+        "build/void-088/compare.mp4",
         "design/index.html",
         "design/expressions/size-check.png"
       ]

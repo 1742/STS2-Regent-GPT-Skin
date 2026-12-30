@@ -8,9 +8,19 @@
 
 ## Lord 虚空形态
 
+**0.2.88 试验版 · 演示作图回接**　[左侧演示、右侧实机，按动作对齐](build/void-088/compare.mp4) · [约 62 秒完整实机原速](build/void-088/E2-game.mp4) · [试验四包](build/void-088/GPTRegent-0.2.88.zip) · [实测和回退](docs/development/game.md#试验版-0288)
+
+现在从原演示程序分层导出作图、墨粒、命中星芒与衔接，游戏根据真实目标和伤害事件组合。恢复四套手势、尺规刻度和五层显稿。演示中的段数和落点仅作对照。含局部快速闪烁。
+
+**本机版 0.2.87**　[实机录像，约 46 秒，无声](build/void-087/E2-game.mp4) · [完整四包](build/void-087/GPTRegent-0.2.87.zip) · [20 项校验](build/void-087/SHA256SUMS.txt) · [构建、实测与回退](docs/development/game.md#本机版-0287)
+
+单人战斗开启人物特效后，Astra 和 Lord 都能在打出「虚空形态」时触发 J「异常扩散」。E2、白纸拱廊和数学作图持续到本场结束。再次打出照常叠加原版效果，场景不重播。形态内隐藏换装按钮，下场沿用原有外观设置。联机保留星翼。变身与随机失同步含局部快速闪烁。
+
+以下为历轮设计和离线对照。不同版本的范围、段数和过渡见[实机映射](docs/vfx/void-lord.md#runtime)。
+
 **Astra → E2 · 素描与失同步**　[同帧切换](design/character/void-lord/residue-v001/index.html) · [六路同步](design/character/void-lord/residue-v001/six.mp4) · [原版对照慢放](design/character/void-lord/residue-v001/compare.mp4) · [四版近景](design/character/void-lord/residue-v001/near.mp4) · [36 秒完整战场](design/character/void-lord/residue-v001/arena.mp4) · [分镜](design/character/void-lord/residue-v001/frames.png) · [时序与复测](assets/character/lord/void/residue-v001/README.md)
 
-**选定 J「异常扩散」**。Astra 先切换为 E2，故障从掌心向外扩散，沿途的暗林先变成素描，再显出白纸拱廊。交互预览默认循环 J，完整战场的 00:30 起为 J。实机前景离线合成，含局部快速闪烁，尚未接入游戏。
+**选定 J「异常扩散」**。Astra 先切换为 E2，故障从掌心向外扩散，沿途的暗林先变成素描，再显出白纸拱廊。交互预览默认循环 J，完整战场的 00:30 起为 J。实机前景离线合成，含局部快速闪烁。
 
 **Astra → E2 · 六种变身**　[同帧切换与近景](design/character/void-lord/rewrite-v001/index.html) · [六路同步](design/character/void-lord/rewrite-v001/six.mp4) · [分组慢放](design/character/void-lord/rewrite-v001/compare.mp4) · [36 秒完整战场](design/character/void-lord/rewrite-v001/arena.mp4) · [分镜](design/character/void-lord/rewrite-v001/frames.png) · [制作与复测](assets/character/lord/void/rewrite-v001/README.md)
 
@@ -20,31 +30,31 @@
 
 **技能、防御与能力 · 九种作图**　[同帧切换](design/character/void-lord/rules-v001/index.html) · [三路同步慢放](design/character/void-lord/rules-v001/compare.mp4) · [54 秒战场](design/character/void-lord/rules-v001/arena.mp4) · [九宫格](design/character/void-lord/rules-v001/frames.png) · [时序与复测](assets/character/lord/void/rules-v001/README.md)
 
-每组三种候选共用相同的前后攻击。技能改变曲线，防御收拢墨粒，能力改变草稿的空间结构。沿用 E2 待机与随机失同步。实机前景合成，含局部快速闪烁，尚未选版或接入游戏。
+每组三种候选共用相同的前后攻击。技能改变曲线，防御收拢墨粒，能力改变草稿的空间结构。沿用 E2 待机与随机失同步。实机前景合成，含局部快速闪烁。
 
 **混合出牌 · 从共弦到奇点**　[按牌预览](design/character/void-lord/relay-v001/index.html) · [24 秒战场](design/character/void-lord/relay-v001/arena.mp4) · [八处衔接慢放](design/character/void-lord/relay-v001/slow.mp4) · [分镜](design/character/void-lord/relay-v001/frames.png) · [时序与复测](assets/character/lord/void/relay-v001/README.md)
 
-两轮各五张。第一轮让 A+ 椭圆经 D 分区转成 G 洛伦兹轨迹，第二轮把 B 牛顿迭代接回共弦圆，凸包散成 F 墨粒后再卷入涡线。每张只落笔一次，末尾收至奇点。实机前景合成，含局部快速闪烁，未接入游戏。
+两轮各五张。第一轮让 A+ 椭圆经 D 分区转成 G 洛伦兹轨迹，第二轮把 B 牛顿迭代接回共弦圆，凸包散成 F 墨粒后再卷入涡线。每张只落笔一次，末尾收至奇点。实机前景合成，含局部快速闪烁。
 
 **随机多段 G / H 与椭圆放大 A+**　[同帧切换](design/character/void-lord/wander-v001/index.html) · [两组随机七段](design/character/void-lord/wander-v001/pairs.mp4) · [椭圆大小对照](design/character/void-lord/wander-v001/ellipse.mp4) · [36 秒完整战场](design/character/void-lord/wander-v001/arena.mp4) · [分镜](design/character/void-lord/wander-v001/frames.png) · [复测](assets/character/lord/void/wander-v001/README.md)
 
-G 从洛伦兹吸引子引出轨迹，H 从上一击落点接出布朗桥。两版共用选敌次序，保留 E2 手势、待机、随机失同步和逐层显稿。A+ 将短半轴从 148 增至 358 像素。实机前景合成，含局部快速闪烁，未接入游戏。
+G 从洛伦兹吸引子引出轨迹，H 从上一击落点接出布朗桥。两版共用选敌次序，保留 E2 手势、待机、随机失同步和逐层显稿。A+ 将短半轴从 148 增至 358 像素。实机前景合成，含局部快速闪烁。
 
 **数学演出 A–F · 单体多段与群攻**　[同帧切换](design/character/void-lord/six-v001/index.html) · [18 秒上下对比](design/character/void-lord/six-v001/pairs.mp4) · [36 秒完整战场](design/character/void-lord/six-v001/arena.mp4) · [分镜](design/character/void-lord/six-v001/frames.png) · [时序与复测](assets/character/lord/void/six-v001/README.md)
 
-单体四段比较椭圆反射和牛顿迭代，群体单段比较拉格朗日插值和沃罗诺伊分区，群体七段比较驻波和克拉德尼图形。各组共用同一段 E2 手势、待机、随机失同步与草稿场景。含局部快速闪烁，实机前景合成，未接入游戏。
+单体四段比较椭圆反射和牛顿迭代，群体单段比较拉格朗日插值和沃罗诺伊分区，群体七段比较驻波和克拉德尼图形。各组共用同一段 E2 手势、待机、随机失同步与草稿场景。含局部快速闪烁，实机前景合成。
 
 **白纸拱廊 · 从共弦圆到奇点**　[交互对比](design/character/void-lord/singularity-v001/index.html) · [24 秒战场](design/character/void-lord/singularity-v001/arena.mp4) · [首轮慢放](design/character/void-lord/singularity-v001/slow.mp4) · [分镜](design/character/void-lord/singularity-v001/frames.png) · [时序与复测](assets/character/lord/void/singularity-v001/README.md)
 
-前两张共弦作圆，第三张连点成凸包，第四张卷成涡线，第五张收束至目标。沿用 E2 手势、逐层显稿和随机失同步。暂停后切换「演化至奇点」即可对比纯画圆版。含局部快速闪烁，实机前景合成，尚未接入游戏。
+前两张共弦作圆，第三张连点成凸包，第四张卷成涡线，第五张收束至目标。沿用 E2 手势、逐层显稿和随机失同步。暂停后切换「演化至奇点」即可对比纯画圆版。含局部快速闪烁，实机前景合成。
 
 **白纸拱廊 · 共弦圆连续作图**　[交互预览](design/character/void-lord/chord-v001/index.html) · [24 秒战场](design/character/void-lord/chord-v001/arena.mp4) · [手部半速](design/character/void-lord/chord-v001/slow.mp4) · [分镜](design/character/void-lord/chord-v001/frames.png) · [时序与复测](assets/character/lord/void/chord-v001/README.md)
 
-E2 保持在场，抬腕作圆、落笔命中。连续出牌时共用指尖和敌人两个定点，白纸上逐层显出透视网格、拱券、花窗和尺寸注记。可切换手部近景、草稿和随机失同步。实机前景合成，含局部快速闪烁，尚未接入游戏。
+E2 保持在场，抬腕作圆、落笔命中。连续出牌时共用指尖和敌人两个定点，白纸上逐层显出透视网格、拱券、花窗和尺寸注记。可切换手部近景、草稿和随机失同步。实机前景合成，含局部快速闪烁。
 
 **白纸拱廊 · 尺规作图攻击**　[交互预览](design/character/void-lord/tangent-v001/index.html) · [24 秒战场](design/character/void-lord/tangent-v001/arena.mp4) · [半速回放](design/character/void-lord/tangent-v001/slow.mp4) · [分镜](design/character/void-lord/tangent-v001/frames.png) · [时序与复测](assets/character/lord/void/tangent-v001/README.md)
 
-本轮试验第二轮 C 的指尖切线，搭配 E2 待机与随机失同步。近、远目标轮换，可关闭出手消隐，含局部快速闪烁。实机前景合成，尚未接入游戏。
+本轮试验第二轮 C 的指尖切线，搭配 E2 待机与随机失同步。近、远目标轮换，可关闭出手消隐，含局部快速闪烁。实机前景合成。
 
 **第二轮战场试色**　[六版对照](design/character/void-lord/scenes-v002/index.html) · [待机](design/character/void-lord/scenes-v002/idle.png) · [失同步](design/character/void-lord/scenes-v002/glitch.png) · [C 尺规作图示意](design/character/void-lord/scenes-v002/construction.png) · [原画与复测](assets/character/lord/void/scenes-v002/README.md)
 
@@ -52,7 +62,7 @@ E2 保持在场，抬腕作圆、落笔命中。连续出牌时共用指尖和�
 
 **C 被覆写的现实 · 随机局部异变**　[交互预览](design/character/void-lord/c-v001/index.html) · [24 秒战场](design/character/void-lord/c-v001/arena.mp4) · [四种局部变形](design/character/void-lord/c-v001/details.png) · [制作与复测](assets/character/lord/void/c-v001/README.md)
 
-上一轮 C 的暗林试验。八个区域随机出现横向错位、重复折叠、原景回流或局部折射，主要变形避开 E2 失同步。含局部快速闪烁。试验参数未定稿，未接入游戏。
+上一轮 C 的暗林试验。八个区域随机出现横向错位、重复折叠、原景回流或局部折射，主要变形避开 E2 失同步。含局部快速闪烁。试验参数未定稿。
 
 **变身场景试稿**　[四版战场](design/character/void-lord/scenes-v001/index.html) · [E2 待机](design/character/void-lord/scenes-v001/idle.png) · [D6 失同步](design/character/void-lord/scenes-v001/glitch.png) · [场景源图和动态设想](assets/character/lord/void/scenes-v001/README.md)
 
@@ -60,7 +70,7 @@ E2 保持在场，抬腕作圆、落笔命中。连续出牌时共用指尖和�
 
 **E2 平涂待机与随机失同步**　[交互预览](design/character/void-lord/e2-v001/index.html) · [24 秒完整战场](design/character/void-lord/e2-v001/arena.mp4) · [同步近景](design/character/void-lord/e2-v001/near.mp4) · [暗林分镜](design/character/void-lord/e2-v001/dark.png) · [明沙分镜](design/character/void-lord/e2-v001/sand.png) · [时序与复测](assets/character/lord/void/e2-v001/README.md)
 
-选用 E2 原版平涂。沿用 Lord 待机轨道，在 E2 自身轮廓上做 D 的八色随机失同步。样片前 12 秒为暗林，后 12 秒为明沙，含局部快速闪烁。当前为实机背景合成，未接入游戏。
+选用 E2 原版平涂。沿用 Lord 待机轨道，在 E2 自身轮廓上做 D 的八色随机失同步。样片前 12 秒为暗林，后 12 秒为明沙，含局部快速闪烁。样片使用实机背景合成。
 
 **E 系列画风试装**　[战场四版对照](design/character/void-lord/forms-v003/index.html) · [720p 原尺寸](design/character/void-lord/forms-v003/scale.png) · [暗林](design/character/void-lord/forms-v003/dark-line.png) · [明沙](design/character/void-lord/forms-v003/sand-line.png) · [原画与复测](assets/character/lord/void/forms-v003/README.md)
 
@@ -96,7 +106,7 @@ Lord 的主题转向操控时空与规则。以前轮 D 去掉故障色后的造
 
 选择只在本场生效。下一战仍按选人页或皮肤切换器的设置开场。切到哈基米或游戏默认后，GPT 的按钮随人物撤下。支持有、无切换器两种配置。动作贴图在打包时预处理，Lord 防御和能力附图按需读取。
 
-本机已安装 0.2.86，保留 [0.2.85 安装备份](backups/installations/before-086-wardrobe/)及[回退 ZIP](build/compat085/GPTRegent-0.2.85.zip)。工坊仍为 0.2.82。
+0.2.86 的回退材料包括 [0.2.85 安装备份](backups/installations/before-086-wardrobe/)及[回退 ZIP](build/compat085/GPTRegent-0.2.85.zip)。工坊仍为 0.2.82。
 
 ## 0.2.85 · 双外观局内切换
 

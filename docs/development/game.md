@@ -4,9 +4,31 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
+## 试验版 0.2.88
+
+[四包 ZIP](../../build/void-088/GPTRegent-0.2.88.zip) · [20 项校验](../../build/void-088/SHA256SUMS.txt) · [原速实机](../../build/void-088/E2-game.mp4) · [动作对照](../../build/void-088/compare.mp4) · [运行细节](../vfx/void-lord.md#runtime)
+
+当前 `./tools/game/build.ps1 -VoidLord` 输出 build/void-088。沿用 .86 基础包和角色数据。Chrome 读取 rules、relay 和 singularity 等预览源，分别导出绘图层、过渡、命中、草稿和动作数据。ink.bin 共 69,890,250 字节，按帧压缩为索引色。运行时仅读取相应帧，在着色器里按调色板还原。未打包战场截图、敌人或 HUD。默认重新导出，加 `-ReuseSheets` 可复用有效缓存。使用 `./tools/game/wardrobe/install.ps1 -Ink -CheckOnly` 校验。去掉 `-CheckOnly` 从 .87 升级，添加 `-Rollback` 从 .88 回退。试验版尚未覆盖本机 Steam 的 .87，未上传工坊。
+
+隔离副本使用 0.115.0 离线档 40004。通过 `-VoidLord -Smoke` 构建，设置与下文相同的三个测试环境变量，使用 `./tools/game/smoke.ps1 -TestFolder void-088 -CaptureFrames`。测试专用人物包覆盖两组连牌、19 项作图、七种衔接、重复虚空形态、移除能力及胜利清理。[日志](../../.godot/game-build/run-20261230-185626/game.log)记录 2,465 帧。对照剪辑为便于比较按动作重排和变速，完整录像按固定 40 fps 输出。正式四包已回读 20 项。进程退出仍有引擎资源提示，其他站位、长局和联机待核验。
+
+## 本机版 0.2.87
+
+[实机录像](../../build/void-087/E2-game.mp4) · [四包 ZIP](../../build/void-087/GPTRegent-0.2.87.zip) · [ZIP 摘要](../../build/void-087/zip.sha256) · [数学特效](../vfx/void-lord.md#runtime)
+
+`./tools/game/build.ps1 -VoidLord` 生成本机四包，保留 `-LocalWardrobe` 作为同一入口。沿用 0.2.86 的 GPU 人物、缓存和 Theora。保留 [0.2.86 ZIP](../../build/compat086/GPTRegent-0.2.86.zip)、校验表、build/compat086/actors 三份数据、两套 rig、Lord v334 的 dawn.wav 和 .godot/character-check 的 Playwright 环境。[构建](../../tools/game/void/build.ps1)先核对旧包的固定 SHA-256，再从旧 DLL 读取两套处决接触帧。[导出](../../tools/game/void/bake.cjs)使用本机 Chrome 读取 J 的预览资源，写入 E2 原画、24 秒待机位移场、抬腕增量、草稿与拱廊。实机截图和 UI 不进包。正式版 275,190,781 字节，回读 20 项，只变更人物 DLL 和四份清单。
+
+`./tools/game/wardrobe/install.ps1 -VoidLord -CheckOnly` 复核 ZIP。退出游戏后去掉 `-CheckOnly` 安装，添加 `-Rollback` 回退。安装前后核对 20 项，保留 [0.2.86 安装备份](../../backups/installations/before-087-void/)。本机 Steam 已安装 0.2.87。普通发布目录和工坊未更新。
+
+单包回归用 `./tools/game/build.ps1 -VoidLord -Smoke`。设置 `GPT_REGENT_VOID=1`、`GPT_REGENT_OUTFIT=alternate` 或 `lord` 后运行 `./tools/game/smoke.ps1 -TestFolder void-087`。加 `-CaptureFrames` 保存逐帧截图，录制时设 `GPT_REGENT_GUARD_CAPTURE=1` 固定 40 fps。只使用隔离游戏副本和离线档 40004。测试脚本会调节血量、能量、星辉和手牌，结尾清场验证胜利回收。正式版排除这些钩子。
+
+[Lord 日志](../../.godot/game-build/run-20261230-183615/game.log)和 [Astra 日志](../../.godot/game-build/run-20261230-183800/game.log)覆盖两套开局、19 种作图、手动防御、被动得盾、掉血和重复虚空形态。原版层数 2 → 4，测试移除能力后仍保持 E2，胜利时场景与角色节点均释放。Astra 另测铸剑和使用君王之剑。离线进程退出仍有引擎资源清理提示。真实联机、长局、右侧站位和所有逐卡组合待核验。
+
+[正式四包回归](../../build/compat086/void087Release.log)在独立副本使用原生外观设置，通过 12 次换装点击和下一场战斗检查。测试直接赋予能力时仍走原星翼分支，只有实际打出卡牌才进入 E2。隔离目录 0.2.86 → 0.2.87 → 0.2.86 往返各核对 20 项。
+
 ## 本机版 0.2.86
 
-在项目根目录运行 `./tools/game/build.ps1 -LocalWardrobe`。本机分支使用 [Theora、GPU 人物与特效缓存配置](../../tools/game/wardrobe/release.ps1)，不带 Smoke 或探针。保留 build/c1-local、build/lord-081 两套人物数据和 [0.2.85 回退包](../../build/compat085/GPTRegent-0.2.85.zip)。[打包脚本](../../tools/game/wardrobe/package.py)先校验回退 ZIP，只替换人物 DLL 和四份清单，最后回读全部 20 个文件。[完整四包](../../build/compat086/GPTRegent-0.2.86.zip)共 266,502,412 字节。
+0.2.86 的构建步骤对应 Git 版本 `3d1f5d4`，使用该版本的 `./tools/game/build.ps1 -LocalWardrobe`。本机分支使用 [Theora、GPU 人物与特效缓存配置](../../tools/game/wardrobe/release.ps1)，不带 Smoke 或探针。保留 build/c1-local、build/lord-081 两套人物数据和 [0.2.85 回退包](../../build/compat085/GPTRegent-0.2.85.zip)。[打包脚本](../../tools/game/wardrobe/package.py)先校验回退 ZIP，只替换人物 DLL 和四份清单，最后回读全部 20 个文件。[完整四包](../../build/compat086/GPTRegent-0.2.86.zip)共 266,502,412 字节。
 
 [换装逻辑](../../src/GPTRegent/Wardrobe.cs)在单人战斗准备两套 Motions，共用角色、Spine 时钟、战斗监听和特效。攻击、防御、受击、活动特效或动作队列未结束时暂存点击，回到待机后交接星象仪和立绘。再次点击可撤销请求。本场选择随人物离场清除，不写入原生设置或切换器偏好。联机沿用原有方案。
 

@@ -1,13 +1,14 @@
-param([switch]$Rollback, [string]$Game='F:/Steam/steamapps/common/Slay the Spire 2', [switch]$CheckOnly)
+param([switch]$Ink,[switch]$VoidLord,[switch]$Rollback, [string]$Game='F:/Steam/steamapps/common/Slay the Spire 2', [switch]$CheckOnly)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../../..").Path
 $mods=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath("$Game/mods")
-$backup="$root/backups/installations/before-086-wardrobe"
-$archive="$root/build/compat086/GPTRegent-0.2.86.zip"
+$backup=if($Ink){"$root/backups/installations/before-088-ink"}elseif($VoidLord){"$root/backups/installations/before-087-void"}else{"$root/backups/installations/before-086-wardrobe"}
+$archive=if($Ink){"$root/build/void-088/GPTRegent-0.2.88.zip"}elseif($VoidLord){"$root/build/void-087/GPTRegent-0.2.87.zip"}else{"$root/build/compat086/GPTRegent-0.2.86.zip"}
 
 function Read-RegentHashes($version){
     $hashes=@{}
-    foreach($line in Get-Content -LiteralPath "$root/build/compat$version/SHA256SUMS.txt"){
+    $folder=if($version -in '087','088'){"void-$version"}else{"compat$version"}
+    foreach($line in Get-Content -LiteralPath "$root/build/$folder/SHA256SUMS.txt"){
         if($line -notmatch '^([a-f0-9]{64})  (GPTRegent(?:UI|Cards|Text)?/[\w-][\w.-]*)$'){
             throw "Bad checksum entry $line"
         }
@@ -26,8 +27,16 @@ function Assert-RegentFiles($folder,$hashes){
 }
 
 if(!$CheckOnly -and (Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue)){throw 'Game running'}
-$old=Read-RegentHashes '085'
-$new=Read-RegentHashes '086'
+if($Ink){
+    $old=Read-RegentHashes '087'
+    $new=Read-RegentHashes '088'
+}elseif($VoidLord){
+    $old=Read-RegentHashes '086'
+    $new=Read-RegentHashes '087'
+}else{
+    $old=Read-RegentHashes '085'
+    $new=Read-RegentHashes '086'
+}
 $changed=@($new.Keys | Where-Object {$old[$_] -ne $new[$_]})
 $expected=@('GPTRegent/GPTRegent.dll')
 foreach($id in 'GPTRegent','GPTRegentCards','GPTRegentUI','GPTRegentText'){$expected+="$id/$id.json"}
@@ -60,7 +69,7 @@ try{
         }finally{$stream.Dispose()}
     }
 }finally{$zip.Dispose()}
-if($CheckOnly){Write-Output "0.2.86 ZIP verified 20/20. Replacement files: $($payload.Count)";return}
+if($CheckOnly){Write-Output "$archive verified 20/20. Replacement files: $($payload.Count)";return}
 if($Rollback){
     Assert-RegentFiles $mods $new
 }else{

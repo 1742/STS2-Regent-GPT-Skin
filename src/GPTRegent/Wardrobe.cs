@@ -90,7 +90,11 @@ internal static class Wardrobe {
         var tree=hero.GetTree();var view=hero.GetViewport();
         bool pending=false,pressed=false,over=false;
         ulong until=0;
-        bool Usable()=>hero.IsVisibleInTree()&&hero.Entity.IsAlive&&!hero.IsPlayingDeathAnimation&&
+        bool Usable()=>
+#if VOID_LORD
+            !BattleEffects.InForm(hero.Entity)&&
+#endif
+            hero.IsVisibleInTree()&&hero.Entity.IsAlive&&!hero.IsPlayingDeathAnimation&&
             !tree.Paused&&Engine.TimeScale>0&&!Execution.InFilm&&CombatManager.Instance.IsInProgress&&!CombatManager.Instance.IsPaused&&
             !RunManager.Instance.IsPaused&&NModalContainer.Instance?.OpenModal==null&&(NOverlayStack.Instance?.ScreenCount??0)==0&&
             NCombatRoom.Instance?.Ui?.Hand?.InCardPlay==false&&!NTargetManager.Instance.IsInSelection&&AppearanceOwner.Active(hero.Entity.Player);
