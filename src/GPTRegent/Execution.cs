@@ -163,10 +163,10 @@ internal static partial class Execution
         host.TreeExiting+=()=>{if(ReferenceEquals(queued,prepared))DiscardPrepared();};
     }
 
-    private static void Prepare(){
+    private static void Prepare(CardModel? card=null){
         if(!FilmQueue.Available){DiscardPrepared();return;}
         try{
-            bool lord=SkinSettings.LordFilm;
+            bool lord=SkinSettings.LordFilm(card);
             if(prepared!=null && preparedMedia?.Lord==lord)return;
             DiscardPrepared();
 #if COMBAT_TEST
@@ -202,6 +202,9 @@ internal static partial class Execution
         try{
             var card=play.Card;
             var dealer=play.Player.Creature;
+#if VOID_LORD
+            if(BattleEffects.InForm(dealer))return false;
+#endif
             if(!CanForecast || !FilmQueue.Available || play.IsAutoPlay || !play.IsFirstInSeries || SkinSettings.Animation==SkinSettings.Never ||
                card.Type!=CardType.Attack || play.Player.Character is not Regent ||
                card.Owner!=play.Player || dealer.CombatState is not {} state ||
@@ -341,7 +344,7 @@ internal static partial class Execution
     }
 
     private static bool Present(CardModel card,Godot.Collections.Array stats,Godot.Collections.Array layers){
-        Prepare();
+        Prepare(card);
         if(prepared is not {} player || preparedMedia is not {} media || !media.Video.Ready)return false;
         prepared=null;
         preparedMedia=null;

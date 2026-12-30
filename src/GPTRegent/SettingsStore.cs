@@ -49,6 +49,9 @@ internal static partial class SkinSettings
     internal static void Load(){
         try{
             values=File.Exists(file)?JsonNode.Parse(File.ReadAllText(file))?.AsObject()??new():new();
+#if !REGENT_CARDS && !REGENT_UI
+            values.Remove("alternateOutfit");
+#endif
         }catch(Exception e){values=new();GD.PushWarning($"[{ModId}] settings read: "+e.Message);}
     }
     internal static void Save(){

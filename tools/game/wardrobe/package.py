@@ -12,13 +12,14 @@ BASE_SHA = "1de579562ede8704b23007dd3c1e2cb32215622f56b3d1964d234aca24e2160f"
 OUT = ROOT / "build/compat086"
 PACKS = ["GPTRegent", "GPTRegentCards", "GPTRegentUI", "GPTRegentText"]
 DLL = "GPTRegent/GPTRegent.dll"
+PCK = "GPTRegent/GPTRegent.pck"
 ACTORS = OUT / "actors"
 VOID = "--void" in sys.argv
-VERSION = "0.2.88" if VOID else "0.2.86"
+VERSION = "0.2.89" if VOID else "0.2.86"
 if VOID:
     BASE = OUT / "GPTRegent-0.2.86.zip"
     BASE_SHA = "ec7d846aefe1a3e3461eddc2e719f9914a4e3995dc84e62be2d7d8cf0ce774cd"
-    OUT = ROOT / "build/void-088"
+    OUT = ROOT / "build/void-089"
 
 
 def digest(path):
@@ -37,15 +38,21 @@ def require(ok, detail):
 def verify_character(path):
     data = path.read_bytes()
     for name in ["WardrobeAtlas", "PrepareSecond", "CanSwap", "AppearanceSettings", "get_Outfit"]:
-        require(name.encode() in data, name)
+        require((name.encode() in data) != VOID, name)
     for name in ["CombatTest", "CombatPerf", "GPT_REGENT_CAPTURE", "[look]", "[perf]",
                  "[load]", "[probe]", "[lab]", "PROBE_OUT", "HajimiRegentCode"]:
         require(all(name.encode(enc) not in data for enc in ("ascii", "utf-16le")), name)
     if VOID:
-        for token in ("VoidScene", "TryForm", "InkBook", "GPTRegent.Void.ink.gdshader", "GPTRegent.Void.actor.gdshader", "GPTRegent.Void.spread.gdshader"):
+        for removed in ("GPTRegent.Lord.bin", "GPTRegent.Rig.lord", "GPTRegent.Wardrobe.bin",
+                        "VoidWings", "GPTAppearance", "LordRig"):
+            require(all(removed.encode(enc) not in data for enc in ("ascii", "utf-16le")), removed)
+        for token in ("Genesis", "SwordSage", "TheSealedThrone", "VoidScene", "TryForm", "InkBook", "GPTRegent.Void.ink.gdshader", "GPTRegent.Void.actor.gdshader", "GPTRegent.Void.spread.gdshader"):
             require(token.encode() in data, token)
         for name in ("e2.png", "proof.png", "paper.png", "field.bin", "ink.bin"):
             require((OUT / "assets" / name).read_bytes() in data, name)
+        for src in ("c1.bin", "rig.json.gz"):
+            require((ROOT / "build/c1-local" / src).read_bytes() in data, src)
+        return
     for src in [ACTORS / name for name in ("A.bin", "L.bin", "wardrobe.bin")] + [
             ROOT / "build/c1-local/rig.json.gz", ROOT / "build/lord-081/rig.json.gz"]:
         require(src.read_bytes() in data, src.name)
@@ -70,6 +77,8 @@ def package():
                 require(info["id"] == target.parent.name and info["version"] == VERSION
                         and not info["affects_gameplay"], name)
                 shutil.copyfile(src, target)
+            elif VOID and name == PCK:
+                shutil.copyfile(OUT / "GPTRegent.pck", target)
             elif name == DLL:
                 shutil.copyfile(dll, target)
             elif not target.is_file() or digest(target) != sha256(old.read(name)).hexdigest():
@@ -79,7 +88,7 @@ def package():
                   for p in sorted(content.rglob("*")) if p.is_file()}
         require(set(hashes) == set(names), "Unexpected release files")
         changed = {k for k in hashes if hashes[k] != sha256(old.read(k)).hexdigest()}
-        require(changed == manifests | {DLL}, changed)
+        require(changed == manifests | ({DLL, PCK} if VOID else {DLL}), changed)
     with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=1) as z:
         for name in hashes:
             z.write(content / name, name)
@@ -87,7 +96,7 @@ def package():
         require({k: sha256(z.read(k)).hexdigest() for k in z.namelist()} == hashes, "ZIP readback")
     (OUT / "SHA256SUMS.txt").write_text("".join(f"{v}  {k}\n" for k, v in hashes.items()), newline="\n")
     (OUT / "zip.sha256").write_text(f"{digest(archive)}  {archive.name}\n", newline="\n")
-    print("Checked 20 files, changed 5, ZIP bytes", archive.stat().st_size)
+    print("Checked 20 files, changed", len(changed), "ZIP bytes", archive.stat().st_size)
 
 
 if __name__ == "__main__":

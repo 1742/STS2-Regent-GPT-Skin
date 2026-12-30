@@ -1,12 +1,18 @@
 # GPT 储君美化
 
-《杀戮尖塔 2》储君（Regent）的纯外观 Mod。让托着星象仪的 GPT 龙娘接掌群星王座，为储君换上两套服装、战斗动作、卡面和界面，保留原版玩法与结算。
-
-![Astra 的王城露台与 Lord 的日蚀圣所实机切换](design/select/transition.gif)
-
-[选人实机录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
+《杀戮尖塔 2》储君（Regent）的纯外观 Mod。常态为托着星象仪的紫白礼装 Astra，战斗中可变成无面剪影 Lord（E2）。保留原版玩法与结算。
 
 ## Lord 虚空形态
+
+**本地测试版 0.2.89**　[完整四包](build/void-089/GPTRegent-0.2.89.zip) · [校验表](build/void-089/SHA256SUMS.txt) · [构建与验证](docs/development/game.md#本地测试版-0289)
+
+单人战斗首次打出 **虚空形态、创世纪、封印王座、剑圣** 之一时，统一播放 J「异常扩散」，切换至白纸拱廊与数学作图。继续打出这四张牌不会重播变身。战斗结束恢复 Astra。选人、商店、篝火与手势均固定为 Astra，旧服装偏好失效。
+
+RitsuLib 的「GPT 储君美化 → 外观 → Lord 第二形态」默认开启，需同时开启「自定义战斗特效」，下场战斗生效。变身和随机失同步含快速闪烁。常态下「按攻击牌」让君王之剑、锻打成型、战火铸就使用《碎星开天》，其余攻击使用《执月遮幕》。仍可固定或关闭处决。Lord 形态暂不播放处决。
+
+### 历史版本与设计对照
+
+[双套装旧版选人录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 
 **0.2.88 试验版 · 演示作图回接**　[左侧演示、右侧实机，按动作对齐](build/void-088/compare.mp4) · [约 62 秒完整实机原速](build/void-088/E2-game.mp4) · [试验四包](build/void-088/GPTRegent-0.2.88.zip) · [实测和回退](docs/development/game.md#试验版-0288)
 
@@ -197,7 +203,7 @@ Astra《执月遮幕》沿用原抠图。[循环预览](build/astra-edge/astra.m
 
 [人物与动作](design/character/index.html) 默认播放 0.2.81。Lord 与 Astra 同屏展示十个战斗动作和商店待机，支持逐帧、变速和历史版切换。实机区收录两套虚空形态、选人预览与普通商店。制作过程见[人物手册](docs/character/README.md)。
 
-Lord 使用 [LordRig](src/GPTRegent/LordRig.cs) 的 62 个关节和 68 个网格或贴片。24 秒待机连续运行，攻击和施法叠加实时动作，披肩随左上臂抬起，七节尾骨等长。死亡时从髋部带动屈膝，靴子与小腿同向。常驻星翼跟随上背，倾角取躯干的一半。
+Lord 使用 [LordRig](tools/rig/lord-study/LordRig.cs.txt) 的 62 个关节和 68 个网格或贴片。24 秒待机连续运行，攻击和施法叠加实时动作，披肩随左上臂抬起，七节尾骨等长。死亡时从髋部带动屈膝，靴子与小腿同向。常驻星翼跟随上背，倾角取躯干的一半。
 
 保留 [Lord 定稿导出](build/lord-flow-c1/export/)、[衔接检查](build/lord-flow-c1/check.json)、[连续出牌测量](build/lord-live/chain.json)和逐项制作脚本。2026-12-26 在独立目录重建并核对了 Spine 三文件、lord.bin、rig.json.gz 和人物 PCK，随后移除淘汰稿和临时演示。已发布的 Astra 资源与旧包备份保持原样。
 

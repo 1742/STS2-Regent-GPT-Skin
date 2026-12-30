@@ -4,8 +4,7 @@ namespace GPTRegent;
 
 internal sealed partial class BattleEffects
 {
-    // v001 contains two complete outfits. Split banks keep the figure and
-    // orrery together but share the dome and impacts between both outfits.
+    // The Astra figure and its orrery use bank 1. Dome and impacts are separate.
     private static Dictionary<(bool,int),FrameData>? writing;
     private static Dictionary<(bool,int),FrameData>? dome;
     private static int writingStep=1;
@@ -18,10 +17,15 @@ internal sealed partial class BattleEffects
             var data=ReadFrames("cosmic");
             var layers=Godot.FileAccess.FileExists("res://gpt_regent/dome.tsv")?ReadFrames("dome"):null;
             int step=layers==null?1:data.Keys.Where(k=>k.Item2>0).Min(k=>k.Item2);
-            if(step is <1 or >3 || data.Count!=2*((WritingCount+step-1)/step))
+#if VOID_LORD
+            const int banks=1;
+#else
+            const int banks=2;
+#endif
+            if(step is <1 or >3 || data.Count!=banks*((WritingCount+step-1)/step))
                 throw new IOException("Invalid writing cadence");
             for(int i=0;i<WritingCount;i+=step)
-                if(!data.ContainsKey((false,i))||!data.ContainsKey((true,i)))
+                if(!data.ContainsKey((true,i)))
                     throw new IOException("Incomplete Cosmic Indifference frame "+i);
             if(layers!=null && (layers.Keys.Any(k=>k.Item2<0||k.Item2>=WritingCount||k.Item2%step!=0)
                 || !layers.ContainsKey((true,36)) || !layers.ContainsKey((false,36))))
@@ -33,7 +37,7 @@ internal sealed partial class BattleEffects
     }
     internal static void ShowWriting(Sprite2D sprite,float time){
         int i=Math.Clamp((int)(time*60),0,WritingCount-1)/writingStep*writingStep;
-        var f=writing![(SkinSettings.Alternate,i)];
+        var f=writing![(true,i)];
         var texture=f.Texture;
         sprite.Texture=texture;
         sprite.RegionRect=new Rect2(Vector2.Zero,texture.GetSize());

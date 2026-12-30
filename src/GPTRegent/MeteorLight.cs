@@ -9,15 +9,6 @@ internal sealed partial class Motions
     // Render the current body pose into a transparent texture for directional light.
     // Share deformation data, never advance the actor a second time.
     internal Action? MirrorBody(Node2D target){
-#if LORD_LOCAL
-        if(lord is {} rig){
-            target.Transform=rig.Node.Transform;
-            target.Material=rig.Node.Material;
-            target.TextureFilter=rig.Node.TextureFilter;
-            target.Draw+=()=>rig.DrawFigure(target);
-            return target.QueueRedraw;
-        }
-#endif
         if(bones==null)return null;
         target.Transform=bones.Transform;
         var copies=new Sprite2D[pieces.Length];
@@ -137,7 +128,7 @@ internal sealed partial class BattleEffects
             });
             body.Position+=origin;
             view.AddChild(body);
-            if(wall && SkinSettings.Alternate)
+            if(wall)
                 refreshBody=host.motions.MirrorGuardHand(view,origin,refreshBody);
             rim.RegionEnabled=shadow.RegionEnabled=false;
             rim.Texture=shadow.Texture=view.GetTexture();

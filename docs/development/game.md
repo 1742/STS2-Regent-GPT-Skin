@@ -4,6 +4,18 @@
 
 当前普通包为 [0.2.76](../../dist/0.2.76/GPTRegent-0.2.76.zip)。[0.2.71](../../backups/releases/0.2.71/GPTRegent-0.2.71.zip) 用于回退，[工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3854309228)已上传 [0.2.82 四包](../../build/workshop-082-vfx/SHA256SUMS.txt)，包含落星、陨石、彗星、轰击与打击卡面更新。最低游戏版本为 0.114.0，已在 0.115.0 验证单人和模拟四人选人。真实联机和实体音频设备仍待实测。
 
+## 本地测试版 0.2.89
+
+[四包 ZIP](../../build/void-089/GPTRegent-0.2.89.zip) · [20 项校验](../../build/void-089/SHA256SUMS.txt) · [触发与持续时间](../vfx/void-lord.md#runtime)
+
+运行 `./tools/game/build.ps1 -VoidLord`，输出至 build/void-089。加上 `-Smoke` 构建隔离测试 DLL，配合 `./tools/game/smoke.ps1 -TestFolder void-089` 使用。只在作图素材未变时加 `-ReuseSheets` 复用 ink.bin。四包以校验过的 0.2.86 ZIP 为输入，更新人物 DLL、人物 PCK 与四份清单。两套处决媒体沿用旧包。工坊与 dist 未更换。
+
+[人物包整理](../../tools/game/void/astra.py)保留王城露台、Astra 商店与篝火、手势，去除旧 Lord 选人分层、房间、手势、立绘、常驻星翼和宇宙冷漠旧人物帧。Astra 只保留 Spine 骨骼时钟及锚点，实际人物来自 build/c1-local/c1.bin。旧 Lord 骨架制作记录移到 [历史代码](../../tools/rig/lord-study/LordRig.cs.txt)，不参与编译。旧切换器变体与战斗换装已退役。
+
+0.115.0 隔离副本、离线档 40004 验证选人、四牌分别首发、重复出牌、虚空形态跨回合叠加、移除能力和战后清场。RitsuLib 0.6.28 验证中英文标签与变身开关保存。最低伤害设为 0 测试普通攻击、君王之剑与变身后的致胜攻击。真实联机和第三方切换器旧存档迁移仍待验证。
+
+使用 `./tools/game/wardrobe/install.ps1 -Astra -CheckOnly` 校验 ZIP。移除 `-CheckOnly` 可由已安装的 0.2.87 升级，备份在 backups/installations/before-089-astra，使用 `-Astra -Rollback` 恢复。以下旧版构建记录对应各自当时的提交。
+
 ## 试验版 0.2.88
 
 [四包 ZIP](../../build/void-088/GPTRegent-0.2.88.zip) · [20 项校验](../../build/void-088/SHA256SUMS.txt) · [原速实机](../../build/void-088/E2-game.mp4) · [动作对照](../../build/void-088/compare.mp4) · [运行细节](../vfx/void-lord.md#runtime)
@@ -30,9 +42,9 @@
 
 0.2.86 的构建步骤对应 Git 版本 `3d1f5d4`，使用该版本的 `./tools/game/build.ps1 -LocalWardrobe`。本机分支使用 [Theora、GPU 人物与特效缓存配置](../../tools/game/wardrobe/release.ps1)，不带 Smoke 或探针。保留 build/c1-local、build/lord-081 两套人物数据和 [0.2.85 回退包](../../build/compat085/GPTRegent-0.2.85.zip)。[打包脚本](../../tools/game/wardrobe/package.py)先校验回退 ZIP，只替换人物 DLL 和四份清单，最后回读全部 20 个文件。[完整四包](../../build/compat086/GPTRegent-0.2.86.zip)共 266,502,412 字节。
 
-[换装逻辑](../../src/GPTRegent/Wardrobe.cs)在单人战斗准备两套 Motions，共用角色、Spine 时钟、战斗监听和特效。攻击、防御、受击、活动特效或动作队列未结束时暂存点击，回到待机后交接星象仪和立绘。再次点击可撤销请求。本场选择随人物离场清除，不写入原生设置或切换器偏好。联机沿用原有方案。
+旧版换装逻辑在单人战斗准备两套 Motions，共用角色、Spine 时钟、战斗监听和特效。攻击、防御、受击、活动特效或动作队列未结束时暂存点击，回到待机后交接星象仪和立绘。再次点击可撤销请求。本场选择随人物离场清除，不写入原生设置或切换器偏好。联机沿用原有方案。
 
-[预处理](../../tools/game/wardrobe/bake.py)调用本机 Godot，按原有步骤处理 14 张 Astra 贴图和 106 张 Lord 附图，逐张压缩并移除重复载荷。[纹理读取](../../src/GPTRegent/WardrobeAtlas.cs)复用三组同尺寸解压缓冲区，Lord 保留最近 12 个附图键。[隔离计时](../../build/wardrobe-perf/README.md)中首场两套动作准备由 2,451–2,471 ms 降至 330–405 ms。该计时仅覆盖动作构建，正式包不带计时日志。
+[预处理](../../tools/game/wardrobe/bake.py)调用本机 Godot，按原有步骤处理 14 张 Astra 贴图和 106 张 Lord 附图，逐张压缩并移除重复载荷。旧版纹理读取复用三组同尺寸解压缓冲区，Lord 保留最近 12 个附图键。[隔离计时](../../build/wardrobe-perf/README.md)中首场两套动作准备由 2,451–2,471 ms 降至 330–405 ms。该计时仅覆盖动作构建，正式包不带计时日志。
 
 0.115.0 离线档 40004 使用正式四包分别从 [Skin Changer 1.0.48 的 Lord 选项](../../build/compat086/reverseRelease.log)及[关闭切换器的 Lord](../../build/compat086/reverseNative.log)开局。两轮各点击按钮 12 次，覆盖连切、取消、打击、防御、受击、剑圣、瞄准、商店与下一场。前者还切过哈基米 0.3.3、游戏默认及 GPT。两轮均未重现旧版抽牌时的三条句柄异常，根因仍未确认。前者进战前记录一次 Invalid Task ID，两轮退出时有引擎资源清理提示。实际长局和联机仍待验证。
 
@@ -42,7 +54,7 @@
 
 [四包目录](../../build/compat085/content/)沿用 0.2.84 的卡面、文本、界面 PCK 与人物演出资源。四份清单统一为 0.2.85。在项目根目录运行[正式编译](../../build/compat085/compile.ps1)，用项目 Python 执行[打包脚本](../../build/compat085/package.py)时需使用空的 content 和 ZIP 输出位置。采用 0.2.83 的 Theora、GPU 角色与缓存参数，关闭 Smoke，使用 C1 和 Lord v081 的人物数据。人物 PCK 只增加 [regent.tscn](../../src/GPTRegent/regent.tscn)，274 项资源经读回核对。四包 ZIP 有 20 个文件，261,381,699 字节。
 
-[变体声明](../../src/GPTRegent/Variant.cs)用显式默认值让 Skin Changer 1.0.48 将 GPTRegent 映射为 Astra，GPTRegent::variant:1 映射为 Lord。不要将枚举值直接当成切换器下标。托管选择与原有 alternateOutfit 分开。战斗中只替换视觉节点时，根据当前玩家重新挂接人物和已有的剑，迁移虚空形态时更新骨骼跟随目标。界面扩展保留原贴图及按钮缓存，离开 GPT 时撤回自身修改，重绘现有手牌。
+旧版变体声明用显式默认值让 Skin Changer 1.0.48 将 GPTRegent 映射为 Astra，GPTRegent::variant:1 映射为 Lord。不要将枚举值直接当成切换器下标。托管选择与原有 alternateOutfit 分开。战斗中只替换视觉节点时，根据当前玩家重新挂接人物和已有的剑，迁移虚空形态时更新骨骼跟随目标。界面扩展保留原贴图及按钮缓存，离开 GPT 时撤回自身修改，重绘现有手牌。
 
 [隔离验证](../../build/variant-lab/phase2/README.md)覆盖启用及关闭切换器、哈基米 0.3.3、游戏默认和两套衣装。正式包[复测日志](../../build/compat085/releaseBase.log)使用 0.115.0 和离线档 40004，测试探针独立于四包。Astra → Lord → 哈基米 → Astra → 游戏默认，继续并结束回合后检查[第二回合](../../build/compat085/releaseBase-next.png)，7 个检查点通过。引擎退出时仍有资源提示。真实联机和长时间运行待验证。[安装脚本](../../build/compat085/install.ps1)先核对并备份 0.2.84，再替换 7 个变更文件，本机和备份各 20 项校验通过。
 
@@ -128,8 +140,9 @@ python tools/rig/lord-study/package.py
 | 替换篝火休息按钮（`restButton`） | 开启。下次进入篝火显示「重置 / Reset」，关闭后沿用原版图标和文字。均由原版结算回血 |
 | 战斗悬停、房间悬停 | 均开启，切换时刷新当前悬停 |
 | 战斗特效 | 开启，进入下一场战斗时读取 |
-| 单人处决 | 跟随外观，兼容已保存的 `byCard`。可固定任一演出或关闭 |
-| 最低伤害 | 0，允许 0 至 500，出牌时读取 |
+| Lord 第二形态（`lordForm`） | 开启，单人且开启战斗特效时生效。进入下一场战斗时读取，含快速闪烁 |
+| 单人处决 | 开启，默认按攻击牌（`byCard`）。君王之剑、锻打成型、战火铸就用《碎星开天》，其他用《执月遮幕》。可固定任一演出或关闭。变身后暂停处决 |
+| 最低伤害 | 新安装默认 100，已保存的值优先，允许 0 至 500，出牌时读取 |
 
 离线档 40004 已在游戏 0.115.0 上验证两项开关。设置 `GPT_REGENT_SETTINGS=visuals` 检查默认外观，设为 `stock` 检查关闭两项后的原版界面。两轮测试均通过 RitsuLib 读写设置，检查简中和英文标签，并在同一张手牌上切换牌框、重新加载，确认角标随牌框变化且自定义卡画保留。
 

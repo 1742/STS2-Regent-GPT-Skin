@@ -61,7 +61,7 @@
       ],
       "tools": [
         "src/GPTRegent/MeteorLight.cs",
-        "src/GPTRegent/LordRig.cs",
+        "tools/rig/lord-study/LordRig.cs.txt",
         "tools/game/CombatTest.cs"
       ],
       "preview": [],
@@ -212,7 +212,7 @@
         "src/GPTRegent/BattleEffects.cs",
         "src/GPTRegent/Motions.cs",
         "src/GPTRegent/C1.cs",
-        "src/GPTRegent/LordRig.cs"
+        "tools/rig/lord-study/LordRig.cs.txt"
       ],
       "preview": [
         "design/vfx/cosmic/v002/astra/preview.mp4",
@@ -232,7 +232,7 @@
         "src/GPTRegent/Mantle.cs",
         "src/GPTRegent/BattleEffects.cs",
         "src/GPTRegent/Motions.cs",
-        "src/GPTRegent/VoidWings.cs",
+        "src/GPTRegent/MantlePose.cs",
         "tools/rig/wings-v032.mjs",
         "tools/vfx/shared/wings.js",
         "tools/vfx/shared/export-wall.mjs",
@@ -312,7 +312,7 @@
       "tools": [
         "src/GPTRegent/MeteorLight.cs",
         "src/GPTRegent/BattleEffects.cs",
-        "src/GPTRegent/LordRig.cs",
+        "tools/rig/lord-study/LordRig.cs.txt",
         "src/GPTRegent/Motions.cs",
         "tools/vfx/particle-wall/wall.mjs",
         "tools/vfx/particle-wall/export.mjs",
@@ -686,7 +686,7 @@
         "assets/vfx/void/v001/config.json"
       ],
       "tools": [
-        "src/GPTRegent/VoidWings.cs",
+        "src/GPTRegent/MantlePose.cs",
         "tools/game/void.mjs",
         "tools/rig/wings-v032.mjs",
         "tools/vfx/shared/wings.js"

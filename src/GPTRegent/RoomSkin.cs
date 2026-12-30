@@ -18,19 +18,16 @@ namespace GPTRegent;
 internal static class RoomSkin
 {
     private static readonly Dictionary<string,GodotObject> rigs=new();
-    private static readonly Dictionary<(string,bool),Texture2D> hands=new();
+    private static readonly Dictionary<string,Texture2D> hands=new();
 
     internal static void Init(SceneTree tree){
         tree.NodeAdded+=Added;
         foreach(var file in new[]{"point","rock","paper","scissors"}){
             try{
-                foreach(bool alternate in new[]{false,true}){
-                    var folder=alternate?"alternate/hands":"hands";
-                    using var image=new Image();
-                    if(image.LoadPngFromBuffer(Godot.FileAccess.GetFileAsBytes($"res://gpt_regent/{folder}/{file}.sheet"))!=Error.Ok)
-                        throw new IOException(file);
-                    hands[($"res://images/ui/hands/multiplayer_hand_regent_{file}.png",alternate)]=ImageTexture.CreateFromImage(image);
-                }
+                using var image=new Image();
+                if(image.LoadPngFromBuffer(Godot.FileAccess.GetFileAsBytes($"{SkinSettings.ActorRoot}hands/{file}.sheet"))!=Error.Ok)
+                    throw new IOException(file);
+                hands[$"res://images/ui/hands/multiplayer_hand_regent_{file}.png"]=ImageTexture.CreateFromImage(image);
             }catch(Exception e){GD.PushError("[GPTRegent] hand ",file," ",e);}
         }
         var harmony=new Harmony("gpt.regent.cosmetic.hands");
@@ -51,7 +48,7 @@ internal static class RoomSkin
 
     private static void ReplaceHand(NHandImage hand,TextureRect rect){
         var path=rect.Texture?.ResourcePath;
-        if(!string.IsNullOrEmpty(path) && hands.TryGetValue((path,SkinSettings.Alternate),out var image)
+        if(!string.IsNullOrEmpty(path) && hands.TryGetValue(path,out var image)
             && AppearanceOwner.Active(hand.Player))
             rect.Texture=image;
     }
@@ -137,17 +134,10 @@ internal static class RoomSkin
         if(!GodotObject.IsInstanceValid(visual)||!visual.IsInsideTree()||visual.HasNode("GPTDefeat")||visual.HasNode("GPTRegent"))return;
         var layer=new Node2D{Name="GPTDefeat",Position=new Vector2(-8,-6)};
         visual.AddChild(layer);
-#if LORD_PACKED
+#if C1_LOCAL
         Motions.RoomDeathC1(layer);
         visual.GetNode<Node2D>("%Visuals").Hide();
 #else
-#if C1_LOCAL
-        if(SkinSettings.Alternate){
-            Motions.RoomDeathC1(layer);
-            visual.GetNode<Node2D>("%Visuals").Hide();
-            return;
-        }
-#endif
         var sprite=Motions.CreateDeath(layer);
         visual.GetNode<Node2D>("%Visuals").Hide();
         float duration=Motions.Duration("death");

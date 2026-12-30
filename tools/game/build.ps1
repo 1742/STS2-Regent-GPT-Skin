@@ -1,10 +1,10 @@
-param([switch]$Smoke,[switch]$VoidLord,[switch]$LocalWardrobe,[switch]$ReuseSheets,[switch]$OptimizeContacts=$true,
+param([switch]$Smoke,[Alias("LocalWardrobe")][switch]$VoidLord,[switch]$ReuseSheets,[switch]$OptimizeContacts=$true,
     [string]$ExecutionPython='F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.exe',
     [string]$Game='F:\Steam\steamapps\common\Slay the Spire 2',
     [string]$Godot='F:\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64_console.exe')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
-if($VoidLord -or $LocalWardrobe){
+if($VoidLord){
     # The local branch now requires the pinned .86 archive as an input.
     # Never rebuild it in place with newer manifests.
     & "$PSScriptRoot/void/build.ps1" -Game $Game -Python $ExecutionPython -Smoke:$Smoke -ReuseSheets:$ReuseSheets

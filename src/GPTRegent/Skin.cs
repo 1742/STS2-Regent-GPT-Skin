@@ -10,7 +10,6 @@ namespace GPTRegent;
 public static class Skin
 {
     private static readonly Dictionary<string,GodotObject> rigs=new();
-    private static readonly HashSet<Node2D> previews=new();
     // Keep mip filtering on the moving mesh, but sample closer to the
     // detail level of the baked action frames. Preserve lighting and fades.
     private static ShaderMaterial? detail;
@@ -25,7 +24,7 @@ public static class Skin
     {
         var tree = (SceneTree)Engine.GetMainLoop();
         SkinSettings.Init();
-        AppearanceSelect.Init(tree);
+        AppearanceSelect.Init();
         RoomSkin.Init(tree);
         tree.NodeAdded += node =>
         {
@@ -56,10 +55,10 @@ public static class Skin
 #endif
     }
 
-    internal static GodotObject Load(string path)
+    internal static GodotObject Load(string path,string? atlasPath=null)
     {
         var atlas = ClassDB.Instantiate("SpineAtlasResource").AsGodotObject();
-        atlas.Call("load_from_atlas_file", path + ".atlas");
+        atlas.Call("load_from_atlas_file", (atlasPath??path) + ".atlas");
         var file = ClassDB.Instantiate("SpineSkeletonFileResource").AsGodotObject();
         file.Call("load_from_file", path + ".spine-json");
         var resource = ClassDB.Instantiate("SpineSkeletonDataResource").AsGodotObject();
@@ -88,20 +87,15 @@ public static class Skin
 #else
         var path=SkinSettings.ActorRoot+"regent-study";
 #endif
-        if(!rigs.TryGetValue(path,out var data))rigs[path]=data=Load(path);
-        return data;
-    }
-
-    internal static void RefreshPreviews(){
-#if !C1_LOCAL
-        // C1 shares a single Spine body across outfits. Rebinding it would
-        // invalidate the palm bone held by the preview's orrery.
-        foreach(var body in previews.ToArray()){
-            if(!GodotObject.IsInstanceValid(body)||!body.IsInsideTree())continue;
-            body.Call("set_skeleton_data_res",IdleData());
-            body.Call("get_animation_state").AsGodotObject().Call("set_animation","idle_loop",true,0);
-        }
+        if(!rigs.TryGetValue(path,out var data)){
+#if VOID_LORD
+            // The Astra clock has no drawable slots. Reuse the room atlas for Spine.
+            rigs[path]=data=Load(path,SkinSettings.ActorRoot+"shop/shop");
+#else
+            rigs[path]=data=Load(path);
 #endif
+        }
+        return data;
     }
 
     internal static void AttachIdle(NCreatureVisuals root, NCreature? creature = null,bool preview=false)
@@ -146,32 +140,27 @@ public static class Skin
             GD.Print("[GPTRegent] attached ",body.GetPath());
             if(preview){
 #if C1_LOCAL
-                Motions.AttachRoomC1(layer,body,true);
-#else
-                previews.Add(body);
-                body.TreeExiting+=()=>previews.Remove(body);
+                Motions.AttachRoomC1(layer,body);
 #endif
             }
             else if (creature != null)
             {
                 BattleEffects.Attach(creature,layer,body);
                 HoverFace.Attach(creature);
-#if WARDROBE
-                Wardrobe.Attach(creature);
-#endif
             }
             else
             {
                 // Keep the feet anchored below the fake merchant's dialogue bubble.
                 layer.Scale = Vector2.One * .84f;
 #if C1_LOCAL
-                if(SkinSettings.Alternate){Motions.AttachRoomC1(layer,body,false);return;}
-#endif
+                Motions.AttachRoomC1(layer,body);
+#else
                 var motions = new Motions(layer,body);
                 var tree = layer.GetTree();
                 void Tick() => motions.Step((float)body.GetProcessDeltaTime(),1);
                 tree.ProcessFrame += Tick;
                 layer.TreeExiting += () => tree.ProcessFrame -= Tick;
+#endif
             }
         }
         catch (Exception e)

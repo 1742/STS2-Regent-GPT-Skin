@@ -99,6 +99,12 @@ internal static class CombatTest
             }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_FORCE_DAYBREAK")=="1")
                 RitsuSettingsPage.SetExecution(SkinSettings.Daybreak,0);
+            if(System.Environment.GetEnvironmentVariable("GPT_REGENT_TRIGGER") is "blade" or "normal" or "form"){
+                SkinSettings.MinimumDamage=0;
+                SkinSettings.Animation=SkinSettings.ByCard;
+                SkinSettings.Set(SkinSettings.SecondForm,System.Environment.GetEnvironmentVariable("GPT_REGENT_TRIGGER")=="form");
+                SkinSettings.Save();
+            }
             Shot("menu");
             GD.Print("[test] menu modal ",NModalContainer.Instance?.OpenModal?.GetType().Name);
             NModalContainer.Instance?.Clear();
@@ -125,10 +131,7 @@ internal static class CombatTest
                 NModalContainer.Instance?.Clear();
                 await Wait(.5);
                 Shot("select");
-                // Skin Changer may briefly keep the previous background and
-                // its button alive while the selected provider is reattached.
-                Button OutfitButton()=>screen.GetNode<Control>("InfoPanel").GetChildren().OfType<Button>()
-                    .Single(b=>b.IsVisibleInTree() && b.Text.Contains(SkinSettings.Alternate?"Astra":"Lord"));
+                if(screen.FindChild("GPTAppearance",true,false)!=null)throw new Exception("Unexpected outfit switch");
                 async Task CheckOrrery(){
                     if(System.Environment.GetEnvironmentVariable("GPT_REGENT_PREVIEW")!="1")return;
                     var preview=screen.FindChild("STS2CharacterModelPreview",true,false)??throw new Exception("Missing Skin Changer preview");
@@ -147,21 +150,6 @@ internal static class CombatTest
                         throw new Exception("Preview orrery off palm");
                 }
                 await CheckOrrery();
-                var outfit=OutfitButton();
-                var originalOutfit=SkinSettings.Alternate;
-                if(!outfit.Text.Contains(originalOutfit?"Astra":"Lord"))throw new Exception("Wrong outfit name");
-                var click=outfit.GetGlobalTransformWithCanvas()*(outfit.Size/2);
-                foreach(bool down in new[]{true,false}){
-                    using var mouse=new InputEventMouseButton{ButtonIndex=MouseButton.Left,Pressed=down,Position=click,GlobalPosition=click};
-                    outfit.GetViewport().PushInput(mouse,true);
-                }
-                if(outfit.GetThemeStylebox("focus") is not StyleBoxEmpty ||
-                    !outfit.Text.Contains(originalOutfit?"Lord":"Astra"))throw new Exception("Outfit click or focus style failed");
-                SkinSettings.Load();
-                if(SkinSettings.Alternate==originalOutfit)throw new Exception("Appearance selection did not persist");
-                await Wait(.6);
-                Shot("outfit-switched");
-                await CheckOrrery();
                 var bg=screen.GetNode<Control>("AnimatedBg");
                 if(bg.FindChild("GPTSanctuary",true,false)==null)throw new Exception("Animated sanctuary missing");
                 GD.Print("[test] icon ",regent.GetNode<TextureRect>("%Icon").Texture.ResourcePath);
@@ -176,51 +164,36 @@ internal static class CombatTest
                 regent.Select();
                 await Wait(1);
                 Shot("reselect");
-                var restored=OutfitButton();
-                restored.EmitSignal(BaseButton.SignalName.Pressed);
-                if(SkinSettings.Alternate!=originalOutfit)throw new Exception("Appearance return failed");
                 if(bg.FindChild("GPTSanctuary",true,false)==null)throw new Exception("Reselect failed");
                 // Preview the complete row without granting any profile unlocks.
                 foreach(var button in buttons){button.DebugUnlock();button.Visible=true;}
                 await Wait(.8);
                 Shot("full-row");
                 await CheckOrrery();
-                bool filmSwitch=System.Environment.GetEnvironmentVariable("GPT_REGENT_SWITCH_VIDEO")=="1";
-                if(filmSwitch || System.Environment.GetEnvironmentVariable("GPT_REGENT_SELECT_VIDEO")=="1"){
+                if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SELECT_VIDEO")=="1"){
                     var clock=System.Diagnostics.Stopwatch.StartNew();
                     var captureTimes=new List<string>();
-                    int switches=0;
-                    while(clock.Elapsed.TotalSeconds<(filmSwitch?5.2:12.2)){
+                    while(clock.Elapsed.TotalSeconds<12.2){
                         await tree.ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                         double now=clock.Elapsed.TotalSeconds;
                         if(now<captureTimes.Count/30.0)continue;
                         using var capturedImage=tree.Root.GetTexture().GetImage();
                         if(capturedImage.SaveJpg(Path.Combine(path,$"frame{captureTimes.Count:D4}.jpg"),.96f)!=Error.Ok)throw new IOException("select capture");
                         captureTimes.Add(now.ToString(System.Globalization.CultureInfo.InvariantCulture));
-                        if(filmSwitch && switches<2 && now>=1.0+2.25*switches){
-                            restored.EmitSignal(BaseButton.SignalName.Pressed);
-                            switches++;
-                        }
                     }
                     File.WriteAllLines(Path.Combine(path,"times.txt"),captureTimes);
-                    if(filmSwitch){
-                        // Reverse before the dark point and make sure no stale tween commits later.
-                        restored.EmitSignal(BaseButton.SignalName.Pressed);
-                        await Wait(.07);
-                        restored.EmitSignal(BaseButton.SignalName.Pressed);
-                        await Wait(.65);
-                        var rect=(ColorRect)bg.FindChild("GPTSanctuary",true,false)!;
-                        var material=(ShaderMaterial)rect.Material;
-                        if(material.GetShaderParameter("alternate").AsBool()!=originalOutfit ||
-                           SkinSettings.Alternate!=originalOutfit || rect.GetNode<ColorRect>("GPTOutfitFade").Modulate.A>.001f)
-                            throw new Exception("Outfit transition reversal failed");
-                    }
+
                 }
                 GD.Print("[test] select passed");
                 NGame.Instance.Quit();return;
             }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_SETTINGS")=="language"){
                 RitsuSettingsPage.CheckLanguages();
+                foreach(bool value in new[]{false,true}){
+                    RitsuSettingsPage.Exercise(SkinSettings.SecondForm,value);
+                    SkinSettings.Load();
+                    if(SkinSettings.Enabled(SkinSettings.SecondForm)!=value)throw new Exception("Form setting lost");
+                }
                 GD.Print("[test] languages passed");
                 NGame.Instance.Quit();return;
             }
@@ -232,7 +205,7 @@ internal static class CombatTest
                 SkinSettings.Save();
                 SkinSettings.Load();
                 RitsuSettingsPage.SetExecution(SkinSettings.Never,500);
-                if(SkinSettings.Alternate || SkinSettings.Enabled(SkinSettings.CombatHover))
+                if(!SkinSettings.Alternate || SkinSettings.Enabled(SkinSettings.CombatHover))
                     throw new Exception("Legacy settings lost");
                 SkinSettings.Set("alternateOutfit",true);
                 RitsuSettingsPage.Exercise(SkinSettings.CombatHover,true);
@@ -256,6 +229,11 @@ internal static class CombatTest
             }
             if(settingsMode is "visuals" or "stock"){
                 RitsuSettingsPage.CheckLanguages();
+                foreach(bool value in new[]{false,true}){
+                    RitsuSettingsPage.Exercise(SkinSettings.SecondForm,value);
+                    SkinSettings.Load();
+                    if(SkinSettings.Enabled(SkinSettings.SecondForm)!=value)throw new Exception("Form setting lost");
+                }
                 if(settingsMode=="stock"){
                     Switch("combatHud",false);
                     Switch("cardFrames",false);
@@ -854,7 +832,7 @@ internal static class CombatTest
                 await CreatureCmd.SetCurrentHp(victim,proof=="single"?7:10);
                 if(!hand.Cards.OfType<StrikeRegent>().Any())await Add<StrikeRegent>();
                 int presentations=0;
-                bool lord=SkinSettings.LordFilm;
+                bool lord=SkinSettings.LordFilm(null);
                 string filmName=lord?"LordExecution":"AstraExecution";
                 int hpAtStart=0;
                 Node? filmNode=null;
@@ -1115,7 +1093,7 @@ internal static class CombatTest
                 for(int i=0;i<(dustTest?1600:lanceTest?600:100) && CombatManager.Instance.History.CardPlaysFinished.Count()==before;i++)await Wait(.05);
                 if(CombatManager.Instance.History.CardPlaysFinished.Count()==before)throw new Exception("Not resolved "+card.Id.Entry);
 #if VOID_LORD
-                if(voidTest)await Wait(card is VoidForm?2.1:card.Type==CardType.Attack?.64:1.10);
+                if(voidTest)await Wait(!BattleEffects.InForm(hero)||card is VoidForm?2.1:card.Type==CardType.Attack?.64:1.10);
                 else
 #endif
                 await Wait(2.1);
@@ -1574,14 +1552,70 @@ internal static class CombatTest
                     foreach(var foe in combat.HittableEnemies.ToArray()){
                         await CreatureCmd.SetMaxHp(foe,400);await CreatureCmd.SetCurrentHp(foe,400);
                     }
-                    if(layer.HasNode("VoidLord"))throw new Exception("Early E2");
+                    if(layer.HasNode("VoidLord")||layer.HasNode("LordBones")||layer.HasNode("VoidWings")||
+                       !layer.HasNode("C1Bones"))throw new Exception("Wrong initial form");
+                    if(SkinSettings.Animation==SkinSettings.ByCard &&
+                        (!SkinSettings.LordFilm(combat.CreateCard<SovereignBlade>(player))||
+                         !SkinSettings.LordFilm(combat.CreateCard<BeatIntoShape>(player))||
+                         !SkinSettings.LordFilm(combat.CreateCard<WroughtInWar>(player))||
+                         SkinSettings.LordFilm(combat.CreateCard<StrikeRegent>(player))))
+                        throw new Exception("Automatic finisher mapping");
+                    if(System.Environment.GetEnvironmentVariable("GPT_REGENT_TRIGGER") is {} trigger){
+                        await PlayerCmd.SetStars(10,player);
+                        if(trigger is "blade" or "normal" or "form"){
+                            await Add<Genesis>();await Play<Genesis>();await Wait(1.3);
+                            if(BattleEffects.InForm(hero)!=(trigger=="form"))throw new Exception("Form toggle");
+                            var target=combat.HittableEnemies.First();
+                            foreach(var foe in combat.HittableEnemies.Where(f=>f!=target).ToArray())await CreatureCmd.Kill(foe);
+                            await CreatureCmd.SetCurrentHp(target,1);
+                            await PlayerCmd.GainEnergy(10,player);
+                            if(trigger=="normal")await Add<StrikeRegent>();else await ForgeCmd.Forge(20,player,null);
+                            await Wait(.8);
+                            string? movie=null;
+                            void See(Node node){
+                                if(node.Name=="AstraExecution"||node.Name=="LordExecution")movie=node.Name;
+                            }
+                            tree.NodeAdded+=See;
+                            var finalCard=trigger=="normal"?(CardModel)hand.Cards.OfType<StrikeRegent>().First():
+                                hand.Cards.OfType<SovereignBlade>().First();
+                            if(!finalCard.TryManualPlay(target))throw new Exception("Rejected finisher");
+                            for(int i=0;i<100&&movie==null&&target.IsAlive;i++)await Wait(.05);
+                            await Wait(1.2);
+                            tree.NodeAdded-=See;
+                            if(movie!=(trigger switch{"normal"=>"AstraExecution","blade"=>"LordExecution",_=>null}))
+                                throw new Exception("Unexpected movie "+movie);
+                            if(movie!=null){
+                                tree.Root.PushInput(new InputEventKey{Keycode=Key.Escape,Pressed=true},true);
+                                tree.Root.PushInput(new InputEventKey{Keycode=Key.Escape,Pressed=false},true);
+                            }
+                            await Wait(1.8);
+                            if(target.IsAlive)throw new Exception("Finisher damage missing");
+                            GD.Print("[test] E2 lethal passed ",trigger," film=",movie??"none");
+                            return;
+                        }
+                        switch(trigger){
+                            case "genesis":await Add<Genesis>();await Play<Genesis>();break;
+                            case "throne":await Add<TheSealedThrone>();await Play<TheSealedThrone>();break;
+                            case "sword":await Add<SwordSage>();await Play<SwordSage>();break;
+                            default:throw new Exception("Unknown form trigger");
+                        }
+                        await Wait(1.3);
+                        var first=layer.GetNode<Node2D>("VoidLord");
+                        if(first==null||!BattleEffects.InForm(hero))throw new Exception("Missing first transformation");
+                        await Add<Genesis>();await Play<Genesis>();
+                        if(layer.GetNode<Node2D>("VoidLord")!=first||layer.HasNode("VoidWings")||
+                           tree.Root.FindChildren("VoidDraft","",true,false).Count!=1)
+                            throw new Exception("Duplicate transformation");
+                        GD.Print("[test] E2 first and repeat passed ",trigger);
+                        return;
+                    }
                     int round=combat.RoundNumber;
                     await Add<VoidForm>();await Play<VoidForm>();await NextRound(round);
                     var e2=layer.GetNode<Node2D>("VoidLord");
                     var paper=e2.GetTree().Root.FindChildren("VoidDraft","",true,false).Single();
                     void CheckE2(int amount){
                         if(hero.GetPowerAmount<VoidFormPower>()!=amount||layer.GetNodeOrNull<Node2D>("VoidLord")!=e2||
-                            !paper.IsInsideTree()||layer.GetNode<Node2D>("VoidWings").Visible||
+                            !paper.IsInsideTree()||layer.HasNode("VoidWings")||
                             orb.Modulate.A>.01f||combatArt.Modulate.A>.01f)throw new Exception("Wrong E2 state");
                         GD.Print("[test] E2 amount ",amount);
                     }
@@ -2538,7 +2572,7 @@ internal static class CombatTest
                     GD.Print($"[test] idle after {previousClip} at {actual}, orb {orb.Position}");
                 }
                 previousClip=clip;
-                if(voidTest && layer.GetNode<Node2D>("VoidWings") is { Visible:true } wing){
+                if(voidTest && layer.GetNodeOrNull<Node2D>("VoidWings") is { Visible:true } wing){
                     var pos=wing.Position;
                     if(!pos.IsFinite()||pos.Y>=-100||!float.IsFinite(wing.Rotation))
                         throw new Exception($"Invalid wing socket {clip} {pos}");

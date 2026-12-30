@@ -1,6 +1,6 @@
 {
   "version": "0.2.76",
-  "build_version": "0.2.88",
+  "build_version": "0.2.89",
   "groups": [
     {
       "id": "project.runtime",
@@ -29,6 +29,7 @@
         "tools/game/wardrobe/prepare.gd",
         "tools/game/void/*.cjs",
         "tools/game/void/*.ps1",
+        "tools/game/void/*.py",
         "build/compat086/GPTRegent-0.2.86.zip",
         "build/compat086/SHA256SUMS.txt",
         "build/compat086/actors/*.bin",

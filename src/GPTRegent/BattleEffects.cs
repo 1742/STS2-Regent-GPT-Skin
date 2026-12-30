@@ -36,7 +36,6 @@ internal sealed partial class BattleEffects
 #else
     private bool effectsEnabled=>useEffects;
 #endif
-    private VoidWings? wings;
     private CardPlayStartedEntry? lastPlay;
     private bool hurting,closingEyes;
     private Sprite2D? death;
@@ -133,16 +132,8 @@ internal sealed partial class BattleEffects
         Face(owner.GetPower<SurroundedPower>()?.Facing??SurroundedPower.Direction.Right);
         motions=new Motions(layer,body);
 #if C1_LOCAL
-        if(SkinSettings.Alternate)motions.EnableC1();
-#if LORD_LOCAL
-        else motions.EnableLord(layer);
+        motions.EnableC1();
 #endif
-#endif
-#if WARDROBE
-        PrepareSecond();
-#endif
-        try{if(effectsEnabled)wings=new VoidWings(owner,layer,body);}
-        catch(Exception e){GD.PushError("[GPTRegent] keeping original Void Form ",e);}
         back=new Node2D{Name="SkyBack",Scale=Vector2.One*Scale};
         front=new Node2D{Name="SkyFront",Scale=Vector2.One*Scale};
         layer.AddChild(back);layer.MoveChild(back,body.GetIndex());layer.AddChild(front);
@@ -186,7 +177,6 @@ internal sealed partial class BattleEffects
                             var card=play.CardPlay.Card;
                             if(clip=="skill" || (!effectsEnabled && clip=="attack")){motions.Commit(card);return;}
                             if(!effectsEnabled){motions.Play(clip);return;}
-                            if(clip=="power"&&wings?.Cast(card is VoidForm)==true)clip="powerBody";
                             bool dragon=card is CrushUnder && crushPatched && StartLanding(play.CardPlay)!=null;
                             if(card is AstralPulse or DyingStar)StartPulse(play.CardPlay);
                             if(!dragon && (card is not Comet || !cometPatched || !Strike.Ready))
@@ -280,7 +270,6 @@ internal sealed partial class BattleEffects
 #if VOID_LORD
             EndForm();
 #endif
-            wings?.Hide(AppearanceOwner.Managed && death==null);
             if(Active.GetValueOrDefault(owner)==this)Active.Remove(owner);
             foreach(var fx in playing)fx.Free();
             playing.Clear();
@@ -540,7 +529,6 @@ internal sealed partial class BattleEffects
 #if VOID_LORD
             host.EndForm();
 #endif
-            host.wings?.Hide();
             host.death=host.motions.StartDeath(host.layer);
             // The combat history is detached on defeat. Bind playback to the
             // sprite that travels with the character into the results screen.
@@ -598,14 +586,12 @@ internal sealed partial class BattleEffects
         }
         bool hadEffects=playing.Count!=0;
         float light=0;
-        int mantleTick=-1;
         for(int i=playing.Count-1;i>=0;i--)
         {
             var fx=playing[i];
             try
             {
                 if(fx.Step((float)layer.GetProcessDeltaTime())){
-                    if(fx is Mantle mantle)mantleTick=mantle.VoidTick;
                     light=Math.Max(light,fx.Light);continue;
                 }
             }
@@ -616,10 +602,7 @@ internal sealed partial class BattleEffects
 #if C1_LOCAL
         motions.TintC1(light);
 #endif
-        if(death==null&&wings!=null){
-            try{wings.Step((float)layer.GetProcessDeltaTime(),Rate,motions,mantleTick);}
-            catch(Exception e){wings.Hide(fallback:true);wings=null;GD.PushError("[GPTRegent] Void Form ",e);}
-        }
+
     }
 
     private abstract class Animation

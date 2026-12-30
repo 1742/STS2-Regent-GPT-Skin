@@ -7,9 +7,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <NuGetAudit>false</NuGetAudit>
     <DefineConstants Condition="'$(C1Bundle)'!=''">$(DefineConstants);C1_LOCAL</DefineConstants>
-    <DefineConstants Condition="'$(LordBundle)'!='' and '$(C1Bundle)'!=''">$(DefineConstants);LORD_LOCAL</DefineConstants>
-    <DefineConstants Condition="'$(LordRig)'!='' and '$(LordBundle)'!='' and '$(C1Bundle)'!=''">$(DefineConstants);LORD_PACKED</DefineConstants>
-    <DefineConstants Condition="'$(WardrobeBundle)'!=''">$(DefineConstants);WARDROBE</DefineConstants>
     <DefineConstants Condition="'$(VoidBundle)'!=''">$(DefineConstants);VOID_LORD</DefineConstants>
     <DefineConstants Condition="'$(Smoke)'=='true'">$(DefineConstants);COMBAT_TEST</DefineConstants>
     <DefineConstants Condition="'$(GpuActors)'=='true'">$(DefineConstants);GPU_ACTORS</DefineConstants>
@@ -37,9 +34,8 @@
   <Import Project="$(RitsuLibRoot)/RitsuLib.References.props" />
   <ItemGroup Condition="'$(C1Bundle)'!=''">
     <EmbeddedResource Condition="'$(VoidBundle)'!=''" Include="$(VoidBundle)/*.png;$(VoidBundle)/field.bin;$(VoidBundle)/ink.bin;Void/*.gdshader" LogicalName="GPTRegent.Void.%(Filename)%(Extension)" />
-    <EmbeddedResource Condition="'$(WardrobeBundle)'!=''" Include="$(WardrobeBundle)" LogicalName="GPTRegent.Wardrobe.bin" />
     <EmbeddedResource Include="$(C1Bundle)" LogicalName="GPTRegent.C1.bin" />
-    <EmbeddedResource Condition="'$(LordBundle)'!=''" Include="$(LordBundle)" LogicalName="GPTRegent.Lord.bin" />
+    <Compile Remove="WingTracks.g.cs" />
     <Compile Include="../../tools/rig/c1-study/live/Mix.cs.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -61,8 +57,6 @@
     <EmbeddedResource Include="../../assets/expressions/hp/v004/export/hp-1.png" LogicalName="GPTRegent.Hover.blade.png" />
     <EmbeddedResource Condition="'$(C1Bundle)'!=''" Include="$(C1Rig)" LogicalName="GPTRegent.Rig.astra.rig.json.gz" />
     <EmbeddedResource Condition="'$(C1Bundle)'==''" Include="../../assets/character/astra/motions/orbits/*.gz" LogicalName="GPTRegent.Rig.astra.%(Filename)%(Extension)" />
-    <EmbeddedResource Condition="'$(LordRig)'==''" Include="../../assets/character/lord/motions/orbits/*.gz" LogicalName="GPTRegent.Rig.lord.%(Filename)%(Extension)" />
-    <EmbeddedResource Condition="'$(LordRig)'!=''" Include="$(LordRig)" LogicalName="GPTRegent.Rig.lord.rig.json.gz" />
     <Reference Include="GodotSharp" HintPath="$(GameData)/GodotSharp.dll" Private="false"/>
     <Reference Include="sts2" HintPath="$(GameData)/sts2.dll" Private="false"/>
     <Reference Include="0Harmony" HintPath="$(GameData)/0Harmony.dll" Private="false"/>

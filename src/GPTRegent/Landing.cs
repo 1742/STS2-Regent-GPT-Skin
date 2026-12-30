@@ -50,7 +50,7 @@ internal sealed partial class BattleEffects
             var data=ReadFrames("landing");
             foreach(int i in new[]{18,32,59,84})
                 if(!data.ContainsKey((false,i)))throw new IOException("Missing dragon frame "+i);
-#if LORD_PACKED
+#if VOID_LORD
             if(!data.ContainsKey((true,11))||!data.ContainsKey((true,90)))
 #else
             if(!data.ContainsKey((true,0))||!data.ContainsKey((true,90)))
@@ -127,10 +127,8 @@ internal sealed partial class BattleEffects
             // Only sparkles are baked on return. Reveal the actual idle pose
             // and its moving orrery so release never swaps positions or phases.
             float reveal=Mathf.SmoothStep(1.25f,1.49f,t);
-#if LORD_PACKED
+#if C1_LOCAL
             reveal+=1-Mathf.SmoothStep(.02f,.16f,t);
-#elif C1_LOCAL
-            if(SkinSettings.Alternate)reveal+=1-Mathf.SmoothStep(.02f,.16f,t);
 #endif
             host.Artwork.Modulate=new Color(bodyTint,bodyTint.A*reveal);
             orb.Modulate=new Color(orbTint,orbTint.A*Mathf.SmoothStep(1.34f,1.49f,t));
@@ -140,10 +138,10 @@ internal sealed partial class BattleEffects
         private static void Show(Sprite2D sprite,bool hero,int i,Vector2 scale){
             sprite.SetMeta("frame",i);
 #if C1_LOCAL
-            if(hero&&i<=10&&SkinSettings.Alternate){sprite.Hide();return;}
+            if(hero&&i<=10){sprite.Hide();return;}
             var art=frames;
 #else
-            var art=hero&&i<=10&&SkinSettings.Alternate?AlternateCasters:frames;
+            var art=hero&&i<=10?AlternateCasters:frames;
 #endif
             if(!art.TryGetValue((hero,i),out var frame)){sprite.Hide();return;}
             sprite.Texture=frame.Texture;

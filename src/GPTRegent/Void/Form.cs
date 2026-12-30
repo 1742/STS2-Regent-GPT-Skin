@@ -1,5 +1,7 @@
 #if VOID_LORD
 using Godot;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -14,11 +16,16 @@ namespace GPTRegent;
 
 internal sealed partial class BattleEffects {
     private VoidScene? form;
+    private readonly bool allowForm=SkinSettings.Enabled(SkinSettings.SecondForm);
+    private static readonly System.Reflection.FieldInfo? stockWings=AccessTools.Field(typeof(VoidFormPower),"_vfx");
+    private CanvasItem? hiddenWings;
     private bool entered,failed;
     internal static bool InForm(Creature hero)=>Active.TryGetValue(hero,out var h)&&h.form!=null;
     private bool TryForm(CardPlayStartedEntry play){
         if(form!=null){form.Cast(play);return true;}
-        if(!useEffects||failed||play.CardPlay.Card is not VoidForm||owner.CombatState?.Players.Count!=1||
+        if(!useEffects||!allowForm||failed||
+            play.CardPlay.Card is not (VoidForm or Genesis or TheSealedThrone or SwordSage)||
+            owner.CombatState?.Players.Count!=1||
             RunManager.Instance.NetService.Type!=NetGameType.Singleplayer)return false;
         entered=true;
         return BeginForm();
@@ -41,6 +48,9 @@ internal sealed partial class BattleEffects {
         failed=true;EndForm();GD.PushError("[GPTRegent] E2 ",e);
     }
     private void EndForm(){
+        if(Live(hiddenWings)&&owner.GetPower<VoidFormPower>() is {} power &&
+            stockWings?.GetValue(power)==hiddenWings)hiddenWings!.Show();
+        hiddenWings=null;
         var old=form;form=null;
         if(old!=null){old.Free();Trace("E2 end");}
     }
@@ -52,7 +62,11 @@ internal sealed partial class BattleEffects {
         if(form==null&&!BeginForm())return false;
         try{
             float dt=(float)layer.GetProcessDeltaTime();
-            wings?.Step(dt,Rate,motions,-1,true);
+            if(owner.GetPower<VoidFormPower>() is {} power &&
+                stockWings?.GetValue(power) is CanvasItem stock && Live(stock) && stock.Visible){
+                hiddenWings=stock;
+                stock.Hide();
+            }
             form!.Step(dt,Rate);
             return true;
         }catch(Exception e){FailForm(e);return false;}

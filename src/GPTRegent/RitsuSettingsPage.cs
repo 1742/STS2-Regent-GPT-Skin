@@ -78,6 +78,11 @@ internal static class RitsuSettingsPage
                         Toggle(key,Text("替换篝火休息按钮","Replace rest site button"),
                             Text("下次进入篝火时，将休息按钮换成「重置」，回血效果不变。","Replace Rest with Reset at the next rest site. Healing stays the same."));
                         break;
+                    case SkinSettings.SecondForm:
+                        Toggle(key,Text("Lord 第二形态","Lord transformation"),
+                            Text("需开启战斗特效。单人战斗中首次打出虚空形态、创世纪、封印王座或剑圣时变身，持续至战斗结束。含快速闪烁，下场战斗生效。",
+                                "Requires combat effects. In solo combat, the first Void Form, Genesis, The Sealed Throne or Sword Sage transforms Astra until combat ends. Includes rapid flashes. Applies next combat."));
+                        break;
                     case "battleEffects":
                         Toggle(key,Text("自定义战斗特效","Custom combat effects"),
                             Text("下一场战斗生效。关闭后使用原版特效，保留龙娘的出牌动作。","Applies from the next combat. Turn off to use the original effects and keep the skin’s card-play animations."));
@@ -101,7 +106,7 @@ internal static class RitsuSettingsPage
             section.AddChoice(SkinSettings.ExecutionMode,Text("动画选择","Animation"),mode,
                 new ModSettingsChoiceOption<string>[]{
                     new(SkinSettings.Never,Text("从不","Never")),
-                    new(SkinSettings.ByCard,Text("跟随外观","Match outfit")),
+                    new(SkinSettings.ByCard,Text("按攻击牌","Match attack card")),
                     new(SkinSettings.Eclipse,Text("执月遮幕","Lunar Veil")),
                     new(SkinSettings.Daybreak,Text("碎星开天","Daybreak"))
                 },!FilmQueue.SupportedPlatform
@@ -110,8 +115,8 @@ internal static class RitsuSettingsPage
                     : !FilmQueue.Available
                     ? Text("H.264 解码失败，处决已停用。重启游戏后重试。",
                         "H.264 decoding failed. Finishers are disabled until restart.")
-                    : Text("开启战斗特效后，手动打出攻击牌结束战斗时触发。跟随外观时，Astra 使用「执月遮幕」，Lord 使用「碎星开天」。",
-                        "Requires combat effects and a manually played lethal attack. Match outfit uses Lunar Veil for Astra and Daybreak for Lord."));
+                    : Text("需开启战斗特效。手动打出致胜攻击时，君王之剑、锻打成型和战火铸就用「碎星开天」，其余用「执月遮幕」。Lord 形态下暂停处决。",
+                        "Requires combat effects. For manual lethal attacks, Sovereign Blade, Beat into Shape and Wrought in War use Daybreak. Others use Lunar Veil. Finishers are disabled in Lord form."));
             var minimum=ModSettingsBindings.Callback(id,SkinSettings.ExecutionDamage,
                 ()=>SkinSettings.MinimumDamage,v=>SkinSettings.MinimumDamage=v,save,SaveScope.Global);
             section.AddIntSlider(SkinSettings.ExecutionDamage,Text("处决最低伤害","Minimum finisher damage"),

@@ -1,3 +1,4 @@
+// Historical 0.2.86 actor, kept for comparing the original study.
 #if LORD_LOCAL
 using Godot;
 using System.IO.Compression;

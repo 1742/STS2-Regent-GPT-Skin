@@ -41,7 +41,7 @@ internal sealed partial class BattleEffects
                 if(++total%32==0)await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
             }
         }
-#if LORD_PACKED
+#if VOID_LORD
         const int expected=2738-2*12;
 #elif C1_LOCAL
         const int expected=2738-12;

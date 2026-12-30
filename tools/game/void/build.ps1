@@ -2,9 +2,8 @@ param([string]$Game,[string]$Python,[switch]$Smoke,[switch]$ReuseSheets,
     [string]$RitsuLibRoot='F:/Steam/steamapps/workshop/content/2868840/3747602295')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../../..").Path
-$out="$root/build/void-088"
+$out="$root/build/void-089"
 $base="$root/build/compat086"
-$actors="$base/actors"
 $archive="$base/GPTRegent-0.2.86.zip"
 $art=if($Smoke){"$out/test"}else{"$out/art"}
 Push-Location $root
@@ -33,18 +32,23 @@ try {
             try{$stream.CopyTo($dst)}finally{$dst.Dispose();$stream.Dispose()}
         }
         if($Smoke){
-            $stage=New-Item -ItemType Directory -Force "$root/.godot/game-build/void-088/GPTRegent"
-            foreach($file in 'GPTRegent.json','GPTRegent.pck','astra.start.ogv','astra.loop.ogv','lord.start.ogv','lord.loop.ogv'){
+            $stage=New-Item -ItemType Directory -Force "$root/.godot/game-build/void-089/GPTRegent"
+            foreach($file in 'astra.start.ogv','astra.loop.ogv','lord.start.ogv','lord.loop.ogv'){
                 [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry("GPTRegent/$file"),"$stage/$file",$true)
             }
         }
     }finally{$zip.Dispose()}
+    & $Python -B tools/game/void/astra.py $archive "$out/GPTRegent.pck"
+    if($LASTEXITCODE){throw 'Astra PCK assembly failed'}
+    if($Smoke){
+        Copy-Item "$out/GPTRegent.pck" $stage
+        Copy-Item src/GPTRegent/GPTRegent.json $stage
+    }
     $properties=@(
         "-p:Smoke=$($Smoke.IsPresent)",'-p:Workshop=true','-p:LordMarquee=true','-p:GpuActors=true','-p:GpuFxCache=true',
         "-p:GameData=$Game/data_sts2_windows_x86_64","-p:RitsuLibRoot=$RitsuLibRoot",
-        "-p:C1Bundle=$actors/A.bin","-p:C1Rig=$root/build/c1-local/rig.json.gz",
-        "-p:LordBundle=$actors/L.bin","-p:LordRig=$root/build/lord-081/rig.json.gz",
-        "-p:WardrobeBundle=$actors/wardrobe.bin","-p:VoidBundle=$out/assets","-p:WorkshopMediaDir=$media"
+        "-p:C1Bundle=$root/build/c1-local/c1.bin","-p:C1Rig=$root/build/c1-local/rig.json.gz",
+        "-p:VoidBundle=$out/assets","-p:WorkshopMediaDir=$media"
     )
     dotnet build src/GPTRegent/GPTRegent.csproj -c Release --artifacts-path $art @properties --source "$env:USERPROFILE/.nuget/packages"
     if($LASTEXITCODE){throw 'E2 build failed'}

@@ -17,7 +17,7 @@ internal sealed partial class BattleEffects
         internal static void Load(){
             if(frames.Count!=0)return;
             var data=ReadFrames("lunar");
-#if LORD_PACKED
+#if VOID_LORD
             const int last=2;
 #else
             const int last=3;
@@ -106,17 +106,12 @@ internal sealed partial class BattleEffects
         }
         internal void Finish(){if(finish<0)finish=age;}
         private static void FrameArt(Sprite2D s,int id){
-#if LORD_PACKED
-            if(id==302&&!SkinSettings.Alternate){
-                s.Texture=Motions.LordShadow;s.Offset=new Vector2(-325,-792);s.Show();return;
-            }
-#endif
 #if C1_LOCAL
-            if(id==302&&SkinSettings.Alternate){
+            if(id==302){
                 s.Texture=Motions.ShadowC1;s.Offset=new Vector2(-284,-751-7.5f/.4018f);s.Show();return;
             }
 #endif
-            var f=(id==302&&SkinSettings.Alternate?AlternateCasters:frames)[(false,id)];s.Texture=f.Texture;s.Offset=f.Offset;s.Visible=true;
+            var f=(id==302?AlternateCasters:frames)[(false,id)];s.Texture=f.Texture;s.Offset=f.Offset;s.Visible=true;
         }
         private static void Glow(Sprite2D s,Vector2 p,float w,float h,Color c){
             FrameArt(s,300);s.Position=p;s.Scale=new(w/160,h/160);s.Modulate=c;
@@ -128,10 +123,8 @@ internal sealed partial class BattleEffects
             Glow(flash,target,174,142,new(1,.92f,.83f,.46f*pulse));
             Light=.38f*power+.66f*pulse;
             var pose=host.motions.StrikePose;
-#if LORD_PACKED
+#if C1_LOCAL
             pose=null;
-#elif C1_LOCAL
-            if(SkinSettings.Alternate)pose=null;
 #endif
             void Copy(Sprite2D s){
                 s.RegionEnabled=pose!=null;
@@ -139,10 +132,8 @@ internal sealed partial class BattleEffects
                 else{s.Texture=pose.Texture;s.RegionRect=pose.RegionRect;s.Offset=pose.Offset;s.Show();}
             }
             float k=pose==null?1:pose.Scale.X/Scale;
-#if LORD_PACKED
-            k=(SkinSettings.Alternate?.4018f:.41f)/Scale;
-#elif C1_LOCAL
-            if(SkinSettings.Alternate)k=.4018f/Scale;
+#if C1_LOCAL
+            k=.4018f/Scale;
 #endif
             void Shadow(Sprite2D s,float slope,float opacity){
                 Copy(s);s.Transform=new Transform2D(new(k,0),new(k*slope,-.21f*k),Vector2.Zero);

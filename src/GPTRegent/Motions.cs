@@ -28,8 +28,8 @@ internal sealed partial class Motions
     private static Dictionary<string,List<Frame>> Clips=new();
     private static string? loadedRoot;
     private static void Load(){
-        #if C1_LOCAL
-        // Both outfits share the same clip timing and orrery.
+#if C1_LOCAL
+        // The compact motion table holds timing and the orrery.
         const string root="res://gpt_regent/";
 #else
         var root=SkinSettings.ActorRoot;
@@ -37,7 +37,9 @@ internal sealed partial class Motions
         if(root==loadedRoot)return;
         var pages=new Dictionary<(string,int),ImageTexture>();
         var clips=ReadClips(root);
-        if(SkinSettings.Alternate&&root!="res://gpt_regent/")clips["orb"]=ReadClips("res://gpt_regent/")["orb"];
+        #if !C1_LOCAL
+        clips["orb"]=ReadClips("res://gpt_regent/")["orb"];
+#endif
         foreach(var name in new[]{"orb","guard","power","powerBody","command","dispatch","sweep","death"})
             if(!clips.ContainsKey(name))throw new IOException("Missing motion "+name);
         foreach(var (folder,page) in clips.Values.SelectMany(c=>c).Where(f=>f.Page>=0).Select(f=>(f.Root,f.Page)).Distinct()){
@@ -56,7 +58,7 @@ internal sealed partial class Motions
             int I(int i)=>int.Parse(a[i],CultureInfo.InvariantCulture);
             float F(int i)=>float.Parse(a[i],CultureInfo.InvariantCulture);
             if(!clips.TryGetValue(a[0],out var frames))clips[a[0]]=frames=new();
-#if LORD_PACKED
+#if VOID_LORD
             // Body clips keep only timing. The orrery is the sole raster track.
             if(a.Length==3&&a[0]!="orb"){
                 frames.AddRange(Enumerable.Repeat(new Frame(root,I(1),-1,default,default,1),I(2)));
@@ -85,17 +87,8 @@ internal sealed partial class Motions
         if(name=="writing"){BattleEffects.ShowWriting(sprite,t);return;}
         var frames=Clips[name];
         var i=Math.Clamp((int)(t*frames[0].Fps),0,frames.Count-1);
-#if LORD_PACKED
-        if(name!="orb"){
-            sprite.SetMeta("frame",i);sprite.Texture=null;return;
-        }
-#elif LORD_LOCAL
-        if(name!="orb"&&sprite.HasMeta("lord_live")){
-            sprite.SetMeta("frame",i);sprite.Texture=null;return;
-        }
-#endif
 #if C1_LOCAL
-        if(SkinSettings.Alternate && name!="orb"){
+        if(name!="orb"){
             sprite.SetMeta("frame",i);
             sprite.Texture=null;
             return;
@@ -158,14 +151,8 @@ internal sealed partial class Motions
                 }
 #endif
                 Clear();
-#if LORD_LOCAL
-                if(lord==null){
-#endif
                 State.Call("get_current",0).AsGodotObject().Call("set_track_time",8f+clock);
                 body.Call("update_skeleton",0f);
-#if LORD_LOCAL
-                }
-#endif
                 resumed=true;
             }
             else Show(action,current,time);
@@ -183,12 +170,6 @@ internal sealed partial class Motions
     internal Sprite2D StartDeath(Node2D layer){
         EndWriting();
         ResetAim();current=null;action.Hide();body.Hide();orb.Hide();
-#if LORD_LOCAL
-        if(lord!=null){
-            var marker=Sprite("Death");layer.AddChild(marker);marker.SetMeta("lord_live",true);
-            marker.SetMeta("frame",0);return marker;
-        }
-#endif
         return CreateDeath(layer);
     }
     internal static Sprite2D CreateDeath(Node2D layer){
