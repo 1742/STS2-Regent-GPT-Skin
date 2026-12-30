@@ -4,15 +4,17 @@
 
 ## Lord 虚空形态
 
-**本地测试版 0.2.90**　[完整四包](build/void-090/GPTRegent-0.2.90.zip) · [校验表](build/void-090/SHA256SUMS.txt) · [构建与验证](docs/development/game.md#本地测试版-0290)
+**本机版 0.2.91**　[完整四包](build/void-091/GPTRegent-0.2.91.zip) · [校验表](build/void-091/SHA256SUMS.txt) · [实机录像](build/void-091/E2-game.mp4) · [构建、安装和回退](docs/development/game.md#本机版-0291)
 
-数学作图按需读取。与 0.2.89 逐帧比对，57 组、1,930 帧的索引像素与定位数据一致。四包 ZIP 为 291.16 MiB，解压后 297.40 MiB。
+Lord 的 19 种主作图在游戏内实时绘制，命中、过渡与草稿按需读取。J 变身时分步准备首笔，双曲圆盘和 7,600 粒砂复用固定网格。人物 PCK 内的作图资源约 5.21 MiB，四包 ZIP 为 250.21 MiB，解压后 256.51 MiB。[优化与实测](docs/development/live-ink.md) · [数学特效与衔接](docs/vfx/void-lord.md)
 
 单人战斗首次打出 **虚空形态、创世纪、封印王座、剑圣** 之一时，统一播放 J「异常扩散」，切换至白纸拱廊与数学作图。继续打出这四张牌不会重播变身。战斗结束恢复 Astra。选人、商店、篝火与手势均固定为 Astra，旧服装偏好失效。
 
 RitsuLib 的「GPT 储君美化 → 外观 → Lord 第二形态」默认开启，需同时开启「自定义战斗特效」，下场战斗生效。变身和随机失同步含快速闪烁。常态下「按攻击牌」让君王之剑、锻打成型、战火铸就使用《碎星开天》，其余攻击使用《执月遮幕》。仍可固定或关闭处决。Lord 形态暂不播放处决。
 
 ### 历史版本与设计对照
+
+**0.2.90 分块播放版**　[完整四包](build/void-090/GPTRegent-0.2.90.zip) · [校验表](build/void-090/SHA256SUMS.txt) · [构建与验证](docs/development/game.md#本地测试版-0290) · [与早期实时试验的同帧对比](build/void-live/compare.mp4)
 
 [双套装旧版选人录像](design/select/transition.mp4) · [中文发布介绍](发布展示/介绍.md) · [English introduction](发布展示/Introduction.md)
 

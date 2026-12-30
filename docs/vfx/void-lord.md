@@ -8,6 +8,15 @@
 
 <a id="runtime"></a>
 
+## 0.2.91 实时绘制
+
+19 种主作图在[游戏内绘制](../../src/GPTRegent/Void/Live/)。[出牌时钟](../../src/GPTRegent/Void/Geometry.cs)仍按相同帧号对齐手势、目标和伤害。主笔与余迹两层各自缓存上次提交的图形，未换帧时只更新位置与透明度。J 变身时在后台计算轨迹、等势线、振型和双曲镶嵌，主线程分步准备绘图批次。提前出牌直接按需初始化。
+
+- [共弦圆到奇点](../../src/GPTRegent/Void/Live/Chain.cs)、[多段路径](../../src/GPTRegent/Void/Live/Multi.cs)和[技能](../../src/GPTRegent/Void/Live/Skills.cs)用三角形批次实时提交。
+- [纸面变形](../../src/GPTRegent/Void/Live/Paper.cs)复用场景底图。[双曲圆盘](../../src/GPTRegent/Void/Live/Disk.cs)的镶嵌只构造一次，GPU 负责变形、边界、大格内框、辐线和中心标记，CPU 保留外圈、刻度与标注。
+- [振型与防御](../../src/GPTRegent/Void/Live/Sand.cs)共用 [7,600 粒砂](../../src/GPTRegent/Void/Live/Particles.cs)。GPU 依据当前振型和防御目标逐粒迁移。
+- 57 组索引中 24 组只保留起止帧、位置和空槽，主作图有 5 组远近两套定位。33 组命中、衔接与底稿保留 579 帧，按需解压。新版索引标记为 INK3，不能与旧 DLL 混装。浏览器仅参与构建，仍按完整演示顺序运行，以保持画布读回与过渡笔触一致。
+
 ## 0.2.90 作图无损压缩
 
 [演示程序](../../tools/game/void/plates.cjs)在构建时绘制笔触、墨粒、建筑变形、命中和衔接，导出每像素 1 字节的索引图。游戏内[按出牌和命中采样](../../src/GPTRegent/Void/Geometry.cs)，掌心连线、落点和目标校准仍在现场计算。完整程序还原演示的构图需要浏览器 Canvas，游戏运行时无需启动浏览器。

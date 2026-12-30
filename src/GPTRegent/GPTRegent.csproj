@@ -64,4 +64,7 @@
     <Compile Include="../../tools/game/CharacterGallery.cs" Condition="'$(Smoke)'=='true'"/>
     <Compile Include="../../tools/game/CombatPerf.cs" Condition="'$(Smoke)'=='true'"/>
   </ItemGroup>
+  <ItemGroup Condition="'$(Smoke)'=='true' and '$(VoidBundle)'!=''">
+    <Compile Include="../../tools/game/void/live/Meter.cs"/>
+  </ItemGroup>
 </Project>

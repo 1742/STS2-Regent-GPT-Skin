@@ -41,7 +41,7 @@ function sparse(raw){
 }
 async function pack(source){
  const r=reader(source),countHeader=r.take(header+4),pages=countHeader.readInt32LE(header)
- const index=[Buffer.from('INK2'),countHeader],seen=new Map(),blocks=[],pending=new Set()
+ const index=[Buffer.from('INK3'),countHeader],seen=new Map(),blocks=[],pending=new Set()
  let parts=[],used=0,frames=0
  async function flush(){
   if(!parts.length)return
@@ -60,7 +60,9 @@ async function pack(source){
   const {name,meta,count,size}=page(r)
   index.push(int(name.length),name,meta)
   for(let i=0;i<count;i++){
-   const raw=z.inflateSync(r.take(r.num()))
+   const length=r.num()
+   if(!length){index.push(int(-1),int(0),int(0));continue}
+   const raw=z.inflateSync(r.take(length))
    assert.equal(raw.length,size)
    const hash=digest(raw)
    if(!seen.has(hash)){
@@ -83,7 +85,7 @@ async function pack(source){
 // original zlib stream. Report a stable digest of the metadata and pixels.
 function verify(source,packed){
  const old=reader(source),r=reader(packed),expected=createHash('sha256')
- assert.equal(r.take(4).toString(),'INK2')
+ assert.equal(r.take(4).toString(),'INK3')
  function same(a,b){assert(a.equals(b));expected.update(a)}
  same(old.take(header),r.take(header))
  const count=r.num(),frames=[]
@@ -91,7 +93,11 @@ function verify(source,packed){
  for(let j=0;j<count;j++){
   const {name,meta,count:n,size}=page(r),ref=page(old)
   same(ref.name,name);same(ref.meta,meta)
-  for(let i=0;i<n;i++)frames.push({size,old:old.take(old.num()),id:r.num(),pos:r.num(),length:r.num()})
+  for(let i=0;i<n;i++){
+   const frame={size,old:old.take(old.num()),id:r.num(),pos:r.num(),length:r.num()}
+   if(frame.old.length)frames.push(frame)
+   else assert(frame.id===-1 && !frame.pos && !frame.length)
+  }
  }
  old.end()
  const banks=Array.from({length:r.num()},()=>({size:r.num(),data:r.take(r.num())}))

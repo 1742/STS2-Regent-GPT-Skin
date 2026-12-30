@@ -2,7 +2,7 @@ param([string]$Game,[string]$Python,[switch]$Smoke,[switch]$ReuseSheets,
     [string]$RitsuLibRoot='F:/Steam/steamapps/workshop/content/2868840/3747602295')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../../..").Path
-$out="$root/build/void-090"
+$out="$root/build/void-091"
 $base="$root/build/compat086"
 $archive="$base/GPTRegent-0.2.86.zip"
 $art=if($Smoke){"$out/test"}else{"$out/art"}
@@ -41,7 +41,7 @@ try {
             try{$stream.CopyTo($dst)}finally{$dst.Dispose();$stream.Dispose()}
         }
         if($Smoke){
-            $stage=New-Item -ItemType Directory -Force "$root/.godot/game-build/void-090/GPTRegent"
+            $stage=New-Item -ItemType Directory -Force "$root/.godot/game-build/void-091/GPTRegent"
             foreach($file in 'astra.start.ogv','astra.loop.ogv','lord.start.ogv','lord.loop.ogv'){
                 [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry("GPTRegent/$file"),"$stage/$file",$true)
             }

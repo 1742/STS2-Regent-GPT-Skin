@@ -199,7 +199,34 @@ internal sealed partial class BattleEffects {
             };
             if(p.Join!="")Trace("E2 join "+p.Join);
         }
+        // Prepare only while the transformation is idle. If a card arrives
+        // early, the same lazy constructors remain safe and take precedence.
+        int warmStage;
+        void PrimeInk(){
+            if(warmStage>=10||age<.12f+warmStage*.065f||!LivePlot.Ready)return;
+            int stage=warmStage++;
+            if(stage==3){
+                graphite[0].Show("Proof0",0,Transform2D.Identity,1);
+                graphite[0].Hide();
+                return;
+            }
+#if COMBAT_TEST
+            using var timer=new InkTimer("Warm",stage);
+#endif
+            switch(stage){
+                case 0:_=main.Drawing;break;
+                case 1:_=remnant.Drawing;break;
+                case 2:remnant.Drawing.Prime(true);break;
+                case 4:main.Drawing.PrepareDisk();break;
+                case 5:remnant.Drawing.PrepareDisk();break;
+                case 6:main.Drawing.PrepareSand();break;
+                case 7:remnant.Drawing.PrepareSand();break;
+                case 8:main.Drawing.Prime();break;
+                case 9:remnant.Drawing.Prime();break;
+            }
+        }
         void Advance(float dt){
+            if(plot==null&&depth==0)PrimeInk();
             shieldAge+=dt;
             UpdateStrikes(dt);
             float since=clock-last;

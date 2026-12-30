@@ -1,12 +1,13 @@
 {
   "version": "0.2.76",
-  "build_version": "0.2.90",
+  "build_version": "0.2.91",
   "groups": [
     {
       "id": "project.runtime",
       "build": [
         "src/GPTRegent/*.cs",
         "src/GPTRegent/Void/*.cs",
+        "src/GPTRegent/Void/Live/*.cs",
         "src/GPTRegent/Void/*.gdshader",
         "src/GPTRegent/regent.tscn",
         "src/GPTRegentUI/*.cs",
@@ -30,6 +31,8 @@
         "tools/game/void/*.cjs",
         "tools/game/void/*.ps1",
         "tools/game/void/*.py",
+        "tools/game/void/live/*.cs",
+        "tools/game/void/live/*.py",
         "build/compat086/GPTRegent-0.2.86.zip",
         "build/compat086/SHA256SUMS.txt",
         "build/compat086/actors/*.bin",

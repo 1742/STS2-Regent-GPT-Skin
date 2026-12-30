@@ -98,7 +98,7 @@ def add_drawings(files, data):
     def number():
         return struct.unpack("<I", r.read(4))[0]
 
-    assert r.read(4) == b"INK2"
+    assert r.read(4) == b"INK3"
     r.seek(1024 + 240 * 8, 1)
     for _ in range(number()):
         r.seek(number(), 1)

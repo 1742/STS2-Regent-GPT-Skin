@@ -99,6 +99,9 @@ function prepare(){
  window.plates=render
  return {palette:rgba(palette),orbit,jobs:jobs.map(({draw,...rest})=>rest)}
 }
+// Runtime strokes need only the timing and coordinate window. Retain the
+// original renderers above because the handoffs reference their geometry.
+const live=/^(?:(?:Circle|Chord|Hull|Vortex|Singularity)[01]|Ellipse|Newton|Chladni|Lorenz|Voronoi|Mobius|Inverse|Bezier|Envelope|Potential|Norm|Basis|Symmetry|Disk)$/
 async function main(){
  const out=path.resolve(process.argv[2]);fs.mkdirSync(out,{recursive:true})
  const browser=await chromium.launch({channel:'chrome',headless:true})
@@ -110,6 +113,7 @@ async function main(){
   for(const file of ['singularity-v001/singularity.js','relay-v001/score.js','relay-v001/transitions.js'])
    await p.addScriptTag({path:path.join(design,file)})
   const {palette,orbit,jobs}=await p.evaluate(prepare)
+  if(jobs.filter(job=>live.test(job.id)).length!==24)throw Error('Live geometry list changed')
   const target=path.join(out,'ink.bin'),fd=fs.openSync(target+'.tmp','w')
   function write(b){fs.writeSync(fd,b)}
   function int(x){const b=Buffer.alloc(4);b.writeInt32LE(x);write(b)}
@@ -119,11 +123,14 @@ async function main(){
    for(const n of [start,end,...box])int(n)
    let size=0,peak=0
    for(let t=start;t<=end;t++){
+    // Keep the same canvas history as the full reference. Chromium changes
+    // its raster backend after repeated readbacks, including scratch layers.
     const [z,used]=await p.evaluate(([i,t])=>window.plates(i,t),[i,t])
+    if(live.test(id)){int(0);continue}
     const b=Buffer.from(z,'base64');int(b.length);write(b);size+=b.length;peak=Math.max(used,peak)
    }
    console.log(id,end-start+1,size,peak)
-   if(peak<80)throw Error('Empty drawing: '+id)
+   if(!live.test(id)&&peak<80)throw Error('Empty drawing: '+id)
   }
   fs.closeSync(fd);fs.renameSync(target+'.tmp',target)
  }finally{await browser.close()}

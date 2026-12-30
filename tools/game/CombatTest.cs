@@ -2471,6 +2471,9 @@ internal static class CombatTest
             while(!run.IsCompleted){
                 await tree.ToSignal(tree,SceneTree.SignalName.ProcessFrame);
                 cadence.Add(Time.GetTicksUsec());
+#if VOID_LORD
+                BattleEffects.InkSample(frame,tree.Root.GetViewportRid());
+#endif
                 double t=(Time.GetTicksMsec()-start)/1000.0;
                 if(t>(gallery?220:80))throw new Exception("Timed out");
 #if VOID_LORD
@@ -2607,6 +2610,9 @@ internal static class CombatTest
                     if(size.X<.05f || size.Y<.05f)throw new Exception("Stationary wings on "+name);
                 }
             }
+#endif
+#if VOID_LORD
+            BattleEffects.InkReport(path);
 #endif
             times.Flush();csv.Flush();
             File.WriteAllLines(Path.Combine(path,"cadence.csv"),cadence.Select(x=>x.ToString()));

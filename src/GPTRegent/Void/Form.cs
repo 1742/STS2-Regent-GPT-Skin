@@ -127,7 +127,11 @@ internal sealed partial class BattleEffects {
             swords.TryAdd(sword,(sword.Modulate,hit?.Visible==true));
             sword.Modulate=Colors.Transparent;hit?.Hide();
         }
+#if COMBAT_TEST
+        readonly Random random=new(618);
+#else
         readonly Random random=new();
+#endif
         static readonly string[] Inks=["28faff ff128e 8730e9","9b36ff acff00 8420f4","ffeb00 2350ff 1945ef",
             "ffffff ff1229 eb031d","ad53ff ffcc52 7e34dc","00f4ff ff284b ffc800","ffffff 000000 000000","ff235e a3ff00 8543ff"];
         float age,clock,next=4,burst,hurt;

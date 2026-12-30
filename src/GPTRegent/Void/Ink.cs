@@ -14,9 +14,10 @@ internal sealed partial class BattleEffects {
         private readonly Vector2[] orbit=new Vector2[240];
         internal readonly ShaderMaterial flat=new(),soft=new();
         internal InkBook(){
+            LivePlot.Warm();
             using var source=Index();
             using var r=new BinaryReader(source);
-            if(!r.ReadBytes(4).AsSpan().SequenceEqual("INK2"u8))throw new InvalidDataException("Drawing format");
+            if(!r.ReadBytes(4).AsSpan().SequenceEqual("INK3"u8))throw new InvalidDataException("Drawing format");
             using var im=Image.CreateFromData(256,1,false,Image.Format.Rgba8,r.ReadBytes(1024));
             var palette=ImageTexture.CreateFromImage(im);
             using var shader=typeof(BattleEffects).Assembly.GetManifestResourceStream("GPTRegent.Void.ink.gdshader")!;
@@ -32,6 +33,9 @@ internal sealed partial class BattleEffects {
                 var page=new Page(first,last,new(r.ReadInt32(),r.ReadInt32()),r.ReadInt32(),r.ReadInt32(),new Slot[last-first+1]);
                 for(int i=0;i<page.At.Length;i++)
                     page.At[i]=new(r.ReadInt32(),r.ReadInt32(),r.ReadInt32());
+                bool live=LivePlot.Supports(id);
+                if(page.At.Any(slot=>live ? slot!=new Slot(-1,0,0) : slot.Block<0||slot.Length<=0))
+                    throw new InvalidDataException("Mismatched ink layout: "+id);
                 pages.Add(id,page);
             }
             blocks=new (string,int)[r.ReadInt32()];
@@ -83,6 +87,10 @@ internal sealed partial class BattleEffects {
                 throw new InvalidDataException(id);
             foreach(var slot in p.At){
                 int n=r.ReadInt32();
+                if(slot.Block<0){
+                    if(n!=0)throw new InvalidDataException("Unexpected raster for "+id);
+                    continue;
+                }
                 frames.Add((slot,old.Position,p.Width*p.Height));
                 old.Position+=n;
             }
@@ -127,11 +135,22 @@ internal sealed partial class BattleEffects {
             sprite=new(){Name=name,Centered=false,Visible=false,Material=soft?book.soft:book.flat};
             parent.AddChild(sprite);
         }
-        internal void Hide()=>sprite.Hide();
+        LivePlot? live;
+        internal void Hide(){sprite.Hide();live?.Hide();}
+        internal LivePlot Drawing=>live??=new LivePlot(sprite);
         internal void Show(string id,float frame,Transform2D map,float opacity){
             if(opacity<.003f){Hide();return;}
             var page=book[id];
             int index=Math.Clamp(Mathf.RoundToInt(frame),page.Start,page.End)-page.Start;
+#if COMBAT_TEST
+            using var timer=new InkTimer(id,index+page.Start);
+#endif
+            if(page.At[index].Block<0){
+                sprite.Hide();
+                Drawing.Render(id,index+page.Start,map,opacity);
+                return;
+            }
+            live?.Hide();
             var at=page.At[index];
             bool resize=image==null||image.GetWidth()!=page.Width||image.GetHeight()!=page.Height;
             if(resize||at!=current){
