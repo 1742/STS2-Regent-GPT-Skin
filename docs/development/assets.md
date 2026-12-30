@@ -46,7 +46,7 @@ foreach($id in 'particle-wall','bulwark','invincible','cosmic'){
 python -B tools/vfx/defense/selected.py $out --check
 ```
 
-0.2.83 的构建步骤见[游戏接入](game.md#本机版-0283)。旧稿、试验脚本、旧隔离包与整理前的文档见[防御整理记录](../../backups/production/defense-20261228/README.md)。本轮单独保存资产摘要，保留项目原发布基线。
+0.2.83 的构建步骤见[游戏接入](game.md#本机版-0283)。旧稿、试验脚本和整理前的文档见[防御整理记录](../../backups/production/defense-20261228/README.md)。旧隔离构建已清理，复测时重新构建。
 
 ## 找到制作资产
 
@@ -101,20 +101,24 @@ $py = 'F:/Comfy-Desktop/ComfyUI-Installs/Default/ComfyUI/.venv/Scripts/python.ex
 
 **跨版本共享**　文件存放于 `backups/projects/objects/摘要前两位/完整摘要`。同一份内容只保存一次。不要直接编辑、删除对象或只搬走版本目录。异盘备份时完整复制 backups/，单独保存恢复工具。同盘备份不能防范磁盘故障。
 
-0.2.67 至 0.2.78 均使用共享对象库。0.2.78 是本机多人处决版，工坊上传版本为 0.2.77，普通包与资产选版仍为 0.2.76。0.2.68 只有从 local068 保存的构建输入与 before-local069 下的原安装文件（恢复后在 installed/GPTRegent），缺少当时的完整制作清单。旧普通包仍在 [backups/releases/](../../backups/releases/)，公开版在 [dist/](../../dist/)。外部参考、本机软件和大部分渲染缓存需另存。
+0.2.67 至 0.2.78 和 0.2.86 均使用共享对象库。0.2.68 只保留 local068 构建输入和当时的安装文件，恢复后在 `installed/GPTRegent`，无需另找 before-local069。旧普通包在 [backups/releases/](../../backups/releases/)，公开版在 [dist/](../../dist/)。外部参考、本机软件和大部分渲染缓存需另存。
 
-**0.2.67 恢复范围。** 2026-12-22 补入 97 个对象，从共享库独立恢复并逐项校验了[该版清单](../../backups/projects/0.2.67/files.sha256)中的 2,987 个文件，随后删除 20 个旧 ZIP 分卷。旧卷的 JSON、CSV 和 `.verified` 只供追溯。原卷独有且未入快照的历史原稿、镜头和试验文件已无法从这些记录恢复。不要运行旧的 `snapshot.py` 重建备份。
+### 2026-12-30 备份清理后的恢复范围
+
+- Lord v156 早期处决工程已退役。从 0.2.67、0.2.69 至 0.2.75 的 24 份历史快照中分别移除 773 条路径，共释放 763 个独占对象。保留现役工程仍使用的 16 个共享对象，包括母版和音轨。旧快照能恢复清单内的文件，无法再完整复剪 v156。旧版工程中的选版表和说明仍可能引用已退役素材。
+- 用[新旧快照对照表](../../backups/maintenance/retired-20261230/snapshots.csv)按旧摘要查找 `Replacement`，再把对应的新快照路径传给 `--snapshot`。精简后的 [0.2.67 清单](../../backups/projects/0.2.67/files.sha256)已独立恢复并校验 2,214 项。2026-12-22 移除的旧 ZIP 分卷和本轮移除的对象仅留历史记录，不要运行旧的 `snapshot.py` 重建备份。
+- [重复副本来源](../../backups/maintenance/retired-20261230/recoverable.csv)记录 64 个文件的原路径、保留源、ZIP 成员和摘要。按需提取到独立目录并校验。旧隔离构建、虚空 Lord 落选稿与 v156 独占对象见[退役记录](../../backups/maintenance/retired-20261230/retired.csv)，仅靠索引无法还原。
 
 ## 0.2.75 退役区核查
 
 2026-12-22 已删除旧测试包、采集帧和 7 个实验压缩包共用的 files.zip，以及 Daybreak 的 39 次测试输出。共释放 21.09 GiB。[旧索引和脚本](../../backups/maintenance/retired-075/)仅供追溯，不能再用 retire.py 还原这些文件。
 
-**保留的 Daybreak 试作。** [制作目录](../../backups/production/lord/daybreak-20261219/)含 174 个文件，共 609.35 MiB，已逐一核对[摘要](../../backups/maintenance/layout-20261222/daybreak.sha256)。完整播放、早退和命中退场的采集帧与音轨保存在 [review](../../backups/production/lord/daybreak-20261219/assets/execution/lord/daybreak/review/)。制作依赖见[原制作记录](../../backups/production/lord/daybreak-20261219/docs/execution/lord-daybreak.md)。
+**保留的 Daybreak 试作。** [制作目录](../../backups/production/lord/daybreak-20261219/)含 174 个文件，共 609.35 MiB。2026-12-30 复核[迁移时的摘要表](../../backups/maintenance/layout-20261222/daybreak.sha256)，171 项一致。仅临时工程 `obj/` 中 3 个 NuGet 缓存与原表不同，修改时间均为 12 月 22 日。原表与缓存均保留，详见[复核记录](../../backups/maintenance/retired-20261230/README.md)。完整播放、早退和命中退场的采集帧与音轨保存在 [review](../../backups/production/lord/daybreak-20261219/assets/execution/lord/daybreak/review/)。制作依赖见[原制作记录](../../backups/production/lord/daybreak-20261219/docs/execution/lord-daybreak.md)。
 
-**找回 Lord v156 和 Daybreak。** [0.2.75 旧快照](../../backups/projects/0.2.75/snapshots/bc8703ae498c8917bc59aefdb16c63915513eacad14ab0fd18e9703060a68946.sha256)包含 50 项 Daybreak 文件和 [Lord v156 清单](../../backups/projects/0.2.67/lord-v156.json)中的全部 789 项。按以下命令恢复快照，未入库的试剪、分轨、测试汇总和工程改动另从制作目录取回。
+**找回 Daybreak。** 以下 [0.2.75 精简快照](../../backups/projects/0.2.75/snapshots/7cc179aab7b1d9e80e6443ce6f698db351367533988bdbd5ea2c495748426b26.sha256)已独立恢复并校验 2,492 项。未入库的试剪、分轨、测试汇总和工程改动另从制作目录取回。
 
 ```powershell
-& $py -B tools/inventory/restore.py build/lord-history --backup backups/projects/0.2.75 --snapshot backups/projects/0.2.75/snapshots/bc8703ae498c8917bc59aefdb16c63915513eacad14ab0fd18e9703060a68946.sha256
+& $py -B tools/inventory/restore.py build/lord-history --backup backups/projects/0.2.75 --snapshot backups/projects/0.2.75/snapshots/7cc179aab7b1d9e80e6443ce6f698db351367533988bdbd5ea2c495748426b26.sha256
 ```
 
 ## 从处决镜头复剪
