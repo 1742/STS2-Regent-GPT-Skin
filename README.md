@@ -8,10 +8,6 @@
 
 ## Lord 虚空形态
 
-[G3 拆件与双剑连段任务书](agent-mails/2026-12-29-void-lord-combo.md) · 下一轮从定稿原画拆件开始，先验证反撩接头顶交剑。下方 v001 保留作节奏对照。
-
-[双剑连段试拍](design/character/void-lord/combo-v001/index.html) · [原速全景](design/character/void-lord/combo-v001/combo.mp4) · [半速近景](design/character/void-lord/combo-v001/close.mp4)
-
 [原位变身](design/character/void-lord/g3-v001/entry.html) · [9 秒样片](design/character/void-lord/g3-v001/entry-direct.mp4) · [待机与随机闪现](design/character/void-lord/g3-v001/glimpse.html) · [30 秒样片](design/character/void-lord/g3-v001/glimpse-shift.mp4) · [原画和制作源](assets/character/lord/void/g3-v001/README.md)
 
 虚空形态选用无翼双剑 G3。掌星聚光后，Astra 在原脚点通过青红错位切成 G3，全程保留战场。待机以 G3 为主，A 双镜和 B 隙中眼偶尔闪现，D 只作切换。[制作与复测](docs/character/void-anomaly.md)记录当前样片和待验证项。现阶段为独立预览，游戏仍保留两套服装。

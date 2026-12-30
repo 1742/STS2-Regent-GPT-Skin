@@ -40,5 +40,3 @@ node design/character/void-lord/g3-v001/glimpse-check.cjs --video
 ```
 
 前两项重建网页数据。后两项省略 --video 时只检查预览。覆盖双战场界面区域、切线位置、逐帧和循环控制、720 个待机姿势的网格方向、靴底与剑长。尚未验证实机性能、右侧站位、多人和出牌中断。
-
-保留[旧 D2 控制器记录](../../design/character/void-lord/duet-live-v001/results.txt)用于连招时序参考。后续可用两次镜面反射关联剑路。相交剑痕产生绕交点的旋转，平行剑痕产生平移。具体招式、触发和切换窗口待试拍。

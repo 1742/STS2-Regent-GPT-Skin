@@ -580,11 +580,6 @@ internal static class CombatTest
             GD.Print("[test] hand ",string.Join(",",player.PlayerCombatState!.Hand.Cards.Select(c=>c.Id.Entry)));
             var hero=player.Creature;
             var layer=tree.Root.FindChild("GPTRegent",true,false) ?? throw new Exception("Skin missing");
-            if(System.Environment.GetEnvironmentVariable("GPT_DUET_POSES") is string poses){
-                await DuetTest.Run(tree,player,(Node2D)layer,path,poses);
-                await NGame.Instance.ReturnToMainMenu();
-                NGame.Instance.Quit();return;
-            }
             if(System.Environment.GetEnvironmentVariable("GPT_REGENT_STORAGE")=="1")
                 await BattleEffects.CheckStorage(tree);
             var body=layer.GetNode<Node2D>("Body");

@@ -65,7 +65,6 @@
     <Reference Include="sts2" HintPath="$(GameData)/sts2.dll" Private="false"/>
     <Reference Include="0Harmony" HintPath="$(GameData)/0Harmony.dll" Private="false"/>
     <Compile Include="../../tools/game/CombatTest.cs" Condition="'$(Smoke)'=='true'"/>
-    <Compile Include="../../tools/game/duet/*.cs" Condition="'$(Smoke)'=='true'"/>
     <Compile Include="../../tools/game/CharacterGallery.cs" Condition="'$(Smoke)'=='true'"/>
     <Compile Include="../../tools/game/CombatPerf.cs" Condition="'$(Smoke)'=='true'"/>
   </ItemGroup>

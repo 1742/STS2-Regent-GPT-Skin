@@ -162,9 +162,6 @@ internal sealed partial class BattleEffects
                 var latest=history.Entries.LastOrDefault();
                 if(latest is CardPlayStartedEntry play && play!=lastPlay && death==null && play.CardPlay.Player.Creature==owner){
                     lastPlay=play;
-#if COMBAT_TEST
-                    if(DuetTest.Active?.Start(play.CardPlay)==true)return;
-#endif
                     void StartVisuals(){
                         if(play.CardPlay.Card is SovereignBlade && blades!=null){
                             if(!play.CardPlay.IsFirstInSeries){Trace("blade replay");return;}
@@ -271,9 +268,6 @@ internal sealed partial class BattleEffects
                !Active.TryGetValue(play.Player.Creature,out var host) || !host.effectsEnabled || !Live(host.layer))return;
             if(Execution.Waiting(play))return;
             if(Execution.Replacing(play)){vfx=sfx=tmpSfx=null;return;}
-#if COMBAT_TEST
-            if(DuetTest.Active?.Bind(__instance,play)==true){vfx=null;return;}
-#endif
             if(play.Card is Supermassive && vfx=="vfx/vfx_attack_slash" && host.playing.OfType<Mass>().Any(f=>f.Play==play)){
                 vfx=null;Trace("mass replace slash");return;
             }

@@ -57,55 +57,6 @@
       "notes": "两套动作、房间和特效使用公共工具。Node 依赖装在 .godot/rig-analysis，需保留到迁出或验证重装。首次完整重建不能启用 -ReuseSheets，Astra 迫降在 motions.mjs 之后读刚生成的 40 到 65 号攻击帧。"
     },
     {
-      "id": "character.lord.void",
-      "build": [],
-      "source": [
-        "assets/character/lord/void/v001/README.md",
-        "assets/character/lord/void/v002/README.md",
-        "assets/character/lord/void/v003/prompts/*.json"
-      ],
-      "tools": [
-        "design/character/void-lord/duet-v001/*.cjs",
-        "design/character/void-lord/duet-v001/README.md",
-        "tools/game/duet/*.cs",
-        "tools/game/duet/*.ps1",
-        "tools/game/duet/*.cjs",
-        "tools/game/duet/practice.cmd",
-        "design/character/void-lord/duet-live-v001/README.md"
-      ],
-      "preview": [
-        "design/character/void-lord/duet-live-v001/*.csv",
-        "design/character/void-lord/duet-live-v001/results.txt"
-      ],
-      "notes": "历史制作记录。选稿与试拍媒体已清理，重放须另行恢复素材。"
-    },
-    {
-      "id": "character.lord.void.design004",
-      "build": [],
-      "source": [
-        "docs/character/void-lord-v004.md",
-        "assets/character/lord/void/v004/README.md",
-        "assets/character/lord/void/v004/prompts/*.json",
-        "assets/character/lord/void/v004/stage/*.json",
-        "design/character/lord/design.png",
-        "design/character/astra/design.png",
-        "assets/character/lord/battle/v016/source/idle.png",
-        "assets/vfx/sovereign/design/v002/shattered-star.png"
-      ],
-      "tools": [
-        "tools/rig/void-lord-v004/*.cjs",
-        "tools/rig/void-lord-v004/*.json",
-        "tools/rig/void-lord-v004/*.ps1"
-      ],
-      "preview": [],
-      "references": [
-        "references/void-lord-v002/style.png",
-        "references/game-assets/scenes/creature_visuals/regent.tscn",
-        "references/game-assets/images/rooms/hive/"
-      ],
-      "notes": "历史制作记录。选稿与试拍媒体已清理，重放须另行恢复素材。"
-    },
-    {
       "id": "character.lord.void.g3",
       "build": [],
       "source": [
@@ -113,8 +64,6 @@
         "assets/character/lord/void/g3-v001/README.md",
         "assets/character/lord/void/g3-v001/source/figure.png",
         "assets/character/lord/void/g3-v001/source/request.json",
-        "assets/character/lord/void/g3-v001/lineage/*/figure.png",
-        "assets/character/lord/void/g3-v001/lineage/*/request.json",
         "assets/expressions/hand/v004/export/divine.png",
         "assets/vfx/shared/arena/v001/export/arena.png"
       ],
