@@ -57,6 +57,129 @@
       "notes": "两套动作、房间和特效使用公共工具。Node 依赖装在 .godot/rig-analysis，需保留到迁出或验证重装。首次完整重建不能启用 -ReuseSheets，Astra 迫降在 motions.mjs 之后读刚生成的 40 到 65 号攻击帧。"
     },
     {
+      "id": "character.lord.void.e2-v001",
+      "source": [
+        "assets/character/lord/void/e2-v001/README.md",
+        "assets/character/lord/void/forms-v003/source/E2.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/e2-v001/*.cjs",
+        "design/character/void-lord/e2-v001/flat.js",
+        "design/character/void-lord/e-v001/check.cjs",
+        "design/character/void-lord/e-v001/*.js",
+        "design/character/void-lord/e-v001/colors/palette.js",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js",
+        "design/character/void-lord/g3-v001/study.css"
+      ],
+      "preview": [
+        "design/character/void-lord/e2-v001/index.html",
+        "design/character/void-lord/e2-v001/*.mp4",
+        "design/character/void-lord/e2-v001/*.png",
+        "design/character/void-lord/e2-v001/idle.gif"
+      ],
+      "references": [
+        "references/void-fitting-v001/sand.png",
+        "references/void-fitting-v001/scene.png"
+      ],
+      "notes": "E2 平涂待机与随机失同步。与 E 共用动作与播放器，分色使用 E2 轮廓和 D 的八套配色。仅供预览。"
+    },
+    {
+      "id": "character.lord.void.e-v001",
+      "source": [
+        "assets/character/lord/void/e-v001/README.md",
+        "assets/character/lord/void/forms-v001/source/D.png",
+        "assets/character/lord/void/forms-v002/source/E.png",
+        "assets/character/lord/rig/current/export/regent-study.spine-json",
+        "assets/vfx/shared/arena/v001/export/arena.png"
+      ],
+      "tools": [
+        "design/character/void-lord/e-v001/*.cjs",
+        "design/character/void-lord/e-v001/*.js",
+        "design/character/void-lord/e-v001/colors/*.js",
+        "design/character/void-lord/e-v001/colors/check.cjs",
+        "design/character/void-lord/g3-v001/prepare.cjs",
+        "design/character/void-lord/g3-v001/paint.js",
+        "design/character/void-lord/g3-v001/study.css"
+      ],
+      "preview": [
+        "design/character/void-lord/e-v001/index.html",
+        "design/character/void-lord/e-v001/colors/index.html",
+        "design/character/void-lord/e-v001/colors/compare.mp4",
+        "design/character/void-lord/e-v001/colors/arena.mp4",
+        "design/character/void-lord/e-v001/colors/dark.png",
+        "design/character/void-lord/e-v001/colors/sand.png",
+        "design/character/void-lord/e-v001/arena.mp4",
+        "design/character/void-lord/e-v001/near.mp4",
+        "design/character/void-lord/e-v001/dark.png",
+        "design/character/void-lord/e-v001/sand.png"
+      ],
+      "references": [
+        "references/void-fitting-v001/sand.png",
+        "references/void-fitting-v001/scene.png"
+      ],
+      "notes": "E 的第二形态待机只闪现 D 失同步，默认每次随机配色。与 G3 共用现役 Lord 待机采样。仅供离线预览。"
+    },
+    {
+      "id": "character.lord.void.forms-v003",
+      "source": [
+        "assets/character/lord/void/forms-v003/README.md",
+        "assets/character/lord/void/forms-v003/source/prompts.json",
+        "assets/character/lord/void/forms-v003/source/E[234].png",
+        "assets/character/lord/void/forms-v002/source/E.png",
+        "assets/character/lord/battle/v016/source/idle.png"
+      ],
+      "tools": [
+        "design/character/void-lord/forms-v003/check.cjs",
+        "design/character/void-lord/forms-v003/study.js",
+        "design/character/void-lord/forms-v001/check.cjs",
+        "design/character/void-lord/forms-v001/gallery.js"
+      ],
+      "preview": [
+        "design/character/void-lord/forms-v003/index.html",
+        "design/character/void-lord/forms-v003/*.png"
+      ],
+      "notes": "E、E2、E3、E4 的静态画风对比，共用前两轮的实机背景和 Astra 数据。"
+    },
+    {
+      "id": "character.lord.void.forms-v002",
+      "source": [
+        "assets/character/lord/void/forms-v002/README.md",
+        "assets/character/lord/void/forms-v002/source/prompts.json",
+        "assets/character/lord/void/forms-v002/source/[EFGH].png"
+      ],
+      "tools": [
+        "design/character/void-lord/forms-v002/check.cjs",
+        "design/character/void-lord/forms-v002/study.js",
+        "design/character/void-lord/forms-v001/check.cjs",
+        "design/character/void-lord/forms-v001/gallery.js"
+      ],
+      "preview": [
+        "design/character/void-lord/forms-v002/index.html",
+        "design/character/void-lord/forms-v002/*.png"
+      ],
+      "notes": "黑白候选稿，依赖前轮 D、G3、Astra 变身前数据和两个战场。仅供离线审稿。"
+    },
+    {
+      "id": "character.lord.void.forms-v001",
+      "source": [
+        "assets/character/lord/void/forms-v001/README.md",
+        "assets/character/lord/void/forms-v001/source/prompts.json",
+        "assets/character/lord/void/forms-v001/source/[ABCD].png"
+      ],
+      "tools": [
+        "design/character/void-lord/forms-v001/check.cjs",
+        "design/character/void-lord/forms-v001/gallery.js"
+      ],
+      "preview": [
+        "design/character/void-lord/forms-v001/index.html",
+        "design/character/void-lord/forms-v001/*.png"
+      ],
+      "notes": "候选立绘。与 G3 共用参考原画、Astra 变身前数据和两个战场，仅供离线审稿。"
+    },
+    {
       "id": "character.lord.void.g3",
       "build": [],
       "source": [

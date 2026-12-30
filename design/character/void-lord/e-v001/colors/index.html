@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord · 失同步配色</title>
+<link rel="stylesheet" href="../../g3-v001/study.css">
+<style>
+.wrap{width:min(95%,1300px)}.mast{padding:14px 0}h1{font:600 clamp(21px,2.5vw,34px) 'Microsoft YaHei UI',sans-serif}
+header .bar{padding:10px 0}#screen{display:block;cursor:zoom-in;width:100%;max-width:calc(65vh * 1.5);margin:auto;background:#0b0a10}
+#screen[data-solo=true]{cursor:zoom-out;max-width:calc(65vh * 16 / 9)}
+#picker,.transport{padding:10px 0}.transport{border-bottom:1px solid var(--line)}
+#seek{flex:1;min-width:100px}#play{background:#ebdfff;color:#101018}
+b{display:inline-block;width:11px;height:11px;border-radius:100%;margin-right:-2px;border:1px solid #8888}b+b{margin-right:6px}
+button{padding:5px 9px;font-size:13px}#counter{font:14px Consolas,monospace;color:#e8daff}
+#picker{justify-content:center}#use{color:#dcc8ff}
+@media(max-width:700px){.wrap{width:96%}header .bar,.bar,.cluster{gap:5px}button,select{font-size:12px;padding:4px 6px}#seek{min-width:80px}#picker{justify-content:start}}
+</style></head><body>
+<header><div class="bar wrap"><a href="../index.html">← E 待机</a><a href="compare.mp4">同步慢放 ↗</a><a href="arena.mp4">战场连播 ↗</a></div></header>
+<main class="wrap">
+<div class="bar mast"><div><small>VOID LORD　/　D01 — D08</small><h1>失同步 · 色彩分离</h1></div>
+<div class="cluster"><div class="cluster" id="map"><button value="dark">暗林</button><button value="sand">明沙</button></div>
+<div class="cluster" id="framing"><button value="grid">八版对照</button><button value="near">单人近景</button><button value="full">完整战场</button></div></div></div>
+<canvas width="1600" height="1080" id="screen" aria-label="八种配色的同帧战场预览"></canvas>
+<div class="bar transport"><button id="play">播放</button><button id="peak">定格</button>
+<input id="seek" type="range" min="0" max="59" value="26" aria-label="进度"><span id="counter">载入中</span>
+<label>速度<select id="speed"><option value=".25">¼×</option><option selected value=".5">½×</option><option value="1">原速</option></select></label></div>
+<div class="cluster" id="picker"></div>
+<div class="bar tip"><span>点击画面放大或返回。数字键 1–8 选色，空格播放，左右键逐帧。含局部快速闪烁。</span><a id="use" href="../index.html">回到随机待机 ↗</a></div>
+</main>
+<script src="../../../../../assets/character/lord/void/e-v001/derived/actors.js"></script>
+<script src="../../../../../assets/character/lord/void/g3-v001/derived/idle-tracks.js"></script>
+<script src="../../g3-v001/paint.js"></script>
+<script src="../rig.js"></script><script src="../stage.js"></script><script src="palette.js"></script><script src="compare.js"></script>
+</body></html>

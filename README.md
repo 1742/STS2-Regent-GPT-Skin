@@ -8,9 +8,35 @@
 
 ## Lord 虚空形态
 
+**E2 平涂待机与随机失同步**　[交互预览](design/character/void-lord/e2-v001/index.html) · [24 秒完整战场](design/character/void-lord/e2-v001/arena.mp4) · [同步近景](design/character/void-lord/e2-v001/near.mp4) · [暗林分镜](design/character/void-lord/e2-v001/dark.png) · [明沙分镜](design/character/void-lord/e2-v001/sand.png) · [时序与复测](assets/character/lord/void/e2-v001/README.md)
+
+选用 E2 原版平涂。沿用 Lord 待机轨道，在 E2 自身轮廓上做 D 的八色随机失同步。样片前 12 秒为暗林，后 12 秒为明沙，含局部快速闪烁。当前为实机背景合成，未接入游戏。
+
+**E 系列画风试装**　[战场四版对照](design/character/void-lord/forms-v003/index.html) · [720p 原尺寸](design/character/void-lord/forms-v003/scale.png) · [暗林](design/character/void-lord/forms-v003/dark-line.png) · [明沙](design/character/void-lord/forms-v003/sand-line.png) · [原画与复测](assets/character/lord/void/forms-v003/README.md)
+
+保留 E 的造型和站姿，分别试画 E2 原版平涂、E3 黑白剪纸、E4 极简矢量。四版静态对照与上一轮 E 动态试稿保留供比较。
+
+**E 黑白待机与随机闪现**　[交互预览](design/character/void-lord/e-v001/index.html) · [24 秒完整战场](design/character/void-lord/e-v001/arena.mp4) · [同步近景](design/character/void-lord/e-v001/near.mp4) · [暗林分镜](design/character/void-lord/e-v001/dark.png) · [明沙分镜](design/character/void-lord/e-v001/sand.png) · [时序与复测](assets/character/lord/void/e-v001/README.md)
+
+上一轮使用 E 作为第二形态的常驻立绘。双脚落地，呼吸、发束、双臂、衣摆与尾巴连续运动。只闪现 D 失同步，每次从八种配色中随机抽取一种。F 空间断层和 G 正负反演保留在静态试稿。实机背景合成，含局部快速闪烁。可调频率、慢放或只看 E。未改游戏或发布包。
+
+**D 失同步配色**　[八版同步对照](design/character/void-lord/e-v001/colors/index.html) · [双背景半速视频](design/character/void-lord/e-v001/colors/compare.mp4) · [战场原速连播](design/character/void-lord/e-v001/colors/arena.mp4) · [暗林定格](design/character/void-lord/e-v001/colors/dark.png) · [明沙定格](design/character/void-lord/e-v001/colors/sand.png)
+
+对照页用同一段 16 帧失同步试色，仍可指定 D1–D8 单独查看。D6 为连续光谱，D8 为分段变色。
+
+**第二轮黑白试稿 E–H**　[战场试装](design/character/void-lord/forms-v002/index.html) · [720p 原尺寸对照](design/character/void-lord/forms-v002/scale.png) · [暗林](design/character/void-lord/forms-v002/dark-line.png) · [明沙](design/character/void-lord/forms-v002/sand-line.png) · [原画和复测](assets/character/lord/void/forms-v002/README.md)
+
+Lord 的主题转向操控时空与规则。以前轮 D 去掉故障色后的造型为基础，试画 E 绝对黑白、F 空间断层、G 正负反演和 H 无重力。D 的错色留作短暂闪现，B 的斜切可供动态特效参考。新稿采用实机背景静态合成，未定稿，未接入游戏。
+
+**第一轮立绘试稿 A–D**　[四版战场对照](design/character/void-lord/forms-v001/index.html) · [720p 原尺寸对照](design/character/void-lord/forms-v001/scale.png) · [暗林近景](design/character/void-lord/forms-v001/dark-line.png) · [明沙近景](design/character/void-lord/forms-v001/sand-line.png) · [透明原画与复测](assets/character/lord/void/forms-v001/README.md)
+
+以 Astra 为常态，试画无面剪影 Lord 的四个方向。A 黑日、B 切线、C 空洞、D 失同步均未定稿。B 把双剑抽象成两道切面。对照页使用实机背景静态合成，可切回 Astra 或 G3。尚未决定双剑去留和变身条件，游戏与发布包保持原样。
+
+**上一轮 G3 动态预览**
+
 [原位变身](design/character/void-lord/g3-v001/entry.html) · [9 秒样片](design/character/void-lord/g3-v001/entry-direct.mp4) · [待机与随机闪现](design/character/void-lord/g3-v001/glimpse.html) · [30 秒样片](design/character/void-lord/g3-v001/glimpse-shift.mp4) · [原画和制作源](assets/character/lord/void/g3-v001/README.md)
 
-虚空形态选用无翼双剑 G3。掌星聚光后，Astra 在原脚点通过青红错位切成 G3，全程保留战场。待机以 G3 为主，A 双镜和 B 隙中眼偶尔闪现，D 只作切换。[制作与复测](docs/character/void-anomaly.md)记录当前样片和待验证项。现阶段为独立预览，游戏仍保留两套服装。
+原位变身样片使用无翼双剑 G3。掌星聚光后，Astra 在原脚点通过青红错位切成 G3，全程保留战场。待机以 G3 为主，A 双镜和 B 隙中眼偶尔闪现，D 只作切换。[制作与复测](docs/character/void-anomaly.md)记录这版样片和待验证项。闪现代号沿用旧版，与本轮试稿分别编号。
 
 ## 0.2.86 · 单人战斗悬浮换装
 
